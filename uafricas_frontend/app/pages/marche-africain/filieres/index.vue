@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Toutes les filières d'AfroZMarket : d'abord celles qui ont une page
+ * Toutes les filières d'AfroZmarket : d'abord celles qui ont une page
  * illustrée, puis les autres rangées par famille, chacune avec le nombre de
  * pays qui la produisent et de pays qui l'achètent en Afrique.
  */
@@ -12,10 +12,10 @@ const { listerFilieres } = useZlecaf()
 const { data, status } = await useAsyncData('zlecaf-filieres', () => listerFilieres())
 const filieres = computed<FiliereAPI[]>(() => data.value ?? [])
 
-useHead({ title: 'Les filières : qui produit quoi, qui achète quoi | AfroZMarket' })
+useHead({ title: 'Les filières : qui produit quoi, qui achète quoi | AfroZmarket' })
 useApercuSocial(() => ({
   titre: 'Les filières du commerce africain',
-  description: 'Pour chaque produit, les pays d’Afrique qui le produisent et ceux qui l’achètent. AfroZMarket, le marché de la ZLECAf.',
+  description: 'Pour chaque produit, les pays d’Afrique qui le produisent et ceux qui l’achètent. AfroZmarket, le marché de la ZLECAf.',
 }))
 
 const recherche = ref('')
@@ -45,7 +45,7 @@ const resume = (f: FiliereAPI) => [
 <template>
   <NuxtLayout name="africans">
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'AfroZMarket', vers: '/marche-africain' }, { libelle: 'Filières' }]" />
+      <AfricansFilAriane :segments="[{ libelle: 'AfroZmarket', vers: '/marche-africain' }, { libelle: 'Filières' }]" />
     </template>
 
     <div class="flex flex-col gap-8">
@@ -118,7 +118,7 @@ const resume = (f: FiliereAPI) => [
     </div>
 
     <template #rail>
-      <AfricansPanneau titre="AfroZMarket" icone="fa-solid fa-earth-africa">
+      <AfricansPanneau titre="AfroZmarket" icone="fa-solid fa-earth-africa">
         <div class="flex flex-col gap-3">
           <AfricansBouton variante="secondaire" icone="fa-solid fa-route" vers="/marche-africain/guichet">
             Vendre ou acheter

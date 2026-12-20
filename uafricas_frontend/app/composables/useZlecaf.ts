@@ -1,5 +1,5 @@
 /**
- * AfroZMarket (migration 56) : filières de chaque pays et annuaire des acteurs
+ * AfroZmarket (migration 56) : filières de chaque pays et annuaire des acteurs
  * de la ZLECAf. Lecture publique sous `/api/zlecaf` ; inscription d'un acteur
  * par un membre, publiée après vérification du back-office.
  */

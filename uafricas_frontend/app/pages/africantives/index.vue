@@ -2,7 +2,7 @@
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="Africantives"
+        titre="Africans International"
         :sous-titre="t('africantives.liste.sous_titre')"
         :aide="t('africantives.liste.aide')"
         @aide="presentationOuverte = true"
@@ -10,21 +10,41 @@
     </template>
 
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Africantives' }]">
+      <AfricansFilAriane :segments="[{ libelle: 'Africanphonie', vers: '/initiatives' }, { libelle: 'Africans International' }]">
         <template #centre>
           <p class="text-base font-bold text-af-encre">
             {{ t('africantives.liste.total', totalAfricantives) }}
           </p>
         </template>
         <template #action>
-          <AfricansBouton icone="fa-solid fa-plus" @click="handlePublish">
-            {{ t('africantives.liste.publier') }}
-          </AfricansBouton>
+          <!-- Deux entrées pour le même formulaire : publier, c'est promouvoir. -->
+          <div class="flex flex-wrap gap-3">
+            <AfricansBouton icone="fa-solid fa-plus" @click="handlePublish">
+              {{ t('africantives.liste.publier') }}
+            </AfricansBouton>
+            <AfricansBouton variante="secondaire" icone="fa-solid fa-bullhorn" @click="handlePublish">
+              {{ t('africantives.liste.promouvoir') }}
+            </AfricansBouton>
+          </div>
         </template>
       </AfricansFilAriane>
     </template>
 
     <div class="flex flex-col gap-6">
+      <!-- Accès à Africalive, qui partage ses thèmes avec cette page. -->
+      <section class="flex flex-wrap items-center gap-x-6 gap-y-4 rounded-lg border border-af-bordure bg-af-surface p-5">
+        <div class="min-w-0 flex-[1_1_16rem]">
+          <h2 class="text-[20px]/[1.3]">Africalive</h2>
+          <p class="mt-1 text-[14px]/[1.5] text-af-corps">{{ t('themes.acces.texte') }}</p>
+          <NuxtLink to="/evenements/themes" class="mt-1.5 inline-block text-[14px]/[1.4] font-semibold text-af-chocolat hover:underline">
+            {{ t('themes.page.voir_tous') }}
+          </NuxtLink>
+        </div>
+        <AfricansBouton variante="secondaire" icone="fa-solid fa-calendar-days" vers="/evenements/liste">
+          {{ t('themes.acces.ouvrir') }}
+        </AfricansBouton>
+      </section>
+
       <!-- Recherche libre : validée à l'entrée, mais aussi débattue à la frappe
            (300 ms) par le watch : le bouton reste pour qui n'attend pas. -->
       <form class="flex flex-wrap gap-3" @submit.prevent="handleSearch">
@@ -120,15 +140,15 @@
       <JeuPanneauConcours rattachement="africantives" />
       <AfricansPanneau :titre="t('africantives.liste.filtres')" icone="fa-solid fa-sliders" :action-libelle="t('commun.actions.reinitialiser')" @action="resetFilters">
         <div class="flex flex-col gap-4">
-          <!-- Le domaine tenait vingt PASTILLES au-dessus de la grille, soit
+          <!-- Le thème (ex-domaine) tenait vingt PASTILLES au-dessus de la grille, soit
                cinq lignes qui écrasaient les résultats. Un référentiel de
                cette taille se choisit dans une liste, pas en balayant une
                barre : il rejoint les deux autres filtres, dans le seul endroit
                de la page qui en porte. -->
-          <AfricansChamp v-model="filtres.domaine" :libelle="t('africantives.liste.domaine')" type="select">
-            <option v-for="dom in domainesFiltre" :key="dom.value" :value="dom.value">
-              {{ t(dom.cle) }}
-            </option>
+          <AfricansChamp v-model="filtres.theme" :libelle="t('themes.choix.libelle')" type="select">
+            <option value="">{{ t('themes.choix.tous') }}</option>
+            <option v-for="theme in themes" :key="theme.id" :value="theme.id">{{ theme.nom }}</option>
+            <option :value="THEME_AUTRE">{{ t('themes.choix.autre') }}</option>
           </AfricansChamp>
 
           <AfricansChamp v-model="filtres.pays" :libelle="t('commun.general.territoire')" type="select">
@@ -148,9 +168,14 @@
         <p class="mb-4 text-[14px]/[1.4] text-af-corps">
           {{ t('africantives.liste.panneau_publier_texte') }}
         </p>
-        <AfricansBouton pleine-largeur icone="fa-solid fa-plus" @click="handlePublish">
-          {{ t('africantives.liste.publier') }}
-        </AfricansBouton>
+        <div class="flex flex-col gap-3">
+          <AfricansBouton pleine-largeur icone="fa-solid fa-plus" @click="handlePublish">
+            {{ t('africantives.liste.publier') }}
+          </AfricansBouton>
+          <AfricansBouton pleine-largeur variante="secondaire" icone="fa-solid fa-bullhorn" @click="handlePublish">
+            {{ t('africantives.liste.promouvoir') }}
+          </AfricansBouton>
+        </div>
       </AfricansPanneau>
     </template>
 
@@ -159,6 +184,7 @@
     <AfricantivesPublierInitiativeModal
       ref="publishModalRef"
       :is-open="showPublishModal"
+      :theme-initial="themeAdresse"
       @close="showPublishModal = false"
       @submit="handleSubmitInitiative"
     />
@@ -169,15 +195,15 @@
 import { ref, computed, onMounted, watch } from 'vue'
 import {
   useAfricantives,
-  DOMAINES_AFRICANTIVES,
   type AfricantiveAPI,
   type AfricantiveFiltres,
 } from '~/composables/useAfricantives'
 import { useUserStore } from '~/stores/user'
 import { PAYS_AFRICAINS } from '~/composables/useAfricantives'
+import { THEME_AUTRE } from '~/utils/themesAfricalive'
 
 /**
- * Africantives : porté sur le gabarit de la refonte.
+ * Africans International (ex-Africantives) : porté sur le gabarit de la refonte.
  *
  * Aucun critère n'est ajouté ni retiré : recherche libre, domaine, territoire
  * et tri, comme avant. Ce qui change :
@@ -222,19 +248,23 @@ const showPublishModal = ref(false)
 /** Ancre de la grille, pour y ramener le visiteur au changement de page. */
 const zoneListe = ref<HTMLElement | null>(null)
 
-// Modale de présentation « C'est quoi Africantives ? »
+// Modale de présentation « C'est quoi Africans International ? »
 const presentationOuverte = ref(false)
-const publishModalRef = ref<{ setLoading: (v: boolean) => void; setError: (msg: string) => void; setSuccess: () => void } | null>(null)
+const publishModalRef = ref<{ setLoading: (v: boolean) => void; setError: (msg: string) => void; setProgression: (n: number) => void; setSuccess: (message?: string) => void } | null>(null)
+
+const route = useRoute()
+const { themes, estTheme } = useThemesAfricalive()
+
+/** `?theme=` : thème choisi sur la page des thèmes, qui ouvre aussi le formulaire (`?publier=1`). */
+const themeAdresse = estTheme(route.query.theme as string) ? String(route.query.theme) : ''
 
 const filtres = ref({
-  domaine: '',
+  theme: route.query.publier ? '' : themeAdresse,
   pays: '',
   recherche: '',
   tri: 'recent',
 })
 
-// Domaines pour les pastilles de filtre
-const domainesFiltre = DOMAINES_AFRICANTIVES
 const paysAfricains = computed(() => [...PAYS_AFRICAINS].sort((a, b) => nomTerritoire(a).localeCompare(nomTerritoire(b), localeTerritoires.value)))
 
 // Debounce timer pour la recherche
@@ -247,7 +277,7 @@ const buildApiFiltres = (): AfricantiveFiltres => {
     par_page: ITEMS_PER_PAGE,
   }
   if (filtres.value.recherche.trim()) f.recherche = filtres.value.recherche.trim()
-  if (filtres.value.domaine) f.domaine = filtres.value.domaine
+  if (filtres.value.theme) f.theme = filtres.value.theme
   if (filtres.value.pays) f.pays = filtres.value.pays
   if (filtres.value.tri !== 'recent') f.tri = filtres.value.tri
   return f
@@ -287,7 +317,7 @@ const visiblePages = computed(() => {
 // Watchers
 watch(
   () => ({
-    domaine: filtres.value.domaine,
+    theme: filtres.value.theme,
     pays: filtres.value.pays,
     tri: filtres.value.tri,
   }),
@@ -318,6 +348,7 @@ const handleSearch = () => {
 }
 
 const { redirigerVersConnexion } = useAuth()
+const { deposer: deposerVideo } = useVideosAfricalive()
 
 const handlePublish = () => {
   if (!userStore.isAuthenticated) {
@@ -330,12 +361,14 @@ const handlePublish = () => {
 const handleSubmitInitiative = async (data: {
   titre: string
   description: string
-  domaine: string
+  theme: string
   domaine_autre: string
   pays: string
   ville: string
   site_web_url: string
   lien_reseau_social: string
+  youtube_url: string
+  videoFile: File | null
   contact1_courriel: string
   contact1_telephone: string
   contact1_adresse: string
@@ -350,7 +383,7 @@ const handleSubmitInitiative = async (data: {
     {
       titre: data.titre,
       description: data.description,
-      domaine: data.domaine || undefined,
+      theme: data.theme || undefined,
       domaine_autre: data.domaine_autre || undefined,
       pays: data.pays || undefined,
       ville: data.ville || undefined,
@@ -367,7 +400,29 @@ const handleSubmitInitiative = async (data: {
   )
 
   if (resultat) {
-    publishModalRef.value?.setSuccess()
+    // L'initiative est en ligne : un échec de la vidéo ne doit pas la faire republier.
+    let message = ''
+    if (data.videoFile || data.youtube_url) {
+      publishModalRef.value?.setProgression(0)
+      try {
+        await deposerVideo({
+          titre: data.titre,
+          description: data.description,
+          theme: data.theme,
+          theme_autre: data.domaine_autre,
+          pays: data.pays,
+          ville: data.ville,
+          africantive_id: resultat.id,
+          youtube_url: data.youtube_url,
+          fichier: data.videoFile,
+        }, n => publishModalRef.value?.setProgression(n))
+        message = t('africalive.initiative.succes')
+      }
+      catch (e) {
+        message = t('africalive.initiative.echec', { erreur: (e as Error).message })
+      }
+    }
+    publishModalRef.value?.setSuccess(message)
     // Recharger la liste pour afficher la nouvelle initiative
     await chargerAfricantives()
   } else {
@@ -377,7 +432,7 @@ const handleSubmitInitiative = async (data: {
 
 const resetFilters = () => {
   filtres.value = {
-    domaine: '',
+    theme: '',
     pays: '',
     recherche: '',
     tri: 'recent',
@@ -398,6 +453,7 @@ const goToPage = (page: number) => {
 
 // Lifecycle
 onMounted(async () => {
+  if (route.query.publier) handlePublish()
   await chargerAfricantives()
 })
 </script>

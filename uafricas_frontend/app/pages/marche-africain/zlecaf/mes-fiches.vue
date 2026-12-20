@@ -1,13 +1,13 @@
 <script setup lang="ts">
 /**
- * AfroZMarket : les fiches d'annuaire inscrites par le membre, avec leur état
+ * AfroZmarket : les fiches d'annuaire inscrites par le membre, avec leur état
  * (en vérification, publiée, refusée avec motif, suspendue). Modifier une fiche
  * la renvoie en vérification ; la retirer la sort de l'annuaire.
  */
 import { useZlecaf, messageErreurZlecaf, LIBELLES_REVENDICATION, type ActeurAPI, type PaysReferentAPI, type RevendicationAPI } from '~/composables/useZlecaf'
 
 definePageMeta({ middleware: 'auth', layout: false })
-useHead({ title: 'Mes fiches AfroZMarket | AfricanS' })
+useHead({ title: 'Mes fiches AfroZmarket | AfricanS' })
 
 const { mesActeurs, retirer, mesRevendications, mesPaysReferent } = useZlecaf()
 const { formaterDate } = useFormatLocale()
@@ -77,7 +77,7 @@ const confirmerRetrait = async () => {
     <template #fil-ariane>
       <AfricansFilAriane
         :segments="[
-          { libelle: 'AfroZMarket', vers: '/marche-africain' },
+          { libelle: 'AfroZmarket', vers: '/marche-africain' },
           { libelle: 'Filières et annuaire', vers: '/marche-africain' },
           { libelle: 'Mes fiches' },
         ]"
@@ -175,7 +175,7 @@ const confirmerRetrait = async () => {
     <AfricansModale
       v-model="formulaireOuvert"
       :titre="enEdition ? 'Modifier la fiche' : 'Inscrire une organisation'"
-      sous-titre="Annuaire AfroZMarket de la ZLECAf"
+      sous-titre="Annuaire AfroZmarket de la ZLECAf"
       :icone="enEdition ? 'fa-solid fa-pen' : 'fa-solid fa-plus'"
       taille="large"
     >

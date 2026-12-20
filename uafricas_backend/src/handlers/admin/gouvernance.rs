@@ -570,7 +570,7 @@ fn construire_arborescence_factcheck(rows: &[AdminFactcheckCommentaireRow]) -> V
 }
 
 // ════════════════════════════════════════════════════════════════
-// Goodhabits (bonnes pratiques, table governance.bad_habit)
+// Goodways (bonnes pratiques, table governance.bad_habit)
 // ════════════════════════════════════════════════════════════════
 
 /// GET /api/admin/goodhabits

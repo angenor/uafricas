@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * AfroZMarket : demandes « C'est mon organisation » sur les fiches publiques
+ * AfroZmarket : demandes « C'est mon organisation » sur les fiches publiques
  * (migration 67). Les référents tranchent celles de leurs pays ; l'équipe
  * tranche les autres et peut reprendre toutes. Acceptée, la fiche passe au
  * demandeur ; un refus exige un motif, lu par le demandeur.
@@ -8,7 +8,7 @@
 import { typeActeur, LIBELLES_REVENDICATION, messageErreurZlecaf, type EtatRevendication, type RevendicationAPI } from '~/composables/useZlecaf'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
-useHead({ title: 'Revendications AfroZMarket, Admin' })
+useHead({ title: 'Revendications AfroZmarket, Admin' })
 
 const { listerRevendications, accepterRevendication, refuserRevendication } = useAdminZlecaf()
 

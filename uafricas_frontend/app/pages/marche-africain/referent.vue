@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Espace du référent AfroZMarket (migration 67). Un membre nommé par
+ * Espace du référent AfroZmarket (migration 67). Un membre nommé par
  * l'équipe pour un ou plusieurs pays y vérifie les fiches nationales de ses
  * pays, tranche les revendications « C'est mon organisation » et ajoute des
  * fiches publiques sourcées. Ses décisions publient directement ; elles sont
@@ -12,7 +12,7 @@ import {
 } from '~/composables/useZlecaf'
 
 definePageMeta({ middleware: 'auth', layout: false })
-useHead({ title: 'Espace référent | AfroZMarket' })
+useHead({ title: 'Espace référent | AfroZmarket' })
 
 const route = useRoute()
 const router = useRouter()
@@ -132,7 +132,7 @@ const onFicheCreee = () => {
 <template>
   <NuxtLayout name="africans">
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'AfroZMarket', vers: '/marche-africain' }, { libelle: 'Espace référent' }]">
+      <AfricansFilAriane :segments="[{ libelle: 'AfroZmarket', vers: '/marche-africain' }, { libelle: 'Espace référent' }]">
         <template v-if="pays.length" #action>
           <AfricansBouton icone="fa-solid fa-plus" @click="ajoutOuvert = true">Ajouter une fiche publique</AfricansBouton>
         </template>
@@ -143,7 +143,7 @@ const onFicheCreee = () => {
       <header class="flex flex-col gap-2">
         <h1 class="text-[28px]/[1.2] text-af-encre">Espace référent</h1>
         <p class="max-w-prose text-[15px]/[1.5] text-af-corps">
-          Vous tenez l’annuaire AfroZMarket de vos pays : vérifiez les fiches inscrites par les membres,
+          Vous tenez l’annuaire AfroZmarket de vos pays : vérifiez les fiches inscrites par les membres,
           confiez les fiches publiques aux organisations qui les revendiquent, ajoutez celles qui manquent.
           Vos décisions sont publiées tout de suite.
         </p>
@@ -160,7 +160,7 @@ const onFicheCreee = () => {
       <div v-else-if="!pays.length" class="rounded-lg border border-af-bordure bg-af-surface p-8 text-center">
         <p class="text-[16px]/[1.4] font-semibold text-af-encre">Vous n’êtes référent d’aucun pays</p>
         <p class="mx-auto mt-2 max-w-prose text-[14px]/[1.5] text-af-corps">
-          Les référents sont nommés par l’équipe AfricanS, pays par pays, au lancement d’AfroZMarket.
+          Les référents sont nommés par l’équipe AfricanS, pays par pays, au lancement d’AfroZmarket.
         </p>
       </div>
 

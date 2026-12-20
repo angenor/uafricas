@@ -34,23 +34,23 @@ const dernieresContributions = ref<ContributionCitoyenne[]>([])
 const ESPACES = [
   {
     titre: 'Factcheck',
-    description: 'universite.gouvernance.index.espaces.factcheck',
+    description: 'menu.apps.factcheck.description',
     icone: 'fa-solid fa-scale-balanced',
     vers: '/universite/gouvernance/factcheck',
     cle: 'factcheck' as const,
   },
   {
     titre: 'Ideaforces',
-    description: 'universite.gouvernance.index.espaces.ideaforces',
+    description: 'menu.apps.ideaforces.description',
     icone: 'fa-solid fa-lightbulb',
     vers: '/universite/gouvernance/ideaforces',
     cle: 'ideaforces' as const,
   },
   {
-    titre: 'Goodhabits',
-    description: 'universite.gouvernance.index.espaces.goodhabits',
+    titre: 'Goodways',
+    description: 'menu.apps.goodways.description',
     icone: 'fa-solid fa-thumbs-up',
-    vers: '/universite/gouvernance/goodhabits',
+    vers: '/universite/gouvernance/goodways',
     cle: 'goodhabits' as const,
   }]
 
@@ -75,7 +75,7 @@ onMounted(async () => {
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="Novagouv"
+        :titre="t('menu.categories.gouvernance.titre')"
         :sous-titre="t('universite.gouvernance.index.sous_titre')"
         image="/images/bonne_gouvernance.png"
       />
@@ -83,7 +83,7 @@ onMounted(async () => {
 
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'Novagouv' }]"
+        :segments="[{ libelle: t('menu.nav.agir'), vers: '/agir' }, { libelle: 'Novagouv' }]"
       />
     </template>
 

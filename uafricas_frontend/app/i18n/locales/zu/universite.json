@@ -246,13 +246,13 @@
   },
   "gouvernance": {
     "goodhabits": {
-      "aide": "Yini i-Goodhabits?",
+      "aide": "Yini i-Goodways?",
       "erreur_chargement": "Akukwazekanga ukulayisha iminikelo",
       "feliciter": "Halalisela",
       "impact": "Umthelela",
       "impact_niveau": "Umthelela {niveau}",
       "meta_description": "Qhakambisa imizamo eyisibonelo nekhuthazayo.",
-      "meta_titre": "Goodhabits: Ukubusa kwezakhamuzi | AfricanS",
+      "meta_titre": "Goodways: Ukubusa kwezakhamuzi | AfricanS",
       "preuve": "Ubufakazi",
       "sous_titre": "Qhakambisa imizamo eyisibonelo nekhuthazayo.",
       "vide": "Iminikelo eshicilelwe izovela lapha."
@@ -399,11 +399,6 @@
       "aucune": "Awukho umnikelo okwamanje",
       "contributions": "Iminikelo",
       "dernieres": "Iminikelo yakamuva",
-      "espaces": {
-        "goodhabits": "Qhakambisa imizamo eyisibonelo nekhuthazayo.",
-        "factcheck": "Ukuqinisekisa amaqiniso nokulwa nolwazi olungamanga.",
-        "ideaforces": "Iziphakamiso zemibono namandla amahle e-Afrika."
-      },
       "espaces_titre": "Izindawo ezintathu zezakhamuzi",
       "explorer": "Hlola",
       "meta_description": "Ukubandakanya izakhamuzi zase-Afrika, abadabuka e-Afrika nabahlala phesheya ekuthuthukiseni ukubusa kwezepolitiki, kwezenhlalakahle nokwezomnotho kwe-Afrika.",

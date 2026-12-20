@@ -138,8 +138,6 @@
     "titre_placeholder": "Event title",
     "description_label": "Description *",
     "description_placeholder": "Describe your event…",
-    "thematique_label": "Theme *",
-    "choisir_thematique": "Choose a theme",
     "couverture": "Cover image",
     "facultative": "Optional",
     "type_label": "Type *",

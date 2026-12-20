@@ -22,7 +22,7 @@
     },
     "q6": {
       "question": "¿Cómo contribuir a la gobernanza?",
-      "reponse": "La sección «Gobernanza» te permite participar mediante varias herramientas: FactCheck para verificar la información, IdeaForces para proponer ideas constructivas y Goodhabits para dar a conocer las buenas prácticas. Cada contribución se somete a moderación."
+      "reponse": "La sección «Gobernanza» te permite participar mediante varias herramientas: FactCheck para verificar la información, IdeaForces para proponer ideas constructivas y Goodways para dar a conocer las buenas prácticas. Cada contribución se somete a moderación."
     },
     "q7": {
       "question": "¿La plataforma es gratuita?",
@@ -83,12 +83,17 @@
     "message_placeholder": "Describe tu solicitud...",
     "envoyer": "Enviar el mensaje",
     "coordonnees": "Nuestros datos de contacto",
-    "telephone": "Teléfono",
-    "suivez_nous": "Síguenos",
     "questions_frequentes": "Preguntas frecuentes",
     "consulter_faq": "Consulta nuestras FAQ para encontrar respuestas rápidamente.",
     "voir_faq": "Ver las FAQ",
     "titre_page": "Contacto - AfricanS",
-    "meta_description": "Contacta con el equipo de AfricanS para cualquier pregunta o propuesta de colaboración."
+    "meta_description": "Contacta con el equipo de AfricanS para cualquier pregunta o propuesta de colaboración.",
+    "envoi_en_cours": "Enviando…",
+    "succes_titre": "Mensaje enviado",
+    "succes_texte": "El equipo te responderá a la dirección {email}.",
+    "nouveau_message": "Escribir otro mensaje",
+    "erreur_champs": "Revisa los campos: el correo electrónico debe ser válido y el mensaje tener al menos 10 caracteres.",
+    "erreur_limite": "Demasiados mensajes enviados desde esta conexión. Inténtalo de nuevo en una hora.",
+    "erreur_envoi": "El mensaje no se ha enviado. Inténtalo de nuevo o escríbenos a {email}."
   }
 }

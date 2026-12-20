@@ -246,13 +246,13 @@
   },
   "gouvernance": {
     "goodhabits": {
-      "aide": "Gịnị bụ Goodhabits?",
+      "aide": "Gịnị bụ Goodways?",
       "erreur_chargement": "Enweghị ike ibu onyinye ndị ahụ",
       "feliciter": "Kelee",
       "impact": "Mmetụta",
       "impact_niveau": "Mmetụta {niveau}",
       "meta_description": "Gosipụta atụmatụ ndị bụ ezigbo ihe nlereanya na-akpali mmụọ.",
-      "meta_titre": "Goodhabits: Ọchịchị ụmụ amaala | AfricanS",
+      "meta_titre": "Goodways: Ọchịchị ụmụ amaala | AfricanS",
       "preuve": "Ihe akaebe",
       "sous_titre": "Gosipụta atụmatụ ndị bụ ezigbo ihe nlereanya na-akpali mmụọ.",
       "vide": "Onyinye e bipụtara ga-apụta ebe a."
@@ -399,11 +399,6 @@
       "aucune": "Enweghị onyinye ugbu a",
       "contributions": "Onyinye",
       "dernieres": "Onyinye ndị ikpeazụ",
-      "espaces": {
-        "goodhabits": "Gosipụta atụmatụ ndị bụ ezigbo ihe nlereanya na-akpali mmụọ.",
-        "factcheck": "Nyocha eziokwu na ọgụ megide ozi ụgha.",
-        "ideaforces": "Aro echiche na ike ọma maka Afrịka."
-      },
       "espaces_titre": "Ohere ụmụ amaala atọ",
       "explorer": "Nyochaa",
       "meta_description": "Ime ka ụmụ amaala Afrịka, ụmụ Afrịka nọ n'ofesi na diaspora sonye n'ime ka ọchịchị ndọrọ ndọrọ ọchịchị, mmekọrịta ọha na akụ na ụba nke Afrịka ka mma.",

@@ -3,7 +3,7 @@ import type { ContributionCitoyenne } from '~/types/gouvernance'
 import { useUserStore } from '~/stores/user'
 
 /**
- * Goodhabits : les bonnes pratiques, seules. Le volet « Badhabits » a été retiré
+ * Goodways : les bonnes pratiques, seules. Le volet « Badhabits » a été retiré
  * (migration 72) : la plateforme ne publie plus de dénonciation.
  *
  * Le pied de carte n'affiche pas les vues : `useGouvernance` écrit `vues: 0` en
@@ -165,7 +165,7 @@ onMounted(chargerContributions)
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="Goodhabits"
+        titre="Goodways"
         :sous-titre="t('universite.gouvernance.goodhabits.sous_titre')"
         :aide="t('universite.gouvernance.goodhabits.aide')"
         @aide="decouverteOuverte = true"
@@ -176,7 +176,7 @@ onMounted(chargerContributions)
       <AfricansFilAriane
         :segments="[
           { libelle: 'Novagouv', vers: '/universite/gouvernance' },
-          { libelle: 'Goodhabits' }]"
+          { libelle: 'Goodways' }]"
       >
         <template #action>
           <AfricansBouton icone="fa-solid fa-thumbs-up" @click="ouvrirModalPublication">
@@ -221,7 +221,7 @@ onMounted(chargerContributions)
           :key="contribution.id"
           :contribution="contribution"
           icone="fa-solid fa-thumbs-up"
-          chemin="/universite/gouvernance/goodhabits"
+          chemin="/universite/gouvernance/goodways"
           type-objet="bad_habit"
           :ciblee="pubCible === contribution.id"
         >

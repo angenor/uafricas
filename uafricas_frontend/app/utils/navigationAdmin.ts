@@ -37,6 +37,7 @@ export type CleFileAdmin =
   | 'propositions_afrolang'
   | 'liens_afrolang'
   | 'mots_lexique'
+  | 'videos_africalive'
   | 'candidatures'
   | 'factcheck_signales'
   | 'signalements_retrouve_amis'
@@ -141,7 +142,7 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
         entrees: [
           { libelle: 'Innovations', icone: 'rocket', route: '/admin/innovations' },
           { libelle: 'Projets', icone: 'diagram-project', route: '/admin/projets' },
-          { libelle: 'Africantives', icone: 'leaf', route: '/admin/africantives' },
+          { libelle: 'Africans International', icone: 'leaf', route: '/admin/africantives' },
         ],
       },
       {
@@ -227,6 +228,7 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
         acces: ['evenement.voir'],
         entrees: [
           { libelle: 'Événements', icone: 'calendar', route: '/admin/evenements', motsCles: ['webinaires', 'streaming'] },
+          { libelle: 'Vidéos Africalive', icone: 'video', route: '/admin/africalive/videos', acces: ['evenement.modifier'], file: 'videos_africalive', attente: ['vidéo Africalive à regarder', 'vidéos Africalive à regarder'], motsCles: ['africalive', 'solutions', 'youtube'] },
         ],
       },
     ],
@@ -260,11 +262,11 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
         ],
       },
       {
-        libelle: 'AfroZMarket',
+        libelle: 'AfroZmarket',
         acces: ['marketplace.voir'],
         entrees: [
           { libelle: 'Annonces du marché', icone: 'store', route: '/admin/annonces', file: 'annonces', filtre: { etat: 'en_attente' }, attente: ['annonce du marché en attente', 'annonces du marché en attente'], motsCles: ['marketplace'] },
-          { libelle: 'Acteurs ZLECAf', icone: 'building', route: '/admin/zlecaf/acteurs', file: 'acteurs_zlecaf', attente: ['acteur AfroZMarket à vérifier', 'acteurs AfroZMarket à vérifier'], motsCles: ['annuaire', 'fiches'] },
+          { libelle: 'Acteurs ZLECAf', icone: 'building', route: '/admin/zlecaf/acteurs', file: 'acteurs_zlecaf', attente: ['acteur AfroZmarket à vérifier', 'acteurs AfroZmarket à vérifier'], motsCles: ['annuaire', 'fiches'] },
           { libelle: 'Filières par pays', icone: 'seedling', route: '/admin/zlecaf/filieres' },
           { libelle: 'Lancement par pays', icone: 'user-check', route: '/admin/zlecaf/lancement', motsCles: ['référents', 'ouvert', 'bientôt'] },
           { libelle: 'Revendications', icone: 'hand', route: '/admin/zlecaf/revendications', motsCles: ['c’est mon organisation', 'reprise de fiche'] },

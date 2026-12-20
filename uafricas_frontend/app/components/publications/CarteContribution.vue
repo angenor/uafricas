@@ -83,7 +83,7 @@
 import type { ContributionCitoyenne } from '~/types/gouvernance'
 
 /**
- * Contribution citoyenne (FactCheck, IdeaForces, Goodhabits) dans le fil.
+ * Contribution citoyenne (FactCheck, IdeaForces, Goodways) dans le fil.
  * Elle n'a pas de page de détail propre : le lien renvoie vers le module, et
  * les compteurs sont affichés sans être actionnables.
  */
@@ -94,7 +94,7 @@ const { formaterDate, formaterNombreCompact } = useFormatLocale()
 const STYLES: Record<string, { label: string, vers: string }> = {
   factcheck: { label: 'FactCheck', vers: '/universite/gouvernance/factcheck' },
   ideaforces: { label: 'IdeaForces', vers: '/universite/gouvernance/ideaforces' },
-  goodhabits: { label: 'Goodhabits', vers: '/universite/gouvernance/goodhabits' },
+  goodhabits: { label: 'Goodways', vers: '/universite/gouvernance/goodways' },
 }
 
 const auteur = computed(() => ({

@@ -1,0 +1,52 @@
+{
+  "volets": {
+    "aria": "Àwọn apá Africalive",
+    "evenements": "Ìṣẹ̀lẹ̀",
+    "videos": "Fídíò",
+    "themes": "Kókó àti èrò"
+  },
+  "videos": {
+    "publier": "Tẹ fídíò jáde",
+    "sous_titre": "Ojútùú gidi, tí àwọn tó ń lò ó yà",
+    "nombre": "kò sí fídíò | fídíò {n} | fídíò {n}",
+    "rechercher": "Wá fídíò",
+    "vide": "Kò sí fídíò síbẹ̀.",
+    "vide_filtre": "Kò sí fídíò tó bá àwọn àṣàyàn yìí mu.",
+    "toutes": "Gbogbo fídíò",
+    "miennes": "Àwọn fídíò mi",
+    "miennes_vide": "Ẹ kò tíì fi fídíò ránṣẹ́.",
+    "introuvable": "Fídíò yìí kò sí tàbí kò sí lórí ayélujára mọ́.",
+    "voir_initiative": "Wo ìgbésẹ̀ náà",
+    "supprimer": "Ṣé kí a pa « {titre} » rẹ́? Fídíò náà yóò kúrò ní Africalive pẹ̀lú."
+  },
+  "etats": {
+    "en_cours": "Ó ń gbaradì",
+    "en_attente": "Ó ń dúró de ìfọwọ́sí",
+    "publie": "A ti tẹ̀ ẹ́ jáde",
+    "refuse": "A kọ̀ ọ́"
+  },
+  "formulaire": {
+    "sous_titre": "Ìṣẹ́jú kan sí márùn-ún. Ẹgbẹ́ wa máa ń wò ó kí a tó tẹ̀ ẹ́ jáde.",
+    "titre": "Àkọlé fídíò",
+    "fichier": "Láti inú ẹ̀rọ mi",
+    "youtube": "Ìjápọ̀ YouTube",
+    "choisir": "Yan fídíò",
+    "changer": "Yí fídíò padà",
+    "formats": "MP4, MOV tàbí WebM, ìṣẹ́jú 5 àti 300 MB ó pọ̀ jù",
+    "envoyer": "Fi fídíò ránṣẹ́",
+    "envoi": "Ó ń lọ: {n}%",
+    "ne_pas_fermer": "Ẹ jẹ́ kí ojú-ìwé yìí ṣí sílẹ̀ nígbà tó ń lọ.",
+    "succes": "A ti fi fídíò ránṣẹ́. A ó sọ fún yín lẹ́yìn tí ẹgbẹ́ bá wò ó."
+  },
+  "erreurs": {
+    "poids": "Fídíò yìí ju 300 MB lọ. Ẹ gé e kúrú tàbí ẹ yà á ní 720p.",
+    "duree": "Fídíò yìí ju ìṣẹ́jú 5 lọ.",
+    "video": "Ẹ fi fídíò tàbí ìjápọ̀ YouTube kún un.",
+    "theme": "Ẹ yan kókó kan; fún « Òmíràn », ẹ sọ ọ́ ní pàtó.",
+    "envoi": "Kò lọ. Ẹ ṣàyẹ̀wò ìsopọ̀ yín kí ẹ sì tún gbìyànjú."
+  },
+  "initiative": {
+    "succes": "A ti tẹ ìgbésẹ̀ náà jáde. Fídíò rẹ̀ yóò hàn lẹ́yìn tí ẹgbẹ́ bá wò ó.",
+    "echec": "A ti tẹ ìgbésẹ̀ náà jáde, ṣùgbọ́n fídíò rẹ̀ kò lọ: {erreur} Ẹ lè tẹ̀ ẹ́ jáde láti Africalive."
+  }
+}

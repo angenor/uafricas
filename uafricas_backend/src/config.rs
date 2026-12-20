@@ -22,6 +22,8 @@ pub struct AppConfig {
     pub smtp_password: String,
     pub smtp_from_email: String,
     pub smtp_from_name: String,
+    /// Boîte de l'équipe qui reçoit les messages du formulaire de contact.
+    pub contact_email: String,
     pub email_verification_expiration_hours: i64,
 }
 
@@ -56,6 +58,7 @@ pub struct SmtpConfig {
     pub password: String,
     pub from_email: String,
     pub from_name: String,
+    pub contact_email: String,
     pub frontend_url: String,
     pub verification_expiration_hours: i64,
 }
@@ -110,6 +113,10 @@ impl AppConfig {
                 .unwrap_or_else(|_| env::var("SMTP_USERNAME").unwrap_or_default()),
             smtp_from_name: env::var("SMTP_FROM_NAME")
                 .unwrap_or_else(|_| "AfricanS".to_string()),
+            contact_email: env::var("CONTACT_EMAIL")
+                .ok()
+                .filter(|v| !v.trim().is_empty())
+                .unwrap_or_else(|| "uafricas@gmail.com".to_string()),
             email_verification_expiration_hours: env::var("EMAIL_VERIFICATION_EXPIRATION_HOURS")
                 .unwrap_or_else(|_| "24".to_string())
                 .parse::<i64>()
@@ -145,6 +152,7 @@ impl AppConfig {
             password: self.smtp_password.clone(),
             from_email: self.smtp_from_email.clone(),
             from_name: self.smtp_from_name.clone(),
+            contact_email: self.contact_email.clone(),
             frontend_url: self.frontend_url.clone(),
             verification_expiration_hours: self.email_verification_expiration_hours,
         }

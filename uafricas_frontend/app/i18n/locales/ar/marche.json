@@ -57,11 +57,11 @@
     "vendeur_verifie": "بائع موثَّق",
     "acheteur_verifie": "مشترٍ موثَّق",
     "budget": "الميزانية: {prix}",
-    "verifie_aide": "مسجَّل في دليل AfroZMarket"
+    "verifie_aide": "مسجَّل في دليل AfroZmarket"
   },
   "fil": {
     "publie": "نُشر {quand}",
-    "bandeau": "{type} على AfroZMarket",
+    "bandeau": "{type} على AfroZmarket",
     "voir_annonce": "عرض الإعلان",
     "un_membre": "عضو",
     "action": "نشر إعلانًا",
@@ -215,7 +215,7 @@
   },
   "favoris": {
     "titre": "مفضلتي",
-    "sous_titre": "إعلانات AfroZMarket التي حفظتها.",
+    "sous_titre": "إعلانات AfroZmarket التي حفظتها.",
     "vide_titre": "لا توجد مفضلة",
     "vide_texte": "تصفّح السوق وأضف إعلانات إلى مفضلتك.",
     "explorer": "استكشاف السوق",
@@ -233,11 +233,11 @@
     "confirmer_supprimer": "هل تريد حذف هذا الإعلان نهائيًا؟"
   },
   "index": {
-    "titre_page": "AfroZMarket: سوق أفريقية شاملة | AfricanS",
+    "titre_page": "AfroZmarket: سوق أفريقية شاملة | AfricanS",
     "meta_description": "إعلانات بيع ومقايضة وتبرعات في جميع أنحاء أفريقيا: الزراعة، المعلوماتية، العقارات والمزيد.",
     "tri_recentes": "الأحدث",
     "sous_titre": "الشراء والبيع والتبادل والتعاون في أنحاء القارة",
-    "aide": "ما هي AfroZMarket؟",
+    "aide": "ما هي AfroZmarket؟",
     "rechercher": "البحث عن إعلان",
     "recherche_placeholder": "منتج، خدمة، كلمة مفتاحية…",
     "annonces_mot": "إعلان | إعلان | إعلانات",

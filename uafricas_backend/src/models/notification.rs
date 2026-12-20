@@ -56,6 +56,12 @@ pub mod afrolang {
 // Émis par le workflow de soumission (US4), la co-détention (US5) et la
 // modération sur signalement (US7).
 
+/// Vidéo courte d'Africalive : publiée, ou refusée / retirée / illisible (motif dans le message).
+pub mod africalive {
+    pub const VIDEO_PUBLIEE: &str = "africalive.video_publiee";
+    pub const VIDEO_REFUSEE: &str = "africalive.video_refusee";
+}
+
 pub mod identite {
     pub const VALIDEE: &str = "identite.validee";
     pub const REFUSEE: &str = "identite.refusee";
@@ -96,7 +102,7 @@ pub mod engagement {
 // Un duel DIRECT n'émet pas `DUEL_A_VOUS`, les deux joueurs sont devant l'écran.
 
 #[allow(dead_code)] // constantes émises au fil des paliers (duels, signalements)
-/// AfroZMarket : référents et revendications des fiches publiques (migration 67).
+/// AfroZmarket : référents et revendications des fiches publiques (migration 67).
 pub mod marche {
     pub const REVENDICATION_RECUE: &str = "marche.revendication_recue";
     pub const REVENDICATION_ACCEPTEE: &str = "marche.revendication_acceptee";

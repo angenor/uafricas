@@ -1,8 +1,8 @@
 {
   "liste": {
-    "titre_page": "Africa-culture: المراكز الثقافية الأفريقية والمنحدرة من أصول أفريقية · AfricanS",
+    "titre_page": "Afroculture: المراكز الثقافية الأفريقية والمنحدرة من أصول أفريقية · AfricanS",
     "meta_description": "اكتشف المراكز الثقافية الأفريقية والمنحدرة من أصول أفريقية حول العالم. فعاليات وبرامج وأنشطة ثقافية.",
-    "aide": "ما هو Africa-culture؟",
+    "aide": "ما هو Afroculture؟",
     "intro": "تُبرز المراكز الثقافية الأفريقية والمنحدرة من أصول أفريقية (CCAD) القيم والممارسات الجيدة المشتركة بين الشعوب المنحدرة من أفريقيا. وتستضيف معارض وعروضًا ولقاءات بين الثقافات، داخل أفريقيا وخارجها.",
     "erreur_chargement": "تعذّر تحميل المراكز الثقافية",
     "aucune_correspondance": "لا يوجد مركز يطابق بحثك",
@@ -101,8 +101,8 @@
   "detail": {
     "equipe": "الفريق",
     "a_venir": "{compte} فعالية قادمة | {compte} فعاليات قادمة",
-    "titre_page": "{nom}: Africa-culture · AfricanS",
-    "titre_page_defaut": "مركز ثقافي: Africa-culture · AfricanS",
+    "titre_page": "{nom}: Afroculture · AfricanS",
+    "titre_page_defaut": "مركز ثقافي: Afroculture · AfricanS",
     "meta_description": "{nom}: لا توجد فعاليات مبرمجة. | {nom}: {n} فعالية مبرمجة. | {nom}: {n} فعاليات مبرمجة.",
     "meta_description_defaut": "مركز ثقافي أفريقي ومنحدر من أصول أفريقية",
     "centre_culturel": "مركز ثقافي",

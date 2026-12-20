@@ -246,13 +246,13 @@
   },
   "gouvernance": {
     "goodhabits": {
-      "aide": "Mene ne Goodhabits?",
+      "aide": "Mene ne Goodways?",
       "erreur_chargement": "Ba a iya loda gudummawa ba",
       "feliciter": "Taya murna",
       "impact": "Tasiri",
       "impact_niveau": "Tasiri {niveau}",
       "meta_description": "Ku haskaka shirye-shirye abin koyi masu ƙarfafa gwiwa.",
-      "meta_titre": "Goodhabits: Shugabancin 'yan ƙasa | AfricanS",
+      "meta_titre": "Goodways: Shugabancin 'yan ƙasa | AfricanS",
       "preuve": "Shaida",
       "sous_titre": "Ku haskaka shirye-shirye abin koyi masu ƙarfafa gwiwa.",
       "vide": "Gudummawar da aka wallafa za su bayyana a nan."
@@ -399,11 +399,6 @@
       "aucune": "Babu gudummawa a yanzu",
       "contributions": "Gudummawa",
       "dernieres": "Sabbin gudummawa",
-      "espaces": {
-        "goodhabits": "Ku haskaka shirye-shirye abin koyi masu ƙarfafa gwiwa.",
-        "factcheck": "Tantance hujjoji da yaƙi da labaran ƙarya.",
-        "ideaforces": "Gabatar da ra'ayoyi da ƙarfi nagari don Afirka."
-      },
       "espaces_titre": "Wurare uku na 'yan ƙasa",
       "explorer": "Binciki",
       "meta_description": "Shigar da 'yan Afirka, zuriyar Afirka da 'yan ƙasashen waje cikin inganta shugabancin siyasa, zamantakewa da tattalin arzikin Afirka.",

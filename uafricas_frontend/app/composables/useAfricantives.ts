@@ -23,6 +23,9 @@ export interface AfricantiveAPI {
   slug: string | null
   description: string
   image_couverture_url: string | null
+  /** Identifiant de thème (`utils/themesAfricalive`). */
+  theme: string | null
+  /** Précision du thème « Autre », ou domaine d'une initiative d'avant les thèmes. */
   domaine: string | null
   pays: string | null
   ville: string | null
@@ -38,6 +41,9 @@ export interface AfricantiveDetailAPI {
   slug: string | null
   description: string
   image_couverture_url: string | null
+  /** Identifiant de thème (`utils/themesAfricalive`). */
+  theme: string | null
+  /** Précision du thème « Autre », ou domaine d'une initiative d'avant les thèmes. */
   domaine: string | null
   domaine_slug: string | null
   pays: string | null
@@ -74,7 +80,7 @@ interface ApiResponse<T> {
 /** Parametres de filtre pour le listing */
 export interface AfricantiveFiltres {
   recherche?: string
-  domaine?: string
+  theme?: string
   pays?: string
   tri?: string
   page?: number
@@ -84,31 +90,6 @@ export interface AfricantiveFiltres {
 // ──────────────────────────────────────────────────────────────
 // Constantes
 // ──────────────────────────────────────────────────────────────
-
-/** `label` : libellé français historique ; `cle` : clé i18n à traduire à l'affichage. */
-export const DOMAINES_AFRICANTIVES: { value: string; label: string; cle: string }[] = [
-  { value: '', label: 'Tous les domaines', cle: 'africantives.domaines.tous' },
-  { value: 'Agriculture', label: 'Agriculture', cle: 'africantives.domaines.agriculture' },
-  { value: 'Technologie', label: 'Technologie', cle: 'africantives.domaines.technologie' },
-  { value: 'Éducation', label: 'Éducation', cle: 'africantives.domaines.education' },
-  { value: 'Santé', label: 'Santé', cle: 'africantives.domaines.sante' },
-  { value: 'Énergie', label: 'Énergie', cle: 'africantives.domaines.energie' },
-  { value: 'Environnement', label: 'Environnement', cle: 'africantives.domaines.environnement' },
-  { value: 'Finance', label: 'Finance', cle: 'africantives.domaines.finance' },
-  { value: 'Culture', label: 'Culture', cle: 'africantives.domaines.culture' },
-  { value: 'Transport', label: 'Transport', cle: 'africantives.domaines.transport' },
-  { value: 'Commerce', label: 'Commerce', cle: 'africantives.domaines.commerce' },
-  { value: 'Associations de diaspora', label: 'Associations de diaspora', cle: 'africantives.domaines.diaspora' },
-  { value: 'Transfert d\'argent', label: 'Transfert d\'argent', cle: 'africantives.domaines.transfert_argent' },
-  { value: 'Investissements en Afrique', label: 'Investissements en Afrique', cle: 'africantives.domaines.investissements' },
-  { value: 'Réseautage professionnel', label: 'Réseautage professionnel', cle: 'africantives.domaines.reseautage' },
-  { value: 'Intégration dans les pays d\'accueil', label: 'Intégration dans les territoires d\'accueil', cle: 'africantives.domaines.integration' },
-  { value: 'Associations de solidarité et de développement en Afrique', label: 'Associations de solidarité et de développement en Afrique', cle: 'africantives.domaines.solidarite' },
-  { value: 'Innovations', label: 'Innovations', cle: 'africantives.domaines.innovations' },
-  { value: 'Entrepreneuriat', label: 'Entrepreneuriat', cle: 'africantives.domaines.entrepreneuriat' },
-  { value: 'Union des africains', label: 'Union des africains', cle: 'africantives.domaines.union' },
-  { value: 'Autre', label: 'Autre', cle: 'africantives.domaines.autre' },
-]
 
 export const PAYS_AFRICAINS = [
   'Afrique du Sud',
@@ -189,7 +170,7 @@ export const useAfricantives = () => {
     try {
       const params = new URLSearchParams()
       if (filtres.recherche) params.set('recherche', filtres.recherche)
-      if (filtres.domaine) params.set('domaine', filtres.domaine)
+      if (filtres.theme) params.set('theme', filtres.theme)
       if (filtres.pays) params.set('pays', filtres.pays)
       if (filtres.tri) params.set('tri', filtres.tri)
       if (filtres.page) params.set('page', String(filtres.page))
@@ -265,7 +246,7 @@ export const useAfricantives = () => {
     formData: {
       titre: string
       description: string
-      domaine?: string
+      theme?: string
       domaine_autre?: string
       pays?: string
       ville?: string
@@ -287,7 +268,7 @@ export const useAfricantives = () => {
       const data = new FormData()
       data.append('titre', formData.titre)
       data.append('description', formData.description)
-      if (formData.domaine) data.append('domaine', formData.domaine)
+      if (formData.theme) data.append('theme', formData.theme)
       if (formData.domaine_autre) data.append('domaine_autre', formData.domaine_autre)
       if (formData.pays) data.append('pays', formData.pays)
       if (formData.ville) data.append('ville', formData.ville)

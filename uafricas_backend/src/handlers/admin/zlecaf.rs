@@ -1,4 +1,4 @@
-//! Back-office AfroZMarket (migration 56) : vérification des acteurs inscrits,
+//! Back-office AfroZmarket (migration 56) : vérification des acteurs inscrits,
 //! filières de chaque pays.
 
 use actix_web::{web, HttpRequest, HttpResponse};
@@ -412,7 +412,7 @@ pub async fn nommer_referent(
         pool.get_ref(),
         membre,
         crate::models::notification::marche::REFERENT_NOMME,
-        &format!("Vous êtes référent AfroZMarket pour {nom_pays} : vous vérifiez les fiches de l'annuaire."),
+        &format!("Vous êtes référent AfroZmarket pour {nom_pays} : vous vérifiez les fiches de l'annuaire."),
         Some("/marche-africain/referent"),
     )
     .await;

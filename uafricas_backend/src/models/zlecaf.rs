@@ -1,4 +1,4 @@
-//! AfroZMarket : filières par pays et annuaire des acteurs de la ZLECAf
+//! AfroZmarket : filières par pays et annuaire des acteurs de la ZLECAf
 //! (migration 56).
 
 use chrono::{DateTime, Utc};
@@ -48,7 +48,7 @@ pub struct FilierePaysResponse {
     pub precision: Option<String>,
 }
 
-/// Une case de la carte : un pays d'Afrique et ce qu'AfroZMarket en sait.
+/// Une case de la carte : un pays d'Afrique et ce qu'AfroZmarket en sait.
 #[derive(Debug, Serialize, FromRow)]
 pub struct PaysCarteResponse {
     pub id: Uuid,

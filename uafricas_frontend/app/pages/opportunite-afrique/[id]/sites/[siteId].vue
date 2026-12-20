@@ -365,7 +365,8 @@ onMounted(() => window.addEventListener('keydown', onCle))
 onBeforeUnmount(() => window.removeEventListener('keydown', onCle))
 
 const filAriane = computed(() => [
-  { libelle: t('opportunite.detail.ariane_opportunites'), vers: '/opportunite-afrique' },
+  { libelle: 'Opafrica', vers: '/actions' },
+  { libelle: 'Afripulse', vers: '/opportunite-afrique' },
   { libelle: t('commun.general.territoire'), vers: `/opportunite-afrique/${ficheId}` },
   { libelle: site.value?.nom || t('opportunite.site.site') },
 ])

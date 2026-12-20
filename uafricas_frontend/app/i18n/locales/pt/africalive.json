@@ -1,0 +1,52 @@
+{
+  "volets": {
+    "aria": "Secções do Africalive",
+    "evenements": "Eventos",
+    "videos": "Vídeos",
+    "themes": "Temas e ideias"
+  },
+  "videos": {
+    "publier": "Publicar um vídeo",
+    "sous_titre": "Soluções concretas, filmadas por quem as aplica",
+    "nombre": "nenhum vídeo | {n} vídeo | {n} vídeos",
+    "rechercher": "Pesquisar um vídeo",
+    "vide": "Ainda não há vídeos.",
+    "vide_filtre": "Nenhum vídeo corresponde a estes critérios.",
+    "toutes": "Todos os vídeos",
+    "miennes": "Os meus vídeos",
+    "miennes_vide": "Ainda não enviou nenhum vídeo.",
+    "introuvable": "Este vídeo não existe ou já não está em linha.",
+    "voir_initiative": "Ver a iniciativa",
+    "supprimer": "Eliminar «{titre}»? O vídeo também desaparecerá do Africalive."
+  },
+  "etats": {
+    "en_cours": "Em preparação",
+    "en_attente": "A aguardar validação",
+    "publie": "Publicado",
+    "refuse": "Recusado"
+  },
+  "formulaire": {
+    "sous_titre": "De um a cinco minutos. A equipa vê-o antes da publicação.",
+    "titre": "Título do vídeo",
+    "fichier": "Do meu dispositivo",
+    "youtube": "Ligação do YouTube",
+    "choisir": "Escolher um vídeo",
+    "changer": "Mudar de vídeo",
+    "formats": "MP4, MOV ou WebM, 5 minutos e 300 MB no máximo",
+    "envoyer": "Enviar o vídeo",
+    "envoi": "Envio: {n} %",
+    "ne_pas_fermer": "Mantenha esta página aberta durante o envio.",
+    "succes": "Vídeo enviado. Será avisado assim que a equipa o tiver visto."
+  },
+  "erreurs": {
+    "poids": "Este vídeo ultrapassa 300 MB. Encurte-o ou filme em 720p.",
+    "duree": "Este vídeo ultrapassa 5 minutos.",
+    "video": "Adicione um vídeo ou uma ligação do YouTube.",
+    "theme": "Escolha um tema e, para «Outro», especifique-o.",
+    "envoi": "O envio falhou. Verifique a sua ligação e tente novamente."
+  },
+  "initiative": {
+    "succes": "Iniciativa publicada. O seu vídeo aparecerá assim que a equipa o tiver visto.",
+    "echec": "Iniciativa publicada, mas o vídeo não foi enviado: {erreur} Pode publicá-lo a partir do Africalive."
+  }
+}

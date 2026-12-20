@@ -292,7 +292,7 @@ onMounted(async () => {
     </template>
 
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Africarise', vers: '/codi-moi' }, { libelle: 'Codimoi' }]">
+      <AfricansFilAriane :segments="[{ libelle: 'Africarise', vers: '/africa-culture' }, { libelle: 'Codimoi' }]">
         <template #action>
           <AfricansBouton icone="fa-solid fa-plus" @click="ouvrirPublication">
             {{ t('codimoi.page.nouvelle_publication') }}

@@ -1,11 +1,12 @@
 {
   "liste": {
-    "meta_titre": "Africantives - Atụmatụ Afrịka - AfricanS",
+    "meta_titre": "Africans International - Atụmatụ Afrịka - AfricanS",
     "meta_description": "Chọpụta atụmatụ Afrịka na-agbanwe kọntinent ahụ. Ọrụ ugbo, teknụzụ, agụmakwụkwọ, ahụike na ndị ọzọ.",
     "sous_titre": "Welite atụmatụ na-egosipụta Afrịka, ndị sitere n'Afrịka ma ọ bụ ndị Afrịka bi na mba ofesi",
-    "aide": "Gịnị bụ Africantives?",
+    "aide": "Gịnị bụ Africans International?",
     "total": "enweghị atụmatụ | atụmatụ {n} | atụmatụ {n}",
-    "publier": "Bipụta atụmatụ",
+    "publier": "Bipụta atụmatụ m",
+    "promouvoir": "Kwalite atụmatụ m",
     "recherche_libelle": "Chọọ atụmatụ",
     "recherche_placeholder": "Aha, okwu isi…",
     "erreur_titre": "Njehie mbubata",
@@ -15,7 +16,6 @@
     "page_precedente": "Ibe gara aga",
     "page_suivante": "Ibe na-esote",
     "filtres": "Nhọcha",
-    "domaine": "Ngalaba",
     "tous_territoires": "Mpaghara niile",
     "trier_par": "Hazie site na",
     "tri_recent": "Nke kacha ọhụrụ",
@@ -24,11 +24,6 @@
     "panneau_publier": "Bipụta",
     "panneau_publier_texte": "Ị nwere atụmatụ na-egosipụta Afrịka, ndị sitere n'Afrịka ma ọ bụ ndị bi na mba ofesi? Mee ka a mara ya.",
     "erreur_publication": "Njehie mere mgbe a na-ebipụta ya."
-  },
-  "hero": {
-    "accroche": "Chọpụta atụmatụ Afrịka na-agbanwe kọntinent ahụ. Kesaa nke gị!",
-    "recherche_placeholder": "Chọọ atụmatụ…",
-    "initiatives": "Atụmatụ"
   },
   "carte": {
     "afrique": "Afrịka"
@@ -52,7 +47,7 @@
     "connexion_texte": "Banye ka ị kpọtụrụ onye na-ebu atụmatụ ahụ",
     "retour_liste": "Laghachi na ndepụta atụmatụ",
     "alerte_contact": "E zigala arịrịọ kọntaktị gị nye onye na-ebu atụmatụ ahụ!",
-    "meta_titre": "{titre} - Africantives - AfricanS"
+    "meta_titre": "{titre} - Africans International - AfricanS"
   },
   "presentation": {
     "sous_titre": "Inye atụmatụ na-akwalite Afrịka ike",
@@ -64,7 +59,7 @@
     "objectif": "Iwelite ntinye aka ụmụ amaala na otu dị iche iche, ịkwado ọrụ ngo na-ewepụta ọrụ na uru, na ịkwalite ịdị n'otu na imekọ ihe ọnụ n'etiti ndị Afrịka na ndị sitere n'Afrịka.",
     "compris": "Aghọtala m",
     "fonctionnalites": {
-      "publier_titre": "Bipụta atụmatụ",
+      "publier_titre": "Bipụta atụmatụ m",
       "publier_texte": "Gosi ọrụ ngo gị: nkọwa zuru ezu, ngalaba, mpaghara, njikọ na ozi kọntaktị, ya na foto mkpuchi.",
       "explorer_titre": "Nyochaa atụmatụ",
       "explorer_texte": "Gụọ ma họchaa atụmatụ site na ngalaba ọrụ na mpaghara, ma ọ bụ malite ọchịchọ.",
@@ -81,10 +76,9 @@
     }
   },
   "publier": {
-    "titre": "Bipụta atụmatụ",
+    "titre": "Bipụta atụmatụ m",
     "sous_titre": "Kesaa atụmatụ Afrịka gị na obodo",
     "etape_initiative": "Atụmatụ ahụ",
-    "etape_domaine": "Ngalaba, ebe & njikọ",
     "etape_contacts": "Kọntaktị & foto",
     "succes": "E bipụtala atụmatụ ahụ nke ọma!",
     "champ_titre": "Aha atụmatụ ahụ",
@@ -92,8 +86,6 @@
     "compteur_titre": "{n}/350 mkpụrụedemede (opekata mpe 5)",
     "champ_description_placeholder": "Kọwaa atụmatụ gị nke ọma: ebumnuche, mmetụta, ndị ọ ga-abara uru…",
     "compteur_description": "{n} mkpụrụedemede (opekata mpe 20)",
-    "champ_domaine": "Ngalaba ọrụ",
-    "domaine_optionnel": "Họrọ ngalaba (Ọ bụghị iwu)",
     "champ_domaine_autre": "Kọwaa ngalaba ahụ",
     "champ_domaine_autre_placeholder": "Ọmụmaatụ: Mmekọrịta mba Afrịka niile",
     "territoire_choisir": "Họrọ mpaghara",
@@ -129,28 +121,5 @@
     "introuvable": "Achọtaghị atụmatụ ahụ",
     "creation": "Njehie mere mgbe a na-emepụta atụmatụ ahụ",
     "reseau": "Njehie netwọk"
-  },
-  "domaines": {
-    "tous": "Ngalaba niile",
-    "agriculture": "Ọrụ ugbo",
-    "technologie": "Teknụzụ",
-    "education": "Agụmakwụkwọ",
-    "sante": "Ahụike",
-    "energie": "Ike ọkụ",
-    "environnement": "Gburugburu ebe obibi",
-    "finance": "Ego",
-    "culture": "Omenala",
-    "transport": "Njem",
-    "commerce": "Azụmahịa",
-    "diaspora": "Otu ndị bi na mba ofesi",
-    "transfert_argent": "Iziga ego",
-    "investissements": "Itinye ego n'Afrịka",
-    "reseautage": "Ijikọ ndị ọrụ",
-    "integration": "Ịbanye n'obodo nnabata",
-    "solidarite": "Otu ịdị n'otu na mmepe n'Afrịka",
-    "innovations": "Ihe ọhụrụ e mepụtara",
-    "entrepreneuriat": "Ịchụ nta ego",
-    "union": "Ịdị n'otu ndị Afrịka",
-    "autre": "Ọzọ"
   }
 }

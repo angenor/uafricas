@@ -22,7 +22,7 @@
     },
     "q6": {
       "question": "Ngingaba neqhaza kanjani ekubuseni?",
-      "reponse": "Isigaba esithi « Ukubusa » sikuvumela ukuthi ubambe iqhaza ngamathuluzi amaningana: i-FactCheck yokuqinisekisa ulwazi, i-IdeaForces yokuphakamisa imibono eyakhayo, ne-Goodhabits yokukhanyisa imikhuba emihle. Umnikelo ngamunye uhlolwa ngaphambi kokushicilelwa."
+      "reponse": "Isigaba esithi « Ukubusa » sikuvumela ukuthi ubambe iqhaza ngamathuluzi amaningana: i-FactCheck yokuqinisekisa ulwazi, i-IdeaForces yokuphakamisa imibono eyakhayo, ne-Goodways yokukhanyisa imikhuba emihle. Umnikelo ngamunye uhlolwa ngaphambi kokushicilelwa."
     },
     "q7": {
       "question": "Ingabe le nkundla ingeyamahhala?",
@@ -83,12 +83,17 @@
     "message_placeholder": "Chaza isicelo sakho...",
     "envoyer": "Thumela umlayezo",
     "coordonnees": "Imininingwane yethu yokuxhumana",
-    "telephone": "Ucingo",
-    "suivez_nous": "Silandele",
     "questions_frequentes": "Imibuzo evame ukubuzwa",
     "consulter_faq": "Bheka i-FAQ yethu ukuze uthole izimpendulo ngokushesha.",
     "voir_faq": "Bona i-FAQ",
     "titre_page": "Xhumana nathi - AfricanS",
-    "meta_description": "Xhumana nethimba le-AfricanS nganoma yimuphi umbuzo noma isiphakamiso sokusebenzisana."
+    "meta_description": "Xhumana nethimba le-AfricanS nganoma yimuphi umbuzo noma isiphakamiso sokusebenzisana.",
+    "envoi_en_cours": "Kuyathunyelwa…",
+    "succes_titre": "Umlayezo uthunyelwe",
+    "succes_texte": "Ithimba lizokuphendula ku-{email}.",
+    "nouveau_message": "Bhala omunye umlayezo",
+    "erreur_champs": "Hlola izinkambu: ikheli le-imeyili kumele libe yiqiniso futhi umlayezo ube nezinhlamvu okungenani ezingu-10.",
+    "erreur_limite": "Kuthunyelwe imilayezo eminingi kakhulu kulokhu kuxhumeka. Zama futhi ngemva kwehora.",
+    "erreur_envoi": "Umlayezo awuthunyelwanga. Zama futhi, noma usibhalele ku-{email}."
   }
 }

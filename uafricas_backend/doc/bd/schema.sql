@@ -300,6 +300,15 @@
 -- Fin de Badhabits : seules les bonnes pratiques (Goodhabits) se publient.
 \ir schemas/72_governance_goodhabits.sql
 
+-- Nouveaux noms du menu (AfroZmarket, Goodways, Afroculture…) dans les textes semés.
+\ir schemas/74_i18n_renommages_menu.sql
+
+-- Thèmes communs à Africalive et à Africans International.
+\ir schemas/75_themes_africalive.sql
+
+-- Vidéos courtes d'Africalive, seules ou rattachées à une initiative.
+\ir schemas/76_africalive_videos.sql
+
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- FIN DU SCHÉMA

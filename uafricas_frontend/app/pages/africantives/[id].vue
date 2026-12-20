@@ -6,9 +6,9 @@
         :sous-titre="initiative ? [nomTerritoire(initiative.pays), initiative.ville].filter(Boolean).join(' · ') : undefined"
         :image="initiative?.image_couverture_url ?? null"
       >
-        <template v-if="initiative?.domaine" #action>
+        <template v-if="libelleTheme" #action>
           <span class="rounded-lg bg-af-vert px-4 py-2 text-[14px]/[1.4] font-bold text-white">
-            {{ initiative.domaine }}
+            {{ libelleTheme }}
           </span>
         </template>
       </AfricansBandeauModule>
@@ -17,7 +17,8 @@
     <template #fil-ariane>
       <AfricansFilAriane
         :segments="[
-          { libelle: 'Africantives', vers: '/africantives' },
+          { libelle: 'Africanphonie', vers: '/initiatives' },
+          { libelle: 'Africans International', vers: '/africantives' },
           { libelle: initiative?.titre ?? t('africantives.detail.initiative') },
         ]"
       />
@@ -77,9 +78,9 @@
                 <font-awesome-icon :icon="['fas', 'calendar-days']" class="w-4 h-4 text-af-atone-2" />
                 <span>{{ t('africantives.detail.publie_le', { date: dateFormatee }) }}</span>
               </div>
-              <div v-if="initiative.domaine" class="flex items-center gap-1.5">
+              <div v-if="libelleTheme" class="flex items-center gap-1.5">
                 <font-awesome-icon :icon="['fas', 'layer-group']" class="w-4 h-4 text-af-atone-2" />
-                <span>{{ initiative.domaine }}</span>
+                <span>{{ libelleTheme }}</span>
               </div>
             </div>
 
@@ -99,6 +100,11 @@
                 class="w-full max-h-[500px] object-cover bg-af-fond"
               />
             </div>
+          </div>
+
+          <!-- Vidéos, publiées aussi sur Africalive -->
+          <div v-if="videos.length" class="flex flex-col gap-6 p-6 md:p-8 border-b border-af-bordure">
+            <AfricaliveLecteur v-for="v in videos" :key="v.id" :url="v.video_url!" :titre="v.titre" :poster="v.vignette_url" />
           </div>
 
           <!-- Description -->
@@ -284,6 +290,7 @@ import {
   type AfricantiveDetailAPI,
 } from '~/composables/useAfricantives'
 import { useUserStore } from '~/stores/user'
+import type { VideoAfricaliveAPI } from '~/composables/useVideosAfricalive'
 
 const { t } = useI18n()
 const { formaterDate } = useFormatLocale()
@@ -298,10 +305,19 @@ const initiative = ref<AfricantiveDetailAPI | null>(null)
 const contactEnvoye = ref(false)
 
 // Computed
+const { libelleInitiative } = useThemesAfricalive()
+const libelleTheme = computed(() => libelleInitiative(initiative.value?.theme, initiative.value?.domaine))
+
+const { lister: listerVideos } = useVideosAfricalive()
+const videos = ref<VideoAfricaliveAPI[]>([])
+onMounted(async () => {
+  videos.value = (await listerVideos({ africantive: route.params.id as string }).catch(() => null))?.data ?? []
+})
 const isAuthenticated = computed(() => userStore.isAuthenticated)
 
 const breadcrumbs = computed(() => [
-  { label: 'Africantives', to: '/africantives' },
+  { label: 'Africanphonie', to: '/initiatives' },
+  { label: 'Africans International', to: '/africantives' },
   { label: initiative.value?.titre || t('africantives.detail.detail'), to: undefined },
 ])
 

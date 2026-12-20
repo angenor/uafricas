@@ -390,6 +390,9 @@ SELECT cle, nombre, plus_ancien FROM (
    WHERE type = 'lien_externe' AND etat = 'en_attente_validation' AND deleted_at IS NULL
   UNION ALL SELECT 'mots_lexique', COUNT(*), MIN(created_at)
     FROM afrolang.mot_lexique WHERE etat = 'en_attente'
+  UNION ALL SELECT 'videos_africalive', COUNT(*), MIN(created_at)
+    FROM media_content.video_africalive
+   WHERE etat = 'en_attente' AND traitement = 'pret' AND deleted_at IS NULL
   UNION ALL SELECT 'candidatures', COUNT(*), MIN(created_at)
     FROM exchange.candidature WHERE statut::text IN ('soumise', 'en_revue')
   UNION ALL SELECT 'factcheck_signales', COUNT(*), MIN(updated_at)
@@ -415,6 +418,7 @@ fn permissions_de_la_file(cle: &str) -> &'static [(&'static str, &'static str)] 
         "episodes" | "propositions_medias" | "medias_signales" => &[("media", "voir")],
         "propositions_afrolang" => &[("afrolang", "voir")],
         "liens_afrolang" | "mots_lexique" => &[("afrolang_publication", "moderer"), ("afrolang", "modifier")],
+        "videos_africalive" => &[("evenement", "modifier")],
         "candidatures" => &[("programme", "voir")],
         "factcheck_signales" => &[("gouvernance", "voir")],
         "signalements_retrouve_amis" => &[("retrouve_amis", "voir")],

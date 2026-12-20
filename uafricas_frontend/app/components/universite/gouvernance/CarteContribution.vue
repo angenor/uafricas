@@ -4,7 +4,7 @@ import type { ContributionCitoyenne } from '~/types/gouvernance'
 /**
  * Enveloppe commune aux contributions des trois espaces Novagouv.
  *
- * Factcheck, Ideaforces et Goodhabits affichaient la même carte recopiée
+ * Factcheck, Ideaforces et Goodways affichaient la même carte recopiée
  * trois fois : même image, même en-tête, mêmes métadonnées, même pied de
  * partage : à trois palettes près (bleu, orange, rouge). Ce qui leur est
  * propre passe par le slot `corps` ; les actions propres, par `pied`.

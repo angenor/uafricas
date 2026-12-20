@@ -1,22 +1,5 @@
 {
   "applis": {
-    "items": {
-      "codimoi": "Pàṣípààrọ̀ àṣà",
-      "afrolang": "Àwọn èdè Áfíríkà",
-      "africalive": "Àwọn ìṣẹ̀lẹ̀ ní tààrà",
-      "africa_culture": "Àṣà Áfíríkà",
-      "afromarket": "Ọjà Áfíríkà",
-      "afripulse": "Àwọn àǹfààní",
-      "sabbafrica": "Pàṣípààrọ̀ ìsinmi iṣẹ́",
-      "librafrica": "Ilé ìkàwé orí ayélujára",
-      "mindshiftlab": "Ìdánilẹ́kọ̀ọ́ àti ìmọ̀",
-      "novagouv": "Ìṣàkóso",
-      "africamood": "Àwọn ilé iṣẹ́ ìròyìn Áfíríkà",
-      "africantives": "Àwọn ìmọ̀tuntun Áfíríkà",
-      "africonnect": "Ẹ wá àwọn ẹbí yín rí",
-      "rootstree": "Igi ìdílé",
-      "diapertise": "Nẹ́tíwọ̀ọ̀kì àwọn amòye"
-    },
     "surtitre": "Àyíká oní-nọ́ńbà",
     "titre": "Àwọn ohun èlò wa",
     "intro": "Ẹ ṣàwárí àyíká àwọn ohun èlò wa láti so Áfíríkà pọ̀, láti mú un gòkè àti láti gbé e ga."
@@ -175,5 +158,9 @@
     "tous_territoires": "Gbogbo agbègbè",
     "membres": "Àwọn ọmọ ẹgbẹ́ láti mọ̀",
     "expertise_validee": "Ìmọ̀ amòye tí a fọwọ́sí"
+  },
+  "a_propos": {
+    "titre": "Nípa AfricanS",
+    "partenaires_vide": "Ṣé àjọ yín ń ṣàtìlẹ́yìn fún Áfíríkà àti àwọn ọmọ rẹ̀ ní òkèèrè? Ẹ dábàá àjọṣepọ̀: ẹgbẹ́ wa yóò dá yín lóhùn."
   }
 }

@@ -28,6 +28,7 @@ pub mod jeu_visite;
 pub mod jeu_conte;
 pub mod jeu_conte_relecture;
 pub mod video;
+pub mod videos_africalive;
 pub mod jeu_bataille;
 pub mod jeu_concours;
 pub mod jeu_fil;

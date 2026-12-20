@@ -49,14 +49,14 @@ const STYLES: Record<TypeContribution, {
     path: '/universite/gouvernance/ideaforces',
   },
   goodhabits: {
-    label: 'Goodhabits',
+    label: 'Goodways',
     icon: ['fas', 'thumbs-up'],
     bande: 'from-af-vert to-af-vert',
     badge: 'bg-af-vert/10 text-af-vert',
     iconeBg: 'bg-af-vert/10 text-af-vert',
     titreHover: 'group-hover:text-af-vert',
     bordureHover: 'hover:border-af-vert/40',
-    path: '/universite/gouvernance/goodhabits',
+    path: '/universite/gouvernance/goodways',
   },
 }
 

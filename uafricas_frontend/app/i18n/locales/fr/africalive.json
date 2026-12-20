@@ -1,0 +1,52 @@
+{
+  "volets": {
+    "aria": "Rubriques d’Africalive",
+    "evenements": "Événements",
+    "videos": "Vidéos",
+    "themes": "Thèmes et idées"
+  },
+  "videos": {
+    "publier": "Publier une vidéo",
+    "sous_titre": "Des solutions concrètes, filmées par ceux qui les appliquent",
+    "nombre": "aucune vidéo | {n} vidéo | {n} vidéos",
+    "rechercher": "Rechercher une vidéo",
+    "vide": "Aucune vidéo pour le moment.",
+    "vide_filtre": "Aucune vidéo ne correspond à ces critères.",
+    "toutes": "Toutes les vidéos",
+    "miennes": "Mes vidéos",
+    "miennes_vide": "Vous n’avez pas encore envoyé de vidéo.",
+    "introuvable": "Cette vidéo n’existe pas ou n’est plus en ligne.",
+    "voir_initiative": "Voir l’initiative",
+    "supprimer": "Supprimer « {titre} » ? La vidéo disparaîtra aussi d’Africalive."
+  },
+  "etats": {
+    "en_cours": "En préparation",
+    "en_attente": "En attente de validation",
+    "publie": "Publiée",
+    "refuse": "Refusée"
+  },
+  "formulaire": {
+    "sous_titre": "D’une à cinq minutes. L’équipe la regarde avant publication.",
+    "titre": "Titre de la vidéo",
+    "fichier": "Depuis mon appareil",
+    "youtube": "Lien YouTube",
+    "choisir": "Choisir une vidéo",
+    "changer": "Changer de vidéo",
+    "formats": "MP4, MOV ou WebM, 5 minutes et 300 Mo au plus",
+    "envoyer": "Envoyer la vidéo",
+    "envoi": "Envoi : {n} %",
+    "ne_pas_fermer": "Gardez cette page ouverte pendant l’envoi.",
+    "succes": "Vidéo envoyée. Vous serez prévenu dès que l’équipe l’aura regardée."
+  },
+  "erreurs": {
+    "poids": "Cette vidéo dépasse 300 Mo. Raccourcissez-la ou filmez en 720p.",
+    "duree": "Cette vidéo dépasse 5 minutes.",
+    "video": "Ajoutez une vidéo ou un lien YouTube.",
+    "theme": "Choisissez un thème et, pour « Autre », précisez-le.",
+    "envoi": "L’envoi a échoué. Vérifiez votre connexion et réessayez."
+  },
+  "initiative": {
+    "succes": "Initiative publiée. Sa vidéo paraîtra dès que l’équipe l’aura regardée.",
+    "echec": "Initiative publiée, mais sa vidéo n’a pas été envoyée : {erreur} Vous pouvez la publier depuis Africalive."
+  }
+}

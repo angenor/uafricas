@@ -135,7 +135,7 @@ const executerVedetteGlobale = async () => {
   try {
     await definirVedetteGlobale(cibleVedette.value.id)
     cibleVedette.value = null
-    successMsg.value = 'Cet épisode est désormais la vedette générale de la page Télé'
+    successMsg.value = 'Cet épisode est désormais la vedette générale de la page Africans Télé'
     setTimeout(() => { successMsg.value = null }, 4000)
     await chargerEpisodes(id)
   }
@@ -355,7 +355,7 @@ onMounted(async () => {
         <div class="card-body">
           <h3 class="text-lg font-semibold flex items-center gap-2">
             <font-awesome-icon icon="star" class="text-warning" />
-            Vedette générale de la page Télé
+            Vedette générale de la page Africans Télé
           </h3>
           <p class="text-sm text-base-content/70">
             Un seul <strong>épisode</strong>, toutes chaînes confondues, occupe la mise en avant en tête de
@@ -406,7 +406,7 @@ onMounted(async () => {
             <font-awesome-icon icon="star" class="text-warning" /> Désigner la vedette générale
           </h3>
           <p class="text-sm text-base-content/80">
-            « {{ cibleVedette.titre }} » deviendra l'unique épisode mis en avant en tête de la page Télé.
+            « {{ cibleVedette.titre }} » deviendra l'unique épisode mis en avant en tête de la page Africans Télé.
           </p>
           <div class="alert alert-warning mt-4">
             <font-awesome-icon icon="triangle-exclamation" />

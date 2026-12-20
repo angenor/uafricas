@@ -13,6 +13,7 @@
     "fermer": "uddu",
     "capitale": "Saare laamu :",
     "categories": {
+      "applications": "Aplikaasiiji",
       "evenements": "Kewuuji",
       "marche": "Luumo Afirik",
       "bibliotheque": "Suudu defte",
@@ -24,7 +25,7 @@
       "formations": "Ekkitinoji",
       "sabbatiques": "Lonndiral Sabbatik",
       "opportunites": "Fursaaji Afirik",
-      "africantives": "Africantives",
+      "africantives": "Africans International",
       "proverbes": "Tindi e konguɗi",
       "membres": "Tergal",
       "factcheck": "FactCheck",
@@ -66,131 +67,7 @@
   },
   "nav": {
     "fil": "Kabaruuji",
-    "activites": "Golle",
-    "communaute": "Renndo",
-    "application": "Aplikasiyoŋ African",
-    "aria_principale": "Njillu mawngu",
-    "route_non_rattachee": "Laawol ngol jokkondiraaka tawo",
-    "replier": "Taggu aplikasiyoŋuuji {univers}",
-    "deplier": "Yaajnu aplikasiyoŋuuji {univers}"
-  },
-  "univers": {
-    "africarise": {
-      "label": "Africarise",
-      "subtitle": "Pinal & innde",
-      "description": "Ndaaree, mawninee ngalu pinal e innde Afirik",
-      "apps": {
-        "afrolang": {
-          "label": "Afrolang",
-          "description": "Kisnen ɗemɗe amen"
-        },
-        "codimoi": {
-          "label": "Codimoi",
-          "description": "Reenen pinal amen ɓurɗo moƴƴude"
-        },
-        "afripulse": {
-          "label": "Afripulse",
-          "description": "Ɓamtoɗen Afirik amen"
-        },
-        "africaculture": {
-          "label": "Africa-culture",
-          "description": "Ngalton ɗoo e nokkuuji goɗɗi e pinal amen keewngal"
-        }
-      }
-    },
-    "opafrica": {
-      "label": "Opafrica",
-      "subtitle": "Fursaaji",
-      "description": "Nanngude fursaaji e golloraade goonga ngam ɓamtaare kontinan",
-      "apps": {
-        "rootstree": {
-          "label": "Rootstree",
-          "description": "Winndude lekki asko mum"
-        },
-        "africonnect": {
-          "label": "Africonnect",
-          "description": "Tawude neɗɗo mo yiyataa kadi"
-        },
-        "diapertise": {
-          "label": "Diapertise",
-          "description": "Heɓde ganndal ɓurngal toowde"
-        },
-        "sabbafrica": {
-          "label": "Sabbafrica",
-          "description": "Rokkude ganndal mum e ballal meere"
-        },
-        "afromarket": {
-          "label": "AfroZMarket",
-          "description": "Luumo Afirik fof"
-        }
-      }
-    },
-    "novagouv": {
-      "label": "Novagouv",
-      "subtitle": "Laamu",
-      "description": "Ɓamtude laamu laaɓɗo e jogiiɗo hoore mum e Afirik",
-      "apps": {
-        "factcheck": {
-          "label": "Factcheck",
-          "description": "Tabbintinde miijooji waasɗi goonga baɗte Afirik"
-        },
-        "ideaforces": {
-          "label": "Ideaforces",
-          "description": "Senndude miijooji e laabi baɗte caɗeele ɓamtaare"
-        },
-        "goodhabits": {
-          "label": "Goodhabits",
-          "description": "Teddin ko ɓuri moƴƴude"
-        }
-      }
-    },
-    "mindshiftlab": {
-      "label": "Mindshiftlab",
-      "subtitle": "Ekkitinol & anndal",
-      "description": "Ekkitaade e ɓeydude ganndal keso ngam kontinan",
-      "apps": {
-        "africalive": {
-          "label": "Africalive",
-          "description": "Waɗde kewu teddinoowo Afirik e ɓamtaare mayre"
-        },
-        "humantech": {
-          "label": "Humantech",
-          "description": "Haalde e suudu defte neɗɗo"
-        },
-        "librafrica": {
-          "label": "Librafrica",
-          "description": "Yamirde Afirikaaɓe e lekkolaaji jangude defte mon"
-        },
-        "muniversa": {
-          "label": "Muniversa",
-          "description": "Mindshift University of Africa, ekkitinde e caɗeele ɓurɗe himmude"
-        }
-      }
-    },
-    "africantives": {
-      "label": "Africantives",
-      "subtitle": "Golle & porojeeji",
-      "description": "Teddinde golle e porojeeji ɓamtooji kontinan"
-    },
-    "africamood": {
-      "label": "Africamood",
-      "subtitle": "Medyaaji",
-      "description": "Jokkude kabaruuji medyaaji e pinal kontinan Afirik",
-      "apps": {
-        "vidafrica": {
-          "label": "Vidafrica",
-          "description": "Gimi mon e widewooji baɗte Afirik ina ɓadii mon"
-        },
-        "tele": {
-          "label": "Telee",
-          "description": "Telee e golle ngootaagu e ɓamtaare Afirik"
-        },
-        "radio": {
-          "label": "Rajo",
-          "description": "Rajo e golle ngootaagu e ɓamtaare Afirik"
-        }
-      }
-    }
+    "aria_principale": "Njillu mawngu"
   },
   "carte_evenement": {
     "type": "Fannu : {type}"
@@ -285,8 +162,8 @@
     "rechercher": "Yiylo e AfricanS",
     "rechercher_placeholder": "Yiylo e AfricanS…",
     "mon_compte": "Konte am",
-    "decouvrir": "Ndaar AfricanS",
-    "administration": "Toppitagol lowre"
+    "administration": "Toppitagol lowre",
+    "decouvrir": "Ndaar AfricanS"
   },
   "lateral": {
     "attout": {
@@ -306,11 +183,11 @@
           "description": "Kewuuji e kawrite jonta"
         },
         "centres": {
-          "label": "Africa-culture",
+          "label": "Afroculture",
           "description": "Lonndiral pinal Afirik-diaspora"
         },
         "marche_africain": {
-          "label": "AfroZMarket",
+          "label": "AfroZmarket",
           "description": "Luumo Afirik fof"
         },
         "experts": {
@@ -342,7 +219,7 @@
           "description": "Medyaaji e kabaruuji kontinan"
         },
         "africantives": {
-          "label": "Africantives",
+          "label": "Africans International",
           "description": "Kesɗitinaaji e startup Afirik"
         },
         "retrouve_amis": {
@@ -438,17 +315,17 @@
     "mon_espace": "Nokku am",
     "gouvernance": "Laamu",
     "factcheck": "FactCheck",
-    "goodhabits": "Goodhabits",
+    "goodhabits": "Goodways",
     "ideaforces": "IdeaForces",
     "bibliotheques": "Cuuɗi defte",
     "actions": "Golle",
     "medias": "Medyaaji",
-    "radios": "Rajooji",
-    "radio": "Rajo",
+    "radios": "Africans Radio",
+    "radio": "Africans Radio",
     "africans": "Africans",
     "nationales": "Leydi",
-    "tele": "Telee",
-    "africa_culture": "AfricaCulture",
+    "tele": "Africans Télé",
+    "africa_culture": "Afroculture",
     "echanges_sabbatiques": "Lonndiral Sabbatik",
     "opportunite_afrique": "Fursaaji e Afirik",
     "africain_afro_americain": "Afrocult",

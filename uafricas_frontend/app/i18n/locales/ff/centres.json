@@ -1,8 +1,8 @@
 {
   "liste": {
-    "titre_page": "Africa-culture : cuuɗi pinal Afirkankooje e ɓiɓɓe Afirik · AfricanS",
+    "titre_page": "Afroculture : cuuɗi pinal Afirkankooje e ɓiɓɓe Afirik · AfricanS",
     "meta_description": "Anndee cuuɗi pinal Afirkankooje e ɓiɓɓe Afirik e nder aduna fof. Kewuuji, porogaramuuji e golle pinal.",
-    "aide": "Ko woni Africa-culture ?",
+    "aide": "Ko woni Afroculture ?",
     "intro": "Cuuɗi pinal Afirkankooje e ɓiɓɓe Afirik (CCAD) ina teddina ngonkaaji e golle moƴƴe ɗe leñol iwngol Afirik maa ɓiɓɓe mum kawti. Ɗe ina njaɓɓoo holliiji, fijirde e hawrannde hakkunde pinaaɗe, e nder Afirik e caggal mum.",
     "erreur_chargement": "Loowgol cuuɗi pinal waawaaki",
     "aucune_correspondance": "Alaa suudu pinal fotondiri e ko njiylotoɗon",
@@ -101,8 +101,8 @@
   "detail": {
     "equipe": "Jawdi golle",
     "a_venir": "{compte} kewu garowo | {compte} kewuuji garooji",
-    "titre_page": "{nom} : Africa-culture · AfricanS",
-    "titre_page_defaut": "Suudu pinal : Africa-culture · AfricanS",
+    "titre_page": "{nom} : Afroculture · AfricanS",
+    "titre_page_defaut": "Suudu pinal : Afroculture · AfricanS",
     "meta_description": "{nom} : alaa kewu feewnaaɗo. | {nom} : {n} kewu feewnaaɗo. | {nom} : {n} kewuuji feewnaaɗi.",
     "meta_description_defaut": "Suudu pinal Afirkankoore e ɓiɓɓe Afirik",
     "centre_culturel": "Suudu pinal",

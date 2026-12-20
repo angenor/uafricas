@@ -1,8 +1,8 @@
 {
   "liste": {
-    "titre_page": "Africa-culture: የአፍሪካ እና የአፍሪካ ዝርያዎች የባህል ማዕከላት · AfricanS",
+    "titre_page": "Afroculture: የአፍሪካ እና የአፍሪካ ዝርያዎች የባህል ማዕከላት · AfricanS",
     "meta_description": "በዓለም ዙሪያ ያሉ የአፍሪካ እና የአፍሪካ ዝርያዎች የባህል ማዕከላትን ያግኙ። ዝግጅቶች፣ መርሃ ግብሮች እና የባህል እንቅስቃሴዎች።",
-    "aide": "Africa-culture ምንድን ነው?",
+    "aide": "Afroculture ምንድን ነው?",
     "intro": "የአፍሪካ እና የአፍሪካ ዝርያዎች የባህል ማዕከላት (CCAD) ከአፍሪካ ለመጡ ወይም ከአፍሪካ ለሚወለዱ ሕዝቦች የጋራ የሆኑ እሴቶችንና መልካም ተሞክሮዎችን ያጎላሉ። በአፍሪካም ሆነ ከአፍሪካ ውጭ ኤግዚቢሽኖችን፣ ትርዒቶችን እና የባህል ተሻጋሪ ስብሰባዎችን ያስተናግዳሉ።",
     "erreur_chargement": "የባህል ማዕከላትን መጫን አልተቻለም",
     "aucune_correspondance": "ከፍለጋዎ ጋር የሚዛመድ ማዕከል የለም",
@@ -101,8 +101,8 @@
   "detail": {
     "equipe": "ቡድን",
     "a_venir": "{compte} መጪ ዝግጅት | {compte} መጪ ዝግጅቶች",
-    "titre_page": "{nom}: Africa-culture · AfricanS",
-    "titre_page_defaut": "የባህል ማዕከል: Africa-culture · AfricanS",
+    "titre_page": "{nom}: Afroculture · AfricanS",
+    "titre_page_defaut": "የባህል ማዕከል: Afroculture · AfricanS",
     "meta_description": "{nom}: ምንም የታቀደ ዝግጅት የለም። | {nom}: {n} የታቀደ ዝግጅት። | {nom}: {n} የታቀዱ ዝግጅቶች።",
     "meta_description_defaut": "የአፍሪካ እና የአፍሪካ ዝርያዎች የባህል ማዕከል",
     "centre_culturel": "የባህል ማዕከል",

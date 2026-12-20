@@ -11,6 +11,10 @@
 // Référencement commun à toutes les pages. Une page qui pose sa propre URL canonique
 // ou son propre og:url la remplace (même clé, la page passe après).
 const route = useRoute()
+
+// Applications visitées, montrées dans le bloc « Explorer » du menu.
+suivreVisitesExplorer()
+
 const site = String(useRuntimeConfig().public.siteUrl).replace(/\/$/, '')
 // Sans la requête : `?page=2` ou `?filtre=…` ne doivent pas créer des doublons.
 const urlCanonique = computed(() => `${site}${route.path === '/' ? '/' : route.path.replace(/\/$/, '')}`)

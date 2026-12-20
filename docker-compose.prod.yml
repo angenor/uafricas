@@ -57,6 +57,8 @@ services:
       SMTP_PASSWORD: ${SMTP_PASSWORD}
       SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL:-contact@africans-world.org}
       SMTP_FROM_NAME: ${SMTP_FROM_NAME:-UAfricas}
+      # Boîte qui reçoit les messages du formulaire de contact.
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-uafricas@gmail.com}
       EMAIL_VERIFICATION_EXPIRATION_HOURS: ${EMAIL_VERIFICATION_EXPIRATION_HOURS:-24}
       # Coffre familial (migration 59) : fichiers chiffrés dans un volume que
       # Nginx ne monte PAS (à la différence de uploads_data, servi à tous).
@@ -93,6 +95,9 @@ services:
       # pas ete portes sur un helper commun, c'est la variable ci-dessus qui fait
       # foi, et celle-ci reste sans effet general.
       NUXT_SSR_API_BASE_URL: "http://uafricas_backend:8080"
+      # Fiches de l'application mobile ; vides : le menu annonce « Bientôt ».
+      NUXT_PUBLIC_APP_STORE_URL: ${NUXT_PUBLIC_APP_STORE_URL:-}
+      NUXT_PUBLIC_PLAY_STORE_URL: ${NUXT_PUBLIC_PLAY_STORE_URL:-}
       # ICE servers pour les appels P2P (PeerJS/WebRTC) : STUN public + TURN auto-heberge
       # (coturn ci-dessous). Le TURN est INDISPENSABLE en prod pour les pairs derriere
       # un NAT symetrique (sinon video distante noire). Lu au runtime par Nuxt SSR.

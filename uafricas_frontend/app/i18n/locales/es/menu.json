@@ -1,0 +1,166 @@
+{
+  "nav": {
+    "agir": "Actuar",
+    "jouer": "Jugar",
+    "reseauter": "Conectar",
+    "telecharger": "Descargar la aplicación",
+    "bientot": "Pronto",
+    "deplier_agir": "Mostrar las categorías",
+    "replier_agir": "Ocultar las categorías",
+    "ranger": "Plegar",
+    "ranger_aria": "Plegar la columna del menú",
+    "rouvrir_aria": "Volver a abrir la columna del menú",
+    "fermer_panneau": "Cerrar",
+    "autres_applications": "Otras aplicaciones: {categorie}"
+  },
+  "explorer": {
+    "titre": "Explorar",
+    "tout_fermer": "Cerrar todo",
+    "fermer": "Quitar {application} de Explorar"
+  },
+  "panneau": {
+    "voir_tout": "Ver todo: {categorie}"
+  },
+  "categories": {
+    "heritage": {
+      "label": "Herencia viva",
+      "titre": "Herencia viva",
+      "description": "Lenguas, recuerdos, familias y patrimonio cultural de África"
+    },
+    "opportunites": {
+      "label": "Oportunidades",
+      "titre": "Oportunidades",
+      "description": "Turismo, mercado, voluntariado y experiencia al servicio del continente"
+    },
+    "gouvernance": {
+      "label": "Gobernanza",
+      "titre": "Gobernanza",
+      "description": "Información verificada, ideas ciudadanas y buenas prácticas"
+    },
+    "savoirs": {
+      "label": "Saberes",
+      "titre": "Saberes",
+      "description": "Eventos, bibliotecas y universidad"
+    },
+    "initiatives": {
+      "label": "Iniciativas afro",
+      "titre": "Iniciativas africanas y afrodescendientes",
+      "description": "Innovaciones, emprendimiento y proyectos emblemáticos"
+    },
+    "medias": {
+      "label": "Medios",
+      "titre": "Medios",
+      "description": "Vídeos, televisión y radio"
+    }
+  },
+  "apps": {
+    "afrolang": {
+      "label": "Afrolang",
+      "description": "Salvaguardia de las lenguas locales"
+    },
+    "codimoi": {
+      "label": "Codimoi",
+      "description": "Transcripción y preservación de recuerdos y valores"
+    },
+    "rootstree": {
+      "label": "Rootstree",
+      "description": "Creación segura de árboles genealógicos"
+    },
+    "africonnect": {
+      "label": "Africonnect",
+      "description": "Reencuentros entre personas"
+    },
+    "afroculture": {
+      "label": "Afroculture",
+      "description": "Promoción del patrimonio cultural africano transnacional"
+    },
+    "afripulse": {
+      "label": "Afripulse",
+      "description": "Desarrollo del turismo"
+    },
+    "afrozmarket": {
+      "label": "AfroZmarket",
+      "description": "Mercado digital para acelerar la ZLECAF"
+    },
+    "sabbafrica": {
+      "label": "Sabbafrica",
+      "description": "Voluntariado sabático"
+    },
+    "diapertise": {
+      "label": "Diapertise",
+      "description": "Banco de expertos de la diáspora y afrodescendientes"
+    },
+    "factcheck": {
+      "label": "Factcheck",
+      "description": "Lucha contra la desinformación sobre África"
+    },
+    "ideaforces": {
+      "label": "Ideaforces",
+      "description": "Ideas ciudadanas para el desarrollo"
+    },
+    "goodways": {
+      "label": "Goodways",
+      "description": "Fomento de las buenas prácticas en todos los sectores"
+    },
+    "africalive": {
+      "label": "Africalive",
+      "description": "Eventos en directo para la integración y el emprendimiento en África"
+    },
+    "humantech": {
+      "label": "Humantech",
+      "description": "Bibliotecas vivas sobre temas de interés para la integración africana"
+    },
+    "librafrica": {
+      "label": "Librafrica",
+      "description": "Obras accesibles al servicio de la investigación y el desarrollo"
+    },
+    "muniversa": {
+      "label": "Muniversa",
+      "description": "Universidad centrada en las necesidades de desarrollo urgentes y emergentes"
+    },
+    "africans_international": {
+      "label": "Africans International",
+      "description": "Innovaciones y emprendimiento"
+    },
+    "dix_projets": {
+      "label": "10 proyectos Africans World",
+      "description": "10 proyectos emblemáticos apoyados por Africans World"
+    },
+    "vidafrica": {
+      "label": "Vidafrica",
+      "description": "Vídeos y músicas locales subtitulados en las lenguas internacionales"
+    },
+    "tele": {
+      "label": "Africans Tele",
+      "description": "Imágenes para la integración africana y el desarrollo"
+    },
+    "radio": {
+      "label": "Africans Radio",
+      "description": "Voces para la integración africana y el desarrollo"
+    }
+  },
+  "agir": {
+    "titre": "Actuar",
+    "slogan": "África, una Nación para el desarrollo sostenible",
+    "meta_description": "Las veintiuna aplicaciones de AfricanS, ordenadas en seis categorías.",
+    "voir_tout": "Ver todo"
+  },
+  "categorie": {
+    "applications": "Aplicaciones",
+    "voir_aussi": "Ver también"
+  },
+  "projets": {
+    "servi_par": "Aplicaciones que contribuyen",
+    "a_definir": "Aplicación próximamente",
+    "p1": "Libre circulación y ZLECAF",
+    "p2": "Observatorio de la integración",
+    "p3": "Mercado digital ZLECAF",
+    "p4": "Contribución de las diásporas",
+    "p5": "Lucha contra la desinformación",
+    "p6": "Memorias de las familias",
+    "p7": "Herencia precolonial y moderna",
+    "p8": "Polo turístico africano",
+    "p9": "Valores y buenas prácticas",
+    "p10": "Lenguas locales de África"
+  }
+}

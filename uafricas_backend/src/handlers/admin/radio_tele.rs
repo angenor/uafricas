@@ -1777,7 +1777,7 @@ pub async fn definir_vedette_globale(
     }
     if ctx.etat != "publie" {
         return Err(ApiErreur::Conflit(
-            "Seul un épisode publié peut devenir la vedette de la page Télé".into(),
+            "Seul un épisode publié peut devenir la vedette de la page Africans Télé".into(),
         ));
     }
 

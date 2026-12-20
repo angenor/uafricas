@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * AfroZMarket : les filières de chaque pays (10 au plus, ordonnées). Le seed
+ * AfroZmarket : les filières de chaque pays (10 au plus, ordonnées). Le seed
  * 022 en pose un premier jeu d'après les principales exportations ; on le
  * corrige ici pays par pays. Enregistrer remplace la liste du pays.
  */
@@ -8,7 +8,7 @@ import { FAMILLES_FILIERE, messageErreurZlecaf, type FiliereAPI } from '~/compos
 import type { PaysFilieresAdmin } from '~/composables/useAdminZlecaf'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
-useHead({ title: 'Filières AfroZMarket, Admin' })
+useHead({ title: 'Filières AfroZmarket, Admin' })
 
 const { listerPays, listerFilieres, filieresDuPays, remplacerFilieres, creerFiliere } = useAdminZlecaf()
 
@@ -93,7 +93,7 @@ const ajouterAuReferentiel = async () => {
 
 <template>
   <div>
-    <AdminPageHeader titre="Filières AfroZMarket" sous-titre="Les 5 à 10 filières de chaque pays, par ordre d'importance" />
+    <AdminPageHeader titre="Filières AfroZmarket" sous-titre="Les 5 à 10 filières de chaque pays, par ordre d'importance" />
 
     <div v-if="succes" class="alert alert-success mb-4">
       <font-awesome-icon icon="circle-check" /><span>{{ succes }}</span>

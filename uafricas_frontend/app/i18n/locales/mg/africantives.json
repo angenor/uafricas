@@ -1,11 +1,12 @@
 {
   "liste": {
-    "meta_titre": "Africantives - Hetsika afrikana - AfricanS",
+    "meta_titre": "Africans International - Hetsika afrikana - AfricanS",
     "meta_description": "Fantaro ireo hetsika afrikana manova ny kaontinanta. Fambolena, teknolojia, fanabeazana, fahasalamana sy ny maro hafa.",
     "sous_titre": "Hanome lanja hetsika mampisongadina an'i Afrika, ny taranaka afrikana na ny diaspora afrikana",
-    "aide": "Inona no atao hoe Africantives?",
+    "aide": "Inona no atao hoe Africans International?",
     "total": "Tsy misy hetsika | {n} hetsika | {n} hetsika",
-    "publier": "Hamoaka hetsika",
+    "publier": "Hamoaka ny hetsiko",
+    "promouvoir": "Hampahafantatra ny hetsiko",
     "recherche_libelle": "Hikaroka hetsika",
     "recherche_placeholder": "Lohateny, teny fototra…",
     "erreur_titre": "Hadisoana teo am-pakana",
@@ -15,7 +16,6 @@
     "page_precedente": "Pejy teo aloha",
     "page_suivante": "Pejy manaraka",
     "filtres": "Sivana",
-    "domaine": "Sehatra",
     "tous_territoires": "Ny faritra rehetra",
     "trier_par": "Handahatra araka ny",
     "tri_recent": "Vaovao indrindra",
@@ -24,11 +24,6 @@
     "panneau_publier": "Hamoaka",
     "panneau_publier_texte": "Mitondra hetsika mampisongadina an'i Afrika, ny taranaka afrikana na ny diaspora ve ianao? Ampahafantaro izany.",
     "erreur_publication": "Nisy hadisoana nitranga nandritra ny famoahana."
-  },
-  "hero": {
-    "accroche": "Fantaro ireo hetsika afrikana manova ny kaontinanta. Zarao ny anao!",
-    "recherche_placeholder": "Hikaroka hetsika…",
-    "initiatives": "Hetsika"
   },
   "carte": {
     "afrique": "Afrika"
@@ -52,7 +47,7 @@
     "connexion_texte": "Midira mba hifandraisana amin'ny mpitondra ny hetsika",
     "retour_liste": "Hiverina amin'ny lisitry ny hetsika",
     "alerte_contact": "Lasa any amin'ny mpitondra ny hetsika ny fangatahanao fifandraisana!",
-    "meta_titre": "{titre} - Africantives - AfricanS"
+    "meta_titre": "{titre} - Africans International - AfricanS"
   },
   "presentation": {
     "sous_titre": "Hanome hery ireo hetsika mampandroso an'i Afrika",
@@ -64,7 +59,7 @@
     "objectif": "Hanome lanja ny fandraisana anjaran'ny olom-pirenena sy ny fikambanana, hanohana ireo tetikasa mamorona asa sy lanja fanampiny, ary hanamafy ny fifanampiana sy ny fiaraha-miasa eo amin'ireo vahoaka afrikana sy taranaka afrikana.",
     "compris": "Azoko",
     "fonctionnalites": {
-      "publier_titre": "Hamoaka hetsika",
+      "publier_titre": "Hamoaka ny hetsiko",
       "publier_texte": "Ampahafantaro ny tetikasanao: famaritana amin'ny antsipiriany, sehatra, faritra, rohy ary fifandraisana, miaraka amin'ny sary fonony.",
       "explorer_titre": "Hijery ireo hetsika",
       "explorer_texte": "Jereo sy sivano araka ny sehatra sy ny faritra ireo hetsika, na manaova fikarohana.",
@@ -81,10 +76,9 @@
     }
   },
   "publier": {
-    "titre": "Hamoaka hetsika",
+    "titre": "Hamoaka ny hetsiko",
     "sous_titre": "Zarao amin'ny vondrom-piarahamonina ny hetsika afrikanao",
     "etape_initiative": "Ny hetsika",
-    "etape_domaine": "Sehatra, toerana ary rohy",
     "etape_contacts": "Fifandraisana sy sary",
     "succes": "Navoaka soa aman-tsara ny hetsika!",
     "champ_titre": "Lohatenin'ny hetsika",
@@ -92,8 +86,6 @@
     "compteur_titre": "{n}/350 litera (5 farafahakeliny)",
     "champ_description_placeholder": "Farito amin'ny antsipiriany ny hetsikao: tanjona, fiantraikany, mpisitraka…",
     "compteur_description": "{n} litera (20 farafahakeliny)",
-    "champ_domaine": "Sehatry ny asa",
-    "domaine_optionnel": "Fidio ny sehatra (tsy voatery)",
     "champ_domaine_autre": "Lazao mazava ny sehatra",
     "champ_domaine_autre_placeholder": "Ohatra: Diplaomasia pan-afrikana",
     "territoire_choisir": "Fidio ny faritra",
@@ -129,28 +121,5 @@
     "introuvable": "Tsy hita ny hetsika",
     "creation": "Nisy hadisoana nandritra ny famoronana ny hetsika",
     "reseau": "Hadisoana amin'ny tambajotra"
-  },
-  "domaines": {
-    "tous": "Ny sehatra rehetra",
-    "agriculture": "Fambolena",
-    "technologie": "Teknolojia",
-    "education": "Fanabeazana",
-    "sante": "Fahasalamana",
-    "energie": "Angovo",
-    "environnement": "Tontolo iainana",
-    "finance": "Fitantanam-bola",
-    "culture": "Kolontsaina",
-    "transport": "Fitaterana",
-    "commerce": "Varotra",
-    "diaspora": "Fikambanan'ny diaspora",
-    "transfert_argent": "Famindram-bola",
-    "investissements": "Fampiasam-bola any Afrika",
-    "reseautage": "Fifandraisana ara-asa",
-    "integration": "Fidirana ao amin'ny faritra mandray",
-    "solidarite": "Fikambanana mpifanampy sy fampandrosoana any Afrika",
-    "innovations": "Fanavaozana",
-    "entrepreneuriat": "Fandraharahana",
-    "union": "Firaisan'ny Afrikana",
-    "autre": "Hafa"
   }
 }

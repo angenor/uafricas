@@ -1,0 +1,166 @@
+{
+  "nav": {
+    "agir": "Hihetsika",
+    "jouer": "Hilalao",
+    "reseauter": "Hifandray",
+    "telecharger": "Hisintona ny aplikasiona",
+    "bientot": "Tsy ho ela",
+    "deplier_agir": "Haneho ny sokajy",
+    "replier_agir": "Hanafina ny sokajy",
+    "ranger": "Hanakona",
+    "ranger_aria": "Hanakona ny tsanganan'ny menio",
+    "rouvrir_aria": "Hanokatra indray ny tsanganan'ny menio",
+    "fermer_panneau": "Hanidy",
+    "autres_applications": "Aplikasiona hafa: {categorie}"
+  },
+  "explorer": {
+    "titre": "Hitety",
+    "tout_fermer": "Hanidy daholo",
+    "fermer": "Esory ao amin'ny Hitety ny {application}"
+  },
+  "panneau": {
+    "voir_tout": "Jereo daholo: {categorie}"
+  },
+  "categories": {
+    "heritage": {
+      "label": "Lova velona",
+      "titre": "Lova velona",
+      "description": "Fiteny, fahatsiarovana, fianakaviana ary lova ara-kolontsain'i Afrika"
+    },
+    "opportunites": {
+      "label": "Fahafahana",
+      "titre": "Fahafahana",
+      "description": "Fizahan-tany, tsena, asa an-tsitrapo ary fahaiza-manao ho an'ny kaontinanta"
+    },
+    "gouvernance": {
+      "label": "Fitantanana",
+      "titre": "Fitantanana",
+      "description": "Vaovao voamarina, hevitry ny olom-pirenena ary fomba fanao tsara"
+    },
+    "savoirs": {
+      "label": "Fahalalana",
+      "titre": "Fahalalana",
+      "description": "Hetsika, tranomboky ary oniversite"
+    },
+    "initiatives": {
+      "label": "Hetsika afro",
+      "titre": "Hetsika afrikanina sy an'ny taranaka afrikanina",
+      "description": "Fanavaozana, fandraharahana ary tetikasa fototra"
+    },
+    "medias": {
+      "label": "Haino aman-jery",
+      "titre": "Haino aman-jery",
+      "description": "Horonan-tsary, fahitalavitra ary onjam-peo"
+    }
+  },
+  "apps": {
+    "afrolang": {
+      "label": "Afrolang",
+      "description": "Fiarovana ny fiteny eo an-toerana"
+    },
+    "codimoi": {
+      "label": "Codimoi",
+      "description": "Fandraketana sy fitehirizana ny fahatsiarovana sy ny soatoavina"
+    },
+    "rootstree": {
+      "label": "Rootstree",
+      "description": "Fananganana hazon'ny firazanana amin'ny fomba azo antoka"
+    },
+    "africonnect": {
+      "label": "Africonnect",
+      "description": "Fampihaonana indray ny olona nisaraka"
+    },
+    "afroculture": {
+      "label": "Afroculture",
+      "description": "Fampiroboroboana ny lova ara-kolontsaina afrikanina tsy voafetran'ny sisintany"
+    },
+    "afripulse": {
+      "label": "Afripulse",
+      "description": "Fampandrosoana ny fizahan-tany"
+    },
+    "afrozmarket": {
+      "label": "AfroZmarket",
+      "description": "Tsena nomerika hanafainganana ny ZLECAF"
+    },
+    "sabbafrica": {
+      "label": "Sabbafrica",
+      "description": "Asa an-tsitrapo sabbatika"
+    },
+    "diapertise": {
+      "label": "Diapertise",
+      "description": "Tahirin'ny manam-pahaizana avy amin'ny diaspora sy ny taranaka afrikanina"
+    },
+    "factcheck": {
+      "label": "Factcheck",
+      "description": "Ady amin'ny vaovao diso momba an'i Afrika"
+    },
+    "ideaforces": {
+      "label": "Ideaforces",
+      "description": "Hevitry ny olom-pirenena ho an'ny fampandrosoana"
+    },
+    "goodways": {
+      "label": "Goodways",
+      "description": "Famporisihana ny fomba fanao tsara amin'ny sehatra rehetra"
+    },
+    "africalive": {
+      "label": "Africalive",
+      "description": "Hetsika mivantana ho an'ny firaisana sy ny fandraharahana any Afrika"
+    },
+    "humantech": {
+      "label": "Humantech",
+      "description": "Tranomboky velona momba ny lohahevitra mahakasika ny firaisan'i Afrika"
+    },
+    "librafrica": {
+      "label": "Librafrica",
+      "description": "Boky mora idirana ho an'ny fikarohana sy ny fampandrosoana"
+    },
+    "muniversa": {
+      "label": "Muniversa",
+      "description": "Oniversite mifantoka amin'ny filàna fampandrosoana maika sy vao misondrotra"
+    },
+    "africans_international": {
+      "label": "Africans International",
+      "description": "Fanavaozana sy fandraharahana"
+    },
+    "dix_projets": {
+      "label": "Tetikasa 10 an'ny Africans World",
+      "description": "Tetikasa fototra 10 tohanan'ny Africans World"
+    },
+    "vidafrica": {
+      "label": "Vidafrica",
+      "description": "Horonan-tsary sy mozika eo an-toerana misy dika an-tsoratra amin'ny fiteny iraisam-pirenena"
+    },
+    "tele": {
+      "label": "Africans TV",
+      "description": "Sary ho an'ny firaisan'i Afrika sy ny fampandrosoana"
+    },
+    "radio": {
+      "label": "Africans Radio",
+      "description": "Feo ho an'ny firaisan'i Afrika sy ny fampandrosoana"
+    }
+  },
+  "agir": {
+    "titre": "Hihetsika",
+    "slogan": "Afrika, Firenena iray ho an'ny fampandrosoana maharitra",
+    "meta_description": "Ny aplikasiona iraika amby roapolo an'ny AfricanS, voazara ho sokajy enina.",
+    "voir_tout": "Jereo daholo"
+  },
+  "categorie": {
+    "applications": "Aplikasiona",
+    "voir_aussi": "Jereo koa"
+  },
+  "projets": {
+    "servi_par": "Aplikasiona mandray anjara",
+    "a_definir": "Aplikasiona ho avy",
+    "p1": "Fivezivezena malalaka sy ZLECAF",
+    "p2": "Ivon-toerana fanaraha-maso ny firaisana",
+    "p3": "Tsena nomerika ZLECAF",
+    "p4": "Fandraisan'anjaran'ny diaspora",
+    "p5": "Ady amin'ny vaovao diso",
+    "p6": "Fahatsiarovan'ny fianakaviana",
+    "p7": "Lova talohan'ny fanjanahana sy maoderina",
+    "p8": "Ivon'ny fizahan-tany afrikanina",
+    "p9": "Soatoavina sy fomba fanao tsara",
+    "p10": "Fiteny eo an-toerana any Afrika"
+  }
+}

@@ -154,7 +154,7 @@ const infoPagination = computed(() => {
     </template>
 
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Rootstree' }]">
+      <AfricansFilAriane :segments="[{ libelle: 'Africarise', vers: '/africa-culture' }, { libelle: 'Rootstree' }]">
         <template #action>
           <AfricansBouton icone="fa-solid fa-plus" @click="modeAjout = 'wizard'">
             {{ t('arbre.index.ajouter_personne') }}

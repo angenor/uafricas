@@ -103,22 +103,22 @@
     "territoires": "لا إقليم | {n} إقليم | {n} أقاليم"
   },
   "nav": {
-    "tele": "التلفزيون",
-    "radio": "الإذاعة",
+    "tele": "Africans Télé",
+    "radio": "Africans Radio",
     "international": "دولي",
     "thematiques": "المواضيع",
     "territoires": "الأقاليم",
     "regles_contenu": "قواعد المحتوى",
-    "radios": "الإذاعات",
+    "radios": "Africans Radio",
     "medias": "الإعلام",
-    "television": "التلفزيون",
+    "television": "Africans Télé",
     "mon_compte": "حسابي"
   },
   "page_tele": {
-    "meta_titre": "التلفزيون الأفريقي | AfricanS",
+    "meta_titre": "Africans Télé: التلفزيون الأفريقي | AfricanS",
     "meta_description": "شاهد القنوات الأفريقية: برنامج مميز بملء الشاشة، ثم قسم لكل قناة بمحتوياتها.",
     "proposer_contenu": "اقتراح محتوى",
-    "titre": "قنواتنا الأفريقية",
+    "titre": "Africans Télé",
     "sous_titre": "صف لكل قناة: تتصفح برامجها أفقيًا، كما في الكتالوج.",
     "c_est_quoi": "ما هو Africans Télé؟"
   },
@@ -154,22 +154,7 @@
     "vide_conseil": "جرّب إقليمًا آخر."
   },
   "page_medias": {
-    "meta_titre": "Africamood: الإذاعات والقنوات الأفريقية | AfricanS",
-    "sous_titre": "استكشف مجموعتنا من الإذاعات والقنوات الأفريقية",
-    "slogan": "منبران، قارة واحدة",
-    "explorer": "استكشاف",
-    "cartes": {
-      "tele": {
-        "titre": "التلفزيون الأفريقي",
-        "description": "اكتشف القنوات التلفزيونية الأفريقية مباشرة. أخبار وترفيه وثقافة بنقرة واحدة.",
-        "badge": "التلفزيون"
-      },
-      "radio": {
-        "titre": "الإذاعات الأفريقية",
-        "description": "استمع إلى أفضل الإذاعات الأفريقية عبر البث. موسيقى وأخبار وبرامج متنوعة على مدار الساعة.",
-        "badge": "الإذاعة"
-      }
-    }
+    "explorer": "استكشاف"
   },
   "lecteur": {
     "reprendre_lecture": "استئناف التشغيل",
@@ -272,7 +257,7 @@
   "stations": "لا محطات | {n} محطة | {n} محطات",
   "autres_medias": {
     "titre": "أيضًا في Africamood",
-    "tele": "التلفزيون الأفريقي"
+    "tele": "Africans Télé"
   },
   "page_radios": {
     "meta_titre": "Africans Radio: الإذاعات الأفريقية | AfricanS",
@@ -610,7 +595,7 @@
     "sous_titre": "تابع مراجعة اقتراحاتك للقنوات والمحطات والبرامج.",
     "meta_titre": "اقتراحاتي الإعلامية | UAfricas",
     "vide": "لم تقترح أي وسيلة إعلامية بعد.",
-    "vide_conseil": "يوجد زر « اقتراح محتوى » في صفحتي الإذاعة والتلفزيون.",
+    "vide_conseil": "يوجد زر « اقتراح محتوى » في صفحتي Africans Radio و Africans Télé.",
     "proposee_le": "مقترح في {date}",
     "motif_refus": "سبب الرفض:",
     "publiee": "منشور على الموقع.",

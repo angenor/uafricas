@@ -115,9 +115,15 @@ async fn main() -> std::io::Result<()> {
     // Registre des appels directs en cours (éphémère, mono-instance)
     let registre_appels = services::appels::RegistreAppels::new();
 
+    // Envois du formulaire de contact, comptés par adresse IP (éphémère, mono-instance)
+    let limite_contact = handlers::contact::LimiteContact::new();
+
     // Notifications du jeu (feature 024) : la seule tournée périodique du jeu,
     // choisie pour pouvoir écrire par e-mail à un membre qui ne revient pas.
     services::jeu_notifications::demarrer(pool.clone(), smtp_config.clone());
+
+    // Vidéos d'Africalive dont la conversion a été coupée par un arrêt.
+    tokio::spawn(services::videos_africalive::reprendre(pool.clone(), upload_dir.clone()));
 
     log::info!(
         "Serveur en ecoute sur http://{}:{}",
@@ -146,6 +152,7 @@ async fn main() -> std::io::Result<()> {
             .app_data(web::Data::new(smtp_config.clone()))
             .app_data(web::Data::new(registre_sse.clone()))
             .app_data(web::Data::new(registre_appels.clone()))
+            .app_data(web::Data::new(limite_contact.clone()))
             .app_data(web::PayloadConfig::new(50 * 1024 * 1024))
             .configure(routes::configurer_routes)
             // Servir les fichiers uploades avec Content-Disposition: inline

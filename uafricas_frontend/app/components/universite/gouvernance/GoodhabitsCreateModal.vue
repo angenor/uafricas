@@ -1,7 +1,7 @@
 <template>
   <AfricansModale
     :model-value="open"
-    titre="Goodhabits"
+    titre="Goodways"
     :sous-titre="t('universite.gouvernance.modale_goodhabits.sous_titre')"
     icone="fa-solid fa-thumbs-up"
     ton="vert"

@@ -22,7 +22,7 @@
     },
     "q6": {
       "question": "Ahoana no handraisana anjara amin'ny fitantanana?",
-      "reponse": "Ny fizarana «Fitantanana» dia ahafahanao mandray anjara amin'ny alalan'ny fitaovana maromaro: FactCheck hanamarinana ny vaovao, IdeaForces hanolorana hevitra manorina, ary Goodhabits hampisongadinana ny fanao tsara. Samy diniheverina alohan'ny hamoahana ny fandraisana anjara tsirairay."
+      "reponse": "Ny fizarana «Fitantanana» dia ahafahanao mandray anjara amin'ny alalan'ny fitaovana maromaro: FactCheck hanamarinana ny vaovao, IdeaForces hanolorana hevitra manorina, ary Goodways hampisongadinana ny fanao tsara. Samy diniheverina alohan'ny hamoahana ny fandraisana anjara tsirairay."
     },
     "q7": {
       "question": "Maimaim-poana ve ny sehatra?",
@@ -83,12 +83,17 @@
     "message_placeholder": "Hazavao ny fangatahanao…",
     "envoyer": "Handefa ny hafatra",
     "coordonnees": "Fifandraisana aminay",
-    "telephone": "Finday",
-    "suivez_nous": "Araho izahay",
     "questions_frequentes": "Fanontaniana matetika apetraka",
     "consulter_faq": "Jereo ny FAQ mba hahitana valiny haingana.",
     "voir_faq": "Hijery ny FAQ",
     "titre_page": "Fifandraisana - AfricanS",
-    "meta_description": "Mifandraisa amin'ny ekipan'ny AfricanS raha misy fanontaniana na tolotra fiaraha-miasa."
+    "meta_description": "Mifandraisa amin'ny ekipan'ny AfricanS raha misy fanontaniana na tolotra fiaraha-miasa.",
+    "envoi_en_cours": "Eo am-pandefasana…",
+    "succes_titre": "Lasa ny hafatra",
+    "succes_texte": "Hamaly anao amin'ny adiresy {email} ny ekipa.",
+    "nouveau_message": "Hanoratra hafatra hafa",
+    "erreur_champs": "Hamarino ny saha: tsy maintsy marina ny adiresy mailaka ary misy litera 10 farafahakeliny ny hafatra.",
+    "erreur_limite": "Be loatra ny hafatra nalefa avy amin'ity fifandraisana ity. Andramo indray afaka adiny iray.",
+    "erreur_envoi": "Tsy lasa ny hafatra. Andramo indray, na manorata aminay amin'ny {email}."
   }
 }

@@ -2,6 +2,7 @@
 import World from '@svg-maps/world'
 import { nomTerritoireLocalise } from '~/utils/carteAfrique'
 import { PAYS_AFRICAINS_ISO2 } from '~/constants/afripulsePaysAutorises'
+import { THEME_AUTRE } from '~/utils/themesAfricalive'
 import {
   useEvenements,
   ANNEES,
@@ -54,6 +55,11 @@ const decouverteOuverte = ref(false)
 const viewMode = ref<'grille' | 'carte'>('grille')
 const anneeSelected = ref(new Date().getFullYear().toString())
 const filtreType = ref('')
+const route = useRoute()
+const { themes, estTheme } = useThemesAfricalive()
+/** `?theme=` : thème choisi sur la page des thèmes, qui ouvre aussi le formulaire (`?proposer=1`). */
+const themeAdresse = estTheme(route.query.theme as string) ? String(route.query.theme) : ''
+const filtreTheme = ref(route.query.proposer ? '' : themeAdresse)
 const filtrePays = ref('')
 // 'tout' = aucun filtre de zone (valeur par défaut, non transmise à l'API).
 const filtreZone = ref<'afrique' | 'hors_afrique' | 'tout'>('tout')
@@ -68,6 +74,7 @@ const ZONES = [
 const chargerEvenements = async () => {
   const filtres: EvenementFiltres = {
     annee: parseInt(anneeSelected.value),
+    theme: filtreTheme.value || undefined,
     format: filtreType.value || undefined,
     pays: filtrePays.value || undefined,
     zone: filtreZone.value,
@@ -87,9 +94,10 @@ watch(filtreZone, (zone) => {
   if (zone === 'hors_afrique') filtrePays.value = ''
 })
 
-watch([anneeSelected, filtreType, filtrePays, filtreZone], chargerEvenements)
+watch([anneeSelected, filtreTheme, filtreType, filtrePays, filtreZone], chargerEvenements)
 
 onMounted(async () => {
+  if (route.query.proposer) showModal.value = true
   await chargerEvenements()
   if (viewMode.value === 'carte') {
     await nextTick()
@@ -230,6 +238,7 @@ const handleMapClick = (location: { id: string }) => {
             {{ t('evenements.filtres.proposer') }}
           </AfricansBouton>
         </template>
+        <template #centre><AfricaliveVolets /></template>
       </AfricansFilAriane>
     </template>
 
@@ -400,6 +409,18 @@ const handleMapClick = (location: { id: string }) => {
           </div>
 
           <label class="flex flex-col gap-2">
+            <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('themes.choix.libelle') }}</span>
+            <select
+              v-model="filtreTheme"
+              class="h-10 w-full rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+            >
+              <option value="">{{ t('themes.choix.tous') }}</option>
+              <option v-for="theme in themes" :key="theme.id" :value="theme.id">{{ theme.nom }}</option>
+              <option :value="THEME_AUTRE">{{ t('themes.choix.autre') }}</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-2">
             <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('evenements.detail.format') }}</span>
             <select
               v-model="filtreType"
@@ -445,7 +466,7 @@ const handleMapClick = (location: { id: string }) => {
       </AfricansPanneau>
     </template>
 
-    <EvenementsEvenementModal :show="showModal" @close="showModal = false" @submit="handleSubmit" />
+    <EvenementsEvenementModal :show="showModal" :theme-initial="themeAdresse" @close="showModal = false" @submit="handleSubmit" />
 
     <EvenementsDecouverteModale v-model="decouverteOuverte" />
   </NuxtLayout>

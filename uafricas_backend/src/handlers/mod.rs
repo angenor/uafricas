@@ -75,3 +75,5 @@ pub mod zlecaf_referent;
 pub mod partenaires;
 pub mod fil_contenus;
 pub mod coffre;
+pub mod contact;
+pub mod africalive_videos;

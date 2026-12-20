@@ -13,6 +13,7 @@
     "fermer": "hanidy",
     "capitale": "Renivohitra:",
     "categories": {
+      "applications": "Rindranasa",
       "evenements": "Hetsika",
       "marche": "Tsena afrikanina",
       "bibliotheque": "Tranomboky",
@@ -24,7 +25,7 @@
       "formations": "Fiofanana",
       "sabbatiques": "Fifanakalozana sabbatika",
       "opportunites": "Fahafahana any Afrika",
-      "africantives": "Africantives",
+      "africantives": "Africans International",
       "proverbes": "Ohabolana sy teny nalaina",
       "membres": "Mpikambana",
       "factcheck": "FactCheck",
@@ -66,131 +67,7 @@
   },
   "nav": {
     "fil": "Vaovao",
-    "activites": "Hetsika",
-    "communaute": "Vondrom-piarahamonina",
-    "application": "Aplikasiona African",
-    "aria_principale": "Fitetezana lehibe",
-    "route_non_rattachee": "Lalana mbola tsy mifamatotra",
-    "replier": "Hanakona ny aplikasiona ao amin'ny {univers}",
-    "deplier": "Hamelatra ny aplikasiona ao amin'ny {univers}"
-  },
-  "univers": {
-    "africarise": {
-      "label": "Africarise",
-      "subtitle": "Kolontsaina & maha-izy",
-      "description": "Fantaro sy ankalazao ny haren'i Afrika ara-kolontsaina sy ny maha-izy azy",
-      "apps": {
-        "afrolang": {
-          "label": "Afrolang",
-          "description": "Andeha hamonjy ny fitenintsika"
-        },
-        "codimoi": {
-          "label": "Codimoi",
-          "description": "Andeha hitahiry ny tsara indrindra amin'ny kolontsaintsika"
-        },
-        "afripulse": {
-          "label": "Afripulse",
-          "description": "Andeha hampiroborobo an'i Afrika"
-        },
-        "africaculture": {
-          "label": "Africa-culture",
-          "description": "Andeha hampanan-karena ny tenantsika eto sy any an-kafa amin'ny kolontsaintsika maro samihafa"
-        }
-      }
-    },
-    "opafrica": {
-      "label": "Opafrica",
-      "subtitle": "Fahafahana",
-      "description": "Hararaotina ny fahafahana ary hiasa mivaingana ho amin'ny fampandrosoana ny kaontinanta",
-      "apps": {
-        "rootstree": {
-          "label": "Rootstree",
-          "description": "Hamolavola ny hazo nofonao"
-        },
-        "africonnect": {
-          "label": "Africonnect",
-          "description": "Hahita indray olona very tsy hita intsony"
-        },
-        "diapertise": {
-          "label": "Diapertise",
-          "description": "Hampiasa fahaiza-manao avo lenta"
-        },
-        "sabbafrica": {
-          "label": "Sabbafrica",
-          "description": "Hanolotra ny fahaizanao an-tsitrapo"
-        },
-        "afromarket": {
-          "label": "AfroZMarket",
-          "description": "Tsena manerana an'i Afrika"
-        }
-      }
-    },
-    "novagouv": {
-      "label": "Novagouv",
-      "subtitle": "Fitantanana",
-      "description": "Hampiroborobo fitantanana mangarahara sy tompon'andraikitra any Afrika",
-      "apps": {
-        "factcheck": {
-          "label": "Factcheck",
-          "description": "Hanamarina ireo hevitra diso momba an'i Afrika"
-        },
-        "ideaforces": {
-          "label": "Ideaforces",
-          "description": "Hizara hevitra sy torolalana momba ny olana amin'ny fampandrosoana"
-        },
-        "goodhabits": {
-          "label": "Goodhabits",
-          "description": "Hanome lanja ny tsara indrindra"
-        }
-      }
-    },
-    "mindshiftlab": {
-      "label": "Mindshiftlab",
-      "subtitle": "Fiofanana & fahalalana",
-      "description": "Hiofana sy hampivelatra fahaiza-manao vaovao ho an'ny kaontinanta",
-      "apps": {
-        "africalive": {
-          "label": "Africalive",
-          "description": "Hikarakara hetsika manome lanja an'i Afrika sy ny fampandrosoana azy"
-        },
-        "humantech": {
-          "label": "Humantech",
-          "description": "Hiresaka amin'ny tranomboky olombelona"
-        },
-        "librafrica": {
-          "label": "Librafrica",
-          "description": "Hamela ny Afrikanina sy ny sekoly hamaky ny famoahanao"
-        },
-        "muniversa": {
-          "label": "Muniversa",
-          "description": "Mindshift University of Africa, hanabe momba ireo olana lohalaharana"
-        }
-      }
-    },
-    "africantives": {
-      "label": "Africantives",
-      "subtitle": "Hetsika & tetikasa",
-      "description": "Hanome lanja ireo hetsika sy tetikasa mitondra fampandrosoana ho an'ny kaontinanta"
-    },
-    "africamood": {
-      "label": "Africamood",
-      "subtitle": "Haino aman-jery",
-      "description": "Hanaraka ny vaovao ara-haino aman-jery sy ara-kolontsaina ao amin'ny kaontinanta afrikanina",
-      "apps": {
-        "vidafrica": {
-          "label": "Vidafrica",
-          "description": "Ny mozikanao sy horonan-tsary manokana momba an'i Afrika eo am-pelatananao"
-        },
-        "tele": {
-          "label": "Fahitalavitra",
-          "description": "Fahitalavitra ho tombontsoan'ny firaisana sy ny fampandrosoana an'i Afrika"
-        },
-        "radio": {
-          "label": "Onjam-peo",
-          "description": "Onjam-peo ho tombontsoan'ny firaisana sy ny fampandrosoana an'i Afrika"
-        }
-      }
-    }
+    "aria_principale": "Fitetezana lehibe"
   },
   "carte_evenement": {
     "type": "Karazana: {type}"
@@ -285,8 +162,8 @@
     "rechercher": "Hikaroka ao amin'ny AfricanS",
     "rechercher_placeholder": "Hikaroka ao amin'ny AfricanS…",
     "mon_compte": "Ny kaontiko",
-    "decouvrir": "Hahafantatra ny AfricanS",
-    "administration": "Fitantanana"
+    "administration": "Fitantanana",
+    "decouvrir": "Hahafantatra ny AfricanS"
   },
   "lateral": {
     "attout": {
@@ -306,11 +183,11 @@
           "description": "Hetsika sy fihaonana mivantana"
         },
         "centres": {
-          "label": "Africa-culture",
+          "label": "Afroculture",
           "description": "Fifanakalozana ara-kolontsaina Afrika-diaspora"
         },
         "marche_africain": {
-          "label": "AfroZMarket",
+          "label": "AfroZmarket",
           "description": "Tsena manerana an'i Afrika"
         },
         "experts": {
@@ -342,7 +219,7 @@
           "description": "Haino aman-jery sy vaovao avy amin'ny kaontinanta"
         },
         "africantives": {
-          "label": "Africantives",
+          "label": "Africans International",
           "description": "Fanavaozana sy orinasa vao misandratra afrikanina"
         },
         "retrouve_amis": {
@@ -438,17 +315,17 @@
     "mon_espace": "Ny toerako",
     "gouvernance": "Fitantanana",
     "factcheck": "FactCheck",
-    "goodhabits": "Goodhabits",
+    "goodhabits": "Goodways",
     "ideaforces": "IdeaForces",
     "bibliotheques": "Tranomboky",
     "actions": "Hetsika",
     "medias": "Haino aman-jery",
-    "radios": "Onjam-peo",
-    "radio": "Onjam-peo",
+    "radios": "Africans Radio",
+    "radio": "Africans Radio",
     "africans": "Africans",
     "nationales": "Nasionaly",
-    "tele": "Fahitalavitra",
-    "africa_culture": "AfricaCulture",
+    "tele": "Africans Télé",
+    "africa_culture": "Afroculture",
     "echanges_sabbatiques": "Fifanakalozana sabbatika",
     "opportunite_afrique": "Fahafahana any Afrika",
     "africain_afro_americain": "Afrocult",

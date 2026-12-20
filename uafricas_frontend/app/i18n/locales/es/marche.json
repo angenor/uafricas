@@ -57,11 +57,11 @@
     "vendeur_verifie": "Vendedor verificado",
     "acheteur_verifie": "Comprador verificado",
     "budget": "Presupuesto: {prix}",
-    "verifie_aide": "inscrito en el directorio de AfroZMarket"
+    "verifie_aide": "inscrito en el directorio de AfroZmarket"
   },
   "fil": {
     "publie": "Publicado {quand}",
-    "bandeau": "{type} en AfroZMarket",
+    "bandeau": "{type} en AfroZmarket",
     "voir_annonce": "Ver el anuncio",
     "un_membre": "Un miembro",
     "action": "ha publicado un anuncio",
@@ -215,7 +215,7 @@
   },
   "favoris": {
     "titre": "Mis favoritos",
-    "sous_titre": "Los anuncios de AfroZMarket que has guardado.",
+    "sous_titre": "Los anuncios de AfroZmarket que has guardado.",
     "vide_titre": "Ningún favorito",
     "vide_texte": "Explora el mercado y añade anuncios a tus favoritos.",
     "explorer": "Explorar el mercado",
@@ -233,11 +233,11 @@
     "confirmer_supprimer": "¿Eliminar definitivamente este anuncio?"
   },
   "index": {
-    "titre_page": "AfroZMarket: Mercado panafricano | AfricanS",
+    "titre_page": "AfroZmarket: Mercado panafricano | AfricanS",
     "meta_description": "Anuncios de venta, trueque y donaciones en toda África: agricultura, informática, inmobiliaria y más.",
     "tri_recentes": "Los más recientes",
     "sous_titre": "Comprar, vender, intercambiar y ayudarse en todo el continente",
-    "aide": "¿Qué es AfroZMarket?",
+    "aide": "¿Qué es AfroZmarket?",
     "rechercher": "Buscar un anuncio",
     "recherche_placeholder": "Producto, servicio, palabra clave…",
     "annonces_mot": "anuncio | anuncio | anuncios",

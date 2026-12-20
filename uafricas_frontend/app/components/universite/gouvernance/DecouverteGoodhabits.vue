@@ -1,7 +1,7 @@
 <template>
   <AfricansModaleDecouverte
     :model-value="modelValue"
-    titre="Goodhabits"
+    titre="Goodways"
     :sous-titre="t('universite.gouvernance.decouverte.goodhabits.sous_titre')"
     icone="fa-solid fa-thumbs-up"
     :nombre-etapes="3"
@@ -11,7 +11,7 @@
       <div class="min-h-[240px]">
         <p v-if="etape === 0" class="text-[14px]/[1.4] text-af-corps">
           <i18n-t scope="global" keypath="universite.gouvernance.decouverte.goodhabits.intro" tag="span">
-            <template #marque><strong class="font-bold text-af-encre">Goodhabits</strong></template>
+            <template #marque><strong class="font-bold text-af-encre">Goodways</strong></template>
             <template #bonnes><strong class="font-bold text-af-encre">{{ t('universite.gouvernance.decouverte.goodhabits.intro_bonnes') }}</strong></template>
           </i18n-t>
         </p>
@@ -57,7 +57,7 @@
 </template>
 
 <script setup lang="ts">
-/** « C'est quoi Goodhabits ? » : contenu repris de la modale inline. */
+/** « C'est quoi Goodways ? » : contenu repris de la modale inline. */
 defineProps<{ modelValue: boolean }>()
 defineEmits<{ 'update:modelValue': [boolean] }>()
 

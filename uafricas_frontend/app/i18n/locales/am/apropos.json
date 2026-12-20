@@ -22,7 +22,7 @@
     },
     "q6": {
       "question": "ለአስተዳደር እንዴት አስተዋጽኦ ማድረግ እችላለሁ?",
-      "reponse": "የ«አስተዳደር» ክፍል በተለያዩ መሣሪያዎች እንዲሳተፉ ያስችልዎታል፦ መረጃን ለማረጋገጥ FactCheck፣ ገንቢ ሀሳቦችን ለማቅረብ IdeaForces፣ እና መልካም ተሞክሮዎችን ለማጉላት Goodhabits። እያንዳንዱ አስተዋጽኦ ለግምገማ ይቀርባል።"
+      "reponse": "የ«አስተዳደር» ክፍል በተለያዩ መሣሪያዎች እንዲሳተፉ ያስችልዎታል፦ መረጃን ለማረጋገጥ FactCheck፣ ገንቢ ሀሳቦችን ለማቅረብ IdeaForces፣ እና መልካም ተሞክሮዎችን ለማጉላት Goodways። እያንዳንዱ አስተዋጽኦ ለግምገማ ይቀርባል።"
     },
     "q7": {
       "question": "መድረኩ ነፃ ነው?",
@@ -83,12 +83,17 @@
     "message_placeholder": "ጥያቄዎን ይግለጹ...",
     "envoyer": "መልዕክቱን ላክ",
     "coordonnees": "አድራሻችን",
-    "telephone": "ስልክ",
-    "suivez_nous": "ይከተሉን",
     "questions_frequentes": "ተደጋግመው የሚጠየቁ ጥያቄዎች",
     "consulter_faq": "መልሶችን በፍጥነት ለማግኘት የጥያቄና መልስ ገጻችንን ይመልከቱ።",
     "voir_faq": "ጥያቄና መልስ አሳይ",
     "titre_page": "መገናኛ - AfricanS",
-    "meta_description": "ለማንኛውም ጥያቄ ወይም የትብብር ሀሳብ የAfricanS ቡድንን ያግኙ።"
+    "meta_description": "ለማንኛውም ጥያቄ ወይም የትብብር ሀሳብ የAfricanS ቡድንን ያግኙ።",
+    "envoi_en_cours": "በመላክ ላይ…",
+    "succes_titre": "መልእክቱ ተልኳል",
+    "succes_texte": "ቡድኑ በ{email} አድራሻ ይመልስልዎታል።",
+    "nouveau_message": "ሌላ መልእክት ይጻፉ",
+    "erreur_champs": "መስኮቹን ያረጋግጡ፦ የኢሜይል አድራሻው ትክክለኛ፣ መልእክቱም ቢያንስ 10 ቁምፊዎች መሆን አለበት።",
+    "erreur_limite": "ከዚህ ግንኙነት በጣም ብዙ መልእክቶች ተልከዋል። ከአንድ ሰዓት በኋላ እንደገና ይሞክሩ።",
+    "erreur_envoi": "መልእክቱ አልተላከም። እንደገና ይሞክሩ ወይም በ{email} ይጻፉልን።"
   }
 }

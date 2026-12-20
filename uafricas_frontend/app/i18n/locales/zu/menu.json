@@ -1,0 +1,166 @@
+{
+  "nav": {
+    "agir": "Yenza okuthile",
+    "jouer": "Dlala",
+    "reseauter": "Xhumana",
+    "telecharger": "Landa uhlelo lokusebenza",
+    "bientot": "Maduze",
+    "deplier_agir": "Bonisa izigaba",
+    "replier_agir": "Fihla izigaba",
+    "ranger": "Goqa",
+    "ranger_aria": "Goqa ikholomu yemenyu",
+    "rouvrir_aria": "Vula futhi ikholomu yemenyu",
+    "fermer_panneau": "Vala",
+    "autres_applications": "Ezinye izinhlelo zokusebenza: {categorie}"
+  },
+  "explorer": {
+    "titre": "Hlola",
+    "tout_fermer": "Vala konke",
+    "fermer": "Susa u-{application} ku-Hlola"
+  },
+  "panneau": {
+    "voir_tout": "Bona konke: {categorie}"
+  },
+  "categories": {
+    "heritage": {
+      "label": "Ifa eliphilayo",
+      "titre": "Ifa eliphilayo",
+      "description": "Izilimi, izinkumbulo, imindeni nefa lamasiko lase-Afrika"
+    },
+    "opportunites": {
+      "label": "Amathuba",
+      "titre": "Amathuba",
+      "description": "Ezokuvakasha, imakethe, ukuvolontiya nobuchwepheshe obusebenzela izwekazi"
+    },
+    "gouvernance": {
+      "label": "Ukubusa",
+      "titre": "Ukubusa",
+      "description": "Ulwazi oluqinisekisiwe, imibono yezakhamuzi nemikhuba emihle"
+    },
+    "savoirs": {
+      "label": "Ulwazi",
+      "titre": "Ulwazi",
+      "description": "Imicimbi, imitapo yolwazi nenyuvesi"
+    },
+    "initiatives": {
+      "label": "Imizamo ye-Afro",
+      "titre": "Imizamo yase-Afrika neyabadabuka e-Afrika",
+      "description": "Imisungulo, ubusomabhizinisi namaphrojekthi ahamba phambili"
+    },
+    "medias": {
+      "label": "Ezindaba",
+      "titre": "Ezindaba",
+      "description": "Amavidiyo, ithelevishini nomsakazo"
+    }
+  },
+  "apps": {
+    "afrolang": {
+      "label": "Afrolang",
+      "description": "Ukulondolozwa kwezilimi zendawo"
+    },
+    "codimoi": {
+      "label": "Codimoi",
+      "description": "Ukubhalwa nokulondolozwa kwezinkumbulo nezindinganiso"
+    },
+    "rootstree": {
+      "label": "Rootstree",
+      "description": "Ukwakhiwa okuphephile kwezihlahla zozalo"
+    },
+    "africonnect": {
+      "label": "Africonnect",
+      "description": "Ukuhlanganisa kabusha abantu abalahlekelana"
+    },
+    "afroculture": {
+      "label": "Afroculture",
+      "description": "Ukuqhakanjiswa kwefa lamasiko ase-Afrika eleqa imingcele"
+    },
+    "afripulse": {
+      "label": "Afripulse",
+      "description": "Ukuthuthukiswa kwezokuvakasha"
+    },
+    "afrozmarket": {
+      "label": "AfroZmarket",
+      "description": "Imakethe yedijithali yokusheshisa i-ZLECAF"
+    },
+    "sabbafrica": {
+      "label": "Sabbafrica",
+      "description": "Ukuvolontiya ngekhefu lomsebenzi"
+    },
+    "diapertise": {
+      "label": "Diapertise",
+      "description": "Ibhange lochwepheshe base-diaspora nabadabuka e-Afrika"
+    },
+    "factcheck": {
+      "label": "Factcheck",
+      "description": "Ukulwa nolwazi olungamanga nge-Afrika"
+    },
+    "ideaforces": {
+      "label": "Ideaforces",
+      "description": "Imibono yezakhamuzi yentuthuko"
+    },
+    "goodways": {
+      "label": "Goodways",
+      "description": "Ukukhuthaza imikhuba emihle kuyo yonke imikhakha"
+    },
+    "africalive": {
+      "label": "Africalive",
+      "description": "Imicimbi ebukhoma yokuhlanganiswa nobusomabhizinisi e-Afrika"
+    },
+    "humantech": {
+      "label": "Humantech",
+      "description": "Imitapo yolwazi ephilayo ngezihloko ezibalulekile ekuhlanganisweni kwe-Afrika"
+    },
+    "librafrica": {
+      "label": "Librafrica",
+      "description": "Izincwadi ezifinyelelekayo ezisebenzela ucwaningo nentuthuko"
+    },
+    "muniversa": {
+      "label": "Muniversa",
+      "description": "Inyuvesi egxile ezidingweni zentuthuko eziphuthumayo nezisafufusa"
+    },
+    "africans_international": {
+      "label": "Africans International",
+      "description": "Imisungulo nobusomabhizinisi"
+    },
+    "dix_projets": {
+      "label": "Amaphrojekthi ayi-10 e-Africans World",
+      "description": "Amaphrojekthi ahamba phambili ayi-10 asekelwa yi-Africans World"
+    },
+    "vidafrica": {
+      "label": "Vidafrica",
+      "description": "Amavidiyo nomculo wendawo okunemibhalo engezansi ngezilimi zamazwe ngamazwe"
+    },
+    "tele": {
+      "label": "Africans TV",
+      "description": "Izithombe zokuhlanganiswa nentuthuko ye-Afrika"
+    },
+    "radio": {
+      "label": "Africans Radio",
+      "description": "Amazwi okuhlanganiswa nentuthuko ye-Afrika"
+    }
+  },
+  "agir": {
+    "titre": "Yenza okuthile",
+    "slogan": "I-Afrika, iSizwe esisodwa sentuthuko esimeme",
+    "meta_description": "Izinhlelo zokusebenza ezingama-21 ze-AfricanS, ngezigaba eziyisithupha.",
+    "voir_tout": "Bona konke"
+  },
+  "categorie": {
+    "applications": "Izinhlelo zokusebenza",
+    "voir_aussi": "Bona futhi"
+  },
+  "projets": {
+    "servi_par": "Izinhlelo zokusebenza ezinegalelo",
+    "a_definir": "Uhlelo lokusebenza oluzayo",
+    "p1": "Ukuhamba ngokukhululeka ne-ZLECAF",
+    "p2": "Isikhungo sokuqapha ukuhlanganiswa",
+    "p3": "Imakethe yedijithali ye-ZLECAF",
+    "p4": "Igalelo labahlala phesheya",
+    "p5": "Ukulwa nolwazi olungamanga",
+    "p6": "Izinkumbulo zemindeni",
+    "p7": "Ifa langaphambi kobukoloni nelesimanje",
+    "p8": "Isizinda sezokuvakasha sase-Afrika",
+    "p9": "Izindinganiso nemikhuba emihle",
+    "p10": "Izilimi zendawo zase-Afrika"
+  }
+}

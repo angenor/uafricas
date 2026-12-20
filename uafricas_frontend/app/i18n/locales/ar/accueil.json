@@ -1,22 +1,5 @@
 {
   "applis": {
-    "items": {
-      "codimoi": "تبادلات ثقافية",
-      "afrolang": "لغات أفريقية",
-      "africalive": "فعاليات مباشرة",
-      "africa_culture": "الثقافة الأفريقية",
-      "afromarket": "السوق الأفريقي",
-      "afripulse": "الفرص",
-      "sabbafrica": "تبادلات التفرغ",
-      "librafrica": "مكتبة رقمية",
-      "mindshiftlab": "التدريب والمعرفة",
-      "novagouv": "الحوكمة",
-      "africamood": "وسائل إعلام أفريقية",
-      "africantives": "ابتكارات أفريقية",
-      "africonnect": "اعثر على أقاربك",
-      "rootstree": "شجرة العائلة",
-      "diapertise": "شبكة الخبراء"
-    },
     "surtitre": "منظومة رقمية",
     "titre": "تطبيقاتنا",
     "intro": "استكشف منظومة تطبيقاتنا للتواصل مع أفريقيا وتنميتها وإبراز قيمتها."
@@ -175,5 +158,9 @@
     "tous_territoires": "كل الأقاليم",
     "membres": "أعضاء للتعرف عليهم",
     "expertise_validee": "خبرة موثّقة"
+  },
+  "a_propos": {
+    "titre": "عن AfricanS",
+    "partenaires_vide": "هل تدعم منظمتكم أفريقيا ومغتربيها؟ اقترحوا شراكة وسيرد عليكم الفريق."
   }
 }

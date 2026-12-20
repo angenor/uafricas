@@ -102,6 +102,8 @@ export const TYPES_NOTIFICATION: Record<string, { icone: string, couleur: string
   'afrolang.publication_retiree': { icone: 'flag', couleur: 'text-red-600' },
   'afrolang.mot_valide': { icone: 'book-open', couleur: 'text-[var(--color-custom-green)]' },
   'afrolang.mot_refuse': { icone: 'book-open', couleur: 'text-red-600' },
+  'africalive.video_publiee': { icone: 'video', couleur: 'text-[var(--color-custom-green)]' },
+  'africalive.video_refusee': { icone: 'video', couleur: 'text-red-600' },
   'identite.validee': { icone: 'id-card', couleur: 'text-[var(--color-custom-green)]' },
   'identite.refusee': { icone: 'id-card', couleur: 'text-red-600' },
   'afrolang.admin_salle_nomme': { icone: 'user-shield', couleur: 'text-[var(--color-custom-green)]' },

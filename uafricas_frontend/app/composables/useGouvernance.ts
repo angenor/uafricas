@@ -523,7 +523,7 @@ export function useGouvernance() {
     return { url: reponse.data.url, preuveType: reponse.data.preuve_type }
   }
 
-  /** Publier une bonne pratique (Goodhabits) */
+  /** Publier une bonne pratique (Goodways) */
   async function creerBonnePratique(payload: CreerBonnePratiquePayload): Promise<string> {
     if (!userStore.accessToken) {
       throw new Error('Authentification requise pour publier')

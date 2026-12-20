@@ -5,6 +5,7 @@ use sqlx::PgPool;
 use std::io::Write;
 use uuid::Uuid;
 
+use crate::constants::themes_africalive::{theme_connu, THEME_AUTRE};
 use crate::errors::ApiErreur;
 use crate::jwt;
 use crate::models::africantive::{
@@ -53,6 +54,12 @@ pub async fn lister_africantives(
         .filter(|d| !d.trim().is_empty())
         .cloned();
 
+    let theme_filtre: Option<String> = params
+        .theme
+        .as_ref()
+        .filter(|t| !t.trim().is_empty())
+        .cloned();
+
     let pays_filtre: Option<String> = params
         .pays
         .as_ref()
@@ -78,13 +85,15 @@ pub async fn lister_africantives(
                LOWER(a.titre) LIKE $3
                OR LOWER(a.description) LIKE $3
                OR LOWER(COALESCE(a.ville, '')) LIKE $3
-           ))"
+           ))
+           AND ($4::VARCHAR IS NULL OR a.theme = $4)"
     );
 
     let total: (i64,) = sqlx::query_as(&count_query)
         .bind(&domaine_filtre)
         .bind(&pays_filtre)
         .bind(&terme_recherche)
+        .bind(&theme_filtre)
         .fetch_one(pool.get_ref())
         .await?;
 
@@ -104,8 +113,9 @@ pub async fn lister_africantives(
                OR LOWER(a.description) LIKE $3
                OR LOWER(COALESCE(a.ville, '')) LIKE $3
            ))
+           AND ($4::VARCHAR IS NULL OR a.theme = $4)
          {order}
-         LIMIT $4 OFFSET $5",
+         LIMIT $5 OFFSET $6",
         colonnes = AFRICANTIVE_LISTE_COLONNES,
         order = order_clause
     );
@@ -114,6 +124,7 @@ pub async fn lister_africantives(
         .bind(&domaine_filtre)
         .bind(&pays_filtre)
         .bind(&terme_recherche)
+        .bind(&theme_filtre)
         .bind(par_page)
         .bind(offset)
         .fetch_all(pool.get_ref())
@@ -164,7 +175,7 @@ pub async fn obtenir_africantive(
         .bind(id)
         .fetch_optional(pool.get_ref())
         .await?
-        .ok_or_else(|| ApiErreur::NonTrouve(format!("Africantive avec id {} non trouvee", id)))?;
+        .ok_or_else(|| ApiErreur::NonTrouve(format!("Initiative avec id {} non trouvée", id)))?;
 
     let reponse = africantive.to_detail_response();
 
@@ -250,8 +261,12 @@ pub async fn creer_africantive(
     let ville = champ("ville");
     let site_web_url = champ("site_web_url");
     let lien_reseau_social = champ("lien_reseau_social");
-    // Precision conservee uniquement si le domaine choisi est « Autre »
-    let domaine_autre = if domaine.as_deref() == Some("Autre") {
+    let theme = champ("theme");
+    if theme.as_deref().is_some_and(|t| !theme_connu(t)) {
+        return Err(ApiErreur::Validation("Thème inconnu".into()));
+    }
+    // Précision conservée seulement si le thème choisi est « Autre »
+    let domaine_autre = if theme.as_deref() == Some(THEME_AUTRE) {
         champ("domaine_autre")
     } else {
         None
@@ -293,9 +308,9 @@ pub async fn creer_africantive(
             (titre, slug, description, image_couverture_url, domaine_id, domaine_autre,
              pays_id, ville, site_web_url, lien_reseau_social,
              contact1_courriel, contact1_telephone, contact1_adresse,
-             contact2_courriel, contact2_telephone, contact2_adresse, cree_par)
+             contact2_courriel, contact2_telephone, contact2_adresse, cree_par, theme)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10,
-                 $11, $12, $13, $14, $15, $16, $17)
+                 $11, $12, $13, $14, $15, $16, $17, $18)
          RETURNING id",
     )
     .bind(&titre)
@@ -315,6 +330,7 @@ pub async fn creer_africantive(
     .bind(&contact2_telephone)
     .bind(&contact2_adresse)
     .bind(utilisateur_id)
+    .bind(&theme)
     .fetch_one(pool.get_ref())
     .await?;
 

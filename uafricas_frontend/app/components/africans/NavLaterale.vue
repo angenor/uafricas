@@ -1,273 +1,270 @@
 <template>
-  <!-- Colonne de navigation : 312 px, 11 entrées, pas vertical de 44 px.
-       En dessous de lg, elle devient une bande horizontale défilante, la
-       maquette ne prévoit rien pour le mobile, c'est une décision d'intégration.
-       Les accordéons n'existent QUE dans la disposition verticale : déplier une
-       liste sous une bande qui défile horizontalement n'a pas de sens, et le
-       tiroir de la barre supérieure porte déjà ces sous-entrées en mobile. -->
-  <nav
-    class="af-nav flex gap-1 overflow-x-auto scrollbar-none py-2 lg:flex-col lg:overflow-visible lg:py-0"
-    :aria-label="t('coquille.nav.aria_principale')"
-  >
-    <!-- Un univers et ses applications forment UN bloc : même fond, même
-         arrondi, et un filet vertical aligné sur l'icône de l'univers qui
-         relie les applications à leur parent. Séparés, les deux niveaux se
-         lisaient comme deux menus distincts. -->
-    <div
-      v-for="entree in NAV_AFRICANS"
-      :key="entree.libelle"
-      class="shrink-0 transition-colors duration-200 lg:w-full lg:rounded-lg"
-      :class="entree.sousEntrees && estDeplie(entree) && 'lg:bg-af-chocolat/[0.05]'"
-      @pointerenter="entrer(entree, $event)"
-      @pointerleave="sortir(entree)"
-      @focusin="focaliser(entree)"
-      @focusout="defocaliser(entree, $event)"
-    >
-      <!-- Le fond d'état est porté par la LIGNE et non par le lien : posé sur
-           le lien seul, il s'arrêtait avant le chevron et coupait l'en-tête
-           de l'univers en deux pièces. -->
-      <div
-        class="flex items-center rounded-lg transition-colors"
-        :class="estActive(entree)
-          ? 'bg-af-chocolat/15 text-af-chocolat'
-          : entree.vers
-            ? 'text-af-encre hover:bg-af-chocolat/[0.07]'
-            : 'text-af-atone-2'"
+  <!-- Menu public (cahier des charges « nouveau menu », 12/12/2026) : quatre
+       entrées, les six catégories sous « Agir », leurs applications dans un
+       panneau. Sous 1024 px il se réduit à une barre d'icônes et s'ouvre PAR-DESSUS
+       la page : le contenu ne bouge pas. -->
+  <nav :aria-label="t('coquille.nav.aria_principale')">
+    <!-- ── Barre d'icônes (téléphone et tablette) ── -->
+    <div class="flex flex-col items-center gap-1 lg:hidden">
+      <button
+        type="button"
+        class="mb-1 grid size-9 place-items-center rounded-full border border-af-bordure bg-af-surface text-af-atone hover:text-af-chocolat"
+        :aria-label="t('menu.nav.rouvrir_aria')"
+        :aria-expanded="tiroirOuvert"
+        aria-controls="menu-colonne"
+        @click="ouvrirTiroir"
       >
-        <component
-          :is="entree.vers ? LienNuxt : 'span'"
-          :to="entree.vers ?? undefined"
-          class="flex flex-1 items-center gap-4 rounded-lg px-4 py-[11px] text-base font-bold whitespace-nowrap"
-          :class="!entree.vers && 'cursor-not-allowed'"
-          :title="entree.vers ? undefined : t('coquille.nav.route_non_rattachee')"
-        >
-          <font-awesome-icon :icon="entree.icone" class="size-6 shrink-0 text-lg" />
-          <span>{{ t(entree.cle) }}</span>
-        </component>
+        <AfricansIconeMenu nom="layout-sidebar-left-expand" class="size-[18px] rtl:-scale-x-100" />
+      </button>
 
-        <!-- Le chevron reste, le survol n'existant ni au toucher ni au
-             clavier : il ÉPINGLE l'univers ouvert, ou le referme. C'est un
-             bouton SÉPARÉ du lien : l'univers reste atteignable d'un clic. -->
+      <NuxtLink to="/" :class="classeIcone(actif === 'fil')" :aria-label="t('coquille.nav.fil')">
+        <AfricansIconeMenu nom="home" class="size-5" />
+      </NuxtLink>
+      <button type="button" :class="classeIcone(actif === 'agir' || !!situation.categorie)" :aria-label="t('menu.nav.agir')" @click="rouvrirSurAgir">
+        <AfricansIconeMenu nom="hand-finger" class="size-5" />
+      </button>
+      <NuxtLink v-for="e in ENTREES" :key="e.id" :to="e.vers" :class="classeIcone(actif === e.id)" :aria-label="t(e.cle)">
+        <AfricansIconeMenu :nom="e.icone" class="size-5" />
+      </NuxtLink>
+
+      <template v-if="nombreExplorer">
+        <span class="my-1 h-px w-7 bg-af-bordure" aria-hidden="true" />
+        <button type="button" :class="classeIcone(false)" :aria-label="t('menu.explorer.titre')" @click="rouvrirSurExplorer">
+          <AfricansIconeMenu nom="compass" class="size-5" />
+        </button>
+      </template>
+    </div>
+
+    <Transition name="af-voile">
+      <div v-if="tiroirOuvert" class="fixed inset-0 bg-af-encre/40 lg:hidden" aria-hidden="true" @click="fermerTiroir(true)" />
+    </Transition>
+
+    <!-- ── Le menu : colonne sur ordinateur, tiroir en dessous. `invisible` le
+         sort aussi de la tabulation quand il est fermé. ── -->
+    <div
+      id="menu-colonne"
+      ref="colonneRef"
+      tabindex="-1"
+      class="outline-none max-lg:fixed max-lg:start-0 max-lg:bottom-0 max-lg:w-[300px] max-lg:max-w-[85vw] max-lg:overflow-y-auto max-lg:border-e max-lg:border-af-bordure max-lg:bg-af-fond max-lg:p-3 max-lg:shadow-md max-lg:transition-[transform,visibility] max-lg:duration-200 max-lg:ease-out motion-reduce:transition-none"
+      :class="!tiroirOuvert && 'max-lg:invisible max-lg:-translate-x-full max-lg:rtl:translate-x-full'"
+      style="top: var(--spacing-af-barre)"
+    >
+      <div class="mb-1 flex justify-end lg:hidden">
         <button
-          v-if="entree.sousEntrees"
           type="button"
-          class="me-1 hidden size-9 shrink-0 place-items-center rounded-lg transition hover:text-af-chocolat lg:grid"
-          :class="estActive(entree) ? 'text-af-chocolat' : 'text-af-atone'"
-          :aria-expanded="estDeplie(entree)"
-          :aria-controls="`af-sous-nav-${identifiant(entree)}`"
-          :aria-label="estDeplie(entree) ? t('coquille.nav.replier', { univers: t(entree.cle) }) : t('coquille.nav.deplier', { univers: t(entree.cle) })"
-          @click="basculer(entree)"
+          class="flex items-center gap-1.5 rounded-full border border-af-bordure bg-af-surface px-3 py-1.5 text-[12px]/[1.3] text-af-atone hover:text-af-chocolat"
+          :aria-label="t('menu.nav.ranger_aria')"
+          @click="fermerTiroir(true)"
         >
-          <font-awesome-icon
-            icon="fa-solid fa-chevron-down"
-            class="text-xs transition-transform duration-200"
-            :class="estDeplie(entree) && 'rotate-180'"
-          />
+          <AfricansIconeMenu nom="layout-sidebar-left-collapse" class="size-3.5 rtl:-scale-x-100" />
+          {{ t('menu.nav.ranger') }}
         </button>
       </div>
 
-      <!-- Déroulé animé par `grid-template-rows` 0fr → 1fr : la hauteur
-           réelle n'a pas à être connue. Le contenu replié reste dans le DOM
-           (la recherche du navigateur le trouve) mais `inert` le retire de la
-           tabulation, sinon le clavier traverserait des liens invisibles. -->
-      <div
-        v-if="entree.sousEntrees"
-        :id="`af-sous-nav-${identifiant(entree)}`"
-        class="hidden transition-[grid-template-rows] duration-200 ease-out lg:grid"
-        :class="estDeplie(entree) ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
-        :inert="!estDeplie(entree) || undefined"
-      >
-        <div class="min-h-0 overflow-hidden">
-          <!-- 28 px = 16 de marge interne du lien + la moitié de l'icône de
-               24 px : le filet tombe pile sous le centre de l'icône. -->
-          <ul class="mt-0.5 mb-2 ms-7 flex flex-col gap-0.5 border-s border-af-chocolat/20 pe-2">
-            <li v-for="sous in entree.sousEntrees" :key="sous.to" class="relative">
-              <NuxtLink
-                :to="sous.to"
-                class="ms-2 flex items-center gap-3 rounded-lg px-3 py-1.5 text-[14px]/[1.4] transition-colors"
-                :class="sous.to === cibleLaPlusPrecise
-                  ? 'bg-af-chocolat/[0.1] font-bold text-af-chocolat'
-                  : 'text-af-corps hover:bg-af-chocolat/[0.07] hover:text-af-chocolat'"
-                :title="t(`${sous.cle}.description`)"
-              >
-                <!-- Repère posé SUR le filet : l'application courante se lit
-                     dans la continuité de l'arborescence. -->
-                <span
-                  v-if="sous.to === cibleLaPlusPrecise"
-                  class="absolute top-1.5 bottom-1.5 -left-px w-0.5 rounded-full bg-af-chocolat"
-                  aria-hidden="true"
-                />
-                <font-awesome-icon :icon="sous.icon" class="size-4 shrink-0" />
-                <span class="truncate">{{ t(`${sous.cle}.label`) }}</span>
-              </NuxtLink>
-            </li>
-          </ul>
-        </div>
-      </div>
+      <!-- Le retrait est porté par le padding de chaque ligne : le fond d'état et
+           la zone cliquable occupent toute la largeur de la colonne. -->
+      <ul>
+        <li>
+          <NuxtLink to="/" class="ps-4 pe-4" :class="classeLigne(actif === 'fil')">
+            <AfricansIconeMenu nom="home" :class="classeGlyphe(actif === 'fil')" />
+            <span class="min-w-0">{{ t('coquille.nav.fil') }}</span>
+          </NuxtLink>
+        </li>
+
+        <li>
+          <!-- Deux commandes sur une ligne : le libellé déplie ET mène à /agir, la
+               flèche déplie seulement. -->
+          <div class="relative">
+            <NuxtLink
+              to="/agir"
+              class="ps-9 pe-11"
+              :class="[classeLigne(actif === 'agir'), agirOuvert && 'font-semibold']"
+              @click="agirOuvert = true"
+            >
+              <AfricansIconeMenu nom="hand-finger" :class="classeGlyphe(actif === 'agir' || agirOuvert)" />
+              <span class="min-w-0">{{ t('menu.nav.agir') }}</span>
+            </NuxtLink>
+            <button
+              type="button"
+              class="absolute inset-y-0 end-0 grid w-11 place-items-center rounded"
+              :class="agirOuvert ? 'text-af-chocolat' : 'text-af-atone hover:text-af-chocolat'"
+              :aria-expanded="agirOuvert"
+              aria-controls="menu-categories"
+              :aria-label="agirOuvert ? t('menu.nav.replier_agir') : t('menu.nav.deplier_agir')"
+              @click="basculerAgir"
+            >
+              <AfricansIconeMenu
+                nom="chevron-down"
+                class="size-4 transition-transform duration-200 ease-out motion-reduce:transition-none"
+                :class="agirOuvert && 'rotate-180'"
+              />
+            </button>
+          </div>
+
+          <!-- Hauteur animée par 0fr → 1fr ; `inert` retire la liste repliée de la
+               tabulation sans la sortir du DOM. -->
+          <div
+            id="menu-categories"
+            class="grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none"
+            :class="agirOuvert ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+            :inert="!agirOuvert || undefined"
+          >
+            <div class="min-h-0 overflow-hidden">
+              <ul class="my-0.5 ms-[46px] border-s border-af-bordure">
+                <li v-for="categorie in MODULES_AFRICANS" :key="categorie.id">
+                  <button
+                    type="button"
+                    data-menu-categorie
+                    class="flex w-full items-center gap-2.5 rounded px-3.5 py-2 text-start text-[14px]/[1.4]"
+                    :class="panneau?.id === categorie.id
+                      ? 'bg-af-chocolat/[0.07] font-semibold text-af-encre'
+                      : situation.categorie?.id === categorie.id
+                        ? 'bg-af-chocolat/15 font-semibold text-af-chocolat'
+                        : 'text-af-encre hover:bg-af-chocolat/[0.07]'"
+                    :aria-expanded="panneau?.id === categorie.id"
+                    aria-haspopup="dialog"
+                    :aria-current="situation.categorie?.id === categorie.id ? 'true' : undefined"
+                    @click="ouvrirPanneau(categorie, $event)"
+                  >
+                    <AfricansIconeMenu
+                      :nom="categorie.icone"
+                      class="size-[19px]"
+                      :class="panneau?.id === categorie.id || situation.categorie?.id === categorie.id ? 'text-af-chocolat' : 'text-af-atone'"
+                    />
+                    <span class="min-w-0 flex-1">{{ t(`${categorie.cle}.label`) }}</span>
+                    <AfricansIconeMenu v-if="panneau?.id === categorie.id" nom="chevron-right" class="size-4 text-af-chocolat rtl:-scale-x-100" />
+                    <span v-else class="shrink-0 text-[12px] font-normal text-af-atone">{{ categorie.module }}</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <li v-for="e in ENTREES" :key="e.id">
+          <NuxtLink :to="e.vers" class="ps-9 pe-4" :class="classeLigne(actif === e.id)">
+            <AfricansIconeMenu :nom="e.icone" :class="classeGlyphe(actif === e.id)" />
+            <span class="min-w-0">{{ t(e.cle) }}</span>
+          </NuxtLink>
+        </li>
+      </ul>
+
+      <AfricansBlocExplorer ref="explorerRef" />
+
+      <AfricansTelechargerApplication />
+
+      <NuxtLink to="/decouvrir" class="flex items-center gap-3 px-4 py-2 text-[14px]/[1.4] text-af-atone hover:text-af-chocolat">
+        <AfricansIconeMenu nom="info-circle" class="size-[18px]" />
+        {{ t('coquille.barre.decouvrir') }}
+      </NuxtLink>
     </div>
 
-    <!-- Bouton d'action de la maquette. Il MÈNE à Codimoi : c'est le seul
-         module de la plateforme où un membre publie librement, le fil, lui,
-         agrège ce que les neuf sources produisent. -->
-    <AfricansBouton
-      vers="/codi-moi"
-      icone="fa-solid fa-plus"
-      class="mt-4 shrink-0 lg:w-full"
-    >
-      {{ t('commun.actions.publier') }}
-    </AfricansBouton>
+    <AfricansPanneauCategorie
+      v-if="panneau"
+      :key="panneau.id"
+      :categorie="panneau"
+      :declencheur="declencheur"
+      :colonne="colonneRef"
+      @fermer="fermerPanneau"
+    />
   </nav>
 </template>
 
 <script setup lang="ts">
-import { NAV_AFRICANS, type EntreeNav } from '~/utils/navigation-africans'
-
-/**
- * `<component :is="'NuxtLink'">` ne résout PAS le composant : la chaîne est
- * rendue telle quelle, et le navigateur reçoit une balise `<NuxtLink>` inerte
- * un lien qui n'en est pas un. `resolveComponent` le résout pour de bon.
- */
-const LienNuxt = resolveComponent('NuxtLink')
+import type { ComponentPublicInstance } from 'vue'
+import { MODULES_AFRICANS, type ModuleAfricans } from '~/utils/navigation-modules'
+import type { NomIconeMenu } from '~/utils/iconesMenu'
 
 const route = useRoute()
 const { t } = useI18n()
+const { situation, agirOuvert, synchroniserAgir } = useMenu()
+const { nombre: nombreExplorer } = useExplorer()
 
-const identifiant = (entree: EntreeNav) => entree.libelle.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+const ENTREES: Array<{ id: string, cle: string, icone: NomIconeMenu, vers: string }> = [
+  { id: 'jouer', cle: 'menu.nav.jouer', icone: 'device-gamepad-2', vers: '/activites' },
+  { id: 'reseauter', cle: 'menu.nav.reseauter', icone: 'users', vers: '/profil' },
+]
 
-/**
- * Le préfixe est nécessaire : `/codi-moi/quelque-chose` doit allumer
- * « Africarise ». Le cas `/` en est exclu, sinon toutes les entrées
- * s'allumeraient.
- */
-function correspond(cible: string, chemin: string): boolean {
-  if (cible === '/') return chemin === '/'
-  return chemin === cible || chemin.startsWith(`${cible}/`)
-}
-
-/** Toutes les destinations déclarées, univers et applications confondus. */
-const CIBLES: string[] = NAV_AFRICANS.flatMap(e => [
-  ...(e.vers ? [e.vers] : []), ...(e.sousEntrees?.map(s => s.to) ?? [])])
-
-/**
- * La cible la plus SPÉCIFIQUE qui corresponde à la route, la plus longue.
- *
- * Un simple préfixe ne suffit pas, parce que deux univers se chevauchent :
- * Novagouv vit sous `/universite/gouvernance`, qui est à l'intérieur du
- * `/universite` de Mindshiftlab. Aller sur Novagouv allumait donc Novagouv,
- * Mindshiftlab ET son application Muniversa, trois entrées surlignées pour
- * une seule page, et le membre ne savait plus où il se trouvait.
- *
- * Arbitrer par la longueur règle le cas sans déplacer aucune route :
- * `/universite/gouvernance` bat `/universite`, et sur `/universite` seul,
- * Mindshiftlab reste bien le gagnant.
- */
-const cibleLaPlusPrecise = computed(() => {
-  let gagnante = ''
-  for (const cible of CIBLES) {
-    if (correspond(cible, route.path) && cible.length > gagnante.length) gagnante = cible
-  }
-  return gagnante
+const actif = computed(() => {
+  if (route.path === '/') return 'fil'
+  if (route.path === '/agir') return 'agir'
+  return ENTREES.find(e => route.path === e.vers || route.path.startsWith(`${e.vers}/`))?.id ?? null
 })
 
-/**
- * Une entrée d'univers s'allume aussi quand la cible retenue est celle d'une de
- * ses applications : `/afrolang` appartient à Africarise, même si l'univers
- * pointe ailleurs. Sans cela, un membre dans Afrolang ne verrait rien de
- * surligné.
- */
-function estActive(entree: EntreeNav): boolean {
-  const gagnante = cibleLaPlusPrecise.value
-  if (!gagnante) return false
-  if (entree.vers === gagnante) return true
-  return entree.sousEntrees?.some(s => s.to === gagnante) ?? false
+synchroniserAgir()
+watch(() => route.path, synchroniserAgir)
+
+const classeLigne = (active: boolean) => [
+  'flex w-full items-center gap-3 rounded py-2.5 text-[15px]/[1.4]',
+  active ? 'bg-af-chocolat/15 font-semibold text-af-chocolat' : 'text-af-encre hover:bg-af-chocolat/[0.07]',
+]
+const classeGlyphe = (active: boolean) => ['size-[21px]', active ? 'text-af-chocolat' : 'text-af-atone']
+const classeIcone = (active: boolean) => [
+  'grid size-[42px] place-items-center rounded',
+  active ? 'bg-af-chocolat/15 text-af-chocolat' : 'text-af-atone hover:text-af-chocolat',
+]
+
+// ── Panneau d'une catégorie ──
+const colonneRef = ref<HTMLElement | null>(null)
+const panneau = ref<ModuleAfricans | null>(null)
+const declencheur = shallowRef<HTMLElement | null>(null)
+
+function ouvrirPanneau(categorie: ModuleAfricans, evenement: MouseEvent) {
+  if (panneau.value?.id === categorie.id) return fermerPanneau()
+  declencheur.value = evenement.currentTarget as HTMLElement
+  panneau.value = categorie
 }
 
-/**
- * Trois raisons d'afficher les applications d'un univers, cumulables :
- *  - `epingles` : ouvert par le chevron, ou d'office parce qu'on se trouve dans
- *    l'une de ses applications (arriver sur `/afrolang` sans voir où l'on est
- *    obligerait à reconstituer l'arborescence de tête) ;
- *  - `survole` : la souris est sur le bloc ;
- *  - `focalise` : le focus clavier est dans le bloc.
- */
-const epingles = ref<Set<string>>(new Set(
-  NAV_AFRICANS.filter(e => e.sousEntrees?.some(s => s.to === cibleLaPlusPrecise.value))
-    .map(e => e.libelle)))
-const survole = ref<string | null>(null)
-const focalise = ref<string | null>(null)
-
-/**
- * Univers refermé au chevron PENDANT qu'il était survolé : sans cette
- * exception, le survol le rouvrirait aussitôt et le clic semblerait sans
- * effet. L'exception tombe dès que la souris quitte le bloc.
- */
-const survolIgnore = ref<string | null>(null)
-
-const estDeplie = (entree: EntreeNav) =>
-  epingles.value.has(entree.libelle)
-  || (survole.value === entree.libelle && survolIgnore.value !== entree.libelle)
-  || focalise.value === entree.libelle
-
-/**
- * Intention de survol : l'ouverture attend un instant, sinon descendre la
- * colonne d'un geste déroulerait chaque univers traversé et ferait sauter
- * toutes les entrées suivantes sous le curseur. La fermeture attend aussi,
- * pour qu'un écart de quelques pixels hors du bloc ne le replie pas.
- */
-const DELAI_OUVERTURE = 150
-const DELAI_FERMETURE = 200
-let minuterie: ReturnType<typeof setTimeout> | undefined
-
-function entrer(entree: EntreeNav, evenement: PointerEvent) {
-  // Au toucher, `pointerenter` précède le clic : ouvrir ici doublerait le
-  // chevron et le refermerait aussitôt.
-  if (!entree.sousEntrees || evenement.pointerType !== 'mouse') return
-  clearTimeout(minuterie)
-  // Passer directement d'un univers ouvert à un autre ne doit pas attendre.
-  const delai = survole.value ? 0 : DELAI_OUVERTURE
-  minuterie = setTimeout(() => { survole.value = entree.libelle }, delai)
+function fermerPanneau(rendreLeFocus = false) {
+  panneau.value = null
+  if (rendreLeFocus) declencheur.value?.focus()
 }
 
-function sortir(entree: EntreeNav) {
-  if (!entree.sousEntrees) return
-  clearTimeout(minuterie)
-  if (survolIgnore.value === entree.libelle) survolIgnore.value = null
-  minuterie = setTimeout(() => {
-    if (survole.value === entree.libelle) survole.value = null
-  }, DELAI_FERMETURE)
+watch(() => route.fullPath, () => { fermerPanneau(); fermerTiroir() })
+
+function basculerAgir() {
+  agirOuvert.value = !agirOuvert.value
+  if (!agirOuvert.value) fermerPanneau()
 }
 
-function focaliser(entree: EntreeNav) {
-  if (entree.sousEntrees) focalise.value = entree.libelle
+// ── Tiroir (téléphone et tablette) ──
+const tiroirOuvert = ref(false)
+let origine: HTMLElement | null = null
+
+function ouvrirTiroir(evenement: MouseEvent) {
+  origine = evenement.currentTarget as HTMLElement
+  tiroirOuvert.value = true
+  nextTick(() => colonneRef.value?.focus({ preventScroll: true }))
 }
 
-function defocaliser(entree: EntreeNav, evenement: FocusEvent) {
-  const bloc = evenement.currentTarget as HTMLElement
-  // Le focus passe du lien à l'une de ses applications : on reste dans le bloc.
-  if (bloc.contains(evenement.relatedTarget as Node | null)) return
-  if (focalise.value === entree.libelle) focalise.value = null
+function fermerTiroir(rendreLeFocus = false) {
+  if (!tiroirOuvert.value) return
+  tiroirOuvert.value = false
+  if (rendreLeFocus) origine?.focus()
 }
 
-onBeforeUnmount(() => clearTimeout(minuterie))
-
-function basculer(entree: EntreeNav) {
-  const suivant = new Set(epingles.value)
-  if (estDeplie(entree)) {
-    suivant.delete(entree.libelle)
-    if (survole.value === entree.libelle) survolIgnore.value = entree.libelle
-    if (focalise.value === entree.libelle) focalise.value = null
-  }
-  else {
-    suivant.add(entree.libelle)
-  }
-  epingles.value = suivant
+function rouvrirSurAgir(evenement: MouseEvent) {
+  agirOuvert.value = true
+  ouvrirTiroir(evenement)
 }
 
-// Naviguer vers une application déplie son univers, y compris quand la
-// navigation vient d'ailleurs que de cette barre.
-watch(cibleLaPlusPrecise, (gagnante) => {
-  const univers = NAV_AFRICANS.find(e => e.sousEntrees?.some(s => s.to === gagnante))
-  if (univers && !epingles.value.has(univers.libelle))
-    epingles.value = new Set(epingles.value).add(univers.libelle)
-})
+const explorerRef = ref<ComponentPublicInstance | null>(null)
+function rouvrirSurExplorer(evenement: MouseEvent) {
+  ouvrirTiroir(evenement)
+  // Sur un petit écran, « Agir » déplié peut repousser le bloc sous le bord.
+  nextTick(() => (explorerRef.value?.$el as HTMLElement | undefined)?.scrollIntoView?.({ block: 'nearest' }))
+}
+
+// Échap ferme d'abord le panneau d'une catégorie (il écoute de son côté), puis
+// le tiroir.
+const surEchap = (e: KeyboardEvent) => {
+  if (e.key === 'Escape' && !panneau.value) fermerTiroir(true)
+}
+onMounted(() => document.addEventListener('keydown', surEchap))
+onBeforeUnmount(() => document.removeEventListener('keydown', surEchap))
 </script>
+
+<style scoped>
+.af-voile-enter-active, .af-voile-leave-active { transition: opacity 200ms ease-out; }
+.af-voile-enter-from, .af-voile-leave-to { opacity: 0; }
+</style>

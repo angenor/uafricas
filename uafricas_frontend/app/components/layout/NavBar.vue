@@ -1,7 +1,7 @@
 <template>
   <header class="absolute top-0 z-50 w-full bg-af-surface font-af shadow-sm">
     <!-- Mobile : Logo + hamburger -->
-    <div class="flex items-center justify-between lg:hidden px-4 h-16">
+    <div class="flex items-center justify-between xl:hidden px-4 h-16">
       <NuxtLink to="/">
         <img class="h-14 sm:h-16" src="/logos/logo_uafracas.png" alt="AfricanS Logo" />
       </NuxtLink>
@@ -26,7 +26,7 @@
     </div>
 
     <!-- Desktop : Logo à gauche + Navigation + Auth -->
-    <nav class="mx-auto hidden h-af-barre max-w-af-conteneur items-center gap-6 px-6 lg:flex">
+    <nav class="mx-auto hidden h-af-barre max-w-af-conteneur items-center gap-6 px-6 xl:flex">
       <NuxtLink to="/" class="shrink-0">
         <img class="h-[59px] w-auto" src="/logos/logo_uafracas.png" alt="AfricanS" />
       </NuxtLink>
@@ -47,7 +47,7 @@
                n'y a pas de méga-menu pour le porter. -->
           <NuxtLink
             :to="menu.to"
-            class="block rounded-lg px-4 py-2 text-[16px]/[1.4] font-bold whitespace-nowrap transition"
+            class="block rounded-lg px-2 py-2 text-[14px]/[1.4] font-bold whitespace-nowrap transition 2xl:px-4 2xl:text-[16px]/[1.4]"
             :class="pointer === menu.id ? 'bg-af-chocolat/[0.07] text-af-chocolat' : 'text-af-encre'"
           >
             {{ menu.label }}
@@ -59,7 +59,6 @@
             :image="menu.image"
             :menu-label="menu.label"
             :menu-to="menu.to"
-            :gradient="menu.gradient"
             :items="menu.items"
           />
         </div>
@@ -242,7 +241,7 @@
     >
       <nav
         v-if="mobileOpen"
-        class="lg:hidden bg-af-surface border-t border-af-bordure shadow-md max-h-[80vh] overflow-y-auto"
+        class="xl:hidden bg-af-surface border-t border-af-bordure shadow-md max-h-[80vh] overflow-y-auto"
       >
         <div class="flex flex-col py-2">
           <!-- Sections de menu -->
@@ -458,7 +457,7 @@ const handleLogout = async () => {
 const menus = computed(() => MODULES_AFRICANS.map(m => ({
   ...m,
   label: t(`${m.cle}.label`),
-  subtitle: t(`${m.cle}.subtitle`),
+  subtitle: m.module,
   description: t(`${m.cle}.description`),
   items: m.items.map(i => ({ ...i, label: t(`${i.cle}.label`), description: t(`${i.cle}.description`) })),
 })))

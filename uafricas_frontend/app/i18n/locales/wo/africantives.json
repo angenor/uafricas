@@ -1,11 +1,12 @@
 {
   "liste": {
-    "meta_titre": "Africantives - Ndefari Afrig - AfricanS",
+    "meta_titre": "Africans International - Ndefari Afrig - AfricanS",
     "meta_description": "Xamal ndefar yu Afrig yiy soppi kontinaa bi. Mbay, teknoloji, njàng, wér-gi-yaram ak yeneen.",
     "sous_titre": "Teral benn ndefar buy wone Afrig, askanu Afrig walla doomi Afrig yu nekk bitim-réew",
-    "aide": "Lan mooy Africantives ?",
+    "aide": "Lan mooy Africans International ?",
     "total": "amul benn ndefar | {n} ndefar | {n} ndefar",
-    "publier": "Siiwalal benn ndefar",
+    "publier": "Siiwalal sama ndefar",
+    "promouvoir": "Xamle sama ndefar",
     "recherche_libelle": "Seetal benn ndefar",
     "recherche_placeholder": "Tur, baat bu am solo…",
     "erreur_titre": "Njuumte ci yeb gi",
@@ -15,7 +16,6 @@
     "page_precedente": "Xët wi ci jiitu",
     "page_suivante": "Xët wi ci topp",
     "filtres": "Tànn",
-    "domaine": "Wàll",
     "tous_territoires": "Réew yépp",
     "trier_par": "Toftale ci",
     "tri_recent": "Yi gëna bees",
@@ -24,11 +24,6 @@
     "panneau_publier": "Siiwalal",
     "panneau_publier_texte": "Ndax yaa ngi yor benn ndefar buy wone Afrig, askanu Afrig walla doomi Afrig yu nekk bitim-réew ? Xamal ko.",
     "erreur_publication": "Njuumte am na bi ñuy siiwal."
-  },
-  "hero": {
-    "accroche": "Xamal ndefar yu Afrig yiy soppi kontinaa bi. Séddool sa bos !",
-    "recherche_placeholder": "Seetal benn ndefar...",
-    "initiatives": "Ndefar"
   },
   "carte": {
     "afrique": "Afrig"
@@ -52,7 +47,7 @@
     "connexion_texte": "Duggal ngir jokkoo ak ki yor ndefar bi",
     "retour_liste": "Dellu ci limu ndefar yi",
     "alerte_contact": "Sa ñaanu jokkoo yónnee nañu ko ki yor ndefar bi !",
-    "meta_titre": "{titre} - Africantives - AfricanS"
+    "meta_titre": "{titre} - Africans International - AfricanS"
   },
   "presentation": {
     "sous_titre": "Dëgëral ndefar yiy jëmal Afrig kanam",
@@ -64,7 +59,7 @@
     "objectif": "Teral jëfi askan ak yu mbootaay yi, dimbali mbir yiy sos liggéey ak njariñ, te dëgëral dimbalante ak ànd diggante askani Afrig ak askanu Afrig.",
     "compris": "Dégg naa",
     "fonctionnalites": {
-      "publier_titre": "Siiwal benn ndefar",
+      "publier_titre": "Siiwalal sama ndefar",
       "publier_texte": "Wonel sa mbir : melokaan bu leer, wàll, réew, lëkkalekaay ak jokkookaay, ak benn nataalu kaw.",
       "explorer_titre": "Wërngal ndefar yi",
       "explorer_texte": "Wërngal te tànnal ndefar yi ci wàllu liggéey ak ci réew, walla nga seet.",
@@ -81,10 +76,9 @@
     }
   },
   "publier": {
-    "titre": "Siiwalal benn ndefar",
+    "titre": "Siiwalal sama ndefar",
     "sous_titre": "Séddool sa ndefar bu Afrig ak mbooloo mi",
     "etape_initiative": "Ndefar bi",
-    "etape_domaine": "Wàll, bérab & lëkkalekaay",
     "etape_contacts": "Jokkookaay & nataal",
     "succes": "Siiwal nañu ndefar bi !",
     "champ_titre": "Turu ndefar bi",
@@ -92,8 +86,6 @@
     "compteur_titre": "{n}/350 araf (lu mu néew-néew 5)",
     "champ_description_placeholder": "Melokaanal sa ndefar bu baax : jubluwaay, njariñ, ñi mu jariñ…",
     "compteur_description": "{n} araf (lu mu néew-néew 20)",
-    "champ_domaine": "Wàllu liggéey",
-    "domaine_optionnel": "Tànnal benn wàll (warul)",
     "champ_domaine_autre": "Leeralal wàll wi",
     "champ_domaine_autre_placeholder": "Mel ni : Diplomasi panafrikeen",
     "territoire_choisir": "Tànnal benn réew",
@@ -129,28 +121,5 @@
     "introuvable": "Gisuñu ndefar bi",
     "creation": "Njuumte am na bi ñuy sos ndefar bi",
     "reseau": "Njuumte ci rezo bi"
-  },
-  "domaines": {
-    "tous": "Wàll yépp",
-    "agriculture": "Mbay",
-    "technologie": "Teknoloji",
-    "education": "Njàng",
-    "sante": "Wér-gi-yaram",
-    "energie": "Kuuraŋ",
-    "environnement": "Wér-gi-dund",
-    "finance": "Koppar",
-    "culture": "Aada",
-    "transport": "Yobbu",
-    "commerce": "Njaay",
-    "diaspora": "Mbootaayi doomi Afrig yu nekk bitim-réew",
-    "transfert_argent": "Yónnee xaalis",
-    "investissements": "Def koppar ci Afrig",
-    "reseautage": "Lëkkaloo ci liggéey",
-    "integration": "Dugg ci réew yi leen dalal",
-    "solidarite": "Mbootaayu dimbalante ak suqali ci Afrig",
-    "innovations": "Ndefar yu bees",
-    "entrepreneuriat": "Sos liggéeyukaay",
-    "union": "Booloo doomi Afrig",
-    "autre": "Leneen"
   }
 }

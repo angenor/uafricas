@@ -1,11 +1,12 @@
 {
   "liste": {
-    "meta_titre": "Africantives - Iniciativas Africanas - AfricanS",
+    "meta_titre": "Africans International - Iniciativas Africanas - AfricanS",
     "meta_description": "Descubra as iniciativas africanas que transformam o continente. Agricultura, tecnologia, educação, saúde e muito mais.",
     "sous_titre": "Valorizar uma iniciativa que destaque África, os afrodescendentes ou a diáspora africana",
-    "aide": "O que é a Africantives?",
+    "aide": "O que é a Africans International?",
     "total": "nenhuma iniciativa | {n} iniciativa | {n} iniciativas",
-    "publier": "Publicar uma iniciativa",
+    "publier": "Publicar a minha iniciativa",
+    "promouvoir": "Promover a minha iniciativa",
     "recherche_libelle": "Procurar uma iniciativa",
     "recherche_placeholder": "Título, palavra-chave…",
     "erreur_titre": "Erro de carregamento",
@@ -15,7 +16,6 @@
     "page_precedente": "Página anterior",
     "page_suivante": "Página seguinte",
     "filtres": "Filtros",
-    "domaine": "Área",
     "tous_territoires": "Todos os territórios",
     "trier_par": "Ordenar por",
     "tri_recent": "Mais recente",
@@ -24,11 +24,6 @@
     "panneau_publier": "Publicar",
     "panneau_publier_texte": "Lidera uma iniciativa que destaca África, os afrodescendentes ou a diáspora? Dê-a a conhecer.",
     "erreur_publication": "Ocorreu um erro durante a publicação."
-  },
-  "hero": {
-    "accroche": "Descubra as iniciativas africanas que transformam o continente. Partilhe a sua!",
-    "recherche_placeholder": "Procurar uma iniciativa...",
-    "initiatives": "Iniciativas"
   },
   "carte": {
     "afrique": "África"
@@ -52,7 +47,7 @@
     "connexion_texte": "Inicie sessão para contactar o promotor da iniciativa",
     "retour_liste": "Voltar à lista de iniciativas",
     "alerte_contact": "O seu pedido de contacto foi enviado ao promotor da iniciativa!",
-    "meta_titre": "{titre} - Africantives - AfricanS"
+    "meta_titre": "{titre} - Africans International - AfricanS"
   },
   "presentation": {
     "sous_titre": "Dar força às iniciativas que fazem avançar África",
@@ -64,7 +59,7 @@
     "objectif": "Valorizar o envolvimento cívico e associativo, apoiar os projetos geradores de emprego e de valor acrescentado e reforçar a solidariedade e a cooperação entre os povos africanos e afrodescendentes.",
     "compris": "Compreendi",
     "fonctionnalites": {
-      "publier_titre": "Publicar uma iniciativa",
+      "publier_titre": "Publicar a minha iniciativa",
       "publier_texte": "Apresente o seu projeto: descrição detalhada, área, território, ligações e contactos, com uma imagem de capa.",
       "explorer_titre": "Explorar as iniciativas",
       "explorer_texte": "Percorra e filtre as iniciativas por área de atividade e por território, ou faça uma pesquisa.",
@@ -81,10 +76,9 @@
     }
   },
   "publier": {
-    "titre": "Publicar uma iniciativa",
+    "titre": "Publicar a minha iniciativa",
     "sous_titre": "Partilhe a sua iniciativa africana com a comunidade",
     "etape_initiative": "A iniciativa",
-    "etape_domaine": "Área, local e ligações",
     "etape_contacts": "Contactos e imagem",
     "succes": "Iniciativa publicada com sucesso!",
     "champ_titre": "Título da iniciativa",
@@ -92,8 +86,6 @@
     "compteur_titre": "{n}/350 caracteres (mínimo 5)",
     "champ_description_placeholder": "Descreva a sua iniciativa em detalhe: objetivos, impacto, beneficiários…",
     "compteur_description": "{n} caracteres (mínimo 20)",
-    "champ_domaine": "Área de atividade",
-    "domaine_optionnel": "Selecione uma área (opcional)",
     "champ_domaine_autre": "Especifique a área",
     "champ_domaine_autre_placeholder": "Ex.: Diplomacia pan-africana",
     "territoire_choisir": "Selecione um território",
@@ -129,28 +121,5 @@
     "introuvable": "Iniciativa não encontrada",
     "creation": "Erro ao criar a iniciativa",
     "reseau": "Erro de rede"
-  },
-  "domaines": {
-    "tous": "Todas as áreas",
-    "agriculture": "Agricultura",
-    "technologie": "Tecnologia",
-    "education": "Educação",
-    "sante": "Saúde",
-    "energie": "Energia",
-    "environnement": "Ambiente",
-    "finance": "Finanças",
-    "culture": "Cultura",
-    "transport": "Transportes",
-    "commerce": "Comércio",
-    "diaspora": "Associações da diáspora",
-    "transfert_argent": "Transferência de dinheiro",
-    "investissements": "Investimentos em África",
-    "reseautage": "Networking profissional",
-    "integration": "Integração nos territórios de acolhimento",
-    "solidarite": "Associações de solidariedade e desenvolvimento em África",
-    "innovations": "Inovações",
-    "entrepreneuriat": "Empreendedorismo",
-    "union": "União dos africanos",
-    "autre": "Outro"
   }
 }

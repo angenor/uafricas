@@ -246,13 +246,13 @@
   },
   "gouvernance": {
     "goodhabits": {
-      "aide": "Goodhabits ezali nini ?",
+      "aide": "Goodways ezali nini ?",
       "erreur_chargement": "Ekoki te kozwa masalisi",
       "feliciter": "Kokumisa",
       "impact": "Bopusi",
       "impact_niveau": "Bopusi {niveau}",
       "meta_description": "Bomonisa misala ya ndakisa mpe oyo epesaka makanisi.",
-      "meta_titre": "Goodhabits : Boyangeli ya bana mboka | AfricanS",
+      "meta_titre": "Goodways : Boyangeli ya bana mboka | AfricanS",
       "preuve": "Elembeteli",
       "sous_titre": "Bomonisa misala ya ndakisa mpe oyo epesaka makanisi.",
       "vide": "Masalisi oyo epanzami ekomonana awa."
@@ -399,11 +399,6 @@
       "aucune": "Lisalisi moko te mpo na sikoyo",
       "contributions": "Masalisi",
       "dernieres": "Masalisi ya suka",
-      "espaces": {
-        "goodhabits": "Bomonisa misala ya ndakisa mpe oyo epesaka makanisi.",
-        "factcheck": "Botaleli ya makambo mpe etumba na nsango ya lokuta.",
-        "ideaforces": "Makanisi mpe makasi ya malamu mpo na Afrika."
-      },
       "espaces_titre": "Bisika misato ya bana mboka",
       "explorer": "Kotala",
       "meta_description": "Kosangisa bana mboka ya Afrika, bana na yango na mikili mosusu mpe diaspora mpo na kobongisa boyangeli ya politiki, ya bomoi ya bato mpe ya nkita ya Afrika.",

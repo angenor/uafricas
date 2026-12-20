@@ -178,7 +178,7 @@ pub struct AdminFactcheckQueryParams {
 }
 
 // ════════════════════════════════════════════════════════════════
-// Goodhabits (bonnes pratiques, table governance.bad_habit)
+// Goodways (bonnes pratiques, table governance.bad_habit)
 // ════════════════════════════════════════════════════════════════
 
 pub const ADMIN_BONNE_PRATIQUE_LISTE_COLONNES: &str =

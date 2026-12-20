@@ -911,7 +911,7 @@ export interface CreerProjetForm {
   difficultes_risques: string
 }
 
-// ── Innovation : Africantives ───────────────────────────────
+// ── Innovation : Africans International ───────────────────────────────
 
 export interface AdminAfricantive {
   id: string
@@ -920,6 +920,7 @@ export interface AdminAfricantive {
   etat: string
   image_couverture_url: string | null
   ville: string | null
+  theme: string | null
   cree_par: string
   created_at: string
   domaine_nom: string | null
@@ -936,6 +937,8 @@ export interface AdminAfricantiveDetail {
   etat: string
   image_couverture_url: string | null
   ville: string | null
+  theme: string | null
+  domaine_autre: string | null
   domaine_id: string | null
   pays_id: string | null
   cree_par: string
@@ -1206,7 +1209,7 @@ export interface AdminFactcheckReactions {
   nombre_dislikes: number
 }
 
-// ── Gouvernance : Goodhabits (bonnes pratiques) ───────────
+// ── Gouvernance : Goodways (bonnes pratiques) ───────────
 
 export interface AdminBonnePratique {
   id: string

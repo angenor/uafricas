@@ -161,7 +161,7 @@ onMounted(async () => {
     </template>
 
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Africamood', vers: '/vidafrica' }, { libelle: 'Vidafrica' }]">
+      <AfricansFilAriane :segments="[{ libelle: 'Africamood', vers: '/medias' }, { libelle: 'Vidafrica' }]">
         <template #action>
           <!-- La maquette dit « Partager du contenu ». Ce que le bouton ouvre
                est une PROPOSITION, soumise à modération avant publication. -->

@@ -1,22 +1,5 @@
 {
   "applis": {
-    "items": {
-      "codimoi": "Mgbanwe omenala",
-      "afrolang": "Asụsụ Afrịka",
-      "africalive": "Ihe omume na ndụ",
-      "africa_culture": "Omenala Afro",
-      "afromarket": "Ahịa Afrịka",
-      "afripulse": "Ohere",
-      "sabbafrica": "Mgbanwe sabbatical",
-      "librafrica": "Ọbá akwụkwọ dijitalụ",
-      "mindshiftlab": "Ọzụzụ na ihe ọmụma",
-      "novagouv": "Ọchịchị",
-      "africamood": "Mgbasa ozi Afrịka",
-      "africantives": "Ihe ọhụrụ Afrịka",
-      "africonnect": "Chọta ndị ikwu gị",
-      "rootstree": "Osisi ezinụlọ",
-      "diapertise": "Netwọk ndị ọkachamara"
-    },
     "surtitre": "Usoro dijitalụ",
     "titre": "Ngwa anyị",
     "intro": "Nyochaa usoro ngwa anyị iji jikọọ, mepee ma bulie Afrịka elu."
@@ -175,5 +158,9 @@
     "tous_territoires": "Mpaghara niile",
     "membres": "Ndị otu ị ga-amata",
     "expertise_validee": "Ọkachamara akwadoro"
+  },
+  "a_propos": {
+    "titre": "Maka AfricanS",
+    "partenaires_vide": "Nzukọ gị ọ na-akwado Afrịka na ụmụ ya bi ná mba ọzọ? Tụọ aro mmekọ: ndị otu anyị ga-aza gị."
   }
 }

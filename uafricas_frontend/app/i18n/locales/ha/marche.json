@@ -57,11 +57,11 @@
     "vendeur_verifie": "Mai sayarwa da aka tabbatar",
     "acheteur_verifie": "Mai saye da aka tabbatar",
     "budget": "Kasafi: {prix}",
-    "verifie_aide": "yana cikin kundin AfroZMarket"
+    "verifie_aide": "yana cikin kundin AfroZmarket"
   },
   "fil": {
     "publie": "An wallafa {quand}",
-    "bandeau": "{type} a AfroZMarket",
+    "bandeau": "{type} a AfroZmarket",
     "voir_annonce": "Duba tallan",
     "un_membre": "Wani memba",
     "action": "ya wallafa talla",
@@ -215,7 +215,7 @@
   },
   "favoris": {
     "titre": "Waɗanda na fi so",
-    "sous_titre": "Tallolin AfroZMarket da kuka ajiye.",
+    "sous_titre": "Tallolin AfroZmarket da kuka ajiye.",
     "vide_titre": "Babu abin da aka fi so",
     "vide_texte": "Ku zagaya kasuwa ku ƙara talloli cikin waɗanda kuka fi so.",
     "explorer": "Zagaya kasuwa",
@@ -233,11 +233,11 @@
     "confirmer_supprimer": "Share wannan talla gaba ɗaya?"
   },
   "index": {
-    "titre_page": "AfroZMarket: Kasuwar dukkan Afirka | AfricanS",
+    "titre_page": "AfroZmarket: Kasuwar dukkan Afirka | AfricanS",
     "meta_description": "Tallolin sayarwa, musaya da kyauta a duk faɗin Afirka: noma, kwamfuta, gidaje da filaye da sauransu.",
     "tri_recentes": "Mafi sabo",
     "sous_titre": "Saya, sayarwa, musaya da taimakon juna a duk faɗin nahiyar",
-    "aide": "Menene AfroZMarket?",
+    "aide": "Menene AfroZmarket?",
     "rechercher": "Bincika talla",
     "recherche_placeholder": "Kaya, aiki, kalmar bincike…",
     "annonces_mot": "talla | talla | talloli",

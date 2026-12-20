@@ -1,0 +1,52 @@
+{
+  "volets": {
+    "aria": "Ngalaba Africalive",
+    "evenements": "Mmemme",
+    "videos": "Vidiyo",
+    "themes": "Isiokwu na echiche"
+  },
+  "videos": {
+    "publier": "Bipụta vidiyo",
+    "sous_titre": "Ngwọta bara uru, nke ndị na-eji ya sere",
+    "nombre": "enweghị vidiyo | vidiyo {n} | vidiyo {n}",
+    "rechercher": "Chọọ vidiyo",
+    "vide": "Enwebeghị vidiyo.",
+    "vide_filtre": "Ọ nweghị vidiyo dabara na nhọrọ ndị a.",
+    "toutes": "Vidiyo niile",
+    "miennes": "Vidiyo m",
+    "miennes_vide": "Ị zibeghị vidiyo ọ bụla.",
+    "introuvable": "Vidiyo a adịghị ma ọ bụ na ọ nọghịzi n'ịntanetị.",
+    "voir_initiative": "Hụ atụmatụ ahụ",
+    "supprimer": "Hichapụ “{titre}”? Vidiyo ahụ ga-apụkwa na Africalive."
+  },
+  "etats": {
+    "en_cours": "A na-akwadebe ya",
+    "en_attente": "Na-eche nkwado",
+    "publie": "E bipụtala",
+    "refuse": "A jụrụ"
+  },
+  "formulaire": {
+    "sous_titre": "Otu nkeji ruo ise. Ndị otu anyị na-ele ya tupu e bipụta ya.",
+    "titre": "Aha vidiyo",
+    "fichier": "Site na ngwaọrụ m",
+    "youtube": "Njikọ YouTube",
+    "choisir": "Họrọ vidiyo",
+    "changer": "Gbanwee vidiyo",
+    "formats": "MP4, MOV ma ọ bụ WebM, nkeji 5 na 300 MB kacha",
+    "envoyer": "Zipu vidiyo",
+    "envoi": "Na-ezipu: {n}%",
+    "ne_pas_fermer": "Hapụ ibe a oghe mgbe a na-ezipu.",
+    "succes": "E zipụla vidiyo. A ga-agwa gị mgbe ndị otu lechara ya."
+  },
+  "erreurs": {
+    "poids": "Vidiyo a karịrị 300 MB. Belata ya ma ọ bụ see na 720p.",
+    "duree": "Vidiyo a karịrị nkeji 5.",
+    "video": "Tinye vidiyo ma ọ bụ njikọ YouTube.",
+    "theme": "Họrọ isiokwu; maka “Ọzọ”, kọwaa ya.",
+    "envoi": "Nzipu ahụ dara. Lelee njikọ gị wee nwaa ọzọ."
+  },
+  "initiative": {
+    "succes": "E bipụtala atụmatụ ahụ. Vidiyo ya ga-apụta mgbe ndị otu lechara ya.",
+    "echec": "E bipụtala atụmatụ ahụ, mana ezigaghị vidiyo ya: {erreur} Ị nwere ike ibipụta ya site na Africalive."
+  }
+}

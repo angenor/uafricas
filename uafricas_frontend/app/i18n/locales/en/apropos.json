@@ -22,7 +22,7 @@
     },
     "q6": {
       "question": "How can I contribute to governance?",
-      "reponse": "The “Governance” section lets you take part through several tools: FactCheck to verify information, IdeaForces to suggest constructive ideas, and Goodhabits to highlight good practices. Every contribution is moderated."
+      "reponse": "The “Governance” section lets you take part through several tools: FactCheck to verify information, IdeaForces to suggest constructive ideas, and Goodways to highlight good practices. Every contribution is moderated."
     },
     "q7": {
       "question": "Is the platform free?",
@@ -83,12 +83,17 @@
     "message_placeholder": "Describe your request...",
     "envoyer": "Send message",
     "coordonnees": "Our contact details",
-    "telephone": "Phone",
-    "suivez_nous": "Follow us",
     "questions_frequentes": "Frequently asked questions",
     "consulter_faq": "Check our FAQ for quick answers.",
     "voir_faq": "See the FAQ",
     "titre_page": "Contact - AfricanS",
-    "meta_description": "Contact the AfricanS team with any question or collaboration proposal."
+    "meta_description": "Contact the AfricanS team with any question or collaboration proposal.",
+    "envoi_en_cours": "Sending…",
+    "succes_titre": "Message sent",
+    "succes_texte": "The team will reply to you at {email}.",
+    "nouveau_message": "Write another message",
+    "erreur_champs": "Check the fields: the email address must be valid and the message at least 10 characters long.",
+    "erreur_limite": "Too many messages sent from this connection. Try again in an hour.",
+    "erreur_envoi": "The message was not sent. Try again, or write to us at {email}."
   }
 }

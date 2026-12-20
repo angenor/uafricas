@@ -263,7 +263,7 @@
 </template>
 
 <script setup lang="ts">
-import { LONGUEUR_MIN_RECHERCHE } from '~/composables/useRecherche'
+import { LONGUEUR_MIN_RECHERCHE, applicationNommee } from '~/composables/useRecherche'
 import type { LienRecherche } from '~/utils/rechercheTexte'
 
 const props = defineProps<{
@@ -405,10 +405,19 @@ const activer = (e: Entree) => {
   if (e.lien) router.push(e.lien)
 }
 
-/** Entrée : l'option choisie au clavier, sinon la page de résultats. */
+/**
+ * Entrée : l'option choisie au clavier, sinon l'application dont c'est le nom,
+ * sinon la page de résultats. Au back-office (`ecrans`), ses écrans priment.
+ */
 const valider = () => {
   const e = entrees.value[indexActif.value]
   if (e) return activer(e)
+  const application = props.ecrans ? null : applicationNommee(termeRecherche.value, t)
+  if (application) {
+    allerVersPage()
+    router.push(application)
+    return
+  }
   if (termeRecherche.value.trim().length >= LONGUEUR_MIN_RECHERCHE) {
     allerVersPage()
     router.push(lienPage())

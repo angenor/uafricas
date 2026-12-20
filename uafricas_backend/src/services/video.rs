@@ -138,3 +138,80 @@ pub async fn traiter(source: PathBuf, apercu_s: f64) -> Result<VideoTraitee, Api
     }
     res
 }
+
+// ─── Vidéos d'Africalive : jusqu'à cinq minutes, converties ─────────────────
+
+/// Cinq minutes, plus une seconde de tolérance.
+pub const DUREE_LONGUE_MAX_MS: i64 = 301_000;
+pub const POIDS_LONGUE_MAX: u64 = 300 * 1024 * 1024;
+
+/// MP4, MOV, 3GP ou WebM, reconnu à ses premiers octets. Une liste de lecture
+/// déguisée en vidéo ferait ouvrir à ffmpeg les fichiers qu'elle désigne.
+fn signature_connue(source: &Path) -> bool {
+    use std::io::Read;
+    let mut tete = [0u8; 12];
+    if std::fs::File::open(source).and_then(|mut f| f.read_exact(&mut tete)).is_err() {
+        return false;
+    }
+    tete.starts_with(&[0x1A, 0x45, 0xDF, 0xA3])
+        || matches!(&tete[4..8], b"ftyp" | b"moov" | b"mdat" | b"wide" | b"free" | b"skip")
+}
+
+/// Contrôle une vidéo à l'arrivée, sans la convertir. Rend sa durée (ms).
+pub async fn controler_longue(source: PathBuf) -> Result<i32, ApiErreur> {
+    tokio::task::spawn_blocking(move || {
+        if !signature_connue(&source) {
+            return Err(illisible());
+        }
+        let (duree_ms, _) = sonder(&source)?;
+        if duree_ms > DUREE_LONGUE_MAX_MS {
+            return Err(ApiErreur::Validation(format!(
+                "Vidéo trop longue : {} min {:02} s pour 5 minutes au plus. Raccourcissez-la avant de l'envoyer.",
+                duree_ms / 60_000,
+                duree_ms % 60_000 / 1000
+            )));
+        }
+        Ok(duree_ms as i32)
+    })
+    .await
+    .map_err(|e| ApiErreur::BaseDeDonnees(format!("Contrôle vidéo interrompu : {e}")))?
+}
+
+/// Convertit en MP4 H.264 720p, sans métadonnée, et tire une image d'aperçu.
+/// Les iPhone filment en HEVC, que tous les téléphones ne lisent pas, et cinq
+/// minutes en 1080p pèsent trop pour une connexion mobile. Rend le nom commun
+/// du `.mp4` et du `.jpg`, posés à côté de la source, effacée dans tous les cas.
+pub async fn convertir(source: PathBuf) -> Result<String, ApiErreur> {
+    tokio::task::spawn_blocking(move || {
+        let nom = uuid::Uuid::new_v4().to_string();
+        let fichier = source.with_file_name(format!("{nom}.mp4"));
+        let vignette = source.with_file_name(format!("{nom}.jpg"));
+        let res = lancer(&["-i".as_ref(), source.as_os_str(),
+            "-map".as_ref(), "0:v:0".as_ref(), "-map".as_ref(), "0:a:0?".as_ref(),
+            "-vf".as_ref(),
+            "scale='if(gte(iw,ih),trunc(min(1280,iw)/2)*2,-2)':'if(gte(iw,ih),-2,trunc(min(1280,ih)/2)*2)',format=yuv420p".as_ref(),
+            "-fpsmax".as_ref(), "30".as_ref(),
+            "-c:v".as_ref(), "libx264".as_ref(), "-preset".as_ref(), "veryfast".as_ref(),
+            "-crf".as_ref(), "26".as_ref(), "-threads".as_ref(), "2".as_ref(),
+            "-c:a".as_ref(), "aac".as_ref(), "-b:a".as_ref(), "96k".as_ref(), "-ac".as_ref(), "2".as_ref(),
+            "-map_metadata".as_ref(), "-1".as_ref(), "-map_chapters".as_ref(), "-1".as_ref(),
+            "-movflags".as_ref(), "+faststart".as_ref(), fichier.as_os_str()])
+            .and_then(|_| {
+                // L'image à une seconde ; la première si la vidéo est plus courte.
+                let apercu = |t: &str| lancer(&["-ss".as_ref(), t.as_ref(), "-i".as_ref(), fichier.as_os_str(),
+                    "-frames:v".as_ref(), "1".as_ref(), "-vf".as_ref(), "scale='min(720,iw)':-2".as_ref(),
+                    "-q:v".as_ref(), "4".as_ref(), vignette.as_os_str()]);
+                apercu("1")?;
+                if !vignette.exists() { apercu("0")?; }
+                Ok(())
+            });
+        let _ = std::fs::remove_file(&source);
+        if res.is_err() {
+            let _ = std::fs::remove_file(&fichier);
+            let _ = std::fs::remove_file(&vignette);
+        }
+        res.map(|_| nom)
+    })
+    .await
+    .map_err(|e| ApiErreur::BaseDeDonnees(format!("Conversion vidéo interrompue : {e}")))?
+}

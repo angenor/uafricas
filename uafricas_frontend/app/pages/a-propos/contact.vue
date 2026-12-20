@@ -39,118 +39,25 @@
     <!-- Contenu -->
     <section class="max-w-7xl mx-auto px-4 md:px-8 py-12">
       <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <!-- Formulaire -->
-        <div class="lg:col-span-3">
-          <div class="bg-af-surface rounded-lg shadow-sm border border-af-bordure p-6 md:p-8">
-            <h2 class="text-xl font-semibold text-af-encre mb-6 font-display">{{ t('apropos.contact.envoyer_message') }}</h2>
-
-            <form @submit.prevent class="space-y-5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="nom" class="block text-sm font-medium text-af-corps mb-1">{{ t('apropos.contact.nom_complet') }}</label>
-                  <input
-                    id="nom"
-                    type="text"
-                    class="w-full border-2 rounded-lg p-2.5 border-af-bordure focus:border-custom-green focus:outline-hidden transition-colors"
-                    :placeholder="t('auth.champs.nom_placeholder')"
-                  />
-                </div>
-                <div>
-                  <label for="email" class="block text-sm font-medium text-af-corps mb-1">{{ t('auth.champs.email') }}</label>
-                  <input
-                    id="email"
-                    type="email"
-                    class="w-full border-2 rounded-lg p-2.5 border-af-bordure focus:border-custom-green focus:outline-hidden transition-colors"
-                    :placeholder="t('auth.champs.email_placeholder')"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label for="sujet" class="block text-sm font-medium text-af-corps mb-1">{{ t('apropos.contact.sujet') }}</label>
-                <input
-                  id="sujet"
-                  type="text"
-                  class="w-full border-2 rounded-lg p-2.5 border-af-bordure focus:border-custom-green focus:outline-hidden transition-colors"
-                  :placeholder="t('apropos.contact.sujet_placeholder')"
-                />
-              </div>
-
-              <div>
-                <label for="message" class="block text-sm font-medium text-af-corps mb-1">{{ t('apropos.contact.message') }}</label>
-                <textarea
-                  id="message"
-                  rows="5"
-                  class="w-full border-2 rounded-lg p-2.5 border-af-bordure focus:border-custom-green focus:outline-hidden transition-colors resize-y"
-                  :placeholder="t('apropos.contact.message_placeholder')"
-                ></textarea>
-              </div>
-
-              <button
-                type="submit"
-                class="w-full sm:w-auto px-8 py-3 bg-custom-green text-white rounded-lg hover:bg-custom-green/90 transition-colors font-medium flex items-center justify-center gap-2"
-              >
-                <font-awesome-icon :icon="['fas', 'paper-plane']" />
-                {{ t('apropos.contact.envoyer') }}
-              </button>
-            </form>
-          </div>
+        <div class="lg:col-span-3 bg-af-surface rounded-lg border border-af-bordure p-5 md:p-8">
+          <h2 class="text-[22px]/[1.15] text-af-encre mb-6">{{ t('apropos.contact.envoyer_message') }}</h2>
+          <AProposFormulaireContact />
         </div>
 
-        <!-- Informations de contact -->
+        <!-- Coordonnées : l'adresse seule. Ni numéro de remplissage ni réseau
+             sans adresse ; ils reviendront le jour où ils existeront. -->
         <div class="lg:col-span-2 space-y-6">
-          <!-- Carte info -->
-          <div class="bg-af-surface rounded-lg shadow-sm border border-af-bordure p-6">
-            <h3 class="text-lg font-semibold text-af-encre mb-4 font-display">{{ t('apropos.contact.coordonnees') }}</h3>
-            <div class="space-y-4">
-              <a href="mailto:uafricas@gmail.com" class="flex items-center gap-3 text-af-corps hover:text-custom-green transition-colors">
-                <div class="w-10 h-10 rounded-full bg-custom-green/10 flex items-center justify-center flex-shrink-0">
-                  <font-awesome-icon :icon="['fas', 'envelope']" class="text-custom-green" />
-                </div>
-                <div>
-                  <p class="text-xs text-af-atone">{{ t('auth.champs.email') }}</p>
-                  <p class="text-sm font-medium">uafricas@gmail.com</p>
-                </div>
-              </a>
-              <div class="flex items-center gap-3 text-af-corps">
-                <div class="w-10 h-10 rounded-full bg-custom-chocolat/10 flex items-center justify-center flex-shrink-0">
-                  <font-awesome-icon :icon="['fas', 'phone']" class="text-custom-chocolat" />
-                </div>
-                <div>
-                  <p class="text-xs text-af-atone">{{ t('apropos.contact.telephone') }}</p>
-                  <p class="text-sm font-medium">00 00 00 00 00</p>
-                </div>
-              </div>
-            </div>
+          <div class="bg-af-surface rounded-lg border border-af-bordure p-6">
+            <h2 class="text-[18px]/[1.3] text-af-encre mb-3">{{ t('apropos.contact.coordonnees') }}</h2>
+            <p class="text-[14px]/[1.4] text-af-atone">{{ t('auth.champs.email') }}</p>
+            <a href="mailto:uafricas@gmail.com" class="text-[16px]/[1.5] font-semibold text-af-chocolat break-all hover:underline">uafricas@gmail.com</a>
           </div>
 
-          <!-- Réseaux sociaux -->
-          <div class="bg-af-surface rounded-lg shadow-sm border border-af-bordure p-6">
-            <h3 class="text-lg font-semibold text-af-encre mb-4 font-display">{{ t('apropos.contact.suivez_nous') }}</h3>
-            <div class="flex gap-3">
-              <a
-                v-for="reseau in reseauxSociaux"
-                :key="reseau.nom"
-                href="#"
-                :title="reseau.nom"
-                class="w-10 h-10 rounded-full flex items-center justify-center transition-colors"
-                :class="reseau.classes"
-              >
-                <font-awesome-icon :icon="['fab', reseau.icone]" class="w-5 h-5" />
-              </a>
-            </div>
-          </div>
-
-          <!-- FAQ rapide -->
-          <div class="bg-custom-green/5 rounded-lg border border-custom-green/20 p-6">
-            <h3 class="text-lg font-semibold text-af-encre mb-2 font-display">{{ t('apropos.contact.questions_frequentes') }}</h3>
-            <p class="text-sm text-af-corps mb-3">{{ t('apropos.contact.consulter_faq') }}</p>
-            <NuxtLink
-              to="/a-propos/faq"
-              class="inline-flex items-center gap-2 text-custom-green text-sm font-semibold hover:underline"
-            >
+          <div class="bg-af-surface rounded-lg border border-af-bordure p-6">
+            <h2 class="text-[18px]/[1.3] text-af-encre mb-2">{{ t('apropos.contact.questions_frequentes') }}</h2>
+            <p class="text-[14px]/[1.5] text-af-corps mb-3">{{ t('apropos.contact.consulter_faq') }}</p>
+            <NuxtLink to="/a-propos/faq" class="text-[14px]/[1.4] font-semibold text-af-chocolat hover:underline">
               {{ t('apropos.contact.voir_faq') }}
-              <font-awesome-icon :icon="['fas', 'arrow-right']" class="w-3 h-3" />
             </NuxtLink>
           </div>
         </div>
@@ -168,12 +75,4 @@ useHead({
     { name: 'description', content: () => t('apropos.contact.meta_description') }
   ]
 })
-
-const reseauxSociaux = [
-  { nom: 'Facebook', icone: 'facebook', classes: 'bg-af-indigo/10 text-af-indigo hover:bg-af-indigo/20' },
-  { nom: 'Twitter', icone: 'twitter', classes: 'bg-af-indigo/10 text-af-indigo hover:bg-af-indigo/20' },
-  { nom: 'LinkedIn', icone: 'linkedin', classes: 'bg-af-indigo/10 text-af-indigo hover:bg-af-indigo/20' },
-  { nom: 'Instagram', icone: 'instagram', classes: 'bg-af-faux/10 text-af-faux hover:bg-af-faux/20' },
-  { nom: 'YouTube', icone: 'youtube', classes: 'bg-af-faux/10 text-af-faux hover:bg-af-faux/20' },
-]
 </script>

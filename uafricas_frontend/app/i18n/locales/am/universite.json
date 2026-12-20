@@ -246,13 +246,13 @@
   },
   "gouvernance": {
     "goodhabits": {
-      "aide": "Goodhabits ምንድን ነው?",
+      "aide": "Goodways ምንድን ነው?",
       "erreur_chargement": "አስተዋጽኦዎችን መጫን አልተቻለም",
       "feliciter": "አመስግን",
       "impact": "ተጽዕኖ",
       "impact_niveau": "ተጽዕኖ: {niveau}",
       "meta_description": "አርአያና አነሳሽ ተነሳሽነቶችን ያጉሉ።",
-      "meta_titre": "Goodhabits: የዜጎች አስተዳደር | AfricanS",
+      "meta_titre": "Goodways: የዜጎች አስተዳደር | AfricanS",
       "preuve": "ማስረጃ",
       "sous_titre": "አርአያና አነሳሽ ተነሳሽነቶችን ያጉሉ።",
       "vide": "የታተሙ አስተዋጽኦዎች እዚህ ይታያሉ።"
@@ -399,11 +399,6 @@
       "aucune": "እስካሁን ምንም አስተዋጽኦ የለም",
       "contributions": "አስተዋጽኦዎች",
       "dernieres": "የቅርብ ጊዜ አስተዋጽኦዎች",
-      "espaces": {
-        "goodhabits": "አርአያና አነሳሽ ተነሳሽነቶችን ያጉሉ።",
-        "factcheck": "እውነታዎችን ማረጋገጥና የሐሰት መረጃን መዋጋት።",
-        "ideaforces": "ለአፍሪካ የሃሳብ ጥቆማዎችና አዎንታዊ ኃይሎች።"
-      },
       "espaces_titre": "ሦስቱ የዜጎች ቦታዎች",
       "explorer": "ዳስስ",
       "meta_description": "አፍሪካውያንን፣ የአፍሪካ ዝርያ ያላቸውን ዜጎችና ዳያስፖራውን በአፍሪካ የፖለቲካ፣ የማህበራዊና የኢኮኖሚ አስተዳደር መሻሻል ውስጥ ማሳተፍ።",

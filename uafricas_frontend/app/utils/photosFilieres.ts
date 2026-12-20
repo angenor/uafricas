@@ -1,5 +1,5 @@
 /**
- * Photos des filières d'AfroZMarket : médiathèque libre sous
+ * Photos des filières d'AfroZmarket : médiathèque libre sous
  * `public/medias-afrozmarket/` (Wikimedia Commons, crédits dans LICENCES.md).
  * Une filière sans photo n'a pas d'entrée : sa page montre son pictogramme.
  */

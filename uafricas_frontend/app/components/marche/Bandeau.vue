@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Bandeau d'AfroZMarket, commun à tous ses écrans.
+ * Bandeau d'AfroZmarket, commun à tous ses écrans.
  *
  * Remplace l'illustration `marche-afrique.png` : image de banque d'images filigranée
  * « pngtree », qui montrait des étals européens et occupait 315 px avant le
@@ -18,7 +18,7 @@ import { useZlecaf, type FiliereAPI, type PaysCarteAPI } from '~/composables/use
 const props = withDefaults(defineProps<{
   titre?: string
   sousTitre?: string
-  /** Le lien « C'est quoi AfroZMarket ? ». */
+  /** Le lien « C'est quoi AfroZmarket ? ». */
   avecAide?: boolean
   avecRecherche?: boolean
 }>(), { avecAide: true, avecRecherche: true })
@@ -111,7 +111,7 @@ const idListe = useId()
   <section class="border-b border-af-bordure bg-af-surface">
     <div class="mx-auto grid max-w-af-conteneur gap-5 px-6 py-6 md:py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-center">
       <div class="min-w-0">
-        <h1 class="text-[28px]/[1.15] text-af-encre md:text-[36px]/[1.15]">{{ props.titre ?? 'AfroZMarket' }}</h1>
+        <h1 class="text-[28px]/[1.15] text-af-encre md:text-[36px]/[1.15]">{{ props.titre ?? 'AfroZmarket' }}</h1>
         <p class="mt-2 max-w-prose text-[16px]/[1.5] text-af-corps">
           {{ props.sousTitre ?? t('marche.bandeau.sous_titre') }}
         </p>

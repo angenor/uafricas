@@ -150,6 +150,8 @@ const extraireErreurDirect = (e: unknown, defaut: string): string => {
 /** Parametres de filtre pour le listing */
 export interface EvenementFiltres {
   recherche?: string
+  /** Identifiant de thème (`utils/themesAfricalive`). */
+  theme?: string
   format?: string
   pays?: string
   /**
@@ -191,29 +193,9 @@ export const CLES_FORMAT: Record<string, string> = {
 
 export const ANNEES = ['2026', '2027', '2028', '2029']
 
-/** Thématiques proposées pour un événement (panafricain / développement durable) */
-export const THEMATIQUES_EVENEMENT = [
-  'Développement durable',
-  'Environnement & Climat',
-  'Entrepreneuriat',
-  'Éducation & Formation',
-  'Santé & Bien-être',
-  'Agriculture & Agroalimentaire',
-  'Technologie & Numérique',
-  'Culture & Arts',
-  'Gouvernance & Société civile',
-  'Énergie',
-  'Économie & Finance',
-  'Genre & Inclusion',
-  'Jeunesse & Leadership',
-  'Tourisme & Patrimoine',
-  'Sport',
-  'Autre',
-]
-
 /**
- * Clé i18n de chaque thématique. La valeur française reste celle envoyée à
- * l'API et stockée en base ; seul le libellé affiché est traduit.
+ * Anciennes thématiques, stockées par leur libellé français avant les thèmes
+ * communs (`utils/themesAfricalive`). Encore lues, plus proposées.
  */
 export const CLES_THEMATIQUES: Record<string, string> = {
   'Développement durable': 'evenements.thematiques.developpement_durable',
@@ -241,10 +223,11 @@ export const CLES_THEMATIQUES: Record<string, string> = {
  */
 export const useLibellesEvenement = () => {
   const { t } = useI18n()
+  const { nomTheme } = useThemesAfricalive()
   const libelleFormat = (v: string | null | undefined): string =>
     v ? (CLES_FORMAT[v] ? t(CLES_FORMAT[v]) : v) : ''
   const libelleThematique = (v: string | null | undefined): string =>
-    v ? (CLES_THEMATIQUES[v] ? t(CLES_THEMATIQUES[v]) : v) : ''
+    v ? nomTheme(v) || (CLES_THEMATIQUES[v] ? t(CLES_THEMATIQUES[v]) : v) : ''
   return { libelleFormat, libelleThematique }
 }
 
@@ -339,6 +322,7 @@ export const useEvenements = () => {
     try {
       const params = new URLSearchParams()
       if (filtres.recherche) params.set('recherche', filtres.recherche)
+      if (filtres.theme) params.set('theme', filtres.theme)
       if (filtres.format) params.set('format', filtres.format)
       if (filtres.pays) params.set('pays', filtres.pays)
       // 'tout' = aucun filtre de zone : le paramètre n'est pas envoyé.

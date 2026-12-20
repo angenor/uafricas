@@ -36,6 +36,7 @@ pub mod moderateurs_afrolang;
 pub mod propositions_salle;
 pub mod publications_afrolang;
 pub mod lexique_afrolang;
+pub mod africalive_videos;
 pub mod identites;
 pub mod gouvernance;
 pub mod radio_tele;

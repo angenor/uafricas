@@ -1,22 +1,5 @@
 {
   "applis": {
-    "items": {
-      "codimoi": "Kobongola mimeseno",
-      "afrolang": "Nkota ya Afrika",
-      "africalive": "Makita na direct",
-      "africa_culture": "Mimeseno ya Afrika",
-      "afromarket": "Zando ya Afrika",
-      "afripulse": "Mabaku",
-      "sabbafrica": "Kobongola na ntango ya bopemi",
-      "librafrica": "Bibliotɛki ya internet",
-      "mindshiftlab": "Mateya mpe boyebi",
-      "novagouv": "Boyangeli",
-      "africamood": "Bapanzi-nsango ya Afrika",
-      "africantives": "Makambo ya sika ya Afrika",
-      "africonnect": "Bozwa lisusu bato na bino",
-      "rootstree": "Nzete ya libota",
-      "diapertise": "Lisanga ya bayebi"
-    },
     "surtitre": "Mokili ya numeriki",
     "titre": "Ba-application na biso",
     "intro": "Bolukaluka ba-application na biso mpo na kokangisa, kokolisa mpe kopesa Afrika lokumu."
@@ -175,5 +158,9 @@
     "tous_territoires": "Bituka nyonso",
     "membres": "Basangani ya koyeba",
     "expertise_validee": "Boyebi endimami"
+  },
+  "a_propos": {
+    "titre": "Mpo na AfricanS",
+    "partenaires_vide": "Lisanga na bino ezali kosunga Afrika mpe bana na yango na mikili mosusu? Bósɛnga kosala elongo: ekipi ekoyanola bino."
   }
 }

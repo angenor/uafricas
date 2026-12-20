@@ -94,7 +94,7 @@ const routeLabels: Record<string, string> = {
   'mon-espace': 'coquille.fil_ariane.mon_espace',
   'gouvernance': 'coquille.fil_ariane.gouvernance',
   'factcheck': 'coquille.fil_ariane.factcheck',
-  'goodhabits': 'coquille.fil_ariane.goodhabits',
+  'goodways': 'coquille.fil_ariane.goodhabits',
   'ideaforces': 'coquille.fil_ariane.ideaforces',
   'bibliotheques': 'coquille.fil_ariane.bibliotheques',
   'actions': 'coquille.fil_ariane.actions',

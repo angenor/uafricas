@@ -13,6 +13,7 @@
     "fermer": "ለመዝጋት",
     "capitale": "ዋና ከተማ:",
     "categories": {
+      "applications": "መተግበሪያዎች",
       "evenements": "ዝግጅቶች",
       "marche": "የአፍሪካ ገበያ",
       "bibliotheque": "ቤተ መጻሕፍት",
@@ -24,7 +25,7 @@
       "formations": "ስልጠናዎች",
       "sabbatiques": "የሰንበት ዓመት ልውውጦች",
       "opportunites": "የአፍሪካ ዕድሎች",
-      "africantives": "Africantives",
+      "africantives": "Africans International",
       "proverbes": "ምሳሌዎችና ጥቅሶች",
       "membres": "አባላት",
       "factcheck": "FactCheck",
@@ -66,131 +67,7 @@
   },
   "nav": {
     "fil": "የዜና ምግብ",
-    "activites": "እንቅስቃሴዎች",
-    "communaute": "ማህበረሰብ",
-    "application": "የAfrican መተግበሪያ",
-    "aria_principale": "ዋና አሰሳ",
-    "route_non_rattachee": "ገና ያልተያያዘ መስመር",
-    "replier": "የ{univers} መተግበሪያዎችን ሰብስብ",
-    "deplier": "የ{univers} መተግበሪያዎችን ዘርጋ"
-  },
-  "univers": {
-    "africarise": {
-      "label": "Africarise",
-      "subtitle": "ባህል እና ማንነት",
-      "description": "የአፍሪካን የባህል እና የማንነት ብልጽግና ያግኙ እና ያክብሩ",
-      "apps": {
-        "afrolang": {
-          "label": "Afrolang",
-          "description": "ቋንቋዎቻችንን እናድን"
-        },
-        "codimoi": {
-          "label": "Codimoi",
-          "description": "ምርጥ ባህሎቻችንን እንጠብቅ"
-        },
-        "afripulse": {
-          "label": "Afripulse",
-          "description": "አፍሪካችንን እናስተዋውቅ"
-        },
-        "africaculture": {
-          "label": "Africa-culture",
-          "description": "እዚህም ሆነ በሌላ ቦታ በተለያየው ባህላችን እንበልጽግ"
-        }
-      }
-    },
-    "opafrica": {
-      "label": "Opafrica",
-      "subtitle": "ዕድሎች",
-      "description": "ዕድሎችን ይጠቀሙ እና ለአህጉሩ ልማት በተጨባጭ ይንቀሳቀሱ",
-      "apps": {
-        "rootstree": {
-          "label": "Rootstree",
-          "description": "የቤተሰብ ሐረግዎን ይሳሉ"
-        },
-        "africonnect": {
-          "label": "Africonnect",
-          "description": "የጠፋብዎትን ሰው ያግኙ"
-        },
-        "diapertise": {
-          "label": "Diapertise",
-          "description": "ከፍተኛ ሙያዊ ብቃትን ያንቀሳቅሱ"
-        },
-        "sabbafrica": {
-          "label": "Sabbafrica",
-          "description": "ሙያዎን በበጎ ፈቃደኝነት ያበርክቱ"
-        },
-        "afromarket": {
-          "label": "AfroZMarket",
-          "description": "የፓን-አፍሪካ የገበያ ቦታ"
-        }
-      }
-    },
-    "novagouv": {
-      "label": "Novagouv",
-      "subtitle": "አስተዳደር",
-      "description": "በአፍሪካ ግልጽ እና ተጠያቂ አስተዳደርን ማስፋፋት",
-      "apps": {
-        "factcheck": {
-          "label": "Factcheck",
-          "description": "ስለ አፍሪካ ያሉ የተሳሳቱ አመለካከቶችን ያረጋግጡ"
-        },
-        "ideaforces": {
-          "label": "Ideaforces",
-          "description": "በልማት ጉዳዮች ላይ ሀሳቦችን እና አቅጣጫዎችን ያጋሩ"
-        },
-        "goodhabits": {
-          "label": "Goodhabits",
-          "description": "ምርጡን ያጉሉ"
-        }
-      }
-    },
-    "mindshiftlab": {
-      "label": "Mindshiftlab",
-      "subtitle": "ስልጠና እና እውቀት",
-      "description": "ለአህጉሩ ይሰልጥኑ እና አዳዲስ ክህሎቶችን ያዳብሩ",
-      "apps": {
-        "africalive": {
-          "label": "Africalive",
-          "description": "አፍሪካን እና ልማቷን የሚያጎላ ዝግጅት ያዘጋጁ"
-        },
-        "humantech": {
-          "label": "Humantech",
-          "description": "ከሰው ቤተ መጻሕፍት ጋር ይነጋገሩ"
-        },
-        "librafrica": {
-          "label": "Librafrica",
-          "description": "አፍሪካውያን እና ትምህርት ቤቶች ሥራዎችዎን እንዲያነቡ ያስችሉ"
-        },
-        "muniversa": {
-          "label": "Muniversa",
-          "description": "Mindshift University of Africa፣ በቅድሚያ ጉዳዮች ላይ ማስተማር"
-        }
-      }
-    },
-    "africantives": {
-      "label": "Africantives",
-      "subtitle": "ተነሳሽነቶች እና ፕሮጀክቶች",
-      "description": "ለአህጉሩ ልማት ተስፋ ሰጪ የሆኑ ተነሳሽነቶችን እና ፕሮጀክቶችን ማጉላት"
-    },
-    "africamood": {
-      "label": "Africamood",
-      "subtitle": "ሚዲያ",
-      "description": "የአፍሪካ አህጉርን የሚዲያ እና የባህል ዜናዎች ይከታተሉ",
-      "apps": {
-        "vidafrica": {
-          "label": "Vidafrica",
-          "description": "ሙዚቃዎ እና ስለ አፍሪካ ልዩ ቪዲዮዎች በእጅዎ"
-        },
-        "tele": {
-          "label": "ቴሌቪዥን",
-          "description": "ለአፍሪካ አንድነት እና ልማት የሚያገለግል ቴሌቪዥን"
-        },
-        "radio": {
-          "label": "ሬዲዮ",
-          "description": "ለአፍሪካ አንድነት እና ልማት የሚያገለግል ሬዲዮ"
-        }
-      }
-    }
+    "aria_principale": "ዋና አሰሳ"
   },
   "carte_evenement": {
     "type": "ዓይነት: {type}"
@@ -285,8 +162,8 @@
     "rechercher": "በAfricanS ላይ ፈልግ",
     "rechercher_placeholder": "በAfricanS ላይ ፈልግ…",
     "mon_compte": "መለያዬ",
-    "decouvrir": "AfricanSን ያግኙ",
-    "administration": "አስተዳደር"
+    "administration": "አስተዳደር",
+    "decouvrir": "AfricanSን ያግኙ"
   },
   "lateral": {
     "attout": {
@@ -306,11 +183,11 @@
           "description": "በቀጥታ የሚካሄዱ ዝግጅቶች እና ስብሰባዎች"
         },
         "centres": {
-          "label": "Africa-culture",
+          "label": "Afroculture",
           "description": "የአፍሪካ-ዳያስፖራ የባህል ልውውጦች"
         },
         "marche_africain": {
-          "label": "AfroZMarket",
+          "label": "AfroZmarket",
           "description": "የፓን-አፍሪካ የገበያ ቦታ"
         },
         "experts": {
@@ -342,7 +219,7 @@
           "description": "የአህጉሩ ሚዲያዎች እና ዜናዎች"
         },
         "africantives": {
-          "label": "Africantives",
+          "label": "Africans International",
           "description": "የአፍሪካ ፈጠራዎች እና ጀማሪ ኩባንያዎች"
         },
         "retrouve_amis": {
@@ -438,17 +315,17 @@
     "mon_espace": "የእኔ ቦታ",
     "gouvernance": "አስተዳደር",
     "factcheck": "FactCheck",
-    "goodhabits": "Goodhabits",
+    "goodhabits": "Goodways",
     "ideaforces": "IdeaForces",
     "bibliotheques": "ቤተ መጻሕፍት",
     "actions": "ተግባራት",
     "medias": "ሚዲያዎች",
-    "radios": "ሬዲዮዎች",
-    "radio": "ሬዲዮ",
+    "radios": "Africans Radio",
+    "radio": "Africans Radio",
     "africans": "Africans",
     "nationales": "ብሔራዊ",
-    "tele": "ቴሌቪዥን",
-    "africa_culture": "AfricaCulture",
+    "tele": "Africans Télé",
+    "africa_culture": "Afroculture",
     "echanges_sabbatiques": "የሰንበት ዓመት ልውውጦች",
     "opportunite_afrique": "በአፍሪካ ያሉ ዕድሎች",
     "africain_afro_americain": "Afrocult",

@@ -8,7 +8,7 @@
       >
         <template v-if="annonce" #action>
           <div class="flex flex-wrap items-center justify-end gap-2">
-            <CommonBoutonPartager sombre :texte="`${annonce.titre}, sur AfroZMarket`" />
+            <CommonBoutonPartager sombre :texte="`${annonce.titre}, sur AfroZmarket`" />
             <span
               v-if="annonce.sens === 'demande'"
               class="rounded border border-af-encre bg-af-surface px-4 py-2 text-[14px]/[1.4] font-bold text-af-encre"
@@ -29,7 +29,7 @@
 
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'AfroZMarket', vers: '/marche-africain' }, { libelle: t('marche.bandeau.annonces_titre'), vers: '/marche-africain/annonces' }, { libelle: annonce?.titre ?? t('marche.detail.annonce') }]"
+        :segments="[{ libelle: 'AfroZmarket', vers: '/marche-africain' }, { libelle: t('marche.bandeau.annonces_titre'), vers: '/marche-africain/annonces' }, { libelle: annonce?.titre ?? t('marche.detail.annonce') }]"
       />
     </template>
 

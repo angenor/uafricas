@@ -6,6 +6,8 @@ definePageMeta({ layout: 'admin', middleware: ['admin'] })
 
 const { africantives, filtres, pagination, sort, loading, chargerListe, supprimer, allerPage, changerTri, reinitialiserPagination } = useAdminAfricantives()
 
+const { libelleInitiative } = useThemesAfricalive()
+
 const showDelete = ref(false)
 const deleteTarget = ref<{ id: string; nom: string } | null>(null)
 const deleteLoading = ref(false)
@@ -13,7 +15,8 @@ const deleteLoading = ref(false)
 const colonnes: TableColumn[] = [
   { key: 'titre', label: 'Titre', sortable: true },
   { key: 'etat', label: 'État', sortable: true, width: 'w-28', align: 'center' },
-  { key: 'domaine_nom', label: 'Domaine', width: 'w-36' },
+  { key: 'theme', label: 'Thème', width: 'w-36',
+    format: (v: string | null, row: any) => libelleInitiative(v, row.domaine_nom) || '-' },
   { key: 'pays_nom', label: 'Territoire', width: 'w-32' },
   { key: 'auteur_nom', label: 'Auteur', width: 'w-36',
     format: (_v: string, row: any) => `${row.auteur_prenom} ${row.auteur_nom}` },
@@ -62,10 +65,10 @@ watch([() => pagination.page, () => pagination.parPage, () => sort.column, () =>
 
 <template>
   <div>
-    <AdminPageHeader titre="Africantives" sous-titre="Gerer les initiatives africaines">
+    <AdminPageHeader titre="Africans International" sous-titre="Gérer les initiatives africaines">
       <template #actions>
         <NuxtLink to="/admin/africantives/create" class="btn btn-primary btn-sm">
-          <font-awesome-icon icon="plus" class="mr-1" /> Nouvelle africantive
+          <font-awesome-icon icon="plus" class="mr-1" /> Nouvelle initiative
         </NuxtLink>
       </template>
     </AdminPageHeader>

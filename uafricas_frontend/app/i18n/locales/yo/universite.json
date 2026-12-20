@@ -246,13 +246,13 @@
   },
   "gouvernance": {
     "goodhabits": {
-      "aide": "Kí ni Goodhabits ?",
+      "aide": "Kí ni Goodways ?",
       "erreur_chargement": "A kò lè gbé àwọn ìdásí wọlé",
       "feliciter": "Kí i kú iṣẹ́",
       "impact": "Ipa",
       "impact_niveau": "Ipa {niveau}",
       "meta_description": "Ẹ gbé àwọn ìgbésẹ̀ àwòkọ́ṣe tó ń ṣíni lórí lárugẹ.",
-      "meta_titre": "Goodhabits : Ìjọba aráàlú | AfricanS",
+      "meta_titre": "Goodways : Ìjọba aráàlú | AfricanS",
       "preuve": "Ẹ̀rí",
       "sous_titre": "Ẹ gbé àwọn ìgbésẹ̀ àwòkọ́ṣe tó ń ṣíni lórí lárugẹ.",
       "vide": "Àwọn ìdásí tí a tẹ̀ jáde yóò hàn níbí."
@@ -399,11 +399,6 @@
       "aucune": "Kò tíì sí ìdásí kankan",
       "contributions": "Àwọn ìdásí",
       "dernieres": "Àwọn ìdásí tuntun",
-      "espaces": {
-        "goodhabits": "Ẹ gbé àwọn ìgbésẹ̀ àwòkọ́ṣe tó ń ṣíni lórí lárugẹ.",
-        "factcheck": "Ìṣàyẹ̀wò òtítọ́ àti ìjàkadì sí ìròyìn èké.",
-        "ideaforces": "Àbá èrò àti agbára rere fún Áfíríkà."
-      },
       "espaces_titre": "Àyè aráàlú mẹ́ta náà",
       "explorer": "Ṣàwárí",
       "meta_description": "Kíkó àwọn aráàlú Áfíríkà, àwọn ìran Áfíríkà àti àwọn ọmọ Áfíríkà ní òkè òkun sínú ìmúdára ìjọba òṣèlú, àwùjọ àti ọrọ̀ ajé Áfíríkà.",

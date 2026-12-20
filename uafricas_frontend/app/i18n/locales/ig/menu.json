@@ -1,0 +1,166 @@
+{
+  "nav": {
+    "agir": "Mee ihe",
+    "jouer": "Gwuo egwu",
+    "reseauter": "Jikọọ",
+    "telecharger": "Budata ngwa ahụ",
+    "bientot": "Na-abịa",
+    "deplier_agir": "Gosi ụdị ndị dị",
+    "replier_agir": "Zoo ụdị ndị dị",
+    "ranger": "Kpuchie",
+    "ranger_aria": "Kpuchie kọlụm menu",
+    "rouvrir_aria": "Meghee kọlụm menu ọzọ",
+    "fermer_panneau": "Mechie",
+    "autres_applications": "Ngwa ndị ọzọ: {categorie}"
+  },
+  "explorer": {
+    "titre": "Nyochaa",
+    "tout_fermer": "Mechie ha niile",
+    "fermer": "Wepụ {application} na Nyochaa"
+  },
+  "panneau": {
+    "voir_tout": "Hụ ha niile: {categorie}"
+  },
+  "categories": {
+    "heritage": {
+      "label": "Ihe nketa dị ndụ",
+      "titre": "Ihe nketa dị ndụ",
+      "description": "Asụsụ, ncheta, ezinụlọ na ihe nketa omenala Afrịka"
+    },
+    "opportunites": {
+      "label": "Ohere",
+      "titre": "Ohere",
+      "description": "Njem nleta, ahịa, ọrụ afọ ofufo na nka ọkachamara na-ejere kọntinent ahụ ozi"
+    },
+    "gouvernance": {
+      "label": "Ọchịchị",
+      "titre": "Ọchịchị",
+      "description": "Ozi enyochara, echiche ụmụ amaala na omume ọma"
+    },
+    "savoirs": {
+      "label": "Amamihe",
+      "titre": "Amamihe",
+      "description": "Ihe omume, ọbá akwụkwọ na mahadum"
+    },
+    "initiatives": {
+      "label": "Atụmatụ Afrịka",
+      "titre": "Atụmatụ ndị Afrịka na ndị sitere n'Afrịka",
+      "description": "Ihe ọhụrụ, ịchụ nta ego na ọrụ ngo ndị pụtara ìhè"
+    },
+    "medias": {
+      "label": "Mgbasa ozi",
+      "titre": "Mgbasa ozi",
+      "description": "Vidiyo, telivishọn na redio"
+    }
+  },
+  "apps": {
+    "afrolang": {
+      "label": "Afrolang",
+      "description": "Nchekwa asụsụ obodo"
+    },
+    "codimoi": {
+      "label": "Codimoi",
+      "description": "Idekọ na ichekwa ncheta na ụkpụrụ"
+    },
+    "rootstree": {
+      "label": "Rootstree",
+      "description": "Iwu osisi ezinụlọ n'ụzọ echekwara"
+    },
+    "africonnect": {
+      "label": "Africonnect",
+      "description": "Njikọghachi ndị mmadụ"
+    },
+    "afroculture": {
+      "label": "Afroculture",
+      "description": "Ịkwalite ihe nketa omenala Afrịka gafere ókèala"
+    },
+    "afripulse": {
+      "label": "Afripulse",
+      "description": "Mmepe njem nleta"
+    },
+    "afrozmarket": {
+      "label": "AfroZmarket",
+      "description": "Ahịa dijitalụ iji mee ka ZLECAF gaa ngwa ngwa"
+    },
+    "sabbafrica": {
+      "label": "Sabbafrica",
+      "description": "Ọrụ afọ ofufo sabbatik"
+    },
+    "diapertise": {
+      "label": "Diapertise",
+      "description": "Ndị ọkachamara nọ na mba ọzọ na ndị sitere n'Afrịka"
+    },
+    "factcheck": {
+      "label": "Factcheck",
+      "description": "Ọgụ megide ozi ụgha gbasara Afrịka"
+    },
+    "ideaforces": {
+      "label": "Ideaforces",
+      "description": "Echiche ụmụ amaala maka mmepe"
+    },
+    "goodways": {
+      "label": "Goodways",
+      "description": "Ịgba omume ọma ume na ngalaba niile"
+    },
+    "africalive": {
+      "label": "Africalive",
+      "description": "Ihe omume na ndụ maka njikọ na ịchụ nta ego n'Afrịka"
+    },
+    "humantech": {
+      "label": "Humantech",
+      "description": "Ọbá akwụkwọ dị ndụ gbasara isiokwu dị mkpa maka njikọ Afrịka"
+    },
+    "librafrica": {
+      "label": "Librafrica",
+      "description": "Akwụkwọ dị mfe nweta maka nchọcha na mmepe"
+    },
+    "muniversa": {
+      "label": "Muniversa",
+      "description": "Mahadum lekwasịrị anya na mkpa mmepe ndị dị ngwa na ndị na-apụta ọhụrụ"
+    },
+    "africans_international": {
+      "label": "Africans International",
+      "description": "Ihe ọhụrụ na ịchụ nta ego"
+    },
+    "dix_projets": {
+      "label": "Ọrụ ngo 10 nke Africans World",
+      "description": "Ọrụ ngo 10 pụtara ìhè Africans World na-akwado"
+    },
+    "vidafrica": {
+      "label": "Vidafrica",
+      "description": "Vidiyo na egwu obodo nwere ndepụta okwu n'asụsụ mba ụwa"
+    },
+    "tele": {
+      "label": "Africans TV",
+      "description": "Onyonyo maka njikọ na mmepe Afrịka"
+    },
+    "radio": {
+      "label": "Africans Redio",
+      "description": "Olu maka njikọ na mmepe Afrịka"
+    }
+  },
+  "agir": {
+    "titre": "Mee ihe",
+    "slogan": "Afrịka, otu Mba maka mmepe na-adigide",
+    "meta_description": "Ngwa iri abụọ na otu nke AfricanS, ahaziri n'ụdị isii.",
+    "voir_tout": "Hụ ha niile"
+  },
+  "categorie": {
+    "applications": "Ngwa",
+    "voir_aussi": "Hụkwa"
+  },
+  "projets": {
+    "servi_par": "Ngwa ndị na-enye aka",
+    "a_definir": "Ngwa na-abịa",
+    "p1": "Nnwere onwe ịgagharị na ZLECAF",
+    "p2": "Ebe nleba anya njikọ",
+    "p3": "Ahịa dijitalụ ZLECAF",
+    "p4": "Ntinye aka ndị nọ na mba ọzọ",
+    "p5": "Ọgụ megide ozi ụgha",
+    "p6": "Ncheta ezinụlọ",
+    "p7": "Ihe nketa tupu ọchịchị ndị ọcha na nke oge a",
+    "p8": "Etiti njem nleta Afrịka",
+    "p9": "Ụkpụrụ na omume ọma",
+    "p10": "Asụsụ obodo Afrịka"
+  }
+}

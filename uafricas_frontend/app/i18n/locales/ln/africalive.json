@@ -1,0 +1,52 @@
+{
+  "volets": {
+    "aria": "Biteni ya Africalive",
+    "evenements": "Milulu",
+    "videos": "Bavideo",
+    "themes": "Mitó mpe makanisi"
+  },
+  "videos": {
+    "publier": "Kobimisa video",
+    "sous_titre": "Biyano ya solo, ekangami na baye basalelaka yango",
+    "nombre": "video te | video {n} | bavideo {n}",
+    "rechercher": "Koluka video",
+    "vide": "Video ezali naino te.",
+    "vide_filtre": "Video moko te ekokani na masengami oyo.",
+    "toutes": "Bavideo nyonso",
+    "miennes": "Bavideo na ngai",
+    "miennes_vide": "Otindi naino video te.",
+    "introuvable": "Video oyo ezali te to ezali lisusu na internet te.",
+    "voir_initiative": "Kotala libongisi",
+    "supprimer": "Kolongola « {titre} » ? Video ekolongwa mpe na Africalive."
+  },
+  "etats": {
+    "en_cours": "Ezali kobongisama",
+    "en_attente": "Ezali kozela ndingisa",
+    "publie": "Ebimisami",
+    "refuse": "Eboyami"
+  },
+  "formulaire": {
+    "sous_titre": "Banda miniti moko kino mitano. Ekipi etalaka yango liboso ya kobimisa.",
+    "titre": "Motó ya video",
+    "fichier": "Uta na aparɛyi na ngai",
+    "youtube": "Lien ya YouTube",
+    "choisir": "Pona video",
+    "changer": "Bongola video",
+    "formats": "MP4, MOV to WebM, miniti 5 mpe 300 Mo na koleka",
+    "envoyer": "Tinda video",
+    "envoi": "Kotinda: {n}%",
+    "ne_pas_fermer": "Tika lokasa oyo ya kofungwama ntango ezali kotindama.",
+    "succes": "Video etindami. Okoyebisama ntango ekipi etali yango."
+  },
+  "erreurs": {
+    "poids": "Video oyo eleki 300 Mo. Kata yango mokuse to kanga na 720p.",
+    "duree": "Video oyo eleki miniti 5.",
+    "video": "Bakisa video to lien ya YouTube.",
+    "theme": "Pona motó ya likambo; mpo na « Mosusu », limbola yango.",
+    "envoi": "Kotinda elongi te. Tala connexion na yo mpe meka lisusu."
+  },
+  "initiative": {
+    "succes": "Libongisi ebimisami. Video na yango ekomonana ntango ekipi etali yango.",
+    "echec": "Libongisi ebimisami, kasi video na yango etindami te: {erreur} Okoki kobimisa yango na Africalive."
+  }
+}

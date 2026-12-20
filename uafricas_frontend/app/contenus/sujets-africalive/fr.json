@@ -1,0 +1,776 @@
+{
+  "adaptation_resilience": [
+    "Préparation d'un village aux inondations et à la sécheresse",
+    "Réception et compréhension des alertes météo sur téléphone",
+    "Semences résistantes à la sécheresse : choix et points d'approvisionnement",
+    "Construction d'une maison plus fraîche avec des matériaux locaux",
+    "Activités d'appoint en saison sèche : petit élevage, maraîchage, transformation"
+  ],
+  "administration_publique": [
+    "Obtention pas à pas d'un acte de naissance, d'une carte d'identité ou d'un passeport",
+    "Démarches administratives réalisables en ligne",
+    "Guichets uniques",
+    "Coûts officiels des démarches administratives",
+    "Délais légaux de traitement des dossiers et recours en cas de blocage"
+  ],
+  "agriculture": [
+    "Préparation du champ et semis pour un meilleur rendement",
+    "Fabrication de compost et d'engrais naturels face au prix élevé des engrais",
+    "Irrigation simple : goutte-à-goutte, pompe solaire, bassin",
+    "Séchage et stockage des récoltes contre les pertes",
+    "Lutte contre les ravageurs : chenille légionnaire, criquets, maladies des cultures",
+    "Création ou adhésion à une coopérative agricole",
+    "Maraîchage rentable sur une petite parcelle : coûts, calendrier, revenus"
+  ],
+  "agro_industrie": [
+    "Transformation d'un produit local : jus, farine, beurre de karité, attiéké",
+    "Règles d'hygiène et d'emballage pour la vente en magasin",
+    "Obtention d'une autorisation ou d'une certification de produit",
+    "Petites unités de transformation",
+    "Recherche de clients dans les pays voisins"
+  ],
+  "alphabetisation": [
+    "Leçons de lecture et d'écriture dans sa langue",
+    "Apprentissage de la lecture avec une application mobile",
+    "Calcul utile au quotidien : monnaie, carnet de comptes",
+    "Lecture des notices de médicaments, des factures et des documents officiels",
+    "Ouverture d'un centre d'alphabétisation de quartier"
+  ],
+  "amenagement_territoire": [
+    "Utilité d'un plan d'aménagement de sa ville ou de sa région",
+    "Développement des villes secondaires",
+    "Protection des terres agricoles autour des villes",
+    "Entretien communautaire des pistes rurales : organisation et outils"
+  ],
+  "artisanat": [
+    "Savoir-faire artisanal pas à pas : tissage, poterie, forge, vannerie",
+    "Fixation du juste prix de ses créations",
+    "Photographie et vente en ligne de produits artisanaux",
+    "Transmission des savoir-faire artisanaux",
+    "Amélioration du design et de l'emballage des produits"
+  ],
+  "arts": [
+    "Techniques artistiques : peinture, sculpture, danse, instruments",
+    "Protection des œuvres et déclaration des droits d'auteur",
+    "Se faire connaître et vivre de son art",
+    "Lieux culturels et festivals locaux",
+    "Inscription à une société de droits d'auteur et perception des redevances"
+  ],
+  "assainissement_hygiene": [
+    "Construction d'une latrine améliorée à faible coût",
+    "Fabrication d'un dispositif de lavage des mains (tippy tap)",
+    "Eau potable à la maison : ébullition, chloration, filtre",
+    "Prévention du choléra et des maladies liées à l'eau sale",
+    "Hygiène menstruelle et serviettes réutilisables",
+    "Curage des caniveaux par les habitants"
+  ],
+  "assurance": [
+    "Utilité d'une assurance santé ou agricole",
+    "Souscription d'une micro-assurance par téléphone mobile",
+    "Déclaration d'un sinistre et démarches pour être indemnisé",
+    "Lecture d'un contrat d'assurance et pièges à éviter"
+  ],
+  "biodiversite": [
+    "Espèces menacées de sa région et moyens de les protéger",
+    "Gestion communautaire d'une forêt ou d'une aire protégée",
+    "Protection des champs contre les animaux sauvages sans les tuer",
+    "Écotourisme au profit des habitants",
+    "Signalement du braconnage et du trafic d'animaux"
+  ],
+  "bonne_gouvernance": [
+    "Lecture du budget de sa commune ou de son pays",
+    "Publication des comptes communaux",
+    "Rôle de la cour des comptes, du parlement et des inspections",
+    "Bonnes pratiques de gouvernance venues d'autres pays africains",
+    "Redevabilité des élus envers les citoyens",
+    "Affichage public des tarifs, des délais et des budgets dans un service ou une mairie"
+  ],
+  "changement_climatique": [
+    "Changement climatique et ses effets dans sa région, en langue locale",
+    "Gestes simples pour réduire ses émissions et son bois de chauffe",
+    "Projets locaux financés par la finance climat",
+    "Calendrier cultural adapté aux nouvelles dates de pluie",
+    "Plantation et entretien d'arbres qui survivent"
+  ],
+  "chemins_fer": [
+    "Lignes ferroviaires rénovées",
+    "Voyage en train entre deux pays africains",
+    "Métiers du rail et formations"
+  ],
+  "cohesion_sociale": [
+    "Alliances interethniques et parenté à plaisanterie au service de la paix",
+    "Dialogue intercommunautaire",
+    "Réponse aux messages de haine sur les réseaux sociaux",
+    "Organisation d'une fête ou d'un tournoi intercommunautaire",
+    "Rôle des chefs traditionnels et religieux dans l'apaisement des conflits"
+  ],
+  "commerce": [
+    "Tenue des comptes et gestion du stock",
+    "Paiements mobiles en boutique",
+    "Reconnaissance des produits contrefaits ou périmés",
+    "Droits des commerçants face aux contrôles et aux taxes sur les marchés",
+    "Documents et taxes légales pour les petits commerçants au passage de la frontière",
+    "Vente de produits en ligne"
+  ],
+  "commerce_intra_africain_zlecaf": [
+    "La ZLECAf en 3 minutes : ce qu'elle change pour un commerçant",
+    "Exportation pas à pas vers un pays africain voisin",
+    "Obtention d'un certificat d'origine",
+    "Recherche d'un distributeur ou d'un acheteur dans un autre pays africain",
+    "Signalement des obstacles au commerce à la frontière"
+  ],
+  "cooperation_sud_sud": [
+    "Solutions du Sud adaptées à l'Afrique",
+    "Programmes d'échange d'experts et de stages entre pays du Sud : conditions et candidature",
+    "Bourses d'études dans les pays du Sud"
+  ],
+  "cout_vie_pouvoir_achat": [
+    "Gestion d'un budget familial face à la hausse des prix",
+    "Achats groupés et coopératives de consommation",
+    "Produits locaux moins chers que les importés",
+    "Économies d'énergie, d'eau et de transport au quotidien",
+    "Prix officiels et signalement des hausses abusives"
+  ],
+  "criminalite_securite_quartiers": [
+    "Comités de vigilance de quartier organisés dans le respect de la loi",
+    "Prévention des vols, cambriolages et agressions",
+    "Dépôt de plainte et accompagnement des victimes",
+    "Éclairage public et aménagements qui réduisent l'insécurité",
+    "Activités pour éloigner les jeunes de la délinquance"
+  ],
+  "culture": [
+    "Traditions, fêtes et rites",
+    "Organisation d'une activité culturelle de quartier",
+    "Recettes, contes, chants et danses racontés par ceux qui les pratiquent",
+    "Centres culturels et bibliothèques"
+  ],
+  "cybersecurite": [
+    "Arnaques par SMS, WhatsApp et mobile money : comment les reconnaître",
+    "Mot de passe solide et double authentification",
+    "Protection du téléphone et des comptes en cas de vol",
+    "Signalement d'une cyberarnaque aux autorités",
+    "Protection des enfants en ligne : conseils aux parents"
+  ],
+  "decentralisation": [
+    "Rôle de la mairie et du conseil municipal et ce qu'on peut leur demander",
+    "Amélioration des services communaux à faible coût",
+    "Participation à une séance publique du conseil municipal",
+    "Budgets participatifs"
+  ],
+  "democratie": [
+    "Inscription sur les listes électorales et vote pas à pas",
+    "Droits et devoirs du citoyen, en langue locale",
+    "Débat sans violence et respect de l'avis des autres",
+    "Candidature à une élection locale : conditions, démarches et campagne",
+    "Fonctionnement des institutions de son pays"
+  ],
+  "demographie": [
+    "Déclaration de naissance : pourquoi et comment",
+    "Méthodes de planification familiale et lieux d'information",
+    "Services de planification familiale : lieux, coûts et confidentialité",
+    "Conséquences des mariages et grossesses précoces"
+  ],
+  "desertification_degradation_terres": [
+    "Zaï, demi-lunes et cordons pierreux",
+    "Régénération naturelle assistée des arbres dans les champs",
+    "Reverdissement de la Grande Muraille verte",
+    "Fabrication d'un foyer amélioré économe en bois",
+    "Restauration d'un champ dégradé en trois saisons : étapes et résultats"
+  ],
+  "dette_publique": [
+    "Dette publique expliquée simplement : qui la rembourse",
+    "Rentabilité des projets financés par l'emprunt",
+    "Consultation des informations publiques sur la dette de son pays"
+  ],
+  "developpement_rural": [
+    "Mobilisation villageoise pour l'eau, l'électricité et l'école",
+    "Activités rentables en zone rurale hors agriculture",
+    "Activités rentables pour les jeunes ruraux : apiculture, aviculture, réparation, transformation",
+    "Montage d'un projet communautaire et recherche de financements"
+  ],
+  "diaspora_afrodescendants": [
+    "Investissement au pays sans se faire arnaquer",
+    "Retour au pays pour entreprendre : statut, financement, erreurs à éviter",
+    "Démarches consulaires et double nationalité",
+    "Compétences de la diaspora au service du pays, à distance",
+    "Afrodescendants à la recherche de leurs racines"
+  ],
+  "diplomatie_souverainete": [
+    "Rôle de l'Union africaine et des organisations régionales",
+    "Voix de l'Afrique dans les grandes négociations mondiales",
+    "Concours et formations pour devenir diplomate"
+  ],
+  "donnees_statistiques": [
+    "Recherche et lecture des statistiques officielles de son pays",
+    "Vérification d'un chiffre avant de le partager",
+    "Apprentissage gratuit de l'analyse de données",
+    "Utilité du recensement"
+  ],
+  "droits_consommateurs": [
+    "Vérification des dates de péremption, de l'étiquetage et de la qualité des produits",
+    "Recours en cas de produit défectueux ou de service non rendu",
+    "Associations de consommateurs : rôle et adhésion",
+    "Factures d'eau, d'électricité et de téléphone : lecture et contestation",
+    "Achats en ligne en sécurité"
+  ],
+  "droits_humains": [
+    "Droits en cas d'arrestation",
+    "Saisine de la commission nationale des droits humains",
+    "Droits des enfants, des femmes et des personnes handicapées, en langue locale",
+    "Documentation et signalement d'une violation des droits humains",
+    "Aide juridique gratuite"
+  ],
+  "eau_potable": [
+    "Entretien et réparation d'une pompe manuelle",
+    "Comité de gestion du point d'eau",
+    "Conservation propre de l'eau à la maison en période de pénurie",
+    "Récupération et stockage de l'eau de pluie",
+    "Réduction de la corvée d'eau des femmes"
+  ],
+  "economie_bleue": [
+    "Métiers de la mer et des fleuves et formations",
+    "Signalement des bateaux de pêche illégale par les pêcheurs",
+    "Tourisme côtier ou lacustre géré par les habitants",
+    "Transformation et conservation du poisson : fumage, séchage"
+  ],
+  "economie_circulaire": [
+    "Tri des déchets à la maison",
+    "Réparation de téléphones, d'appareils et de vêtements",
+    "Transformation du plastique en pavés, objets ou meubles",
+    "Compost et biogaz à partir des déchets organiques",
+    "Emplois du recyclage"
+  ],
+  "economie_culturelle_creative": [
+    "Production d'un clip, d'un film ou d'un podcast avec peu de moyens",
+    "Monétisation de ses créations sur les plateformes en ligne",
+    "Lancement d'une marque de mode africaine",
+    "Sources de revenus d'un créateur : droits, commandes, ventes, partenariats"
+  ],
+  "economie_numerique": [
+    "Création d'une boutique en ligne",
+    "Initiation au code et à la création de sites web",
+    "Travail en ligne en freelance",
+    "Premières étapes d'une startup : test du produit, premiers clients, financement",
+    "Promotion de son activité sur les réseaux sociaux"
+  ],
+  "economie_sociale_solidaire": [
+    "Création d'une coopérative ou d'une association",
+    "Gestion d'une tontine en toute confiance",
+    "Fonctionnement d'une mutuelle de santé communautaire",
+    "Entreprises sociales"
+  ],
+  "economie_verte": [
+    "Métiers verts et formations",
+    "Installation et entretien d'un kit solaire",
+    "Entreprises vertes africaines",
+    "Agriculture durable et rentable"
+  ],
+  "education": [
+    "Leçons en langues africaines pour le primaire et le secondaire",
+    "Aide aux devoirs des enfants, même sans avoir été à l'école",
+    "Méthodes d'enseignement efficaces avec peu de moyens",
+    "Maintien des filles à l'école",
+    "Fabrication de matériel pédagogique avec des matériaux locaux",
+    "Méthodes de révision et réussite aux examens"
+  ],
+  "egalite_femmes_hommes": [
+    "Droits des femmes à l'héritage, à la terre et au travail",
+    "Fonds, réseaux et programmes d'appui réservés aux femmes entrepreneures",
+    "Signalement des violences et lieux d'aide",
+    "Conséquences des mutilations génitales et des mariages précoces",
+    "Partage des tâches domestiques entre femmes et hommes"
+  ],
+  "electrification_rurale": [
+    "Choix, installation et entretien d'un kit solaire",
+    "Paiement de l'électricité à l'usage par mobile",
+    "Mini-réseaux électriques villageois",
+    "Activités rentables grâce à l'électricité : moulin, froid, soudure, recharge"
+  ],
+  "elevage": [
+    "Vaccination et soins des animaux",
+    "Fabrication d'aliments pour le bétail et la volaille",
+    "Démarrage d'un petit élevage de poulets, de chèvres ou de poissons",
+    "Accords entre éleveurs et agriculteurs sur les couloirs de passage",
+    "Transformation du lait en yaourt ou en fromage"
+  ],
+  "emploi": [
+    "Rédaction d'un CV et réussite d'un entretien d'embauche",
+    "Chômage : métiers qui recrutent et formations",
+    "Repérage des fausses offres d'emploi",
+    "Droits au travail : contrat, salaire, sécurité",
+    "Recherche d'emploi : plateformes, réseaux et services publics de l'emploi"
+  ],
+  "energie": [
+    "Gestes pour réduire sa facture d'électricité",
+    "Cuisson sûre au foyer amélioré ou au gaz",
+    "Prévention des accidents électriques à la maison",
+    "Délestages : solutions de secours et signalement des coupures et des fraudes"
+  ],
+  "energies_renouvelables": [
+    "Installation de panneaux solaires",
+    "Fabrication d'un séchoir ou d'un cuiseur solaire",
+    "Biogaz familial",
+    "Métiers du solaire et formations"
+  ],
+  "enfance_protection_enfance": [
+    "Déclaration de naissance, même tardive",
+    "Repérage d'un enfant en danger et signalement",
+    "Éducation sans violence : conseils aux parents",
+    "Structures d'accueil des enfants des rues",
+    "Protection des enfants sur internet"
+  ],
+  "enseignement_superieur": [
+    "Choix de sa filière et de son université",
+    "Bourses d'études en Afrique",
+    "Cours en ligne gratuits et reconnus",
+    "Méthodes de travail à l'université : organisation, prise de notes, mémoire"
+  ],
+  "entrepreneuriat": [
+    "Création d'entreprise pas à pas dans son pays",
+    "Plan d'affaires simple",
+    "Recherche de financement : tontine, microfinance, concours, investisseurs",
+    "Erreurs fréquentes des créateurs d'entreprise et moyens de les éviter",
+    "Fixation des prix et calcul de la marge"
+  ],
+  "etat_droit_justice": [
+    "Dépôt de plainte et suivi de son dossier",
+    "Règlement d'un conflit par la médiation, sans tribunal",
+    "Lois importantes expliquées en langue locale",
+    "Avocat gratuit et cliniques juridiques"
+  ],
+  "finance_banque": [
+    "Ouverture d'un compte bancaire et choix de sa banque",
+    "Obtention d'un crédit et son coût réel",
+    "Comparaison des frais bancaires",
+    "Placement de son épargne sur la bourse régionale"
+  ],
+  "fiscalite": [
+    "Impôts et taxes d'un commerçant ou d'une PME, expliqués simplement",
+    "Déclaration et paiement des impôts en ligne",
+    "À quoi servent nos impôts : écoles, routes, centres de santé",
+    "Droits du contribuable face à un contrôle fiscal"
+  ],
+  "foncier": [
+    "Obtention pas à pas d'un titre foncier ou d'un certificat de propriété",
+    "Achat d'un terrain sans se faire arnaquer",
+    "Vérification qu'un terrain n'a pas déjà été vendu",
+    "Droits des femmes à la terre",
+    "Règlement à l'amiable des conflits fonciers",
+    "Communautés face aux accaparements de terres : droits et recours"
+  ],
+  "forets": [
+    "Création d'une pépinière et plantation d'arbres",
+    "Récolte et valorisation du miel, du karité et de la gomme arabique",
+    "Forêts communautaires",
+    "Pare-feux et prévention des feux de brousse",
+    "Charbon de bois : alternatives et production durable"
+  ],
+  "formation_professionnelle_technique": [
+    "Tutoriels de métiers : électricité, plomberie, maçonnerie, couture, mécanique",
+    "Centres de formation et débouchés",
+    "Certification des compétences acquises sur le terrain",
+    "Passage d'apprenti à artisan installé : équipement, clientèle, formalisation"
+  ],
+  "gestion_dechets": [
+    "Pré-collecte des ordures organisée par un quartier",
+    "Réduction des sachets plastiques au quotidien",
+    "Collecte et recyclage des déchets par les jeunes",
+    "Dangers du brûlage des déchets",
+    "Élimination des piles et des déchets électroniques"
+  ],
+  "gestion_ressources_eau": [
+    "Construction d'une retenue d'eau ou d'un bassin de collecte",
+    "Irrigation économe en eau",
+    "Accord local de partage de l'eau entre usagers",
+    "Protection d'un puits contre la pollution"
+  ],
+  "gestion_risques_catastrophes": [
+    "Gestes de premiers secours",
+    "Conduite à tenir en cas d'inondation, d'incendie ou d'épidémie",
+    "Dangers de la construction en zone inondable",
+    "Comités locaux de gestion des risques",
+    "Sac d'urgence familial"
+  ],
+  "handicap_inclusion": [
+    "Bases de la langue des signes",
+    "Accessibilité d'un bâtiment ou d'une école",
+    "Aménagement d'un poste de travail pour une personne handicapée",
+    "Droits des personnes handicapées",
+    "Albinisme et handicap : en finir avec les croyances"
+  ],
+  "histoire_memoire": [
+    "Histoire de son village, de son royaume ou de sa ville",
+    "Interviews des anciens et sauvegarde de leurs récits",
+    "Lieux de mémoire",
+    "Grandes figures de l'histoire africaine en quelques minutes",
+    "Numérisation et conservation des photos et documents de famille"
+  ],
+  "image_rayonnement_afrique": [
+    "Réussites africaines méconnues",
+    "Villes et régions africaines au quotidien",
+    "Marques et produits africains de qualité",
+    "Inventions et découvertes africaines récentes"
+  ],
+  "inclusion_financiere": [
+    "Utilisation sécurisée du mobile money",
+    "Gestion de son budget et épargne mensuelle",
+    "Compte à faible coût",
+    "Frais cachés et fraudes : comment les repérer",
+    "Plan d'épargne simple pour financer son activité sans s'endetter"
+  ],
+  "industrialisation": [
+    "Usines africaines de transformation des matières premières",
+    "Métiers de l'industrie et formations",
+    "Installation dans une zone industrielle",
+    "De l'atelier à la petite usine : normes, machines, financement"
+  ],
+  "innovation": [
+    "Inventions africaines face aux problèmes locaux",
+    "Protection de son invention",
+    "Fab labs",
+    "Participation à un concours d'innovation"
+  ],
+  "integration_africaine": [
+    "Organisations régionales : ce qu'elles changent au quotidien",
+    "Projets communs entre pays africains",
+    "Études ou travail dans un autre pays africain : démarches et conseils pratiques"
+  ],
+  "intelligence_artificielle": [
+    "L'IA expliquée simplement et ses usages au quotidien",
+    "IA au service de l'agriculture, de la santé et de l'éducation",
+    "Ressources gratuites pour se former à l'IA",
+    "Repérage des images et vidéos fabriquées par l'IA"
+  ],
+  "internet_telecommunications": [
+    "Couverture réseau dans les zones rurales : signalement des zones blanches",
+    "Comparaison des forfaits internet et mobiles pour payer moins cher",
+    "Amélioration de la connexion à domicile : position du routeur, répéteurs, partage de connexion",
+    "Coupures d'internet et de réseau : recours auprès des opérateurs et de l'autorité de régulation",
+    "Points d'accès wifi communautaires et cybercafés",
+    "Services en ligne utiles : administration, banque, santé, école",
+    "Droits des abonnés face aux opérateurs : crédit, données, facturation"
+  ],
+  "investissement": [
+    "Investissement dans une entreprise ou un projet local",
+    "Arnaques à l'investissement et systèmes pyramidaux : comment les éviter",
+    "Présentation de son projet à des investisseurs",
+    "Guichets d'accompagnement des investisseurs dans son pays"
+  ],
+  "jeunesse": [
+    "Chômage des jeunes : solutions qui ont marché",
+    "Fonds et concours nationaux pour les projets de jeunes : critères et dossier",
+    "Engagement associatif et service civique",
+    "Programmes et financements pour les jeunes",
+    "Drogues : dangers et lieux d'aide",
+    "Orientation et choix d'un métier"
+  ],
+  "langues_africaines": [
+    "Leçons courtes de langues africaines",
+    "Écriture correcte de sa langue",
+    "Proverbes, contes et expressions expliqués",
+    "Téléphone et applications en langue africaine",
+    "Enregistrement des anciens pour sauvegarder une langue menacée"
+  ],
+  "libre_circulation_personnes": [
+    "Documents nécessaires pour voyager dans chaque pays africain",
+    "Droits au passage des frontières et refus du racket",
+    "Obtention d'un passeport ou d'une carte d'identité régionale",
+    "Passage d'une frontière terrestre pas à pas : documents, contrôles, frais légaux"
+  ],
+  "logement": [
+    "Construction en briques de terre compressée",
+    "Crédit pour construire ou acheter un logement",
+    "Droits et devoirs du locataire et du propriétaire",
+    "Construction solide contre les effondrements",
+    "Loyers chers et logement abordable : solutions locales"
+  ],
+  "logistique": [
+    "Expédition d'un colis ou d'une marchandise vers un autre pays africain",
+    "Emballage et conservation des produits périssables",
+    "Livraison et logistique du dernier kilomètre"
+  ],
+  "lutte_contre_corruption": [
+    "Coûts officiels des services publics pour refuser de payer plus",
+    "Réponse à une demande de pot-de-vin à la police, à l'hôpital ou dans l'administration",
+    "Racket aux postes de contrôle routiers : droits et signalement",
+    "Signalement d'un cas de corruption en sécurité",
+    "Agences anticorruption et médiateurs : rôle et saisine",
+    "Protection des lanceurs d'alerte : lois et recours",
+    "Marchés publics : repérage des attributions truquées",
+    "Déclarations de patrimoine des responsables publics : où les consulter",
+    "Corruption à l'école, aux examens et dans les recrutements",
+    "Démarches en ligne pour éviter les intermédiaires",
+    "Coût de la corruption pour les ménages et les services publics"
+  ],
+  "lutte_contre_desinformation": [
+    "Vérification d'une information, d'une photo ou d'une vidéo avant partage",
+    "Fausse information démontée",
+    "Repérage des faux comptes et des fausses pages",
+    "Signalement des contenus trompeurs sur les réseaux"
+  ],
+  "lutte_contre_pauvrete": [
+    "Activités génératrices de revenus qui démarrent avec peu d'argent",
+    "Aides sociales disponibles et comment y accéder",
+    "Démarrage d'une activité génératrice de revenus avec un petit capital",
+    "Gestion d'un petit budget familial"
+  ],
+  "lutte_contre_terrorisme": [
+    "Signes de radicalisation chez un proche",
+    "Signalement d'un comportement suspect",
+    "Programmes de désarmement et de réinsertion : accès et accompagnement",
+    "Alternatives offertes aux jeunes dans les zones touchées",
+    "Vie et résilience des communautés dans les zones d'insécurité"
+  ],
+  "lutte_contre_trafics": [
+    "Repérage d'un faux médicament",
+    "Fausses offres de travail à l'étranger : les pièges",
+    "Signalement d'un trafic d'êtres humains",
+    "Numéros d'urgence et structures d'aide aux victimes de traite"
+  ],
+  "medias_communication": [
+    "Reportage réalisé avec un téléphone",
+    "Création d'une radio ou d'une chaîne communautaire",
+    "Règles de base de l'éthique journalistique",
+    "Écriture d'un article ou d'une chronique radio : règles de base"
+  ],
+  "microfinance": [
+    "Choix d'une institution de microfinance fiable",
+    "Calcul du vrai coût d'un microcrédit",
+    "Prévention du surendettement",
+    "Remboursement d'un microcrédit : plan de trésorerie et échéancier"
+  ],
+  "migrations": [
+    "Risques de la migration irrégulière : désert, mer, passeurs, détention",
+    "Voies légales pour travailler ou étudier à l'étranger",
+    "Opportunités de travail dans d'autres pays africains",
+    "Programmes d'aide au retour et à la réinsertion : conditions d'accès"
+  ],
+  "mines_ressources_minerales": [
+    "Orpaillage sans mercure",
+    "Droits des communautés vivant près des mines",
+    "Réhabilitation des sites miniers",
+    "Contrats et revenus miniers publiés : où les trouver",
+    "Travail des enfants dans les mines : repérer et agir"
+  ],
+  "mobilisation_ressources_interieures": [
+    "Origine et destination de l'argent de l'État",
+    "Projets financés par des ressources nationales",
+    "Flux financiers illicites et appauvrissement du pays"
+  ],
+  "monnaie_integration_monetaire": [
+    "Inflation et protection de son pouvoir d'achat",
+    "Envoi et réception d'argent entre pays africains à moindre coût",
+    "Monnaies régionales en projet et ce qu'elles changeraient"
+  ],
+  "numerique_connectivite": [
+    "Bonne utilisation du smartphone et d'internet",
+    "Réduction de sa consommation de données mobiles",
+    "Applications utiles au quotidien : santé, agriculture, administration",
+    "Création d'une adresse e-mail et protection de ses comptes"
+  ],
+  "nutrition": [
+    "Recettes nutritives et peu chères avec des produits locaux",
+    "Repérage de la malnutrition chez l'enfant",
+    "Bouillie enrichie pour bébé",
+    "Bienfaits de l'allaitement maternel",
+    "Moins de sucre, de sel et d'huile contre le diabète et l'hypertension"
+  ],
+  "paix_securite": [
+    "Initiatives locales de paix",
+    "Collaboration entre habitants et forces de sécurité dans le quartier",
+    "Accueil et réinsertion des ex-combattants dans la communauté",
+    "Dangers des armes légères en circulation",
+    "Vigilance et sécurité de quartier contre les vols et les agressions"
+  ],
+  "participation_citoyenne": [
+    "Création d'une association",
+    "Action collective dans son quartier",
+    "Interpellation des élus et suivi de leurs promesses",
+    "Initiatives citoyennes"
+  ],
+  "patrimoine_materiel_immateriel": [
+    "Sites et monuments historiques",
+    "Pratique culturelle transmise de génération en génération",
+    "Documentation et tournage du patrimoine de son village",
+    "Musées"
+  ],
+  "peche_aquaculture": [
+    "Démarrage d'un étang de pisciculture",
+    "Fumage et séchage du poisson au four amélioré",
+    "Règles de pêche durable : tailles, saisons, filets",
+    "Organisation des transformatrices de poisson en coopérative"
+  ],
+  "personnes_agees": [
+    "Soins à un parent âgé",
+    "Droits à la retraite et démarches",
+    "Enregistrement des savoirs d'un ancien : préparation de l'entretien et archivage",
+    "Santé et bien vieillir"
+  ],
+  "pme_economie_informelle": [
+    "Formalisation de sa petite entreprise et ses avantages",
+    "Comptabilité simple",
+    "Réponse à un marché public",
+    "Protection sociale des travailleurs de l'informel",
+    "Étapes pour passer du commerce informel à la petite entreprise"
+  ],
+  "pollution": [
+    "Fumée de cuisson : dangers et protection",
+    "Réduction de la pollution plastique dans son quartier",
+    "Signalement d'une pollution industrielle",
+    "Opérations de nettoyage citoyen"
+  ],
+  "ports_transport_maritime": [
+    "Dédouanement d'une marchandise au port",
+    "Métiers portuaires et formations",
+    "Réduction des délais et des frais de passage portuaire"
+  ],
+  "prevention_resolution_conflits": [
+    "Médiation entre deux parties",
+    "Règlement des conflits entre agriculteurs et éleveurs par le dialogue",
+    "Comités locaux de paix : composition, fonctionnement, résultats",
+    "Rôle des chefs traditionnels dans la réconciliation"
+  ],
+  "propriete_intellectuelle": [
+    "Dépôt d'une marque à l'OAPI ou à l'ARIPO",
+    "Protection d'une recette, d'un design ou d'une invention",
+    "Repérage et signalement des contrefaçons",
+    "Produits africains protégés par une indication géographique"
+  ],
+  "protection_oceans_cotes": [
+    "Replantation de mangroves",
+    "Nettoyage de plage",
+    "Érosion côtière : causes et solutions locales",
+    "Aires marines protégées cogérées avec les pêcheurs"
+  ],
+  "protection_sociale": [
+    "Inscription à la couverture maladie de son pays",
+    "Aides sociales disponibles et démarches",
+    "Adhésion à une mutuelle de santé",
+    "Inscription au registre social et conditions des transferts monétaires"
+  ],
+  "recherche_scientifique": [
+    "Découverte d'un chercheur africain expliquée simplement",
+    "Applications de la recherche sur le terrain",
+    "Devenir chercheur et trouver des financements",
+    "Accès gratuit aux publications scientifiques"
+  ],
+  "refugies_deplaces": [
+    "Droits des réfugiés et des déplacés et lieux d'aide",
+    "Accès des réfugiés au travail, au crédit et à la formation",
+    "Communautés d'accueil des réfugiés",
+    "Papiers d'identité quand on a tout perdu"
+  ],
+  "religion_dialogue_interreligieux": [
+    "Responsables religieux de confessions différentes qui agissent ensemble",
+    "Initiatives interreligieuses pour la paix et la santé",
+    "Escroqueries au nom de la religion : comment les reconnaître",
+    "Respect mutuel lors des fêtes et pratiques religieuses des voisins"
+  ],
+  "sante": [
+    "Prévention du paludisme : moustiquaire, assainissement, traitement rapide",
+    "Symptômes qui doivent pousser à consulter vite",
+    "Prévention de l'hypertension et du diabète",
+    "Repérage d'un faux médicament",
+    "Dépistage du VIH et traitements disponibles",
+    "Consultation médicale à distance par téléphone",
+    "Gestes d'hygiène contre les épidémies",
+    "Soins abordables : centres de santé, médicaments génériques, mutuelles",
+    "Rupture de médicaments : pharmacies de garde, centrales d'achat publiques et équivalents génériques",
+    "Réduction de l'attente à l'hôpital : prise de rendez-vous, documents à préparer, horaires creux",
+    "Droits du patient dans un hôpital public et recours en cas de mauvais traitement"
+  ],
+  "sante_maternelle_infantile": [
+    "Suivi de grossesse et signes de danger",
+    "Préparation de l'accouchement et transport vers la maternité",
+    "Calendrier de vaccination des enfants",
+    "Soins du nouveau-né",
+    "Études et concours pour devenir sage-femme ou infirmier"
+  ],
+  "sante_mentale": [
+    "Dépression et anxiété : signes et lieux d'aide",
+    "Parcours de soin en santé mentale : consultation, traitement, suivi",
+    "Soutien à un proche en difficulté",
+    "Troubles mentaux : en finir avec la honte et les croyances",
+    "Gestion du stress : exercices simples"
+  ],
+  "savoirs_endogenes": [
+    "Savoirs traditionnels : plantes, construction, calendrier agricole",
+    "Techniques traditionnelles validées par la science",
+    "Documentation d'un savoir à l'abri de la biopiraterie",
+    "Transmission d'un savoir entre anciens et jeunes"
+  ],
+  "securite_alimentaire": [
+    "Potager familial ou sur un toit",
+    "Conservation des aliments sans réfrigérateur",
+    "Banque de céréales villageoise",
+    "Recettes à base de céréales locales plutôt qu'importées",
+    "Vie chère : astuces pour mieux se nourrir avec un petit budget"
+  ],
+  "securite_frontieres": [
+    "Droits et contrôles légaux au passage d'une frontière",
+    "Postes frontières communs",
+    "Signalement des incidents et coopération des habitants en zone frontalière"
+  ],
+  "spatial_geo_information": [
+    "Cartes et images satellites gratuites",
+    "Satellites au service de l'agriculture et du climat",
+    "Cartographie de son quartier avec OpenStreetMap",
+    "Programmes spatiaux africains"
+  ],
+  "sport": [
+    "Exercices physiques simples à domicile",
+    "Académies sportives",
+    "Faux agents sportifs : comment les éviter",
+    "Accès des filles au sport : clubs, équipements et encadrement",
+    "Création d'un club de quartier"
+  ],
+  "technologies_endogenes": [
+    "Construction en terre et en matériaux locaux",
+    "Outils agricoles fabriqués localement",
+    "Inventions locales",
+    "Adaptation d'un équipement importé aux conditions locales"
+  ],
+  "tourisme": [
+    "Sites touristiques méconnus",
+    "Voyager dans un autre pays africain : conseils pratiques",
+    "Tourisme communautaire",
+    "Accueil des visiteurs : conseils aux guides et hôteliers"
+  ],
+  "transferts_diaspora": [
+    "Envoi d'argent au pays au meilleur coût",
+    "Financement d'un projet productif plutôt que de la seule consommation",
+    "Suivi d'un chantier ou d'un investissement à distance"
+  ],
+  "transformation_locale_ressources_naturelles": [
+    "Transformation du cacao en chocolat, de la noix de cajou ou du coton",
+    "Transformation sur place des produits exportés bruts",
+    "Valeur ajoutée gagnée à chaque étape",
+    "Formations aux métiers de la transformation"
+  ],
+  "transport_aerien": [
+    "Billets moins chers entre pays africains",
+    "Métiers de l'aérien et formations",
+    "Droits du passager en cas de retard, d'annulation ou de bagage perdu"
+  ],
+  "transports_routiers": [
+    "Sécurité routière pour conducteurs, motos et piétons",
+    "Entretien d'un véhicule ou d'une moto",
+    "Droits lors d'un contrôle routier et refus du racket",
+    "Gestes à faire en cas d'accident de la route",
+    "Transports en commun efficaces",
+    "Routes et pistes entretenues par les communautés"
+  ],
+  "urbanisation_villes_durables": [
+    "Amélioration des quartiers précaires par les habitants",
+    "Création d'un espace vert ou d'un jardin collectif",
+    "Organisation des habitants contre les inondations",
+    "Innovations urbaines : mobilité, propreté, éclairage"
+  ],
+  "valeurs_africaines": [
+    "Conte ou proverbe porteur d'une valeur",
+    "Ubuntu et philosophies africaines",
+    "Solidarité au quotidien",
+    "Valeurs qu'un ancien souhaite transmettre aux jeunes",
+    "Gestes d'intégrité au quotidien : refus de la fraude, respect du bien public"
+  ]
+}

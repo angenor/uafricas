@@ -22,7 +22,7 @@
     },
     "q6": {
       "question": "Naka laa mënee indi sama wàll ci doxalinu réew mi ?",
-      "reponse": "Xaaj bi « Gouvernance » dafa lay may nga bokk ci jaare ko ci ay jumtukaay : FactCheck ngir seetlu xibaar yi, IdeaForces ngir digal ay xalaat yu baax, ak Goodhabits ngir leeral jëf yu baax yi. Wàll wu nekk dañu koy seetlu balaa muy siiwal."
+      "reponse": "Xaaj bi « Gouvernance » dafa lay may nga bokk ci jaare ko ci ay jumtukaay : FactCheck ngir seetlu xibaar yi, IdeaForces ngir digal ay xalaat yu baax, ak Goodways ngir leeral jëf yu baax yi. Wàll wu nekk dañu koy seetlu balaa muy siiwal."
     },
     "q7": {
       "question": "Ndax platfoorm bi ci neen la ?",
@@ -83,12 +83,17 @@
     "message_placeholder": "Waxal li nga bëgg...",
     "envoyer": "Yónneel bataaxal bi",
     "coordonnees": "Fan lanu nekk",
-    "telephone": "Telefon",
-    "suivez_nous": "Toppal nu",
     "questions_frequentes": "Laaj yi ñuy faral di laaj",
     "consulter_faq": "Xoolal sunu FAQ ngir gaaw a gis tontu yi.",
     "voir_faq": "Gis FAQ bi",
     "titre_page": "Jokkoo - AfricanS",
-    "meta_description": "Jokkool ak kurélu AfricanS ngir bépp laaj walla ndigal ngir liggéeyandoo."
+    "meta_description": "Jokkool ak kurélu AfricanS ngir bépp laaj walla ndigal ngir liggéeyandoo.",
+    "envoi_en_cours": "Mi ngi koy yónnee…",
+    "succes_titre": "Bataaxal bi dem na",
+    "succes_texte": "Kuréel gi dina la tontu ci {email}.",
+    "nouveau_message": "Bind beneen bataaxal",
+    "erreur_champs": "Saytul barab yi: adresu imeel bi dafa wara baax te bataaxal bi am lu tollu ci 10 araf lu gëna néew.",
+    "erreur_limite": "Bataaxal yu bari lool jóge nañu ci jokkoo bii. Jéemaatal ginaaw benn waxtu.",
+    "erreur_envoi": "Bataaxal bi demul. Jéemaatal, walla nga bind nu ci {email}."
   }
 }

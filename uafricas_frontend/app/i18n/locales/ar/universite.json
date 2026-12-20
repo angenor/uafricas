@@ -246,13 +246,13 @@
   },
   "gouvernance": {
     "goodhabits": {
-      "aide": "ما هو Goodhabits؟",
+      "aide": "ما هو Goodways؟",
       "erreur_chargement": "تعذّر تحميل المساهمات",
       "feliciter": "إشادة",
       "impact": "الأثر",
       "impact_niveau": "أثر {niveau}",
       "meta_description": "سلّط الضوء على مبادرات نموذجية وملهمة.",
-      "meta_titre": "Goodhabits: الحوكمة المواطنية | AfricanS",
+      "meta_titre": "Goodways: الحوكمة المواطنية | AfricanS",
       "preuve": "دليل",
       "sous_titre": "سلّط الضوء على مبادرات نموذجية وملهمة.",
       "vide": "ستظهر المساهمات المنشورة هنا."
@@ -399,11 +399,6 @@
       "aucune": "لا توجد مساهمات حاليًا",
       "contributions": "المساهمات",
       "dernieres": "أحدث المساهمات",
-      "espaces": {
-        "goodhabits": "سلّط الضوء على مبادرات نموذجية وملهمة.",
-        "factcheck": "التحقق من الوقائع ومكافحة التضليل.",
-        "ideaforces": "اقتراح أفكار وقوى إيجابية من أجل أفريقيا."
-      },
       "espaces_titre": "الفضاءات المواطنية الثلاثة",
       "explorer": "استكشاف",
       "meta_description": "إشراك المواطنين الأفارقة والمنحدرين من أصل أفريقي والشتات في تحسين الحوكمة السياسية والاجتماعية والاقتصادية في أفريقيا.",

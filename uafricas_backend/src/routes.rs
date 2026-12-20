@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, afrolang_lexique, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil_contenus, coffre, i18n, identite};
+use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, afrolang_lexique, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil_contenus, coffre, i18n, identite, contact};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -206,7 +206,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/annonces/{id}/medias", web::post().to(admin::annonces::ajouter_media_annonce))
                     .route("/annonces/{id}/medias/{media_id}", web::delete().to(admin::annonces::retirer_media_annonce))
                     .route("/annonces/{id}/medias/ordre", web::put().to(admin::annonces::reordonner_medias_annonce))
-                    // AfroZMarket (ZLECAf) - acteurs à vérifier, filières par pays
+                    // AfroZmarket (ZLECAf) - acteurs à vérifier, filières par pays
                     .route("/zlecaf/acteurs", web::get().to(admin::zlecaf::lister_acteurs))
                     .route("/zlecaf/acteurs/{id}/publier", web::post().to(admin::zlecaf::publier_acteur))
                     .route("/zlecaf/acteurs/{id}/refuser", web::post().to(admin::zlecaf::refuser_acteur))
@@ -489,6 +489,9 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     // AfroLang - Ressources & liens externes (feature 005, US6)
                     .route("/afrolang/publications", web::get().to(admin::publications_afrolang::lister_publications))
                     .route("/afrolang/publications/{id}/retirer", web::post().to(admin::publications_afrolang::retirer_publication))
+                    .route("/africalive/videos", web::get().to(admin::africalive_videos::lister_videos))
+                    .route("/africalive/videos/{id}/publier", web::post().to(admin::africalive_videos::publier_video))
+                    .route("/africalive/videos/{id}/refuser", web::post().to(admin::africalive_videos::refuser_video))
                     .route("/afrolang/lexique", web::get().to(admin::lexique_afrolang::lister_mots))
                     .route("/afrolang/lexique/{id}/valider", web::post().to(admin::lexique_afrolang::valider_mot))
                     .route("/afrolang/lexique/{id}/refuser", web::post().to(admin::lexique_afrolang::refuser_mot))
@@ -968,6 +971,17 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/badges/{utilisateur_id}", web::get().to(engagement::badges_utilisateur))
                     .route("/niveau/{utilisateur_id}", web::get().to(engagement::niveau_utilisateur)),
             )
+            // Vidéos courtes d'Africalive (migration 76). `/moi` avant `/{id}`.
+            .service(
+                web::scope("/africalive/videos")
+                    .route("", web::get().to(africalive_videos::lister_videos))
+                    .route("", web::post().to(africalive_videos::deposer_video))
+                    .route("/moi", web::get().to(africalive_videos::lister_mes_videos))
+                    .route("/{id}", web::get().to(africalive_videos::obtenir_video))
+                    .route("/{id}", web::delete().to(africalive_videos::supprimer_ma_video)),
+            )
+            // Formulaire de contact : ouvert aux visiteurs, limité par adresse IP.
+            .route("/contact", web::post().to(contact::envoyer_message))
             // Partenaires et bailleurs, publicités du fil (migration 57).
             // Littéraux (`/miens`, `/fil`) déclarés AVANT les routes à `{id}`.
             .route("/partenaires", web::get().to(partenaires::lister_partenaires))
@@ -1004,7 +1018,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
             )
             .route("/publicites/{id}", web::delete().to(partenaires::retirer_publicite))
             .route("/publicites/{id}/clic", web::post().to(partenaires::noter_clic))
-            // AfroZMarket (ZLECAf) : filières par pays, annuaire des acteurs.
+            // AfroZmarket (ZLECAf) : filières par pays, annuaire des acteurs.
             // `/acteurs/miens` est déclarée AVANT `/acteurs/{id}`.
             .service(
                 web::scope("/zlecaf")

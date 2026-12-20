@@ -1,7 +1,7 @@
 <template>
   <AfricansModaleDecouverte
     :model-value="modelValue"
-    titre="Africans Télé"
+    :titre="t('media.nav.tele')"
     :sous-titre="t('media.presentation_tele.sous_titre')"
     icone="fa-solid fa-tv"
     :nombre-etapes="3"
@@ -12,7 +12,7 @@
            à l'autre et le bouton « Suivant » se dérobe sous le curseur. -->
       <div class="min-h-[240px]">
         <i18n-t v-if="etape === 0" keypath="media.presentation_tele.intro" tag="p" scope="global" class="text-[14px]/[1.4] text-af-corps">
-          <template #marque><strong class="font-bold text-af-encre">Africans Télé</strong></template>
+          <template #marque><strong class="font-bold text-af-encre">{{ t('media.nav.tele') }}</strong></template>
           <template #unite><strong class="font-bold text-af-encre">{{ t('media.presentation_tele.unite') }}</strong></template>
         </i18n-t>
 

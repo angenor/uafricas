@@ -1,8 +1,11 @@
 <script setup lang="ts">
-import { DOMAINES_AFRICANTIVES, PAYS_AFRICAINS } from '~/composables/useAfricantives'
+import { PAYS_AFRICAINS } from '~/composables/useAfricantives'
+import { THEME_AUTRE } from '~/utils/themesAfricalive'
 
 interface Props {
   isOpen: boolean
+  /** Thème déjà choisi sur la page des thèmes. */
+  themeInitial?: string
 }
 
 const props = defineProps<Props>()
@@ -13,12 +16,14 @@ const emit = defineEmits<{
   (e: 'submit', data: {
     titre: string
     description: string
-    domaine: string
+    theme: string
     domaine_autre: string
     pays: string
     ville: string
     site_web_url: string
     lien_reseau_social: string
+    youtube_url: string
+    videoFile: File | null
     contact1_courriel: string
     contact1_telephone: string
     contact1_adresse: string
@@ -32,12 +37,15 @@ const emit = defineEmits<{
 const form = reactive({
   titre: '',
   description: '',
-  domaine: '',
+  theme: '',
   domaine_autre: '',
   pays: '',
   ville: '',
   site_web_url: '',
   lien_reseau_social: '',
+  youtube_url: '',
+  videoFile: null as File | null,
+  problemeVideo: '',
   contact1_courriel: '',
   contact1_telephone: '',
   contact1_adresse: '',
@@ -52,11 +60,17 @@ const form = reactive({
   errorMessage: '',
 })
 
-const domaines = DOMAINES_AFRICANTIVES.filter(d => d.value !== '')
 // Territoires : nom affiché localisé, tri sur ce nom ; la valeur reste le nom fr.
 const nomTerritoire = useNomTerritoire()
 const { localeIntl: localeTerritoires } = useFormatLocale()
 const pays = computed(() => [...PAYS_AFRICAINS].sort((a, b) => nomTerritoire(a).localeCompare(nomTerritoire(b), localeTerritoires.value)))
+
+const precisionManquante = computed(() => form.theme === THEME_AUTRE && !form.domaine_autre.trim())
+/** Une vidéo paraît aussi sur Africalive, où le thème est obligatoire. */
+const erreurVideo = computed(() => {
+  if (form.problemeVideo) return form.problemeVideo
+  return (form.videoFile || form.youtube_url.trim()) && !form.theme ? t('africalive.erreurs.theme') : ''
+})
 
 const isFormValid = computed(() => {
   return form.titre.trim().length >= 5 && form.description.trim().length >= 20
@@ -64,10 +78,12 @@ const isFormValid = computed(() => {
 
 const ETAPES = computed(() => [
   { titre: t('africantives.publier.etape_initiative') },
-  { titre: t('africantives.publier.etape_domaine') },
+  { titre: t('themes.etape_lieu') },
   { titre: t('africantives.publier.etape_contacts') },
 ])
 const etapeCourante = ref(0)
+const progression = ref<number | null>(null)
+const messageSucces = ref('')
 
 function suivant() {
   // Les deux seuls champs obligatoires vivent à l'étape 1 : `isFormValid`
@@ -77,20 +93,36 @@ function suivant() {
     form.errorMessage = t('africantives.publier.erreurs.etape1')
     return
   }
+  if (etapeCourante.value === 0 && precisionManquante.value) {
+    form.error = true
+    form.errorMessage = t('africantives.publier.erreurs.domaine_autre')
+    return
+  }
+  if (etapeCourante.value === 1 && erreurVideo.value) {
+    form.error = true
+    form.errorMessage = erreurVideo.value
+    return
+  }
   form.error = false
   etapeCourante.value = Math.min(etapeCourante.value + 1, ETAPES.value.length - 1)
 }
+
+/** Pendant l'envoi, fermer ferait croire qu'il est abandonné. */
+const fermer = () => { if (!form.loading) emit('close') }
 
 const resetForm = () => {
   etapeCourante.value = 0
   form.titre = ''
   form.description = ''
-  form.domaine = ''
+  form.theme = ''
   form.domaine_autre = ''
   form.pays = ''
   form.ville = ''
   form.site_web_url = ''
   form.lien_reseau_social = ''
+  form.youtube_url = ''
+  form.videoFile = null
+  form.problemeVideo = ''
   form.contact1_courriel = ''
   form.contact1_telephone = ''
   form.contact1_adresse = ''
@@ -170,21 +202,31 @@ const handleSubmit = async () => {
     return
   }
 
-  if (form.domaine === 'Autre' && !form.domaine_autre.trim()) {
+  if (precisionManquante.value) {
+    etapeCourante.value = 0
     form.error = true
     form.errorMessage = t('africantives.publier.erreurs.domaine_autre')
+    return
+  }
+
+  if (erreurVideo.value) {
+    etapeCourante.value = 1
+    form.error = true
+    form.errorMessage = erreurVideo.value
     return
   }
 
   emit('submit', {
     titre: form.titre.trim(),
     description: form.description.trim(),
-    domaine: form.domaine,
-    domaine_autre: form.domaine === 'Autre' ? form.domaine_autre.trim() : '',
+    theme: form.theme,
+    domaine_autre: form.theme === THEME_AUTRE ? form.domaine_autre.trim() : '',
     pays: form.pays,
     ville: form.ville.trim(),
     site_web_url: form.site_web_url.trim(),
     lien_reseau_social: form.lien_reseau_social.trim(),
+    youtube_url: form.youtube_url.trim(),
+    videoFile: form.videoFile,
     contact1_courriel: form.contact1_courriel.trim(),
     contact1_telephone: form.contact1_telephone.trim(),
     contact1_adresse: form.contact1_adresse.trim(),
@@ -199,9 +241,15 @@ const handleSubmit = async () => {
 defineExpose({
   setLoading: (val: boolean) => { form.loading = val },
   setError: (msg: string) => { form.error = true; form.errorMessage = msg; form.loading = false },
-  setSuccess: () => {
+  /** Avancement de l'envoi de la vidéo, une fois l'initiative enregistrée. */
+  setProgression: (n: number) => { progression.value = n },
+  /** Avec un message à lire (sort de la vidéo), la fenêtre attend d'être fermée. */
+  setSuccess: (message = '') => {
     form.submitted = true
     form.loading = false
+    progression.value = null
+    messageSucces.value = message
+    if (message) return
     setTimeout(() => {
       resetForm()
       emit('close')
@@ -210,6 +258,7 @@ defineExpose({
 })
 
 watch(() => props.isOpen, (isOpen) => {
+  if (isOpen && props.themeInitial) form.theme = props.themeInitial
   if (!isOpen) {
     resetForm()
   }
@@ -223,9 +272,9 @@ watch(() => props.isOpen, (isOpen) => {
     :sous-titre="t('africantives.publier.sous_titre')"
     icone="fa-solid fa-lightbulb"
     taille="large"
-    @update:model-value="emit('close')"
+    @update:model-value="fermer"
   >
-    <AfricansEtapes :etapes="ETAPES" :courante="etapeCourante" class="mb-6" @aller="etapeCourante = $event" />
+    <AfricansEtapes v-if="!form.submitted" :etapes="ETAPES" :courante="etapeCourante" class="mb-6" @aller="etapeCourante = $event" />
 
     <form id="form-initiative" class="flex flex-col gap-5" @submit.prevent="handleSubmit">
       <p
@@ -233,8 +282,10 @@ watch(() => props.isOpen, (isOpen) => {
         class="flex items-center gap-3 rounded-lg border border-af-vert/20 bg-af-vert/5 px-4 py-3 text-[14px]/[1.4] font-bold text-af-vert"
       >
         <font-awesome-icon icon="fa-solid fa-circle-check" />
-        {{ t('africantives.publier.succes') }}
+        {{ messageSucces || t('africantives.publier.succes') }}
       </p>
+
+      <AfricaliveProgressionEnvoi v-if="progression !== null" :pourcent="progression" />
 
       <p
         v-if="form.error"
@@ -245,7 +296,21 @@ watch(() => props.isOpen, (isOpen) => {
       </p>
 
       <!-- ─── Étape 1 : l'initiative ─── -->
-      <template v-if="etapeCourante === 0">
+      <!-- Publiée : plus rien à remplir, ni à envoyer une seconde fois. -->
+      <template v-if="form.submitted" />
+
+      <template v-else-if="etapeCourante === 0">
+        <ThemesChoixTheme v-model="form.theme" :titre="form.titre" @idee="form.titre = $event" />
+
+        <AfricansChamp
+          v-if="form.theme === THEME_AUTRE"
+          v-model="form.domaine_autre"
+          :libelle="t('africantives.publier.champ_domaine_autre')"
+          :maxlength="200"
+          :placeholder="t('africantives.publier.champ_domaine_autre_placeholder')"
+          obligatoire
+        />
+
         <div>
           <AfricansChamp
             v-model="form.titre"
@@ -270,22 +335,8 @@ watch(() => props.isOpen, (isOpen) => {
         </div>
       </template>
 
-      <!-- ─── Étape 2 : domaine, localisation et liens ─── -->
+      <!-- ─── Étape 2 : localisation, vidéo et liens ─── -->
       <template v-else-if="etapeCourante === 1">
-        <AfricansChamp v-model="form.domaine" :libelle="t('africantives.publier.champ_domaine')" type="select">
-          <option value="">{{ t('africantives.publier.domaine_optionnel') }}</option>
-          <option v-for="dom in domaines" :key="dom.value" :value="dom.value">{{ t(dom.cle) }}</option>
-        </AfricansChamp>
-
-        <AfricansChamp
-          v-if="form.domaine === 'Autre'"
-          v-model="form.domaine_autre"
-          :libelle="t('africantives.publier.champ_domaine_autre')"
-          :maxlength="200"
-          :placeholder="t('africantives.publier.champ_domaine_autre_placeholder')"
-          obligatoire
-        />
-
         <div class="grid gap-5 md:grid-cols-2">
           <AfricansChamp v-model="form.pays" :libelle="t('commun.general.territoire')" type="select">
             <option value="">{{ t('africantives.publier.territoire_choisir') }}</option>
@@ -293,6 +344,8 @@ watch(() => props.isOpen, (isOpen) => {
           </AfricansChamp>
           <AfricansChamp v-model="form.ville" :libelle="t('africantives.publier.champ_ville')" :maxlength="200" :placeholder="t('africantives.publier.champ_ville_placeholder')" />
         </div>
+
+        <AfricaliveChoixVideo v-model:fichier="form.videoFile" v-model:youtube="form.youtube_url" v-model:probleme="form.problemeVideo" />
 
         <div class="grid gap-5 md:grid-cols-2">
           <AfricansChamp
@@ -369,11 +422,15 @@ watch(() => props.isOpen, (isOpen) => {
       </template>
     </form>
 
-    <template #actions>
+    <template v-if="form.submitted" #actions>
+      <AfricansBouton variante="secondaire" @click="fermer">{{ t('commun.actions.fermer') }}</AfricansBouton>
+    </template>
+    <template v-else #actions>
       <button
         type="button"
         class="me-auto text-base font-bold text-af-corps transition hover:opacity-70"
-        @click="emit('close')"
+        :disabled="form.loading"
+        @click="fermer"
       >
         {{ t('commun.actions.annuler') }}
       </button>

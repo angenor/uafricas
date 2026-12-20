@@ -119,7 +119,7 @@ useHead({
     <template #fil-ariane>
       <AfricansFilAriane
         :segments="[
-          { libelle: 'Opafrica', vers: '/retrouve-amis' },
+          { libelle: 'Africarise', vers: '/africa-culture' },
           { libelle: 'Africonnect', vers: '/retrouve-amis' },
           { libelle: t('amis.page_publique.avis_de_recherche') },
         ]"

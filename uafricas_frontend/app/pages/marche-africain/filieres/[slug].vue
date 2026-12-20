@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Page d'une filière d'AfroZMarket (variante C de la refonte) : qui la
+ * Page d'une filière d'AfroZmarket (variante C de la refonte) : qui la
  * produit, qui l'achète en Afrique et à qui, qui la travaille, et les
  * annonces qui s'y rattachent. Photo libre pour les filières illustrées
  * (`utils/photosFilieres`), pictogramme sinon.
@@ -27,11 +27,11 @@ const filiere = computed<FiliereDetailAPI | null>(() => data.value ?? null)
 const photo = computed(() => (filiere.value ? photoFiliere(filiere.value.slug) : null))
 
 useHead(() => ({
-  title: filiere.value ? `${filiere.value.nom} : qui la produit, qui l’achète | AfroZMarket` : 'AfroZMarket | AfricanS',
+  title: filiere.value ? `${filiere.value.nom} : qui la produit, qui l’achète | AfroZmarket` : 'AfroZmarket | AfricanS',
 }))
 useApercuSocial(() => filiere.value && {
   titre: `${filiere.value.nom} en Afrique : qui la produit, qui l’achète`,
-  description: `${filiere.value.producteurs.length} pays producteurs, ${filiere.value.importateurs.length} pays acheteurs en Afrique. AfroZMarket, le marché de la ZLECAf.`,
+  description: `${filiere.value.producteurs.length} pays producteurs, ${filiere.value.importateurs.length} pays acheteurs en Afrique. AfroZmarket, le marché de la ZLECAf.`,
   image: photo.value?.url,
 })
 
@@ -80,7 +80,7 @@ const sInscrire = () => {
     <template #fil-ariane>
       <AfricansFilAriane
         :segments="[
-          { libelle: 'AfroZMarket', vers: '/marche-africain' },
+          { libelle: 'AfroZmarket', vers: '/marche-africain' },
           { libelle: 'Filières', vers: '/marche-africain/filieres' },
           { libelle: filiere?.nom ?? '…' },
         ]"
@@ -97,7 +97,7 @@ const sInscrire = () => {
     </div>
 
     <div v-else-if="error || !filiere" class="rounded-lg border border-af-bordure bg-af-surface p-10 text-center">
-      <p class="text-[16px]/[1.4] font-semibold text-af-encre">Cette filière n’est pas dans AfroZMarket.</p>
+      <p class="text-[16px]/[1.4] font-semibold text-af-encre">Cette filière n’est pas dans AfroZmarket.</p>
       <AfricansBouton class="mt-6" variante="secondaire" icone="fa-solid fa-arrow-left" vers="/marche-africain/filieres">
         Toutes les filières
       </AfricansBouton>
@@ -140,7 +140,7 @@ const sInscrire = () => {
             >
               Vendre ou acheter
             </AfricansBouton>
-            <CommonBoutonPartager :texte="`${filiere.nom} en Afrique, sur AfroZMarket`" />
+            <CommonBoutonPartager :texte="`${filiere.nom} en Afrique, sur AfroZmarket`" />
           </div>
         </div>
         <p v-if="filiere.description" class="max-w-prose text-[16px]/[1.5] text-af-corps">{{ filiere.description }}</p>
@@ -272,7 +272,7 @@ const sInscrire = () => {
     </div>
 
     <template #rail>
-      <AfricansPanneau titre="AfroZMarket" icone="fa-solid fa-earth-africa">
+      <AfricansPanneau titre="AfroZmarket" icone="fa-solid fa-earth-africa">
         <div class="flex flex-col gap-3">
           <AfricansBouton variante="secondaire" icone="fa-solid fa-layer-group" vers="/marche-africain/filieres">
             Toutes les filières
@@ -291,7 +291,7 @@ const sInscrire = () => {
     <AfricansModale
       v-model="inscriptionOuverte"
       titre="Inscrire mon organisation"
-      sous-titre="Annuaire AfroZMarket de la ZLECAf"
+      sous-titre="Annuaire AfroZmarket de la ZLECAf"
       icone="fa-solid fa-plus"
       taille="large"
     >

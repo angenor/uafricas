@@ -246,13 +246,13 @@
   },
   "gouvernance": {
     "goodhabits": {
-      "aide": "¿Qué es Goodhabits?",
+      "aide": "¿Qué es Goodways?",
       "erreur_chargement": "No se pudieron cargar las contribuciones",
       "feliciter": "Felicitar",
       "impact": "Impacto",
       "impact_niveau": "Impacto {niveau}",
       "meta_description": "Destaca iniciativas ejemplares e inspiradoras.",
-      "meta_titre": "Goodhabits: Gobernanza ciudadana | AfricanS",
+      "meta_titre": "Goodways: Gobernanza ciudadana | AfricanS",
       "preuve": "Prueba",
       "sous_titre": "Destaca iniciativas ejemplares e inspiradoras.",
       "vide": "Las contribuciones publicadas aparecerán aquí."
@@ -399,11 +399,6 @@
       "aucune": "Aún no hay contribuciones",
       "contributions": "Contribuciones",
       "dernieres": "Últimas contribuciones",
-      "espaces": {
-        "goodhabits": "Destaca iniciativas ejemplares e inspiradoras.",
-        "factcheck": "Verificación de los hechos y lucha contra la desinformación.",
-        "ideaforces": "Propuestas de ideas y fuerzas positivas para África."
-      },
       "espaces_titre": "Los tres espacios ciudadanos",
       "explorer": "Explorar",
       "meta_description": "Implicar a los ciudadanos africanos y afrodescendientes, así como a la diáspora, en la mejora de la gobernanza política, social y económica de África.",

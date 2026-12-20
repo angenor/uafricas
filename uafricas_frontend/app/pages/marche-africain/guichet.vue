@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Le guichet d'AfroZMarket (variante A de la refonte) : « Je veux vendre du
+ * Le guichet d'AfroZmarket (variante A de la refonte) : « Je veux vendre du
  * cacao, de Côte d'Ivoire vers le Maroc ». Composé à partir des données déjà
  * servies : la fiche des deux pays (filières, importations, annuaire), la
  * filière (autres producteurs) et les annonces. Aucune route dédiée.
@@ -52,14 +52,14 @@ const filiere = computed(() => data.value?.filiere ?? null)
 
 useHead(() => ({
   title: filiere.value && origine.value && destination.value
-    ? `${filiere.value.nom} : ${origine.value.pays.nom} → ${destination.value.pays.nom} | AfroZMarket`
-    : 'Le guichet | AfroZMarket',
+    ? `${filiere.value.nom} : ${origine.value.pays.nom} → ${destination.value.pays.nom} | AfroZmarket`
+    : 'Le guichet | AfroZmarket',
 }))
 useApercuSocial(() => ({
   titre: filiere.value && origine.value && destination.value
     ? `${filiere.value.nom} : ${origine.value.pays.nom} → ${destination.value.pays.nom}`
-    : 'Le guichet d’AfroZMarket',
-  description: 'Le marché, qui contacter de chaque côté, les droits de douane et les annonces. AfroZMarket, le marché de la ZLECAf.',
+    : 'Le guichet d’AfroZmarket',
+  description: 'Le marché, qui contacter de chaque côté, les droits de douane et les annonces. AfroZmarket, le marché de la ZLECAf.',
 }))
 
 // ─── Le marché ───────────────────────────────────────────────────────────────
@@ -114,7 +114,7 @@ const demandes = computed(() => data.value?.demandes ?? null)
 <template>
   <NuxtLayout name="africans">
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'AfroZMarket', vers: '/marche-africain' }, { libelle: 'Le guichet' }]" />
+      <AfricansFilAriane :segments="[{ libelle: 'AfroZmarket', vers: '/marche-africain' }, { libelle: 'Le guichet' }]" />
     </template>
 
     <div class="flex flex-col gap-8">
@@ -136,7 +136,7 @@ const demandes = computed(() => data.value?.demandes ?? null)
       </div>
 
       <div v-else-if="!origine || !destination || !filiere" class="rounded-lg border border-af-bordure bg-af-surface p-8 text-center">
-        <p class="text-[16px]/[1.4] font-semibold text-af-encre">Ce produit ou ces pays ne sont pas dans AfroZMarket.</p>
+        <p class="text-[16px]/[1.4] font-semibold text-af-encre">Ce produit ou ces pays ne sont pas dans AfroZmarket.</p>
       </div>
 
       <template v-else>
@@ -284,7 +284,7 @@ const demandes = computed(() => data.value?.demandes ?? null)
     </div>
 
     <template #rail>
-      <AfricansPanneau titre="AfroZMarket" icone="fa-solid fa-earth-africa">
+      <AfricansPanneau titre="AfroZmarket" icone="fa-solid fa-earth-africa">
         <div class="flex flex-col gap-3">
           <AfricansBouton variante="secondaire" icone="fa-solid fa-layer-group" vers="/marche-africain/filieres">
             Toutes les filières

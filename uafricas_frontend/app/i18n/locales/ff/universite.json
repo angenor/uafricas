@@ -246,13 +246,13 @@
   },
   "gouvernance": {
     "goodhabits": {
-      "aide": "Ko honɗum woni Goodhabits ?",
+      "aide": "Ko honɗum woni Goodways ?",
       "erreur_chargement": "Loowgol walliɗe waawaaki",
       "feliciter": "Mantu",
       "impact": "Nafoore",
       "impact_niveau": "Nafoore {niveau}",
       "meta_description": "Hollitee golle moƴƴe yeeyooje e ƴellitooje.",
-      "meta_titre": "Goodhabits : Laamu yimɓe | AfricanS",
+      "meta_titre": "Goodways : Laamu yimɓe | AfricanS",
       "preuve": "Seedee",
       "sous_titre": "Hollitee golle moƴƴe yeeyooje e ƴellitooje.",
       "vide": "Walliɗe bayyinaaɗe ina njiyee ɗoo."
@@ -342,7 +342,7 @@
             "titre": "Hollu miijo"
           }
         },
-        "intro": "Afirik ina heewi miijooji e mbaawka. {marque} ko nokku hakkillaaji kawtiiɗi : ɗo miijooji, ganndal e ŋeñaagu mottondirta ngam miijaade, kamɓe fof, {reponses} caɗeele kontinan, jiyaaɓe Afirik e diaspora.",
+        "intro": "Afirik ina heewi miijooji e mbaawka. {marque} ko nokku hakkillaaji kawtiiɗi : ɗo miijooji, ganndal e ŋeñaagu mottondirta ngam miijaade, kamɓe fof, {reponses} caɗeele kontinan, ɓiɓɓe Afirik e diaspora.",
         "intro_reponses": "jaabawol goonga",
         "objectif": "Feññinde laabi keyi ngam ɓamtaare Afirik, yaajnude tawtoreede yimɓe e miijooji mawɗi, e ɓadaade annduɓe, duɗe e yimɓe.",
         "outils": {
@@ -399,14 +399,9 @@
       "aucune": "Alaa wallitannde tawo",
       "contributions": "Walliɗe",
       "dernieres": "Walliɗe sakkitorɗe",
-      "espaces": {
-        "goodhabits": "Hollitee golle moƴƴe yeeyooje e ƴellitooje.",
-        "factcheck": "Tabbintingol goonga e haɗgol fewnde.",
-        "ideaforces": "Hollirɗe miijooji e doole moƴƴe ngam Afirik."
-      },
       "espaces_titre": "Nokkuuji tati yimɓe",
       "explorer": "Ndaar",
-      "meta_description": "Naatnude Afirikaŋkooɓe e jiyaaɓe Afirik e diaspora e moƴƴingol laamu politik, renndo e faggudu Afirik.",
+      "meta_description": "Naatnude Afirikaŋkooɓe e ɓiɓɓe Afirik e diaspora e moƴƴingol laamu politik, renndo e faggudu Afirik.",
       "meta_titre": "Novagouv : Laamu yimɓe | AfricanS",
       "sous_titre": "Wallitee e moƴƴingol renndo amen",
       "vide": "Walliɗe nokkuuji tati ɗii ina njiyee ɗoo nde ɗe bayyinaa."

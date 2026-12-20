@@ -31,7 +31,7 @@
     "echec_suppression": "Momtugol waawaaki.",
     "erreur_reseau": "Juumre ceŋogol, eto kadi.",
     "format_code_invalide": "Mbaadi moƴƴaani (alkule 4 haa 16, binndi/limle/{caracteres}).",
-    "intro": "Ekkitee ɗemngal Afirik maa jiyaaɓe Afirik e nder enternet, fottoɗon e haalooɓe ngal. Suudu kala ko nokku widewo uddititiiɗo ; jaŋɗe suuɗiiɗe ɗoon ina reenaa e kod mo tagɗo ɗum rokkata.",
+    "intro": "Ekkitee ɗemngal Afirik maa ɓiɓɓe Afirik diaspora e nder enternet, fottoɗon e haalooɓe ngal. Suudu kala ko nokku widewo uddititiiɗo ; jaŋɗe suuɗiiɗe ɗoon ina reenaa e kod mo tagɗo ɗum rokkata.",
     "masquer_message": "Suuɗu mesaaj",
     "meta_description": "Anndee cuuɗi Afrolang : widewo jonta ngam ekkitaade ɗemɗe Afirik. Wolof, Swahili, Lingala e goɗɗe.",
     "moderateurs": "{n} ndeenoowo | {n} ndeenoowo | {n} ndeenooɓe",
@@ -81,7 +81,7 @@
         "titre": "Cuuɗi ɗemɗe jonta"
       }
     },
-    "intro": "Ɗemɗe Afirik e jiyaaɓe Afirik keewɗe ina majja seeɗa seeɗa, sukaaɓe keyɓe ina woɗɗitoo ɗe. {marque} ko nokku e enternet mo wallondiral mo haalooɓe gila jibinannde, ekkitotooɓe, jannginooɓe, yiylotooɓe e terɓe diaspora mottondirta ngam {mission}, kamɓe fof.",
+    "intro": "Ɗemɗe Afirik e ɓiɓɓe Afirik diaspora keewɗe ina majja seeɗa seeɗa, sukaaɓe keyɓe ina woɗɗitoo ɗe. {marque} ko nokku e enternet mo wallondiral mo haalooɓe gila jibinannde, ekkitotooɓe, jannginooɓe, yiylotooɓe e terɓe diaspora mottondirta ngam {mission}, kamɓe fof.",
     "intro_mission": "ekkitaade, rokkude e daɗndude ɗee ɗemɗe",
     "objectif_texte": "Daɗndude e wuurnude ɗemɗe Afirik, newnande kala neɗɗo ekkitaade ɗe, e semmbinde jokkondiral pinal hakkunde Afirik e diaspora mayre.",
     "objectif_titre": "Faandaare amen",
@@ -273,7 +273,7 @@
     "langue_placeholder": "Ko wayi no Wolof",
     "succes": "Hollirde neldaama no moƴƴiri. Ardiiɗo jaabotoo on ko ɓooyaani.",
     "territoire_recherche": "Yiylo leydi…",
-    "territoires_aide": "Suɓee hay leydi wootere ndi ɗemngal ngal haalaa, hay yaasi Afirik (diaspora, kreyol, ɗemɗe jiyaaɓe Afirik).",
+    "territoires_aide": "Suɓee hay leydi wootere ndi ɗemngal ngal haalaa, hay yaasi Afirik (diaspora, kreyol, ɗemɗe ɓiɓɓe Afirik diaspora).",
     "territoires_aucun": "Alaa leydi jaaɓndi e ko on yiylii.",
     "territoires_chargement": "Ina loowa leyɗe…",
     "territoires_selectionnes": "{n} suɓaama | {n} suɓaama | {n} suɓaama",

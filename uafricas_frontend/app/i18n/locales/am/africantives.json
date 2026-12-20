@@ -1,11 +1,12 @@
 {
   "liste": {
-    "meta_titre": "Africantives - የአፍሪካ ተነሳሽነቶች - AfricanS",
+    "meta_titre": "Africans International - የአፍሪካ ተነሳሽነቶች - AfricanS",
     "meta_description": "አህጉሩን የሚለውጡ የአፍሪካ ተነሳሽነቶችን ያግኙ። ግብርና፣ ቴክኖሎጂ፣ ትምህርት፣ ጤና እና ሌሎችም።",
     "sous_titre": "አፍሪካን፣ የአፍሪካ ዝርያዎችን ወይም የአፍሪካ ዳያስፖራን የሚያጎላ ተነሳሽነትን ማጉላት",
-    "aide": "Africantives ምንድን ነው?",
+    "aide": "Africans International ምንድን ነው?",
     "total": "ምንም ተነሳሽነት የለም | {n} ተነሳሽነት | {n} ተነሳሽነቶች",
-    "publier": "ተነሳሽነት ለጥፍ",
+    "publier": "ተነሳሽነቴን ለጥፍ",
+    "promouvoir": "ተነሳሽነቴን አስተዋውቅ",
     "recherche_libelle": "ተነሳሽነት ፈልግ",
     "recherche_placeholder": "ርዕስ፣ ቁልፍ ቃል…",
     "erreur_titre": "የመጫን ስህተት",
@@ -15,7 +16,6 @@
     "page_precedente": "ቀዳሚ ገጽ",
     "page_suivante": "ቀጣይ ገጽ",
     "filtres": "ማጣሪያዎች",
-    "domaine": "መስክ",
     "tous_territoires": "ሁሉም ግዛቶች",
     "trier_par": "ደርድር በ",
     "tri_recent": "በጣም አዲስ",
@@ -24,11 +24,6 @@
     "panneau_publier": "ለጥፍ",
     "panneau_publier_texte": "አፍሪካን፣ የአፍሪካ ዝርያዎችን ወይም ዳያስፖራውን የሚያጎላ ተነሳሽነት አለዎት? ያስተዋውቁት።",
     "erreur_publication": "በመለጠፍ ላይ ስህተት ተፈጥሯል።"
-  },
-  "hero": {
-    "accroche": "አህጉሩን የሚለውጡ የአፍሪካ ተነሳሽነቶችን ያግኙ። የእርስዎንም ያጋሩ!",
-    "recherche_placeholder": "ተነሳሽነት ይፈልጉ...",
-    "initiatives": "ተነሳሽነቶች"
   },
   "carte": {
     "afrique": "አፍሪካ"
@@ -52,7 +47,7 @@
     "connexion_texte": "የተነሳሽነቱን ባለቤት ለማግኘት እባክዎ ይግቡ",
     "retour_liste": "ወደ ተነሳሽነቶች ዝርዝር ተመለስ",
     "alerte_contact": "የግንኙነት ጥያቄዎ ለተነሳሽነቱ ባለቤት ተልኳል!",
-    "meta_titre": "{titre} - Africantives - AfricanS"
+    "meta_titre": "{titre} - Africans International - AfricanS"
   },
   "presentation": {
     "sous_titre": "አፍሪካን ወደፊት ለሚያራምዱ ተነሳሽነቶች ኃይል መስጠት",
@@ -64,7 +59,7 @@
     "objectif": "የዜጎችንና የማህበራትን ተሳትፎ ማጉላት፣ የሥራ ዕድልና እሴት የሚፈጥሩ ፕሮጀክቶችን መደገፍ እንዲሁም በአፍሪካውያን እና በአፍሪካ ዝርያ ሕዝቦች መካከል መተባበርንና ትብብርን ማጠናከር።",
     "compris": "ገብቶኛል",
     "fonctionnalites": {
-      "publier_titre": "ተነሳሽነት ይለጥፉ",
+      "publier_titre": "ተነሳሽነቴን ለጥፍ",
       "publier_texte": "ፕሮጀክትዎን ያቅርቡ፦ ዝርዝር መግለጫ፣ መስክ፣ ግዛት፣ ሊንኮች እና የግንኙነት አድራሻዎች፣ ከሽፋን ምስል ጋር።",
       "explorer_titre": "ተነሳሽነቶችን ያስሱ",
       "explorer_texte": "ተነሳሽነቶችን በእንቅስቃሴ መስክ እና በግዛት ያስሱ እና ያጣሩ፣ ወይም ፍለጋ ያድርጉ።",
@@ -81,10 +76,9 @@
     }
   },
   "publier": {
-    "titre": "ተነሳሽነት ለጥፍ",
+    "titre": "ተነሳሽነቴን ለጥፍ",
     "sous_titre": "የአፍሪካ ተነሳሽነትዎን ከማህበረሰቡ ጋር ያጋሩ",
     "etape_initiative": "ተነሳሽነቱ",
-    "etape_domaine": "መስክ፣ ቦታ እና ሊንኮች",
     "etape_contacts": "አድራሻዎች እና ምስል",
     "succes": "ተነሳሽነቱ በተሳካ ሁኔታ ተለጥፏል!",
     "champ_titre": "የተነሳሽነቱ ርዕስ",
@@ -92,8 +86,6 @@
     "compteur_titre": "{n}/350 ፊደላት (ቢያንስ 5)",
     "champ_description_placeholder": "ተነሳሽነትዎን በዝርዝር ይግለጹ፦ ዓላማዎች፣ ተፅዕኖ፣ ተጠቃሚዎች…",
     "compteur_description": "{n} ፊደላት (ቢያንስ 20)",
-    "champ_domaine": "የእንቅስቃሴ መስክ",
-    "domaine_optionnel": "መስክ ይምረጡ (አማራጭ)",
     "champ_domaine_autre": "መስኩን ይግለጹ",
     "champ_domaine_autre_placeholder": "ለምሳሌ: የፓን-አፍሪካ ዲፕሎማሲ",
     "territoire_choisir": "ግዛት ይምረጡ",
@@ -129,28 +121,5 @@
     "introuvable": "ተነሳሽነቱ አልተገኘም",
     "creation": "ተነሳሽነቱን በመፍጠር ላይ ስህተት ተፈጥሯል",
     "reseau": "የአውታረ መረብ ስህተት"
-  },
-  "domaines": {
-    "tous": "ሁሉም መስኮች",
-    "agriculture": "ግብርና",
-    "technologie": "ቴክኖሎጂ",
-    "education": "ትምህርት",
-    "sante": "ጤና",
-    "energie": "ኃይል",
-    "environnement": "አካባቢ",
-    "finance": "ፋይናንስ",
-    "culture": "ባህል",
-    "transport": "ትራንስፖርት",
-    "commerce": "ንግድ",
-    "diaspora": "የዳያስፖራ ማህበራት",
-    "transfert_argent": "የገንዘብ ዝውውር",
-    "investissements": "በአፍሪካ ኢንቨስትመንት",
-    "reseautage": "ሙያዊ ትስስር",
-    "integration": "በተቀባይ ግዛቶች መዋሃድ",
-    "solidarite": "በአፍሪካ የመረዳዳትና የልማት ማህበራት",
-    "innovations": "ፈጠራዎች",
-    "entrepreneuriat": "ሥራ ፈጠራ",
-    "union": "የአፍሪካውያን ኅብረት",
-    "autre": "ሌላ"
   }
 }

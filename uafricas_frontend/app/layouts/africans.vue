@@ -10,13 +10,14 @@
   -->
   <div class="flex min-h-screen flex-col bg-af-fond font-af text-af-encre antialiased">
     <AfricansBarreSuperieure />
+    <AfricansOngletsApplications />
 
     <slot name="bandeau" />
 
-    <div class="mx-auto w-full max-w-af-conteneur flex-1 px-6">
+    <div class="mx-auto w-full max-w-af-conteneur flex-1 px-2.5 sm:px-6">
       <slot name="fil-ariane" />
 
-      <div class="af-grille py-8" :class="{ 'af-grille--filtres': $slots.filtres }">
+      <div class="af-grille py-4 sm:py-8" :class="{ 'af-grille--filtres': $slots.filtres, 'af-grille--pleine': pleineLargeur }">
         <AfricansNavLaterale class="af-zone-nav" />
         <!-- Filtres et recherche : une zone à part du rail. Le rail s'empile
              SOUS le contenu en dessous de 1280 px — des filtres qui y vivraient
@@ -53,6 +54,9 @@
 <script setup lang="ts">
 import { useUserStore } from '~/stores/user'
 
+/** `pleine-largeur` : page sans rail dont le contenu prend aussi sa place. */
+defineProps<{ pleineLargeur?: boolean }>()
+
 const userStore = useUserStore()
 const estConnecte = computed(() => userStore.isAuthenticated)
 
@@ -60,26 +64,27 @@ const estConnecte = computed(() => userStore.isAuthenticated)
 </script>
 
 <style>
-/* Grille en zones nommées : le rail passe sous le contenu, et la navigation
-   devient une bande horizontale en mobile sans changer d'ordre dans le DOM :
-   l'ordre de lecture reste celui de la maquette.
+/* Grille en zones nommées : deux colonnes à TOUTES les largeurs (cahier des
+   charges du menu, 12/12/2026), le rail passant sous le contenu tant qu'il n'a
+   pas sa propre colonne. L'ordre de lecture reste celui du DOM.
 
-   La zone `rail` est déclarée DÈS le premier palier, même quand elle n'est
-   qu'une troisième ligne. L'omettre ne la faisait pas disparaître : un
-   `grid-area: rail` qui ne correspond à aucune zone nommée fait fabriquer au
-   navigateur des lignes IMPLICITES `rail-start`/`rail-end`, donc des pistes de
-   colonne supplémentaires en `auto`. La piste automatique du rail prenait alors
-   sa largeur de contenu et le `minmax(0, 1fr)` de la colonne principale se
-   voyait attribuer ce qui restait, c'est-à-dire ZÉRO : sous 1024 px, le contenu
-   des 57 pages qui servent un rail était réduit à une colonne de 0 px de large. */
+   La zone `rail` est déclarée DÈS le premier palier : un `grid-area: rail` qui
+   ne correspond à aucune zone nommée fait fabriquer au navigateur des pistes
+   IMPLICITES en `auto`, qui prennent leur largeur de contenu et laissent ZÉRO au
+   `minmax(0, 1fr)` de la colonne principale.
+
+   `--af-menu` : largeur du menu. Sous 1024 px, une barre d'icônes ; le menu
+   complet s'ouvre alors PAR-DESSUS la page, sans déplacer le contenu. */
 .af-grille {
+  --af-menu: 46px;
   display: grid;
-  gap: 2.5rem;
+  column-gap: 0.625rem;
+  row-gap: 2.5rem;
   grid-template-areas:
-    'nav'
-    'principale'
-    'rail';
-  grid-template-columns: minmax(0, 1fr);
+    'nav principale'
+    'nav rail';
+  grid-template-columns: var(--af-menu) minmax(0, 1fr);
+  align-content: start;
 }
 .af-zone-nav { grid-area: nav; }
 .af-zone-principale { grid-area: principale; }
@@ -90,42 +95,38 @@ const estConnecte = computed(() => userStore.isAuthenticated)
    déclarée en permanence coûterait une gouttière de 2,5 rem à toutes les autres. */
 .af-grille--filtres {
   grid-template-areas:
-    'nav'
-    'filtres'
-    'principale'
-    'rail';
+    'nav filtres'
+    'nav principale'
+    'nav rail';
 }
 
-/* Le rail n'apparaît qu'à partir de 1024 px : en dessous, ses panneaux sont
-   secondaires (filtres, statistiques) et écraseraient la colonne principale. */
-@media (min-width: 64rem) {
-  .af-grille {
-    grid-template-areas:
-      'nav principale'
-      'nav rail';
-    grid-template-columns: var(--spacing-af-colonne) minmax(0, 1fr);
-    align-content: start;
-  }
-  .af-grille--filtres {
-    grid-template-areas:
-      'nav filtres'
-      'nav principale'
-      'nav rail';
-  }
+/* La navigation reste à l'écran pendant que la colonne principale défile.
+   `align-self: start` est INDISPENSABLE : par défaut un élément de grille
+   s'étire à la hauteur de sa zone, et un élément aussi haut que sa zone n'a
+   aucune marge pour coller. Une colonne plus haute que l'écran défile pour
+   elle-même, sinon ses dernières entrées seraient inatteignables. */
+.af-zone-nav {
+  position: sticky;
+  top: calc(var(--spacing-af-barre) + 0.5rem);
+  align-self: start;
+  max-height: calc(100svh - var(--spacing-af-barre) - 1rem);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
 
-  /* La navigation reste à l'écran pendant que la colonne principale défile.
-     `align-self: start` est INDISPENSABLE : par défaut un élément de grille
-     s'étire à la hauteur de sa zone, et un élément aussi haut que sa zone n'a
-     aucune marge pour coller : la règle `sticky` serait sans effet.
-     Le décalage part sous la barre supérieure, elle-même collante. */
+@media (min-width: 48rem) {
+  .af-grille { column-gap: 1.5rem; }
+}
+@media (width < 64rem) {
+  /* Une position collante crée un contexte d'empilement : sans `z-index`, le
+     tiroir ouvert passerait SOUS les éléments positionnés du contenu. */
+  .af-zone-nav { z-index: 40; }
+}
+@media (min-width: 64rem) {
+  .af-grille { --af-menu: var(--spacing-af-colonne); column-gap: 2.5rem; }
   .af-zone-nav {
-    position: sticky;
     top: calc(var(--spacing-af-barre) + 1rem);
-    align-self: start;
-    /* Une colonne plus haute que l'écran doit défiler pour elle-même, sinon
-       ses dernières entrées deviennent inatteignables. */
     max-height: calc(100svh - var(--spacing-af-barre) - 2rem);
-    overflow-y: auto;
   }
 }
 
@@ -133,9 +134,14 @@ const estConnecte = computed(() => userStore.isAuthenticated)
   .af-grille {
     grid-template-areas: 'nav principale rail';
     grid-template-columns:
-      var(--spacing-af-colonne)
+      var(--af-menu)
       minmax(0, 1fr)
       var(--spacing-af-colonne);
+  }
+
+  .af-grille--pleine {
+    grid-template-areas: 'nav principale';
+    grid-template-columns: var(--af-menu) minmax(0, 1fr);
   }
 
   /* Les filtres coiffent le rail ; la colonne principale couvre les deux

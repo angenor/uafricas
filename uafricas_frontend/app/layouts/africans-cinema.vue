@@ -22,8 +22,11 @@
         Une piste horizontale se lit d'autant mieux qu'elle frôle les bords ;
         `max-w-af-conteneur` la couperait au milieu d'un grand écran.
   -->
-  <div class="af-cinema flex min-h-screen flex-col bg-af-fond font-af text-af-encre antialiased">
+  <div class="af-cinema [--af-onglets:43px] flex min-h-screen flex-col bg-af-fond font-af text-af-encre antialiased">
     <AfricansBarreSuperieure />
+    <!-- `--af-onglets` : hauteur de cette barre, que la vedette plein écran
+         retranche à la sienne pour garder ses filtres dans le premier écran. -->
+    <AfricansOngletsApplications />
 
     <slot name="bandeau" />
 

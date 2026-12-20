@@ -3,6 +3,7 @@
 // Sert la fenêtre ⌘K (`layout/RecherchePopup`) et la page `/recherche`.
 
 import { CATALOGUE_JEUX } from '~/utils/catalogueJeux'
+import { MODULES_AFRICANS } from '~/utils/navigation-modules'
 
 // ── Interfaces ──────────────────────────────────────────────────
 
@@ -66,7 +67,50 @@ const resultat = (cle: string, icone: string, r: Omit<ResultatRecherche, 'catego
   icone,
 })
 
+/** Tout ce que le menu nomme : six catégories et leurs applications. */
+const entreesDuMenu = (t: (cle: string) => string) => MODULES_AFRICANS.flatMap(m => [
+  ...m.items.map(a => ({
+    id: a.id,
+    nom: t(`${a.cle}.label`),
+    autresNoms: [a.label, ...(a.anciensNoms ?? [])],
+    phrase: t(`${a.cle}.description`),
+    motsCles: `${a.label} ${a.anciensNoms?.join(' ') ?? ''} ${a.motsCles ?? ''}`,
+    icone: a.icon,
+    lien: a.to,
+  })),
+  {
+    id: m.id,
+    nom: t(`${m.cle}.label`),
+    autresNoms: [m.module],
+    phrase: `${m.module} · ${t(`${m.cle}.description`)}`,
+    motsCles: m.module,
+    icone: m.icon,
+    lien: m.to,
+  },
+])
+
+/**
+ * L'application dont le terme est exactement le nom (ancien nom compris) :
+ * taper « Factcheck » puis Entrée mène à Factcheck, pas à la page de résultats.
+ */
+export const applicationNommee = (terme: string, t: (cle: string) => string): string | null => {
+  const q = normaliserRecherche(terme.trim())
+  const entrees = entreesDuMenu(t)
+  return (entrees.find(e => normaliserRecherche(e.nom) === q)
+    ?? entrees.find(e => e.autresNoms.some(n => normaliserRecherche(n) === q)))?.lien ?? null
+}
+
 const definirSources = (t: (cle: string) => string): SourceRecherche[] => [
+  {
+    cle: 'applications',
+    icone: 'fa-solid fa-layer-group',
+    chercherLocal: (terme: string) => {
+      const q = normaliserRecherche(terme.trim())
+      return entreesDuMenu(t)
+        .filter(e => normaliserRecherche(`${e.nom} ${e.phrase} ${e.motsCles}`).includes(q))
+        .map(e => resultat('applications', e.icone, { id: e.id, titre: e.nom, sousTexte: e.phrase, lien: e.lien }))
+    },
+  },
   {
     cle: 'opportunites',
     icone: 'fa-solid fa-earth-africa',
@@ -339,7 +383,9 @@ export const useRecherche = () => {
     })
     // Un groupe dont le meilleur titre commence par le terme passe devant ;
     // à pertinence égale, l'ordre des sources (fixe) est gardé.
-    groupes.sort((a, b) => a.meilleurRang - b.meilleurRang)
+    // Les applications restent en tête : leur nom est une destination.
+    const rangDe = (g: { cle: string, meilleurRang: number }) => (g.cle === 'applications' ? -1 : g.meilleurRang)
+    groupes.sort((a, b) => rangDe(a) - rangDe(b))
     return {
       groupes: groupes.map(({ meilleurRang: _m, ...g }) => g),
       total: groupes.reduce((s, g) => s + g.total, 0),

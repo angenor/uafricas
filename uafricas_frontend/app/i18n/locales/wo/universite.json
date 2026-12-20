@@ -246,13 +246,13 @@
   },
   "gouvernance": {
     "goodhabits": {
-      "aide": "Lan mooy Goodhabits ?",
+      "aide": "Lan mooy Goodways ?",
       "erreur_chargement": "Mënul yeb wàll yi",
       "feliciter": "Ndokkeel",
       "impact": "Njariñ",
       "impact_niveau": "Njariñ {niveau}",
       "meta_description": "Wonel jëf yu baax yuy tax ñeneen bëgg a def noonu.",
-      "meta_titre": "Goodhabits : Yorinu réew ak askan wi | AfricanS",
+      "meta_titre": "Goodways : Yorinu réew ak askan wi | AfricanS",
       "preuve": "Firnde",
       "sous_titre": "Wonel jëf yu baax yuy tax ñeneen bëgg a def noonu.",
       "vide": "Wàll yi ñu siiwal dinañu feeñ fii."
@@ -399,11 +399,6 @@
       "aucune": "Amagul wàll ba leegi",
       "contributions": "Wàll yi",
       "dernieres": "Wàll yi mujj",
-      "espaces": {
-        "goodhabits": "Wonel jëf yu baax yuy tax ñeneen bëgg a def noonu.",
-        "factcheck": "Seetlu mbir yi ak xeex xibaar yu dul dëgg.",
-        "ideaforces": "Digalu xalaat ak doole yu baax ngir Afrig."
-      },
       "espaces_titre": "Ñetti bërëbi askan wi",
       "explorer": "Xoolal",
       "meta_description": "Boole askanu Afrig, ñi juddoo Afrig ak diaspora bi ci gëna rafetal yorinu politig, dund ak koom-koomu Afrig.",

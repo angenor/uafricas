@@ -1,0 +1,52 @@
+{
+  "volets": {
+    "aria": "Izigaba ze-Africalive",
+    "evenements": "Imicimbi",
+    "videos": "Amavidiyo",
+    "themes": "Izihloko nemibono"
+  },
+  "videos": {
+    "publier": "Shicilela ividiyo",
+    "sous_titre": "Izisombululo eziphathekayo, ezithwetshulwe yilabo abazisebenzisayo",
+    "nombre": "awekho amavidiyo | ividiyo engu-{n} | amavidiyo angu-{n}",
+    "rechercher": "Sesha ividiyo",
+    "vide": "Awekho amavidiyo okwamanje.",
+    "vide_filtre": "Ayikho ividiyo ehambisana nale mibandela.",
+    "toutes": "Wonke amavidiyo",
+    "miennes": "Amavidiyo ami",
+    "miennes_vide": "Awukathumeli vidiyo.",
+    "introuvable": "Le vidiyo ayikho noma ayisekho ku-inthanethi.",
+    "voir_initiative": "Bona umzamo",
+    "supprimer": "Susa i-“{titre}”? Ividiyo izonyamalala naku-Africalive."
+  },
+  "etats": {
+    "en_cours": "Iyalungiswa",
+    "en_attente": "Ilinde ukugunyazwa",
+    "publie": "Ishicilelwe",
+    "refuse": "Yenqatshiwe"
+  },
+  "formulaire": {
+    "sous_titre": "Umzuzu owodwa kuya kwemihlanu. Ithimba liyayibuka ngaphambi kokuba ishicilelwe.",
+    "titre": "Isihloko sevidiyo",
+    "fichier": "Kusukela kudivayisi yami",
+    "youtube": "Isixhumanisi se-YouTube",
+    "choisir": "Khetha ividiyo",
+    "changer": "Shintsha ividiyo",
+    "formats": "MP4, MOV noma WebM, imizuzu engu-5 no-300 MB okungenani kakhulu",
+    "envoyer": "Thumela ividiyo",
+    "envoi": "Iyathumela: {n}%",
+    "ne_pas_fermer": "Gcina leli khasi livuliwe ngenkathi kuthunyelwa.",
+    "succes": "Ividiyo ithunyelwe. Uzokwaziswa uma ithimba seliyibukile."
+  },
+  "erreurs": {
+    "poids": "Le vidiyo ingaphezu kuka-300 MB. Yifinyeze noma uthwebule ngo-720p.",
+    "duree": "Le vidiyo ingaphezu kwemizuzu engu-5.",
+    "video": "Engeza ividiyo noma isixhumanisi se-YouTube.",
+    "theme": "Khetha isihloko; uma kungu-“Okunye”, sichaze.",
+    "envoi": "Ukuthumela kuhlulekile. Hlola uxhumano lwakho uzame futhi."
+  },
+  "initiative": {
+    "succes": "Umzamo ushicilelwe. Ividiyo yawo izovela uma ithimba seliyibukile.",
+    "echec": "Umzamo ushicilelwe, kodwa ividiyo yawo ayithunyelwanga: {erreur} Ungayishicilela ku-Africalive."
+  }
+}

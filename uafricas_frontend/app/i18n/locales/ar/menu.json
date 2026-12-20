@@ -1,0 +1,166 @@
+{
+  "nav": {
+    "agir": "بادر",
+    "jouer": "العب",
+    "reseauter": "تواصل",
+    "telecharger": "قم بتنزيل التطبيق",
+    "bientot": "قريبًا",
+    "deplier_agir": "إظهار الفئات",
+    "replier_agir": "إخفاء الفئات",
+    "ranger": "طيّ",
+    "ranger_aria": "طيّ عمود القائمة",
+    "rouvrir_aria": "إعادة فتح عمود القائمة",
+    "fermer_panneau": "إغلاق",
+    "autres_applications": "تطبيقات أخرى: {categorie}"
+  },
+  "explorer": {
+    "titre": "استكشاف",
+    "tout_fermer": "إغلاق الكل",
+    "fermer": "إزالة {application} من «استكشاف»"
+  },
+  "panneau": {
+    "voir_tout": "عرض الكل: {categorie}"
+  },
+  "categories": {
+    "heritage": {
+      "label": "تراث حيّ",
+      "titre": "تراث حيّ",
+      "description": "لغات أفريقيا وذكرياتها وعائلاتها وتراثها الثقافي"
+    },
+    "opportunites": {
+      "label": "الفرص",
+      "titre": "الفرص",
+      "description": "السياحة والسوق والعمل التطوعي والخبرة في خدمة القارة"
+    },
+    "gouvernance": {
+      "label": "الحوكمة",
+      "titre": "الحوكمة",
+      "description": "معلومات موثّقة وأفكار مواطنية وممارسات جيدة"
+    },
+    "savoirs": {
+      "label": "المعارف",
+      "titre": "المعارف",
+      "description": "فعاليات ومكتبات وجامعة"
+    },
+    "initiatives": {
+      "label": "مبادرات أفريقية",
+      "titre": "مبادرات الأفارقة والمنحدرين من أصل أفريقي",
+      "description": "ابتكارات وريادة أعمال ومشاريع رائدة"
+    },
+    "medias": {
+      "label": "الإعلام",
+      "titre": "الإعلام",
+      "description": "فيديوهات وتلفزيون وإذاعة"
+    }
+  },
+  "apps": {
+    "afrolang": {
+      "label": "Afrolang",
+      "description": "صون اللغات المحلية"
+    },
+    "codimoi": {
+      "label": "Codimoi",
+      "description": "تدوين الذكريات والقيم وحفظها"
+    },
+    "rootstree": {
+      "label": "Rootstree",
+      "description": "إنشاء شجرات العائلة بأمان"
+    },
+    "africonnect": {
+      "label": "Africonnect",
+      "description": "لمّ شمل من انقطع الاتصال بينهم"
+    },
+    "afroculture": {
+      "label": "Afroculture",
+      "description": "تعزيز التراث الثقافي الأفريقي العابر للحدود"
+    },
+    "afripulse": {
+      "label": "Afripulse",
+      "description": "تنمية السياحة"
+    },
+    "afrozmarket": {
+      "label": "AfroZmarket",
+      "description": "سوق رقمية لتسريع منطقة التجارة الحرة القارية الأفريقية (ZLECAF)"
+    },
+    "sabbafrica": {
+      "label": "Sabbafrica",
+      "description": "تطوع خلال إجازة التفرغ"
+    },
+    "diapertise": {
+      "label": "Diapertise",
+      "description": "بنك خبراء من الشتات ومن المنحدرين من أصل أفريقي"
+    },
+    "factcheck": {
+      "label": "Factcheck",
+      "description": "مكافحة التضليل بشأن أفريقيا"
+    },
+    "ideaforces": {
+      "label": "Ideaforces",
+      "description": "أفكار مواطنية من أجل التنمية"
+    },
+    "goodways": {
+      "label": "Goodways",
+      "description": "تشجيع الممارسات الجيدة في جميع القطاعات"
+    },
+    "africalive": {
+      "label": "Africalive",
+      "description": "فعاليات مباشرة من أجل التكامل وريادة الأعمال في أفريقيا"
+    },
+    "humantech": {
+      "label": "Humantech",
+      "description": "مكتبات حية حول موضوعات تهم التكامل الأفريقي"
+    },
+    "librafrica": {
+      "label": "Librafrica",
+      "description": "مؤلفات متاحة في خدمة البحث والتنمية"
+    },
+    "muniversa": {
+      "label": "Muniversa",
+      "description": "جامعة تركز على احتياجات التنمية العاجلة والناشئة"
+    },
+    "africans_international": {
+      "label": "Africans International",
+      "description": "ابتكارات وريادة أعمال"
+    },
+    "dix_projets": {
+      "label": "10 مشاريع Africans World",
+      "description": "10 مشاريع رائدة تدعمها Africans World"
+    },
+    "vidafrica": {
+      "label": "Vidafrica",
+      "description": "فيديوهات وموسيقى محلية مترجمة كتابيًا إلى اللغات الدولية"
+    },
+    "tele": {
+      "label": "تلفزيون Africans",
+      "description": "صور من أجل التكامل الأفريقي والتنمية"
+    },
+    "radio": {
+      "label": "إذاعة Africans",
+      "description": "أصوات من أجل التكامل الأفريقي والتنمية"
+    }
+  },
+  "agir": {
+    "titre": "بادر",
+    "slogan": "أفريقيا، أمة واحدة من أجل التنمية المستدامة",
+    "meta_description": "تطبيقات AfricanS الواحد والعشرون، مرتبة في ست فئات.",
+    "voir_tout": "عرض الكل"
+  },
+  "categorie": {
+    "applications": "التطبيقات",
+    "voir_aussi": "انظر أيضًا"
+  },
+  "projets": {
+    "servi_par": "التطبيقات المساهمة",
+    "a_definir": "تطبيق قادم",
+    "p1": "حرية التنقل ومنطقة ZLECAF",
+    "p2": "مرصد التكامل",
+    "p3": "سوق ZLECAF الرقمية",
+    "p4": "مساهمة الشتات",
+    "p5": "مكافحة التضليل",
+    "p6": "ذاكرة العائلات",
+    "p7": "تراث ما قبل الاستعمار والتراث الحديث",
+    "p8": "قطب سياحي أفريقي",
+    "p9": "القيم والممارسات الجيدة",
+    "p10": "لغات أفريقيا المحلية"
+  }
+}

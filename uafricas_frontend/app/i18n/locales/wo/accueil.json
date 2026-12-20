@@ -1,22 +1,5 @@
 {
   "applis": {
-    "items": {
-      "codimoi": "Weccoo aada",
-      "afrolang": "Làkki Afrig",
-      "africalive": "Xew-xew ci saa si",
-      "africa_culture": "Aada afro",
-      "afromarket": "Marse Afrig",
-      "afripulse": "Yoon yi ubbeeku",
-      "sabbafrica": "Weccoo ci noflaay",
-      "librafrica": "Dencukaay téere bu nimerik",
-      "mindshiftlab": "Tàggat ak xam-xam",
-      "novagouv": "Doxalin réew",
-      "africamood": "Medya yu Afrig",
-      "africantives": "Yeesal yu Afrig",
-      "africonnect": "Gisaatal say mbokk",
-      "rootstree": "Garab askan",
-      "diapertise": "Mbooloo boroom xam-xam"
-    },
     "surtitre": "Àddina nimerik",
     "titre": "Sunuy aplikaasioŋ",
     "intro": "Wërël sunuy aplikaasioŋ ngir lëkkale, yokk ak màggal Afrig."
@@ -175,5 +158,9 @@
     "tous_territoires": "Réew yépp",
     "membres": "Cër yi nga war a xam",
     "expertise_validee": "Xam-xam bu ñu dëggal"
+  },
+  "a_propos": {
+    "titre": "Ci mbirum AfricanS",
+    "partenaires_vide": "Seen mbootaay dafa jàppale Afrig ak doomam yi nekk bitim réew? Digleleen ànd ci liggéey: kuréel gi dina leen tontu."
   }
 }

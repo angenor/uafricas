@@ -123,8 +123,8 @@ function soumettreInscription() {
     <template #fil-ariane>
       <AfricansFilAriane
         :segments="[
-          { libelle: 'Africarise', vers: '/codi-moi' },
-          { libelle: 'Africa-culture', vers: '/centres' },
+          { libelle: 'Africarise', vers: '/africa-culture' },
+          { libelle: 'Afroculture', vers: '/centres' },
           { libelle: centre?.nom ?? t('centres.detail.centre') },
         ]"
       />

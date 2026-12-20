@@ -22,7 +22,7 @@
     },
     "q6": {
       "question": "No mi wallitirta e laamu ?",
-      "reponse": "Taƴre « Laamu » ina hokka on waawde tawtoreede rewrude e kuutorɗe keewɗe : FactCheck ngam tabbintinde kabaruuji, IdeaForces ngam hollude miijooji moƴƴi, e Goodhabits ngam jalbinde golle moƴƴe. Wallitannde kala ina ndaaree adii bayyineede."
+      "reponse": "Taƴre « Laamu » ina hokka on waawde tawtoreede rewrude e kuutorɗe keewɗe : FactCheck ngam tabbintinde kabaruuji, IdeaForces ngam hollude miijooji moƴƴi, e Goodways ngam jalbinde golle moƴƴe. Wallitannde kala ina ndaaree adii bayyineede."
     },
     "q7": {
       "question": "Platform o ina meere ?",
@@ -83,12 +83,17 @@
     "message_placeholder": "Sifee ɗaɓɓitannde mon...",
     "envoyer": "Neldu mesaaj",
     "coordonnees": "Jokkondiral amen",
-    "telephone": "Telefon",
-    "suivez_nous": "Ɗoftee amen",
     "questions_frequentes": "Naamne ɗe ɓuri naamneede",
     "consulter_faq": "Ndaaree FAQ amen ngam tawde jaabooje e yaawre.",
     "voir_faq": "Ndaar FAQ",
     "titre_page": "Jokkondiral - AfricanS",
-    "meta_description": "Njokkondiree e fedde AfricanS ngam naamnal kala maa ɗaɓɓitannde gollondiral."
+    "meta_description": "Njokkondiree e fedde AfricanS ngam naamnal kala maa ɗaɓɓitannde gollondiral.",
+    "envoi_en_cours": "Ana nelda…",
+    "succes_titre": "Ɓatakuru neldaama",
+    "succes_texte": "Goomu amen jaaboto ma to {email}.",
+    "nouveau_message": "Winndu ɓatakuru goɗɗo",
+    "erreur_champs": "Ƴeewto nokkuuji ɗii: ñiiɓirde iimeel ndee foti laaɓde, ɓatakuru oo heɓa alkule 10 walla ko ɓuri.",
+    "erreur_limite": "Ɓatakuuji keewɗi no feewi neldaama e ngal jokkondiral. Fuɗɗito caggal waktu gooto.",
+    "erreur_envoi": "Ɓatakuru oo yahaani. Fuɗɗito, walla winndu min to {email}."
   }
 }

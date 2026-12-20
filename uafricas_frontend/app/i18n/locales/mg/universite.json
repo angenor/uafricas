@@ -246,13 +246,13 @@
   },
   "gouvernance": {
     "goodhabits": {
-      "aide": "Inona no atao hoe Goodhabits?",
+      "aide": "Inona no atao hoe Goodways?",
       "erreur_chargement": "Tsy afaka nalaina ireo fandraisana anjara",
       "feliciter": "Hiarahaba",
       "impact": "Fiantraikany",
       "impact_niveau": "Fiantraikany {niveau}",
       "meta_description": "Asongadino ireo hetsika modely sy mampahery.",
-      "meta_titre": "Goodhabits: Fitantanana ataon'ny olom-pirenena | AfricanS",
+      "meta_titre": "Goodways: Fitantanana ataon'ny olom-pirenena | AfricanS",
       "preuve": "Porofo",
       "sous_titre": "Asongadino ireo hetsika modely sy mampahery.",
       "vide": "Hiseho eto ireo fandraisana anjara navoaka."
@@ -399,11 +399,6 @@
       "aucune": "Mbola tsy misy fandraisana anjara aloha",
       "contributions": "Fandraisana anjara",
       "dernieres": "Fandraisana anjara farany",
-      "espaces": {
-        "goodhabits": "Asongadino ireo hetsika modely sy mampahery.",
-        "factcheck": "Fanamarinana ny zava-misy sy ady amin'ny vaovao diso.",
-        "ideaforces": "Tolo-kevitra sy hery tsara ho an'i Afrika."
-      },
       "espaces_titre": "Ireo toerana telo ho an'ny olom-pirenena",
       "explorer": "Hijery",
       "meta_description": "Hampandray anjara ny olom-pirenena afrikanina sy afro-taranaka ary ny diaspora amin'ny fanatsarana ny fitantanana ara-politika, ara-tsosialy ary ara-toekarena an'i Afrika.",

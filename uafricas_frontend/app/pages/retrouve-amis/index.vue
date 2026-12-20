@@ -10,9 +10,8 @@ import { NOMS_PAYS_FR, PALIERS_CHALEUR, normaliserNomPays, nomTerritoireLocalise
  * chaleur. La grille de quatre vignettes devient le FIL de cartes pleine
  * largeur de la maquette, les filtres et le tableau de bord passent au rail.
  *
- * Le fil d'Ariane suit la NAVIGATION (Opafrica), pas le fil d'Ariane dessiné :
- * la maquette écrit « Africarise / Africonnect » alors que sa propre barre
- * latérale surligne Opafrica. Les deux ne peuvent pas être vrais.
+ * Le fil d'Ariane suit la NAVIGATION : Africonnect est rangé dans « Héritage
+ * vivant » (Africarise) depuis le nouveau menu.
  */
 definePageMeta({ layout: false })
 
@@ -322,7 +321,7 @@ onMounted(() => {
     </template>
 
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Opafrica', vers: '/retrouve-amis' }, { libelle: 'Africonnect' }]">
+      <AfricansFilAriane :segments="[{ libelle: 'Africarise', vers: '/africa-culture' }, { libelle: 'Africonnect' }]">
         <template #action>
           <AfricansBouton
             icone="fa-solid fa-plus"

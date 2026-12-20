@@ -1,0 +1,166 @@
+{
+  "nav": {
+    "agir": "Take action",
+    "jouer": "Play",
+    "reseauter": "Connect",
+    "telecharger": "Download the app",
+    "bientot": "Soon",
+    "deplier_agir": "Show categories",
+    "replier_agir": "Hide categories",
+    "ranger": "Collapse",
+    "ranger_aria": "Collapse the menu column",
+    "rouvrir_aria": "Reopen the menu column",
+    "fermer_panneau": "Close",
+    "autres_applications": "Other apps: {categorie}"
+  },
+  "explorer": {
+    "titre": "Explore",
+    "tout_fermer": "Close all",
+    "fermer": "Remove {application} from Explore"
+  },
+  "panneau": {
+    "voir_tout": "See all {categorie}"
+  },
+  "categories": {
+    "heritage": {
+      "label": "Living heritage",
+      "titre": "Living heritage",
+      "description": "Africa's languages, memories, families and cultural heritage"
+    },
+    "opportunites": {
+      "label": "Opportunities",
+      "titre": "Opportunities",
+      "description": "Tourism, marketplace, volunteering and expertise serving the continent"
+    },
+    "gouvernance": {
+      "label": "Governance",
+      "titre": "Governance",
+      "description": "Verified information, citizen ideas and good practices"
+    },
+    "savoirs": {
+      "label": "Knowledge",
+      "titre": "Knowledge",
+      "description": "Events, libraries and university"
+    },
+    "initiatives": {
+      "label": "Afro initiatives",
+      "titre": "African and Afro-descendant initiatives",
+      "description": "Innovations, entrepreneurship and flagship projects"
+    },
+    "medias": {
+      "label": "Media",
+      "titre": "Media",
+      "description": "Videos, television and radio"
+    }
+  },
+  "apps": {
+    "afrolang": {
+      "label": "Afrolang",
+      "description": "Safeguarding local languages"
+    },
+    "codimoi": {
+      "label": "Codimoi",
+      "description": "Recording and preserving memories and values"
+    },
+    "rootstree": {
+      "label": "Rootstree",
+      "description": "Building family trees securely"
+    },
+    "africonnect": {
+      "label": "Africonnect",
+      "description": "Reuniting people who have lost touch"
+    },
+    "afroculture": {
+      "label": "Afroculture",
+      "description": "Promoting Africa's transnational cultural heritage"
+    },
+    "afripulse": {
+      "label": "Afripulse",
+      "description": "Developing tourism"
+    },
+    "afrozmarket": {
+      "label": "AfroZmarket",
+      "description": "Digital marketplace to accelerate the AfCFTA"
+    },
+    "sabbafrica": {
+      "label": "Sabbafrica",
+      "description": "Sabbatical volunteering"
+    },
+    "diapertise": {
+      "label": "Diapertise",
+      "description": "Pool of experts from the diaspora and of African descent"
+    },
+    "factcheck": {
+      "label": "Factcheck",
+      "description": "Fighting disinformation about Africa"
+    },
+    "ideaforces": {
+      "label": "Ideaforces",
+      "description": "Citizen ideas for development"
+    },
+    "goodways": {
+      "label": "Goodways",
+      "description": "Encouraging good practices in every sector"
+    },
+    "africalive": {
+      "label": "Africalive",
+      "description": "Live events for integration and entrepreneurship in Africa"
+    },
+    "humantech": {
+      "label": "Humantech",
+      "description": "Living libraries on topics that matter for African integration"
+    },
+    "librafrica": {
+      "label": "Librafrica",
+      "description": "Accessible publications serving research and development"
+    },
+    "muniversa": {
+      "label": "Muniversa",
+      "description": "A university focused on urgent and emerging development needs"
+    },
+    "africans_international": {
+      "label": "Africans International",
+      "description": "Innovations and entrepreneurship"
+    },
+    "dix_projets": {
+      "label": "10 Africans World projects",
+      "description": "10 flagship projects supported by Africans World"
+    },
+    "vidafrica": {
+      "label": "Vidafrica",
+      "description": "Local videos and music subtitled in international languages"
+    },
+    "tele": {
+      "label": "Africans TV",
+      "description": "Images for African integration and development"
+    },
+    "radio": {
+      "label": "Africans Radio",
+      "description": "Voices for African integration and development"
+    }
+  },
+  "agir": {
+    "titre": "Take action",
+    "slogan": "Africa, one Nation for sustainable development",
+    "meta_description": "The twenty-one AfricanS apps, arranged in six categories.",
+    "voir_tout": "See all"
+  },
+  "categorie": {
+    "applications": "Apps",
+    "voir_aussi": "See also"
+  },
+  "projets": {
+    "servi_par": "Contributing apps",
+    "a_definir": "App coming soon",
+    "p1": "Free movement and the AfCFTA",
+    "p2": "Integration observatory",
+    "p3": "AfCFTA digital marketplace",
+    "p4": "Diaspora contributions",
+    "p5": "Fighting disinformation",
+    "p6": "Family memories",
+    "p7": "Precolonial and modern heritage",
+    "p8": "African tourism hub",
+    "p9": "Values and good practices",
+    "p10": "Local languages of Africa"
+  }
+}

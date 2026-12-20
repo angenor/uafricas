@@ -103,22 +103,22 @@
     "territoires": "tsy misy faritra | Faritra {n} | Faritra {n}"
   },
   "nav": {
-    "tele": "Fahitalavitra",
-    "radio": "Onjam-peo",
+    "tele": "Africans Télé",
+    "radio": "Africans Radio",
     "international": "Iraisam-pirenena",
     "thematiques": "Lohahevitra",
     "territoires": "Faritra",
     "regles_contenu": "Fitsipika momba ny votoaty",
-    "radios": "Onjam-peo",
+    "radios": "Africans Radio",
     "medias": "Haino aman-jery",
-    "television": "Fahitalavitra",
+    "television": "Africans Télé",
     "mon_compte": "Ny kaontiko"
   },
   "page_tele": {
-    "meta_titre": "Fahitalavitra afrikanina | AfricanS",
+    "meta_titre": "Africans Télé: Fahitalavitra afrikanina | AfricanS",
     "meta_description": "Jereo ireo fahitalavitra afrikanina: fandaharana iray misongadina amin'ny efijery feno, ary fizarana iray isaky ny fantsona miaraka amin'ny votoatiny.",
     "proposer_contenu": "Hanolotra votoaty",
-    "titre": "Ireo fahitalavitra afrikanina",
+    "titre": "Africans Télé",
     "sous_titre": "Andalana iray isaky ny fantsona: tetezina mitsivalana ny fandaharany, toy ny katalaogy.",
     "c_est_quoi": "Inona no atao hoe Africans Télé?"
   },
@@ -154,22 +154,7 @@
     "vide_conseil": "Andramo faritra hafa."
   },
   "page_medias": {
-    "meta_titre": "Africamood: Onjam-peo & Fahitalavitra afrikanina | AfricanS",
-    "sous_titre": "Tetezo ny fitambaran'ireo onjam-peo sy fahitalavitra afrikanina",
-    "slogan": "Antena roa, kaontinanta iray",
-    "explorer": "Hitety",
-    "cartes": {
-      "tele": {
-        "titre": "Fahitalavitra afrikanina",
-        "description": "Fantaro mivantana ireo fantsona fahitalavitra afrikanina. Vaovao, fialam-boly ary kolontsaina iray tsindry monja.",
-        "badge": "Fahitalavitra"
-      },
-      "radio": {
-        "titre": "Onjam-peo afrikanina",
-        "description": "Henoy amin'ny streaming ireo onjam-peo afrikanina tsara indrindra. Mozika, vaovao ary fandaharana isan-karazany 24 ora/24.",
-        "badge": "Onjam-peo"
-      }
-    }
+    "explorer": "Hitety"
   },
   "lecteur": {
     "reprendre_lecture": "Hanohy ny famakiana",
@@ -272,7 +257,7 @@
   "stations": "tsy misy onjam-peo | Onjam-peo {n} | Onjam-peo {n}",
   "autres_medias": {
     "titre": "Ao amin'ny Africamood koa",
-    "tele": "Fahitalavitra afrikanina"
+    "tele": "Africans Télé"
   },
   "page_radios": {
     "meta_titre": "Africans Radio: Onjam-peo afrikanina | AfricanS",
@@ -610,7 +595,7 @@
     "sous_titre": "Araho ny fandinihana ireo fantsona, onjam-peo ary fandaharana natolotrao.",
     "meta_titre": "Ny tolo-kevitro haino aman-jery | UAfricas",
     "vide": "Mbola tsy nanolotra haino aman-jery ianao.",
-    "vide_conseil": "Ao amin'ny pejy Onjam-peo sy Fahitalavitra no misy ny bokotra «Hanolotra votoaty».",
+    "vide_conseil": "Ao amin'ny pejy Africans Radio sy Africans Télé no misy ny bokotra «Hanolotra votoaty».",
     "proposee_le": "natolotra tamin'ny {date}",
     "motif_refus": "Antony nandavana:",
     "publiee": "Navoaka teo amin'ny tranonkala.",

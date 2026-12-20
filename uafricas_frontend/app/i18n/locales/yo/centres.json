@@ -1,8 +1,8 @@
 {
   "liste": {
-    "titre_page": "Africa-culture : àwọn ibùdó àṣà Áfíríkà àti ìran Áfíríkà · AfricanS",
+    "titre_page": "Afroculture : àwọn ibùdó àṣà Áfíríkà àti ìran Áfíríkà · AfricanS",
     "meta_description": "Ẹ ṣàwárí àwọn ibùdó àṣà Áfíríkà àti ìran Áfíríkà káàkiri àgbáyé. Àwọn ìṣẹ̀lẹ̀, ètò àti iṣẹ́ àṣà.",
-    "aide": "Kí ni Africa-culture ?",
+    "aide": "Kí ni Afroculture ?",
     "intro": "Àwọn ibùdó àṣà Áfíríkà àti ìran Áfíríkà (CCAD) ń gbé àwọn ìlànà àti ìṣe rere tí àwọn ènìyàn tó ti Áfíríkà wá tàbí tó jẹ́ ìran Áfíríkà jọ ní lárugẹ. Wọ́n ń gba àwọn àfihàn, eré àti ìpàdé láàárín àṣà, ní Áfíríkà àti lẹ́yìn rẹ̀.",
     "erreur_chargement": "A kò lè gbé àwọn ibùdó àṣà wọlé",
     "aucune_correspondance": "Kò sí ibùdó tó bá ìwádìí yín mu",
@@ -101,8 +101,8 @@
   "detail": {
     "equipe": "Ẹgbẹ́ iṣẹ́",
     "a_venir": "Ìṣẹ̀lẹ̀ {compte} tó ń bọ̀ | Àwọn ìṣẹ̀lẹ̀ {compte} tó ń bọ̀",
-    "titre_page": "{nom} : Africa-culture · AfricanS",
-    "titre_page_defaut": "Ibùdó àṣà : Africa-culture · AfricanS",
+    "titre_page": "{nom} : Afroculture · AfricanS",
+    "titre_page_defaut": "Ibùdó àṣà : Afroculture · AfricanS",
     "meta_description": "{nom} : kò sí ìṣẹ̀lẹ̀ tí a ṣètò. | {nom} : ìṣẹ̀lẹ̀ {n} tí a ṣètò. | {nom} : àwọn ìṣẹ̀lẹ̀ {n} tí a ṣètò.",
     "meta_description_defaut": "Ibùdó àṣà Áfíríkà àti ìran Áfíríkà",
     "centre_culturel": "Ibùdó àṣà",

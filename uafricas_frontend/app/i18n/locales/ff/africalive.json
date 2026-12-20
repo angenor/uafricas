@@ -1,0 +1,52 @@
+{
+  "volets": {
+    "aria": "Feccere Africalive",
+    "evenements": "Kewuuji",
+    "videos": "Widewooji",
+    "themes": "Tiitooɗe e miijooji"
+  },
+  "videos": {
+    "publier": "Bayyin widewo",
+    "sous_titre": "Peeje goonga, filmaaɗe e huutorooɓe ɗe",
+    "nombre": "alaa widewo | widewo {n} | widewooji {n}",
+    "rechercher": "Yiylo widewo",
+    "vide": "Alaa widewo tawo.",
+    "vide_filtre": "Alaa widewo yahduɗo e ɗee cuɓe.",
+    "toutes": "Widewooji fof",
+    "miennes": "Widewooji am",
+    "miennes_vide": "A neldaani widewo tawo.",
+    "introuvable": "Ngoo widewo woodaani walla alanaa e enternet.",
+    "voir_initiative": "Yiy fuɗɗoode nde",
+    "supprimer": "Momtu « {titre} » ? Widewo o iwat e Africalive kadi."
+  },
+  "etats": {
+    "en_cours": "E heblee",
+    "en_attente": "E fadi jaɓgol",
+    "publie": "Bayyinaama",
+    "refuse": "Salaama"
+  },
+  "formulaire": {
+    "sous_titre": "Gila hojom gooto haa joy. Goomu ngu ndaarata ɗum hade bayyinde.",
+    "titre": "Tiitoonde widewo",
+    "fichier": "Iwde e kaɓirgal am",
+    "youtube": "Jokkorde YouTube",
+    "choisir": "Suɓo widewo",
+    "changer": "Waylu widewo",
+    "formats": "MP4, MOV walla WebM, hojomaaji 5 e 300 Mo ɓuri",
+    "envoyer": "Neldu widewo",
+    "envoi": "Neldugol: {n}%",
+    "ne_pas_fermer": "Accu ngoo hello uddii haa neldugol gasa.",
+    "succes": "Widewo neldaama. Ma a humpite so goomu ngu ndaarii ɗum."
+  },
+  "erreurs": {
+    "poids": "Ngoo widewo ɓurii 300 Mo. Raɓɓiɗin ɗum walla filmu e 720p.",
+    "duree": "Ngoo widewo ɓurii hojomaaji 5.",
+    "video": "Ɓeydu widewo walla jokkorde YouTube.",
+    "theme": "Suɓo tiitoonde; so « Goɗɗum », hollir ɗum.",
+    "envoi": "Neldugol ngol woodaani. Ƴeewto jokkondiral maa, ebbito."
+  },
+  "initiative": {
+    "succes": "Fuɗɗoode nde bayyinaama. Widewo mum feeñat so goomu ngu ndaarii ɗum.",
+    "echec": "Fuɗɗoode nde bayyinaama, kono widewo mum neldaaka: {erreur} Aɗa waawi bayyinde ɗum e Africalive."
+  }
+}

@@ -1,11 +1,12 @@
 {
   "liste": {
-    "meta_titre": "Africantives - Shirye-shiryen Afirka - AfricanS",
+    "meta_titre": "Africans International - Shirye-shiryen Afirka - AfricanS",
     "meta_description": "Ku gano shirye-shiryen Afirka da ke canza nahiyar. Noma, fasaha, ilimi, lafiya da ma sauransu.",
     "sous_titre": "Ɗaukaka shirin da ke haskaka Afirka, zuriyar Afirka ko 'yan Afirka mazauna ƙasashen waje",
-    "aide": "Mene ne Africantives?",
+    "aide": "Mene ne Africans International?",
     "total": "babu shiri | shiri {n} | shirye-shirye {n}",
-    "publier": "Wallafa shiri",
+    "publier": "Wallafa shirina",
+    "promouvoir": "Tallata shirina",
     "recherche_libelle": "Bincika shiri",
     "recherche_placeholder": "Take, kalmar bincike…",
     "erreur_titre": "Kuskuren lodawa",
@@ -15,7 +16,6 @@
     "page_precedente": "Shafin baya",
     "page_suivante": "Shafi na gaba",
     "filtres": "Matatai",
-    "domaine": "Fanni",
     "tous_territoires": "Duk yankuna",
     "trier_par": "Tsara bisa",
     "tri_recent": "Mafi sabo",
@@ -24,11 +24,6 @@
     "panneau_publier": "Wallafa",
     "panneau_publier_texte": "Kuna da shirin da ke haskaka Afirka, zuriyar Afirka ko 'yan ƙasashen waje? Ku sanar da shi.",
     "erreur_publication": "An sami kuskure yayin wallafawa."
-  },
-  "hero": {
-    "accroche": "Ku gano shirye-shiryen Afirka da ke canza nahiyar. Ku raba naku!",
-    "recherche_placeholder": "Bincika shiri...",
-    "initiatives": "Shirye-shirye"
   },
   "carte": {
     "afrique": "Afirka"
@@ -52,7 +47,7 @@
     "connexion_texte": "Ku shiga don tuntuɓar mai shirin",
     "retour_liste": "Koma baya zuwa jerin shirye-shirye",
     "alerte_contact": "An aika buƙatar tuntuɓarku ga mai shirin!",
-    "meta_titre": "{titre} - Africantives - AfricanS"
+    "meta_titre": "{titre} - Africans International - AfricanS"
   },
   "presentation": {
     "sous_titre": "Ƙarfafa shirye-shiryen da ke ciyar da Afirka gaba",
@@ -64,7 +59,7 @@
     "objectif": "Ɗaukaka himmar 'yan ƙasa da ƙungiyoyi, tallafa wa ayyukan da ke samar da aikin yi da ƙarin daraja, da ƙarfafa haɗin kai da haɗin gwiwa tsakanin al'ummomin Afirka da zuriyarta.",
     "compris": "Na fahimta",
     "fonctionnalites": {
-      "publier_titre": "Wallafa shiri",
+      "publier_titre": "Wallafa shirina",
       "publier_texte": "Ku gabatar da aikinku: cikakken bayani, fanni, yanki, mahaɗai da hanyoyin tuntuɓa, tare da hoton bango.",
       "explorer_titre": "Binciki shirye-shirye",
       "explorer_texte": "Ku duba ku tace shirye-shirye bisa fannin aiki da yanki, ko ku yi bincike.",
@@ -81,10 +76,9 @@
     }
   },
   "publier": {
-    "titre": "Wallafa shiri",
+    "titre": "Wallafa shirina",
     "sous_titre": "Ku raba shirinku na Afirka da al'umma",
     "etape_initiative": "Shirin",
-    "etape_domaine": "Fanni, wuri da mahaɗai",
     "etape_contacts": "Tuntuɓa da hoto",
     "succes": "An wallafa shirin cikin nasara!",
     "champ_titre": "Taken shirin",
@@ -92,8 +86,6 @@
     "compteur_titre": "Haruffa {n}/350 (aƙalla 5)",
     "champ_description_placeholder": "Ku bayyana shirinku dalla-dalla: manufofi, tasiri, masu amfana…",
     "compteur_description": "Haruffa {n} (aƙalla 20)",
-    "champ_domaine": "Fannin aiki",
-    "domaine_optionnel": "Zaɓi fanni (na zaɓi)",
     "champ_domaine_autre": "Fayyace fannin",
     "champ_domaine_autre_placeholder": "Misali: Diflomasiyyar haɗin kan Afirka",
     "territoire_choisir": "Zaɓi yanki",
@@ -129,28 +121,5 @@
     "introuvable": "Ba a sami shirin ba",
     "creation": "Kuskure yayin ƙirƙirar shirin",
     "reseau": "Kuskuren hanyar sadarwa"
-  },
-  "domaines": {
-    "tous": "Duk fannoni",
-    "agriculture": "Noma",
-    "technologie": "Fasaha",
-    "education": "Ilimi",
-    "sante": "Lafiya",
-    "energie": "Makamashi",
-    "environnement": "Muhalli",
-    "finance": "Kuɗi",
-    "culture": "Al'adu",
-    "transport": "Sufuri",
-    "commerce": "Kasuwanci",
-    "diaspora": "Ƙungiyoyin 'yan ƙasashen waje",
-    "transfert_argent": "Aika kuɗi",
-    "investissements": "Zuba jari a Afirka",
-    "reseautage": "Ƙulla alaƙar sana'a",
-    "integration": "Shiga cikin yankunan da ake zaune",
-    "solidarite": "Ƙungiyoyin haɗin kai da ci gaba a Afirka",
-    "innovations": "Sababbin dabaru",
-    "entrepreneuriat": "Kasuwanci da sana'o'i",
-    "union": "Haɗin kan 'yan Afirka",
-    "autre": "Wani"
   }
 }

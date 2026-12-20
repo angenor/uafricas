@@ -1,5 +1,5 @@
 /**
- * Back-office AfroZMarket (migration 56) : vérification des acteurs inscrits
+ * Back-office AfroZmarket (migration 56) : vérification des acteurs inscrits
  * par les membres, filières de chaque pays. Routes `/api/admin/zlecaf/*`,
  * permission `marketplace` (voir / modifier).
  */

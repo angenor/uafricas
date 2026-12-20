@@ -136,7 +136,7 @@ const modulesOverview = computed(() => {
     { label: 'Programmes', total: s.programmes.total, icon: 'plane', lien: '/admin/programmes' },
     { label: 'Innovations', total: s.innovations.total, icon: 'lightbulb', lien: '/admin/innovations' },
     { label: 'Projets', total: s.projets.total, icon: 'diagram-project', lien: '/admin/projets' },
-    { label: 'Africantives', total: s.africantives.total, icon: 'rocket', lien: '/admin/africantives' },
+    { label: 'Africans International', total: s.africantives.total, icon: 'rocket', lien: '/admin/africantives' },
     { label: 'Centres culturels', total: s.centres_culturels.total, icon: 'landmark', lien: '/admin/centres-culturels' },
     { label: 'Codi-Moi', total: s.codimoi.total, icon: 'quote-left', lien: '/admin/codimoi' },
     { label: 'Événements', total: s.evenements.total, icon: 'calendar', lien: '/admin/evenements' },

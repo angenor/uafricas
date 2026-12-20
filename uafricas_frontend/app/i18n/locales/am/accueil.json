@@ -1,22 +1,5 @@
 {
   "applis": {
-    "items": {
-      "codimoi": "የባህል ልውውጦች",
-      "afrolang": "የአፍሪካ ቋንቋዎች",
-      "africalive": "በቀጥታ የሚተላለፉ ዝግጅቶች",
-      "africa_culture": "የአፍሪካ ባህል",
-      "afromarket": "የአፍሪካ ገበያ",
-      "afripulse": "ዕድሎች",
-      "sabbafrica": "የሰንበት ዓመት ልውውጦች",
-      "librafrica": "ዲጂታል ቤተ መጻሕፍት",
-      "mindshiftlab": "ስልጠና እና ዕውቀት",
-      "novagouv": "አስተዳደር",
-      "africamood": "የአፍሪካ ሚዲያዎች",
-      "africantives": "የአፍሪካ ፈጠራዎች",
-      "africonnect": "ዘመዶችዎን ያግኙ",
-      "rootstree": "የቤተሰብ ዛፍ",
-      "diapertise": "የባለሙያዎች መረብ"
-    },
     "surtitre": "ዲጂታል ሥነ-ምህዳር",
     "titre": "መተግበሪያዎቻችን",
     "intro": "አፍሪካን ለማገናኘት፣ ለማልማት እና ለማጉላት የመተግበሪያዎቻችንን ሥነ-ምህዳር ያስሱ።"
@@ -175,5 +158,9 @@
     "tous_territoires": "ሁሉም ግዛቶች",
     "membres": "የሚተዋወቋቸው አባላት",
     "expertise_validee": "የጸደቀ ባለሙያነት"
+  },
+  "a_propos": {
+    "titre": "ስለ AfricanS",
+    "partenaires_vide": "ድርጅትዎ አፍሪካንና ዲያስፖራዋን ይደግፋል? የአጋርነት ሀሳብ ያቅርቡ፤ ቡድኑ ይመልስልዎታል።"
   }
 }

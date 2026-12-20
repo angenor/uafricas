@@ -65,7 +65,7 @@ watch([() => pagination.page, () => pagination.parPage, () => sort.column, () =>
 
 <template>
   <div>
-    <AdminPageHeader titre="Bonnes pratiques" sous-titre="Goodhabits : actions exemplaires partagées par les membres">
+    <AdminPageHeader titre="Bonnes pratiques" sous-titre="Goodways : actions exemplaires partagées par les membres">
       <template #actions>
         <NuxtLink to="/admin/goodhabits/create" class="btn btn-primary btn-sm">
           <font-awesome-icon icon="plus" class="mr-1" /> Nouvelle bonne pratique
