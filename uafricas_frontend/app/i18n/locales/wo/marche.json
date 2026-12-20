@@ -57,11 +57,11 @@
     "vendeur_verifie": "Jaaykat bu ñu seetlu",
     "acheteur_verifie": "Jëndkat bu ñu seetlu",
     "budget": "Xaalis bu ñu wàll: {prix}",
-    "verifie_aide": "bindu na ci lisu AfroZMarket"
+    "verifie_aide": "bindu na ci lisu AfroZmarket"
   },
   "fil": {
     "publie": "Siiwal na ko {quand}",
-    "bandeau": "{type} ci AfroZMarket",
+    "bandeau": "{type} ci AfroZmarket",
     "voir_annonce": "Gis yéene bi",
     "un_membre": "Benn cër",
     "action": "siiwal na ab yéene",
@@ -215,7 +215,7 @@
   },
   "favoris": {
     "titre": "Li ma bëgg",
-    "sous_titre": "Yéeney AfroZMarket yi nga denc.",
+    "sous_titre": "Yéeney AfroZmarket yi nga denc.",
     "vide_titre": "Dara amul",
     "vide_texte": "Wërël marse bi te yokk ay yéene ci li nga bëgg.",
     "explorer": "Wërël marse bi",
@@ -233,11 +233,11 @@
     "confirmer_supprimer": "Far yéene bii ba fàww ?"
   },
   "index": {
-    "titre_page": "AfroZMarket : Marse bu Afrig bépp | AfricanS",
+    "titre_page": "AfroZmarket : Marse bu Afrig bépp | AfricanS",
     "meta_description": "Yéeneb jaay, weccoo ak may ci Afrig bépp : mbay, enformatig, kër ak suuf ak yeneen.",
     "tri_recentes": "Yu gëna bees",
     "sous_titre": "Jënd, jaay, weccoo te dimbaloo ci kontinaa bi yépp",
-    "aide": "Lan mooy AfroZMarket ?",
+    "aide": "Lan mooy AfroZmarket ?",
     "rechercher": "Seetal yéene",
     "recherche_placeholder": "Njaay, liggéey, baat…",
     "annonces_mot": "yéene | yéene | yéene",

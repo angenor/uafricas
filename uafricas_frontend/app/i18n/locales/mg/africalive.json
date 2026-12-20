@@ -1,0 +1,52 @@
+{
+  "volets": {
+    "aria": "Fizarana ao amin'ny Africalive",
+    "evenements": "Hetsika",
+    "videos": "Lahatsary",
+    "themes": "Lohahevitra sy hevitra"
+  },
+  "videos": {
+    "publier": "Hamoaka lahatsary",
+    "sous_titre": "Vahaolana mivaingana, nalain'ireo mampihatra azy",
+    "nombre": "tsy misy lahatsary | lahatsary {n} | lahatsary {n}",
+    "rechercher": "Hikaroka lahatsary",
+    "vide": "Mbola tsy misy lahatsary.",
+    "vide_filtre": "Tsy misy lahatsary mifanaraka amin'ireo fepetra ireo.",
+    "toutes": "Ny lahatsary rehetra",
+    "miennes": "Ny lahatsariko",
+    "miennes_vide": "Mbola tsy nandefa lahatsary ianao.",
+    "introuvable": "Tsy misy ity lahatsary ity na tsy eo amin'ny aterineto intsony.",
+    "voir_initiative": "Hijery ny hetsika",
+    "supprimer": "Hofafana ve ny «{titre}»? Hiala ao amin'ny Africalive koa ilay lahatsary."
+  },
+  "etats": {
+    "en_cours": "Eo am-panomanana",
+    "en_attente": "Miandry fankatoavana",
+    "publie": "Navoaka",
+    "refuse": "Nolavina"
+  },
+  "formulaire": {
+    "sous_titre": "Iray ka hatramin'ny dimy minitra. Jeren'ny ekipa alohan'ny hamoahana azy.",
+    "titre": "Lohatenin'ny lahatsary",
+    "fichier": "Avy amin'ny fitaovako",
+    "youtube": "Rohy YouTube",
+    "choisir": "Hisafidy lahatsary",
+    "changer": "Hanova lahatsary",
+    "formats": "MP4, MOV na WebM, 5 minitra sy 300 MB farafahabetsany",
+    "envoyer": "Handefa ny lahatsary",
+    "envoi": "Fandefasana: {n}%",
+    "ne_pas_fermer": "Avelao hisokatra ity pejy ity mandritra ny fandefasana.",
+    "succes": "Lasa ny lahatsary. Hampandrenesina ianao rehefa voajerin'ny ekipa."
+  },
+  "erreurs": {
+    "poids": "Mihoatra ny 300 MB ity lahatsary ity. Hafohezo na alaivo amin'ny 720p.",
+    "duree": "Mihoatra ny 5 minitra ity lahatsary ity.",
+    "video": "Ampio lahatsary na rohy YouTube.",
+    "theme": "Misafidiana lohahevitra; raha «Hafa», lazao mazava.",
+    "envoi": "Tsy lasa ny fandefasana. Hamarino ny fifandraisanao dia andramo indray."
+  },
+  "initiative": {
+    "succes": "Navoaka ny hetsika. Hiseho ny lahatsariny rehefa voajerin'ny ekipa.",
+    "echec": "Navoaka ny hetsika, saingy tsy lasa ny lahatsariny: {erreur} Azonao avoaka avy ao amin'ny Africalive izany."
+  }
+}

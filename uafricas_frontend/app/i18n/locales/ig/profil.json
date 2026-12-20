@@ -91,5 +91,10 @@
     "photo_modifiee": "E melitela foto nke ọma",
     "erreur_mot_de_passe": "Njehie mgbe a na-agbanwe okwuntughe",
     "mot_de_passe_modifie": "E gbanweela okwuntughe nke ọma"
+  },
+  "identification": {
+    "niveau_1": "Debanyere aha site na email",
+    "niveau_2": "Enyela nọmba ekwentị",
+    "niveau_3": "Akwadola njirimara"
   }
 }

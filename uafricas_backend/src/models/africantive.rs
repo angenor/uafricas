@@ -10,7 +10,7 @@ use uuid::Uuid;
 /// Les enums PostgreSQL sont castes en ::text pour compatibilite sqlx
 pub const AFRICANTIVE_LISTE_COLONNES: &str =
     "a.id, a.titre, a.slug, a.description,
-     a.image_couverture_url, a.ville,
+     a.image_couverture_url, a.ville, a.theme, a.domaine_autre,
      a.etat::text AS etat, a.cree_par,
      a.created_at, a.updated_at,
      d.nom AS domaine_nom, d.slug AS domaine_slug,
@@ -27,6 +27,8 @@ pub struct AfricantiveListeRow {
     pub description: String,
     pub image_couverture_url: Option<String>,
     pub ville: Option<String>,
+    pub theme: Option<String>,
+    pub domaine_autre: Option<String>,
     pub etat: String,
     pub cree_par: Uuid,
     pub created_at: DateTime<Utc>,
@@ -45,7 +47,7 @@ pub struct AfricantiveListeRow {
 pub const AFRICANTIVE_DETAIL_COLONNES: &str =
     "a.id, a.titre, a.slug, a.description,
      a.image_couverture_url, a.ville,
-     a.site_web_url, a.lien_reseau_social, a.domaine_autre,
+     a.site_web_url, a.lien_reseau_social, a.theme, a.domaine_autre,
      a.contact1_courriel, a.contact1_telephone, a.contact1_adresse,
      a.contact2_courriel, a.contact2_telephone, a.contact2_adresse,
      a.etat::text AS etat, a.cree_par,
@@ -65,6 +67,7 @@ pub struct AfricantiveDetailRow {
     pub ville: Option<String>,
     pub site_web_url: Option<String>,
     pub lien_reseau_social: Option<String>,
+    pub theme: Option<String>,
     pub domaine_autre: Option<String>,
     pub contact1_courriel: Option<String>,
     pub contact1_telephone: Option<String>,
@@ -113,6 +116,9 @@ pub struct AfricantiveResponse {
     pub slug: Option<String>,
     pub description: String,
     pub image_couverture_url: Option<String>,
+    /// Thème de la liste commune (`constants::themes_africalive`), nommé côté frontend
+    pub theme: Option<String>,
+    /// Précision du thème « Autre », ou domaine d'une initiative d'avant les thèmes
     pub domaine: Option<String>,
     pub pays: Option<String>,
     pub ville: Option<String>,
@@ -129,6 +135,7 @@ pub struct AfricantiveDetailResponse {
     pub slug: Option<String>,
     pub description: String,
     pub image_couverture_url: Option<String>,
+    pub theme: Option<String>,
     pub domaine: Option<String>,
     pub domaine_slug: Option<String>,
     pub pays: Option<String>,
@@ -161,6 +168,7 @@ pub struct AfricantiveListeResponse {
 #[derive(Debug, Deserialize)]
 pub struct AfricantiveQueryParams {
     pub recherche: Option<String>,
+    pub theme: Option<String>,
     pub domaine: Option<String>,
     pub pays: Option<String>,
     pub tri: Option<String>,
@@ -202,7 +210,8 @@ impl AfricantiveListeRow {
             slug: self.slug.clone(),
             description: self.description.clone(),
             image_couverture_url: self.image_couverture_url.clone(),
-            domaine: self.domaine_nom.clone(),
+            theme: self.theme.clone(),
+            domaine: self.domaine_nom.clone().or_else(|| self.domaine_autre.clone()),
             pays: self.pays_nom.clone(),
             ville: self.ville.clone(),
             user: AfricantiveAuteurResponse {
@@ -225,6 +234,7 @@ impl AfricantiveDetailRow {
             slug: self.slug.clone(),
             description: self.description.clone(),
             image_couverture_url: self.image_couverture_url.clone(),
+            theme: self.theme.clone(),
             // Domaine résolu, sinon précision « Autre » saisie librement
             domaine: self.domaine_nom.clone().or_else(|| self.domaine_autre.clone()),
             domaine_slug: self.domaine_slug.clone(),

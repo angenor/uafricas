@@ -107,7 +107,7 @@ const lienContact = (contact: string): string | null => {
           class="block font-semibold underline-offset-2 transition-colors hover:underline"
           :class="sombre ? 'text-af-encre hover:text-af-chocolat' : 'text-af-encre hover:text-af-chocolat'"
         >
-          {{ nomComplet(membre) }}
+          {{ nomComplet(membre) }} <AfricansPointIdentification :membre="membre.utilisateur_id" />
         </NuxtLink>
         <span
           v-else

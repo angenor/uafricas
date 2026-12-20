@@ -11,9 +11,7 @@
   "contribution": {
     "prejuge": "Fitsarana an-tendrony",
     "realite": "Zava-misy",
-    "objectif": "Tanjona",
-    "urgence": "Maika: {valeur}",
-    "gravite": "Hamafiny: {valeur}"
+    "objectif": "Tanjona"
   },
   "direct": {
     "live": "Live",

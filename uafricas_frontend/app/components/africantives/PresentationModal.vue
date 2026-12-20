@@ -25,7 +25,7 @@
               <font-awesome-icon :icon="['fas', 'lightbulb']" class="w-6 h-6" />
             </div>
             <div>
-              <h2 class="text-xl md:text-2xl font-bold leading-tight">Africantives</h2>
+              <h2 class="text-xl md:text-2xl font-bold leading-tight">Africans International</h2>
               <p class="text-white/90 text-sm">{{ t('africantives.presentation.sous_titre') }}</p>
             </div>
           </div>
@@ -35,7 +35,7 @@
         <div class="overflow-y-auto px-6 py-6 space-y-8">
           <!-- L'accroche -->
           <i18n-t scope="global" keypath="africantives.presentation.accroche" tag="p" class="text-af-corps leading-relaxed">
-            <template #marque><strong class="text-af-encre">Africantives</strong></template>
+            <template #marque><strong class="text-af-encre">Africans International</strong></template>
             <template #publier><strong class="text-af-encre">{{ t('africantives.presentation.accroche_publier') }}</strong></template>
           </i18n-t>
 

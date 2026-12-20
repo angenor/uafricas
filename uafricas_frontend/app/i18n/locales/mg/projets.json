@@ -242,15 +242,6 @@
     }
   },
   "gouvernance": {
-    "categories_probleme": {
-      "corruption": "Kolikoly",
-      "service_public_defaillant": "Tolotra ho an'ny daholobe tsy mandeha",
-      "infrastructure_degradee": "Fotodrafitrasa simba",
-      "acces_services_limite": "Fidirana voafetra amin'ny tolotra",
-      "insalubrite": "Fahalotoana",
-      "probleme_securite": "Filaminana",
-      "autre": "Hafa"
-    },
     "categories_proposition": {
       "amelioration_gouvernance": "Fitantanana",
       "education_formation": "Fanabeazana",

@@ -227,7 +227,7 @@ pub struct AnnonceResponse {
     /// Filière de la ZLECAf : { slug, nom }.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub filiere: Option<FiliereAnnonce>,
-    /// L'auteur tient une fiche publiée de l'annuaire AfroZMarket.
+    /// L'auteur tient une fiche publiée de l'annuaire AfroZmarket.
     pub vendeur_verifie: bool,
     pub id: Uuid,
     pub titre: String,
@@ -262,7 +262,7 @@ pub struct AnnonceDetailResponse {
     /// Filière de la ZLECAf : { slug, nom }.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub filiere: Option<FiliereAnnonce>,
-    /// L'auteur tient une fiche publiée de l'annuaire AfroZMarket.
+    /// L'auteur tient une fiche publiée de l'annuaire AfroZmarket.
     pub vendeur_verifie: bool,
     pub id: Uuid,
     pub titre: String,
@@ -405,7 +405,7 @@ pub struct MesAnnoncesItemResponse {
     /// Filière de la ZLECAf : { slug, nom }.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub filiere: Option<FiliereAnnonce>,
-    /// L'auteur tient une fiche publiée de l'annuaire AfroZMarket.
+    /// L'auteur tient une fiche publiée de l'annuaire AfroZmarket.
     pub vendeur_verifie: bool,
     pub id: Uuid,
     pub titre: String,

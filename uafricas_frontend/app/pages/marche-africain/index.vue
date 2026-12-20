@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Entrée d'AfroZMarket (`/marche-africain`), volet ZLECAf : la carte des filières de chaque pays et
+ * Entrée d'AfroZmarket (`/marche-africain`), volet ZLECAf : la carte des filières de chaque pays et
  * l'annuaire des acteurs du commerce africain (autorités, chambres de
  * commerce, organismes de filière, normes, vendeurs, transporteurs,
  * transitaires). Un clic sur un pays ouvre sa page.
@@ -20,7 +20,7 @@ import {
 
 definePageMeta({ layout: false })
 useHead({
-  title: 'AfroZMarket : filières et annuaire de la ZLECAf | AfricanS',
+  title: 'AfroZmarket : filières et annuaire de la ZLECAf | AfricanS',
   meta: [{
     name: 'description',
     content: 'Les filières de chaque pays d’Afrique et l’annuaire des acteurs du commerce continental : autorités, chambres de commerce, normes, vendeurs, transporteurs et transitaires.',
@@ -176,7 +176,7 @@ const onEnregistre = () => {
     </template>
 
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'AfroZMarket' }]">
+      <AfricansFilAriane :segments="[{ libelle: 'AfroZmarket' }]">
         <template #centre><MarcheVolets /></template>
         <template #action>
           <AfricansBouton icone="fa-solid fa-plus" @click="sInscrire">Inscrire mon organisation</AfricansBouton>
@@ -387,7 +387,7 @@ const onEnregistre = () => {
 
       <AfricansPanneau titre="Pays ouverts" icone="fa-solid fa-user-check">
         <p class="mb-3 text-[14px]/[1.5] text-af-corps">
-          AfroZMarket ouvre pays par pays : un référent sur place y vérifie les fiches de l’annuaire.
+          AfroZmarket ouvre pays par pays : un référent sur place y vérifie les fiches de l’annuaire.
         </p>
         <ul v-if="paysOuverts.length" class="flex flex-wrap gap-2">
           <li v-for="p in paysOuverts" :key="p.id">
@@ -418,7 +418,7 @@ const onEnregistre = () => {
     <AfricansModale
       v-model="inscriptionOuverte"
       titre="Inscrire mon organisation"
-      sous-titre="Annuaire AfroZMarket de la ZLECAf"
+      sous-titre="Annuaire AfroZmarket de la ZLECAf"
       icone="fa-solid fa-plus"
       taille="large"
     >

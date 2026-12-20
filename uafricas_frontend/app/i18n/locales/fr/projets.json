@@ -242,15 +242,6 @@
     }
   },
   "gouvernance": {
-    "categories_probleme": {
-      "corruption": "Corruption",
-      "service_public_defaillant": "Service public défaillant",
-      "infrastructure_degradee": "Infrastructure dégradée",
-      "acces_services_limite": "Accès services limité",
-      "insalubrite": "Insalubrité",
-      "probleme_securite": "Sécurité",
-      "autre": "Autre"
-    },
     "categories_proposition": {
       "amelioration_gouvernance": "Gouvernance",
       "education_formation": "Éducation",

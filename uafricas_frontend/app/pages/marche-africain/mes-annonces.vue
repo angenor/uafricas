@@ -14,7 +14,7 @@
       <AfricansFilAriane
         :segments="[
           { libelle: 'Opafrica', vers: '/actions' },
-          { libelle: 'AfroZMarket', vers: '/marche-africain' },
+          { libelle: 'AfroZmarket', vers: '/marche-africain' },
           { libelle: $t('marche.bandeau.annonces_titre'), vers: '/marche-africain/annonces' },
           { libelle: $t('marche.mes_annonces.titre') },
         ]"

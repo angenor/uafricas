@@ -91,5 +91,10 @@
     "photo_modifiee": "Nohavaozina soa aman-tsara ny sary",
     "erreur_mot_de_passe": "Nisy hadisoana tamin'ny fanovana ny tenimiafina",
     "mot_de_passe_modifie": "Voaova soa aman-tsara ny tenimiafina"
+  },
+  "identification": {
+    "niveau_1": "Nisoratra tamin'ny mailaka",
+    "niveau_2": "Nomena ny laharan-telefaonina",
+    "niveau_3": "Voamarina ny maha-izy azy"
   }
 }

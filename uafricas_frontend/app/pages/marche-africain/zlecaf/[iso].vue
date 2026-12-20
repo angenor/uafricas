@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * AfroZMarket, page d'un pays : le guichet du pays (étape 2 de la refonte,
+ * AfroZmarket, page d'un pays : le guichet du pays (étape 2 de la refonte,
  * `documentations/afrozmarket-refonte-2026-12-13.html`), en trois onglets :
  *   - « Ce qu'il vend » : ses filières (5 à 10, par ordre d'importance) ;
  *   - « Qui contacter » : ses acteurs, rangés par type, puis ceux qui couvrent
@@ -29,12 +29,12 @@ const fiche = computed<PaysZlecafAPI | null>(() => data.value ?? null)
 
 useHead(() => ({
   title: fiche.value
-    ? `${fiche.value.pays.nom} : filières et acteurs du commerce | AfroZMarket`
-    : 'AfroZMarket | AfricanS',
+    ? `${fiche.value.pays.nom} : filières et acteurs du commerce | AfroZmarket`
+    : 'AfroZmarket | AfricanS',
 }))
 useApercuSocial(() => fiche.value && {
   titre: `${fiche.value.pays.nom} : filières et acteurs du commerce`,
-  description: `Filières (${fiche.value.filieres.map(f => f.nom).slice(0, 5).join(', ')}) et acteurs du commerce : ${fiche.value.pays.nom}. AfroZMarket, le marché de la ZLECAf.`,
+  description: `Filières (${fiche.value.filieres.map(f => f.nom).slice(0, 5).join(', ')}) et acteurs du commerce : ${fiche.value.pays.nom}. AfroZmarket, le marché de la ZLECAf.`,
 })
 
 /** Groupes d'acteurs nationaux dans l'ordre des types, groupes vides retirés. */
@@ -113,7 +113,7 @@ const sInscrire = () => {
     <template #fil-ariane>
       <AfricansFilAriane
         :segments="[
-          { libelle: 'AfroZMarket', vers: '/marche-africain' },
+          { libelle: 'AfroZmarket', vers: '/marche-africain' },
           { libelle: fiche?.pays.nom ?? '…' },
         ]"
       >
@@ -129,7 +129,7 @@ const sInscrire = () => {
     </div>
 
     <div v-else-if="error || !fiche" class="rounded-lg border border-af-bordure bg-af-surface p-10 text-center">
-      <p class="text-[16px]/[1.4] font-semibold text-af-encre">Ce pays n’est pas dans AfroZMarket.</p>
+      <p class="text-[16px]/[1.4] font-semibold text-af-encre">Ce pays n’est pas dans AfroZmarket.</p>
       <AfricansBouton class="mt-6" variante="secondaire" icone="fa-solid fa-arrow-left" vers="/marche-africain">
         Revenir à la carte
       </AfricansBouton>
@@ -170,7 +170,7 @@ const sInscrire = () => {
         </p>
         <!-- Enveloppé : le composant rend un fragment, une classe posée dessus se perd. -->
         <div class="ms-auto">
-          <CommonBoutonPartager :texte="`${fiche.pays.nom} : filières et acteurs du commerce, sur AfroZMarket`" />
+          <CommonBoutonPartager :texte="`${fiche.pays.nom} : filières et acteurs du commerce, sur AfroZmarket`" />
         </div>
       </header>
 
@@ -342,7 +342,7 @@ const sInscrire = () => {
     </div>
 
     <template #rail>
-      <AfricansPanneau titre="AfroZMarket" icone="fa-solid fa-earth-africa">
+      <AfricansPanneau titre="AfroZmarket" icone="fa-solid fa-earth-africa">
         <div class="flex flex-col gap-3">
           <AfricansBouton variante="secondaire" icone="fa-solid fa-map-location-dot" vers="/marche-africain">
             La carte des filières
@@ -357,7 +357,7 @@ const sInscrire = () => {
     <AfricansModale
       v-model="inscriptionOuverte"
       titre="Inscrire mon organisation"
-      sous-titre="Annuaire AfroZMarket de la ZLECAf"
+      sous-titre="Annuaire AfroZmarket de la ZLECAf"
       icone="fa-solid fa-plus"
       taille="large"
     >

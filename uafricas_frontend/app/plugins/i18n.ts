@@ -33,10 +33,10 @@ interface ReponseApi<T> {
   error?: string
 }
 
-/** Langues connues si l'API ne répond pas : celles du bundle. */
+/** Langues connues si l'API ne répond pas : celles du bundle, dans l'ordre de `shared.langue`. */
 const LANGUES_REPLI: LanguePublique[] = [
-  { code: 'fr', libelle_natif: 'Français', direction: 'ltr', est_defaut: true },
   { code: 'en', libelle_natif: 'English', direction: 'ltr', est_defaut: false },
+  { code: 'fr', libelle_natif: 'Français', direction: 'ltr', est_defaut: true },
   { code: 'es', libelle_natif: 'Español', direction: 'ltr', est_defaut: false },
   { code: 'pt', libelle_natif: 'Português', direction: 'ltr', est_defaut: false },
   { code: 'ar', libelle_natif: 'العربية', direction: 'rtl', est_defaut: false },

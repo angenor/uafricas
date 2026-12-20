@@ -1,0 +1,166 @@
+{
+  "nav": {
+    "agir": "Gollu",
+    "jouer": "Fijo",
+    "reseauter": "Jokkondir",
+    "telecharger": "Jippin aplikasiyoŋ oo",
+    "bientot": "Ina wara",
+    "deplier_agir": "Hollu fannuuji ɗii",
+    "replier_agir": "Suuɗu fannuuji ɗii",
+    "ranger": "Taggu",
+    "ranger_aria": "Taggu kolonal doosɗe",
+    "rouvrir_aria": "Uddit kadi kolonal doosɗe",
+    "fermer_panneau": "Uddu",
+    "autres_applications": "Aplikasiyoŋuuji goɗɗi : {categorie}"
+  },
+  "explorer": {
+    "titre": "Njillu",
+    "tout_fermer": "Uddu fof",
+    "fermer": "Ittu {application} e Njillu"
+  },
+  "panneau": {
+    "voir_tout": "Yiy fof : {categorie}"
+  },
+  "categories": {
+    "heritage": {
+      "label": "Ndonu wuurngu",
+      "titre": "Ndonu wuurngu",
+      "description": "Ɗemɗe, siftorɗe, galleeji e ndonu pinal Afirik"
+    },
+    "opportunites": {
+      "label": "Fursaaji",
+      "titre": "Fursaaji",
+      "description": "Jahaangal, luumo, golle ballal e ganndal ngam kontinan"
+    },
+    "gouvernance": {
+      "label": "Laamu",
+      "titre": "Laamu",
+      "description": "Kabaaruuji tabbintinaaɗi, miijooji yimɓe e golle moƴƴe"
+    },
+    "savoirs": {
+      "label": "Anndal",
+      "titre": "Anndal",
+      "description": "Kewuuji, cuuɗi defte e duɗal mawngal"
+    },
+    "initiatives": {
+      "label": "Golle afro",
+      "titre": "Golle Afirik e ɓiɓɓe Afirik ɓe diaspora",
+      "description": "Kesɗitinaaji, sosgol golle e porojeeji mawɗi"
+    },
+    "medias": {
+      "label": "Medyaaji",
+      "titre": "Medyaaji",
+      "description": "Widewooji, telee e rajo"
+    }
+  },
+  "apps": {
+    "afrolang": {
+      "label": "Afrolang",
+      "description": "Reenude ɗemɗe leydi"
+    },
+    "codimoi": {
+      "label": "Codimoi",
+      "description": "Winndude e reende siftorɗe e kuule moƴƴe"
+    },
+    "rootstree": {
+      "label": "Rootstree",
+      "description": "Mahde leɗɗe asli e nder kisnal"
+    },
+    "africonnect": {
+      "label": "Africonnect",
+      "description": "Yiytondirgol hakkunde yimɓe"
+    },
+    "afroculture": {
+      "label": "Afroculture",
+      "description": "Ɓamtude ndonu pinal Afirik ɓennungu keeri"
+    },
+    "afripulse": {
+      "label": "Afripulse",
+      "description": "Ɓamtaare jahaangal"
+    },
+    "afrozmarket": {
+      "label": "AfroZmarket",
+      "description": "Luumo dijitaal ngam yaawnude ZLECAF"
+    },
+    "sabbafrica": {
+      "label": "Sabbafrica",
+      "description": "Golle ballal sabbatik"
+    },
+    "diapertise": {
+      "label": "Diapertise",
+      "description": "Mooɓondiral annduɓe diaspora e ɓiɓɓe Afirik"
+    },
+    "factcheck": {
+      "label": "Factcheck",
+      "description": "Haɗde fewnde e dow Afirik"
+    },
+    "ideaforces": {
+      "label": "Ideaforces",
+      "description": "Miijooji yimɓe ngam ɓamtaare"
+    },
+    "goodways": {
+      "label": "Goodways",
+      "description": "Semmbinde golle moƴƴe e fannuuji fof"
+    },
+    "africalive": {
+      "label": "Africalive",
+      "description": "Kewuuji jonta ngam kawtal e sosgol golle e Afirik"
+    },
+    "humantech": {
+      "label": "Humantech",
+      "description": "Cuuɗi defte guurɗi baɗte kawtal Afirik"
+    },
+    "librafrica": {
+      "label": "Librafrica",
+      "description": "Defte kebotooɗe ngam wiɗto e ɓamtaare"
+    },
+    "muniversa": {
+      "label": "Muniversa",
+      "description": "Duɗal mawngal tiiɗnangal e caɗeele ɓamtaare jaawɗe e kese"
+    },
+    "africans_international": {
+      "label": "Africans International",
+      "description": "Kesɗitinaaji e sosgol golle"
+    },
+    "dix_projets": {
+      "label": "Porojeeji 10 Africans World",
+      "description": "Porojeeji 10 mawɗi ɗi Africans World walli"
+    },
+    "vidafrica": {
+      "label": "Vidafrica",
+      "description": "Widewooji e gimi leydi, e binndi les e ɗemɗe hakkunde leyɗe"
+    },
+    "tele": {
+      "label": "Africans Telee",
+      "description": "Nate ngam kawtal Afirik e ɓamtaare"
+    },
+    "radio": {
+      "label": "Africans Rajo",
+      "description": "Daaɗe ngam kawtal Afirik e ɓamtaare"
+    }
+  },
+  "agir": {
+    "titre": "Gollu",
+    "slogan": "Afirik, Ngenndi wootiri ngam ɓamtaare duumiinde",
+    "meta_description": "Aplikasiyoŋuuji AfricanS noogaas e gooto, peccaaɗi e fannuuji jeegom.",
+    "voir_tout": "Yiy fof"
+  },
+  "categorie": {
+    "applications": "Aplikasiyoŋuuji",
+    "voir_aussi": "Yiy kadi"
+  },
+  "projets": {
+    "servi_par": "Aplikasiyoŋuuji ballitooji",
+    "a_definir": "Aplikasiyoŋ garoowo",
+    "p1": "Jahde e ngartam ndimɗam e ZLECAF",
+    "p2": "Nokku ƴeewirɗo kawtal",
+    "p3": "Luumo dijitaal ZLECAF",
+    "p4": "Ballal diaspora",
+    "p5": "Haɗde fewnde",
+    "p6": "Siftorɗe galleeji",
+    "p7": "Ndonu ko adii koloñaal e hannde",
+    "p8": "Hubeere jahaangal Afirik",
+    "p9": "Kuule e golle moƴƴe",
+    "p10": "Ɗemɗe leydi Afirik"
+  }
+}

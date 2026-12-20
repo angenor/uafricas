@@ -57,11 +57,11 @@
     "vendeur_verifie": "Onye na-ere enyochara",
     "acheteur_verifie": "Onye na-azụ enyochara",
     "budget": "Mmefu ego: {prix}",
-    "verifie_aide": "debanyere aha na ndekọ AfroZMarket"
+    "verifie_aide": "debanyere aha na ndekọ AfroZmarket"
   },
   "fil": {
     "publie": "E bipụtara ya {quand}",
-    "bandeau": "{type} na AfroZMarket",
+    "bandeau": "{type} na AfroZmarket",
     "voir_annonce": "Hụ mkpọsa",
     "un_membre": "Otu onye otu",
     "action": "bipụtara mkpọsa",
@@ -215,7 +215,7 @@
   },
   "favoris": {
     "titre": "Ndị ọkacha mmasị m",
-    "sous_titre": "Mkpọsa AfroZMarket ị chekwara.",
+    "sous_titre": "Mkpọsa AfroZmarket ị chekwara.",
     "vide_titre": "Enweghị ọkacha mmasị",
     "vide_texte": "Gagharịa n'ahịa ma tinye mkpọsa na ndị ọkacha mmasị gị.",
     "explorer": "Nyochaa ahịa",
@@ -233,11 +233,11 @@
     "confirmer_supprimer": "Hichapụ mkpọsa a kpamkpam?"
   },
   "index": {
-    "titre_page": "AfroZMarket: Ebe ahịa Afrịka niile | AfricanS",
+    "titre_page": "AfroZmarket: Ebe ahịa Afrịka niile | AfricanS",
     "meta_description": "Mkpọsa maka ire ahịa, mgbanwe ngwa na onyinye n'Afrịka niile: ọrụ ugbo, kọmputa, ụlọ na ala na ndị ọzọ.",
     "tri_recentes": "Nke kachasị ọhụrụ",
     "sous_titre": "Zụọ, ree, gbanwee ma nyerịta onwe gị aka n'Afrịka niile",
-    "aide": "Gịnị bụ AfroZMarket?",
+    "aide": "Gịnị bụ AfroZmarket?",
     "rechercher": "Chọọ mkpọsa",
     "recherche_placeholder": "Ngwaahịa, ọrụ, okwu isi…",
     "annonces_mot": "mkpọsa | mkpọsa | mkpọsa",

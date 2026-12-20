@@ -13,6 +13,7 @@
     "fermer": "mechie",
     "capitale": "Isi obodo:",
     "categories": {
+      "applications": "Ngwa",
       "evenements": "Ihe omume",
       "marche": "Ahịa Afrịka",
       "bibliotheque": "Ọbá akwụkwọ",
@@ -24,7 +25,7 @@
       "formations": "Ọzụzụ",
       "sabbatiques": "Mgbanwe sabbatik",
       "opportunites": "Ohere n'Afrịka",
-      "africantives": "Africantives",
+      "africantives": "Africans International",
       "proverbes": "Ilu na nkọwa a hotara",
       "membres": "Ndị otu",
       "factcheck": "FactCheck",
@@ -66,131 +67,7 @@
   },
   "nav": {
     "fil": "Akụkọ ndị ọhụrụ",
-    "activites": "Ihe omume",
-    "communaute": "Obodo",
-    "application": "Ngwa African",
-    "aria_principale": "Isi ntụgharị",
-    "route_non_rattachee": "Ụzọ a na-ejikọbeghị",
-    "replier": "Kpuchie ngwa {univers}",
-    "deplier": "Gosipụta ngwa {univers}"
-  },
-  "univers": {
-    "africarise": {
-      "label": "Africarise",
-      "subtitle": "Omenala & njirimara",
-      "description": "Chọpụta ma mee ememe akụ omenala na njirimara Afrịka",
-      "apps": {
-        "afrolang": {
-          "label": "Afrolang",
-          "description": "Ka anyị chekwaa asụsụ anyị"
-        },
-        "codimoi": {
-          "label": "Codimoi",
-          "description": "Ka anyị chekwaa omenala anyị kacha mma"
-        },
-        "afripulse": {
-          "label": "Afripulse",
-          "description": "Ka anyị kwalite Afrịka anyị"
-        },
-        "africaculture": {
-          "label": "Africa-culture",
-          "description": "Ka omenala anyị dị iche iche baa anyị uru ebe a na ebe ọzọ"
-        }
-      }
-    },
-    "opafrica": {
-      "label": "Opafrica",
-      "subtitle": "Ohere",
-      "description": "Jide ohere ma mee ihe n'ezie maka mmepe kọntinent ahụ",
-      "apps": {
-        "rootstree": {
-          "label": "Rootstree",
-          "description": "See osisi ezinụlọ gị"
-        },
-        "africonnect": {
-          "label": "Africonnect",
-          "description": "Chọta onye unu na ya enweghịzi mmekọrịta"
-        },
-        "diapertise": {
-          "label": "Diapertise",
-          "description": "Kpọkọta nka ọkachamara dị elu"
-        },
-        "sabbafrica": {
-          "label": "Sabbafrica",
-          "description": "Nye nka gị dịka onye ọrụ afọ ofufo"
-        },
-        "afromarket": {
-          "label": "AfroZMarket",
-          "description": "Ahịa Afrịka niile"
-        }
-      }
-    },
-    "novagouv": {
-      "label": "Novagouv",
-      "subtitle": "Ọchịchị",
-      "description": "Kwalite ọchịchị doro anya na nke na-aza ajụjụ n'Afrịka",
-      "apps": {
-        "factcheck": {
-          "label": "Factcheck",
-          "description": "Nyochaa echiche ụgha gbasara Afrịka"
-        },
-        "ideaforces": {
-          "label": "Ideaforces",
-          "description": "Kesaa echiche na ntụzịaka gbasara okwu mmepe"
-        },
-        "badgoodhabits": {
-          "label": "BadGoodhabits",
-          "description": "Kọọ ma ọ bụ too omume"
-        }
-      }
-    },
-    "mindshiftlab": {
-      "label": "Mindshiftlab",
-      "subtitle": "Ọzụzụ & amamihe",
-      "description": "Mụta ma mepụta nka ọhụrụ maka kọntinent ahụ",
-      "apps": {
-        "africalive": {
-          "label": "Africalive",
-          "description": "Hazie ihe omume na-egosipụta Afrịka na mmepe ya"
-        },
-        "humantech": {
-          "label": "Humantech",
-          "description": "Kparịta ụka na ọbá akwụkwọ mmadụ"
-        },
-        "librafrica": {
-          "label": "Librafrica",
-          "description": "Mee ka ndị Afrịka na ụlọ akwụkwọ gụọ mbipụta gị"
-        },
-        "muniversa": {
-          "label": "Muniversa",
-          "description": "Mindshift University of Africa, ịkụzi ihe gbasara okwu ndị kacha mkpa"
-        }
-      }
-    },
-    "africantives": {
-      "label": "Africantives",
-      "subtitle": "Atụmatụ & ọrụ ngo",
-      "description": "Kwalite atụmatụ na ọrụ ngo na-ebuli mmepe kọntinent ahụ"
-    },
-    "africamood": {
-      "label": "Africamood",
-      "subtitle": "Mgbasa ozi",
-      "description": "Soro akụkọ mgbasa ozi na omenala nke kọntinent Afrịka",
-      "apps": {
-        "vidafrica": {
-          "label": "Vidafrica",
-          "description": "Egwu gị na vidiyo pụrụ iche gbasara Afrịka dị gị nso"
-        },
-        "tele": {
-          "label": "TV",
-          "description": "TV na-ejere ịdị n'otu na mmepe Afrịka ozi"
-        },
-        "radio": {
-          "label": "Redio",
-          "description": "Redio na-ejere ịdị n'otu na mmepe Afrịka ozi"
-        }
-      }
-    }
+    "aria_principale": "Isi ntụgharị"
   },
   "carte_evenement": {
     "type": "Ụdị: {type}"
@@ -285,8 +162,8 @@
     "rechercher": "Chọọ na AfricanS",
     "rechercher_placeholder": "Chọọ na AfricanS…",
     "mon_compte": "Akaụntụ m",
-    "decouvrir": "Chọpụta AfricanS",
-    "administration": "Nchịkwa"
+    "administration": "Nchịkwa",
+    "decouvrir": "Chọpụta AfricanS"
   },
   "lateral": {
     "attout": {
@@ -306,11 +183,11 @@
           "description": "Ihe omume na nzukọ na ndụ"
         },
         "centres": {
-          "label": "Africa-culture",
+          "label": "Afroculture",
           "description": "Mgbanwe omenala Afrịka na ndị nọ na mba ọzọ"
         },
         "marche_africain": {
-          "label": "AfroZMarket",
+          "label": "AfroZmarket",
           "description": "Ahịa Afrịka niile"
         },
         "experts": {
@@ -342,7 +219,7 @@
           "description": "Mgbasa ozi na akụkọ kọntinent ahụ"
         },
         "africantives": {
-          "label": "Africantives",
+          "label": "Africans International",
           "description": "Ihe ọhụrụ na startup Afrịka"
         },
         "retrouve_amis": {
@@ -438,18 +315,17 @@
     "mon_espace": "Ohere m",
     "gouvernance": "Ọchịchị",
     "factcheck": "FactCheck",
-    "badhabits": "BadGoodhabits",
-    "bad_good_habits": "BadGoodHabits",
+    "goodhabits": "Goodways",
     "ideaforces": "IdeaForces",
     "bibliotheques": "Ọbá akwụkwọ",
     "actions": "Omume",
     "medias": "Mgbasa ozi",
-    "radios": "Redio",
-    "radio": "Redio",
+    "radios": "Africans Radio",
+    "radio": "Africans Radio",
     "africans": "Africans",
     "nationales": "Nke mba",
-    "tele": "Telivishọn",
-    "africa_culture": "AfricaCulture",
+    "tele": "Africans Télé",
+    "africa_culture": "Afroculture",
     "echanges_sabbatiques": "Mgbanwe sabbatik",
     "opportunite_afrique": "Ohere n'Afrịka",
     "africain_afro_americain": "Afrocult",

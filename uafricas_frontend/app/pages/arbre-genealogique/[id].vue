@@ -9,7 +9,7 @@
 
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'Rootstree', vers: '/arbre-genealogique' }, { libelle: detail ? nomComplet : t('arbre.fiche.fiche') }]"
+        :segments="[{ libelle: 'Africarise', vers: '/africa-culture' }, { libelle: 'Rootstree', vers: '/arbre-genealogique' }, { libelle: detail ? nomComplet : t('arbre.fiche.fiche') }]"
       >
         <template #action>
           <AfricansBouton icone="fa-solid fa-diagram-project" vers="/arbre-genealogique/visualisation">

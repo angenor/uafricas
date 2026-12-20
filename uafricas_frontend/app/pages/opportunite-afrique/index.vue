@@ -120,7 +120,7 @@ onMounted(async () => {
     </template>
 
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Africarise', vers: '/codi-moi' }, { libelle: 'Afripulse' }]">
+      <AfricansFilAriane :segments="[{ libelle: 'Opafrica', vers: '/actions' }, { libelle: 'Afripulse' }]">
         <template #centre>
           <p class="text-base font-bold text-af-encre">
             {{ t('opportunite.liste.accroche') }}

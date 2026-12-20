@@ -51,6 +51,7 @@
         <div class="min-w-0 flex-1">
           <h1 class="text-[24px]/[1.3] font-bold text-af-encre">{{ nomComplet }}</h1>
           <p class="text-[14px]/[1.4] text-af-corps">{{ profil.email }}</p>
+          <AfricansPointIdentification :membre="profil.id" avec-libelle class="mt-1" />
 
           <div class="mt-3 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
             <span
@@ -467,6 +468,8 @@
                 </div>
               </div>
 
+              <CompteMonIdentification @telephone="ongletActif = 'informations'; modeEdition = true" />
+
               <!-- Changer mot de passe -->
               <div class="border border-af-bordure rounded-lg p-5">
                 <div class="flex items-center gap-3 mb-4">
@@ -477,36 +480,33 @@
                 </div>
 
                 <form @submit.prevent="handleChangerMotDePasse" class="space-y-4">
-                  <div class="space-y-2">
-                    <label class="text-sm font-medium text-af-corps block">{{ t('compte.profil.securite.mdp_actuel') }}</label>
-                    <input
-                      v-model="formulaireMdp.ancien_mot_de_passe"
-                      type="password"
-                      required
-                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
-                    />
-                  </div>
+                  <AfricansChamp
+                    v-model="formulaireMdp.ancien_mot_de_passe"
+                    :libelle="t('compte.profil.securite.mdp_actuel')"
+                    type="password"
+                    autocomplete="current-password"
+                    obligatoire
+                    revelable
+                  />
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="space-y-2">
-                      <label class="text-sm font-medium text-af-corps block">{{ t('compte.profil.securite.mdp_nouveau') }}</label>
-                      <input
-                        v-model="formulaireMdp.nouveau_mot_de_passe"
-                        type="password"
-                        required
-                        minlength="6"
-                        class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
-                      />
-                    </div>
-                    <div class="space-y-2">
-                      <label class="text-sm font-medium text-af-corps block">{{ t('compte.profil.securite.mdp_confirmer') }}</label>
-                      <input
-                        v-model="formulaireMdp.confirmation_mot_de_passe"
-                        type="password"
-                        required
-                        minlength="6"
-                        class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
-                      />
-                    </div>
+                    <AfricansChamp
+                      v-model="formulaireMdp.nouveau_mot_de_passe"
+                      :libelle="t('compte.profil.securite.mdp_nouveau')"
+                      type="password"
+                      autocomplete="new-password"
+                      :minlength="6"
+                      obligatoire
+                      revelable
+                    />
+                    <AfricansChamp
+                      v-model="formulaireMdp.confirmation_mot_de_passe"
+                      :libelle="t('compte.profil.securite.mdp_confirmer')"
+                      type="password"
+                      autocomplete="new-password"
+                      :minlength="6"
+                      obligatoire
+                      revelable
+                    />
                   </div>
                   <div class="flex justify-end">
                     <button

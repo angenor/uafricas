@@ -222,7 +222,7 @@ onMounted(() => {
               :to="`/profil/${r.auteurId}`"
               class="text-sm font-semibold text-af-encre hover:text-custom-chocolat"
             >
-              {{ r.auteurPrenom }} {{ r.auteurNom }}
+              {{ r.auteurPrenom }} {{ r.auteurNom }} <AfricansPointIdentification :membre="r.auteurId" />
             </NuxtLink>
             <span v-if="r.auteurFonction" class="text-xs text-af-atone"> · {{ r.auteurFonction }}</span>
             <p v-if="r.message" class="text-sm text-af-corps mt-1 whitespace-pre-line italic">« {{ r.message }} »</p>
@@ -289,7 +289,7 @@ onMounted(() => {
                 :to="`/profil/${c.auteurId}`"
                 class="text-sm font-semibold text-af-encre hover:text-custom-chocolat"
               >
-                {{ c.auteurPrenom }} {{ c.auteurNom }}
+                {{ c.auteurPrenom }} {{ c.auteurNom }} <AfricansPointIdentification :membre="c.auteurId" />
               </NuxtLink>
               <button
                 v-if="c.auteurId === userStore.user?.id"

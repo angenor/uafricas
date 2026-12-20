@@ -103,22 +103,22 @@
     "territoires": "enweghị mpaghara | mpaghara {n} | mpaghara {n}"
   },
   "nav": {
-    "tele": "TV",
-    "radio": "Redio",
+    "tele": "Africans Télé",
+    "radio": "Africans Radio",
     "international": "Mba ụwa",
     "thematiques": "Isiokwu",
     "territoires": "Mpaghara",
     "regles_contenu": "Iwu ọdịnaya",
-    "radios": "Redio",
+    "radios": "Africans Radio",
     "medias": "Mgbasa ozi",
-    "television": "Telivishọn",
+    "television": "Africans Télé",
     "mon_compte": "Akaụntụ m"
   },
   "page_tele": {
-    "meta_titre": "Telivishọn Afrịka | AfricanS",
+    "meta_titre": "Africans Télé: Telivishọn Afrịka | AfricanS",
     "meta_description": "Lelee TV Afrịka: mmemme a ma ama n'ihuenyo zuru oke, sochiri ya otu ngalaba maka ọwa ọ bụla na ọdịnaya ya.",
     "proposer_contenu": "Tụọ aro ọdịnaya",
-    "titre": "TV Afrịka anyị",
+    "titre": "Africans Télé",
     "sous_titre": "Otu ahịrị maka ọwa ọ bụla: a na-agagharị mmemme ya n'akụkụ, dịka katalọgụ.",
     "c_est_quoi": "Gịnị bụ Africans Télé?"
   },
@@ -154,22 +154,7 @@
     "vide_conseil": "Biko, nwaa mpaghara ọzọ."
   },
   "page_medias": {
-    "meta_titre": "Africamood: Redio & TV Afrịka | AfricanS",
-    "sous_titre": "Nyochaa nchịkọta redio na TV Afrịka anyị",
-    "slogan": "Ụzọ mgbasa abụọ, otu kọntinent",
-    "explorer": "Nyochaa",
-    "cartes": {
-      "tele": {
-        "titre": "Telivishọn Afrịka",
-        "description": "Chọpụta ọwa telivishọn Afrịka na ndụ. Akụkọ, ntụrụndụ na omenala n'otu pịa.",
-        "badge": "TV"
-      },
-      "radio": {
-        "titre": "Redio Afrịka",
-        "description": "Gee ntị na redio Afrịka kacha mma n'ịntanetị. Egwu, akụkọ na mmemme dị iche iche awa 24 kwa ụbọchị.",
-        "badge": "Redio"
-      }
-    }
+    "explorer": "Nyochaa"
   },
   "lecteur": {
     "reprendre_lecture": "Gaa n'ihu na nkiri",
@@ -272,7 +257,7 @@
   "stations": "enweghị ọdụ | ọdụ {n} | ọdụ {n}",
   "autres_medias": {
     "titre": "Nakwa na Africamood",
-    "tele": "Telivishọn Afrịka"
+    "tele": "Africans Télé"
   },
   "page_radios": {
     "meta_titre": "Africans Radio: Redio Afrịka | AfricanS",
@@ -610,7 +595,7 @@
     "sous_titre": "Soro nyocha aro gị gbasara ọwa, ọdụ na mmemme.",
     "meta_titre": "Aro mgbasa ozi m | UAfricas",
     "vide": "Ị tụbeghị aro mgbasa ozi ọ bụla.",
-    "vide_conseil": "Bọtịnụ “Tụọ aro ọdịnaya” dị na peeji Redio na TV.",
+    "vide_conseil": "Bọtịnụ “Tụọ aro ọdịnaya” dị na peeji Africans Radio na Africans Télé.",
     "proposee_le": "a tụrụ aro ya na {date}",
     "motif_refus": "Ihe kpatara ajụjụ ahụ:",
     "publiee": "E bipụtala ya na saịtị.",

@@ -245,17 +245,16 @@
     "fil_mon_espace": "My space"
   },
   "gouvernance": {
-    "badhabits": {
-      "aide": "What is BadGoodhabits?",
+    "goodhabits": {
+      "aide": "What is Goodways?",
       "erreur_chargement": "Could not load contributions",
       "feliciter": "Praise",
-      "gravite": "Severity",
       "impact": "Impact",
       "impact_niveau": "{niveau} impact",
-      "meta_description": "Expose bad practices and praise good actions.",
-      "meta_titre": "BadGoodhabits: Citizen governance | AfricanS",
+      "meta_description": "Highlight exemplary and inspiring initiatives.",
+      "meta_titre": "Goodways: Citizen governance | AfricanS",
       "preuve": "Evidence",
-      "sous_titre": "Exposing bad practices and praising good actions",
+      "sous_titre": "Highlight exemplary and inspiring initiatives.",
       "vide": "Published contributions will appear here."
     },
     "compteurs": {
@@ -264,7 +263,7 @@
       "soutiens": "{n} supporters | {n} supporter | {n} supporters"
     },
     "decouverte": {
-      "badhabits": {
+      "goodhabits": {
         "fonctions": {
           "capitaliser": {
             "texte": "Build a directory of replicable good practices.",
@@ -274,26 +273,19 @@
             "texte": "Post contributions on the community wall to spread the word.",
             "titre": "Share widely"
           },
-          "signaler": {
-            "texte": "Document bad practices with evidence (photos, PDF documents).",
-            "titre": "Report what harms"
-          },
           "valoriser": {
             "texte": "Highlight exemplary and inspiring initiatives.",
             "titre": "Showcase the best"
           }
         },
-        "intro": "Our everyday actions shape tomorrow's Africa. {marque} is a citizen space to {bonnes} and {nuit} the common good, based on verifiable facts — so that together we grow responsibility, transparency and active citizenship.",
+        "intro": "Our everyday actions shape tomorrow's Africa. {marque} is a citizen space to {bonnes}, based on verifiable facts — so that together we grow responsibility, transparency and active citizenship.",
         "intro_bonnes": "highlight good practices",
-        "intro_nuit": "report what harms",
         "objectif": "Strengthen civic spirit and responsibility, promote transparency and accountability, and spread positive models that inspire as many people as possible.",
         "outils": {
-          "gravite": "Severity & impact",
           "partage": "Community sharing",
-          "photos": "Photos & documents (PDF)",
-          "signalements": "Reports with evidence"
+          "photos": "Photos & documents (PDF)"
         },
-        "sous_titre": "Expose what harms, praise what inspires"
+        "sous_titre": "Showcase the best"
       },
       "commun": {
         "faire": "What you can do here",
@@ -407,11 +399,6 @@
       "aucune": "No contributions yet",
       "contributions": "Contributions",
       "dernieres": "Latest contributions",
-      "espaces": {
-        "badhabits": "Reporting bad practices and harmful habits.",
-        "factcheck": "Fact-checking and fighting disinformation.",
-        "ideaforces": "Ideas and positive forces for Africa."
-      },
       "espaces_titre": "The three citizen spaces",
       "explorer": "Explore",
       "meta_description": "Engaging African and Afro-descendant citizens and the diaspora in improving Africa's political, social and economic governance.",
@@ -454,15 +441,13 @@
       "televersement_impossible": "Upload failed",
       "ville": "City / Neighbourhood / Area"
     },
-    "modale_badhabits": {
+    "modale_goodhabits": {
       "ajouter_modalite": "Add a step",
-      "ajouter_solution": "Add a proposal",
       "anonyme": "Publish anonymously",
       "anonyme_aide": "Your name will not be shown publicly",
       "aucun_media": "No media. Add URLs of images or videos if needed.",
       "aucune_modalite": "No steps. Add at least one practical step.",
-      "aucune_solution": "No proposals. Suggest practical solutions (optional).",
-      "categories_bonne": {
+      "categories": {
         "civisme": "Civic spirit",
         "education": "Education",
         "environnement": "Environment",
@@ -474,25 +459,9 @@
         "solidarite": "Solidarity",
         "transparence": "Transparency"
       },
-      "categories_mauvaise": {
-        "acces_services_limite": "Limited access to services",
-        "corruption": "Corruption",
-        "infrastructure_degradee": "Degraded infrastructure",
-        "insalubrite": "Unsanitary conditions",
-        "probleme_securite": "Security problem",
-        "service_public_defaillant": "Failing public service"
-      },
-      "courriel": "Email",
-      "description_placeholder_bonne": "Briefly describe this good practice…",
-      "description_placeholder_mauvaise": "Briefly describe the problem…",
-      "details": "Problem details",
-      "details_placeholder": "Explain the problem, its context and its consequences in detail…",
+      "description_placeholder": "Briefly describe this good practice…",
       "erreurs": {
-        "courriel": "Enter a valid email address.",
-        "details": "The problem details must be at least 10 characters long.",
-        "identite": "Your legal first and last names are required for a report.",
-        "modalite": "Add at least one replication step.",
-        "telephone": "Enter a phone contact."
+        "modalite": "Add at least one replication step."
       },
       "etapes": {
         "detail": "Details",
@@ -500,35 +469,21 @@
         "preuves": "Evidence & place",
         "publication": "You & publishing"
       },
-      "identite": "Your identity details",
-      "identite_aide": "A report cannot be anonymous: you must share your real identity and contact details.",
       "modalite_placeholder": "Step {n}…",
       "modalites": "Practical steps to replicate",
       "modalites_aide": "Describe how to replicate this good practice in practice: steps, conditions, resources…",
       "modalites_max": "(10 steps maximum)",
-      "nom": "Last name (legal)",
-      "prenom": "First name (legal)",
       "preuves": "Evidence (images or PDF)",
       "preuves_aide": "Up to 5 files (JPEG, PNG, WebP images or PDF).",
-      "publication_bonne": "Your praise will be published immediately. Keep it factual and inspiring.",
-      "publication_mauvaise": "Your report will be published immediately. Keep it factual and respectful.",
+      "publication": "Your praise will be published immediately. Keep it factual and inspiring.",
       "reproductibilite": "Replicability / Transfer",
       "reproductibilite_placeholder": "How can other communities replicate this action?",
       "retirer_modalite": "Remove step {n}",
       "retirer_preuve": "Remove evidence {n}",
-      "retirer_solution": "Remove proposal {n}",
-      "solution_placeholder": "Proposal {n}…",
-      "solutions": "Proposed solutions",
-      "solutions_max": "(10 proposals maximum)",
-      "sous_titre_bonne": "Showcase an exemplary governance action",
-      "sous_titre_mauvaise": "Expose a governance problem",
-      "telephone": "Contact (phone)",
-      "temoignages": "Testimonials",
-      "temoignages_placeholder_bonne": "Testimonials, figures, media…",
-      "temoignages_placeholder_mauvaise": "Testimonials from people affected or who witnessed the facts…",
-      "temoignages_preuves": "Testimonials / Evidence",
-      "titre_placeholder_bonne": "Sum up the good practice in one sentence…",
-      "titre_placeholder_mauvaise": "Sum up the bad practice in one sentence…"
+      "sous_titre": "Showcase an exemplary governance action",
+      "temoignages": "Testimonials / Evidence",
+      "temoignages_placeholder": "Testimonials, figures, media…",
+      "titre_placeholder": "Sum up the good practice in one sentence…"
     },
     "modale_factcheck": {
       "caracteres": "{n} characters (minimum 10)",
@@ -615,17 +570,10 @@
       }
     },
     "niveaux": {
-      "gravite": {
-        "critique": "Critical",
-        "faible": "Low",
-        "grave": "Serious",
-        "moyenne": "Moderate"
-      },
       "impact": {
         "exemplaire": "Exemplary",
         "faible": "Modest",
-        "fort": "Strong",
-        "moyen": "Moderate"
+        "fort": "Strong"
       }
     },
     "partage": {

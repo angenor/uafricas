@@ -1,22 +1,5 @@
 {
   "applis": {
-    "items": {
-      "codimoi": "Ukushintshana kwamasiko",
-      "afrolang": "Izilimi zase-Afrika",
-      "africalive": "Imicimbi ebukhoma",
-      "africa_culture": "Amasiko ase-Afrika",
-      "afromarket": "Imakethe yase-Afrika",
-      "afripulse": "Amathuba",
-      "sabbafrica": "Ukushintshana kwesikhathi sekhefu",
-      "librafrica": "Umtapo wolwazi wedijithali",
-      "mindshiftlab": "Ukuqeqeshwa nolwazi",
-      "novagouv": "Ukuphatha",
-      "africamood": "Imithombo yezindaba yase-Afrika",
-      "africantives": "Okusungulwe e-Afrika",
-      "africonnect": "Thola izihlobo zakho",
-      "rootstree": "Isihlahla sozalo",
-      "diapertise": "Inethiwekhi yochwepheshe"
-    },
     "surtitre": "Uhlelo lwedijithali",
     "titre": "Izinhlelo zethu zokusebenza",
     "intro": "Hlola uhlelo lwethu lwezinhlelo zokusebenza ukuze uxhumanise, uthuthukise futhi uqhakambise i-Afrika."
@@ -175,5 +158,9 @@
     "tous_territoires": "Zonke izindawo",
     "membres": "Amalungu okufanele uwazi",
     "expertise_validee": "Ubuchwepheshe obuqinisekisiwe"
+  },
+  "a_propos": {
+    "titre": "Mayelana ne-AfricanS",
+    "partenaires_vide": "Ingabe inhlangano yakho isekela i-Afrika nabantu bayo abaphesheya? Phakamisa ukubambisana: ithimba lizokuphendula."
   }
 }

@@ -91,5 +91,10 @@
     "photo_modifiee": "A ti ṣe àfikún tuntun sí fọ́tò ní àṣeyọrí",
     "erreur_mot_de_passe": "Àṣìṣe nígbà yíyí ọ̀rọ̀ aṣínà padà",
     "mot_de_passe_modifie": "A ti yí ọ̀rọ̀ aṣínà padà ní àṣeyọrí"
+  },
+  "identification": {
+    "niveau_1": "Forúkọ sílẹ̀ pẹ̀lú ímeèlì",
+    "niveau_2": "Nọ́ḿbà fóònù ti wà",
+    "niveau_3": "A ti fìdí ìdánimọ̀ múlẹ̀"
   }
 }

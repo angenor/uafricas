@@ -911,7 +911,7 @@ export interface CreerProjetForm {
   difficultes_risques: string
 }
 
-// ── Innovation : Africantives ───────────────────────────────
+// ── Innovation : Africans International ───────────────────────────────
 
 export interface AdminAfricantive {
   id: string
@@ -920,6 +920,7 @@ export interface AdminAfricantive {
   etat: string
   image_couverture_url: string | null
   ville: string | null
+  theme: string | null
   cree_par: string
   created_at: string
   domaine_nom: string | null
@@ -936,6 +937,8 @@ export interface AdminAfricantiveDetail {
   etat: string
   image_couverture_url: string | null
   ville: string | null
+  theme: string | null
+  domaine_autre: string | null
   domaine_id: string | null
   pays_id: string | null
   cree_par: string
@@ -1206,14 +1209,14 @@ export interface AdminFactcheckReactions {
   nombre_dislikes: number
 }
 
-// ── Gouvernance : Bad Habits (Mauvaises pratiques) ───────────
+// ── Gouvernance : Goodways (bonnes pratiques) ───────────
 
-export interface AdminBadHabit {
+export interface AdminBonnePratique {
   id: string
   titre: string
   slug: string | null
   categorie_probleme: string
-  gravite: string
+  impact: string | null
   etat: string
   nombre_soutiens: number
   publication_anonyme: boolean
@@ -1223,7 +1226,7 @@ export interface AdminBadHabit {
   created_at: string
 }
 
-export interface AdminBadHabitMedia {
+export interface AdminBonnePratiqueMedia {
   id: string
   media_url: string
   type_mime: string | null
@@ -1231,7 +1234,7 @@ export interface AdminBadHabitMedia {
   created_at: string
 }
 
-export interface AdminBadHabitDetail {
+export interface AdminBonnePratiqueDetail {
   id: string
   titre: string
   slug: string | null
@@ -1239,7 +1242,7 @@ export interface AdminBadHabitDetail {
   details_problematique: string
   categorie_probleme: string
   categorie_probleme_detail: string | null
-  gravite: string
+  impact: string | null
   preuves_temoignages: string | null
   solutions_proposees: string | null
   publication_anonyme: boolean
@@ -1259,11 +1262,11 @@ export interface AdminBadHabitDetail {
   auteur_prenom: string
 }
 
-export interface CreerBadHabitForm {
+export interface CreerBonnePratiqueForm {
   titre: string
   categorie_probleme: string
   categorie_probleme_detail: string
-  gravite: string
+  impact: string
   description_generale: string
   details_problematique: string
   preuves_temoignages: string
@@ -2225,12 +2228,12 @@ export interface DashboardStatsFactchecks {
   }
 }
 
-export interface DashboardStatsBadHabits {
+export interface DashboardStatsGoodhabits {
   total: number
-  par_gravite: {
+  par_impact: {
     faible: number
-    elevee: number
-    critique: number
+    fort: number
+    exemplaire: number
   }
 }
 
@@ -2260,7 +2263,7 @@ export interface DashboardStats {
   livres: DashboardStatsSimple
   radio_tv: DashboardStatsRadioTv
   factchecks: DashboardStatsFactchecks
-  bad_habits: DashboardStatsBadHabits
+  goodhabits: DashboardStatsGoodhabits
   idea_forces: DashboardStatsSimple
   fiches_pays: DashboardStatsFichesPays
   audit: DashboardStatsAudit

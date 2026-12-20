@@ -242,15 +242,6 @@
     }
   },
   "gouvernance": {
-    "categories_probleme": {
-      "corruption": "Kolya mbongo ya bato (corruption)",
-      "service_public_defaillant": "Mosala ya leta ezali malamu te",
-      "infrastructure_degradee": "Bisaleli ya ekolo ebebi",
-      "acces_services_limite": "Kozwa misala ya leta ezali mpasi",
-      "insalubrite": "Bosoto",
-      "probleme_securite": "Bokengi",
-      "autre": "Mosusu"
-    },
     "categories_proposition": {
       "amelioration_gouvernance": "Boyangeli",
       "education_formation": "Boteyi",

@@ -94,7 +94,7 @@ export interface NavItem {
 
 export const navigationItems: NavItem[] = [
   { label: 'Actions', to: '/actions' },
-  { label: 'AfricaCulture', to: '/africa-culture' },
+  { label: 'Afroculture', to: '/africa-culture' },
   {
     label: "Lib. d'Afrique",
     to: '/bibliotheques',
@@ -115,9 +115,9 @@ export const navigationItems: NavItem[] = [
     label: 'Africamood',
     to: '/medias',
     children: [
-      { label: 'Télé', to: '/medias/tele' },
-      { label: 'Radio', to: '/medias/radios' },
-      { label: 'Africantives', to: '/africantives' },
+      { label: 'Africans Télé', to: '/medias/tele' },
+      { label: 'Africans Radio', to: '/medias/radios' },
+      { label: 'Africans International', to: '/africantives' },
     ],
   },
 ]

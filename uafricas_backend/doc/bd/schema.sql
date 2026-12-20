@@ -22,7 +22,7 @@
 --   culture         → Centres culturels, Codi-Moi
 --   afrolang        → Visioconférence WebRTC (apprentissage langues africaines)
 --   media_content   → Radio/Télé, livres, événements, MOOC
---   governance      → Gouvernance citoyenne (FactCheck, BadHabits, IdeaForces)
+--   governance      → Gouvernance citoyenne (FactCheck, Goodhabits, IdeaForces)
 --   country_profile → Fiches pays
 --   retrouve_amis   → Retrouver des amis perdus de vue
 --
@@ -287,6 +287,27 @@
 \ir schemas/66_jeu_cases_conte.sql
 -- AfroZMarket : lancement pays par pays, référents, revendication des fiches publiques.
 \ir schemas/67_marketplace_referents.sql
+-- Rôles de modération par module (Afrolang, publications Afrolang, Afripulse).
+\ir schemas/68_iam_roles_moderation.sql
+-- Niveau d'identification des membres, contrôle des pièces d'identité.
+\ir schemas/69_iam_identification.sql
+-- Lexique collaboratif d'Afrolang, validé mot par mot.
+\ir schemas/70_afrolang_lexique.sql
+
+-- Ordre des langues de l'interface : anglais, français, puis les autres.
+\ir schemas/71_i18n_ordre_langues.sql
+
+-- Fin de Badhabits : seules les bonnes pratiques (Goodhabits) se publient.
+\ir schemas/72_governance_goodhabits.sql
+
+-- Nouveaux noms du menu (AfroZmarket, Goodways, Afroculture…) dans les textes semés.
+\ir schemas/74_i18n_renommages_menu.sql
+
+-- Thèmes communs à Africalive et à Africans International.
+\ir schemas/75_themes_africalive.sql
+
+-- Vidéos courtes d'Africalive, seules ou rattachées à une initiative.
+\ir schemas/76_africalive_videos.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

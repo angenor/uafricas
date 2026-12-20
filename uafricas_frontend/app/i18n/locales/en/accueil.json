@@ -1,22 +1,5 @@
 {
   "applis": {
-    "items": {
-      "codimoi": "Cultural exchanges",
-      "afrolang": "African languages",
-      "africalive": "Live events",
-      "africa_culture": "Afro culture",
-      "afromarket": "African market",
-      "afripulse": "Opportunities",
-      "sabbafrica": "Sabbatical exchanges",
-      "librafrica": "Digital library",
-      "mindshiftlab": "Learning & knowledge",
-      "novagouv": "Governance",
-      "africamood": "African media",
-      "africantives": "African innovations",
-      "africonnect": "Find your loved ones",
-      "rootstree": "Family tree",
-      "diapertise": "Expert network"
-    },
     "surtitre": "Digital ecosystem",
     "titre": "Our apps",
     "intro": "Explore our ecosystem of apps to connect, develop and showcase Africa."
@@ -175,5 +158,9 @@
     "tous_territoires": "All territories",
     "membres": "Members to discover",
     "expertise_validee": "Validated expertise"
+  },
+  "a_propos": {
+    "titre": "About AfricanS",
+    "partenaires_vide": "Does your organisation support Africa and its diaspora? Propose a partnership: the team will reply."
   }
 }

@@ -22,7 +22,7 @@
     },
     "q6": {
       "question": "Báwo ni mo ṣe lè ṣe ìdásí sí ìṣàkóso ?",
-      "reponse": "Apá « Ìṣàkóso » ń jẹ́ kí ẹ kópa nípasẹ̀ àwọn irinṣẹ́ mélòó kan : FactCheck láti ṣàyẹ̀wò òtítọ́ ìròyìn, IdeaForces láti dábàá èrò tó wúlò, àti BadGoodhabits láti tọ́ka sí àwọn ìwà burúkú tí a gbọ́dọ̀ gbógun tì. Gbogbo ìdásí ni a máa ń ṣàyẹ̀wò kí ó tó jáde."
+      "reponse": "Apá « Ìṣàkóso » ń jẹ́ kí ẹ kópa nípasẹ̀ àwọn irinṣẹ́ mélòó kan : FactCheck láti ṣàyẹ̀wò òtítọ́ ìròyìn, IdeaForces láti dábàá èrò tó wúlò, àti Goodways láti ṣàfihàn àwọn ìṣe rere. Gbogbo ìdásí ni a máa ń ṣàyẹ̀wò kí ó tó jáde."
     },
     "q7": {
       "question": "Ṣé pẹpẹ yìí jẹ́ ọ̀fẹ́ ?",
@@ -83,12 +83,17 @@
     "message_placeholder": "Ẹ ṣàlàyé ìbéèrè yín...",
     "envoyer": "Fi ìfiránṣẹ́ ránṣẹ́",
     "coordonnees": "Àwọn ìsọfúnni ìkànsí wa",
-    "telephone": "Fóònù",
-    "suivez_nous": "Ẹ tẹ̀lé wa",
     "questions_frequentes": "Àwọn ìbéèrè tí a máa ń béèrè",
     "consulter_faq": "Ẹ wo FAQ wa láti rí ìdáhùn kíákíá.",
     "voir_faq": "Wo FAQ",
     "titre_page": "Ìkànsí - AfricanS",
-    "meta_description": "Ẹ kàn sí ẹgbẹ́ AfricanS fún ìbéèrè kankan tàbí àbá àjọṣiṣẹ́pọ̀."
+    "meta_description": "Ẹ kàn sí ẹgbẹ́ AfricanS fún ìbéèrè kankan tàbí àbá àjọṣiṣẹ́pọ̀.",
+    "envoi_en_cours": "Ó ń fi ránṣẹ́…",
+    "succes_titre": "A ti fi ìránṣẹ́ náà ránṣẹ́",
+    "succes_texte": "Ẹgbẹ́ wa yóò dá yín lóhùn sí {email}.",
+    "nouveau_message": "Kọ ìránṣẹ́ mìíràn",
+    "erreur_champs": "Ẹ yẹ àwọn àyè náà wò: àdírẹ́sì ímeèlì gbọ́dọ̀ tọ́, ìránṣẹ́ náà sì gbọ́dọ̀ ní ó kéré tán lẹ́tà 10.",
+    "erreur_limite": "Ìránṣẹ́ tó pọ̀ jù ti jáde láti ìsopọ̀ yìí. Ẹ tún gbìyànjú lẹ́yìn wákàtí kan.",
+    "erreur_envoi": "Ìránṣẹ́ náà kò lọ. Ẹ tún gbìyànjú, tàbí ẹ kọ̀wé sí wa ní {email}."
   }
 }

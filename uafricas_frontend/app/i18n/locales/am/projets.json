@@ -242,15 +242,6 @@
     }
   },
   "gouvernance": {
-    "categories_probleme": {
-      "corruption": "ሙስና",
-      "service_public_defaillant": "ደካማ የሕዝብ አገልግሎት",
-      "infrastructure_degradee": "የተበላሸ መሠረተ ልማት",
-      "acces_services_limite": "ውስን የአገልግሎት ተደራሽነት",
-      "insalubrite": "የንጽሕና ጉድለት",
-      "probleme_securite": "ደህንነት",
-      "autre": "ሌላ"
-    },
     "categories_proposition": {
       "amelioration_gouvernance": "አስተዳደር",
       "education_formation": "ትምህርት",

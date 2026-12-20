@@ -33,8 +33,9 @@
       <ol v-else class="flex flex-col gap-2">
         <li v-for="j in fiche.meilleurs" :key="j.utilisateur_id" class="flex items-center gap-2 text-[14px]/[1.4]">
           <span class="w-5 text-center font-bold text-af-atone">{{ j.rang }}</span>
-          <NuxtLink :to="`/profil/${j.utilisateur_id}`" class="min-w-0 flex-1 truncate text-af-encre hover:text-af-chocolat">
-            {{ j.prenom }} {{ j.nom }}
+          <NuxtLink :to="`/profil/${j.utilisateur_id}`" class="flex min-w-0 flex-1 items-center gap-1.5 text-af-encre hover:text-af-chocolat">
+            <span class="truncate">{{ j.prenom }} {{ j.nom }}</span>
+            <AfricansPointIdentification :membre="j.utilisateur_id" />
           </NuxtLink>
           <span class="font-bold tabular-nums text-af-encre">{{ formaterNombre(j.score) }}</span>
         </li>

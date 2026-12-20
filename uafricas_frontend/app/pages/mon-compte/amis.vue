@@ -246,8 +246,9 @@ onMounted(charger)
                   </div>
                 </NuxtLink>
                 <div class="flex-1 min-w-0">
-                  <NuxtLink :to="`/profil/${a.utilisateur.id}`" class="font-semibold text-af-encre hover:text-af-chocolat transition truncate block">
-                    {{ a.utilisateur.prenom }} {{ a.utilisateur.nom }}
+                  <NuxtLink :to="`/profil/${a.utilisateur.id}`" class="flex items-center gap-1.5 font-semibold text-af-encre transition hover:text-af-chocolat">
+                    <span class="truncate">{{ a.utilisateur.prenom }} {{ a.utilisateur.nom }}</span>
+                    <AfricansPointIdentification :membre="a.utilisateur.id" />
                   </NuxtLink>
                   <p v-if="a.utilisateur.fonction" class="text-xs text-af-atone truncate">{{ a.utilisateur.fonction }}</p>
                   <p class="text-xs text-af-atone-2 mt-0.5">{{ t('social.amis.amis_depuis', { date: dateFormatee(a.ami_depuis) }) }}</p>
@@ -299,8 +300,9 @@ onMounted(charger)
                   </div>
                 </NuxtLink>
                 <div class="flex-1 min-w-0">
-                  <NuxtLink :to="`/profil/${d.demandeur.id}`" class="font-semibold text-af-encre hover:text-af-chocolat transition truncate block">
-                    {{ d.demandeur.prenom }} {{ d.demandeur.nom }}
+                  <NuxtLink :to="`/profil/${d.demandeur.id}`" class="flex items-center gap-1.5 font-semibold text-af-encre transition hover:text-af-chocolat">
+                    <span class="truncate">{{ d.demandeur.prenom }} {{ d.demandeur.nom }}</span>
+                    <AfricansPointIdentification :membre="d.demandeur.id" />
                   </NuxtLink>
                   <p v-if="d.demandeur.fonction" class="text-xs text-af-atone truncate">{{ d.demandeur.fonction }}</p>
                   <p class="text-xs text-af-atone-2 mt-0.5">{{ dateFormatee(d.created_at) }}</p>
@@ -352,8 +354,9 @@ onMounted(charger)
                   </div>
                 </NuxtLink>
                 <div class="flex-1 min-w-0">
-                  <NuxtLink :to="`/profil/${d.destinataire.id}`" class="font-semibold text-af-encre hover:text-af-chocolat transition truncate block">
-                    {{ d.destinataire.prenom }} {{ d.destinataire.nom }}
+                  <NuxtLink :to="`/profil/${d.destinataire.id}`" class="flex items-center gap-1.5 font-semibold text-af-encre transition hover:text-af-chocolat">
+                    <span class="truncate">{{ d.destinataire.prenom }} {{ d.destinataire.nom }}</span>
+                    <AfricansPointIdentification :membre="d.destinataire.id" />
                   </NuxtLink>
                   <p v-if="d.destinataire.fonction" class="text-xs text-af-atone truncate">{{ d.destinataire.fonction }}</p>
                   <p class="text-xs text-af-atone-2 mt-0.5">{{ t('social.amis.envoyee_le', { date: dateFormatee(d.created_at) }) }}</p>

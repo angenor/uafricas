@@ -13,6 +13,7 @@
             {{ auteur.nom }}
           </NuxtLink>
           <span v-else>{{ auteur.nom }}</span>
+          <AfricansPointIdentification :membre="auteur.id" />
           <!-- Ce que l'auteur a FAIT, quand la publication relaie autre chose
                qu'elle-même : « … a partagé une vidéo ». En graisse normale, le
                nom reste le point d'accroche de la ligne. -->
@@ -86,6 +87,8 @@ export interface AuteurPublication {
   lieu?: string
   verifie?: boolean
   vers?: string
+  /** Compte de l'auteur : affiche son niveau d'identification. */
+  id?: string
 }
 
 withDefaults(defineProps<{

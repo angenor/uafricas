@@ -18,7 +18,7 @@ pub async fn lister_salles_privees(
     pool: web::Data<PgPool>,
     query: web::Query<AdminSallePriveeQueryParams>,
 ) -> Result<HttpResponse, ApiErreur> {
-    verifier_permission!(admin, "afrolang", "voir");
+    verifier_permission!(admin, "afrolang", "modifier");
 
     let pagination = PaginationParams {
         page: query.page,
@@ -109,7 +109,7 @@ pub async fn obtenir_salle_privee(
     pool: web::Data<PgPool>,
     path: web::Path<Uuid>,
 ) -> Result<HttpResponse, ApiErreur> {
-    verifier_permission!(admin, "afrolang", "voir");
+    verifier_permission!(admin, "afrolang", "modifier");
 
     let id = path.into_inner();
 

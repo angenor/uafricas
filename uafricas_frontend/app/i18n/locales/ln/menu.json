@@ -1,0 +1,166 @@
+{
+  "nav": {
+    "agir": "Kosala",
+    "jouer": "Kosakana",
+    "reseauter": "Kosangana",
+    "telecharger": "Kokitisa application",
+    "bientot": "Noki",
+    "deplier_agir": "Komonisa biteni",
+    "replier_agir": "Kozipa biteni",
+    "ranger": "Kokanga menu",
+    "ranger_aria": "Kokanga molongo ya menu",
+    "rouvrir_aria": "Kofungola lisusu molongo ya menu",
+    "fermer_panneau": "Kokanga",
+    "autres_applications": "Ba-application mosusu : {categorie}"
+  },
+  "explorer": {
+    "titre": "Kotala",
+    "tout_fermer": "Kokanga nyonso",
+    "fermer": "Kolongola {application} na Kotala"
+  },
+  "panneau": {
+    "voir_tout": "Tala nyonso : {categorie}"
+  },
+  "categories": {
+    "heritage": {
+      "label": "Libula ya bomoi",
+      "titre": "Libula ya bomoi",
+      "description": "Nkota, bokundoli, mabota mpe libula ya bonkoko ya Afrika"
+    },
+    "opportunites": {
+      "label": "Mabaku",
+      "titre": "Mabaku",
+      "description": "Botamboli, zando, mosala ya bolingi mpe mayele mpo na kontina"
+    },
+    "gouvernance": {
+      "label": "Boyangeli",
+      "titre": "Boyangeli",
+      "description": "Nsango ya solo, makanisi ya bana mboka mpe mimeseno malamu"
+    },
+    "savoirs": {
+      "label": "Boyebi",
+      "titre": "Boyebi",
+      "description": "Makita, babibliotɛki mpe iniversite"
+    },
+    "initiatives": {
+      "label": "Mabongisi afro",
+      "titre": "Mabongisi ya Afrika mpe ya bana ya Afrika na mikili mosusu",
+      "description": "Makambo ya sika, bosali mombongo mpe misala ya minene"
+    },
+    "medias": {
+      "label": "Media",
+      "titre": "Media",
+      "description": "Bavideo, televizio mpe radio"
+    }
+  },
+  "apps": {
+    "afrolang": {
+      "label": "Afrolang",
+      "description": "Kobatela nkota ya mboka"
+    },
+    "codimoi": {
+      "label": "Codimoi",
+      "description": "Kokoma mpe kobatela bokundoli mpe mitindo malamu"
+    },
+    "rootstree": {
+      "label": "Rootstree",
+      "description": "Kosala banzete ya libota na libateli"
+    },
+    "africonnect": {
+      "label": "Africonnect",
+      "description": "Kokutana lisusu ya bato"
+    },
+    "afroculture": {
+      "label": "Afroculture",
+      "description": "Kotombola libula ya bonkoko ya Afrika oyo eleki bandelo"
+    },
+    "afripulse": {
+      "label": "Afripulse",
+      "description": "Bokoli ya botamboli"
+    },
+    "afrozmarket": {
+      "label": "AfroZmarket",
+      "description": "Zando ya internet mpo na kotombola noki ZLECAF"
+    },
+    "sabbafrica": {
+      "label": "Sabbafrica",
+      "description": "Mosala ya bolingi na ntango ya sabatiki"
+    },
+    "diapertise": {
+      "label": "Diapertise",
+      "description": "Lisanga ya bayebi ya diaspora mpe ya bana ya Afrika"
+    },
+    "factcheck": {
+      "label": "Factcheck",
+      "description": "Etumba na nsango ya lokuta na ntina na Afrika"
+    },
+    "ideaforces": {
+      "label": "Ideaforces",
+      "description": "Makanisi ya bana mboka mpo na bokoli"
+    },
+    "goodways": {
+      "label": "Goodways",
+      "description": "Kolendisa mimeseno malamu na bisika nyonso ya mosala"
+    },
+    "africalive": {
+      "label": "Africalive",
+      "description": "Makita na direct mpo na bosangani mpe bosali mombongo na Afrika"
+    },
+    "humantech": {
+      "label": "Humantech",
+      "description": "Babibliotɛki ya bomoi na makambo ya ntina mpo na bosangani ya Afrika"
+    },
+    "librafrica": {
+      "label": "Librafrica",
+      "description": "Babuku ya pete na kozwa mpo na bolukiluki mpe bokoli"
+    },
+    "muniversa": {
+      "label": "Muniversa",
+      "description": "Iniversite oyo etali bamposa ya bokoli ya lombangu mpe ya sika"
+    },
+    "africans_international": {
+      "label": "Africans International",
+      "description": "Makambo ya sika mpe bosali mombongo"
+    },
+    "dix_projets": {
+      "label": "Misala 10 ya Africans World",
+      "description": "Misala 10 ya minene oyo Africans World esungaka"
+    },
+    "vidafrica": {
+      "label": "Vidafrica",
+      "description": "Bavideo mpe miziki ya mboka na makomi na nse na nkota ya mokili mobimba"
+    },
+    "tele": {
+      "label": "Africans Televizio",
+      "description": "Bililingi mpo na bosangani ya Afrika mpe bokoli"
+    },
+    "radio": {
+      "label": "Africans Radio",
+      "description": "Mingongo mpo na bosangani ya Afrika mpe bokoli"
+    }
+  },
+  "agir": {
+    "titre": "Kosala",
+    "slogan": "Afrika, Ekolo moko mpo na bokoli ya seko",
+    "meta_description": "Ba-application ntuku mibale na moko ya AfricanS, na biteni motoba.",
+    "voir_tout": "Tala nyonso"
+  },
+  "categorie": {
+    "applications": "Ba-application",
+    "voir_aussi": "Tala mpe"
+  },
+  "projets": {
+    "servi_par": "Ba-application oyo ezali kosunga",
+    "a_definir": "Application oyo ekoya",
+    "p1": "Botamboli ya bonsomi mpe ZLECAF",
+    "p2": "Esika ya kolandela bosangani",
+    "p3": "Zando ya internet ZLECAF",
+    "p4": "Lisungi ya bato ya diaspora",
+    "p5": "Etumba na nsango ya lokuta",
+    "p6": "Bokundoli ya mabota",
+    "p7": "Libula ya liboso ya kolonialisme mpe ya lelo",
+    "p8": "Esika monene ya botamboli ya Afrika",
+    "p9": "Mitindo mpe mimeseno malamu",
+    "p10": "Nkota ya mboka ya Afrika"
+  }
+}

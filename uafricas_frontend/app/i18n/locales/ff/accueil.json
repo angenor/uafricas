@@ -1,22 +1,5 @@
 {
   "applis": {
-    "items": {
-      "codimoi": "Lollinondiral pinal",
-      "afrolang": "Ɗemɗe Afirik",
-      "africalive": "Kewuuji jonta",
-      "africa_culture": "Pinal afro",
-      "afromarket": "Luumo Afirik",
-      "afripulse": "Fotde",
-      "sabbafrica": "Lollinondiral fooftere",
-      "librafrica": "Suudu defte niimerik",
-      "mindshiftlab": "Ekkitinol e ganndal",
-      "novagouv": "Laamu",
-      "africamood": "Kabaruuji Afirik",
-      "africantives": "Kesgal Afirik",
-      "africonnect": "Yiytu banndiraaɓe mon",
-      "rootstree": "Leggal asli",
-      "diapertise": "Renndo annduɓe"
-    },
     "surtitre": "Renndo niimerik",
     "titre": "Jaaɓnirgal amen",
     "intro": "Yiylo renndo jaaɓnirgal amen ngam jokkondirde, ɓamtude e teddinde Afirik."
@@ -175,5 +158,9 @@
     "tous_territoires": "Leyɗe fof",
     "membres": "Terɓe ɓe anndude",
     "expertise_validee": "Ganndal jaɓaangal"
+  },
+  "a_propos": {
+    "titre": "Baɗte AfricanS",
+    "partenaires_vide": "Goomu mon ana walla Afirik e ɓiɓɓe mum wonɓe caggal leydi? Ɗaɓɓee kawtal gollal: goomu amen jaabotoo on."
   }
 }

@@ -27,31 +27,31 @@ useHead({
 const { getStats, getContributions } = useGouvernance()
 
 const chargement = ref(true)
-const stats = ref({ total: 0, factcheck: 0, badhabits: 0, ideaforces: 0, totalLikes: 0 })
+const stats = ref({ total: 0, factcheck: 0, goodhabits: 0, ideaforces: 0, totalLikes: 0 })
 const dernieresContributions = ref<ContributionCitoyenne[]>([])
 
 /** Les trois espaces citoyens. Le compteur est celui du même espace. `description` porte une CLÉ de traduction. */
 const ESPACES = [
   {
     titre: 'Factcheck',
-    description: 'universite.gouvernance.index.espaces.factcheck',
+    description: 'menu.apps.factcheck.description',
     icone: 'fa-solid fa-scale-balanced',
     vers: '/universite/gouvernance/factcheck',
     cle: 'factcheck' as const,
   },
   {
     titre: 'Ideaforces',
-    description: 'universite.gouvernance.index.espaces.ideaforces',
+    description: 'menu.apps.ideaforces.description',
     icone: 'fa-solid fa-lightbulb',
     vers: '/universite/gouvernance/ideaforces',
     cle: 'ideaforces' as const,
   },
   {
-    titre: 'BadGoodhabits',
-    description: 'universite.gouvernance.index.espaces.badhabits',
-    icone: 'fa-solid fa-triangle-exclamation',
-    vers: '/universite/gouvernance/bad-good-habits',
-    cle: 'badhabits' as const,
+    titre: 'Goodways',
+    description: 'menu.apps.goodways.description',
+    icone: 'fa-solid fa-thumbs-up',
+    vers: '/universite/gouvernance/goodways',
+    cle: 'goodhabits' as const,
   }]
 
 onMounted(async () => {
@@ -75,7 +75,7 @@ onMounted(async () => {
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="Novagouv"
+        :titre="t('menu.categories.gouvernance.titre')"
         :sous-titre="t('universite.gouvernance.index.sous_titre')"
         image="/images/bonne_gouvernance.png"
       />
@@ -83,7 +83,7 @@ onMounted(async () => {
 
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'Novagouv' }]"
+        :segments="[{ libelle: t('menu.nav.agir'), vers: '/agir' }, { libelle: 'Novagouv' }]"
       />
     </template>
 

@@ -156,5 +156,29 @@
     "intro": "You have been recommended to guide some Afrolang rooms. Accept or decline each proposal.",
     "vide": "No recommendations to show.",
     "filtres": { "acceptees": "Accepted", "refusees": "Declined", "retirees": "Withdrawn" }
+  },
+  "identification": {
+    "titre": "Identification level",
+    "intro": "A coloured dot next to your name tells other members how your account is identified. Your number and your document are never shown.",
+    "votre_niveau": "Your level",
+    "validee": "Your identity is verified and your document has been deleted. Changing your name or date of birth removes the verification.",
+    "en_attente": "Document sent on {date}, waiting to be checked by the team.",
+    "retirer": "Withdraw my document",
+    "telephone_dabord": "Add your phone number first.",
+    "renseigner_numero": "Add my number",
+    "ferme": "Identity documents cannot be sent yet.",
+    "refusee": "Document refused.",
+    "caduque": "Your name or date of birth has changed: please send a document again.",
+    "type": "Document",
+    "carte_identite": "Identity card",
+    "passeport": "Passport",
+    "page_photo": "Photo page",
+    "recto": "Front",
+    "verso": "Back",
+    "confidentialite": "Your document is encrypted, read only by the checking team, then deleted as soon as they decide. JPEG, PNG, WebP or PDF, 10 MB at most.",
+    "trop_lourd": "File too large: 10 MB at most.",
+    "envoyer": "Send my document",
+    "envoi": "Sending…",
+    "echec": "Sending failed. Please try again."
   }
 }

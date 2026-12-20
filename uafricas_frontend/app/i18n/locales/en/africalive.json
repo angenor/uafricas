@@ -1,0 +1,52 @@
+{
+  "volets": {
+    "aria": "Africalive sections",
+    "evenements": "Events",
+    "videos": "Videos",
+    "themes": "Themes and ideas"
+  },
+  "videos": {
+    "publier": "Publish a video",
+    "sous_titre": "Practical solutions, filmed by the people who use them",
+    "nombre": "no videos | {n} video | {n} videos",
+    "rechercher": "Search for a video",
+    "vide": "No videos yet.",
+    "vide_filtre": "No video matches these criteria.",
+    "toutes": "All videos",
+    "miennes": "My videos",
+    "miennes_vide": "You have not sent any videos yet.",
+    "introuvable": "This video does not exist or is no longer online.",
+    "voir_initiative": "See the initiative",
+    "supprimer": "Delete “{titre}”? The video will also disappear from Africalive."
+  },
+  "etats": {
+    "en_cours": "Being prepared",
+    "en_attente": "Awaiting approval",
+    "publie": "Published",
+    "refuse": "Declined"
+  },
+  "formulaire": {
+    "sous_titre": "One to five minutes. The team watches it before it is published.",
+    "titre": "Video title",
+    "fichier": "From my device",
+    "youtube": "YouTube link",
+    "choisir": "Choose a video",
+    "changer": "Change video",
+    "formats": "MP4, MOV or WebM, up to 5 minutes and 300 MB",
+    "envoyer": "Send the video",
+    "envoi": "Sending: {n}%",
+    "ne_pas_fermer": "Keep this page open while it is being sent.",
+    "succes": "Video sent. You will be notified once the team has watched it."
+  },
+  "erreurs": {
+    "poids": "This video is over 300 MB. Shorten it or film in 720p.",
+    "duree": "This video is longer than 5 minutes.",
+    "video": "Add a video or a YouTube link.",
+    "theme": "Choose a theme and, for “Other”, specify it.",
+    "envoi": "Sending failed. Check your connection and try again."
+  },
+  "initiative": {
+    "succes": "Initiative published. Its video will appear once the team has watched it.",
+    "echec": "Initiative published, but its video was not sent: {erreur} You can publish it from Africalive."
+  }
+}

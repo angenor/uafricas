@@ -35,23 +35,20 @@
         </div>
 
         <div
-          v-if="contribution.type === 'badhabits' && contribution.problematique"
-          class="rounded border-s-4 border-af-live bg-af-live/[0.06] px-3 py-2"
+          v-if="contribution.type === 'goodhabits' && contribution.bonnePratique"
+          class="rounded border-s-4 border-af-vert bg-af-vert/[0.06] px-3 py-2"
         >
-          <p class="flex items-center gap-2 text-[12px]/[1.4] font-bold text-af-live">
-            <font-awesome-icon icon="fa-solid fa-tag" />
-            {{ contribution.problematique.categorieCle ? t(contribution.problematique.categorieCle) : contribution.problematique.categorie }}
+          <p class="flex items-center gap-2 text-[12px]/[1.4] font-bold text-af-vert">
+            <font-awesome-icon icon="fa-solid fa-thumbs-up" />
+            {{ contribution.bonnePratique.categorieCle ? t(contribution.bonnePratique.categorieCle) : contribution.bonnePratique.categorie }}
           </p>
-          <p v-if="contribution.problematique.urgence" class="mt-1 text-[14px]/[1.4] text-af-corps">
-            {{ $t('publications.contribution.urgence', { valeur: contribution.problematique.urgence }) }}
+          <p v-if="contribution.bonnePratique.impact" class="mt-1 text-[14px]/[1.4] text-af-corps">
+            {{ t('universite.gouvernance.goodhabits.impact_niveau', { niveau: t(`universite.gouvernance.niveaux.impact.${contribution.bonnePratique.impact}`) }) }}
           </p>
         </div>
 
         <div class="flex flex-wrap gap-2">
           <AfricansEtiquette v-if="contribution.verified" ton="vert">{{ $t('commun.etats.verifie') }}</AfricansEtiquette>
-          <AfricansEtiquette v-if="contribution.problematique?.gravite">
-            {{ $t('publications.contribution.gravite', { valeur: contribution.problematique.gravite }) }}
-          </AfricansEtiquette>
         </div>
       </div>
     </template>
@@ -86,7 +83,7 @@
 import type { ContributionCitoyenne } from '~/types/gouvernance'
 
 /**
- * Contribution citoyenne (FactCheck, IdeaForces, BadGoodhabits) dans le fil.
+ * Contribution citoyenne (FactCheck, IdeaForces, Goodways) dans le fil.
  * Elle n'a pas de page de détail propre : le lien renvoie vers le module, et
  * les compteurs sont affichés sans être actionnables.
  */
@@ -97,12 +94,13 @@ const { formaterDate, formaterNombreCompact } = useFormatLocale()
 const STYLES: Record<string, { label: string, vers: string }> = {
   factcheck: { label: 'FactCheck', vers: '/universite/gouvernance/factcheck' },
   ideaforces: { label: 'IdeaForces', vers: '/universite/gouvernance/ideaforces' },
-  badhabits: { label: 'BadGoodhabits', vers: '/universite/gouvernance/bad-good-habits' },
+  goodhabits: { label: 'Goodways', vers: '/universite/gouvernance/goodways' },
 }
 
 const auteur = computed(() => ({
   nom: `${props.contribution.auteur.prenom} ${props.contribution.auteur.nom}`.trim() || t('publications.anonyme'),
   lieu: props.contribution.localisation?.pays || undefined,
+  id: props.contribution.auteur.id,
 }))
 
 const quand = computed(() => {

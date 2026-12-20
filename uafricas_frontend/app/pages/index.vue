@@ -34,10 +34,9 @@ import { usePartenariat, type PubliciteFil } from '~/composables/usePartenariat'
  * auteur, légende, aperçu de l'objet relayé. Elles passent sur une carte
  * unique, le type étant dit par le badge.
  *
- * Aucun cadre Figma ne décrit cet écran : la maquette dessine le « Fil
- * d'actualité » de sa barre latérale, mais son cadre « Accueil » est celui du
- * SITE PUBLIC : désormais servi à `/decouvrir`. Le bandeau reprend l'image de
- * ce cadre à titre provisoire.
+ * Sous le fil vient « À propos d'AfricanS » (`AccueilAPropos`, `/#a-propos`),
+ * résumé de la page `/decouvrir`. Le fil n'affiche donc que ses
+ * vingt premiers éléments, puis « Voir plus » : entier, il enterrait la section.
  *
  * C'est la RACINE du site : la plateforme démarre sur le fil. `/publications`
  * reste servie et redirige ici : l'adresse a circulé en partages et en signets,
@@ -54,9 +53,10 @@ const { formaterDate } = useFormatLocale()
 
 useHead({
   title: () => t('accueil.fil.titre_page'),
+  meta: [{ name: 'description', content: () => t('accueil.decouvrir.meta_description') }],
 })
 
-type FiltreValue = 'tous' | 'codimoi' | 'factcheck' | 'ideaforces' | 'badhabits' | 'territoire_partage' | 'element_partage' | 'profil_partage' | 'video_partage' | 'media_partage' | 'afrolang_direct' | 'avis_recherche' | 'annonce' | 'sabbatique' | 'expert' | 'activites'
+type FiltreValue = 'tous' | 'codimoi' | 'factcheck' | 'ideaforces' | 'goodhabits' | 'territoire_partage' | 'element_partage' | 'profil_partage' | 'video_partage' | 'media_partage' | 'afrolang_direct' | 'avis_recherche' | 'annonce' | 'sabbatique' | 'expert' | 'activites'
 
 interface BasePublication {
   key: string
@@ -72,7 +72,7 @@ interface PublicationCodimoi extends BasePublication {
 interface PublicationGouvernance extends BasePublication {
   source: 'gouvernance'
   data: ContributionCitoyenne
-  typeFiltre: 'factcheck' | 'ideaforces' | 'badhabits'
+  typeFiltre: 'factcheck' | 'ideaforces' | 'goodhabits'
 }
 
 interface PublicationTerritoirePartage extends BasePublication {
@@ -96,7 +96,7 @@ interface PublicationProfilPartage extends BasePublication {
 interface PublicationContributionPartage extends BasePublication {
   source: 'contribution_partage'
   data: PartageContributionAPI
-  typeFiltre: 'factcheck' | 'ideaforces' | 'badhabits'
+  typeFiltre: 'factcheck' | 'ideaforces' | 'goodhabits'
 }
 
 interface PublicationVideoPartage extends BasePublication {
@@ -173,14 +173,14 @@ const FILTRES: { value: FiltreValue, label: string, icone: string }[] = [
   { value: 'codimoi', label: 'Codimoi', icone: 'fa-solid fa-quote-left' },
   { value: 'factcheck', label: 'FactCheck', icone: 'fa-solid fa-magnifying-glass' },
   { value: 'ideaforces', label: 'IdeaForces', icone: 'fa-solid fa-lightbulb' },
-  { value: 'badhabits', label: 'BadGoodhabits', icone: 'fa-solid fa-triangle-exclamation' },
+  { value: 'goodhabits', label: 'Goodways', icone: 'fa-solid fa-thumbs-up' },
   { value: 'territoire_partage', label: 'accueil.fil.filtres.territoires', icone: 'fa-solid fa-earth-africa' },
   { value: 'element_partage', label: 'accueil.fil.filtres.decouvertes', icone: 'fa-solid fa-share-nodes' },
   { value: 'profil_partage', label: 'accueil.fil.filtres.profils', icone: 'fa-solid fa-user' },
   { value: 'video_partage', label: 'accueil.fil.filtres.videos', icone: 'fa-solid fa-video' },
   { value: 'media_partage', label: 'accueil.fil.filtres.medias', icone: 'fa-solid fa-tv' },
   { value: 'avis_recherche', label: 'accueil.fil.filtres.avis', icone: 'fa-solid fa-users' },
-  { value: 'annonce', label: 'AfroZMarket', icone: 'fa-solid fa-store' },
+  { value: 'annonce', label: 'AfroZmarket', icone: 'fa-solid fa-store' },
   { value: 'sabbatique', label: 'Sabbafrica', icone: 'fa-solid fa-plane' },
   { value: 'expert', label: 'Diapertise', icone: 'fa-solid fa-user-tie' },
   { value: 'afrolang_direct', label: 'commun.etats.en_direct', icone: 'fa-solid fa-video' },
@@ -201,7 +201,8 @@ const activeFilter = ref<FiltreValue>('tous')
 const recherche = ref('')
 const paysSelectionne = ref('')
 const publications = ref<Publication[]>([])
-const loading = ref(false)
+// Vrai dès le départ : sinon le rendu serveur annonce un fil vide avant de charger.
+const loading = ref(true)
 const erreurChargement = ref<string | null>(null)
 
 // APIs
@@ -315,7 +316,7 @@ const compteurs = computed<Record<FiltreValue, number>>(() => {
     codimoi: 0,
     factcheck: 0,
     ideaforces: 0,
-    badhabits: 0,
+    goodhabits: 0,
     territoire_partage: 0,
     element_partage: 0,
     profil_partage: 0,
@@ -452,6 +453,27 @@ const filAffiche = computed(() => {
   const fil = intercalerCartesJeu(publicationsAffichees.value, avecJeu ? cartesJeu.value : [])
   return intercalerContenus(intercalerPublicites(fil, avecJeu ? publicites.value : []), avecJeu ? contenusFil.value : [])
 })
+
+/** Le fil s'affiche par tranches ; tout changement de vue repart de la première. */
+const TRANCHE_FIL = 20
+const limiteFil = ref(TRANCHE_FIL)
+watch([activeFilter, recherche, paysSelectionne, ongletActif], () => { limiteFil.value = TRANCHE_FIL })
+
+/**
+ * Retour de connexion sur une carte de jeu (`#carte-jeu-…`) : la limite va au
+ * moins jusqu'à elle. Calculé, car cartes et annonces arrivent après le fil et
+ * décalent son rang.
+ */
+const rangCarteAncree = computed(() => {
+  if (!route.hash.startsWith('#carte-jeu-')) return -1
+  const id = route.hash.slice('#carte-jeu-'.length)
+  return filAffiche.value.findIndex(e => e.genre === 'jeu' && e.valeur.id === id)
+})
+
+const filVisible = computed(() =>
+  filAffiche.value.slice(0, Math.max(limiteFil.value, rangCarteAncree.value + 1)))
+
+const voirPlus = () => { limiteFil.value = filVisible.value.length + TRANCHE_FIL }
 
 /**
  * Mots-dièse du rail, comptés sur le fil CHARGÉ, huit sources interrogées à
@@ -760,7 +782,7 @@ const chargerTout = async () => {
     }
   }
   else if (resAnnonces.status === 'rejected') {
-    console.error('Erreur chargement AfroZMarket:', resAnnonces.reason)
+    console.error('Erreur chargement AfroZmarket:', resAnnonces.reason)
   }
 
   if (resSabbatiques.status === 'fulfilled' && resSabbatiques.value?.programmes) {
@@ -963,7 +985,7 @@ const METAS_MEDIA: Record<string, { cle: string, icone: string }> = {
 const LABELS_CONTRIBUTION: Record<string, { label: string, path: string }> = {
   factcheck: { label: 'FactCheck', path: '/universite/gouvernance/factcheck' },
   ideaforces: { label: 'IdeaForces', path: '/universite/gouvernance/ideaforces' },
-  badhabits: { label: 'BadGoodhabits', path: '/universite/gouvernance/bad-good-habits' },
+  goodhabits: { label: 'Goodways', path: '/universite/gouvernance/goodways' },
 }
 
 /**
@@ -972,7 +994,7 @@ const LABELS_CONTRIBUTION: Record<string, { label: string, path: string }> = {
  * gouvernance) : elles ont leur propre carte.
  */
 function partageEn(pub: Publication) {
-  const auteurBase = { nom: nomAuteur(pub), photo: resoudreUrl((pub.data as any).auteur?.photo_url) }
+  const auteurBase = { nom: nomAuteur(pub), photo: resoudreUrl((pub.data as any).auteur?.photo_url), id: (pub.data as any).auteur?.id as string | undefined }
   const quand = formatDate(pub.date)
 
   if (pub.source === 'territoire_partage') {
@@ -1087,9 +1109,24 @@ function partageEn(pub: Publication) {
   return null
 }
 
+// Ancre `/#a-propos` : la section est sous un fil qui se charge après coup.
+const ancreAPropos = useAncreTardive('a-propos')
+const ANCRE_A_PROPOS = '#a-propos'
+const DELAI_ANCRE = 5000
+
+// Lien interne suivi alors que la page est déjà ouverte.
+watch(() => route.hash, (hash) => {
+  if (hash !== ANCRE_A_PROPOS) return ancreAPropos.relacher()
+  ancreAPropos.caler()
+  if (!loading.value) ancreAPropos.relacherDans(DELAI_ANCRE)
+})
+
 onMounted(async () => {
+  if (route.hash === ANCRE_A_PROPOS) ancreAPropos.caler()
+
   await initAuth()
   await chargerTout()
+  ancreAPropos.relacherDans(DELAI_ANCRE)
 
   // Retour de connexion sur une carte de jeu (`#carte-jeu-…`, research R11) :
   // les cartes arrivent après le fil, on attend leur rendu pour défiler.
@@ -1177,7 +1214,7 @@ onMounted(async () => {
       </div>
 
       <div v-else-if="filAffiche.length" class="flex flex-col gap-6">
-        <template v-for="element in filAffiche" :key="element.genre === 'jeu' ? `jeu-${element.valeur.id}` : element.genre === 'publicite' ? `pub-${element.valeur.id}` : element.genre === 'contenu' ? `contenu-${element.valeur.id}` : element.valeur.key">
+        <template v-for="element in filVisible" :key="element.genre === 'jeu' ? `jeu-${element.valeur.id}` : element.genre === 'publicite' ? `pub-${element.valeur.id}` : element.genre === 'contenu' ? `contenu-${element.valeur.id}` : element.valeur.key">
           <!-- Contenu « à découvrir » : site, plat, personnalité, Découverte. -->
           <PublicationsCarteDecouvrir v-if="element.genre === 'contenu'" :contenu="element.valeur" />
           <!-- Annonce d'un partenaire (migration 57). -->
@@ -1212,7 +1249,7 @@ onMounted(async () => {
             :salle="pub.data"
           />
 
-          <!-- Contribution citoyenne : FactCheck, IdeaForces, BadGoodhabits. -->
+          <!-- Contribution citoyenne : FactCheck, IdeaForces, Goodways. -->
           <PublicationsCarteContribution
             v-else-if="pub.source === 'gouvernance'"
             :contribution="pub.data"
@@ -1227,7 +1264,7 @@ onMounted(async () => {
             @partager="partagerAvisFil(pub.data)"
           />
 
-          <!-- Annonce AfroZMarket. -->
+          <!-- Annonce AfroZmarket. -->
           <MarcheCarteAnnonceFil
             v-else-if="pub.source === 'annonce'"
             :annonce="pub.data"
@@ -1253,6 +1290,10 @@ onMounted(async () => {
           </template>
           </template>
         </template>
+
+        <AfricansBouton v-if="filVisible.length < filAffiche.length" variante="secondaire" class="self-center" @click="voirPlus">
+          {{ t('commun.actions.voir_plus') }}
+        </AfricansBouton>
       </div>
 
       <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
@@ -1275,6 +1316,8 @@ onMounted(async () => {
           {{ t('accueil.fil.reinitialiser_filtres') }}
         </AfricansBouton>
       </div>
+
+      <AccueilAPropos class="mt-8" />
     </div>
 
     <template #rail>
@@ -1388,6 +1431,7 @@ onMounted(async () => {
               <span class="min-w-0 flex-1">
                 <span class="flex items-center gap-2 text-[14px]/[1.4] font-bold">
                   <span class="truncate">{{ membre.prenom }} {{ membre.nom }}</span>
+                  <AfricansPointIdentification :membre="membre.id" />
                   <!-- Rosette de la maquette, en chocolat. Elle dit une
                        expertise VALIDÉE par la plateforme, pas une popularité. -->
                   <font-awesome-icon

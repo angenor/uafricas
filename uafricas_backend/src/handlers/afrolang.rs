@@ -3176,17 +3176,27 @@ pub async fn obtenir_stats(
     }))
 }
 
+/// Langues des salles publiques visibles : la liste de la page `/afrolang`, et
+/// la seule qu'accepte le lexique (`afrolang_lexique.rs`). Deux écritures qui ne
+/// diffèrent que par la casse (« Berbères », « berbères ») comptent pour une ;
+/// `COLLATE "C"` garde alors la majuscule.
+pub async fn langues_des_salles(pool: &PgPool) -> Result<Vec<String>, sqlx::Error> {
+    sqlx::query_scalar(
+        "SELECT MIN(BTRIM(langue_cible) COLLATE \"C\") FROM afrolang.salle
+          WHERE actif = true AND deleted_at IS NULL AND suspendu = false
+            AND BTRIM(langue_cible) <> ''
+          GROUP BY LOWER(BTRIM(langue_cible))
+          ORDER BY unaccent(LOWER(BTRIM(langue_cible)))",
+    )
+    .fetch_all(pool)
+    .await
+}
+
 /// GET /api/afrolang/langues : Liste des langues disponibles
 pub async fn lister_langues(
     pool: web::Data<PgPool>,
 ) -> Result<HttpResponse, ApiErreur> {
-    let langues: Vec<String> = sqlx::query_scalar(
-        "SELECT DISTINCT langue_cible FROM afrolang.salle
-         WHERE actif = true AND langue_cible IS NOT NULL
-         ORDER BY langue_cible ASC",
-    )
-    .fetch_all(pool.get_ref())
-    .await?;
+    let langues = langues_des_salles(pool.get_ref()).await?;
 
     Ok(HttpResponse::Ok().json(ApiResponse {
         success: true,

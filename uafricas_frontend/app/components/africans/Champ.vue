@@ -45,17 +45,32 @@
       />
       <input
         :id="id"
-        :type="type"
+        :type="revelable && visible ? 'text' : type"
         :value="modelValue"
         :placeholder="placeholder"
         :required="obligatoire"
         :disabled="desactive"
         :autocomplete="autocomplete"
+        :minlength="minlength"
         :maxlength="maxlength"
-        class="h-11 w-full rounded-md border border-af-bordure bg-af-surface pe-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none disabled:opacity-50"
-        :class="icone ? 'ps-11' : 'ps-4'"
+        class="h-11 w-full rounded-md border border-af-bordure bg-af-surface text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none disabled:opacity-50"
+        :class="[icone ? 'ps-11' : 'ps-4', revelable ? 'pe-11 [&::-ms-reveal]:hidden' : 'pe-4']"
         @input="$emit('update:modelValue', ($event.target as HTMLInputElement).value)"
       />
+      <!-- `type="button"` est indispensable : sans lui, l'œil soumettrait le
+           formulaire. L'œil natif d'Edge est masqué, il ferait doublon. -->
+      <button
+        v-if="revelable"
+        type="button"
+        :disabled="desactive"
+        :aria-controls="id"
+        :aria-label="libelleBascule"
+        :title="libelleBascule"
+        class="absolute top-0 right-0 flex h-11 w-11 items-center justify-center rounded-md text-af-atone transition-colors hover:text-af-chocolat focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-af-chocolat disabled:opacity-50"
+        @click="visible = !visible"
+      >
+        <font-awesome-icon :icon="visible ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'" />
+      </button>
     </div>
 
     <p v-if="aide" class="text-[12px]/[1.4] text-af-atone">{{ aide }}</p>
@@ -63,7 +78,7 @@
 </template>
 
 <script setup lang="ts">
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   libelle: string
   modelValue?: string
   type?: 'text' | 'email' | 'password' | 'tel' | 'url' | 'select' | 'textarea'
@@ -74,6 +89,8 @@ withDefaults(defineProps<{
   obligatoire?: boolean
   desactive?: boolean
   autocomplete?: string
+  /** Longueur minimale, refusée par le navigateur à l'envoi. */
+  minlength?: number
   /** Borne DURE de saisie : le compteur affiché à côté doit citer la même. */
   maxlength?: number
   /** Hauteur du `textarea`, en lignes. */
@@ -81,6 +98,8 @@ withDefaults(defineProps<{
   /** Libellé masqué visuellement sous 1280 px (barre de filtres compacte) :
       la première option du menu doit alors dire seule ce qu'il filtre. */
   libelleDiscret?: boolean
+  /** Mot de passe : bouton « œil » pour lire la saisie en clair. */
+  revelable?: boolean
 }>(), { type: 'text', lignes: 4 })
 
 defineEmits<{ 'update:modelValue': [string] }>()
@@ -88,4 +107,10 @@ defineEmits<{ 'update:modelValue': [string] }>()
 // useId() garantit l'appariement label/champ même si le composant est monté
 // plusieurs fois sur une page : le cas du panneau Filtres, répété par module.
 const id = useId()
+
+const { t } = useI18n()
+const visible = ref(false)
+const libelleBascule = computed(() =>
+  `${t(visible.value ? 'commun.actions.masquer' : 'commun.actions.afficher')} : ${props.libelle}`,
+)
 </script>

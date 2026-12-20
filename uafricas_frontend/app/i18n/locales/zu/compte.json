@@ -156,5 +156,29 @@
     "intro": "Unconyelwe ukuphelekezela amanye amagumbi e-Afrolang. Yamukela noma wenqabe isiphakamiso ngasinye.",
     "vide": "Azikho izincomo ezingaboniswa.",
     "filtres": { "acceptees": "Kwamukelwe", "refusees": "Kwenqatshiwe", "retirees": "Kuhoxisiwe" }
+  },
+  "identification": {
+    "titre": "Izinga lobunikazi",
+    "intro": "Ichashazi elinombala eduze kwegama lakho litshela amanye amalungu ukuthi i-akhawunti yakho ikhonjwe kanjani. Inombolo yakho nombhalo wakho akukaze kuboniswe.",
+    "votre_niveau": "Izinga lakho",
+    "validee": "Ubunikazi bakho buqinisekisiwe futhi umbhalo wakho ususiwe. Ukushintsha igama noma usuku lokuzalwa kususa ukuqinisekiswa.",
+    "en_attente": "Umbhalo uthunyelwe ngo-{date}, ulinde ukuhlolwa yithimba.",
+    "retirer": "Hoxisa umbhalo wami",
+    "telephone_dabord": "Qala ngokufaka inombolo yakho yocingo.",
+    "renseigner_numero": "Faka inombolo yami",
+    "ferme": "Ukuthumela imibhalo kamazisi akukavulwa.",
+    "refusee": "Umbhalo wenqatshiwe.",
+    "caduque": "Igama lakho noma usuku lokuzalwa lushintshile: thumela umbhalo futhi.",
+    "type": "Umbhalo",
+    "carte_identite": "Umazisi",
+    "passeport": "Iphasipoti",
+    "page_photo": "Ikhasi elinesithombe",
+    "recto": "Ngaphambili",
+    "verso": "Ngemuva",
+    "confidentialite": "Umbhalo wakho ubethelwe, ufundwa yithimba lokuhlola kuphela, bese ususwa lapho nje kuthathwa isinqumo. JPEG, PNG, WebP noma PDF, 10 MB ubuningi.",
+    "trop_lourd": "Ifayela likhulu kakhulu: 10 MB ubuningi.",
+    "envoyer": "Thumela umbhalo wami",
+    "envoi": "Iyathumela…",
+    "echec": "Ukuthumela kuhlulekile. Zama futhi."
   }
 }

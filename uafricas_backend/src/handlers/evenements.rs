@@ -146,6 +146,12 @@ pub async fn lister_evenements(
         bind_index += 1;
     }
 
+    if let Some(ref theme) = params.theme {
+        conditions.push(format!("e.type = ${}", bind_index));
+        bind_values.push(theme.clone());
+        bind_index += 1;
+    }
+
     if let Some(ref pays) = params.pays {
         conditions.push(format!(
             "EXISTS (SELECT 1 FROM shared.pays p WHERE p.id = e.pays_id AND LOWER(p.nom) = LOWER(${})) ",

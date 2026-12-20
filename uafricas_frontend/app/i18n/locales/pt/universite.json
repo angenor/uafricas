@@ -245,17 +245,16 @@
     "fil_mon_espace": "O Meu Espaço"
   },
   "gouvernance": {
-    "badhabits": {
-      "aide": "O que é o BadGoodhabits?",
+    "goodhabits": {
+      "aide": "O que é o Goodways?",
       "erreur_chargement": "Não foi possível carregar as contribuições",
       "feliciter": "Felicitar",
-      "gravite": "Gravidade",
       "impact": "Impacto",
       "impact_niveau": "Impacto {niveau}",
-      "meta_description": "Denunciar as más práticas e felicitar as boas ações.",
-      "meta_titre": "BadGoodhabits: Governação cidadã | AfricanS",
+      "meta_description": "Destaque iniciativas exemplares e inspiradoras.",
+      "meta_titre": "Goodways: Governação cidadã | AfricanS",
       "preuve": "Prova",
-      "sous_titre": "Denunciar as más práticas e felicitar as boas ações",
+      "sous_titre": "Destaque iniciativas exemplares e inspiradoras.",
       "vide": "As contribuições publicadas aparecerão aqui."
     },
     "compteurs": {
@@ -264,7 +263,7 @@
       "soutiens": "{n} apoio | {n} apoio | {n} apoios"
     },
     "decouverte": {
-      "badhabits": {
+      "goodhabits": {
         "fonctions": {
           "capitaliser": {
             "texte": "Constitua um repertório de boas práticas reproduzíveis.",
@@ -274,26 +273,19 @@
             "texte": "Divulgue as contribuições no mural comunitário para as dar a conhecer.",
             "titre": "Partilhar amplamente"
           },
-          "signaler": {
-            "texte": "Documente as más práticas com provas (fotografias, documentos PDF).",
-            "titre": "Denunciar o que prejudica"
-          },
           "valoriser": {
             "texte": "Destaque iniciativas exemplares e inspiradoras.",
             "titre": "Valorizar o melhor"
           }
         },
-        "intro": "Os nossos gestos quotidianos moldam a África de amanhã. {marque} é um espaço cidadão para {bonnes} e {nuit} ao interesse comum, com base em factos verificáveis: para cultivarmos juntos a responsabilidade, a transparência e a cidadania ativa.",
+        "intro": "Os nossos gestos quotidianos moldam a África de amanhã. {marque} é um espaço cidadão para {bonnes}, com base em factos verificáveis: para cultivarmos juntos a responsabilidade, a transparência e a cidadania ativa.",
         "intro_bonnes": "pôr em evidência as boas práticas",
-        "intro_nuit": "denunciar o que prejudica",
         "objectif": "Reforçar o civismo e o sentido de responsabilidade, promover a transparência e a prestação de contas e difundir modelos positivos que inspirem o maior número.",
         "outils": {
-          "gravite": "Gravidade e impacto",
           "partage": "Partilha comunitária",
-          "photos": "Fotografias e documentos (PDF)",
-          "signalements": "Denúncias com provas"
+          "photos": "Fotografias e documentos (PDF)"
         },
-        "sous_titre": "Denunciar o que prejudica, felicitar o que inspira"
+        "sous_titre": "Valorizar o melhor"
       },
       "commun": {
         "faire": "O que pode fazer aqui",
@@ -407,11 +399,6 @@
       "aucune": "Ainda não há contribuições",
       "contributions": "Contribuições",
       "dernieres": "Últimas contribuições",
-      "espaces": {
-        "badhabits": "Denúncia das más práticas e dos hábitos nocivos.",
-        "factcheck": "Verificação dos factos e luta contra a desinformação.",
-        "ideaforces": "Propostas de ideias e forças positivas para África."
-      },
       "espaces_titre": "Os três espaços cidadãos",
       "explorer": "Explorar",
       "meta_description": "Envolver os cidadãos africanos e afrodescendentes, bem como a diáspora, na melhoria da governação política, social e económica de África.",
@@ -454,15 +441,13 @@
       "televersement_impossible": "Não foi possível carregar o ficheiro",
       "ville": "Cidade / Bairro / Zona"
     },
-    "modale_badhabits": {
+    "modale_goodhabits": {
       "ajouter_modalite": "Adicionar uma modalidade",
-      "ajouter_solution": "Adicionar uma proposta",
       "anonyme": "Publicar de forma anónima",
       "anonyme_aide": "O seu nome não será apresentado publicamente",
       "aucun_media": "Nenhum média. Adicione URL de imagens ou vídeos, se necessário.",
       "aucune_modalite": "Nenhuma modalidade. Adicione pelo menos uma modalidade concreta.",
-      "aucune_solution": "Nenhuma proposta. Sugira soluções concretas (opcional).",
-      "categories_bonne": {
+      "categories": {
         "civisme": "Civismo",
         "education": "Educação",
         "environnement": "Ambiente",
@@ -474,25 +459,9 @@
         "solidarite": "Solidariedade",
         "transparence": "Transparência"
       },
-      "categories_mauvaise": {
-        "acces_services_limite": "Acesso limitado aos serviços",
-        "corruption": "Corrupção",
-        "infrastructure_degradee": "Infraestrutura degradada",
-        "insalubrite": "Insalubridade",
-        "probleme_securite": "Problema de segurança",
-        "service_public_defaillant": "Serviço público deficiente"
-      },
-      "courriel": "E-mail",
-      "description_placeholder_bonne": "Descreva brevemente esta boa prática…",
-      "description_placeholder_mauvaise": "Descreva brevemente o problema…",
-      "details": "Detalhes do problema",
-      "details_placeholder": "Explique em pormenor o problema, o seu contexto, as suas consequências…",
+      "description_placeholder": "Descreva brevemente esta boa prática…",
       "erreurs": {
-        "courriel": "Indique um e-mail válido.",
-        "details": "Os detalhes do problema devem conter pelo menos 10 caracteres.",
-        "identite": "O seu nome e apelido de registo civil são obrigatórios para uma denúncia.",
-        "modalite": "Adicione pelo menos uma modalidade de reprodutibilidade.",
-        "telephone": "Indique um contacto telefónico."
+        "modalite": "Adicione pelo menos uma modalidade de reprodutibilidade."
       },
       "etapes": {
         "detail": "O detalhe",
@@ -500,35 +469,21 @@
         "preuves": "Provas e local",
         "publication": "Os seus dados e publicação"
       },
-      "identite": "Os seus dados de identidade",
-      "identite_aide": "Uma denúncia não pode ser anónima: tem de partilhar a sua identidade real e os seus contactos.",
       "modalite_placeholder": "Modalidade {n}…",
       "modalites": "Modalidades práticas de reprodutibilidade",
       "modalites_aide": "Descreva as modalidades práticas para reproduzir esta boa prática: etapas, condições, meios…",
       "modalites_max": "(máximo de 10 modalidades)",
-      "nom": "Apelido (registo civil)",
-      "prenom": "Nome próprio (registo civil)",
       "preuves": "Provas (imagens ou PDF)",
       "preuves_aide": "Até 5 ficheiros (imagens JPEG, PNG, WebP ou PDF).",
-      "publication_bonne": "A sua felicitação será publicada imediatamente. Seja factual e inspirador.",
-      "publication_mauvaise": "A sua denúncia será publicada imediatamente. Seja factual e respeitoso.",
+      "publication": "A sua felicitação será publicada imediatamente. Seja factual e inspirador.",
       "reproductibilite": "Reprodutibilidade / Transposição",
       "reproductibilite_placeholder": "Como podem outras comunidades reproduzir esta ação?",
       "retirer_modalite": "Remover a modalidade {n}",
       "retirer_preuve": "Remover a prova {n}",
-      "retirer_solution": "Remover a proposta {n}",
-      "solution_placeholder": "Proposta {n}…",
-      "solutions": "Soluções propostas",
-      "solutions_max": "(máximo de 10 propostas)",
-      "sous_titre_bonne": "Valorizar uma ação exemplar de governação",
-      "sous_titre_mauvaise": "Denunciar um problema de governação",
-      "telephone": "Contacto (telefone)",
-      "temoignages": "Testemunhos",
-      "temoignages_placeholder_bonne": "Testemunhos, números, média…",
-      "temoignages_placeholder_mauvaise": "Testemunhos de pessoas afetadas ou que constataram os factos…",
-      "temoignages_preuves": "Testemunhos / Provas",
-      "titre_placeholder_bonne": "Resuma a boa prática numa frase…",
-      "titre_placeholder_mauvaise": "Resuma a má prática numa frase…"
+      "sous_titre": "Valorizar uma ação exemplar de governação",
+      "temoignages": "Testemunhos / Provas",
+      "temoignages_placeholder": "Testemunhos, números, média…",
+      "titre_placeholder": "Resuma a boa prática numa frase…"
     },
     "modale_factcheck": {
       "caracteres": "{n} caracteres (mínimo 10)",
@@ -615,17 +570,10 @@
       }
     },
     "niveaux": {
-      "gravite": {
-        "critique": "Crítica",
-        "faible": "Baixa",
-        "grave": "Grave",
-        "moyenne": "Média"
-      },
       "impact": {
         "exemplaire": "Exemplar",
         "faible": "Modesto",
-        "fort": "Forte",
-        "moyen": "Médio"
+        "fort": "Forte"
       }
     },
     "partage": {

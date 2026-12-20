@@ -242,15 +242,6 @@
     }
   },
   "gouvernance": {
-    "categories_probleme": {
-      "corruption": "Ger",
-      "service_public_defaillant": "Liggéeyu nguur bu baaxul",
-      "infrastructure_degradee": "Tabax yu yàqu",
-      "acces_services_limite": "Jot ci liggéey yi dafa tuuti",
-      "insalubrite": "Ñaawteef",
-      "probleme_securite": "Kaaraange",
-      "autre": "Leneen"
-    },
     "categories_proposition": {
       "amelioration_gouvernance": "Njiiteef",
       "education_formation": "Njàng",

@@ -1,6 +1,7 @@
+use lettre::message::Mailbox;
 use lettre::message::header::ContentType;
 use lettre::transport::smtp::authentication::Credentials;
-use lettre::{AsyncSmtpTransport, AsyncTransport, Message, Tokio1Executor};
+use lettre::{Address, AsyncSmtpTransport, AsyncTransport, Message, Tokio1Executor};
 
 use crate::config::SmtpConfig;
 use crate::errors::ApiErreur;
@@ -55,6 +56,17 @@ pub async fn envoyer_html(
     sujet: &str,
     corps_html: String,
 ) -> Result<(), ApiErreur> {
+    envoyer_html_avec_reponse(config, destinataire_email, None, sujet, corps_html).await
+}
+
+/// Comme `envoyer_html`, avec une adresse de réponse (`Reply-To`) facultative.
+async fn envoyer_html_avec_reponse(
+    config: &SmtpConfig,
+    destinataire_email: &str,
+    repondre_a: Option<Mailbox>,
+    sujet: &str,
+    corps_html: String,
+) -> Result<(), ApiErreur> {
     let expediteur = format!("{} <{}>", config.from_name, config.from_email)
         .parse()
         .map_err(|e| ApiErreur::BaseDeDonnees(format!("Adresse expediteur invalide: {}", e)))?;
@@ -63,9 +75,12 @@ pub async fn envoyer_html(
         .parse()
         .map_err(|e| ApiErreur::BaseDeDonnees(format!("Adresse destinataire invalide: {}", e)))?;
 
-    let email = Message::builder()
-        .from(expediteur)
-        .to(destinataire)
+    let mut constructeur = Message::builder().from(expediteur).to(destinataire);
+    if let Some(adresse) = repondre_a {
+        constructeur = constructeur.reply_to(adresse);
+    }
+
+    let email = constructeur
         .subject(sujet)
         .header(ContentType::TEXT_HTML)
         .body(corps_html)
@@ -85,6 +100,45 @@ pub async fn envoyer_html(
     })?;
 
     Ok(())
+}
+
+/// Transmettre à l'équipe un message du formulaire de contact. `Reply-To` porte
+/// l'adresse du visiteur : répondre au courriel lui répond directement.
+/// L'expéditeur reste celui de la plateforme (SPF et DKIM refuseraient le sien).
+pub async fn envoyer_message_contact(
+    config: &SmtpConfig,
+    nom: &str,
+    visiteur: Address,
+    sujet: &str,
+    message: &str,
+) -> Result<(), ApiErreur> {
+    let corps_html = format!(
+        r#"<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"></head>
+<body style="font-family: Arial, sans-serif; background: #F1EADC; color: #2A251E; margin: 0; padding: 20px;">
+  <div style="max-width: 600px; margin: 0 auto; background: #FFFDF8; border: 1px solid #DDD1BB; border-radius: 8px; padding: 24px;">
+    <p style="margin: 0 0 16px; font-size: 14px; color: #6E6352;">Message reçu par le formulaire de contact d'AfricanS</p>
+    <p style="margin: 0 0 4px; font-size: 15px;"><strong>De :</strong> {nom} ({courriel})</p>
+    <p style="margin: 0 0 16px; font-size: 15px;"><strong>Sujet :</strong> {sujet}</p>
+    <p style="margin: 0; font-size: 15px; line-height: 1.6; white-space: pre-wrap; border-top: 1px solid #DDD1BB; padding-top: 16px;">{message}</p>
+  </div>
+</body>
+</html>"#,
+        nom = echapper_html(nom),
+        courriel = echapper_html(visiteur.as_ref()),
+        sujet = echapper_html(sujet),
+        message = echapper_html(message),
+    );
+
+    envoyer_html_avec_reponse(
+        config,
+        &config.contact_email,
+        Some(Mailbox::new(Some(nom.to_string()), visiteur)),
+        &format!("[Contact AfricanS] {sujet}"),
+        corps_html,
+    )
+    .await
 }
 
 /// Echapper le HTML d'un contenu fourni par l'utilisateur (commentaire admin)

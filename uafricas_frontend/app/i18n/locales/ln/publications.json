@@ -11,9 +11,7 @@
   "contribution": {
     "prejuge": "Likanisi ya mabe",
     "realite": "Solo",
-    "objectif": "Mokano",
-    "urgence": "Mbangu : {valeur}",
-    "gravite": "Bozito : {valeur}"
+    "objectif": "Mokano"
   },
   "direct": {
     "live": "Live",

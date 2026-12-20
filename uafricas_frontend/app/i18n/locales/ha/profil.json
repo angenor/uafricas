@@ -91,5 +91,10 @@
     "photo_modifiee": "An sabunta hoto cikin nasara",
     "erreur_mot_de_passe": "Kuskure yayin canza kalmar sirri",
     "mot_de_passe_modifie": "An canza kalmar sirri cikin nasara"
+  },
+  "identification": {
+    "niveau_1": "An yi rajista da imel",
+    "niveau_2": "An bayar da lambar waya",
+    "niveau_3": "An tabbatar da shaidar mutum"
   }
 }

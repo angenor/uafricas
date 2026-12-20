@@ -47,7 +47,7 @@ const soumettre = async () => {
 
 <template>
   <div>
-    <AdminPageHeader titre="Nouvelle africantive" sous-titre="Ajouter une initiative africaine">
+    <AdminPageHeader titre="Nouvelle initiative" sous-titre="Ajouter une initiative africaine">
       <template #actions>
         <NuxtLink to="/admin/africantives" class="btn btn-ghost btn-sm">
           <font-awesome-icon icon="arrow-left" class="mr-1" /> Retour

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Le guichet d'AfroZMarket en une phrase : « Je veux vendre du cacao, de
+ * Le guichet d'AfroZmarket en une phrase : « Je veux vendre du cacao, de
  * Côte d'Ivoire vers le Maroc ». Mène à /marche-africain/guichet avec la
  * question dans l'URL ; la page du guichet relit l'URL, ce composant sert
  * donc aussi bien en tête de la carte que sur le guichet lui-même.

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * AfroZMarket : lancement pays par pays (migration 67). Ouvrir un pays,
+ * AfroZmarket : lancement pays par pays (migration 67). Ouvrir un pays,
  * nommer ses référents (membres actifs, par e-mail) ou les retirer. Un
  * référent publie, refuse et suspend les fiches nationales de son pays et
  * tranche les revendications ; ses décisions sont journalisées.
@@ -9,7 +9,7 @@ import { messageErreurZlecaf, LIBELLES_LANCEMENT, type Lancement } from '~/compo
 import type { LancementAdmin } from '~/composables/useAdminZlecaf'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
-useHead({ title: 'Lancement AfroZMarket, Admin' })
+useHead({ title: 'Lancement AfroZmarket, Admin' })
 
 const { listerLancement, changerLancement, nommerReferent, retirerReferent } = useAdminZlecaf()
 
@@ -75,7 +75,7 @@ const dateCourte = (iso?: string | null) => iso ? new Date(iso).toLocaleDateStri
 
 <template>
   <div>
-    <AdminPageHeader titre="Lancement par pays" sous-titre="Ouvrir AfroZMarket pays par pays et nommer un référent pour chacun" />
+    <AdminPageHeader titre="Lancement par pays" sous-titre="Ouvrir AfroZmarket pays par pays et nommer un référent pour chacun" />
 
     <div v-if="succes" class="alert alert-success mb-4">
       <font-awesome-icon icon="circle-check" /><span>{{ succes }}</span>

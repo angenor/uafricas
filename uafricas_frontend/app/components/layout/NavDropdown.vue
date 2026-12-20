@@ -10,7 +10,7 @@
     <div v-if="open" class="absolute top-full left-1/2 -translate-x-1/2 z-50 pt-2">
       <div class="flex w-96 overflow-hidden rounded-lg border border-af-bordure bg-af-surface font-af shadow-md">
         <!-- Zone image à gauche -->
-        <div class="relative w-28 shrink-0 overflow-hidden" :class="gradient">
+        <div class="relative w-28 shrink-0 overflow-hidden bg-af-chocolat">
           <img
             v-if="image"
             :src="image"
@@ -68,7 +68,6 @@ defineProps<{
   image?: string
   menuLabel: string
   menuTo: string
-  gradient: string
   items: Array<{ label: string; to: string; description: string; icon: string }>
 }>()
 </script>

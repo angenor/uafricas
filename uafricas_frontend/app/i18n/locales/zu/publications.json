@@ -11,9 +11,7 @@
   "contribution": {
     "prejuge": "Ukubandlulula",
     "realite": "Iqiniso",
-    "objectif": "Inhloso",
-    "urgence": "Ukuphuthuma: {valeur}",
-    "gravite": "Ubungozi: {valeur}"
+    "objectif": "Inhloso"
   },
   "direct": {
     "live": "Live",

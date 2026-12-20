@@ -11,9 +11,7 @@
   "contribution": {
     "prejuge": "የተሳሳተ አመለካከት",
     "realite": "እውነታ",
-    "objectif": "ዓላማ",
-    "urgence": "አጣዳፊነት: {valeur}",
-    "gravite": "ክብደት: {valeur}"
+    "objectif": "ዓላማ"
   },
   "direct": {
     "live": "Live",

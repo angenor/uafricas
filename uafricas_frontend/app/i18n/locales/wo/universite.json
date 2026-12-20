@@ -245,17 +245,16 @@
     "fil_mon_espace": "Sama bërëb"
   },
   "gouvernance": {
-    "badhabits": {
-      "aide": "Lan mooy BadGoodhabits ?",
+    "goodhabits": {
+      "aide": "Lan mooy Goodways ?",
       "erreur_chargement": "Mënul yeb wàll yi",
       "feliciter": "Ndokkeel",
-      "gravite": "Diis",
       "impact": "Njariñ",
       "impact_niveau": "Njariñ {niveau}",
-      "meta_description": "Feeñal jëf yu bon yi te ndokkeel jëf yu baax yi.",
-      "meta_titre": "BadGoodhabits : Yorinu réew ak askan wi | AfricanS",
+      "meta_description": "Wonel jëf yu baax yuy tax ñeneen bëgg a def noonu.",
+      "meta_titre": "Goodways : Yorinu réew ak askan wi | AfricanS",
       "preuve": "Firnde",
-      "sous_titre": "Feeñal jëf yu bon yi te ndokkeel jëf yu baax yi",
+      "sous_titre": "Wonel jëf yu baax yuy tax ñeneen bëgg a def noonu.",
       "vide": "Wàll yi ñu siiwal dinañu feeñ fii."
     },
     "compteurs": {
@@ -264,7 +263,7 @@
       "soutiens": "{n} ndimbal | {n} ndimbal | {n} ndimbal"
     },
     "decouverte": {
-      "badhabits": {
+      "goodhabits": {
         "fonctions": {
           "capitaliser": {
             "texte": "Sosal ab lim bu jëf yu baax yu ñu mën a defaat.",
@@ -274,26 +273,19 @@
             "texte": "Siiwalal wàll yi ci miiru mbooloo mi ngir ñu xam leen.",
             "titre": "Séddool ci lu yaatu"
           },
-          "signaler": {
-            "texte": "Wonel jëf yu bon yi ak ay firnde (nataal, kayit PDF).",
-            "titre": "Yégleel li yàq"
-          },
           "valoriser": {
             "texte": "Wonel jëf yu baax yuy tax ñeneen bëgg a def noonu.",
             "titre": "Yëkkatil li gëna baax"
           }
         },
-        "intro": "Sunu jëf yu bés bu nekk ñooy tabax Afrig gu ëllëg. {marque} ab bërëbu askan wi la ngir {bonnes} ak {nuit} njariñu ñépp, ci ay mbir yu ñu mën a seetlu : ngir nu bokk dundal yelleef, leer ak askan wu yewwu.",
+        "intro": "Sunu jëf yu bés bu nekk ñooy tabax Afrig gu ëllëg. {marque} ab bërëbu askan wi la ngir {bonnes}, ci ay mbir yu ñu mën a seetlu : ngir nu bokk dundal yelleef, leer ak askan wu yewwu.",
         "intro_bonnes": "leeral jëf yu baax yi",
-        "intro_nuit": "yégle li yàq",
         "objectif": "Dëgëral jikkoy askan wi ak yelleef, yëkkati leer ak làyyi, te siiwal ay misaal yu baax yuy jàppale ñu bari.",
         "outils": {
-          "gravite": "Diis ak njariñ",
           "partage": "Séddoo ci mbooloo mi",
-          "photos": "Nataal ak kayit (PDF)",
-          "signalements": "Yégle yu am firnde"
+          "photos": "Nataal ak kayit (PDF)"
         },
-        "sous_titre": "Feeñal li yàq, ndokkeel li jàppale"
+        "sous_titre": "Yëkkatil li gëna baax"
       },
       "commun": {
         "faire": "Li nga fa mën a def",
@@ -407,11 +399,6 @@
       "aucune": "Amagul wàll ba leegi",
       "contributions": "Wàll yi",
       "dernieres": "Wàll yi mujj",
-      "espaces": {
-        "badhabits": "Yégle jëf yu bon yi ak aada yu yàq.",
-        "factcheck": "Seetlu mbir yi ak xeex xibaar yu dul dëgg.",
-        "ideaforces": "Digalu xalaat ak doole yu baax ngir Afrig."
-      },
       "espaces_titre": "Ñetti bërëbi askan wi",
       "explorer": "Xoolal",
       "meta_description": "Boole askanu Afrig, ñi juddoo Afrig ak diaspora bi ci gëna rafetal yorinu politig, dund ak koom-koomu Afrig.",
@@ -454,15 +441,13 @@
       "televersement_impossible": "Mënul yeb",
       "ville": "Dëkk / Gox / Bërëb"
     },
-    "modale_badhabits": {
+    "modale_goodhabits": {
       "ajouter_modalite": "Yokkal ab pexe",
-      "ajouter_solution": "Yokkal ab digal",
       "anonyme": "Siiwalal te bul wone sa tur",
       "anonyme_aide": "Sa tur du feeñ ci kenn",
       "aucun_media": "Amul dara. Yokkal ay URL yu nataal walla wideyo su soxlaa.",
       "aucune_modalite": "Amul pexe. Yokkal lu néew-néew benn pexe bu leer.",
-      "aucune_solution": "Amul digal. Digalal ay pexe yu leer (warul).",
-      "categories_bonne": {
+      "categories": {
         "civisme": "Jikkoy askan",
         "education": "Njàng",
         "environnement": "Wër-wër",
@@ -474,25 +459,9 @@
         "solidarite": "Dimbalante",
         "transparence": "Leer"
       },
-      "categories_mauvaise": {
-        "acces_services_limite": "Dugg ci liggéeyu nguur gu yemu",
-        "corruption": "Ger",
-        "infrastructure_degradee": "Tabax yu yàqu",
-        "insalubrite": "Tilim",
-        "probleme_securite": "Jafe-jafe ci kaaraange",
-        "service_public_defaillant": "Liggéeyu nguur gu dul dox"
-      },
-      "courriel": "Imeel",
-      "description_placeholder_bonne": "Waxal ci lu gàtt jëf ju baax jii…",
-      "description_placeholder_mauvaise": "Waxal ci lu gàtt jafe-jafe bi…",
-      "details": "Leeralu jafe-jafe bi",
-      "details_placeholder": "Leeralal bu baax jafe-jafe bi, fu mu jóge, li mu indi…",
+      "description_placeholder": "Waxal ci lu gàtt jëf ju baax jii…",
       "erreurs": {
-        "courriel": "Bindal ab imeel bu baax.",
-        "details": "Leeralu jafe-jafe bi war na am lu néew-néew 10 araf.",
-        "identite": "Sa tur ak sa sant ni ñu ko bindee ci kayitu juddu war nañu ngir yégle.",
-        "modalite": "Yokkal lu néew-néew benn pexe ngir defaat ko.",
-        "telephone": "Bindal ab nimeroo telefon."
+        "modalite": "Yokkal lu néew-néew benn pexe ngir defaat ko."
       },
       "etapes": {
         "detail": "Leeral bi",
@@ -500,35 +469,21 @@
         "preuves": "Firnde ak bërëb",
         "publication": "Yaw ak siiwal gi"
       },
-      "identite": "Say xibaar ci sa bopp",
-      "identite_aide": "Yégle mënul nekk ci kumpa : war nga wone sa bopp bu dëgg ak fu ñu la mën a jot.",
       "modalite_placeholder": "Pexe {n}…",
       "modalites": "Pexe yu leer ngir defaat ko",
       "modalites_aide": "Waxal pexe yi ngir defaat jëf ju baax jii : tànk yi, sart yi, jumtukaay yi…",
       "modalites_max": "(10 pexe lu ëpp)",
-      "nom": "Sant (kayitu juddu)",
-      "prenom": "Tur (kayitu juddu)",
       "preuves": "Firnde (nataal walla PDF)",
       "preuves_aide": "Ba 5 fisie (nataal JPEG, PNG, WebP walla PDF).",
-      "publication_bonne": "Sa ndokkeel dina siiwal ci saa si. Waxal dëgg te jàppale.",
-      "publication_mauvaise": "Sa yégle dina siiwal ci saa si. Waxal dëgg te teral ñépp.",
+      "publication": "Sa ndokkeel dina siiwal ci saa si. Waxal dëgg te jàppale.",
       "reproductibilite": "Defaat / Yóbbu ci beneen bërëb",
       "reproductibilite_placeholder": "Naka la yeneen mbooloo mën a defaate jëf jii ?",
       "retirer_modalite": "Dindi pexe {n}",
       "retirer_preuve": "Dindi firnde {n}",
-      "retirer_solution": "Dindi digal {n}",
-      "solution_placeholder": "Digal {n}…",
-      "solutions": "Pexe yi ñu digal",
-      "solutions_max": "(10 digal lu ëpp)",
-      "sous_titre_bonne": "Yëkkati ab jëf ju am misaal ci yorinu réew",
-      "sous_titre_mauvaise": "Feeñal ab jafe-jafe ci yorinu réew",
-      "telephone": "Jokkoo (telefon)",
-      "temoignages": "Seede yi",
-      "temoignages_placeholder_bonne": "Seede, lim, nataal ak wideyo…",
-      "temoignages_placeholder_mauvaise": "Seedeb ñi ko laal walla ñi gis mbir mi…",
-      "temoignages_preuves": "Seede / Firnde",
-      "titre_placeholder_bonne": "Tënkal jëf ju baax ji ci benn mbind…",
-      "titre_placeholder_mauvaise": "Tënkal jëf ju bon ji ci benn mbind…"
+      "sous_titre": "Yëkkati ab jëf ju am misaal ci yorinu réew",
+      "temoignages": "Seede / Firnde",
+      "temoignages_placeholder": "Seede, lim, nataal ak wideyo…",
+      "titre_placeholder": "Tënkal jëf ju baax ji ci benn mbind…"
     },
     "modale_factcheck": {
       "caracteres": "{n} araf (10 lu néew)",
@@ -615,17 +570,10 @@
       }
     },
     "niveaux": {
-      "gravite": {
-        "critique": "Lu metti lool",
-        "faible": "Lu néew",
-        "grave": "Lu diis",
-        "moyenne": "Ci diggante"
-      },
       "impact": {
         "exemplaire": "Am misaal",
         "faible": "Tuuti",
-        "fort": "Bari",
-        "moyen": "Ci diggante"
+        "fort": "Bari"
       }
     },
     "partage": {

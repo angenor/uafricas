@@ -1,8 +1,8 @@
 {
   "liste": {
-    "titre_page": "Africa-culture: izikhungo zamasiko zase-Afrika nezabadabuka e-Afrika · AfricanS",
+    "titre_page": "Afroculture: izikhungo zamasiko zase-Afrika nezabadabuka e-Afrika · AfricanS",
     "meta_description": "Thola izikhungo zamasiko zase-Afrika nezabadabuka e-Afrika emhlabeni wonke. Imicimbi, izinhlelo nemisebenzi yamasiko.",
-    "aide": "Yini i-Africa-culture?",
+    "aide": "Yini i-Afroculture?",
     "intro": "Izikhungo zamasiko zase-Afrika nezabadabuka e-Afrika (CCAD) ziqhakambisa izimiso nezindlela ezinhle ezifanayo kubantu abavela noma abadabuka e-Afrika. Zisingatha imibukiso, imidlalo nemihlangano yamasiko ahlukene, e-Afrika nangaphandle kwayo.",
     "erreur_chargement": "Izikhungo zamasiko azikwazanga ukulayishwa",
     "aucune_correspondance": "Asikho isikhungo esihambisana nokusesha kwakho",
@@ -101,8 +101,8 @@
   "detail": {
     "equipe": "Ithimba",
     "a_venir": "{compte} umcimbi ozayo | {compte} imicimbi ezayo",
-    "titre_page": "{nom}: Africa-culture · AfricanS",
-    "titre_page_defaut": "Isikhungo samasiko: Africa-culture · AfricanS",
+    "titre_page": "{nom}: Afroculture · AfricanS",
+    "titre_page_defaut": "Isikhungo samasiko: Afroculture · AfricanS",
     "meta_description": "{nom}: awukho umcimbi ohleliwe. | {nom}: {n} umcimbi ohleliwe. | {nom}: {n} imicimbi ehleliwe.",
     "meta_description_defaut": "Isikhungo samasiko sase-Afrika nesabadabuka e-Afrika",
     "centre_culturel": "Isikhungo samasiko",

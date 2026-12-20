@@ -103,22 +103,22 @@
     "territoires": "babu yanki | yanki {n} | yankuna {n}"
   },
   "nav": {
-    "tele": "Talabijin",
-    "radio": "Rediyo",
+    "tele": "Africans Télé",
+    "radio": "Africans Radio",
     "international": "Na ƙasa da ƙasa",
     "thematiques": "Jigogi",
     "territoires": "Yankuna",
     "regles_contenu": "Ƙa'idojin abun ciki",
-    "radios": "Rediyo",
+    "radios": "Africans Radio",
     "medias": "Kafofin yaɗa labarai",
-    "television": "Talabijin",
+    "television": "Africans Télé",
     "mon_compte": "Asusuna"
   },
   "page_tele": {
-    "meta_titre": "Talabijin na Afirka | AfricanS",
+    "meta_titre": "Africans Télé: Talabijin na Afirka | AfricanS",
     "meta_description": "Ku kalli talabijin na Afirka: shiri na musamman a cikakken allo, sannan sashe ga kowace tasha da abubuwanta.",
     "proposer_contenu": "Gabatar da abun ciki",
-    "titre": "Talabijin ɗinmu na Afirka",
+    "titre": "Africans Télé",
     "sous_titre": "Layi ɗaya ga kowace tasha: ana duba shirye-shiryenta a kwance, kamar kundi.",
     "c_est_quoi": "Mene ne Africans Télé?"
   },
@@ -154,22 +154,7 @@
     "vide_conseil": "Ku gwada wani yanki."
   },
   "page_medias": {
-    "meta_titre": "Africamood: Rediyo da Talabijin na Afirka | AfricanS",
-    "sous_titre": "Ku bincika tarin rediyo da talabijin ɗinmu na Afirka",
-    "slogan": "Eriya biyu, nahiya ɗaya",
-    "explorer": "Bincika",
-    "cartes": {
-      "tele": {
-        "titre": "Talabijin na Afirka",
-        "description": "Ku gano tashoshin talabijin na Afirka kai tsaye. Labarai, nishaɗi da al'adu a danna guda.",
-        "badge": "Talabijin"
-      },
-      "radio": {
-        "titre": "Rediyo na Afirka",
-        "description": "Ku saurari mafi kyawun rediyo na Afirka ta intanet. Waƙoƙi, labarai da shirye-shirye iri-iri awa 24 a rana.",
-        "badge": "Rediyo"
-      }
-    }
+    "explorer": "Bincika"
   },
   "lecteur": {
     "reprendre_lecture": "Ci gaba da kunnawa",
@@ -272,7 +257,7 @@
   "stations": "babu tasha | tasha {n} | tashoshi {n}",
   "autres_medias": {
     "titre": "Haka kuma a Africamood",
-    "tele": "Talabijin na Afirka"
+    "tele": "Africans Télé"
   },
   "page_radios": {
     "meta_titre": "Africans Radio: Rediyo na Afirka | AfricanS",
@@ -610,7 +595,7 @@
     "sous_titre": "Ku bibiyi yadda ake duba shawarwarinku na tashoshin talabijin, na rediyo da shirye-shirye.",
     "meta_titre": "Shawarwarina na kafofin yaɗa labarai | UAfricas",
     "vide": "Ba ku gabatar da wata kafa ba tukuna.",
-    "vide_conseil": "Maɓallin \"Gabatar da abun ciki\" yana a shafukan Rediyo da Talabijin.",
+    "vide_conseil": "Maɓallin \"Gabatar da abun ciki\" yana a shafukan Africans Radio da Africans Télé.",
     "proposee_le": "an gabatar a {date}",
     "motif_refus": "Dalilin ƙi:",
     "publiee": "An wallafa a shafin.",

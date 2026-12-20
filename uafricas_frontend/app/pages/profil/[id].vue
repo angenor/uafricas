@@ -315,6 +315,7 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
           <div class="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
             <h1 class="text-[24px]/[1.3] font-bold text-af-encre">{{ profil.prenom }} {{ profil.nom }}</h1>
             <EngagementBadgeStatut :utilisateur-id="id" taille="sm" />
+            <AfricansPointIdentification :membre="profil.id" avec-libelle />
           </div>
           <div v-if="titresJeu.length" class="mt-2 flex flex-wrap justify-center gap-2 sm:justify-start">
             <span

@@ -245,17 +245,16 @@
     "fil_mon_espace": "Nokku am"
   },
   "gouvernance": {
-    "badhabits": {
-      "aide": "Ko honɗum woni BadGoodhabits ?",
+    "goodhabits": {
+      "aide": "Ko honɗum woni Goodways ?",
       "erreur_chargement": "Loowgol walliɗe waawaaki",
       "feliciter": "Mantu",
-      "gravite": "Teddeendi",
       "impact": "Nafoore",
       "impact_niveau": "Nafoore {niveau}",
-      "meta_description": "Feññinde golle bonɗe e mantude golle moƴƴe.",
-      "meta_titre": "BadGoodhabits : Laamu yimɓe | AfricanS",
+      "meta_description": "Hollitee golle moƴƴe yeeyooje e ƴellitooje.",
+      "meta_titre": "Goodways : Laamu yimɓe | AfricanS",
       "preuve": "Seedee",
-      "sous_titre": "Feññinde golle bonɗe e mantude golle moƴƴe",
+      "sous_titre": "Hollitee golle moƴƴe yeeyooje e ƴellitooje.",
       "vide": "Walliɗe bayyinaaɗe ina njiyee ɗoo."
     },
     "compteurs": {
@@ -264,7 +263,7 @@
       "soutiens": "{n} wallitgol | {n} wallitgol | {n} wallitte"
     },
     "decouverte": {
-      "badhabits": {
+      "goodhabits": {
         "fonctions": {
           "capitaliser": {
             "texte": "Tagee doggol golle moƴƴe ɗe waɗtetee.",
@@ -274,26 +273,19 @@
             "texte": "Saaktee walliɗe e mahol renndo ngam anndinde ɗe.",
             "titre": "Senndu no feewi"
           },
-          "signaler": {
-            "texte": "Winndee golle bonɗe e seedeeji (foto, dokimaaji PDF).",
-            "titre": "Habru ko bonnata"
-          },
           "valoriser": {
             "texte": "Hollitee golle moƴƴe yeeyooje e ƴellitooje.",
             "titre": "Teddin ko ɓuri moƴƴude"
           }
         },
-        "intro": "Golle amen ñalawma kala ina mbaɗa Afirik jaŋngo. {marque} ko nokku yimɓe ngam {bonnes} e {nuit} nafoore renndo, e hoore geɗe goonga tabbintinteeɗe : ngam ɓamtude kamɓe fof mbaɗɗaagal, laaɓal e ngenndiyaagal golloowal.",
+        "intro": "Golle amen ñalawma kala ina mbaɗa Afirik jaŋngo. {marque} ko nokku yimɓe ngam {bonnes}, e hoore geɗe goonga tabbintinteeɗe : ngam ɓamtude kamɓe fof mbaɗɗaagal, laaɓal e ngenndiyaagal golloowal.",
         "intro_bonnes": "jalbinde golle moƴƴe",
-        "intro_nuit": "habrude ko bonnata",
         "objectif": "Semmbinde ngenndiyaagal e anndude mbaɗɗaagal, ɓamtude laaɓal e jaabaade golle, e saaktude misalaaji moƴƴi ƴellitooji yimɓe ɗuuɗɓe.",
         "outils": {
-          "gravite": "Teddeendi & nafoore",
           "partage": "Senndugol e renndo",
-          "photos": "Foto & dokimaaji (PDF)",
-          "signalements": "Habrugol e seedeeji"
+          "photos": "Foto & dokimaaji (PDF)"
         },
-        "sous_titre": "Feññinde ko bonnata, mantude ko ƴellitata"
+        "sous_titre": "Teddin ko ɓuri moƴƴude"
       },
       "commun": {
         "faire": "Ko on mbaawi waɗde ɗoon",
@@ -350,7 +342,7 @@
             "titre": "Hollu miijo"
           }
         },
-        "intro": "Afirik ina heewi miijooji e mbaawka. {marque} ko nokku hakkillaaji kawtiiɗi : ɗo miijooji, ganndal e ŋeñaagu mottondirta ngam miijaade, kamɓe fof, {reponses} caɗeele kontinan, jiyaaɓe Afirik e diaspora.",
+        "intro": "Afirik ina heewi miijooji e mbaawka. {marque} ko nokku hakkillaaji kawtiiɗi : ɗo miijooji, ganndal e ŋeñaagu mottondirta ngam miijaade, kamɓe fof, {reponses} caɗeele kontinan, ɓiɓɓe Afirik e diaspora.",
         "intro_reponses": "jaabawol goonga",
         "objectif": "Feññinde laabi keyi ngam ɓamtaare Afirik, yaajnude tawtoreede yimɓe e miijooji mawɗi, e ɓadaade annduɓe, duɗe e yimɓe.",
         "outils": {
@@ -407,14 +399,9 @@
       "aucune": "Alaa wallitannde tawo",
       "contributions": "Walliɗe",
       "dernieres": "Walliɗe sakkitorɗe",
-      "espaces": {
-        "badhabits": "Habrugol golle bonɗe e taƴe bonɗe.",
-        "factcheck": "Tabbintingol goonga e haɗgol fewnde.",
-        "ideaforces": "Hollirɗe miijooji e doole moƴƴe ngam Afirik."
-      },
       "espaces_titre": "Nokkuuji tati yimɓe",
       "explorer": "Ndaar",
-      "meta_description": "Naatnude Afirikaŋkooɓe e jiyaaɓe Afirik e diaspora e moƴƴingol laamu politik, renndo e faggudu Afirik.",
+      "meta_description": "Naatnude Afirikaŋkooɓe e ɓiɓɓe Afirik e diaspora e moƴƴingol laamu politik, renndo e faggudu Afirik.",
       "meta_titre": "Novagouv : Laamu yimɓe | AfricanS",
       "sous_titre": "Wallitee e moƴƴingol renndo amen",
       "vide": "Walliɗe nokkuuji tati ɗii ina njiyee ɗoo nde ɗe bayyinaa."
@@ -454,15 +441,13 @@
       "televersement_impossible": "Yeeɓgol waawaaki",
       "ville": "Wuro / Lattol / Nokku"
     },
-    "modale_badhabits": {
+    "modale_goodhabits": {
       "ajouter_modalite": "Ɓeydu laawol",
-      "ajouter_solution": "Ɓeydu hollirde",
       "anonyme": "Bayyin tawa alaa innde",
       "anonyme_aide": "Innde mon holletaake e yimɓe fof",
       "aucun_media": "Alaa medya. Ɓeydee URLuuji foto maa widewooji si ina haani.",
       "aucune_modalite": "Alaa laawol. Ɓeydee hay laawol goonga gootol.",
-      "aucune_solution": "Alaa hollirde. Hollee laabi goonga (suɓaade).",
-      "categories_bonne": {
+      "categories": {
         "civisme": "Ngenndiyaagal",
         "education": "Jaŋde",
         "environnement": "Taariindi",
@@ -474,25 +459,9 @@
         "solidarite": "Wallondiral",
         "transparence": "Laaɓal"
       },
-      "categories_mauvaise": {
-        "acces_services_limite": "Heɓgol golle laamu famɗii",
-        "corruption": "Ŋoŋngu",
-        "infrastructure_degradee": "Mahdi bonɗi",
-        "insalubrite": "Tuunde",
-        "probleme_securite": "Caɗeele kisal",
-        "service_public_defaillant": "Golle laamu ɗe moƴƴaa"
-      },
-      "courriel": "Imeel",
-      "description_placeholder_bonne": "Sifee seeɗa ndee golle moƴƴe…",
-      "description_placeholder_mauvaise": "Sifee seeɗa caɗeele ɗee…",
-      "details": "Cikkitte caɗeele",
-      "details_placeholder": "Firee no feewi caɗeele ɗee, ngonka mum, battane mum…",
+      "description_placeholder": "Sifee seeɗa ndee golle moƴƴe…",
       "erreurs": {
-        "courriel": "Hollee imeel moƴƴo.",
-        "details": "Cikkitte caɗeele ina poti heɓde alkule 10 ɓuri famɗude.",
-        "identite": "Innde e yettoore mon e kaayitaaji laamu ina njaɓɓi ngam habrugol.",
-        "modalite": "Ɓeydee hay laawol waɗtagol gootol.",
-        "telephone": "Hollee limoore telefon."
+        "modalite": "Ɓeydee hay laawol waɗtagol gootol."
       },
       "etapes": {
         "detail": "Cikkitte",
@@ -500,35 +469,21 @@
         "preuves": "Seedeeji & nokku",
         "publication": "On & bayyingol"
       },
-      "identite": "Kabaaruuji ndimaagu mon",
-      "identite_aide": "Habrugol waawaa wonde alaa innde : ina foti on cenndon innde mon goonga e jokkondiral mon.",
       "modalite_placeholder": "Laawol {n}…",
       "modalites": "Laabi goonga ngam waɗtude",
       "modalites_aide": "Sifee laabi goonga ngam waɗtude ndee golle moƴƴe : daawe, sarɗiiji, kaɓirɗe…",
       "modalites_max": "(laabi 10 ɓuri ɗuuɗude)",
-      "nom": "Yettoore (kaayitaaji laamu)",
-      "prenom": "Innde (kaayitaaji laamu)",
       "preuves": "Seedeeji (foto maa PDF)",
       "preuves_aide": "Haa fiilde 5 (foto JPEG, PNG, WebP maa PDF).",
-      "publication_bonne": "Mantoore mon bayyinte jooni jooni. Ngonee e goonga e ƴellitgol.",
-      "publication_mauvaise": "Habrugol mon bayyinte jooni jooni. Ngonee e goonga e teddungal.",
+      "publication": "Mantoore mon bayyinte jooni jooni. Ngonee e goonga e ƴellitgol.",
       "reproductibilite": "Waɗtagol / Ɗowgol",
       "reproductibilite_placeholder": "Hol no renndooji goɗɗi mbaawi waɗtude ndee golle ?",
       "retirer_modalite": "Ittu laawol {n}",
       "retirer_preuve": "Ittu seedee {n}",
-      "retirer_solution": "Ittu hollirde {n}",
-      "solution_placeholder": "Hollirde {n}…",
-      "solutions": "Laabi hollaaɗi",
-      "solutions_max": "(hollirɗe 10 ɓuri ɗuuɗude)",
-      "sous_titre_bonne": "Teddinde golle laamu yeeyooje",
-      "sous_titre_mauvaise": "Feññinde caɗeele laamu",
-      "telephone": "Jokkondiral (telefon)",
-      "temoignages": "Seedeeji",
-      "temoignages_placeholder_bonne": "Seedeeji, limle, medyaaji…",
-      "temoignages_placeholder_mauvaise": "Seedeeji yimɓe heɓɓe battane maa yiyɓe ko waɗi…",
-      "temoignages_preuves": "Seedeeji / Seedeeji goonga",
-      "titre_placeholder_bonne": "Ɓeyngu golle moƴƴe ɗee e konngol gootol…",
-      "titre_placeholder_mauvaise": "Ɓeyngu golle bonɗe ɗee e konngol gootol…"
+      "sous_titre": "Teddinde golle laamu yeeyooje",
+      "temoignages": "Seedeeji / Seedeeji goonga",
+      "temoignages_placeholder": "Seedeeji, limle, medyaaji…",
+      "titre_placeholder": "Ɓeyngu golle moƴƴe ɗee e konngol gootol…"
     },
     "modale_factcheck": {
       "caracteres": "{n} alkule (min 10)",
@@ -615,17 +570,10 @@
       }
     },
     "niveaux": {
-      "gravite": {
-        "critique": "Ina hulɓinii",
-        "faible": "Famɗunde",
-        "grave": "Teddunde",
-        "moyenne": "Hakkunde"
-      },
       "impact": {
         "exemplaire": "Yeeyoowo",
         "faible": "Famɗuɗo",
-        "fort": "Semmbiiɗo",
-        "moyen": "Hakkunde"
+        "fort": "Semmbiiɗo"
       }
     },
     "partage": {

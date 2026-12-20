@@ -13,6 +13,7 @@
     "fermer": "tëj",
     "capitale": "Péey :",
     "categories": {
+      "applications": "Aplikaasioŋ yi",
       "evenements": "Xew-xew yi",
       "marche": "Marse Afrig",
       "bibliotheque": "Dencukaay téere",
@@ -24,7 +25,7 @@
       "formations": "Tàggat yi",
       "sabbatiques": "Weccoo yu sabbatik",
       "opportunites": "Ay jot ci Afrig",
-      "africantives": "Africantives",
+      "africantives": "Africans International",
       "proverbes": "Léebu ak waxi mag",
       "membres": "Ñi bokk",
       "factcheck": "FactCheck",
@@ -66,131 +67,7 @@
   },
   "nav": {
     "fil": "Xibaar yi",
-    "activites": "Jëf yi",
-    "communaute": "Mbooloo",
-    "application": "Aplikaasiyoŋ African",
-    "aria_principale": "Wëru bu njëkk",
-    "route_non_rattachee": "Yoon wii lëkkaloogul ak dara ba leegi",
-    "replier": "Lempal aplikaasiyoŋi {univers}",
-    "deplier": "Tàllal aplikaasiyoŋi {univers}"
-  },
-  "univers": {
-    "africarise": {
-      "label": "Africarise",
-      "subtitle": "Aada ak boppu",
-      "description": "Gisal te màggal barewaayu aada ak boppu Afrig",
-      "apps": {
-        "afrolang": {
-          "label": "Afrolang",
-          "description": "Nanu musal sunuy làkk"
-        },
-        "codimoi": {
-          "label": "Codimoi",
-          "description": "Nanu aar sunuy aada yi gëna baax"
-        },
-        "afripulse": {
-          "label": "Afripulse",
-          "description": "Nanu siiwal sunu Afrig"
-        },
-        "africaculture": {
-          "label": "Africa-culture",
-          "description": "Nanu woomle fii ak feneen ci sunu aada yu bare"
-        }
-      }
-    },
-    "opafrica": {
-      "label": "Opafrica",
-      "subtitle": "Ay jot",
-      "description": "Jàpp jot yi te jëf ci lu wóor ngir yokkute kontinaa bi",
-      "apps": {
-        "rootstree": {
-          "label": "Rootstree",
-          "description": "Rëdd garabu askanam"
-        },
-        "africonnect": {
-          "label": "Africonnect",
-          "description": "Gisaat ku nga réer"
-        },
-        "diapertise": {
-          "label": "Diapertise",
-          "description": "Jëfandikoo xam-xam bu kawe"
-        },
-        "sabbafrica": {
-          "label": "Sabbafrica",
-          "description": "Jox sa xam-xam ci liggéey bu ñu dul fey"
-        },
-        "afromarket": {
-          "label": "AfroZMarket",
-          "description": "Marse bu Afrig gépp"
-        }
-      }
-    },
-    "novagouv": {
-      "label": "Novagouv",
-      "subtitle": "Njiiteef",
-      "description": "Siiwal njiiteef ju leer te am kilifteef ci Afrig",
-      "apps": {
-        "factcheck": {
-          "label": "Factcheck",
-          "description": "Seetlu xalaat yu ñu jàpp ci Afrig"
-        },
-        "ideaforces": {
-          "label": "Ideaforces",
-          "description": "Séddoo xalaat ak yoon ci mbiri yokkute"
-        },
-        "badgoodhabits": {
-          "label": "BadGoodhabits",
-          "description": "Yégle walla sant ay jikko"
-        }
-      }
-    },
-    "mindshiftlab": {
-      "label": "Mindshiftlab",
-      "subtitle": "Tàggat ak xam-xam",
-      "description": "Tàggatu te yokk ay mën-mën yu bees ngir kontinaa bi",
-      "apps": {
-        "africalive": {
-          "label": "Africalive",
-          "description": "Waajal ab xew-xew buy màggal Afrig ak yokkuteem"
-        },
-        "humantech": {
-          "label": "Humantech",
-          "description": "Waxtaan ak ab dencukaay téere bu nit"
-        },
-        "librafrica": {
-          "label": "Librafrica",
-          "description": "May Afrigeen yi ak lekool yi ñu xool say siiwal"
-        },
-        "muniversa": {
-          "label": "Muniversa",
-          "description": "Mindshift University of Africa, jàngale ci mbir yi gëna am solo"
-        }
-      }
-    },
-    "africantives": {
-      "label": "Africantives",
-      "subtitle": "Ay jëf ak porose",
-      "description": "Màggal jëf ak porose yiy yokk kontinaa bi"
-    },
-    "africamood": {
-      "label": "Africamood",
-      "subtitle": "Medya",
-      "description": "Topp xibaari medya ak aada yu kontinaa Afrig",
-      "apps": {
-        "vidafrica": {
-          "label": "Vidafrica",
-          "description": "Sa misig ak ay wideyo yu taxaw ci Afrig, ci sa loxo"
-        },
-        "tele": {
-          "label": "Tele",
-          "description": "Tele buy liggéeyal booloo ak yokkuteg Afrig"
-        },
-        "radio": {
-          "label": "Rajo",
-          "description": "Rajo buy liggéeyal booloo ak yokkuteg Afrig"
-        }
-      }
-    }
+    "aria_principale": "Wëru bu njëkk"
   },
   "carte_evenement": {
     "type": "Xeet : {type}"
@@ -285,8 +162,8 @@
     "rechercher": "Seetal ci AfricanS",
     "rechercher_placeholder": "Seetal ci AfricanS…",
     "mon_compte": "Sama kont",
-    "decouvrir": "Gisal AfricanS",
-    "administration": "Jiiteef"
+    "administration": "Jiiteef",
+    "decouvrir": "Gisal AfricanS"
   },
   "lateral": {
     "attout": {
@@ -306,11 +183,11 @@
           "description": "Xew-xew ak ndaje ci saa si"
         },
         "centres": {
-          "label": "Africa-culture",
+          "label": "Afroculture",
           "description": "Weccoo aada diggante Afrig ak ñi nekk bitim-réew"
         },
         "marche_africain": {
-          "label": "AfroZMarket",
+          "label": "AfroZmarket",
           "description": "Marse bu Afrig gépp"
         },
         "experts": {
@@ -342,7 +219,7 @@
           "description": "Medya ak xibaari kontinaa bi"
         },
         "africantives": {
-          "label": "Africantives",
+          "label": "Africans International",
           "description": "Ay xeltu ak startup yu Afrig"
         },
         "retrouve_amis": {
@@ -438,18 +315,17 @@
     "mon_espace": "Sama Béreb",
     "gouvernance": "Njiiteef",
     "factcheck": "FactCheck",
-    "badhabits": "BadGoodhabits",
-    "bad_good_habits": "BadGoodHabits",
+    "goodhabits": "Goodways",
     "ideaforces": "IdeaForces",
     "bibliotheques": "Dencukaay téere yi",
     "actions": "Jëf yi",
     "medias": "Medya",
-    "radios": "Rajo yi",
-    "radio": "Rajo",
+    "radios": "Africans Radio",
+    "radio": "Africans Radio",
     "africans": "Africans",
     "nationales": "Yu réew",
-    "tele": "Tele",
-    "africa_culture": "AfricaCulture",
+    "tele": "Africans Télé",
+    "africa_culture": "Afroculture",
     "echanges_sabbatiques": "Weccoo yu Sabbatik",
     "opportunite_afrique": "Ay jot ci Afrig",
     "africain_afro_americain": "Afrocult",

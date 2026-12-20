@@ -19,12 +19,15 @@ interface Aujourdhui {
 
 const userStore = useUserStore()
 const { adminFetch } = useAdmin()
+const { estAdministrateur, espaces } = useAccesAdmin()
 const { erreur: erreurFiles, rafraichir, total, enAttente, plusAncien, charge } = useAdminATraiter()
 
 const jour = ref<Aujourdhui | null>(null)
 const erreurJour = ref(false)
 
 const chargerJour = async () => {
+  // Chiffres de toute la plateforme : réservés aux administrateurs.
+  if (!estAdministrateur.value) return
   erreurJour.value = false
   try {
     const r = await adminFetch<{ data: Aujourdhui | null }>('/api/admin/aujourdhui')
@@ -165,7 +168,30 @@ const quand = (iso: string, genre: string) => {
       </p>
     </section>
 
-    <div class="grid gap-6 lg:grid-cols-2">
+    <!-- Modérateur d'un module : ses écrans, à la place des chiffres généraux -->
+    <section v-if="!estAdministrateur" aria-labelledby="titre-ecrans">
+      <h2 id="titre-ecrans" class="text-sm font-semibold text-base-content/70">Vos écrans</h2>
+      <ul class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <template v-for="espace in espaces" :key="espace.cle">
+          <template v-for="groupe in espace.groupes" :key="groupe.libelle">
+            <li v-for="e in groupe.entrees" :key="e.route">
+              <NuxtLink
+                :to="e.route"
+                class="flex h-full items-center gap-3 rounded-box border border-base-300 bg-base-100 p-4 transition-colors hover:border-primary"
+              >
+                <font-awesome-icon :icon="['fas', e.icone]" class="size-4 shrink-0 text-primary" />
+                <span class="min-w-0">
+                  <span class="block font-semibold leading-snug">{{ e.libelle }}</span>
+                  <span class="block text-sm text-base-content/60">{{ groupe.libelle }}</span>
+                </span>
+              </NuxtLink>
+            </li>
+          </template>
+        </template>
+      </ul>
+    </section>
+
+    <div v-else class="grid gap-6 lg:grid-cols-2">
       <!-- Cette semaine -->
       <section class="rounded-box border border-base-300 bg-base-100 p-5" aria-labelledby="titre-semaine">
         <h2 id="titre-semaine" class="text-sm font-semibold text-base-content/70">Ces 7 derniers jours</h2>

@@ -1,0 +1,52 @@
+{
+  "volets": {
+    "aria": "Sassan Africalive",
+    "evenements": "Taruka",
+    "videos": "Bidiyo",
+    "themes": "Jigogi da shawarwari"
+  },
+  "videos": {
+    "publier": "Wallafa bidiyo",
+    "sous_titre": "Mafita ta zahiri, waɗanda masu amfani da su suka ɗauka",
+    "nombre": "babu bidiyo | bidiyo {n} | bidiyo {n}",
+    "rechercher": "Nemo bidiyo",
+    "vide": "Babu bidiyo tukuna.",
+    "vide_filtre": "Babu bidiyon da ya dace da waɗannan sharuɗɗa.",
+    "toutes": "Duk bidiyo",
+    "miennes": "Bidiyona",
+    "miennes_vide": "Ba ka aika bidiyo ba tukuna.",
+    "introuvable": "Wannan bidiyon babu shi ko kuma ba ya kan layi.",
+    "voir_initiative": "Duba shirin",
+    "supprimer": "A goge \"{titre}\"? Bidiyon zai ɓace daga Africalive ma."
+  },
+  "etats": {
+    "en_cours": "Ana shirya shi",
+    "en_attente": "Yana jiran amincewa",
+    "publie": "An wallafa",
+    "refuse": "An ƙi"
+  },
+  "formulaire": {
+    "sous_titre": "Daga minti ɗaya zuwa biyar. Tawagar tana kallonsa kafin a wallafa.",
+    "titre": "Taken bidiyo",
+    "fichier": "Daga na'urata",
+    "youtube": "Hanyar YouTube",
+    "choisir": "Zaɓi bidiyo",
+    "changer": "Canza bidiyo",
+    "formats": "MP4, MOV ko WebM, minti 5 da MB 300 mafi yawa",
+    "envoyer": "Aika bidiyon",
+    "envoi": "Ana aikawa: {n}%",
+    "ne_pas_fermer": "Ka bar wannan shafin a buɗe yayin aikawa.",
+    "succes": "An aika bidiyon. Za a sanar da kai bayan tawagar ta kalle shi."
+  },
+  "erreurs": {
+    "poids": "Wannan bidiyon ya wuce MB 300. Ka gajarta shi ko ka ɗauka a 720p.",
+    "duree": "Wannan bidiyon ya wuce minti 5.",
+    "video": "Ƙara bidiyo ko hanyar YouTube.",
+    "theme": "Zaɓi jigo; idan \"Wani\" ne, ka fayyace shi.",
+    "envoi": "Aikawa ta gaza. Duba haɗin intanet ɗinka ka sake gwadawa."
+  },
+  "initiative": {
+    "succes": "An wallafa shirin. Bidiyonsa zai bayyana bayan tawagar ta kalle shi.",
+    "echec": "An wallafa shirin, amma ba a aika bidiyonsa ba: {erreur} Za ka iya wallafa shi daga Africalive."
+  }
+}

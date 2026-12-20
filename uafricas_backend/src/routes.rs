@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil_contenus, coffre, i18n};
+use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, afrolang_lexique, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil_contenus, coffre, i18n, identite, contact};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -32,6 +32,10 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
             .service(
                 web::scope("/admin")
                     .route("/me", web::get().to(admin::admin_me))
+                    // Contrôle des pièces d'identité
+                    .route("/identites", web::get().to(admin::identites::lister))
+                    .route("/identites/{id}/fichiers/{face}", web::get().to(admin::identites::fichier))
+                    .route("/identites/{id}/decision", web::post().to(admin::identites::decider))
                     // Utilisateurs
                     .route("/utilisateurs", web::get().to(admin::utilisateurs::lister_utilisateurs))
                     .route("/utilisateurs", web::post().to(admin::utilisateurs::creer_utilisateur))
@@ -202,7 +206,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/annonces/{id}/medias", web::post().to(admin::annonces::ajouter_media_annonce))
                     .route("/annonces/{id}/medias/{media_id}", web::delete().to(admin::annonces::retirer_media_annonce))
                     .route("/annonces/{id}/medias/ordre", web::put().to(admin::annonces::reordonner_medias_annonce))
-                    // AfroZMarket (ZLECAf) - acteurs à vérifier, filières par pays
+                    // AfroZmarket (ZLECAf) - acteurs à vérifier, filières par pays
                     .route("/zlecaf/acteurs", web::get().to(admin::zlecaf::lister_acteurs))
                     .route("/zlecaf/acteurs/{id}/publier", web::post().to(admin::zlecaf::publier_acteur))
                     .route("/zlecaf/acteurs/{id}/refuser", web::post().to(admin::zlecaf::refuser_acteur))
@@ -483,6 +487,14 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/afrolang/salles/{salle_id}/moderateurs", web::post().to(admin::moderateurs_afrolang::designer_moderateur))
                     .route("/afrolang/salles/{salle_id}/moderateurs/{utilisateur_id}", web::delete().to(admin::moderateurs_afrolang::retirer_moderateur))
                     // AfroLang - Ressources & liens externes (feature 005, US6)
+                    .route("/afrolang/publications", web::get().to(admin::publications_afrolang::lister_publications))
+                    .route("/afrolang/publications/{id}/retirer", web::post().to(admin::publications_afrolang::retirer_publication))
+                    .route("/africalive/videos", web::get().to(admin::africalive_videos::lister_videos))
+                    .route("/africalive/videos/{id}/publier", web::post().to(admin::africalive_videos::publier_video))
+                    .route("/africalive/videos/{id}/refuser", web::post().to(admin::africalive_videos::refuser_video))
+                    .route("/afrolang/lexique", web::get().to(admin::lexique_afrolang::lister_mots))
+                    .route("/afrolang/lexique/{id}/valider", web::post().to(admin::lexique_afrolang::valider_mot))
+                    .route("/afrolang/lexique/{id}/refuser", web::post().to(admin::lexique_afrolang::refuser_mot))
                     .route("/afrolang/ressources/en-attente", web::get().to(admin::sessions_afrolang::lister_liens_en_attente))
                     .route("/afrolang/ressources/{id}/publier", web::post().to(admin::sessions_afrolang::publier_lien))
                     .route("/afrolang/ressources/{id}/refuser", web::post().to(admin::sessions_afrolang::refuser_lien))
@@ -516,14 +528,14 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/factcheck/{id}/commentaires/{commentaire_id}", web::delete().to(admin::gouvernance::supprimer_commentaire_factcheck))
                     .route("/factcheck/{id}/reactions", web::get().to(admin::gouvernance::obtenir_reactions_factcheck))
                     // Gouvernance - Mauvaises pratiques
-                    .route("/bad-habits", web::get().to(admin::gouvernance::lister_bad_habits))
-                    .route("/bad-habits", web::post().to(admin::gouvernance::creer_bad_habit))
-                    .route("/bad-habits/{id}", web::get().to(admin::gouvernance::obtenir_bad_habit))
-                    .route("/bad-habits/{id}", web::put().to(admin::gouvernance::modifier_bad_habit))
-                    .route("/bad-habits/{id}", web::delete().to(admin::gouvernance::supprimer_bad_habit))
-                    .route("/bad-habits/{id}/medias", web::get().to(admin::gouvernance::lister_medias_bad_habit))
-                    .route("/bad-habits/{id}/medias", web::post().to(admin::gouvernance::ajouter_media_bad_habit))
-                    .route("/bad-habits/{id}/medias/{media_id}", web::delete().to(admin::gouvernance::retirer_media_bad_habit))
+                    .route("/goodhabits", web::get().to(admin::gouvernance::lister_bonnes_pratiques))
+                    .route("/goodhabits", web::post().to(admin::gouvernance::creer_bonne_pratique))
+                    .route("/goodhabits/{id}", web::get().to(admin::gouvernance::obtenir_bonne_pratique))
+                    .route("/goodhabits/{id}", web::put().to(admin::gouvernance::modifier_bonne_pratique))
+                    .route("/goodhabits/{id}", web::delete().to(admin::gouvernance::supprimer_bonne_pratique))
+                    .route("/goodhabits/{id}/medias", web::get().to(admin::gouvernance::lister_medias_bonne_pratique))
+                    .route("/goodhabits/{id}/medias", web::post().to(admin::gouvernance::ajouter_media_bonne_pratique))
+                    .route("/goodhabits/{id}/medias/{media_id}", web::delete().to(admin::gouvernance::retirer_media_bonne_pratique))
                     // Gouvernance - Idees forces
                     .route("/idea-forces", web::get().to(admin::gouvernance::lister_idea_forces))
                     .route("/idea-forces", web::post().to(admin::gouvernance::creer_idea_force))
@@ -776,7 +788,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/factcheck/upload-preuve", web::post().to(gouvernance::uploader_preuve_factcheck))
                     .route("/factcheck/{id}/reaction", web::post().to(gouvernance::reagir_factcheck))
                     .route("/factcheck/{id}/signalement", web::post().to(gouvernance::signaler_factcheck))
-                    .route("/bad-habits", web::post().to(gouvernance::creer_bad_habit_public))
+                    .route("/goodhabits", web::post().to(gouvernance::creer_bonne_pratique_public))
                     .route("/idea-forces", web::post().to(gouvernance::creer_idea_force_public)),
             )
             // Liste publique des pays pour selecteurs
@@ -959,6 +971,17 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/badges/{utilisateur_id}", web::get().to(engagement::badges_utilisateur))
                     .route("/niveau/{utilisateur_id}", web::get().to(engagement::niveau_utilisateur)),
             )
+            // Vidéos courtes d'Africalive (migration 76). `/moi` avant `/{id}`.
+            .service(
+                web::scope("/africalive/videos")
+                    .route("", web::get().to(africalive_videos::lister_videos))
+                    .route("", web::post().to(africalive_videos::deposer_video))
+                    .route("/moi", web::get().to(africalive_videos::lister_mes_videos))
+                    .route("/{id}", web::get().to(africalive_videos::obtenir_video))
+                    .route("/{id}", web::delete().to(africalive_videos::supprimer_ma_video)),
+            )
+            // Formulaire de contact : ouvert aux visiteurs, limité par adresse IP.
+            .route("/contact", web::post().to(contact::envoyer_message))
             // Partenaires et bailleurs, publicités du fil (migration 57).
             // Littéraux (`/miens`, `/fil`) déclarés AVANT les routes à `{id}`.
             .route("/partenaires", web::get().to(partenaires::lister_partenaires))
@@ -968,6 +991,10 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
             .route("/publicites/fil", web::get().to(partenaires::publicites_du_fil))
             // Contenus illustrés à intercaler dans le fil (sites, plats, personnes, Découvertes).
             .route("/fil/contenus", web::get().to(fil_contenus::contenus_du_fil))
+            // Identification des membres (migration 69)
+            .route("/identite", web::get().to(identite::mon_identification))
+            .route("/identite", web::post().to(identite::deposer))
+            .route("/identite", web::delete().to(identite::retirer))
             // Coffre-fort familial (migration 59). `/personnes` AVANT `/{id}`.
             .service(
                 web::scope("/coffres")
@@ -991,7 +1018,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
             )
             .route("/publicites/{id}", web::delete().to(partenaires::retirer_publicite))
             .route("/publicites/{id}/clic", web::post().to(partenaires::noter_clic))
-            // AfroZMarket (ZLECAf) : filières par pays, annuaire des acteurs.
+            // AfroZmarket (ZLECAf) : filières par pays, annuaire des acteurs.
             // `/acteurs/miens` est déclarée AVANT `/acteurs/{id}`.
             .service(
                 web::scope("/zlecaf")
@@ -1099,6 +1126,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("", web::get().to(membres::lister_membres))
                     // Mur communautaire des profils partagés (avant /{id})
                     .route("/partages", web::get().to(profil_social::lister_partages_profils))
+                    .route("/niveaux", web::get().to(identite::niveaux))
                     .route("/{id}", web::get().to(membres::obtenir_membre))
                     .route("/{id}/partages", web::post().to(profil_social::partager_profil))
                     .route("/{id}/signalement", web::post().to(profil_social::signaler_profil)),
@@ -1342,6 +1370,12 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     // Messagerie de session (feature 005, US6)
                     .route("/sessions/{id}/messages", web::get().to(afrolang::lister_messages_session))
                     .route("/sessions/{id}/messages", web::post().to(afrolang::envoyer_message_session))
+                    // Lexique collaboratif (migration 70)
+                    .route("/lexique", web::get().to(afrolang_lexique::lister_lexique))
+                    .route("/lexique", web::post().to(afrolang_lexique::proposer_mots))
+                    .route("/lexique/langues", web::get().to(afrolang_lexique::lister_langues_lexique))
+                    .route("/lexique/moi", web::get().to(afrolang_lexique::lister_mes_mots))
+                    .route("/lexique/mots/{id}", web::delete().to(afrolang_lexique::retirer_mon_mot))
                     // Propositions communautaires (feature 001-admin-salles-publiques, US1)
                     .route("/propositions", web::post().to(afrolang::soumettre_proposition))
                     .route("/propositions/moi", web::get().to(afrolang::lister_mes_propositions))

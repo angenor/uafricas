@@ -1,8 +1,8 @@
 {
   "liste": {
-    "titre_page": "Africa-culture: ebe omenala ndị Afrịka na ndị sitere n'Afrịka · AfricanS",
+    "titre_page": "Afroculture: ebe omenala ndị Afrịka na ndị sitere n'Afrịka · AfricanS",
     "meta_description": "Chọpụta ebe omenala ndị Afrịka na ndị sitere n'Afrịka n'ụwa niile. Ihe omume, mmemme na ọrụ omenala.",
-    "aide": "Gịnị bụ Africa-culture?",
+    "aide": "Gịnị bụ Afroculture?",
     "intro": "Ebe omenala ndị Afrịka na ndị sitere n'Afrịka (CCAD) na-ewelite ụkpụrụ na omume ọma ndị mmadụ si Afrịka ma ọ bụ sitere n'Afrịka nwekọrọ. Ha na-anabata ngosi, ihe nkiri na nzukọ n'etiti omenala, n'Afrịka na na mpụga ya.",
     "erreur_chargement": "Enweghị ike ibu ebe omenala ndị ahụ",
     "aucune_correspondance": "Ọ dịghị ebe omenala kwekọrọ n'ihe ị chọrọ",
@@ -101,8 +101,8 @@
   "detail": {
     "equipe": "Otu ndị ọrụ",
     "a_venir": "ihe omume {compte} na-abịa | ihe omume {compte} na-abịa",
-    "titre_page": "{nom}: Africa-culture · AfricanS",
-    "titre_page_defaut": "Ebe omenala: Africa-culture · AfricanS",
+    "titre_page": "{nom}: Afroculture · AfricanS",
+    "titre_page_defaut": "Ebe omenala: Afroculture · AfricanS",
     "meta_description": "{nom}: enweghị ihe omume a haziri. | {nom}: ihe omume {n} a haziri. | {nom}: ihe omume {n} a haziri.",
     "meta_description_defaut": "Ebe omenala ndị Afrịka na ndị sitere n'Afrịka",
     "centre_culturel": "Ebe omenala",

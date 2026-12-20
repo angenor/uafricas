@@ -1,5 +1,5 @@
 <template>
-  <!-- Annonce AfroZMarket dans le fil. La carte de la vitrine
+  <!-- Annonce AfroZmarket dans le fil. La carte de la vitrine
        (`MarcheAnnonceCard`) est un `NuxtLink` qui enveloppe tout : elle ne
        peut pas porter la barre d'interactions du fil, dont les boutons
        seraient des liens imbriqués. D'où cette carte-ci, sur la coque
@@ -48,6 +48,7 @@ const photo = computed(() => urlMedia(props.annonce.photo_url))
 const auteur = computed(() => ({
   nom: `${props.annonce.user.prenom ?? ''} ${props.annonce.user.nom ?? ''}`.trim() || t('marche.fil.un_membre'),
   action: t('marche.fil.action'),
+  id: props.annonce.user.uid,
 }))
 
 /**

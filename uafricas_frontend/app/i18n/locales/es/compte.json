@@ -156,5 +156,29 @@
     "intro": "Has sido recomendado(a) para acompañar algunas salas de Afrolang. Acepta o rechaza cada propuesta.",
     "vide": "Ninguna recomendación para mostrar.",
     "filtres": { "acceptees": "Aceptadas", "refusees": "Rechazadas", "retirees": "Retiradas" }
+  },
+  "identification": {
+    "titre": "Nivel de identificación",
+    "intro": "Un punto de color junto a su nombre indica a los demás miembros cómo está identificada su cuenta. Su número y su documento nunca se muestran.",
+    "votre_niveau": "Su nivel",
+    "validee": "Su identidad está validada y su documento se ha borrado. Cambiar de nombre o de fecha de nacimiento retira la validación.",
+    "en_attente": "Documento enviado el {date}, pendiente de control por el equipo.",
+    "retirer": "Retirar mi documento",
+    "telephone_dabord": "Indique primero su número de teléfono.",
+    "renseigner_numero": "Indicar mi número",
+    "ferme": "El envío de documentos de identidad aún no está abierto.",
+    "refusee": "Documento rechazado.",
+    "caduque": "Su nombre o su fecha de nacimiento ha cambiado: envíe de nuevo un documento.",
+    "type": "Documento",
+    "carte_identite": "Documento de identidad",
+    "passeport": "Pasaporte",
+    "page_photo": "Página con la foto",
+    "recto": "Anverso",
+    "verso": "Reverso",
+    "confidentialite": "Su documento se cifra, solo lo lee el equipo de control y se borra en cuanto se decide. JPEG, PNG, WebP o PDF, 10 MB como máximo.",
+    "trop_lourd": "Archivo demasiado grande: 10 MB como máximo.",
+    "envoyer": "Enviar mi documento",
+    "envoi": "Enviando…",
+    "echec": "El envío ha fallado. Inténtelo de nuevo."
   }
 }

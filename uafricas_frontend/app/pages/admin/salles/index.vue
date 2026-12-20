@@ -5,6 +5,8 @@ definePageMeta({ layout: 'admin', middleware: ['admin'] })
 
 const { salles, filtres, pagination, sort, loading, chargerListe, supprimer, allerPage, changerTri, reinitialiserPagination } = useAdminSalles()
 
+const { peut } = useAccesAdmin()
+
 const showDelete = ref(false)
 const deleteTarget = ref<{ id: string; nom: string } | null>(null)
 const deleteLoading = ref(false)
@@ -61,7 +63,7 @@ watch([() => pagination.page, () => pagination.parPage, () => sort.column, () =>
   <div>
     <AdminPageHeader titre="Salles AfroLang" sous-titre="Gerer les salles de visioconference linguistique">
       <template #actions>
-        <NuxtLink to="/admin/salles/create" class="btn btn-primary btn-sm">
+        <NuxtLink v-if="peut('afrolang.modifier')" to="/admin/salles/create" class="btn btn-primary btn-sm">
           <font-awesome-icon icon="plus" class="mr-1" /> Nouvelle salle
         </NuxtLink>
       </template>
@@ -101,10 +103,10 @@ watch([() => pagination.page, () => pagination.parPage, () => sort.column, () =>
       </template>
       <template #actions="{ item }">
         <div class="flex gap-1">
-          <NuxtLink :to="`/admin/salles/${item.id}`" class="btn btn-ghost btn-xs">
-            <font-awesome-icon icon="pen-to-square" />
+          <NuxtLink :to="`/admin/salles/${item.id}`" class="btn btn-ghost btn-xs" :aria-label="peut('afrolang.modifier') ? 'Modifier' : 'Ouvrir'">
+            <font-awesome-icon :icon="peut('afrolang.modifier') ? 'pen-to-square' : 'eye'" />
           </NuxtLink>
-          <button class="btn btn-ghost btn-xs text-error" @click="confirmerSuppression(item)">
+          <button v-if="peut('afrolang.supprimer')" class="btn btn-ghost btn-xs text-error" @click="confirmerSuppression(item)">
             <font-awesome-icon icon="trash" />
           </button>
         </div>

@@ -224,7 +224,7 @@ SELECT sp.id,
 --
 --  Trois formes, et la carte du fil en rend trois variantes différentes :
 --  FactCheck affiche le préjugé ET sa réfutation côte à côte, IdeaForces son
---  objectif, BadGoodhabits sa catégorie et son urgence. Sans les trois, deux
+--  objectif, Goodhabits sa catégorie et son impact. Sans les trois, deux
 --  branches de la carte restent invisibles.
 --
 --  Le préjugé et la réalité vont PAR PAIRE : semer un préjugé sans sa
@@ -263,15 +263,15 @@ SELECT v.titre, p.id, v.descr, v.details, v.categorie, v.urgence::governance.niv
   JOIN shared.pays p ON p.nom = 'Sénégal'
  WHERE NOT EXISTS (SELECT 1 FROM governance.idea_force i WHERE i.titre = v.titre);
 
-INSERT INTO governance.bad_habit (titre, pays_id, description_generale, details_problematique, categorie_probleme, gravite, solutions_proposees, etat, nombre_soutiens, cree_par)
-SELECT v.titre, p.id, v.descr, v.details, v.categorie, v.gravite::governance.niveau_gravite, v.solutions, 'publie', v.soutiens, u.id
+INSERT INTO governance.bad_habit (type_pratique, titre, pays_id, description_generale, details_problematique, categorie_probleme, impact, solutions_proposees, etat, nombre_soutiens, cree_par)
+SELECT 'bonne', v.titre, p.id, v.descr, v.details, v.categorie, v.impact, v.reproduire, 'publie', v.soutiens, u.id
   FROM (VALUES
-    ('Les ordures déversées dans les canaux de drainage',
-     'Chaque saison des pluies, les mêmes quartiers sont inondés. Les canaux sont bouchés bien avant la première averse.',
-     'Le ramassage ne passe pas dans les quartiers non lotis, et les canaux deviennent le dépôt par défaut. L''inondation qui suit n''est pas un aléa climatique, c''est le résultat prévisible de neuf mois d''accumulation.',
-     'insalubrite', 'elevee',
-     'Points de collecte de proximité et curage avant saison, plutôt que l''évacuation d''urgence une fois les maisons sous l''eau.', 63)
-  ) AS v(titre, descr, details, categorie, gravite, solutions, soutiens)
+    ('Un quartier cure ses canaux de drainage avant la saison des pluies',
+     'Chaque année, les habitants se donnent rendez-vous deux samedis de suite pour dégager les canaux. Les rues ne sont plus inondées à la première averse.',
+     E'Choisir deux samedis avant les pluies\nRépartir les rues entre les associations du quartier\nPrévoir des points de collecte pour les déchets sortis des canaux',
+     'initiative_citoyenne', 'exemplaire',
+     'La même organisation convient à tout quartier desservi par des canaux à ciel ouvert.', 63)
+  ) AS v(titre, descr, details, categorie, impact, reproduire, soutiens)
   JOIN iam.utilisateur u ON u.email = 'martialdjezou@gmail.com'
   JOIN shared.pays p ON p.nom = 'Côte d''Ivoire'
  WHERE NOT EXISTS (SELECT 1 FROM governance.bad_habit b WHERE b.titre = v.titre);

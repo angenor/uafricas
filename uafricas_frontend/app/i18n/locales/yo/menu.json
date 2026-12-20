@@ -1,0 +1,166 @@
+{
+  "nav": {
+    "agir": "Gbé ìgbésẹ̀",
+    "jouer": "Ṣeré",
+    "reseauter": "Ìbáṣepọ̀",
+    "telecharger": "Gba áàpù náà sílẹ̀",
+    "bientot": "Láìpẹ́",
+    "deplier_agir": "Ṣàfihàn àwọn ẹ̀ka",
+    "replier_agir": "Fi àwọn ẹ̀ka pamọ́",
+    "ranger": "Ká a jọ",
+    "ranger_aria": "Ká òpó àkójọ jọ",
+    "rouvrir_aria": "Tún òpó àkójọ ṣí",
+    "fermer_panneau": "Pa dé",
+    "autres_applications": "Àwọn áàpù mìíràn : {categorie}"
+  },
+  "explorer": {
+    "titre": "Ṣàwárí",
+    "tout_fermer": "Pa gbogbo rẹ̀ dé",
+    "fermer": "Yọ {application} kúrò nínú Ṣàwárí"
+  },
+  "panneau": {
+    "voir_tout": "Wo gbogbo rẹ̀ : {categorie}"
+  },
+  "categories": {
+    "heritage": {
+      "label": "Ogún alààyè",
+      "titre": "Ogún alààyè",
+      "description": "Àwọn èdè, ìrántí, ìdílé àti ogún àṣà Áfíríkà"
+    },
+    "opportunites": {
+      "label": "Àwọn àǹfààní",
+      "titre": "Àwọn àǹfààní",
+      "description": "Ìrìn-àjò afẹ́, ọjà, iṣẹ́ ìyọ̀ǹda ara ẹni àti òye amòye fún ilẹ̀ ńlá náà"
+    },
+    "gouvernance": {
+      "label": "Ìṣèjọba",
+      "titre": "Ìṣèjọba",
+      "description": "Ìsọfúnni tó dájú, èrò aráàlú àti àwọn ìṣe rere"
+    },
+    "savoirs": {
+      "label": "Ìmọ̀",
+      "titre": "Ìmọ̀",
+      "description": "Àwọn ìṣẹ̀lẹ̀, ilé ìkàwé àti yunifásítì"
+    },
+    "initiatives": {
+      "label": "Ìgbésẹ̀ Áfíríkà",
+      "titre": "Àwọn ìgbésẹ̀ Áfíríkà àti ti ìran Áfíríkà",
+      "description": "Ìmọ̀tuntun, iṣẹ́ òwò àti àwọn iṣẹ́ àkànṣe pàtàkì"
+    },
+    "medias": {
+      "label": "Ìròyìn",
+      "titre": "Ìròyìn",
+      "description": "Fídíò, tẹlifíṣọ̀n àti rédíò"
+    }
+  },
+  "apps": {
+    "afrolang": {
+      "label": "Afrolang",
+      "description": "Ìdáàbòbò àwọn èdè ìbílẹ̀"
+    },
+    "codimoi": {
+      "label": "Codimoi",
+      "description": "Kíkọ àti pípa àwọn ìrántí àti ìwà rere mọ́"
+    },
+    "rootstree": {
+      "label": "Rootstree",
+      "description": "Kíkọ́ igi ìdílé ní ọ̀nà tó ní ààbò"
+    },
+    "africonnect": {
+      "label": "Africonnect",
+      "description": "Ìtúnpàdé àwọn ènìyàn tó ti pàdánù ara wọn"
+    },
+    "afroculture": {
+      "label": "Afroculture",
+      "description": "Ìgbélárugẹ ogún àṣà Áfíríkà tó kọjá ààlà"
+    },
+    "afripulse": {
+      "label": "Afripulse",
+      "description": "Ìdàgbàsókè ìrìn-àjò afẹ́"
+    },
+    "afrozmarket": {
+      "label": "AfroZmarket",
+      "description": "Ọjà dìjítà láti mú ZLECAF yára"
+    },
+    "sabbafrica": {
+      "label": "Sabbafrica",
+      "description": "Iṣẹ́ ìyọ̀ǹda ara ẹni nígbà ìsinmi iṣẹ́"
+    },
+    "diapertise": {
+      "label": "Diapertise",
+      "description": "Àkójọ àwọn amòye ní òkèèrè àti ti ìran Áfíríkà"
+    },
+    "factcheck": {
+      "label": "Factcheck",
+      "description": "Ìjàkadì sí ìròyìn èké nípa Áfíríkà"
+    },
+    "ideaforces": {
+      "label": "Ideaforces",
+      "description": "Èrò aráàlú fún ìdàgbàsókè"
+    },
+    "goodways": {
+      "label": "Goodways",
+      "description": "Ìṣírí fún àwọn ìṣe rere ní gbogbo ẹ̀ka iṣẹ́"
+    },
+    "africalive": {
+      "label": "Africalive",
+      "description": "Àwọn ìṣẹ̀lẹ̀ ní tààrà fún ìṣọ̀kan àti iṣẹ́ òwò ní Áfíríkà"
+    },
+    "humantech": {
+      "label": "Humantech",
+      "description": "Àwọn ilé ìkàwé ènìyàn lórí àwọn kókó tó kan ìṣọ̀kan Áfíríkà"
+    },
+    "librafrica": {
+      "label": "Librafrica",
+      "description": "Àwọn ìwé tó rọrùn láti rí fún ìwádìí àti ìdàgbàsókè"
+    },
+    "muniversa": {
+      "label": "Muniversa",
+      "description": "Yunifásítì tó dojú kọ àwọn àìní ìdàgbàsókè kánjúkánjú àti tuntun"
+    },
+    "africans_international": {
+      "label": "Africans International",
+      "description": "Ìmọ̀tuntun àti iṣẹ́ òwò"
+    },
+    "dix_projets": {
+      "label": "Iṣẹ́ àkànṣe 10 ti Africans World",
+      "description": "Iṣẹ́ àkànṣe pàtàkì 10 tí Africans World ń ṣe àtìlẹ́yìn fún"
+    },
+    "vidafrica": {
+      "label": "Vidafrica",
+      "description": "Àwọn fídíò àti orin ìbílẹ̀ pẹ̀lú àkọlé ìsàlẹ̀ ní àwọn èdè àgbáyé"
+    },
+    "tele": {
+      "label": "Africans Tẹlifíṣọ̀n",
+      "description": "Àwòrán fún ìṣọ̀kan àti ìdàgbàsókè Áfíríkà"
+    },
+    "radio": {
+      "label": "Africans Rédíò",
+      "description": "Ohùn fún ìṣọ̀kan àti ìdàgbàsókè Áfíríkà"
+    }
+  },
+  "agir": {
+    "titre": "Gbé ìgbésẹ̀",
+    "slogan": "Áfíríkà, Orílẹ̀-èdè kan fún ìdàgbàsókè alágbero",
+    "meta_description": "Àwọn áàpù mọ́kànlélógún ti AfricanS, tí a tò sí ẹ̀ka mẹ́fà.",
+    "voir_tout": "Wo gbogbo rẹ̀"
+  },
+  "categorie": {
+    "applications": "Àwọn áàpù",
+    "voir_aussi": "Tún wo"
+  },
+  "projets": {
+    "servi_par": "Àwọn áàpù tó ń kópa níbẹ̀",
+    "a_definir": "Áàpù tó ń bọ̀",
+    "p1": "Ìrìnkiri òmìnira àti ZLECAF",
+    "p2": "Ibùdó àkíyèsí ìṣọ̀kan",
+    "p3": "Ọjà dìjítà ZLECAF",
+    "p4": "Ìkópa àwọn ọmọ Áfíríkà ní òkèèrè",
+    "p5": "Ìjàkadì sí ìròyìn èké",
+    "p6": "Ìrántí àwọn ìdílé",
+    "p7": "Ogún ṣáájú ìjọba amúnisìn àti ti òde òní",
+    "p8": "Ibùdó ìrìn-àjò afẹ́ Áfíríkà",
+    "p9": "Ìwà àti àwọn ìṣe rere",
+    "p10": "Àwọn èdè ìbílẹ̀ Áfíríkà"
+  }
+}

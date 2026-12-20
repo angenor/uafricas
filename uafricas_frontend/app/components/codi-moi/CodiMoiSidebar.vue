@@ -30,6 +30,7 @@
             <span class="text-sm font-medium text-af-corps group-hover:text-custom-green transition-colors truncate">
               {{ ami.prenom }} {{ ami.nom }}
             </span>
+            <AfricansPointIdentification :membre="ami.id" />
           </NuxtLink>
           <button
             type="button"

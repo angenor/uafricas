@@ -68,7 +68,7 @@ const dateFormatee = computed(() =>
         </div>
         <div class="min-w-0">
           <p class="text-sm text-af-encre">
-            <span class="font-bold">{{ nomAuteur }}</span>
+            <span class="font-bold">{{ nomAuteur }}</span> <AfricansPointIdentification :membre="partage.auteur.id" />
             <span class="text-af-atone"> {{ $t('publications.partage.a_partage_profil') }}</span>
           </p>
           <p class="flex items-center gap-1.5 text-xs text-af-atone mt-0.5">
@@ -110,7 +110,7 @@ const dateFormatee = computed(() =>
           </div>
           <div class="flex-1 min-w-0">
             <h3 class="font-bold text-af-encre group-hover:text-custom-chocolat transition-colors truncate">
-              {{ partage.profil.prenom }} {{ partage.profil.nom }}
+              {{ partage.profil.prenom }} {{ partage.profil.nom }} <AfricansPointIdentification :membre="partage.profil.id" />
             </h3>
             <p v-if="partage.profil.fonction" class="text-sm text-af-corps truncate">{{ partage.profil.fonction }}</p>
             <div class="flex flex-wrap items-center gap-2 mt-1.5">

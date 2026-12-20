@@ -242,15 +242,6 @@
     }
   },
   "gouvernance": {
-    "categories_probleme": {
-      "corruption": "Hanci",
-      "service_public_defaillant": "Carwi leydi ɓoornii",
-      "infrastructure_degradee": "Kuuje leydi bonɗe",
-      "acces_services_limite": "Heɓgol carwi ina faddaa",
-      "insalubrite": "Tuunde",
-      "probleme_securite": "Kisal",
-      "autre": "Goɗɗum"
-    },
     "categories_proposition": {
       "amelioration_gouvernance": "Laamu",
       "education_formation": "Jaŋde",

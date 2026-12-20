@@ -12,7 +12,7 @@
           </div>
           <div>
             <h3 class="font-semibold text-af-encre">
-              {{ post.auteur.prenom }} {{ post.auteur.nom }}
+              {{ post.auteur.prenom }} {{ post.auteur.nom }} <AfricansPointIdentification :membre="post.auteur.id" />
             </h3>
             <div class="flex items-center space-x-2 text-sm text-af-atone">
               <span>{{ formaterRelatif(post.created_at) }}</span>

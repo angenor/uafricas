@@ -16,7 +16,7 @@ import { useUserStore } from '~/stores/user'
 import { useZlecaf, type FiliereAPI, type PaysCarteAPI } from '~/composables/useZlecaf'
 
 /**
- * AfroZMarket, volet annonces (`/marche-africain/annonces`) : porté sur le
+ * AfroZmarket, volet annonces (`/marche-africain/annonces`) : porté sur le
  * gabarit de la refonte. L'entrée du module est la carte des filières.
  *
  * Filtres pays et ville (un marché panafricain sans filtre de lieu) ; le pays
@@ -56,7 +56,7 @@ const { carte, listerFilieres } = useZlecaf()
 const route = useRoute()
 const lireQuery = (cle: string) => (typeof route.query[cle] === 'string' ? (route.query[cle] as string) : '')
 
-/** Les pays d'Afrique, pour le filtre (ceux de la carte d'AfroZMarket). */
+/** Les pays d'Afrique, pour le filtre (ceux de la carte d'AfroZmarket). */
 const paysCarte = ref<PaysCarteAPI[]>([])
 const nomTerritoire = useNomTerritoire()
 // Trié sur le nom AFFICHÉ, qui suit la langue de l'interface.
@@ -283,7 +283,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
     </template>
 
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'AfroZMarket', vers: '/marche-africain' }, { libelle: t('marche.bandeau.annonces_titre') }]">
+      <AfricansFilAriane :segments="[{ libelle: 'AfroZmarket', vers: '/marche-africain' }, { libelle: t('marche.bandeau.annonces_titre') }]">
         <template #centre><MarcheVolets /></template>
         <template #action>
           <AfricansBouton icone="fa-solid fa-plus" @click="handlePublish">

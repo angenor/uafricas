@@ -1,8 +1,8 @@
 {
   "liste": {
-    "titre_page": "Africa-culture : bandako ya bonkoko ya Afrika mpe ya bana ya Afrika · AfricanS",
+    "titre_page": "Afroculture : bandako ya bonkoko ya Afrika mpe ya bana ya Afrika · AfricanS",
     "meta_description": "Boyeba bandako ya bonkoko ya Afrika mpe ya bana ya Afrika na mokili mobimba. Makita, maponi ya misala mpe misala ya bonkoko.",
-    "aide": "Africa-culture ezali nini ?",
+    "aide": "Afroculture ezali nini ?",
     "intro": "Bandako ya bonkoko ya Afrika mpe ya bana ya Afrika (CCAD) etombolaka mibeko mpe mimeseno ya malamu oyo bato nyonso ya Afrika to oyo bauti na Afrika bakabolaka. Ezwaka bamonisi, mabina mpe bokutani kati na mimeseno, na Afrika lokola libanda na yango.",
     "erreur_chargement": "Bandako ya bonkoko ekoki koya te",
     "aucune_correspondance": "Ndako moko te ekokani na boluki na bino",
@@ -101,8 +101,8 @@
   "detail": {
     "equipe": "Ekipi",
     "a_venir": "{compte} likita ekoya | {compte} makita ekoya",
-    "titre_page": "{nom} : Africa-culture · AfricanS",
-    "titre_page_defaut": "Ndako ya bonkoko : Africa-culture · AfricanS",
+    "titre_page": "{nom} : Afroculture · AfricanS",
+    "titre_page_defaut": "Ndako ya bonkoko : Afroculture · AfricanS",
     "meta_description": "{nom} : likita moko te ebongisami. | {nom} : {n} likita ebongisami. | {nom} : {n} makita ebongisami.",
     "meta_description_defaut": "Ndako ya bonkoko ya Afrika mpe ya bana ya Afrika",
     "centre_culturel": "Ndako ya bonkoko",

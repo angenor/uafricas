@@ -22,7 +22,7 @@
     },
     "q6": {
       "question": "Comment contribuer à la gouvernance ?",
-      "reponse": "La section « Gouvernance » vous permet de participer à travers plusieurs outils : FactCheck pour vérifier les informations, IdeaForces pour proposer des idées constructives, et BadGoodhabits pour identifier les mauvaises pratiques à combattre. Chaque contribution est soumise à modération."
+      "reponse": "La section « Gouvernance » vous permet de participer à travers plusieurs outils : FactCheck pour vérifier les informations, IdeaForces pour proposer des idées constructives, et Goodways pour mettre en lumière les bonnes pratiques. Chaque contribution est soumise à modération."
     },
     "q7": {
       "question": "La plateforme est-elle gratuite ?",
@@ -83,12 +83,17 @@
     "message_placeholder": "Décrivez votre demande...",
     "envoyer": "Envoyer le message",
     "coordonnees": "Nos coordonnées",
-    "telephone": "Téléphone",
-    "suivez_nous": "Suivez-nous",
     "questions_frequentes": "Questions fréquentes",
     "consulter_faq": "Consultez notre FAQ pour trouver rapidement des réponses.",
     "voir_faq": "Voir la FAQ",
     "titre_page": "Contact - AfricanS",
-    "meta_description": "Contactez l'équipe AfricanS pour toute question ou proposition de collaboration."
+    "meta_description": "Contactez l'équipe AfricanS pour toute question ou proposition de collaboration.",
+    "envoi_en_cours": "Envoi en cours…",
+    "succes_titre": "Message envoyé",
+    "succes_texte": "L'équipe vous répondra à l'adresse {email}.",
+    "nouveau_message": "Écrire un autre message",
+    "erreur_champs": "Vérifiez les champs : l'adresse e-mail doit être valide et le message compter au moins 10 caractères.",
+    "erreur_limite": "Trop de messages envoyés depuis cette connexion. Réessayez dans une heure.",
+    "erreur_envoi": "Le message n'est pas parti. Réessayez, ou écrivez-nous à {email}."
   }
 }

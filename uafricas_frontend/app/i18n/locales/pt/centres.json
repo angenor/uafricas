@@ -1,8 +1,8 @@
 {
   "liste": {
-    "titre_page": "Africa-culture: centros culturais africanos e afrodescendentes · AfricanS",
+    "titre_page": "Afroculture: centros culturais africanos e afrodescendentes · AfricanS",
     "meta_description": "Descubra os centros culturais africanos e afrodescendentes em todo o mundo. Eventos, programações e atividades culturais.",
-    "aide": "O que é a Africa-culture?",
+    "aide": "O que é a Afroculture?",
     "intro": "Os centros culturais africanos e afrodescendentes (CCAD) valorizam os valores e as boas práticas comuns aos povos originários ou descendentes de África. Acolhem exposições, espetáculos e encontros interculturais, em África e fora dela.",
     "erreur_chargement": "Não foi possível carregar os centros culturais",
     "aucune_correspondance": "Nenhum centro corresponde à sua pesquisa",
@@ -101,8 +101,8 @@
   "detail": {
     "equipe": "Equipa",
     "a_venir": "{compte} evento futuro | {compte} eventos futuros",
-    "titre_page": "{nom}: Africa-culture · AfricanS",
-    "titre_page_defaut": "Centro cultural: Africa-culture · AfricanS",
+    "titre_page": "{nom}: Afroculture · AfricanS",
+    "titre_page_defaut": "Centro cultural: Afroculture · AfricanS",
     "meta_description": "{nom}: nenhum evento programado. | {nom}: {n} evento programado. | {nom}: {n} eventos programados.",
     "meta_description_defaut": "Centro cultural africano e afrodescendente",
     "centre_culturel": "Centro cultural",

@@ -72,6 +72,7 @@ const auteur = computed(() => {
   return {
     nom: `${admin.prenom} ${admin.nom}`.trim(),
     photo: admin.photo_url,
+    id: admin.utilisateur_id,
     action: t('publications.direct.action'),
   }
 })

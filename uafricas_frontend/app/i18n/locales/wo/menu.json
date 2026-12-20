@@ -1,0 +1,166 @@
+{
+  "nav": {
+    "agir": "Jëfal",
+    "jouer": "Fowal",
+    "reseauter": "Jokkool",
+    "telecharger": "Yebbil aplikaasiyoŋ bi",
+    "bientot": "Ci kanam",
+    "deplier_agir": "Wonel xeet yi",
+    "replier_agir": "Nëbbal xeet yi",
+    "ranger": "Lempal",
+    "ranger_aria": "Lempal kolonu menu bi",
+    "rouvrir_aria": "Ubbiwaatal kolonu menu bi",
+    "fermer_panneau": "Tëjal",
+    "autres_applications": "Yeneen aplikaasiyoŋ : {categorie}"
+  },
+  "explorer": {
+    "titre": "Wërël",
+    "tout_fermer": "Tëjal lépp",
+    "fermer": "Dindil {application} ci Wërël"
+  },
+  "panneau": {
+    "voir_tout": "Gis lépp : {categorie}"
+  },
+  "categories": {
+    "heritage": {
+      "label": "Ndono buy dund",
+      "titre": "Ndono buy dund",
+      "description": "Làkk, fàttaliku, njaboot ak ndono aada Afrig"
+    },
+    "opportunites": {
+      "label": "Ay jot",
+      "titre": "Ay jot",
+      "description": "Tuurism, marse, liggéey ci neen ak xam-xam ngir kontinaa bi"
+    },
+    "gouvernance": {
+      "label": "Njiiteef",
+      "titre": "Njiiteef",
+      "description": "Xibaar yu wóor, xalaatu askan wi ak jëf yu baax"
+    },
+    "savoirs": {
+      "label": "Xam-xam",
+      "titre": "Xam-xam",
+      "description": "Xew-xew, dencukaay téere ak iniwersite"
+    },
+    "initiatives": {
+      "label": "Jëfi afro",
+      "titre": "Jëfi Afrig ak yu askanu Afrig",
+      "description": "Xeltu yu bees, sos liggéey ak porose yu mag"
+    },
+    "medias": {
+      "label": "Medya",
+      "titre": "Medya",
+      "description": "Wideyo, tele ak rajo"
+    }
+  },
+  "apps": {
+    "afrolang": {
+      "label": "Afrolang",
+      "description": "Aar làkki réew mi"
+    },
+    "codimoi": {
+      "label": "Codimoi",
+      "description": "Bind ak aar fàttaliku yi ak jikko yu rafet yi"
+    },
+    "rootstree": {
+      "label": "Rootstree",
+      "description": "Defar garab askan ci kaaraange"
+    },
+    "africonnect": {
+      "label": "Africonnect",
+      "description": "Gisewaat diggante nit ñi"
+    },
+    "afroculture": {
+      "label": "Afroculture",
+      "description": "Siiwal ndono aada Afrig ju jéggi dig yi"
+    },
+    "afripulse": {
+      "label": "Afripulse",
+      "description": "Yokkute tuurism"
+    },
+    "afrozmarket": {
+      "label": "AfroZmarket",
+      "description": "Marse nimerik ngir gaawal ZLECAF"
+    },
+    "sabbafrica": {
+      "label": "Sabbafrica",
+      "description": "Liggéey ci neen bu sabbatik"
+    },
+    "diapertise": {
+      "label": "Diapertise",
+      "description": "Mbooloo boroom xam-xam yu bitim-réew ak yu askanu Afrig"
+    },
+    "factcheck": {
+      "label": "Factcheck",
+      "description": "Xeex xibaar yu dul dëgg ci Afrig"
+    },
+    "ideaforces": {
+      "label": "Ideaforces",
+      "description": "Xalaatu askan wi ngir yokkute"
+    },
+    "goodways": {
+      "label": "Goodways",
+      "description": "Xiirtal ci jëf yu baax ci bépp bànqaas"
+    },
+    "africalive": {
+      "label": "Africalive",
+      "description": "Xew-xew ci saa si ngir bennoo ak sos liggéey ci Afrig"
+    },
+    "humantech": {
+      "label": "Humantech",
+      "description": "Dencukaay téere yuy dund ci mbir yi soxal bennoo Afrig"
+    },
+    "librafrica": {
+      "label": "Librafrica",
+      "description": "Téere yu yomb a jot ngir gëstu ak yokkute"
+    },
+    "muniversa": {
+      "label": "Muniversa",
+      "description": "Iniwersite bu jublu ci soxlay yokkute yu jamp ak yu bees yi"
+    },
+    "africans_international": {
+      "label": "Africans International",
+      "description": "Xeltu yu bees ak sos liggéey"
+    },
+    "dix_projets": {
+      "label": "10 porose Africans World",
+      "description": "10 porose yu mag yu Africans World di jàppale"
+    },
+    "vidafrica": {
+      "label": "Vidafrica",
+      "description": "Wideyo ak misigu réew mi, ak mbind ci suuf ci làkki àddina"
+    },
+    "tele": {
+      "label": "Africans Tele",
+      "description": "Nataal ngir bennoo Afrig ak yokkuteem"
+    },
+    "radio": {
+      "label": "Africans Rajo",
+      "description": "Baat ngir bennoo Afrig ak yokkuteem"
+    }
+  },
+  "agir": {
+    "titre": "Jëfal",
+    "slogan": "Afrig, benn Nasiyoŋ ngir yokkute bu yàgg",
+    "meta_description": "Ñaar-fukki aplikaasiyoŋ ak benn yu AfricanS, ñu séddale leen ci juróom-benni xeet.",
+    "voir_tout": "Gis lépp"
+  },
+  "categorie": {
+    "applications": "Aplikaasiyoŋ",
+    "voir_aussi": "Gisal itam"
+  },
+  "projets": {
+    "servi_par": "Aplikaasiyoŋ yi ciy jàppale",
+    "a_definir": "Aplikaasiyoŋ buy ñëw",
+    "p1": "Dem ak dikk bu ubbeeku ak ZLECAF",
+    "p2": "Bërëbu topp bennoo bi",
+    "p3": "Marse nimerik ZLECAF",
+    "p4": "Ndimbalu diaspora yi",
+    "p5": "Xeex xibaar yu dul dëgg",
+    "p6": "Fàttalikuy njaboot yi",
+    "p7": "Ndono laata kolonisaasioŋ ak bu bees",
+    "p8": "Bërëbu tuurism bu Afrig",
+    "p9": "Jikko yu rafet ak jëf yu baax",
+    "p10": "Làkki réewi Afrig"
+  }
+}

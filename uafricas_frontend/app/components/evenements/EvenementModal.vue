@@ -37,6 +37,8 @@
            se réinitialiser, et son contenu ne survit pas toujours à un
            remontage. -->
       <div v-show="etape === 0" class="flex flex-col gap-5">
+        <ThemesChoixTheme v-model="form.thematique" :titre="form.titre" obligatoire @idee="form.titre = $event" />
+
         <AfricansChamp v-model="form.titre" :libelle="t('evenements.modal.titre_label')" :placeholder="t('evenements.modal.titre_placeholder')" />
 
         <div class="flex flex-col gap-2">
@@ -51,11 +53,6 @@
             min-height="200px"
           />
         </div>
-
-        <AfricansChamp v-model="form.thematique" :libelle="t('evenements.modal.thematique_label')" type="select">
-          <option value="">{{ t('evenements.modal.choisir_thematique') }}</option>
-          <option v-for="th in THEMATIQUES_EVENEMENT" :key="th" :value="th">{{ libelleThematique(th) }}</option>
-        </AfricansChamp>
 
         <!-- L'astérisque de ce libellé était MENSONGER : `isFormValid` n'a
              jamais exigé de couverture. Le champ reste facultatif, il le dit. -->
@@ -202,11 +199,13 @@
 </template>
 
 <script setup lang="ts">
-import { PAYS_AFRICAINS, THEMATIQUES_EVENEMENT, useLibellesEvenement } from '~/composables/useEvenements'
+import { PAYS_AFRICAINS } from '~/composables/useEvenements'
 import { editorJsToHtml, type EditorJsData } from '~/composables/useEditorJs'
 
-defineProps<{
+const props = defineProps<{
   show: boolean
+  /** Thème déjà choisi sur la page des thèmes. */
+  themeInitial?: string
 }>()
 
 const emit = defineEmits<{
@@ -238,7 +237,6 @@ const { t } = useI18n()
 const nomTerritoire = useNomTerritoire()
 const { localeIntl: localeTerritoires } = useFormatLocale()
 const paysAfricainsTries = computed(() => [...PAYS_AFRICAINS].sort((a, b) => nomTerritoire(a).localeCompare(nomTerritoire(b), localeTerritoires.value)))
-const { libelleThematique } = useLibellesEvenement()
 
 const editorRef = ref<{ save: () => Promise<EditorJsData | null>; clear: () => Promise<void> } | null>(null)
 
@@ -261,6 +259,10 @@ const form = reactive({
   contact_site_web: '',
   couverture_file: null as File | null
 })
+
+watch(() => props.show, (ouvert) => {
+  if (ouvert && props.themeInitial && !form.thematique) form.thematique = props.themeInitial
+}, { immediate: true })
 
 // L'adresse précise concerne les événements physiques ; le lien, ceux en ligne.
 const afficheAdresse = computed(() => form.type === 'En présentiel' || form.type === 'Hybride')

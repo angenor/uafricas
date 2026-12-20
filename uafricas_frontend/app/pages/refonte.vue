@@ -9,7 +9,7 @@
     </template>
 
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Africarise', vers: '/codi-moi' }, { libelle: 'Afripulse' }]">
+      <AfricansFilAriane :segments="[{ libelle: 'Opafrica', vers: '/actions' }, { libelle: 'Afripulse' }]">
         <template #action>
           <AfricansBouton icone="fa-solid fa-plus">Nouvelle Publication</AfricansBouton>
         </template>
@@ -392,7 +392,7 @@ const actifs = [
     source: '2000 × 1055 → 2000 px',
   },
   {
-    nom: 'Bandeau : Africa-culture',
+    nom: 'Bandeau : Afroculture',
     fichier: '/images/africans/heros/hero-afroculture.jpg',
     source: '3569 × 2000 → 2400 px',
   },

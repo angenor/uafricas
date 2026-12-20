@@ -178,20 +178,20 @@ pub struct AdminFactcheckQueryParams {
 }
 
 // ════════════════════════════════════════════════════════════════
-// Bad Habits (Mauvaises pratiques)
+// Goodways (bonnes pratiques, table governance.bad_habit)
 // ════════════════════════════════════════════════════════════════
 
-pub const ADMIN_BAD_HABIT_LISTE_COLONNES: &str =
+pub const ADMIN_BONNE_PRATIQUE_LISTE_COLONNES: &str =
     "b.id, b.titre, b.slug, b.categorie_probleme,
-     b.gravite::text AS gravite, b.etat, b.nombre_soutiens,
+     b.impact, b.etat, b.nombre_soutiens,
      b.publication_anonyme, b.created_at,
      p.nom AS pays_nom,
      u.nom AS auteur_nom, u.prenom AS auteur_prenom";
 
-pub const ADMIN_BAD_HABIT_DETAIL_COLONNES: &str =
+pub const ADMIN_BONNE_PRATIQUE_DETAIL_COLONNES: &str =
     "b.id, b.titre, b.slug, b.description_generale, b.details_problematique,
      b.categorie_probleme, b.categorie_probleme_detail,
-     b.gravite::text AS gravite, b.preuves_temoignages, b.solutions_proposees,
+     b.impact, b.preuves_temoignages, b.solutions_proposees,
      b.publication_anonyme, b.geolocalisation_autorisee,
      b.longitude::float8 AS longitude, b.latitude::float8 AS latitude,
      b.region, b.ville_quartier_zone,
@@ -200,21 +200,21 @@ pub const ADMIN_BAD_HABIT_DETAIL_COLONNES: &str =
      p.nom AS pays_nom,
      u.nom AS auteur_nom, u.prenom AS auteur_prenom";
 
-pub const BAD_HABIT_TRI_COLONNES: &[&str] = &[
+pub const BONNE_PRATIQUE_TRI_COLONNES: &[&str] = &[
     "created_at", "nombre_soutiens", "titre",
 ];
 
-pub const BAD_HABIT_JOINS: &str =
+pub const BONNE_PRATIQUE_JOINS: &str =
     "LEFT JOIN shared.pays p ON p.id = b.pays_id
      JOIN iam.utilisateur u ON u.id = b.cree_par";
 
 #[derive(Debug, Serialize, FromRow)]
-pub struct AdminBadHabitListeResponse {
+pub struct AdminBonnePratiqueListeResponse {
     pub id: Uuid,
     pub titre: String,
     pub slug: Option<String>,
     pub categorie_probleme: String,
-    pub gravite: String,
+    pub impact: Option<String>,
     pub etat: String,
     pub nombre_soutiens: i32,
     pub publication_anonyme: bool,
@@ -225,7 +225,7 @@ pub struct AdminBadHabitListeResponse {
 }
 
 #[derive(Debug, Serialize, FromRow)]
-pub struct AdminBadHabitDetailResponse {
+pub struct AdminBonnePratiqueDetailResponse {
     pub id: Uuid,
     pub titre: String,
     pub slug: Option<String>,
@@ -233,7 +233,7 @@ pub struct AdminBadHabitDetailResponse {
     pub details_problematique: String,
     pub categorie_probleme: String,
     pub categorie_probleme_detail: Option<String>,
-    pub gravite: String,
+    pub impact: Option<String>,
     pub preuves_temoignages: Option<String>,
     pub solutions_proposees: Option<String>,
     pub publication_anonyme: bool,
@@ -254,7 +254,7 @@ pub struct AdminBadHabitDetailResponse {
 }
 
 #[derive(Debug, Serialize, FromRow)]
-pub struct AdminBadHabitMedia {
+pub struct AdminBonnePratiqueMedia {
     pub id: Uuid,
     pub media_url: String,
     pub type_mime: Option<String>,
@@ -263,13 +263,13 @@ pub struct AdminBadHabitMedia {
 }
 
 #[derive(Debug, Deserialize)]
-pub struct CreerBadHabitRequest {
+pub struct CreerBonnePratiqueRequest {
     pub titre: String,
     pub description_generale: String,
     pub details_problematique: String,
     pub categorie_probleme: String,
     pub categorie_probleme_detail: Option<String>,
-    pub gravite: Option<String>,
+    pub impact: Option<String>,
     pub preuves_temoignages: Option<String>,
     pub solutions_proposees: Option<String>,
     pub publication_anonyme: Option<bool>,
@@ -283,13 +283,13 @@ pub struct CreerBadHabitRequest {
 }
 
 #[derive(Debug, Deserialize)]
-pub struct ModifierBadHabitRequest {
+pub struct ModifierBonnePratiqueRequest {
     pub titre: Option<String>,
     pub description_generale: Option<String>,
     pub details_problematique: Option<String>,
     pub categorie_probleme: Option<String>,
     pub categorie_probleme_detail: Option<String>,
-    pub gravite: Option<String>,
+    pub impact: Option<String>,
     pub preuves_temoignages: Option<String>,
     pub solutions_proposees: Option<String>,
     pub publication_anonyme: Option<bool>,
@@ -303,21 +303,21 @@ pub struct ModifierBadHabitRequest {
 }
 
 #[derive(Debug, Deserialize)]
-pub struct AjouterMediaBadHabitRequest {
+pub struct AjouterMediaBonnePratiqueRequest {
     pub media_url: String,
     pub type_mime: Option<String>,
     pub ordre: Option<i32>,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct AdminBadHabitQueryParams {
+pub struct AdminBonnePratiqueQueryParams {
     pub page: Option<i64>,
     pub par_page: Option<i64>,
     pub tri_par: Option<String>,
     pub tri_dir: Option<String>,
     pub recherche: Option<String>,
     pub categorie_probleme: Option<String>,
-    pub gravite: Option<String>,
+    pub impact: Option<String>,
     pub pays_id: Option<Uuid>,
     pub etat: Option<String>,
 }

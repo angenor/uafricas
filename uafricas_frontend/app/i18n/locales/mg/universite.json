@@ -245,17 +245,16 @@
     "fil_mon_espace": "Ny toerako"
   },
   "gouvernance": {
-    "badhabits": {
-      "aide": "Inona no atao hoe BadGoodhabits?",
+    "goodhabits": {
+      "aide": "Inona no atao hoe Goodways?",
       "erreur_chargement": "Tsy afaka nalaina ireo fandraisana anjara",
       "feliciter": "Hiarahaba",
-      "gravite": "Hamafiny",
       "impact": "Fiantraikany",
       "impact_niveau": "Fiantraikany {niveau}",
-      "meta_description": "Hitoroka ny fanao ratsy sy hiarahaba ny asa tsara.",
-      "meta_titre": "BadGoodhabits: Fitantanana ataon'ny olom-pirenena | AfricanS",
+      "meta_description": "Asongadino ireo hetsika modely sy mampahery.",
+      "meta_titre": "Goodways: Fitantanana ataon'ny olom-pirenena | AfricanS",
       "preuve": "Porofo",
-      "sous_titre": "Hitoroka ny fanao ratsy sy hiarahaba ny asa tsara",
+      "sous_titre": "Asongadino ireo hetsika modely sy mampahery.",
       "vide": "Hiseho eto ireo fandraisana anjara navoaka."
     },
     "compteurs": {
@@ -264,7 +263,7 @@
       "soutiens": "fanohanana {n} | fanohanana {n} | fanohanana {n}"
     },
     "decouverte": {
-      "badhabits": {
+      "goodhabits": {
         "fonctions": {
           "capitaliser": {
             "texte": "Mamorona lisitry ny fanao tsara azo averina atao.",
@@ -274,26 +273,19 @@
             "texte": "Apetaho eo amin'ny rindrin'ny vondrom-piarahamonina ireo fandraisana anjara mba hahafantarana azy.",
             "titre": "Hizara betsaka"
           },
-          "signaler": {
-            "texte": "Ataovy an-tsoratra miaraka amin'ny porofo (sary, antontan-taratasy PDF) ireo fanao ratsy.",
-            "titre": "Hitatitra izay manimba"
-          },
           "valoriser": {
             "texte": "Asongadino ireo hetsika modely sy mampahery.",
             "titre": "Hanome lanja ny tsara indrindra"
           }
         },
-        "intro": "Ny fihetsika ataontsika isan'andro no mamolavola ny Afrika rahampitso. {marque} dia toerana ho an'ny olom-pirenena mba {bonnes} sy {nuit} amin'ny tombontsoa iombonana, mifototra amin'ny zava-misy azo hamarinina: mba hamelomana miaraka ny fahatsapana andraikitra, ny mangarahara ary ny maha-olom-pirenena mavitrika.",
+        "intro": "Ny fihetsika ataontsika isan'andro no mamolavola ny Afrika rahampitso. {marque} dia toerana ho an'ny olom-pirenena mba {bonnes}, mifototra amin'ny zava-misy azo hamarinina: mba hamelomana miaraka ny fahatsapana andraikitra, ny mangarahara ary ny maha-olom-pirenena mavitrika.",
         "intro_bonnes": "hampisongadina ny fanao tsara",
-        "intro_nuit": "hitatitra izay manimba",
         "objectif": "Hanamafy ny fitondran-tena maha-olom-pirenena sy ny fahatsapana andraikitra, hampiroborobo ny mangarahara sy ny fandraisana andraikitra, ary hampiely modely tsara izay mampahery ny maro an'isa.",
         "outils": {
-          "gravite": "Hamafiny sy fiantraikany",
           "partage": "Fizarana amin'ny vondrom-piarahamonina",
-          "photos": "Sary sy antontan-taratasy (PDF)",
-          "signalements": "Fitatitra miaraka amin'ny porofo"
+          "photos": "Sary sy antontan-taratasy (PDF)"
         },
-        "sous_titre": "Hitoroka izay manimba, hiarahaba izay mampahery"
+        "sous_titre": "Hanome lanja ny tsara indrindra"
       },
       "commun": {
         "faire": "Izay azonao atao ao",
@@ -407,11 +399,6 @@
       "aucune": "Mbola tsy misy fandraisana anjara aloha",
       "contributions": "Fandraisana anjara",
       "dernieres": "Fandraisana anjara farany",
-      "espaces": {
-        "badhabits": "Fitatitra ireo fanao ratsy sy fahazarana manimba.",
-        "factcheck": "Fanamarinana ny zava-misy sy ady amin'ny vaovao diso.",
-        "ideaforces": "Tolo-kevitra sy hery tsara ho an'i Afrika."
-      },
       "espaces_titre": "Ireo toerana telo ho an'ny olom-pirenena",
       "explorer": "Hijery",
       "meta_description": "Hampandray anjara ny olom-pirenena afrikanina sy afro-taranaka ary ny diaspora amin'ny fanatsarana ny fitantanana ara-politika, ara-tsosialy ary ara-toekarena an'i Afrika.",
@@ -454,15 +441,13 @@
       "televersement_impossible": "Tsy afaka nalefa",
       "ville": "Tanàna / Fokontany / Faritra"
     },
-    "modale_badhabits": {
+    "modale_goodhabits": {
       "ajouter_modalite": "Hanampy fomba fanatanterahana",
-      "ajouter_solution": "Hanampy tolo-kevitra",
       "anonyme": "Hamoaka tsy misy anarana",
       "anonyme_aide": "Tsy haseho ampahibemaso ny anaranao",
       "aucun_media": "Tsy misy media. Ampio URL-n'ny sary na horonan-tsary raha ilaina.",
       "aucune_modalite": "Tsy misy fomba fanatanterahana. Ampio iray mivaingana farafahakeliny.",
-      "aucune_solution": "Tsy misy tolo-kevitra. Manolora vahaolana mivaingana (tsy voatery).",
-      "categories_bonne": {
+      "categories": {
         "civisme": "Fitondran-tena maha-olom-pirenena",
         "education": "Fanabeazana",
         "environnement": "Tontolo iainana",
@@ -474,25 +459,9 @@
         "solidarite": "Fifanampiana",
         "transparence": "Mangarahara"
       },
-      "categories_mauvaise": {
-        "acces_services_limite": "Fahazoana tolotra voafetra",
-        "corruption": "Kolikoly",
-        "infrastructure_degradee": "Fotodrafitrasa simba",
-        "insalubrite": "Fahalotoana",
-        "probleme_securite": "Olana ara-piarovana",
-        "service_public_defaillant": "Asam-panjakana tsy mandeha tsara"
-      },
-      "courriel": "Mailaka",
-      "description_placeholder_bonne": "Lazao fohifohy ity fanao tsara ity…",
-      "description_placeholder_mauvaise": "Lazao fohifohy ilay olana…",
-      "details": "Antsipirian'ilay olana",
-      "details_placeholder": "Hazavao amin'ny antsipiriany ny olana, ny toe-javatra manodidina azy, ny vokany…",
+      "description_placeholder": "Lazao fohifohy ity fanao tsara ity…",
       "erreurs": {
-        "courriel": "Ampidiro mailaka manan-kery.",
-        "details": "Tsy maintsy misy litera 10 farafahakeliny ny antsipirian'ilay olana.",
-        "identite": "Ilaina ny anarana sy fanampin'anaranao araka ny sora-piankohonana amin'ny fitatitra.",
-        "modalite": "Ampio fomba iray farafahakeliny ahafahana mamerina azy.",
-        "telephone": "Ampidiro laharana finday ifandraisana."
+        "modalite": "Ampio fomba iray farafahakeliny ahafahana mamerina azy."
       },
       "etapes": {
         "detail": "Ny antsipiriany",
@@ -500,35 +469,21 @@
         "preuves": "Porofo sy toerana",
         "publication": "Ianao sy ny famoahana"
       },
-      "identite": "Ny mombamomba anao",
-      "identite_aide": "Tsy azo atao tsy misy anarana ny fitatitra: tsy maintsy zarainao ny tena maha-izy anao sy ny fomba ifandraisana aminao.",
       "modalite_placeholder": "Fomba {n}…",
       "modalites": "Fomba azo ampiharina hamerenana azy",
       "modalites_aide": "Lazao ny fomba azo ampiharina hamerenana ity fanao tsara ity: dingana, fepetra, fitaovana…",
       "modalites_max": "(fomba 10 farafahabetsany)",
-      "nom": "Anarana (sora-piankohonana)",
-      "prenom": "Fanampin'anarana (sora-piankohonana)",
       "preuves": "Porofo (sary na PDF)",
       "preuves_aide": "Rakitra 5 farafahabetsany (sary JPEG, PNG, WebP na PDF).",
-      "publication_bonne": "Havoaka avy hatrany ny fiarahabanao. Mijanòna amin'ny zava-misy ary mampahereza.",
-      "publication_mauvaise": "Havoaka avy hatrany ny fitatitranao. Mijanòna amin'ny zava-misy ary manaja.",
+      "publication": "Havoaka avy hatrany ny fiarahabanao. Mijanòna amin'ny zava-misy ary mampahereza.",
       "reproductibilite": "Fahafahana mamerina / Fampiharana any an-kafa",
       "reproductibilite_placeholder": "Ahoana no ahafahan'ny vondrom-piarahamonina hafa mamerina ity hetsika ity?",
       "retirer_modalite": "Hanala ny fomba {n}",
       "retirer_preuve": "Hanala ny porofo {n}",
-      "retirer_solution": "Hanala ny tolo-kevitra {n}",
-      "solution_placeholder": "Tolo-kevitra {n}…",
-      "solutions": "Vahaolana atolotra",
-      "solutions_max": "(tolo-kevitra 10 farafahabetsany)",
-      "sous_titre_bonne": "Hanome lanja hetsika modely amin'ny fitantanana",
-      "sous_titre_mauvaise": "Hitoroka olana amin'ny fitantanana",
-      "telephone": "Fifandraisana (finday)",
-      "temoignages": "Fijoroana vavolombelona",
-      "temoignages_placeholder_bonne": "Fijoroana vavolombelona, tarehimarika, media…",
-      "temoignages_placeholder_mauvaise": "Fijoroana vavolombelon'ireo olona voakasika na nahita ny zava-nitranga…",
-      "temoignages_preuves": "Fijoroana vavolombelona / Porofo",
-      "titre_placeholder_bonne": "Fintino amin'ny fehezanteny iray ilay fanao tsara…",
-      "titre_placeholder_mauvaise": "Fintino amin'ny fehezanteny iray ilay fanao ratsy…"
+      "sous_titre": "Hanome lanja hetsika modely amin'ny fitantanana",
+      "temoignages": "Fijoroana vavolombelona / Porofo",
+      "temoignages_placeholder": "Fijoroana vavolombelona, tarehimarika, media…",
+      "titre_placeholder": "Fintino amin'ny fehezanteny iray ilay fanao tsara…"
     },
     "modale_factcheck": {
       "caracteres": "litera {n} (10 farafahakeliny)",
@@ -615,17 +570,10 @@
       }
     },
     "niveaux": {
-      "gravite": {
-        "critique": "Tena mafy",
-        "faible": "Ambany",
-        "grave": "Mafy",
-        "moyenne": "Antonony"
-      },
       "impact": {
         "exemplaire": "Modely",
         "faible": "Kely",
-        "fort": "Lehibe",
-        "moyen": "Antonony"
+        "fort": "Lehibe"
       }
     },
     "partage": {

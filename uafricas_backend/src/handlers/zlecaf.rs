@@ -1,4 +1,4 @@
-//! AfroZMarket (migration 56) : carte des filières, page pays, annuaire des
+//! AfroZmarket (migration 56) : carte des filières, page pays, annuaire des
 //! acteurs de la ZLECAf. Lecture publique ; inscription d'un acteur par un
 //! membre connecté, publiée seulement après vérification du back-office.
 

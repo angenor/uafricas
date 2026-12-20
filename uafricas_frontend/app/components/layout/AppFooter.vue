@@ -78,8 +78,7 @@ const anneeCourante = new Date().getFullYear()
 
 // `label` = clé de traduction, traduite à l'affichage.
 const liensRapides = [
-  // La page de présentation n'est plus la racine : sans ce lien, elle ne serait
-  // atteignable qu'en tapant son adresse.
+  // Page de présentation de la plateforme, aussi liée au bas du menu latéral.
   { label: 'coquille.barre.decouvrir', to: '/decouvrir', icone: 'fa-solid fa-earth-africa' },
   { label: 'coquille.pied.mission', to: '/a-propos/mission', icone: 'fa-solid fa-rocket' },
   { label: 'coquille.pied.gouvernance', to: '/universite/gouvernance', icone: 'fa-solid fa-landmark' },

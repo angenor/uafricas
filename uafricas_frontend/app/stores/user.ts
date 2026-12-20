@@ -11,6 +11,8 @@ export interface Utilisateur {
   photo_url: string | null
   etat: string
   roles: string[]
+  /** Droits de back-office, `ressource.action` ; vide pour un membre ordinaire. */
+  permissions?: string[]
   created_at: string
 }
 
@@ -52,6 +54,22 @@ export const useUserStore = defineStore('user', {
       return state.user?.roles?.includes('admin')
         || state.user?.roles?.includes('super_admin')
         || false
+    },
+
+    // Entrer au back-office : administrateur, ou moderateur d'au moins un module
+    accesAdmin(state): boolean {
+      return this.isAdmin || !!state.user?.permissions?.length
+    },
+
+    // Detenir une permission ; `*` vaut pour tout, comme cote serveur
+    peut(state): (ressource: string, action: string) => boolean {
+      const permissions = state.user?.permissions
+      // Serveur anterieur aux permissions par module : l'administrateur voit tout
+      if (!permissions) return () => this.isAdmin
+      return (ressource, action) => permissions.some((p) => {
+        const [r, a] = p.split('.')
+        return (r === '*' || r === ressource) && (a === '*' || a === action)
+      })
     },
   },
 

@@ -13,6 +13,7 @@
     "fermer": "fermer",
     "capitale": "Capitale :",
     "categories": {
+      "applications": "Applications",
       "evenements": "Événements",
       "marche": "Marché Africain",
       "bibliotheque": "Bibliothèque",
@@ -24,7 +25,7 @@
       "formations": "Formations",
       "sabbatiques": "Échanges Sabbatiques",
       "opportunites": "Opportunités Afrique",
-      "africantives": "Africantives",
+      "africantives": "Africans International",
       "proverbes": "Proverbes et citations",
       "membres": "Membres",
       "factcheck": "FactCheck",
@@ -66,131 +67,7 @@
   },
   "nav": {
     "fil": "Fil d'actualité",
-    "activites": "Activités",
-    "communaute": "Communauté",
-    "application": "Application African",
-    "aria_principale": "Navigation principale",
-    "route_non_rattachee": "Route non encore rattachée",
-    "replier": "Replier les applications de {univers}",
-    "deplier": "Déplier les applications de {univers}"
-  },
-  "univers": {
-    "africarise": {
-      "label": "Africarise",
-      "subtitle": "Culture & identité",
-      "description": "Découvrez et célébrez la richesse culturelle et identitaire de l'Afrique",
-      "apps": {
-        "afrolang": {
-          "label": "Afrolang",
-          "description": "Sauvons nos langues"
-        },
-        "codimoi": {
-          "label": "Codimoi",
-          "description": "Préservons nos cultures les meilleures"
-        },
-        "afripulse": {
-          "label": "Afripulse",
-          "description": "Promouvons notre Afrique"
-        },
-        "africaculture": {
-          "label": "Africa-culture",
-          "description": "Enrichissons-nous ici et ailleurs de notre culture diversifiée"
-        }
-      }
-    },
-    "opafrica": {
-      "label": "Opafrica",
-      "subtitle": "Opportunités",
-      "description": "Saisir les opportunités et agir concrètement pour le développement du continent",
-      "apps": {
-        "rootstree": {
-          "label": "Rootstree",
-          "description": "Tracer son arbre généalogique"
-        },
-        "africonnect": {
-          "label": "Africonnect",
-          "description": "Retrouver une personne perdue de vue"
-        },
-        "diapertise": {
-          "label": "Diapertise",
-          "description": "Mobiliser une expertise de pointe"
-        },
-        "sabbafrica": {
-          "label": "Sabbafrica",
-          "description": "Offrir son expertise en volontariat et bénévolat"
-        },
-        "afromarket": {
-          "label": "AfroZMarket",
-          "description": "Place de marché panafricaine"
-        }
-      }
-    },
-    "novagouv": {
-      "label": "Novagouv",
-      "subtitle": "Gouvernance",
-      "description": "Promouvoir une gouvernance transparente et responsable en Afrique",
-      "apps": {
-        "factcheck": {
-          "label": "Factcheck",
-          "description": "Vérifier des idées reçues sur l'Afrique"
-        },
-        "ideaforces": {
-          "label": "Ideaforces",
-          "description": "Partager des idées et orientations sur les enjeux de développement"
-        },
-        "badgoodhabits": {
-          "label": "BadGoodhabits",
-          "description": "Dénoncer ou féliciter des habitudes"
-        }
-      }
-    },
-    "mindshiftlab": {
-      "label": "Mindshiftlab",
-      "subtitle": "Formation & savoir",
-      "description": "Se former et développer de nouvelles compétences pour le continent",
-      "apps": {
-        "africalive": {
-          "label": "Africalive",
-          "description": "Organiser un événement mettant en valeur l'Afrique et son développement"
-        },
-        "humantech": {
-          "label": "Humantech",
-          "description": "Parler à une bibliothèque humaine"
-        },
-        "librafrica": {
-          "label": "Librafrica",
-          "description": "Permettre aux Africains et aux écoles de consulter vos publications"
-        },
-        "muniversa": {
-          "label": "Muniversa",
-          "description": "Mindshift University of Africa, éduquer sur les enjeux prioritaires"
-        }
-      }
-    },
-    "africantives": {
-      "label": "Africantives",
-      "subtitle": "Initiatives & projets",
-      "description": "Valoriser les initiatives et projets porteurs du développement du continent"
-    },
-    "africamood": {
-      "label": "Africamood",
-      "subtitle": "Médias",
-      "description": "Suivre l'actualité médiatique et culturelle du continent africain",
-      "apps": {
-        "vidafrica": {
-          "label": "Vidafrica",
-          "description": "Votre musique et des vidéos spéciales sur l'Afrique à votre portée"
-        },
-        "tele": {
-          "label": "Télé",
-          "description": "La télé au service de l'union et du développement de l'Afrique"
-        },
-        "radio": {
-          "label": "Radio",
-          "description": "La radio au service de l'union et du développement de l'Afrique"
-        }
-      }
-    }
+    "aria_principale": "Navigation principale"
   },
   "carte_evenement": {
     "type": "Type : {type}"
@@ -285,8 +162,8 @@
     "rechercher": "Rechercher sur AfricanS",
     "rechercher_placeholder": "Rechercher sur AfricanS…",
     "mon_compte": "Mon compte",
-    "decouvrir": "Découvrir AfricanS",
-    "administration": "Administration"
+    "administration": "Administration",
+    "decouvrir": "Découvrir AfricanS"
   },
   "lateral": {
     "attout": {
@@ -306,11 +183,11 @@
           "description": "Événements et rencontres en direct"
         },
         "centres": {
-          "label": "Africa-culture",
+          "label": "Afroculture",
           "description": "Échanges culturels Afrique-diaspora"
         },
         "marche_africain": {
-          "label": "AfroZMarket",
+          "label": "AfroZmarket",
           "description": "Place de marché panafricaine"
         },
         "experts": {
@@ -342,7 +219,7 @@
           "description": "Médias et actualités du continent"
         },
         "africantives": {
-          "label": "Africantives",
+          "label": "Africans International",
           "description": "Innovations et startups africaines"
         },
         "retrouve_amis": {
@@ -438,18 +315,17 @@
     "mon_espace": "Mon Espace",
     "gouvernance": "Gouvernance",
     "factcheck": "FactCheck",
-    "badhabits": "BadGoodhabits",
-    "bad_good_habits": "BadGoodHabits",
+    "goodhabits": "Goodways",
     "ideaforces": "IdeaForces",
     "bibliotheques": "Bibliothèques",
     "actions": "Actions",
     "medias": "Médias",
-    "radios": "Radios",
-    "radio": "Radio",
+    "radios": "Africans Radio",
+    "radio": "Africans Radio",
     "africans": "Africans",
     "nationales": "Nationales",
-    "tele": "Télévision",
-    "africa_culture": "AfricaCulture",
+    "tele": "Africans Télé",
+    "africa_culture": "Afroculture",
     "echanges_sabbatiques": "Échanges Sabbatiques",
     "opportunite_afrique": "Opportunités en Afrique",
     "africain_afro_americain": "Afrocult",

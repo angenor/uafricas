@@ -103,22 +103,22 @@
     "territoires": "amul réew | {n} réew | {n} réew"
   },
   "nav": {
-    "tele": "Tele",
-    "radio": "Rajo",
+    "tele": "Africans Télé",
+    "radio": "Africans Radio",
     "international": "Àddina",
     "thematiques": "Xeeti waxtaan",
     "territoires": "Réew yi",
     "regles_contenu": "Sàrti kontenu",
-    "radios": "Rajo yi",
+    "radios": "Africans Radio",
     "medias": "Medya",
-    "television": "Tele",
+    "television": "Africans Télé",
     "mon_compte": "Sama kont"
   },
   "page_tele": {
-    "meta_titre": "Tele yu Afrig | AfricanS",
+    "meta_titre": "Africans Télé : Tele yu Afrig | AfricanS",
     "meta_description": "Xoolal tele yu Afrig : ab porogaraam ci kow ci ekraŋ bépp, ba noppi benn wàll ci kanaal bu nekk ak li mu am.",
     "proposer_contenu": "Digalal ab kontenu",
-    "titre": "Sunuy tele yu Afrig",
+    "titre": "Africans Télé",
     "sous_titre": "Benn rëdd ci kanaal bu nekk : say porogaraam dañuy wër ci wet, ni ab katalog.",
     "c_est_quoi": "Lan mooy Africans Télé ?"
   },
@@ -154,22 +154,7 @@
     "vide_conseil": "Jéemal beneen réew."
   },
   "page_medias": {
-    "meta_titre": "Africamood : Rajo ak Tele yu Afrig | AfricanS",
-    "sous_titre": "Wërël sunu dajale rajo ak tele yu Afrig",
-    "slogan": "Ñaari antenn, benn kontinaa",
-    "explorer": "Wërël",
-    "cartes": {
-      "tele": {
-        "titre": "Tele yu Afrig",
-        "description": "Gisal kanaalu tele yu Afrig ci saa si. Xibaar, mbégte ak aada, bësal rekk.",
-        "badge": "Tele"
-      },
-      "radio": {
-        "titre": "Rajo yu Afrig",
-        "description": "Déglul rajo yu Afrig yi gëna baax ci streaming. Misig, xibaar ak porogaraam yu bare 24/24.",
-        "badge": "Rajo"
-      }
-    }
+    "explorer": "Wërël"
   },
   "lecteur": {
     "reprendre_lecture": "Wéyal ko",
@@ -272,7 +257,7 @@
   "stations": "amul rajo | {n} rajo | {n} rajo",
   "autres_medias": {
     "titre": "Am na it ci Africamood",
-    "tele": "Tele yu Afrig"
+    "tele": "Africans Télé"
   },
   "page_radios": {
     "meta_titre": "Africans Radio : Rajo yu Afrig | AfricanS",
@@ -610,7 +595,7 @@
     "sous_titre": "Toppal ni ñuy seete say digal yu kanaal, rajo ak porogaraam.",
     "meta_titre": "Samay digal yu medya | UAfricas",
     "vide": "Digaloogul benn medya ba leegi.",
-    "vide_conseil": "Butoŋ « Digalal ab kontenu » mi ngi ci xëti Rajo ak Tele.",
+    "vide_conseil": "Butoŋ « Digalal ab kontenu » mi ngi ci xëti Africans Radio ak Africans Télé.",
     "proposee_le": "digal nañu ko {date}",
     "motif_refus": "Sababu gàntu gi :",
     "publiee": "Siiwal nañu ko ci sit bi.",

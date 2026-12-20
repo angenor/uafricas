@@ -1,8 +1,8 @@
 {
   "liste": {
-    "titre_page": "Africa-culture : kër aada yu Afrig ak yu askanu Afrig · AfricanS",
+    "titre_page": "Afroculture : kër aada yu Afrig ak yu askanu Afrig · AfricanS",
     "meta_description": "Xamal kër aada yu Afrig ak yu askanu Afrig ci àddina sépp. Xew-xew, porogaraam ak jëfi aada.",
-    "aide": "Lan mooy Africa-culture ?",
+    "aide": "Lan mooy Afroculture ?",
     "intro": "Kër aada yu Afrig ak yu askanu Afrig (CCAD) dañuy wone jikko ak jëf yu baax yi askan yi jóge Afrig walla bokk ci asaman Afrig séddoo. Dañuy dalal ay wone, ay biir-wone ak ay ndaje diggante aada yi, ci Afrig ak bitim Afrig.",
     "erreur_chargement": "Mënuñu yeb kër aada yi",
     "aucune_correspondance": "Amul benn kër bu dëppoo ak li ngay seet",
@@ -101,8 +101,8 @@
   "detail": {
     "equipe": "Ekip",
     "a_venir": "{compte} xew-xew ci kanam | {compte} xew-xew ci kanam",
-    "titre_page": "{nom} : Africa-culture · AfricanS",
-    "titre_page_defaut": "Kër aada : Africa-culture · AfricanS",
+    "titre_page": "{nom} : Afroculture · AfricanS",
+    "titre_page_defaut": "Kër aada : Afroculture · AfricanS",
     "meta_description": "{nom} : amul benn xew-xew bu ñu waajal. | {nom} : {n} xew-xew bu ñu waajal. | {nom} : {n} xew-xew yu ñu waajal.",
     "meta_description_defaut": "Kër aada bu Afrig ak askanu Afrig",
     "centre_culturel": "Kër aada",

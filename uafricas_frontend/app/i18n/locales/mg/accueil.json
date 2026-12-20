@@ -1,22 +1,5 @@
 {
   "applis": {
-    "items": {
-      "codimoi": "Fifanakalozana ara-kolontsaina",
-      "afrolang": "Fiteny afrikanina",
-      "africalive": "Hetsika mivantana",
-      "africa_culture": "Kolontsaina afro",
-      "afromarket": "Tsena afrikanina",
-      "afripulse": "Fahafahana",
-      "sabbafrica": "Fifanakalozana sabatika",
-      "librafrica": "Tranomboky nomerika",
-      "mindshiftlab": "Fiofanana sy fahalalana",
-      "novagouv": "Fitantanana",
-      "africamood": "Haino aman-jery afrikanina",
-      "africantives": "Fanavaozana afrikanina",
-      "africonnect": "Hitady ny havanao",
-      "rootstree": "Hazon'ny firazanana",
-      "diapertise": "Tambajotran'ny manam-pahaizana"
-    },
     "surtitre": "Tontolo nomerika",
     "titre": "Ny aplikasionay",
     "intro": "Tsidiho ny tontolon'ny aplikasionay mba hampifandray, hampandroso sy hanomezana lanja an'i Afrika."
@@ -175,5 +158,9 @@
     "tous_territoires": "Faritra rehetra",
     "membres": "Mpikambana ho fantarina",
     "expertise_validee": "Fahaiza-manao voamarina"
+  },
+  "a_propos": {
+    "titre": "Mombamomba ny AfricanS",
+    "partenaires_vide": "Manohana an'i Afrika sy ny diasporany ve ny fikambananareo? Manolora fiaraha-miombon'antoka: hamaly anareo ny ekipa."
   }
 }

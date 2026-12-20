@@ -91,5 +91,10 @@
     "photo_modifiee": "Isithombe sibuyekezwe ngempumelelo",
     "erreur_mot_de_passe": "Iphutha ekushintsheni iphasiwedi",
     "mot_de_passe_modifie": "Iphasiwedi ishintshwe ngempumelelo"
+  },
+  "identification": {
+    "niveau_1": "Ubhalise nge-imeyili",
+    "niveau_2": "Inombolo yocingo inikeziwe",
+    "niveau_3": "Ubunikazi buqinisekisiwe"
   }
 }

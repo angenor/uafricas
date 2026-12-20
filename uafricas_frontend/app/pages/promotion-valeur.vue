@@ -12,8 +12,7 @@ import { promotionValeurCards } from '~/mocks/promotion-valeur'
  * to-af-indigo`, `from-af-indigo to-af-faux`… trois duos pris hors de la
  * palette de marque, qui teintaient les photos en `mix-blend-overlay`.
  *
- * Le fil d'Ariane annonçait « AfricaCulture » : le module s'appelle
- * **Africa-culture** depuis la refonte, et son univers est Africarise.
+ * L'application s'appelle **Afroculture** et son module est Africarise.
  *
  * Cartes horizontales, et non une grille de trois : la colonne principale fait
  * 739 px, trois colonnes y donneraient 220 px chacune, assez pour l'image,
@@ -21,7 +20,7 @@ import { promotionValeurCards } from '~/mocks/promotion-valeur'
  */
 definePageMeta({ layout: false })
 
-/** Les trois autres portes d'entrée du carrefour Africa-culture. */
+/** Les trois autres portes d'entrée rattachées à Afroculture. */
 const { t } = useI18n()
 
 // `libelle` = clé de traduction.
@@ -54,8 +53,8 @@ useHead({
     <template #fil-ariane>
       <AfricansFilAriane
         :segments="[
-          { libelle: 'Africarise', vers: '/codi-moi' },
-          { libelle: 'Africa-culture', vers: '/africa-culture' },
+          { libelle: 'Africarise', vers: '/africa-culture' },
+          { libelle: 'Afroculture', vers: '/centres' },
           { libelle: t('divers.promotion.titre') }]"
       >
         <template #centre>

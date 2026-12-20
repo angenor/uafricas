@@ -1,43 +1,47 @@
+import type { NomIconeMenu } from '~/utils/iconesMenu'
+
 /**
- * Arborescence des six univers de la plateforme, la SOURCE UNIQUE.
+ * Arborescence publique de la plateforme, la SOURCE UNIQUE : six catégories,
+ * vingt et une applications (cahier des charges « nouveau menu », 12/12/2026).
  *
- * Elle vivait dans `LayoutNavBar`, seule à la connaître ; la navigation
- * latérale de la refonte en avait besoin à son tour. Deux copies auraient
- * divergé au premier module ajouté, et rien n'aurait signalé la dérive :
- * chaque barre aurait simplement montré un menu différent.
+ * La lisent : le menu latéral et ses panneaux, le bloc Explorer, les onglets
+ * d'application, la page `/agir`, les pages de catégorie, la recherche et
+ * l'ancienne barre (`LayoutNavBar`). Une application ajoutée ici paraît partout.
  *
- * C'est aussi elle qui tranche les rattachements laissés « à valider » dans
- * `navigation-africans.ts` au lot 1 de la refonte : la maquette n'écrivait
- * nulle part quel univers contient quoi, la barre supérieure le sait depuis
- * toujours.
+ * Une catégorie porte deux noms : ce qu'elle fait (« Héritage vivant », traduit)
+ * et sa marque (« Africarise », jamais traduite), montrée en gris.
  */
 
-/** Une application rattachée à un univers. */
+/** Une application rattachée à une catégorie. */
 export interface SousModuleAfricans {
+  id: string
+  /** Nom de marque, en français : repli et back-office. */
   label: string
-  /**
-   * Préfixe de traduction (feature 015-i18n) : `${cle}.label` et
-   * `${cle}.description`. Les champs français restent la source du
-   * back-office et le repli ; l'affichage public passe par `t()`.
-   */
+  /** Préfixe de traduction : `${cle}.label` et `${cle}.description`. */
   cle: string
   to: string
-  description: string
+  /** Icône du menu (Tabler, contour). */
+  icone: NomIconeMenu
+  /** Icône FontAwesome, pour l'ancienne barre et la recherche. */
   icon: string
+  /** Noms d'avant le 12/12/2026 : les taper mène encore à l'application. */
+  anciensNoms?: string[]
+  /** Synonymes : la recherche les trouve aussi. */
+  motsCles?: string
 }
 
-/** Un univers de la plateforme. */
+/** Une catégorie du menu. */
 export interface ModuleAfricans {
   id: string
-  label: string
-  /** Préfixe de traduction : `${cle}.label`, `${cle}.subtitle`, `${cle}.description`. */
+  /** Marque du module, affichée en gris à droite du nom de la catégorie. */
+  module: string
+  /** Préfixe de traduction : `${cle}.label`, `${cle}.titre`, `${cle}.description`. */
   cle: string
-  /** Ligne d'accroche affichée sous le nom dans le tiroir mobile. */
-  subtitle: string
-  description: string
   to: string
-  /** Dégradé de la vignette du méga-menu. */
-  gradient: string
+  icone: NomIconeMenu
+  /** Icône FontAwesome, pour la recherche. */
+  icon: string
+  /** Bandeau de la page de catégorie. */
   image?: string
   items: SousModuleAfricans[]
 }
@@ -45,89 +49,123 @@ export interface ModuleAfricans {
 export const MODULES_AFRICANS: ModuleAfricans[] = [
   {
     id: 'africarise',
-    label: 'Africarise',
-    cle: 'coquille.univers.africarise',
-    subtitle: 'Culture & identité',
-    description: 'Découvrez et célébrez la richesse culturelle et identitaire de l\'Afrique',
+    module: 'Africarise',
+    cle: 'menu.categories.heritage',
     to: '/africa-culture',
-    gradient: 'bg-af-chocolat',
-    image: '/images/danse-afrique.jpg',
+    icone: 'tree',
+    icon: 'fa-solid fa-tree',
+    image: '/images/africans/heros/hero-afroculture.jpg',
     items: [
-      { label: 'Afrolang', cle: 'coquille.univers.africarise.apps.afrolang', to: '/afrolang', description: 'Sauvons nos langues', icon: 'fa-solid fa-language' },
-      { label: 'Codimoi', cle: 'coquille.univers.africarise.apps.codimoi', to: '/codi-moi', description: 'Préservons nos cultures les meilleures', icon: 'fa-solid fa-book-open' },
-      { label: 'Afripulse', cle: 'coquille.univers.africarise.apps.afripulse', to: '/opportunite-afrique', description: 'Promouvons notre Afrique', icon: 'fa-solid fa-briefcase' },
-      { label: 'Africa-culture', cle: 'coquille.univers.africarise.apps.africaculture', to: '/centres', description: 'Enrichissons-nous ici et ailleurs de notre culture diversifiée', icon: 'fa-solid fa-earth-africa' }]
+      { id: 'afrolang', label: 'Afrolang', cle: 'menu.apps.afrolang', to: '/afrolang', icone: 'language', icon: 'fa-solid fa-language', motsCles: 'langues salles lexique' },
+      { id: 'codimoi', label: 'Codimoi', cle: 'menu.apps.codimoi', to: '/codi-moi', icone: 'notebook', icon: 'fa-solid fa-book-open', motsCles: 'codi-moi proverbes citations coffre' },
+      { id: 'rootstree', label: 'Rootstree', cle: 'menu.apps.rootstree', to: '/arbre-genealogique', icone: 'binary-tree', icon: 'fa-solid fa-tree', motsCles: 'arbre généalogique famille' },
+      { id: 'africonnect', label: 'Africonnect', cle: 'menu.apps.africonnect', to: '/retrouve-amis', icone: 'user-search', icon: 'fa-solid fa-users', motsCles: 'retrouver amis avis de recherche' },
+      { id: 'afroculture', label: 'Afroculture', cle: 'menu.apps.afroculture', to: '/centres', icone: 'masks-theater', icon: 'fa-solid fa-masks-theater', anciensNoms: ['Africa-culture'], motsCles: 'centres culturels' },
+    ],
   },
   {
     id: 'opafrica',
-    label: 'Opafrica',
-    cle: 'coquille.univers.opafrica',
-    subtitle: 'Opportunités',
-    description: 'Saisir les opportunités et agir concrètement pour le développement du continent',
+    module: 'Opafrica',
+    cle: 'menu.categories.opportunites',
     to: '/actions',
-    gradient: 'bg-af-vert',
+    icone: 'rocket',
+    icon: 'fa-solid fa-rocket',
     image: '/images/fiche-opportunite.jpg',
     items: [
-      { label: 'Rootstree', cle: 'coquille.univers.opafrica.apps.rootstree', to: '/arbre-genealogique', description: 'Tracer son arbre généalogique', icon: 'fa-solid fa-tree' },
-      { label: 'Africonnect', cle: 'coquille.univers.opafrica.apps.africonnect', to: '/retrouve-amis', description: 'Retrouver une personne perdue de vue', icon: 'fa-solid fa-users' },
-      { label: 'Diapertise', cle: 'coquille.univers.opafrica.apps.diapertise', to: '/experts', description: 'Mobiliser une expertise de pointe', icon: 'fa-solid fa-user-tie' },
-      { label: 'Sabbafrica', cle: 'coquille.univers.opafrica.apps.sabbafrica', to: '/echanges-sabbatiques', description: 'Offrir son expertise en volontariat et bénévolat', icon: 'fa-solid fa-plane' },
-      { label: 'AfroZMarket', cle: 'coquille.univers.opafrica.apps.afromarket', to: '/marche-africain', description: 'Place de marché panafricaine', icon: 'fa-solid fa-store' }]
+      { id: 'afripulse', label: 'Afripulse', cle: 'menu.apps.afripulse', to: '/opportunite-afrique', icone: 'map-pin', icon: 'fa-solid fa-location-dot', motsCles: 'tourisme pays territoires sites recettes' },
+      { id: 'afrozmarket', label: 'AfroZmarket', cle: 'menu.apps.afrozmarket', to: '/marche-africain', icone: 'building-store', icon: 'fa-solid fa-store', anciensNoms: ['Afromarket'], motsCles: 'marché ZLECAf annonces filières' },
+      { id: 'sabbafrica', label: 'Sabbafrica', cle: 'menu.apps.sabbafrica', to: '/echanges-sabbatiques', icone: 'plane', icon: 'fa-solid fa-plane', motsCles: 'échanges sabbatiques volontariat' },
+      { id: 'diapertise', label: 'Diapertise', cle: 'menu.apps.diapertise', to: '/experts', icone: 'briefcase', icon: 'fa-solid fa-user-tie', motsCles: 'experts diaspora expertise' },
+    ],
   },
   {
     id: 'novagouv',
-    label: 'Novagouv',
-    cle: 'coquille.univers.novagouv',
-    subtitle: 'Gouvernance',
-    description: 'Promouvoir une gouvernance transparente et responsable en Afrique',
+    module: 'Novagouv',
+    cle: 'menu.categories.gouvernance',
     to: '/universite/gouvernance',
-    gradient: 'bg-af-indigo',
+    icone: 'building-community',
+    icon: 'fa-solid fa-landmark',
     image: '/images/bonne_gouvernance.png',
     items: [
-      { label: 'Factcheck', cle: 'coquille.univers.novagouv.apps.factcheck', to: '/universite/gouvernance/factcheck', description: 'Vérifier des idées reçues sur l\'Afrique', icon: 'fa-solid fa-scale-balanced' },
-      { label: 'Ideaforces', cle: 'coquille.univers.novagouv.apps.ideaforces', to: '/universite/gouvernance/ideaforces', description: 'Partager des idées et orientations sur les enjeux de développement', icon: 'fa-solid fa-lightbulb' },
-      { label: 'BadGoodhabits', cle: 'coquille.univers.novagouv.apps.badgoodhabits', to: '/universite/gouvernance/bad-good-habits', description: 'Dénoncer ou féliciter des habitudes', icon: 'fa-solid fa-triangle-exclamation' }]
+      { id: 'factcheck', label: 'Factcheck', cle: 'menu.apps.factcheck', to: '/universite/gouvernance/factcheck', icone: 'shield-check', icon: 'fa-solid fa-scale-balanced', motsCles: 'fact check désinformation vérification' },
+      { id: 'ideaforces', label: 'Ideaforces', cle: 'menu.apps.ideaforces', to: '/universite/gouvernance/ideaforces', icone: 'message-bolt', icon: 'fa-solid fa-lightbulb', motsCles: 'idées citoyennes' },
+      { id: 'goodways', label: 'Goodways', cle: 'menu.apps.goodways', to: '/universite/gouvernance/goodways', icone: 'thumb-up', icon: 'fa-solid fa-thumbs-up', anciensNoms: ['Goodhabits', 'BadGoodhabits'], motsCles: 'bonnes pratiques' },
+    ],
   },
   {
     id: 'mindshiftlab',
-    label: 'Mindshiftlab',
-    cle: 'coquille.univers.mindshiftlab',
-    subtitle: 'Formation & savoir',
-    description: 'Se former et développer de nouvelles compétences pour le continent',
-    // Pointait sur `/universite`, c'est-à-dire sur Muniversa, l'une de ses
-    // propres applications. L'univers et l'application menaient au même endroit
-    // et s'allumaient tous deux dans le menu. Mindshiftlab a désormais son
-    // carrefour, comme les cinq autres univers.
+    module: 'Mindshiftlab',
+    cle: 'menu.categories.savoirs',
     to: '/mindshiftlab',
-    gradient: 'bg-af-indigo',
+    icone: 'school',
+    icon: 'fa-solid fa-graduation-cap',
     image: '/images/education.png',
     items: [
-      { label: 'Africalive', cle: 'coquille.univers.mindshiftlab.apps.africalive', to: '/evenements/liste', description: 'Organiser un événement mettant en valeur l\'Afrique et son développement', icon: 'fa-solid fa-calendar-days' },
-      { label: 'Humantech', cle: 'coquille.univers.mindshiftlab.apps.humantech', to: '/bibliotheque/humaine', description: 'Parler à une bibliothèque humaine', icon: 'fa-solid fa-chalkboard-user' },
-      { label: 'Librafrica', cle: 'coquille.univers.mindshiftlab.apps.librafrica', to: '/bibliotheque/numerique', description: 'Permettre aux Africains et aux écoles de consulter vos publications', icon: 'fa-solid fa-display' },
-      { label: 'Muniversa', cle: 'coquille.univers.mindshiftlab.apps.muniversa', to: '/universite', description: 'Mindshift University of Africa, éduquer sur les enjeux prioritaires', icon: 'fa-solid fa-graduation-cap' }]
+      { id: 'africalive', label: 'Africalive', cle: 'menu.apps.africalive', to: '/evenements/liste', icone: 'live-photo', icon: 'fa-solid fa-calendar-days', motsCles: 'événements direct forums' },
+      { id: 'humantech', label: 'Humantech', cle: 'menu.apps.humantech', to: '/bibliotheque/humaine', icone: 'users-group', icon: 'fa-solid fa-chalkboard-user', motsCles: 'bibliothèque humaine' },
+      { id: 'librafrica', label: 'Librafrica', cle: 'menu.apps.librafrica', to: '/bibliotheque/numerique', icone: 'books', icon: 'fa-solid fa-book', motsCles: 'bibliothèque numérique livres' },
+      { id: 'muniversa', label: 'Muniversa', cle: 'menu.apps.muniversa', to: '/universite', icone: 'school', icon: 'fa-solid fa-graduation-cap', motsCles: 'université formations facultés MOOC' },
+    ],
   },
   {
-    id: 'africantives',
-    label: 'Africantives',
-    cle: 'coquille.univers.africantives',
-    subtitle: 'Initiatives & projets',
-    description: 'Valoriser les initiatives et projets porteurs du développement du continent',
-    to: '/africantives',
-    gradient: 'bg-af-faux',
-    items: []
+    id: 'africanphonie',
+    module: 'Africanphonie',
+    cle: 'menu.categories.initiatives',
+    to: '/initiatives',
+    icone: 'bulb',
+    icon: 'fa-solid fa-lightbulb',
+    items: [
+      { id: 'africans_international', label: 'Africans International', cle: 'menu.apps.africans_international', to: '/africantives', icone: 'world', icon: 'fa-solid fa-globe', anciensNoms: ['Africantives'], motsCles: 'innovations entrepreneuriat' },
+      { id: 'dix_projets', label: '10 projets Africans World', cle: 'menu.apps.dix_projets', to: '/africanphonie', icone: 'trophy', icon: 'fa-solid fa-trophy', motsCles: 'dix projets phares Africanphonie' },
+    ],
   },
   {
     id: 'africamood',
-    label: 'Africamood',
-    cle: 'coquille.univers.africamood',
-    subtitle: 'Médias',
-    description: 'Suivre l\'actualité médiatique et culturelle du continent africain',
+    module: 'Africamood',
+    cle: 'menu.categories.medias',
     to: '/medias',
-    gradient: 'bg-af-vert',
-    image: '/images/tele_baniere.png',
+    icone: 'broadcast',
+    icon: 'fa-solid fa-tower-broadcast',
+    image: '/images/banners/radio-home.jpg',
     items: [
-      { label: 'Vidafrica', cle: 'coquille.univers.africamood.apps.vidafrica', to: '/vidafrica', description: 'Votre musique et des vidéos spéciales sur l\'Afrique à votre portée', icon: 'fa-solid fa-video' },
-      { label: 'Télé', cle: 'coquille.univers.africamood.apps.tele', to: '/medias/tele', description: 'La télé au service de l\'union et du développement de l\'Afrique', icon: 'fa-solid fa-tv' },
-      { label: 'Radio', cle: 'coquille.univers.africamood.apps.radio', to: '/medias/radios', description: 'La radio au service de l\'union et du développement de l\'Afrique', icon: 'fa-solid fa-radio' }]
-  }]
+      { id: 'vidafrica', label: 'Vidafrica', cle: 'menu.apps.vidafrica', to: '/vidafrica', icone: 'movie', icon: 'fa-solid fa-video', motsCles: 'vidéos musique sous-titres' },
+      { id: 'tele', label: 'Africans Télé', cle: 'menu.apps.tele', to: '/medias/tele', icone: 'device-tv', icon: 'fa-solid fa-tv', anciensNoms: ['Télé'], motsCles: 'télévision chaînes' },
+      { id: 'radio', label: 'Africans Radio', cle: 'menu.apps.radio', to: '/medias/radios', icone: 'radio', icon: 'fa-solid fa-radio', anciensNoms: ['Radio'], motsCles: 'stations radios' },
+    ],
+  },
+]
+
+/** Pages d'une application qui ne vivent pas sous son adresse d'entrée. */
+const RATTACHEMENTS: Array<{ prefixe: string, app: string }> = [
+  { prefixe: '/evenements', app: 'africalive' },
+  { prefixe: '/devenir-expert', app: 'diapertise' },
+  { prefixe: '/medias/chaines', app: 'tele' },
+  { prefixe: '/medias/emissions-tele', app: 'tele' },
+  { prefixe: '/medias/programmes-tele', app: 'tele' },
+  { prefixe: '/medias/stations', app: 'radio' },
+  { prefixe: '/medias/emissions-radio', app: 'radio' },
+  { prefixe: '/medias/programmes-radio', app: 'radio' },
+]
+
+const CIBLES = MODULES_AFRICANS.flatMap(categorie => [
+  { prefixe: categorie.to, categorie, app: null as SousModuleAfricans | null },
+  ...categorie.items.map(app => ({ prefixe: app.to, categorie, app })),
+  ...RATTACHEMENTS.flatMap((r) => {
+    const app = categorie.items.find(a => a.id === r.app)
+    return app ? [{ prefixe: r.prefixe, categorie, app }] : []
+  }),
+])
+
+/**
+ * Catégorie et application auxquelles appartient un chemin. La cible la plus
+ * LONGUE l'emporte : `/universite/gouvernance` (Novagouv) vit à l'intérieur de
+ * `/universite` (Muniversa), un simple préfixe allumerait les deux.
+ */
+export function situerDansLeMenu(chemin: string) {
+  let gagnante: (typeof CIBLES)[number] | undefined
+  for (const cible of CIBLES) {
+    const correspond = chemin === cible.prefixe || chemin.startsWith(`${cible.prefixe}/`)
+    if (correspond && cible.prefixe.length > (gagnante?.prefixe.length ?? 0)) gagnante = cible
+  }
+  return { categorie: gagnante?.categorie ?? null, app: gagnante?.app ?? null }
+}

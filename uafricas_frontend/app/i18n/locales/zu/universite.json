@@ -245,17 +245,16 @@
     "fil_mon_espace": "Isikhala Sami"
   },
   "gouvernance": {
-    "badhabits": {
-      "aide": "Yini i-BadGoodhabits?",
+    "goodhabits": {
+      "aide": "Yini i-Goodways?",
       "erreur_chargement": "Akukwazekanga ukulayisha iminikelo",
       "feliciter": "Halalisela",
-      "gravite": "Ubungozi",
       "impact": "Umthelela",
       "impact_niveau": "Umthelela {niveau}",
-      "meta_description": "Ukudalula imikhuba emibi nokuhalalisela izenzo ezinhle.",
-      "meta_titre": "BadGoodhabits: Ukubusa kwezakhamuzi | AfricanS",
+      "meta_description": "Qhakambisa imizamo eyisibonelo nekhuthazayo.",
+      "meta_titre": "Goodways: Ukubusa kwezakhamuzi | AfricanS",
       "preuve": "Ubufakazi",
-      "sous_titre": "Ukudalula imikhuba emibi nokuhalalisela izenzo ezinhle",
+      "sous_titre": "Qhakambisa imizamo eyisibonelo nekhuthazayo.",
       "vide": "Iminikelo eshicilelwe izovela lapha."
     },
     "compteurs": {
@@ -264,7 +263,7 @@
       "soutiens": "{n} ukwesekwa | {n} ukwesekwa | {n} ukwesekwa"
     },
     "decouverte": {
-      "badhabits": {
+      "goodhabits": {
         "fonctions": {
           "capitaliser": {
             "texte": "Yakha uhla lwemikhuba emihle engaphindwa.",
@@ -274,26 +273,19 @@
             "texte": "Sabalalisa iminikelo odongeni lomphakathi ukuze yaziwe.",
             "titre": "Yabelana kabanzi"
           },
-          "signaler": {
-            "texte": "Bhala imikhuba emibi nobufakazi (izithombe, amadokhumenti e-PDF).",
-            "titre": "Bika okulimazayo"
-          },
           "valoriser": {
             "texte": "Qhakambisa imizamo eyisibonelo nekhuthazayo.",
             "titre": "Qhakambisa okuhle kakhulu"
           }
         },
-        "intro": "Izenzo zethu zansuku zonke zakha i-Afrika yakusasa. {marque} yindawo yezakhamuzi yoku-{bonnes} nokuthi {nuit} inzuzo yomphakathi, ngokusekelwe emaqinisweni angaqinisekiswa: ukuze sikhulise ndawonye umthwalo wemfanelo, ukungafihli nobuzakhamuzi obusebenzayo.",
+        "intro": "Izenzo zethu zansuku zonke zakha i-Afrika yakusasa. {marque} yindawo yezakhamuzi yoku-{bonnes}, ngokusekelwe emaqinisweni angaqinisekiswa: ukuze sikhulise ndawonye umthwalo wemfanelo, ukungafihli nobuzakhamuzi obusebenzayo.",
         "intro_bonnes": "khanyisa imikhuba emihle",
-        "intro_nuit": "kubikwe okulimaza",
         "objectif": "Ukuqinisa ubuzakhamuzi nomuzwa womthwalo wemfanelo, ukukhuthaza ukungafihli nokuziphendulela, nokusabalalisa izibonelo ezinhle ezikhuthaza abaningi.",
         "outils": {
-          "gravite": "Ubungozi nomthelela",
           "partage": "Ukwabelana nomphakathi",
-          "photos": "Izithombe namadokhumenti (PDF)",
-          "signalements": "Imibiko enobufakazi"
+          "photos": "Izithombe namadokhumenti (PDF)"
         },
-        "sous_titre": "Dalula okulimazayo, halalisela okukhuthazayo"
+        "sous_titre": "Qhakambisa okuhle kakhulu"
       },
       "commun": {
         "faire": "Ongakwenza lapha",
@@ -407,11 +399,6 @@
       "aucune": "Awukho umnikelo okwamanje",
       "contributions": "Iminikelo",
       "dernieres": "Iminikelo yakamuva",
-      "espaces": {
-        "badhabits": "Ukubika imikhuba emibi nemikhuba eyingozi.",
-        "factcheck": "Ukuqinisekisa amaqiniso nokulwa nolwazi olungamanga.",
-        "ideaforces": "Iziphakamiso zemibono namandla amahle e-Afrika."
-      },
       "espaces_titre": "Izindawo ezintathu zezakhamuzi",
       "explorer": "Hlola",
       "meta_description": "Ukubandakanya izakhamuzi zase-Afrika, abadabuka e-Afrika nabahlala phesheya ekuthuthukiseni ukubusa kwezepolitiki, kwezenhlalakahle nokwezomnotho kwe-Afrika.",
@@ -454,15 +441,13 @@
       "televersement_impossible": "Akukwazeki ukulayisha",
       "ville": "Idolobha / Isigodi / Indawo"
     },
-    "modale_badhabits": {
+    "modale_goodhabits": {
       "ajouter_modalite": "Engeza indlela",
-      "ajouter_solution": "Engeza isiphakamiso",
       "anonyme": "Shicilela ngaphandle kokuziveza",
       "anonyme_aide": "Igama lakho ngeke liboniswe emphakathini",
       "aucun_media": "Ayikho imidiya. Engeza ama-URL ezithombe noma amavidiyo uma kudingeka.",
       "aucune_modalite": "Ayikho indlela. Engeza okungenani indlela eyodwa ebambekayo.",
-      "aucune_solution": "Asikho isiphakamiso. Phakamisa izixazululo ezibambekayo (kuyazikhethela).",
-      "categories_bonne": {
+      "categories": {
         "civisme": "Ubuzakhamuzi",
         "education": "Imfundo",
         "environnement": "Imvelo",
@@ -474,25 +459,9 @@
         "solidarite": "Ubumbano",
         "transparence": "Ukungafihli"
       },
-      "categories_mauvaise": {
-        "acces_services_limite": "Ukufinyelela okulinganiselwe ezinsizeni",
-        "corruption": "Inkohlakalo",
-        "infrastructure_degradee": "Ingqalasizinda eyonakele",
-        "insalubrite": "Ukungcola",
-        "probleme_securite": "Inkinga yokuphepha",
-        "service_public_defaillant": "Inkonzo yomphakathi ehlulekayo"
-      },
-      "courriel": "I-imeyili",
-      "description_placeholder_bonne": "Chaza ngamafuphi lo mkhuba omuhle…",
-      "description_placeholder_mauvaise": "Chaza ngamafuphi inkinga…",
-      "details": "Imininingwane yenkinga",
-      "details_placeholder": "Chaza ngokuningiliziwe inkinga, isimo sayo, imiphumela yayo…",
+      "description_placeholder": "Chaza ngamafuphi lo mkhuba omuhle…",
       "erreurs": {
-        "courriel": "Faka i-imeyili evumelekile.",
-        "details": "Imininingwane yenkinga kufanele ibe nezinhlamvu okungenani ezingu-10.",
-        "identite": "Igama lakho nesibongo njengoba kubhalisiwe kuyadingeka embikweni.",
-        "modalite": "Engeza okungenani indlela eyodwa yokuphinda.",
-        "telephone": "Faka inombolo yocingo yokuxhumana."
+        "modalite": "Engeza okungenani indlela eyodwa yokuphinda."
       },
       "etapes": {
         "detail": "Imininingwane",
@@ -500,35 +469,21 @@
         "preuves": "Ubufakazi nendawo",
         "publication": "Wena nokushicilela"
       },
-      "identite": "Imininingwane yobunikazi bakho",
-      "identite_aide": "Umbiko awukwazi ukuba ngowongaziwa: kufanele wabelane ngobunikazi bakho bangempela nemininingwane yokuxhumana.",
       "modalite_placeholder": "Indlela {n}…",
       "modalites": "Izindlela ezibambekayo zokuphinda",
       "modalites_aide": "Chaza izindlela ezibambekayo zokuphinda lo mkhuba omuhle: izinyathelo, imibandela, izinsiza…",
       "modalites_max": "(izindlela ezingu-10 ubuningi)",
-      "nom": "Isibongo (njengoba kubhalisiwe)",
-      "prenom": "Igama (njengoba kubhalisiwe)",
       "preuves": "Ubufakazi (izithombe noma i-PDF)",
       "preuves_aide": "Kufika kumafayela angu-5 (izithombe ze-JPEG, PNG, WebP noma i-PDF).",
-      "publication_bonne": "Ukuhalalisela kwakho kuzoshicilelwa ngokushesha. Hlala ugxile emaqinisweni futhi ukhuthaze.",
-      "publication_mauvaise": "Umbiko wakho uzoshicilelwa ngokushesha. Hlala ugxile emaqinisweni futhi uhlonipha.",
+      "publication": "Ukuhalalisela kwakho kuzoshicilelwa ngokushesha. Hlala ugxile emaqinisweni futhi ukhuthaze.",
       "reproductibilite": "Ukuphindeka / Ukudluliselwa",
       "reproductibilite_placeholder": "Eminye imiphakathi ingasiphinda kanjani lesi senzo?",
       "retirer_modalite": "Khipha indlela {n}",
       "retirer_preuve": "Khipha ubufakazi {n}",
-      "retirer_solution": "Khipha isiphakamiso {n}",
-      "solution_placeholder": "Isiphakamiso {n}…",
-      "solutions": "Izixazululo eziphakanyisiwe",
-      "solutions_max": "(iziphakamiso ezingu-10 ubuningi)",
-      "sous_titre_bonne": "Qhakambisa isenzo sokubusa esiyisibonelo",
-      "sous_titre_mauvaise": "Dalula inkinga yokubusa",
-      "telephone": "Ukuxhumana (ucingo)",
-      "temoignages": "Ubufakazi bofakazi",
-      "temoignages_placeholder_bonne": "Ubufakazi bofakazi, izibalo, imidiya…",
-      "temoignages_placeholder_mauvaise": "Ubufakazi babantu abathintekile noma ababone okwenzekile…",
-      "temoignages_preuves": "Ubufakazi bofakazi / Ubufakazi",
-      "titre_placeholder_bonne": "Fingqa umkhuba omuhle ngomusho owodwa…",
-      "titre_placeholder_mauvaise": "Fingqa umkhuba omubi ngomusho owodwa…"
+      "sous_titre": "Qhakambisa isenzo sokubusa esiyisibonelo",
+      "temoignages": "Ubufakazi bofakazi / Ubufakazi",
+      "temoignages_placeholder": "Ubufakazi bofakazi, izibalo, imidiya…",
+      "titre_placeholder": "Fingqa umkhuba omuhle ngomusho owodwa…"
     },
     "modale_factcheck": {
       "caracteres": "izinhlamvu ezingu-{n} (okungenani ezingu-10)",
@@ -615,17 +570,10 @@
       }
     },
     "niveaux": {
-      "gravite": {
-        "critique": "Kubucayi",
-        "faible": "Kuphansi",
-        "grave": "Kubi kakhulu",
-        "moyenne": "Kumaphakathi"
-      },
       "impact": {
         "exemplaire": "Kuyisibonelo",
         "faible": "Kuncane",
-        "fort": "Kunamandla",
-        "moyen": "Kumaphakathi"
+        "fort": "Kunamandla"
       }
     },
     "partage": {

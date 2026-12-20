@@ -1,0 +1,166 @@
+{
+  "nav": {
+    "agir": "ተንቀሳቀስ",
+    "jouer": "ተጫወት",
+    "reseauter": "ተገናኝ",
+    "telecharger": "መተግበሪያውን አውርድ",
+    "bientot": "በቅርቡ",
+    "deplier_agir": "ምድቦችን አሳይ",
+    "replier_agir": "ምድቦችን ደብቅ",
+    "ranger": "ሰብስብ",
+    "ranger_aria": "የምናሌውን አምድ ሰብስብ",
+    "rouvrir_aria": "የምናሌውን አምድ እንደገና ክፈት",
+    "fermer_panneau": "ዝጋ",
+    "autres_applications": "ሌሎች መተግበሪያዎች፦ {categorie}"
+  },
+  "explorer": {
+    "titre": "አስስ",
+    "tout_fermer": "ሁሉንም ዝጋ",
+    "fermer": "{application}ን ከ«አስስ» አስወግድ"
+  },
+  "panneau": {
+    "voir_tout": "ሁሉንም ይመልከቱ፦ {categorie}"
+  },
+  "categories": {
+    "heritage": {
+      "label": "ሕያው ቅርስ",
+      "titre": "ሕያው ቅርስ",
+      "description": "የአፍሪካ ቋንቋዎች፣ ትዝታዎች፣ ቤተሰቦች እና ባህላዊ ቅርስ"
+    },
+    "opportunites": {
+      "label": "ዕድሎች",
+      "titre": "ዕድሎች",
+      "description": "ለአህጉሩ የሚያገለግሉ ቱሪዝም፣ ገበያ፣ በጎ ፈቃደኝነት እና ሙያዊ ብቃት"
+    },
+    "gouvernance": {
+      "label": "አስተዳደር",
+      "titre": "አስተዳደር",
+      "description": "የተረጋገጠ መረጃ፣ የዜጎች ሀሳቦች እና መልካም ተሞክሮዎች"
+    },
+    "savoirs": {
+      "label": "ዕውቀት",
+      "titre": "ዕውቀት",
+      "description": "ዝግጅቶች፣ ቤተ መጻሕፍት እና ዩኒቨርሲቲ"
+    },
+    "initiatives": {
+      "label": "የአፍሮ ተነሳሽነቶች",
+      "titre": "የአፍሪካውያን እና የአፍሪካ ዝርያ ያላቸው ሕዝቦች ተነሳሽነቶች",
+      "description": "ፈጠራዎች፣ ሥራ ፈጠራ እና ዋና ዋና ፕሮጀክቶች"
+    },
+    "medias": {
+      "label": "ሚዲያ",
+      "titre": "ሚዲያ",
+      "description": "ቪዲዮዎች፣ ቴሌቪዥን እና ሬዲዮ"
+    }
+  },
+  "apps": {
+    "afrolang": {
+      "label": "Afrolang",
+      "description": "የአካባቢ ቋንቋዎችን መጠበቅ"
+    },
+    "codimoi": {
+      "label": "Codimoi",
+      "description": "ትዝታዎችን እና እሴቶችን መመዝገብና መጠበቅ"
+    },
+    "rootstree": {
+      "label": "Rootstree",
+      "description": "የቤተሰብ ዛፎችን ደህንነቱ በተጠበቀ መንገድ መገንባት"
+    },
+    "africonnect": {
+      "label": "Africonnect",
+      "description": "የተጠፋፉ ሰዎችን ማገናኘት"
+    },
+    "afroculture": {
+      "label": "Afroculture",
+      "description": "ድንበር ተሻጋሪ የአፍሪካ ባህላዊ ቅርስን ማስተዋወቅ"
+    },
+    "afripulse": {
+      "label": "Afripulse",
+      "description": "የቱሪዝም ልማት"
+    },
+    "afrozmarket": {
+      "label": "AfroZmarket",
+      "description": "AfCFTAን የሚያፋጥን ዲጂታል ገበያ"
+    },
+    "sabbafrica": {
+      "label": "Sabbafrica",
+      "description": "የሰንበት ዓመት በጎ ፈቃደኝነት"
+    },
+    "diapertise": {
+      "label": "Diapertise",
+      "description": "የዳያስፖራ እና የአፍሪካ ዝርያ ያላቸው ባለሙያዎች ስብስብ"
+    },
+    "factcheck": {
+      "label": "Factcheck",
+      "description": "ስለ አፍሪካ የሚሰራጭ የሐሰት መረጃን መዋጋት"
+    },
+    "ideaforces": {
+      "label": "Ideaforces",
+      "description": "የዜጎች ሀሳቦች ለልማት"
+    },
+    "goodways": {
+      "label": "Goodways",
+      "description": "በሁሉም ዘርፎች መልካም ተሞክሮዎችን ማበረታታት"
+    },
+    "africalive": {
+      "label": "Africalive",
+      "description": "ለአፍሪካ ውህደት እና ሥራ ፈጠራ የቀጥታ ዝግጅቶች"
+    },
+    "humantech": {
+      "label": "Humantech",
+      "description": "ለአፍሪካ ውህደት ጠቃሚ በሆኑ ርዕሶች ላይ ሕያው ቤተ መጻሕፍት"
+    },
+    "librafrica": {
+      "label": "Librafrica",
+      "description": "ለምርምር እና ልማት የሚያገለግሉ ተደራሽ መጻሕፍት"
+    },
+    "muniversa": {
+      "label": "Muniversa",
+      "description": "በአስቸኳይ እና አዳዲስ የልማት ፍላጎቶች ላይ ያተኮረ ዩኒቨርሲቲ"
+    },
+    "africans_international": {
+      "label": "Africans International",
+      "description": "ፈጠራዎች እና ሥራ ፈጠራ"
+    },
+    "dix_projets": {
+      "label": "10 የAfricans World ፕሮጀክቶች",
+      "description": "በAfricans World የሚደገፉ 10 ዋና ዋና ፕሮጀክቶች"
+    },
+    "vidafrica": {
+      "label": "Vidafrica",
+      "description": "በዓለም አቀፍ ቋንቋዎች የትርጉም ጽሑፍ ያላቸው የአካባቢ ቪዲዮዎች እና ሙዚቃዎች"
+    },
+    "tele": {
+      "label": "Africans ቴሌቪዥን",
+      "description": "ለአፍሪካ ውህደት እና ልማት የሚያገለግሉ ምስሎች"
+    },
+    "radio": {
+      "label": "Africans ሬዲዮ",
+      "description": "ለአፍሪካ ውህደት እና ልማት የሚያገለግሉ ድምፆች"
+    }
+  },
+  "agir": {
+    "titre": "ተንቀሳቀስ",
+    "slogan": "አፍሪካ፣ ለዘላቂ ልማት አንድ ሀገር",
+    "meta_description": "ሃያ አንዱ የAfricanS መተግበሪያዎች፣ በስድስት ምድቦች ተደራጅተው።",
+    "voir_tout": "ሁሉንም ይመልከቱ"
+  },
+  "categorie": {
+    "applications": "መተግበሪያዎች",
+    "voir_aussi": "በተጨማሪ ይመልከቱ"
+  },
+  "projets": {
+    "servi_par": "አስተዋጽኦ የሚያደርጉ መተግበሪያዎች",
+    "a_definir": "መጪ መተግበሪያ",
+    "p1": "ነፃ ዝውውር እና AfCFTA",
+    "p2": "የውህደት ምልከታ ማዕከል",
+    "p3": "የAfCFTA ዲጂታል ገበያ",
+    "p4": "የዳያስፖራ አስተዋጽኦ",
+    "p5": "የሐሰት መረጃን መዋጋት",
+    "p6": "የቤተሰቦች ትውስታዎች",
+    "p7": "ቅድመ ቅኝ ግዛት እና ዘመናዊ ቅርስ",
+    "p8": "የአፍሪካ የቱሪዝም ማዕከል",
+    "p9": "እሴቶች እና መልካም ተሞክሮዎች",
+    "p10": "የአፍሪካ የአካባቢ ቋንቋዎች"
+  }
+}

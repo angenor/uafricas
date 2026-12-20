@@ -134,7 +134,7 @@ pub async fn obtenir_africantive(
         .bind(id)
         .fetch_optional(pool.get_ref())
         .await?
-        .ok_or_else(|| ApiErreur::NonTrouve("Africantive non trouvee".into()))?;
+        .ok_or_else(|| ApiErreur::NonTrouve("Initiative non trouvée".into()))?;
 
     Ok(HttpResponse::Ok().json(ApiResponse {
         success: true,
@@ -235,7 +235,7 @@ pub async fn modifier_africantive(
     .fetch_one(pool.get_ref())
     .await?;
     if !existe {
-        return Err(ApiErreur::NonTrouve("Africantive non trouvee".into()));
+        return Err(ApiErreur::NonTrouve("Initiative non trouvée".into()));
     }
 
     let mut sets = Vec::new();
@@ -356,7 +356,7 @@ pub async fn changer_etat_africantive(
     .await?;
 
     if result.rows_affected() == 0 {
-        return Err(ApiErreur::NonTrouve("Africantive non trouvee".into()));
+        return Err(ApiErreur::NonTrouve("Initiative non trouvée".into()));
     }
 
     log::info!(
@@ -407,7 +407,7 @@ pub async fn supprimer_africantive(
     .await?;
 
     if result.rows_affected() == 0 {
-        return Err(ApiErreur::NonTrouve("Africantive non trouvee".into()));
+        return Err(ApiErreur::NonTrouve("Initiative non trouvée".into()));
     }
 
     log::info!("Admin {} a supprime l'africantive {}", admin.id, id);

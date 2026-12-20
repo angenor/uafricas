@@ -111,6 +111,7 @@ const handleRegister = async () => {
         :placeholder="t('auth.inscription.mdp_placeholder', { n: LONGUEUR_MINIMALE })"
         autocomplete="new-password"
         obligatoire
+        revelable
         :desactive="loading"
       />
 
@@ -122,6 +123,7 @@ const handleRegister = async () => {
         :placeholder="t('auth.inscription.confirmer_mdp_placeholder')"
         autocomplete="new-password"
         obligatoire
+        revelable
         :desactive="loading"
       />
 

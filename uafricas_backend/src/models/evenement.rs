@@ -179,6 +179,8 @@ pub struct InscritEvenementResponse {
 #[derive(Debug, Deserialize)]
 pub struct EvenementQueryParams {
     pub recherche: Option<String>,
+    /// Thème (`constants::themes_africalive`), comparé tel quel à `evenement.type`
+    pub theme: Option<String>,
     pub format: Option<String>,
     pub pays: Option<String>,
     /// Zone geographique : `afrique` ou `hors_afrique`. Toute autre valeur

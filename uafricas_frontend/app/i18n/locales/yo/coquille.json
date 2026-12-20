@@ -13,6 +13,7 @@
     "fermer": "pa dé",
     "capitale": "Olú ìlú :",
     "categories": {
+      "applications": "Àwọn áàpù",
       "evenements": "Àwọn ìṣẹ̀lẹ̀",
       "marche": "Ọjà Áfíríkà",
       "bibliotheque": "Ilé ìkàwé",
@@ -24,7 +25,7 @@
       "formations": "Àwọn ìdánilẹ́kọ̀ọ́",
       "sabbatiques": "Pàṣípààrọ̀ ìsinmi iṣẹ́",
       "opportunites": "Àwọn àǹfààní Áfíríkà",
-      "africantives": "Africantives",
+      "africantives": "Africans International",
       "proverbes": "Òwe àti àyọkà",
       "membres": "Àwọn ọmọ ẹgbẹ́",
       "factcheck": "FactCheck",
@@ -66,131 +67,7 @@
   },
   "nav": {
     "fil": "Ìròyìn tuntun",
-    "activites": "Àwọn ìgbòkègbodò",
-    "communaute": "Àwùjọ",
-    "application": "Áàpù African",
-    "aria_principale": "Ìtọ́sọ́nà àkọ́kọ́",
-    "route_non_rattachee": "Ọ̀nà tí a kò tíì so pọ̀",
-    "replier": "Ká àwọn áàpù {univers} jọ",
-    "deplier": "Tú àwọn áàpù {univers} jáde"
-  },
-  "univers": {
-    "africarise": {
-      "label": "Africarise",
-      "subtitle": "Àṣà & ìdánimọ̀",
-      "description": "Ẹ ṣàwárí kí ẹ sì ṣe ayẹyẹ ọrọ̀ àṣà àti ìdánimọ̀ Áfíríkà",
-      "apps": {
-        "afrolang": {
-          "label": "Afrolang",
-          "description": "Ẹ jẹ́ ká gba àwọn èdè wa là"
-        },
-        "codimoi": {
-          "label": "Codimoi",
-          "description": "Ẹ jẹ́ ká pa àwọn àṣà wa tó dára jùlọ mọ́"
-        },
-        "afripulse": {
-          "label": "Afripulse",
-          "description": "Ẹ jẹ́ ká gbé Áfíríkà wa lárugẹ"
-        },
-        "africaculture": {
-          "label": "Africa-culture",
-          "description": "Ẹ jẹ́ ká jẹ àǹfààní àṣà wa onírúurú níbí àti lókèèrè"
-        }
-      }
-    },
-    "opafrica": {
-      "label": "Opafrica",
-      "subtitle": "Àwọn àǹfààní",
-      "description": "Lo àwọn àǹfààní kí o sì ṣiṣẹ́ gidi fún ìdàgbàsókè ilẹ̀ ńlá náà",
-      "apps": {
-        "rootstree": {
-          "label": "Rootstree",
-          "description": "Ya igi ìran ìdílé rẹ̀"
-        },
-        "africonnect": {
-          "label": "Africonnect",
-          "description": "Wá ẹni tí a ti pàdánù olùbásọ̀rọ̀ rẹ̀"
-        },
-        "diapertise": {
-          "label": "Diapertise",
-          "description": "Kó òye amòye tó ga jọ"
-        },
-        "sabbafrica": {
-          "label": "Sabbafrica",
-          "description": "Fi òye rẹ̀ ṣiṣẹ́ ìyọ̀ǹda ara ẹni"
-        },
-        "afromarket": {
-          "label": "AfroZMarket",
-          "description": "Ọjà gbogbo Áfíríkà"
-        }
-      }
-    },
-    "novagouv": {
-      "label": "Novagouv",
-      "subtitle": "Ìṣèjọba",
-      "description": "Gbé ìṣèjọba tó hàn gbangba tó sì ní ojúṣe lárugẹ ní Áfíríkà",
-      "apps": {
-        "factcheck": {
-          "label": "Factcheck",
-          "description": "Ṣàyẹ̀wò àwọn èrò àìtọ́ nípa Áfíríkà"
-        },
-        "ideaforces": {
-          "label": "Ideaforces",
-          "description": "Pín àwọn èrò àti ìtọ́sọ́nà lórí àwọn ọ̀rọ̀ ìdàgbàsókè"
-        },
-        "badgoodhabits": {
-          "label": "BadGoodhabits",
-          "description": "Tú àṣírí tàbí gbóríyìn fún àwọn ìwà"
-        }
-      }
-    },
-    "mindshiftlab": {
-      "label": "Mindshiftlab",
-      "subtitle": "Ìdánilẹ́kọ̀ọ́ & ìmọ̀",
-      "description": "Kọ́ ẹ̀kọ́ kí o sì ní àwọn òye tuntun fún ilẹ̀ ńlá náà",
-      "apps": {
-        "africalive": {
-          "label": "Africalive",
-          "description": "Ṣètò ìṣẹ̀lẹ̀ tó ń gbé Áfíríkà àti ìdàgbàsókè rẹ̀ ga"
-        },
-        "humantech": {
-          "label": "Humantech",
-          "description": "Bá ilé ìkàwé ènìyàn sọ̀rọ̀"
-        },
-        "librafrica": {
-          "label": "Librafrica",
-          "description": "Jẹ́ kí àwọn ọmọ Áfíríkà àti àwọn ilé ẹ̀kọ́ ka àwọn àtẹ̀jáde yín"
-        },
-        "muniversa": {
-          "label": "Muniversa",
-          "description": "Mindshift University of Africa, kíkọ́ni nípa àwọn ọ̀rọ̀ pàtàkì jùlọ"
-        }
-      }
-    },
-    "africantives": {
-      "label": "Africantives",
-      "subtitle": "Ìgbésẹ̀ & iṣẹ́ àkànṣe",
-      "description": "Gbé àwọn ìgbésẹ̀ àti iṣẹ́ àkànṣe tó ń mú ìdàgbàsókè ilẹ̀ ńlá náà wá ga"
-    },
-    "africamood": {
-      "label": "Africamood",
-      "subtitle": "Ìròyìn",
-      "description": "Tẹ̀lé ìròyìn àti àṣà ilẹ̀ ńlá Áfíríkà",
-      "apps": {
-        "vidafrica": {
-          "label": "Vidafrica",
-          "description": "Orin yín àti àwọn fídíò pàtàkì nípa Áfíríkà ní àrọ́wọ́tó yín"
-        },
-        "tele": {
-          "label": "Tẹlifíṣọ̀n",
-          "description": "Tẹlifíṣọ̀n fún ìṣọ̀kan àti ìdàgbàsókè Áfíríkà"
-        },
-        "radio": {
-          "label": "Rédíò",
-          "description": "Rédíò fún ìṣọ̀kan àti ìdàgbàsókè Áfíríkà"
-        }
-      }
-    }
+    "aria_principale": "Ìtọ́sọ́nà àkọ́kọ́"
   },
   "carte_evenement": {
     "type": "Irú : {type}"
@@ -285,8 +162,8 @@
     "rechercher": "Wá lórí AfricanS",
     "rechercher_placeholder": "Ẹ wá lórí AfricanS…",
     "mon_compte": "Àkọọ́lẹ̀ mi",
-    "decouvrir": "Ṣàwárí AfricanS",
-    "administration": "Ìṣàkóso"
+    "administration": "Ìṣàkóso",
+    "decouvrir": "Ṣàwárí AfricanS"
   },
   "lateral": {
     "attout": {
@@ -306,11 +183,11 @@
           "description": "Àwọn ìṣẹ̀lẹ̀ àti ìpàdé ní tààrà"
         },
         "centres": {
-          "label": "Africa-culture",
+          "label": "Afroculture",
           "description": "Pàṣípààrọ̀ àṣà Áfíríkà àti àwọn ọmọ rẹ̀ ní òkèèrè"
         },
         "marche_africain": {
-          "label": "AfroZMarket",
+          "label": "AfroZmarket",
           "description": "Ọjà gbogbo Áfíríkà"
         },
         "experts": {
@@ -342,7 +219,7 @@
           "description": "Ìròyìn àti ìkànnì ìròyìn ilẹ̀ ńlá náà"
         },
         "africantives": {
-          "label": "Africantives",
+          "label": "Africans International",
           "description": "Àwọn ìmọ̀ tuntun àti ilé iṣẹ́ tuntun Áfíríkà"
         },
         "retrouve_amis": {
@@ -438,18 +315,17 @@
     "mon_espace": "Àyè mi",
     "gouvernance": "Ìṣèjọba",
     "factcheck": "FactCheck",
-    "badhabits": "BadGoodhabits",
-    "bad_good_habits": "BadGoodHabits",
+    "goodhabits": "Goodways",
     "ideaforces": "IdeaForces",
     "bibliotheques": "Àwọn ilé ìkàwé",
     "actions": "Àwọn ìgbésẹ̀",
     "medias": "Ìròyìn",
-    "radios": "Àwọn rédíò",
-    "radio": "Rédíò",
+    "radios": "Africans Radio",
+    "radio": "Africans Radio",
     "africans": "Africans",
     "nationales": "Ti orílẹ̀-èdè",
-    "tele": "Tẹlifíṣọ̀n",
-    "africa_culture": "AfricaCulture",
+    "tele": "Africans Télé",
+    "africa_culture": "Afroculture",
     "echanges_sabbatiques": "Pàṣípààrọ̀ ìsinmi iṣẹ́",
     "opportunite_afrique": "Àwọn àǹfààní ní Áfíríkà",
     "africain_afro_americain": "Afrocult",

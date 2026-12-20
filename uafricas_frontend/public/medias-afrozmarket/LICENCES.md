@@ -1,4 +1,4 @@
-# Licences des photos des filières d'AfroZMarket
+# Licences des photos des filières d'AfroZmarket
 
 Photos de Wikimedia Commons, réutilisées selon leur licence. Métadonnées retirées et image
 redimensionnée à 1 600 px de large au plus ; le crédit (auteur, licence, source) est affiché sous

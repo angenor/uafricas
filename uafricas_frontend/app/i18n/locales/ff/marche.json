@@ -57,11 +57,11 @@
     "vendeur_verifie": "Jeeyoowo ƴeewtaaɗo",
     "acheteur_verifie": "Soodoowo ƴeewtaaɗo",
     "budget": "Ñamaande: {prix}",
-    "verifie_aide": "winndaama e deftere AfroZMarket"
+    "verifie_aide": "winndaama e deftere AfroZmarket"
   },
   "fil": {
     "publie": "Bayyinaama {quand}",
-    "bandeau": "{type} e AfroZMarket",
+    "bandeau": "{type} e AfroZmarket",
     "voir_annonce": "Ndaar kabaaru luumo",
     "un_membre": "Terɗo",
     "action": "bayyinii kabaaru luumo",
@@ -215,7 +215,7 @@
   },
   "favoris": {
     "titre": "Ko njiɗmi",
-    "sous_titre": "Kabaruuji luumo AfroZMarket ɗi ndanndon.",
+    "sous_titre": "Kabaruuji luumo AfroZmarket ɗi ndanndon.",
     "vide_titre": "Alaa ko njiɗmi",
     "vide_texte": "Njillee luumo oo, ɓeydon kabaruuji luumo e ko njiɗon.",
     "explorer": "Yiyloo luumo oo",
@@ -233,11 +233,11 @@
     "confirmer_supprimer": "Momtude kabaaru luumo ngoo haa abada ?"
   },
   "index": {
-    "titre_page": "AfroZMarket : Luumo pan-Afirik | AfricanS",
+    "titre_page": "AfroZmarket : Luumo pan-Afirik | AfricanS",
     "meta_description": "Kabaruuji sooteego, lomboondiral e dokke e Afirik fof : ndemri, enfoormatik, galleeji e ko ɓeydi.",
     "tri_recentes": "Ko ɓuri hesɗude",
     "sous_titre": "Soodde, yeeyde, lombondirde e mballondirde e kontinan ngan fof",
-    "aide": "Ko woni AfroZMarket ?",
+    "aide": "Ko woni AfroZmarket ?",
     "rechercher": "Yiylo kabaaru luumo",
     "recherche_placeholder": "Kuuje, golle, konngol…",
     "annonces_mot": "kabaaru luumo | kabaaru luumo | kabaruuji luumo",

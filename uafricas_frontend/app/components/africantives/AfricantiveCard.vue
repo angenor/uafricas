@@ -20,12 +20,12 @@
         <font-awesome-icon icon="fa-solid fa-lightbulb" class="text-4xl text-af-atone-2" />
       </div>
 
-      <!-- Badge domaine -->
+      <!-- Thème -->
       <span
-        v-if="africantive.domaine"
+        v-if="libelleTheme"
         class="absolute top-3 left-3 rounded-full bg-af-chocolat px-3 py-1.5 text-xs font-bold text-white"
       >
-        {{ africantive.domaine }}
+        {{ libelleTheme }}
       </span>
 
       <!-- Overlay gradient -->
@@ -79,6 +79,8 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const { formaterDate } = useFormatLocale()
+const { libelleInitiative } = useThemesAfricalive()
+const libelleTheme = computed(() => libelleInitiative(props.africantive.theme, props.africantive.domaine))
 
 const dateFormatee = computed(() => {
   return formaterDate(props.africantive.created_at, { day: 'numeric', month: 'short', year: 'numeric' })

@@ -1,0 +1,776 @@
+{
+  "adaptation_resilience": [
+    "Preparing a village for floods and drought",
+    "Receiving and understanding weather alerts by phone",
+    "Drought-resistant seeds: how to choose them and where to get them",
+    "Building a cooler house with local materials",
+    "Side activities in the dry season: small livestock, market gardening, processing"
+  ],
+  "administration_publique": [
+    "Getting a birth certificate, identity card or passport, step by step",
+    "Administrative procedures you can do online",
+    "One-stop service centres",
+    "Official costs of administrative procedures",
+    "Legal processing times and what to do when a file is stuck"
+  ],
+  "agriculture": [
+    "Preparing the field and sowing for a better yield",
+    "Making compost and natural fertiliser as fertiliser prices rise",
+    "Simple irrigation: drip, solar pump, pond",
+    "Drying and storing harvests to prevent losses",
+    "Fighting pests: fall armyworm, locusts, crop diseases",
+    "Creating or joining a farming cooperative",
+    "Profitable market gardening on a small plot: costs, calendar, income"
+  ],
+  "agro_industrie": [
+    "Processing a local product: juice, flour, shea butter, attiéké",
+    "Hygiene and packaging rules for selling in shops",
+    "Getting a product authorisation or certification",
+    "Small processing units",
+    "Finding customers in neighbouring countries"
+  ],
+  "alphabetisation": [
+    "Reading and writing lessons in your own language",
+    "Learning to read with a mobile app",
+    "Everyday arithmetic: change, account book",
+    "Reading medicine leaflets, bills and official documents",
+    "Opening a neighbourhood literacy centre"
+  ],
+  "amenagement_territoire": [
+    "Why a development plan matters for your town or region",
+    "Growth of secondary cities",
+    "Protecting farmland around cities",
+    "Community maintenance of rural tracks: organisation and tools"
+  ],
+  "artisanat": [
+    "A craft skill step by step: weaving, pottery, forging, basketry",
+    "Setting a fair price for your creations",
+    "Photographing craft products and selling them online",
+    "Passing on craft skills",
+    "Improving product design and packaging"
+  ],
+  "arts": [
+    "Artistic techniques: painting, sculpture, dance, instruments",
+    "Protecting works and registering copyright",
+    "Getting known and making a living from your art",
+    "Local cultural venues and festivals",
+    "Joining a copyright society and collecting royalties"
+  ],
+  "assainissement_hygiene": [
+    "Building a low-cost improved latrine",
+    "Making a handwashing station (tippy tap)",
+    "Safe water at home: boiling, chlorination, filter",
+    "Preventing cholera and diseases linked to dirty water",
+    "Menstrual hygiene and reusable pads",
+    "Residents cleaning out gutters and drains"
+  ],
+  "assurance": [
+    "What health or crop insurance is for",
+    "Taking out micro-insurance by mobile phone",
+    "Reporting a claim and getting compensated",
+    "Reading an insurance contract and traps to avoid"
+  ],
+  "biodiversite": [
+    "Threatened species in your region and how to protect them",
+    "Community management of a forest or protected area",
+    "Protecting fields from wild animals without killing them",
+    "Ecotourism that benefits residents",
+    "Reporting poaching and animal trafficking"
+  ],
+  "bonne_gouvernance": [
+    "Reading the budget of your municipality or country",
+    "Publishing municipal accounts",
+    "The role of the court of auditors, parliament and inspectorates",
+    "Good governance practices from other African countries",
+    "Accountability of elected officials to citizens",
+    "Publicly displaying fees, processing times and budgets in an office or town hall"
+  ],
+  "changement_climatique": [
+    "Climate change and its effects in your region, in the local language",
+    "Simple ways to cut your emissions and firewood use",
+    "Local projects funded by climate finance",
+    "A crop calendar adapted to the new rainfall dates",
+    "Planting and tending trees that survive"
+  ],
+  "chemins_fer": [
+    "Renovated railway lines",
+    "Travelling by train between two African countries",
+    "Rail jobs and training"
+  ],
+  "cohesion_sociale": [
+    "Interethnic alliances and joking relationships in the service of peace",
+    "Dialogue between communities",
+    "Responding to hate messages on social media",
+    "Organising an intercommunity festival or tournament",
+    "The role of traditional and religious leaders in easing conflicts"
+  ],
+  "commerce": [
+    "Keeping accounts and managing stock",
+    "Mobile payments in the shop",
+    "Spotting counterfeit or expired products",
+    "Traders' rights during checks and market taxes",
+    "Legal documents and taxes for small traders crossing the border",
+    "Selling products online"
+  ],
+  "commerce_intra_africain_zlecaf": [
+    "AfCFTA in 3 minutes: what it changes for a trader",
+    "Exporting to a neighbouring African country, step by step",
+    "Getting a certificate of origin",
+    "Finding a distributor or buyer in another African country",
+    "Reporting trade barriers at the border"
+  ],
+  "cooperation_sud_sud": [
+    "Solutions from the South suited to Africa",
+    "Expert exchange and internship programmes between countries of the South: conditions and applications",
+    "Scholarships in countries of the South"
+  ],
+  "cout_vie_pouvoir_achat": [
+    "Managing a family budget as prices rise",
+    "Group buying and consumer cooperatives",
+    "Local products cheaper than imported ones",
+    "Saving energy, water and transport every day",
+    "Official prices and reporting abusive increases"
+  ],
+  "criminalite_securite_quartiers": [
+    "Neighbourhood watch committees run within the law",
+    "Preventing theft, burglary and assault",
+    "Filing a complaint and supporting victims",
+    "Street lighting and layouts that reduce insecurity",
+    "Activities that keep young people away from crime"
+  ],
+  "culture": [
+    "Traditions, festivals and rites",
+    "Organising a neighbourhood cultural activity",
+    "Recipes, tales, songs and dances told by those who practise them",
+    "Cultural centres and libraries"
+  ],
+  "cybersecurite": [
+    "SMS, WhatsApp and mobile money scams: how to spot them",
+    "Strong passwords and two-factor authentication",
+    "Protecting your phone and accounts in case of theft",
+    "Reporting an online scam to the authorities",
+    "Protecting children online: advice for parents"
+  ],
+  "decentralisation": [
+    "The role of the town hall and municipal council, and what you can ask of them",
+    "Improving municipal services at low cost",
+    "Attending a public municipal council meeting",
+    "Participatory budgets"
+  ],
+  "democratie": [
+    "Registering to vote and voting, step by step",
+    "Citizens' rights and duties, in the local language",
+    "Debating without violence and respecting other views",
+    "Running in a local election: conditions, procedures and campaign",
+    "How your country's institutions work"
+  ],
+  "demographie": [
+    "Birth registration: why and how",
+    "Family planning methods and where to get information",
+    "Family planning services: places, costs and confidentiality",
+    "Consequences of early marriage and pregnancy"
+  ],
+  "desertification_degradation_terres": [
+    "Zaï pits, half-moons and stone bunds",
+    "Assisted natural regeneration of trees in fields",
+    "Regreening the Great Green Wall",
+    "Making an improved stove that saves wood",
+    "Restoring a degraded field in three seasons: steps and results"
+  ],
+  "dette_publique": [
+    "Public debt explained simply: who pays it back",
+    "Whether loan-funded projects pay off",
+    "Looking up public information on your country's debt"
+  ],
+  "developpement_rural": [
+    "Village mobilisation for water, electricity and school",
+    "Profitable rural activities outside farming",
+    "Profitable activities for rural youth: beekeeping, poultry, repairs, processing",
+    "Setting up a community project and finding funding"
+  ],
+  "diaspora_afrodescendants": [
+    "Investing back home without being scammed",
+    "Returning home to start a business: status, funding, mistakes to avoid",
+    "Consular procedures and dual nationality",
+    "Diaspora skills serving the country, remotely",
+    "People of African descent in search of their roots"
+  ],
+  "diplomatie_souverainete": [
+    "The role of the African Union and regional organisations",
+    "Africa's voice in major global negotiations",
+    "Competitive exams and training to become a diplomat"
+  ],
+  "donnees_statistiques": [
+    "Finding and reading your country's official statistics",
+    "Checking a figure before sharing it",
+    "Learning data analysis for free",
+    "What a census is for"
+  ],
+  "droits_consommateurs": [
+    "Checking expiry dates, labelling and product quality",
+    "What to do about a faulty product or a service not delivered",
+    "Consumer associations: role and membership",
+    "Water, electricity and phone bills: reading and disputing them",
+    "Shopping online safely"
+  ],
+  "droits_humains": [
+    "Your rights if you are arrested",
+    "Referring a case to the national human rights commission",
+    "The rights of children, women and people with disabilities, in the local language",
+    "Documenting and reporting a human rights violation",
+    "Free legal aid"
+  ],
+  "eau_potable": [
+    "Maintaining and repairing a hand pump",
+    "A water point management committee",
+    "Keeping water clean at home during shortages",
+    "Collecting and storing rainwater",
+    "Easing women's burden of fetching water"
+  ],
+  "economie_bleue": [
+    "Sea and river jobs and training",
+    "Fishers reporting illegal fishing boats",
+    "Coastal or lake tourism run by residents",
+    "Processing and preserving fish: smoking, drying"
+  ],
+  "economie_circulaire": [
+    "Sorting waste at home",
+    "Repairing phones, appliances and clothes",
+    "Turning plastic into paving stones, objects or furniture",
+    "Compost and biogas from organic waste",
+    "Jobs in recycling"
+  ],
+  "economie_culturelle_creative": [
+    "Producing a music video, film or podcast on a small budget",
+    "Monetising your creations on online platforms",
+    "Launching an African fashion brand",
+    "A creator's sources of income: rights, commissions, sales, partnerships"
+  ],
+  "economie_numerique": [
+    "Creating an online shop",
+    "Introduction to coding and website building",
+    "Working online as a freelancer",
+    "First steps of a startup: testing the product, first customers, funding",
+    "Promoting your business on social media"
+  ],
+  "economie_sociale_solidaire": [
+    "Creating a cooperative or an association",
+    "Running a tontine everyone can trust",
+    "How a community health mutual works",
+    "Social enterprises"
+  ],
+  "economie_verte": [
+    "Green jobs and training",
+    "Installing and maintaining a solar kit",
+    "African green businesses",
+    "Sustainable and profitable farming"
+  ],
+  "education": [
+    "Lessons in African languages for primary and secondary school",
+    "Helping children with homework, even without having gone to school",
+    "Effective teaching methods with few resources",
+    "Keeping girls in school",
+    "Making teaching materials from local materials",
+    "Revision methods and passing exams"
+  ],
+  "egalite_femmes_hommes": [
+    "Women's rights to inheritance, land and work",
+    "Funds, networks and support programmes for women entrepreneurs",
+    "Reporting violence and where to find help",
+    "Consequences of genital mutilation and early marriage",
+    "Sharing household tasks between women and men"
+  ],
+  "electrification_rurale": [
+    "Choosing, installing and maintaining a solar kit",
+    "Paying for electricity as you use it, by mobile",
+    "Village mini-grids",
+    "Profitable activities thanks to electricity: mill, cold storage, welding, charging"
+  ],
+  "elevage": [
+    "Vaccinating and caring for animals",
+    "Making feed for livestock and poultry",
+    "Starting a small chicken, goat or fish farm",
+    "Agreements between herders and farmers on livestock corridors",
+    "Turning milk into yoghurt or cheese"
+  ],
+  "emploi": [
+    "Writing a CV and succeeding in a job interview",
+    "Unemployment: jobs in demand and training",
+    "Spotting fake job offers",
+    "Rights at work: contract, pay, safety",
+    "Job hunting: platforms, networks and public employment services"
+  ],
+  "energie": [
+    "Ways to cut your electricity bill",
+    "Safe cooking with an improved stove or gas",
+    "Preventing electrical accidents at home",
+    "Power cuts: backup solutions and reporting outages and fraud"
+  ],
+  "energies_renouvelables": [
+    "Installing solar panels",
+    "Making a solar dryer or cooker",
+    "Household biogas",
+    "Solar jobs and training"
+  ],
+  "enfance_protection_enfance": [
+    "Registering a birth, even late",
+    "Spotting a child in danger and reporting it",
+    "Raising children without violence: advice for parents",
+    "Shelters for street children",
+    "Protecting children on the internet"
+  ],
+  "enseignement_superieur": [
+    "Choosing your course and university",
+    "Scholarships in Africa",
+    "Free, recognised online courses",
+    "University study methods: organisation, note-taking, dissertation"
+  ],
+  "entrepreneuriat": [
+    "Starting a business in your country, step by step",
+    "A simple business plan",
+    "Finding funding: tontine, microfinance, competitions, investors",
+    "Common mistakes of business founders and how to avoid them",
+    "Setting prices and calculating your margin"
+  ],
+  "etat_droit_justice": [
+    "Filing a complaint and following up your case",
+    "Settling a dispute through mediation, without a court",
+    "Important laws explained in the local language",
+    "Free lawyers and legal clinics"
+  ],
+  "finance_banque": [
+    "Opening a bank account and choosing your bank",
+    "Getting a loan and its real cost",
+    "Comparing bank fees",
+    "Investing your savings on the regional stock exchange"
+  ],
+  "fiscalite": [
+    "Taxes for a trader or small business, explained simply",
+    "Filing and paying taxes online",
+    "What our taxes pay for: schools, roads, health centres",
+    "Taxpayers' rights during a tax audit"
+  ],
+  "foncier": [
+    "Getting a land title or ownership certificate, step by step",
+    "Buying land without being scammed",
+    "Checking that a plot has not already been sold",
+    "Women's rights to land",
+    "Settling land disputes amicably",
+    "Communities facing land grabs: rights and remedies"
+  ],
+  "forets": [
+    "Creating a nursery and planting trees",
+    "Harvesting and making the most of honey, shea and gum arabic",
+    "Community forests",
+    "Firebreaks and bushfire prevention",
+    "Charcoal: alternatives and sustainable production"
+  ],
+  "formation_professionnelle_technique": [
+    "Trade tutorials: electricity, plumbing, masonry, sewing, mechanics",
+    "Training centres and job prospects",
+    "Certifying skills gained on the job",
+    "From apprentice to established tradesperson: equipment, customers, registration"
+  ],
+  "gestion_dechets": [
+    "Neighbourhood-run household waste collection",
+    "Cutting down on plastic bags every day",
+    "Young people collecting and recycling waste",
+    "The dangers of burning waste",
+    "Disposing of batteries and electronic waste"
+  ],
+  "gestion_ressources_eau": [
+    "Building a small dam or collection basin",
+    "Water-saving irrigation",
+    "A local agreement on sharing water between users",
+    "Protecting a well from pollution"
+  ],
+  "gestion_risques_catastrophes": [
+    "First aid",
+    "What to do in a flood, fire or epidemic",
+    "The dangers of building in flood zones",
+    "Local risk management committees",
+    "The family emergency bag"
+  ],
+  "handicap_inclusion": [
+    "Sign language basics",
+    "Making a building or school accessible",
+    "Adapting a workstation for a person with a disability",
+    "The rights of people with disabilities",
+    "Albinism and disability: putting an end to false beliefs"
+  ],
+  "histoire_memoire": [
+    "The history of your village, kingdom or town",
+    "Interviewing elders and preserving their stories",
+    "Places of remembrance",
+    "Great figures of African history in a few minutes",
+    "Digitising and preserving family photos and documents"
+  ],
+  "image_rayonnement_afrique": [
+    "Little-known African success stories",
+    "Everyday life in African cities and regions",
+    "Quality African brands and products",
+    "Recent African inventions and discoveries"
+  ],
+  "inclusion_financiere": [
+    "Using mobile money safely",
+    "Managing your budget and saving every month",
+    "Low-cost accounts",
+    "Hidden fees and fraud: how to spot them",
+    "A simple savings plan to fund your business without going into debt"
+  ],
+  "industrialisation": [
+    "African factories processing raw materials",
+    "Industrial jobs and training",
+    "Setting up in an industrial zone",
+    "From workshop to small factory: standards, machinery, funding"
+  ],
+  "innovation": [
+    "African inventions tackling local problems",
+    "Protecting your invention",
+    "Fab labs",
+    "Entering an innovation competition"
+  ],
+  "integration_africaine": [
+    "Regional organisations: what they change in daily life",
+    "Joint projects between African countries",
+    "Studying or working in another African country: procedures and practical advice"
+  ],
+  "intelligence_artificielle": [
+    "AI explained simply and its everyday uses",
+    "AI for agriculture, health and education",
+    "Free resources for learning about AI",
+    "Spotting images and videos made by AI"
+  ],
+  "internet_telecommunications": [
+    "Network coverage in rural areas: reporting dead zones",
+    "Comparing internet and mobile plans to pay less",
+    "Improving your home connection: router position, repeaters, connection sharing",
+    "Internet and network outages: complaints to operators and the regulator",
+    "Community Wi-Fi hotspots and cybercafés",
+    "Useful online services: administration, banking, health, school",
+    "Subscribers' rights with operators: credit, data, billing"
+  ],
+  "investissement": [
+    "Investing in a local business or project",
+    "Investment scams and pyramid schemes: how to avoid them",
+    "Pitching your project to investors",
+    "Investor support desks in your country"
+  ],
+  "jeunesse": [
+    "Youth unemployment: solutions that worked",
+    "National funds and competitions for youth projects: criteria and application",
+    "Volunteering in associations and civic service",
+    "Programmes and funding for young people",
+    "Drugs: dangers and where to find help",
+    "Career guidance and choosing a trade"
+  ],
+  "langues_africaines": [
+    "Short African language lessons",
+    "Writing your language correctly",
+    "Proverbs, tales and expressions explained",
+    "Phones and apps in African languages",
+    "Recording elders to save a threatened language"
+  ],
+  "libre_circulation_personnes": [
+    "Documents needed to travel in each African country",
+    "Your rights at borders and refusing extortion",
+    "Getting a passport or regional identity card",
+    "Crossing a land border step by step: documents, checks, legal fees"
+  ],
+  "logement": [
+    "Building with compressed earth bricks",
+    "Loans to build or buy a home",
+    "Rights and duties of tenants and landlords",
+    "Solid construction to prevent collapses",
+    "High rents and affordable housing: local solutions"
+  ],
+  "logistique": [
+    "Sending a parcel or goods to another African country",
+    "Packing and preserving perishable products",
+    "Delivery and last-mile logistics"
+  ],
+  "lutte_contre_corruption": [
+    "Official costs of public services, so you can refuse to pay more",
+    "Responding to a bribe request from the police, at the hospital or in an office",
+    "Extortion at road checkpoints: rights and reporting",
+    "Reporting a corruption case safely",
+    "Anti-corruption agencies and ombudsmen: role and how to contact them",
+    "Whistleblower protection: laws and remedies",
+    "Public procurement: spotting rigged awards",
+    "Asset declarations of public officials: where to consult them",
+    "Corruption at school, in exams and in recruitment",
+    "Online procedures to avoid middlemen",
+    "The cost of corruption for households and public services"
+  ],
+  "lutte_contre_desinformation": [
+    "Checking a piece of news, a photo or a video before sharing",
+    "Debunking a piece of false news",
+    "Spotting fake accounts and fake pages",
+    "Reporting misleading content on social media"
+  ],
+  "lutte_contre_pauvrete": [
+    "Income-generating activities that start with little money",
+    "Available social assistance and how to access it",
+    "Starting an income-generating activity with a small amount of capital",
+    "Managing a small family budget"
+  ],
+  "lutte_contre_terrorisme": [
+    "Signs of radicalisation in someone close to you",
+    "Reporting suspicious behaviour",
+    "Disarmament and reintegration programmes: access and support",
+    "Alternatives offered to young people in affected areas",
+    "Life and resilience of communities in insecure areas"
+  ],
+  "lutte_contre_trafics": [
+    "Spotting a fake medicine",
+    "Fake job offers abroad: the traps",
+    "Reporting human trafficking",
+    "Emergency numbers and support organisations for trafficking victims"
+  ],
+  "medias_communication": [
+    "Reporting with a phone",
+    "Creating a community radio station or channel",
+    "Basic rules of journalistic ethics",
+    "Writing an article or a radio column: basic rules"
+  ],
+  "microfinance": [
+    "Choosing a reliable microfinance institution",
+    "Calculating the real cost of a microloan",
+    "Preventing over-indebtedness",
+    "Repaying a microloan: cash-flow plan and schedule"
+  ],
+  "migrations": [
+    "The risks of irregular migration: desert, sea, smugglers, detention",
+    "Legal ways to work or study abroad",
+    "Work opportunities in other African countries",
+    "Return and reintegration assistance programmes: conditions of access"
+  ],
+  "mines_ressources_minerales": [
+    "Gold panning without mercury",
+    "The rights of communities living near mines",
+    "Rehabilitating mining sites",
+    "Published mining contracts and revenues: where to find them",
+    "Child labour in mines: spotting it and acting"
+  ],
+  "mobilisation_ressources_interieures": [
+    "Where the state's money comes from and where it goes",
+    "Projects funded by national resources",
+    "Illicit financial flows and the impoverishment of the country"
+  ],
+  "monnaie_integration_monetaire": [
+    "Inflation and protecting your purchasing power",
+    "Sending and receiving money between African countries at lower cost",
+    "Planned regional currencies and what they would change"
+  ],
+  "numerique_connectivite": [
+    "Using your smartphone and the internet well",
+    "Reducing your mobile data use",
+    "Useful everyday apps: health, agriculture, administration",
+    "Creating an email address and protecting your accounts"
+  ],
+  "nutrition": [
+    "Nutritious, inexpensive recipes with local products",
+    "Spotting malnutrition in children",
+    "Enriched porridge for babies",
+    "The benefits of breastfeeding",
+    "Less sugar, salt and oil to prevent diabetes and hypertension"
+  ],
+  "paix_securite": [
+    "Local peace initiatives",
+    "Cooperation between residents and security forces in the neighbourhood",
+    "Welcoming and reintegrating ex-combatants into the community",
+    "The dangers of small arms in circulation",
+    "Neighbourhood watch and safety against theft and assault"
+  ],
+  "participation_citoyenne": [
+    "Creating an association",
+    "Collective action in your neighbourhood",
+    "Questioning elected officials and tracking their promises",
+    "Citizen initiatives"
+  ],
+  "patrimoine_materiel_immateriel": [
+    "Historic sites and monuments",
+    "A cultural practice passed down from generation to generation",
+    "Documenting and filming your village's heritage",
+    "Museums"
+  ],
+  "peche_aquaculture": [
+    "Starting a fish pond",
+    "Smoking and drying fish in an improved oven",
+    "Sustainable fishing rules: sizes, seasons, nets",
+    "Women fish processors organising as a cooperative"
+  ],
+  "personnes_agees": [
+    "Caring for an elderly parent",
+    "Pension rights and procedures",
+    "Recording an elder's knowledge: preparing the interview and archiving",
+    "Health and ageing well"
+  ],
+  "pme_economie_informelle": [
+    "Registering your small business and the benefits",
+    "Simple bookkeeping",
+    "Bidding for a public contract",
+    "Social protection for informal workers",
+    "Steps from informal trading to a small business"
+  ],
+  "pollution": [
+    "Cooking smoke: dangers and protection",
+    "Reducing plastic pollution in your neighbourhood",
+    "Reporting industrial pollution",
+    "Citizen clean-up operations"
+  ],
+  "ports_transport_maritime": [
+    "Clearing goods through customs at the port",
+    "Port jobs and training",
+    "Reducing port delays and fees"
+  ],
+  "prevention_resolution_conflits": [
+    "Mediation between two parties",
+    "Settling conflicts between farmers and herders through dialogue",
+    "Local peace committees: make-up, operation, results",
+    "The role of traditional leaders in reconciliation"
+  ],
+  "propriete_intellectuelle": [
+    "Registering a trademark with OAPI or ARIPO",
+    "Protecting a recipe, design or invention",
+    "Spotting and reporting counterfeits",
+    "African products protected by a geographical indication"
+  ],
+  "protection_oceans_cotes": [
+    "Replanting mangroves",
+    "Beach clean-up",
+    "Coastal erosion: causes and local solutions",
+    "Marine protected areas co-managed with fishers"
+  ],
+  "protection_sociale": [
+    "Signing up for your country's health coverage",
+    "Available social assistance and procedures",
+    "Joining a health mutual",
+    "Enrolling in the social register and conditions for cash transfers"
+  ],
+  "recherche_scientifique": [
+    "An African researcher's discovery explained simply",
+    "Research applied in the field",
+    "Becoming a researcher and finding funding",
+    "Free access to scientific publications"
+  ],
+  "refugies_deplaces": [
+    "The rights of refugees and displaced people and where to find help",
+    "Refugees' access to work, credit and training",
+    "Communities hosting refugees",
+    "Identity papers when you have lost everything"
+  ],
+  "religion_dialogue_interreligieux": [
+    "Religious leaders of different faiths acting together",
+    "Interfaith initiatives for peace and health",
+    "Scams in the name of religion: how to recognise them",
+    "Mutual respect during neighbours' religious festivals and practices"
+  ],
+  "sante": [
+    "Preventing malaria: mosquito net, sanitation, prompt treatment",
+    "Symptoms that should prompt you to see a doctor quickly",
+    "Preventing hypertension and diabetes",
+    "Spotting a fake medicine",
+    "HIV testing and available treatments",
+    "Remote medical consultation by phone",
+    "Hygiene habits against epidemics",
+    "Affordable care: health centres, generic medicines, mutuals",
+    "Medicine shortages: duty pharmacies, public purchasing centres and generic equivalents",
+    "Cutting waiting time at the hospital: booking an appointment, documents to prepare, quiet hours",
+    "Patients' rights in a public hospital and remedies for mistreatment"
+  ],
+  "sante_maternelle_infantile": [
+    "Pregnancy check-ups and danger signs",
+    "Preparing for childbirth and transport to the maternity unit",
+    "Children's vaccination schedule",
+    "Newborn care",
+    "Studies and exams to become a midwife or nurse"
+  ],
+  "sante_mentale": [
+    "Depression and anxiety: signs and where to find help",
+    "The mental health care pathway: consultation, treatment, follow-up",
+    "Supporting a loved one in difficulty",
+    "Mental disorders: putting an end to shame and false beliefs",
+    "Managing stress: simple exercises"
+  ],
+  "savoirs_endogenes": [
+    "Traditional knowledge: plants, building, farming calendar",
+    "Traditional techniques validated by science",
+    "Documenting knowledge safe from biopiracy",
+    "Passing knowledge between elders and young people"
+  ],
+  "securite_alimentaire": [
+    "A family or rooftop vegetable garden",
+    "Preserving food without a refrigerator",
+    "A village cereal bank",
+    "Recipes based on local rather than imported cereals",
+    "High cost of living: tips for eating better on a small budget"
+  ],
+  "securite_frontieres": [
+    "Your rights and lawful checks when crossing a border",
+    "Joint border posts",
+    "Reporting incidents and cooperation of residents in border areas"
+  ],
+  "spatial_geo_information": [
+    "Free maps and satellite images",
+    "Satellites for agriculture and climate",
+    "Mapping your neighbourhood with OpenStreetMap",
+    "African space programmes"
+  ],
+  "sport": [
+    "Simple physical exercises at home",
+    "Sports academies",
+    "Fake sports agents: how to avoid them",
+    "Girls' access to sport: clubs, equipment and coaching",
+    "Creating a neighbourhood club"
+  ],
+  "technologies_endogenes": [
+    "Building with earth and local materials",
+    "Farm tools made locally",
+    "Local inventions",
+    "Adapting imported equipment to local conditions"
+  ],
+  "tourisme": [
+    "Little-known tourist sites",
+    "Travelling in another African country: practical advice",
+    "Community tourism",
+    "Welcoming visitors: advice for guides and hoteliers"
+  ],
+  "transferts_diaspora": [
+    "Sending money home at the best cost",
+    "Funding a productive project rather than consumption alone",
+    "Following a building site or investment from a distance"
+  ],
+  "transformation_locale_ressources_naturelles": [
+    "Processing cocoa into chocolate, cashew nuts or cotton",
+    "On-site processing of products exported raw",
+    "Added value gained at each stage",
+    "Training for processing jobs"
+  ],
+  "transport_aerien": [
+    "Cheaper tickets between African countries",
+    "Aviation jobs and training",
+    "Passenger rights for delays, cancellations or lost luggage"
+  ],
+  "transports_routiers": [
+    "Road safety for drivers, motorcyclists and pedestrians",
+    "Maintaining a vehicle or motorcycle",
+    "Your rights during a road check and refusing extortion",
+    "What to do in a road accident",
+    "Efficient public transport",
+    "Roads and tracks maintained by communities"
+  ],
+  "urbanisation_villes_durables": [
+    "Residents improving informal settlements",
+    "Creating a green space or community garden",
+    "Residents organising against floods",
+    "Urban innovations: mobility, cleanliness, lighting"
+  ],
+  "valeurs_africaines": [
+    "A tale or proverb that carries a value",
+    "Ubuntu and African philosophies",
+    "Everyday solidarity",
+    "Values an elder wishes to pass on to young people",
+    "Everyday acts of integrity: refusing fraud, respecting public property"
+  ]
+}

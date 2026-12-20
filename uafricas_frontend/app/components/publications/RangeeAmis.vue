@@ -24,7 +24,7 @@
         <AfricansAvatar :nom="`${ami.prenom} ${ami.nom}`" :src="photo(ami.photoUrl)" :taille="60" />
       </span>
       <span class="w-full truncate text-center text-[12px]/[1.4] text-af-corps">
-        {{ ami.prenom }} {{ (ami.nom ?? '').charAt(0) }}.
+        {{ ami.prenom }} {{ (ami.nom ?? '').charAt(0) }}. <AfricansPointIdentification :membre="ami.id" />
       </span>
     </NuxtLink>
   </div>

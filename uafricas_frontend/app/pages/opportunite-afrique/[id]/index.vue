@@ -327,7 +327,7 @@ onMounted(async () => {
     <template #fil-ariane>
       <AfricansFilAriane
         :segments="[
-          { libelle: 'Africarise', vers: '/africa-culture' },
+          { libelle: 'Opafrica', vers: '/actions' },
           { libelle: 'Afripulse', vers: '/opportunite-afrique' },
           { libelle: nomAffiche || t('commun.general.territoire') }]"
       />

@@ -1,11 +1,12 @@
 {
   "liste": {
-    "meta_titre": "Africantives - Fuɗɗooje Afirkankooje - AfricanS",
+    "meta_titre": "Africans International - Fuɗɗooje Afirkankooje - AfricanS",
     "meta_description": "Anndee fuɗɗooje Afirkankooje waylooje kontinan oo. Ndemri, teknolosi, jaŋde, cellal e ko ɓuri ɗuum.",
     "sous_titre": "Teddinde fuɗɗoode teddinoore Afirik, ɓiɓɓe Afirik maa janane Afirkankooɓe",
-    "aide": "Ko woni Africantives ?",
+    "aide": "Ko woni Africans International ?",
     "total": "alaa fuɗɗoode | {n} fuɗɗoode | {n} fuɗɗooje",
-    "publier": "Bayyin fuɗɗoode",
+    "publier": "Bayyin fuɗɗoode am",
+    "promouvoir": "Yeeyin fuɗɗoode am",
     "recherche_libelle": "Yiylo fuɗɗoode",
     "recherche_placeholder": "Tiitoonde, konngol yiylorgol…",
     "erreur_titre": "Juumre loowgol",
@@ -15,7 +16,6 @@
     "page_precedente": "Hello ɓaawo",
     "page_suivante": "Hello yeeso",
     "filtres": "Suɓe",
-    "domaine": "Fannu",
     "tous_territoires": "Leyɗe fof",
     "trier_par": "Fawon e",
     "tri_recent": "Kesum ɓuri",
@@ -24,11 +24,6 @@
     "panneau_publier": "Bayyin",
     "panneau_publier_texte": "Hiɗon njogii fuɗɗoode teddinoore Afirik, ɓiɓɓe Afirik maa janane ? Anndinee nde.",
     "erreur_publication": "Juumre waɗii e bayyingol."
-  },
-  "hero": {
-    "accroche": "Anndee fuɗɗooje Afirkankooje waylooje kontinan oo. Senndee nde mon !",
-    "recherche_placeholder": "Yiylo fuɗɗoode...",
-    "initiatives": "Fuɗɗooje"
   },
   "carte": {
     "afrique": "Afirik"
@@ -52,7 +47,7 @@
     "connexion_texte": "Naatee ngam jokkondirde e jom fuɗɗoode nde",
     "retour_liste": "Rutto e limto fuɗɗooje",
     "alerte_contact": "Ɗaɓɓitannde jokkondiral mon neldaama jom fuɗɗoode nde !",
-    "meta_titre": "{titre} - Africantives - AfricanS"
+    "meta_titre": "{titre} - Africans International - AfricanS"
   },
   "presentation": {
     "sous_titre": "Hokkude semmbe fuɗɗooje yeeseɗinooje Afirik",
@@ -64,7 +59,7 @@
     "objectif": "Teddinde golle ɓe leydi e fedde, wallude golle addooje golle e ɓeydaari, e semmbinde ballondiral e gollondiral hakkunde leƴƴi Afirkankooɓe e ɓiɓɓe Afirik.",
     "compris": "Mi faami",
     "fonctionnalites": {
-      "publier_titre": "Bayyin fuɗɗoode",
+      "publier_titre": "Bayyin fuɗɗoode am",
       "publier_texte": "Hollee golle mon : sifaa timmungo, fannu, leydi, jokkole e jokkondirɗe, e foto kuɓtu.",
       "explorer_titre": "Yiylo fuɗɗooje",
       "explorer_texte": "Ndaaree e suɓon fuɗɗooje e fannu golle e leydi, maa puɗɗon yiylorgol.",
@@ -81,10 +76,9 @@
     }
   },
   "publier": {
-    "titre": "Bayyin fuɗɗoode",
+    "titre": "Bayyin fuɗɗoode am",
     "sous_titre": "Senndee fuɗɗoode mon Afirkankoore e renndo ngo",
     "etape_initiative": "Fuɗɗoode",
-    "etape_domaine": "Fannu, nokku & jokkole",
     "etape_contacts": "Jokkondirɗe & foto",
     "succes": "Fuɗɗoode bayyinaama no moƴƴiri !",
     "champ_titre": "Tiitoonde fuɗɗoode",
@@ -92,8 +86,6 @@
     "compteur_titre": "{n}/350 alkule (5 ko famɗi fof)",
     "champ_description_placeholder": "Sifee fuɗɗoode mon e laɓɓingol : faandaaje, nafoore, ɓe nafata…",
     "compteur_description": "{n} alkule (20 ko famɗi fof)",
-    "champ_domaine": "Fannu golle",
-    "domaine_optionnel": "Suɓee fannu (suɓaade)",
     "champ_domaine_autre": "Laɓɓin fannu oo",
     "champ_domaine_autre_placeholder": "Misal : Diplomasi Afirik fof",
     "territoire_choisir": "Suɓee leydi",
@@ -129,28 +121,5 @@
     "introuvable": "Fuɗɗoode tawaaka",
     "creation": "Juumre waɗii e tagugol fuɗɗoode",
     "reseau": "Juumre reseau"
-  },
-  "domaines": {
-    "tous": "Fannuuji fof",
-    "agriculture": "Ndemri",
-    "technologie": "Teknolosi",
-    "education": "Jaŋde",
-    "sante": "Cellal",
-    "energie": "Semmbe (enersi)",
-    "environnement": "Taariindi",
-    "finance": "Ngalu",
-    "culture": "Pinal",
-    "transport": "Dognugol",
-    "commerce": "Njulaagu",
-    "diaspora": "Fedde janane",
-    "transfert_argent": "Nelgol kaalis",
-    "investissements": "Waɗgol kaalis e Afirik",
-    "reseautage": "Jokkondiral golle",
-    "integration": "Naatgol e leyɗe jaɓɓooje",
-    "solidarite": "Fedde ballondiral e ɓantal e Afirik",
-    "innovations": "Kesooji",
-    "entrepreneuriat": "Sosgol golle",
-    "union": "Kawtal Afirkankooɓe",
-    "autre": "Goo"
   }
 }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Les deux volets d'AfroZMarket. La ZLECAf (filières de chaque pays, annuaire
+ * Les deux volets d'AfroZmarket. La ZLECAf (filières de chaque pays, annuaire
  * des acteurs du commerce) vient en premier : c'est l'entrée du module, et la
  * seule partie remplie dès le départ. Les annonces des membres (vente, troc,
  * don) suivent. Posé dans le slot `centre` du fil d'Ariane.
@@ -16,7 +16,7 @@ const actif = (vers: string) => (vers === '/marche-africain' ? estZlecaf.value :
 </script>
 
 <template>
-  <nav aria-label="Volets d’AfroZMarket" class="flex rounded border border-af-bordure bg-af-surface p-1">
+  <nav aria-label="Volets d’AfroZmarket" class="flex rounded border border-af-bordure bg-af-surface p-1">
     <NuxtLink
       v-for="v in VOLETS"
       :key="v.vers"

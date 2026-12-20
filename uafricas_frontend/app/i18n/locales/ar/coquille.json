@@ -13,6 +13,7 @@
     "fermer": "للإغلاق",
     "capitale": "العاصمة:",
     "categories": {
+      "applications": "التطبيقات",
       "evenements": "الفعاليات",
       "marche": "السوق الأفريقي",
       "bibliotheque": "المكتبة",
@@ -24,7 +25,7 @@
       "formations": "الدورات التدريبية",
       "sabbatiques": "التبادلات التفرغية",
       "opportunites": "فرص في أفريقيا",
-      "africantives": "Africantives",
+      "africantives": "Africans International",
       "proverbes": "أمثال واقتباسات",
       "membres": "الأعضاء",
       "factcheck": "FactCheck",
@@ -66,131 +67,7 @@
   },
   "nav": {
     "fil": "آخر المستجدات",
-    "activites": "الأنشطة",
-    "communaute": "المجتمع",
-    "application": "تطبيق African",
-    "aria_principale": "التنقل الرئيسي",
-    "route_non_rattachee": "مسار غير مرتبط بعد",
-    "replier": "طيّ تطبيقات {univers}",
-    "deplier": "توسيع تطبيقات {univers}"
-  },
-  "univers": {
-    "africarise": {
-      "label": "Africarise",
-      "subtitle": "الثقافة والهوية",
-      "description": "اكتشف الثراء الثقافي والهوياتي لأفريقيا واحتفِ به",
-      "apps": {
-        "afrolang": {
-          "label": "Afrolang",
-          "description": "لننقذ لغاتنا"
-        },
-        "codimoi": {
-          "label": "Codimoi",
-          "description": "لنحافظ على أفضل ما في ثقافاتنا"
-        },
-        "afripulse": {
-          "label": "Afripulse",
-          "description": "لنروّج لأفريقيانا"
-        },
-        "africaculture": {
-          "label": "Africa-culture",
-          "description": "لنغتنِ هنا وفي كل مكان بثقافتنا المتنوعة"
-        }
-      }
-    },
-    "opafrica": {
-      "label": "Opafrica",
-      "subtitle": "الفرص",
-      "description": "اغتنام الفرص والعمل الملموس من أجل تنمية القارة",
-      "apps": {
-        "rootstree": {
-          "label": "Rootstree",
-          "description": "رسم شجرة العائلة"
-        },
-        "africonnect": {
-          "label": "Africonnect",
-          "description": "العثور على شخص انقطع الاتصال به"
-        },
-        "diapertise": {
-          "label": "Diapertise",
-          "description": "حشد خبرة متقدمة"
-        },
-        "sabbafrica": {
-          "label": "Sabbafrica",
-          "description": "تقديم خبرتك تطوعًا"
-        },
-        "afromarket": {
-          "label": "AfroZMarket",
-          "description": "سوق أفريقية شاملة"
-        }
-      }
-    },
-    "novagouv": {
-      "label": "Novagouv",
-      "subtitle": "الحوكمة",
-      "description": "تعزيز حوكمة شفافة ومسؤولة في أفريقيا",
-      "apps": {
-        "factcheck": {
-          "label": "Factcheck",
-          "description": "التحقق من الأفكار المسبقة عن أفريقيا"
-        },
-        "ideaforces": {
-          "label": "Ideaforces",
-          "description": "مشاركة الأفكار والتوجهات حول قضايا التنمية"
-        },
-        "badgoodhabits": {
-          "label": "BadGoodhabits",
-          "description": "التنديد بعادات أو الإشادة بها"
-        }
-      }
-    },
-    "mindshiftlab": {
-      "label": "Mindshiftlab",
-      "subtitle": "التدريب والمعرفة",
-      "description": "التدرّب واكتساب مهارات جديدة من أجل القارة",
-      "apps": {
-        "africalive": {
-          "label": "Africalive",
-          "description": "تنظيم فعالية تُبرز أفريقيا وتنميتها"
-        },
-        "humantech": {
-          "label": "Humantech",
-          "description": "التحدث إلى مكتبة بشرية"
-        },
-        "librafrica": {
-          "label": "Librafrica",
-          "description": "إتاحة منشوراتك للأفارقة وللمدارس"
-        },
-        "muniversa": {
-          "label": "Muniversa",
-          "description": "Mindshift University of Africa، التثقيف حول القضايا ذات الأولوية"
-        }
-      }
-    },
-    "africantives": {
-      "label": "Africantives",
-      "subtitle": "المبادرات والمشاريع",
-      "description": "إبراز المبادرات والمشاريع الدافعة لتنمية القارة"
-    },
-    "africamood": {
-      "label": "Africamood",
-      "subtitle": "الإعلام",
-      "description": "متابعة المستجدات الإعلامية والثقافية للقارة الأفريقية",
-      "apps": {
-        "vidafrica": {
-          "label": "Vidafrica",
-          "description": "موسيقاك وفيديوهات خاصة عن أفريقيا في متناولك"
-        },
-        "tele": {
-          "label": "التلفزيون",
-          "description": "التلفزيون في خدمة وحدة أفريقيا وتنميتها"
-        },
-        "radio": {
-          "label": "الإذاعة",
-          "description": "الإذاعة في خدمة وحدة أفريقيا وتنميتها"
-        }
-      }
-    }
+    "aria_principale": "التنقل الرئيسي"
   },
   "carte_evenement": {
     "type": "النوع: {type}"
@@ -285,8 +162,8 @@
     "rechercher": "ابحث في AfricanS",
     "rechercher_placeholder": "ابحث في AfricanS…",
     "mon_compte": "حسابي",
-    "decouvrir": "اكتشف AfricanS",
-    "administration": "الإدارة"
+    "administration": "الإدارة",
+    "decouvrir": "اكتشف AfricanS"
   },
   "lateral": {
     "attout": {
@@ -306,11 +183,11 @@
           "description": "فعاليات ولقاءات مباشرة"
         },
         "centres": {
-          "label": "Africa-culture",
+          "label": "Afroculture",
           "description": "تبادلات ثقافية بين أفريقيا والشتات"
         },
         "marche_africain": {
-          "label": "AfroZMarket",
+          "label": "AfroZmarket",
           "description": "سوق أفريقية شاملة"
         },
         "experts": {
@@ -342,7 +219,7 @@
           "description": "إعلام ومستجدات القارة"
         },
         "africantives": {
-          "label": "Africantives",
+          "label": "Africans International",
           "description": "ابتكارات وشركات ناشئة أفريقية"
         },
         "retrouve_amis": {
@@ -438,18 +315,17 @@
     "mon_espace": "مساحتي",
     "gouvernance": "الحوكمة",
     "factcheck": "FactCheck",
-    "badhabits": "BadGoodhabits",
-    "bad_good_habits": "BadGoodHabits",
+    "goodhabits": "Goodways",
     "ideaforces": "IdeaForces",
     "bibliotheques": "المكتبات",
     "actions": "الإجراءات",
     "medias": "الإعلام",
-    "radios": "الإذاعات",
-    "radio": "الإذاعة",
+    "radios": "Africans Radio",
+    "radio": "Africans Radio",
     "africans": "Africans",
     "nationales": "الوطنية",
-    "tele": "التلفزيون",
-    "africa_culture": "AfricaCulture",
+    "tele": "Africans Télé",
+    "africa_culture": "Afroculture",
     "echanges_sabbatiques": "التبادلات التفرغية",
     "opportunite_afrique": "فرص في أفريقيا",
     "africain_afro_americain": "Afrocult",

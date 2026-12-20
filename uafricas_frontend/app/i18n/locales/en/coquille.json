@@ -13,6 +13,7 @@
     "fermer": "close",
     "capitale": "Capital:",
     "categories": {
+      "applications": "Applications",
       "evenements": "Events",
       "marche": "African Market",
       "bibliotheque": "Library",
@@ -24,7 +25,7 @@
       "formations": "Courses",
       "sabbatiques": "Sabbatical Exchanges",
       "opportunites": "Africa Opportunities",
-      "africantives": "Africantives",
+      "africantives": "Africans International",
       "proverbes": "Proverbs and quotes",
       "membres": "Members",
       "factcheck": "FactCheck",
@@ -66,131 +67,7 @@
   },
   "nav": {
     "fil": "News feed",
-    "activites": "Activities",
-    "communaute": "Community",
-    "application": "African App",
-    "aria_principale": "Main navigation",
-    "route_non_rattachee": "Not linked to a page yet",
-    "replier": "Collapse {univers} apps",
-    "deplier": "Expand {univers} apps"
-  },
-  "univers": {
-    "africarise": {
-      "label": "Africarise",
-      "subtitle": "Culture & identity",
-      "description": "Discover and celebrate Africa's rich culture and identity",
-      "apps": {
-        "afrolang": {
-          "label": "Afrolang",
-          "description": "Let's save our languages"
-        },
-        "codimoi": {
-          "label": "Codimoi",
-          "description": "Let's preserve the best of our cultures"
-        },
-        "afripulse": {
-          "label": "Afripulse",
-          "description": "Let's promote our Africa"
-        },
-        "africaculture": {
-          "label": "Africa-culture",
-          "description": "Let's enrich ourselves, here and elsewhere, with our diverse culture"
-        }
-      }
-    },
-    "opafrica": {
-      "label": "Opafrica",
-      "subtitle": "Opportunities",
-      "description": "Seize opportunities and take concrete action for the continent's development",
-      "apps": {
-        "rootstree": {
-          "label": "Rootstree",
-          "description": "Trace your family tree"
-        },
-        "africonnect": {
-          "label": "Africonnect",
-          "description": "Find someone you've lost touch with"
-        },
-        "diapertise": {
-          "label": "Diapertise",
-          "description": "Bring in cutting-edge expertise"
-        },
-        "sabbafrica": {
-          "label": "Sabbafrica",
-          "description": "Offer your expertise as a volunteer"
-        },
-        "afromarket": {
-          "label": "AfroZMarket",
-          "description": "Pan-African marketplace"
-        }
-      }
-    },
-    "novagouv": {
-      "label": "Novagouv",
-      "subtitle": "Governance",
-      "description": "Promote transparent and accountable governance in Africa",
-      "apps": {
-        "factcheck": {
-          "label": "Factcheck",
-          "description": "Check common misconceptions about Africa"
-        },
-        "ideaforces": {
-          "label": "Ideaforces",
-          "description": "Share ideas and directions on development issues"
-        },
-        "badgoodhabits": {
-          "label": "BadGoodhabits",
-          "description": "Call out or praise habits"
-        }
-      }
-    },
-    "mindshiftlab": {
-      "label": "Mindshiftlab",
-      "subtitle": "Learning & knowledge",
-      "description": "Learn and build new skills for the continent",
-      "apps": {
-        "africalive": {
-          "label": "Africalive",
-          "description": "Host an event showcasing Africa and its development"
-        },
-        "humantech": {
-          "label": "Humantech",
-          "description": "Talk to a human library"
-        },
-        "librafrica": {
-          "label": "Librafrica",
-          "description": "Let Africans and schools read your publications"
-        },
-        "muniversa": {
-          "label": "Muniversa",
-          "description": "Mindshift University of Africa, teaching the priority issues"
-        }
-      }
-    },
-    "africantives": {
-      "label": "Africantives",
-      "subtitle": "Initiatives & projects",
-      "description": "Showcase initiatives and projects driving the continent's development"
-    },
-    "africamood": {
-      "label": "Africamood",
-      "subtitle": "Media",
-      "description": "Follow media and cultural news from across Africa",
-      "apps": {
-        "vidafrica": {
-          "label": "Vidafrica",
-          "description": "Your music and special videos about Africa, at your fingertips"
-        },
-        "tele": {
-          "label": "TV",
-          "description": "TV serving Africa's unity and development"
-        },
-        "radio": {
-          "label": "Radio",
-          "description": "Radio serving Africa's unity and development"
-        }
-      }
-    }
+    "aria_principale": "Main navigation"
   },
   "carte_evenement": {
     "type": "Type: {type}"
@@ -285,8 +162,8 @@
     "rechercher": "Search AfricanS",
     "rechercher_placeholder": "Search AfricanS…",
     "mon_compte": "My account",
-    "decouvrir": "Discover AfricanS",
-    "administration": "Administration"
+    "administration": "Administration",
+    "decouvrir": "Discover AfricanS"
   },
   "lateral": {
     "attout": {
@@ -306,11 +183,11 @@
           "description": "Live events and gatherings"
         },
         "centres": {
-          "label": "Africa-culture",
+          "label": "Afroculture",
           "description": "Africa–diaspora cultural exchanges"
         },
         "marche_africain": {
-          "label": "AfroZMarket",
+          "label": "AfroZmarket",
           "description": "Pan-African marketplace"
         },
         "experts": {
@@ -342,7 +219,7 @@
           "description": "Media and news from the continent"
         },
         "africantives": {
-          "label": "Africantives",
+          "label": "Africans International",
           "description": "African innovations and start-ups"
         },
         "retrouve_amis": {
@@ -438,18 +315,17 @@
     "mon_espace": "My Space",
     "gouvernance": "Governance",
     "factcheck": "FactCheck",
-    "badhabits": "BadGoodhabits",
-    "bad_good_habits": "BadGoodHabits",
+    "goodhabits": "Goodways",
     "ideaforces": "IdeaForces",
     "bibliotheques": "Libraries",
     "actions": "Actions",
     "medias": "Media",
-    "radios": "Radio stations",
-    "radio": "Radio",
+    "radios": "Africans Radio",
+    "radio": "Africans Radio",
     "africans": "Africans",
     "nationales": "National",
-    "tele": "Television",
-    "africa_culture": "AfricaCulture",
+    "tele": "Africans TV",
+    "africa_culture": "Afroculture",
     "echanges_sabbatiques": "Sabbatical Exchanges",
     "opportunite_afrique": "Opportunities in Africa",
     "africain_afro_americain": "Afrocult",

@@ -1,0 +1,52 @@
+{
+  "volets": {
+    "aria": "Xaaju Africalive",
+    "evenements": "Xew-xew",
+    "videos": "Wideo",
+    "themes": "Ponk ak xalaat"
+  },
+  "videos": {
+    "publier": "Siiwal ab wideo",
+    "sous_titre": "Saafara yu wér, ñi koy jëfandikoo ñoo ko filme",
+    "nombre": "amul wideo | {n} wideo | {n} wideo",
+    "rechercher": "Seet ab wideo",
+    "vide": "Amagul wideo.",
+    "vide_filtre": "Amul wideo bu méngoo ak sàrt yii.",
+    "toutes": "Wideo yépp",
+    "miennes": "Samay wideo",
+    "miennes_vide": "Yónneeguloo benn wideo.",
+    "introuvable": "Wideo bii amul wala nekkatul ci net bi.",
+    "voir_initiative": "Gis ndefar bi",
+    "supprimer": "Far « {titre} » ? Wideo bi dina dellu deñ ci Africalive."
+  },
+  "etats": {
+    "en_cours": "Mu ngi ñuy waajal",
+    "en_attente": "Mu ngi xaar ndigal",
+    "publie": "Siiwal nañu ko",
+    "refuse": "Bañ nañu ko"
+  },
+  "formulaire": {
+    "sous_titre": "Benn ba juróomi simili. Kuréel gi dafa koy seetaan laata ñu koy siiwal.",
+    "titre": "Tiitaru wideo bi",
+    "fichier": "Ci sama aparey",
+    "youtube": "Lëkkalekaayu YouTube",
+    "choisir": "Tànn ab wideo",
+    "changer": "Soppi wideo bi",
+    "formats": "MP4, MOV wala WebM, 5 simili ak 300 Mo lay yam",
+    "envoyer": "Yónnee wideo bi",
+    "envoi": "Yónnee: {n}%",
+    "ne_pas_fermer": "Bàyyil xët wii mu ubbeeku ba yónnee bi jeex.",
+    "succes": "Yónnee nañu wideo bi. Dinañu la yégal su ko kuréel gi seetaanee."
+  },
+  "erreurs": {
+    "poids": "Wideo bii weesu na 300 Mo. Gàttal ko wala nga filme ci 720p.",
+    "duree": "Wideo bii weesu na 5 simili.",
+    "video": "Yokkal ab wideo wala lëkkalekaayu YouTube.",
+    "theme": "Tànnal ab ponk; su dee « Beneen », nga leeral ko.",
+    "envoi": "Yónnee bi antuwul. Seetal sa jokkoo te nga jéemaat."
+  },
+  "initiative": {
+    "succes": "Siiwal nañu ndefar bi. Wideo bi dina feeñ su ko kuréel gi seetaanee.",
+    "echec": "Siiwal nañu ndefar bi, waaye yónneewuñu wideo bi: {erreur} Mën nga ko siiwale ci Africalive."
+  }
+}

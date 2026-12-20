@@ -41,7 +41,7 @@ export interface AnnonceAPI {
   sens?: SensAnnonce
   /** Filière de la ZLECAf de l'annonce. */
   filiere?: FiliereAnnonceAPI | null
-  /** L'auteur tient une fiche publiée de l'annuaire AfroZMarket. */
+  /** L'auteur tient une fiche publiée de l'annuaire AfroZmarket. */
   vendeur_verifie?: boolean
   id: string
   titre: string
@@ -74,7 +74,7 @@ export interface AnnonceDetailAPI {
   sens?: SensAnnonce
   /** Filière de la ZLECAf de l'annonce. */
   filiere?: FiliereAnnonceAPI | null
-  /** L'auteur tient une fiche publiée de l'annuaire AfroZMarket. */
+  /** L'auteur tient une fiche publiée de l'annuaire AfroZmarket. */
   vendeur_verifie?: boolean
   id: string
   titre: string
@@ -129,7 +129,7 @@ export interface MesAnnonceItemAPI {
   sens?: SensAnnonce
   /** Filière de la ZLECAf de l'annonce. */
   filiere?: FiliereAnnonceAPI | null
-  /** L'auteur tient une fiche publiée de l'annuaire AfroZMarket. */
+  /** L'auteur tient une fiche publiée de l'annuaire AfroZmarket. */
   vendeur_verifie?: boolean
   id: string
   titre: string

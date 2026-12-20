@@ -30,6 +30,11 @@ pub mod afrolang {
     pub const SALLE_PRIVEE_ARCHIVEE: &str = "afrolang.salle_privee_archivee";
     pub const LIEN_EXTERNE_PUBLIE: &str = "afrolang.lien_externe_publie";
     pub const LIEN_EXTERNE_REFUSE: &str = "afrolang.lien_externe_refuse";
+    /// Document, vidéo ou lien retiré d'une salle ; le motif est dans le message.
+    pub const PUBLICATION_RETIREE: &str = "afrolang.publication_retiree";
+    /// Mot proposé au lexique : publié, ou refusé / retiré (motif dans le message).
+    pub const MOT_VALIDE: &str = "afrolang.mot_valide";
+    pub const MOT_REFUSE: &str = "afrolang.mot_refuse";
     // Feature 001-admin-salles-publiques (US3)
     pub const ADMIN_SALLE_NOMME: &str = "afrolang.admin_salle_nomme";
     pub const ADMIN_SALLE_REVOQUE: &str = "afrolang.admin_salle_revoque";
@@ -50,6 +55,17 @@ pub mod afrolang {
 // ── Types de notifications Médias radio/télé (feature 001-refonte-tele-radio) ──
 // Émis par le workflow de soumission (US4), la co-détention (US5) et la
 // modération sur signalement (US7).
+
+/// Vidéo courte d'Africalive : publiée, ou refusée / retirée / illisible (motif dans le message).
+pub mod africalive {
+    pub const VIDEO_PUBLIEE: &str = "africalive.video_publiee";
+    pub const VIDEO_REFUSEE: &str = "africalive.video_refusee";
+}
+
+pub mod identite {
+    pub const VALIDEE: &str = "identite.validee";
+    pub const REFUSEE: &str = "identite.refusee";
+}
 
 pub mod media {
     pub const PROPOSITION_VALIDEE: &str = "media.proposition_validee";
@@ -86,7 +102,7 @@ pub mod engagement {
 // Un duel DIRECT n'émet pas `DUEL_A_VOUS`, les deux joueurs sont devant l'écran.
 
 #[allow(dead_code)] // constantes émises au fil des paliers (duels, signalements)
-/// AfroZMarket : référents et revendications des fiches publiques (migration 67).
+/// AfroZmarket : référents et revendications des fiches publiques (migration 67).
 pub mod marche {
     pub const REVENDICATION_RECUE: &str = "marche.revendication_recue";
     pub const REVENDICATION_ACCEPTEE: &str = "marche.revendication_acceptee";

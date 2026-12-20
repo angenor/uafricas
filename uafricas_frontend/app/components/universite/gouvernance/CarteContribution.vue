@@ -4,7 +4,7 @@ import type { ContributionCitoyenne } from '~/types/gouvernance'
 /**
  * Enveloppe commune aux contributions des trois espaces Novagouv.
  *
- * Factcheck, Ideaforces et BadGoodhabits affichaient la même carte recopiée
+ * Factcheck, Ideaforces et Goodways affichaient la même carte recopiée
  * trois fois : même image, même en-tête, mêmes métadonnées, même pied de
  * partage : à trois palettes près (bleu, orange, rouge). Ce qui leur est
  * propre passe par le slot `corps` ; les actions propres, par `pied`.
@@ -53,13 +53,13 @@ const formatDate = (date: Date) => formaterDate(date, { day: 'numeric', month: '
         </div>
       </div>
 
-      <!-- Corps propre à l'espace (volets, proposition, gravité…) -->
+      <!-- Corps propre à l'espace (volets, proposition, impact…) -->
       <slot />
 
       <p class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px]/[1.4] text-af-atone">
         <span class="flex items-center gap-1.5">
           <font-awesome-icon icon="fa-solid fa-user" />
-          {{ contribution.auteur.prenom }} {{ contribution.auteur.nom }}
+          {{ `${contribution.auteur.prenom} ${contribution.auteur.nom}`.trim() || $t('publications.anonyme') }}
         </span>
         <span class="flex items-center gap-1.5">
           <font-awesome-icon icon="fa-solid fa-location-dot" />

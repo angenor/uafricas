@@ -245,17 +245,16 @@
     "fil_mon_espace": "Ohere m"
   },
   "gouvernance": {
-    "badhabits": {
-      "aide": "Gịnị bụ BadGoodhabits?",
+    "goodhabits": {
+      "aide": "Gịnị bụ Goodways?",
       "erreur_chargement": "Enweghị ike ibu onyinye ndị ahụ",
       "feliciter": "Kelee",
-      "gravite": "Ịdị njọ",
       "impact": "Mmetụta",
       "impact_niveau": "Mmetụta {niveau}",
-      "meta_description": "Ịkọ omume ọjọọ na ịkele ezi omume.",
-      "meta_titre": "BadGoodhabits: Ọchịchị ụmụ amaala | AfricanS",
+      "meta_description": "Gosipụta atụmatụ ndị bụ ezigbo ihe nlereanya na-akpali mmụọ.",
+      "meta_titre": "Goodways: Ọchịchị ụmụ amaala | AfricanS",
       "preuve": "Ihe akaebe",
-      "sous_titre": "Kọọ omume ọjọọ ma kelee ezi omume",
+      "sous_titre": "Gosipụta atụmatụ ndị bụ ezigbo ihe nlereanya na-akpali mmụọ.",
       "vide": "Onyinye e bipụtara ga-apụta ebe a."
     },
     "compteurs": {
@@ -264,7 +263,7 @@
       "soutiens": "nkwado {n} | nkwado {n} | nkwado {n}"
     },
     "decouverte": {
-      "badhabits": {
+      "goodhabits": {
         "fonctions": {
           "capitaliser": {
             "texte": "Mepụta ndepụta ezi omume ndị ọzọ nwere ike iṅomi.",
@@ -274,26 +273,19 @@
             "texte": "Gbasaa onyinye ndị ahụ na mgbidi obodo ka a mata ha.",
             "titre": "Kesaa ebe niile"
           },
-          "signaler": {
-            "texte": "Dekọọ omume ọjọọ na ihe akaebe (foto, akwụkwọ PDF).",
-            "titre": "Kọọ ihe na-emebi"
-          },
           "valoriser": {
             "texte": "Gosipụta atụmatụ ndị bụ ezigbo ihe nlereanya na-akpali mmụọ.",
             "titre": "Kwalite ihe kacha mma"
           }
         },
-        "intro": "Omume anyị kwa ụbọchị na-akpụzi Afrịka nke echi. {marque} bụ ohere ụmụ amaala iji {bonnes} ma {nuit} ọdịmma ọha, dabere n'eziokwu a pụrụ inyocha: ka anyị zụlite ọnụ ọrụ ọma, nghọta na ịbụ nwa amaala na-arụsi ọrụ ike.",
+        "intro": "Omume anyị kwa ụbọchị na-akpụzi Afrịka nke echi. {marque} bụ ohere ụmụ amaala iji {bonnes}, dabere n'eziokwu a pụrụ inyocha: ka anyị zụlite ọnụ ọrụ ọma, nghọta na ịbụ nwa amaala na-arụsi ọrụ ike.",
         "intro_bonnes": "gosipụta ezi omume",
-        "intro_nuit": "kọọ ihe na-emebi",
         "objectif": "Ime ka ịhụ obodo n'anya na ọrụ onwe onye sie ike, ịkwalite nghọta na ịza ajụjụ, na ịgbasa ihe nlereanya ọma na-akpali ọtụtụ mmadụ.",
         "outils": {
-          "gravite": "Ịdị njọ na mmetụta",
           "partage": "Nkesa n'obodo",
-          "photos": "Foto na akwụkwọ (PDF)",
-          "signalements": "Akụkọ nwere ihe akaebe"
+          "photos": "Foto na akwụkwọ (PDF)"
         },
-        "sous_titre": "Kọọ ihe na-emebi, kelee ihe na-akpali mmụọ"
+        "sous_titre": "Kwalite ihe kacha mma"
       },
       "commun": {
         "faire": "Ihe ị nwere ike ime ebe a",
@@ -407,11 +399,6 @@
       "aucune": "Enweghị onyinye ugbu a",
       "contributions": "Onyinye",
       "dernieres": "Onyinye ndị ikpeazụ",
-      "espaces": {
-        "badhabits": "Ịkọ omume ọjọọ na àgwà na-emebi ihe.",
-        "factcheck": "Nyocha eziokwu na ọgụ megide ozi ụgha.",
-        "ideaforces": "Aro echiche na ike ọma maka Afrịka."
-      },
       "espaces_titre": "Ohere ụmụ amaala atọ",
       "explorer": "Nyochaa",
       "meta_description": "Ime ka ụmụ amaala Afrịka, ụmụ Afrịka nọ n'ofesi na diaspora sonye n'ime ka ọchịchị ndọrọ ndọrọ ọchịchị, mmekọrịta ọha na akụ na ụba nke Afrịka ka mma.",
@@ -454,15 +441,13 @@
       "televersement_impossible": "Enweghị ike ibugo",
       "ville": "Obodo / Agbata obi / Ebe"
     },
-    "modale_badhabits": {
+    "modale_goodhabits": {
       "ajouter_modalite": "Tinye usoro",
-      "ajouter_solution": "Tinye aro",
       "anonyme": "Bipụta n'enweghị aha",
       "anonyme_aide": "A gaghị egosi aha gị n'ihu ọha",
       "aucun_media": "Enweghị midia. Tinye URL foto ma ọ bụ vidiyo ma ọ dị mkpa.",
       "aucune_modalite": "Enweghị usoro. Tinye opekata mpe otu usoro doro anya.",
-      "aucune_solution": "Enweghị aro. Tụọ aro ngwọta doro anya (ọ bụghị iwu).",
-      "categories_bonne": {
+      "categories": {
         "civisme": "Ịhụ obodo n'anya",
         "education": "Agụmakwụkwọ",
         "environnement": "Gburugburu ebe obibi",
@@ -474,25 +459,9 @@
         "solidarite": "Ịdị n'otu",
         "transparence": "Nghọta"
       },
-      "categories_mauvaise": {
-        "acces_services_limite": "Nnweta ọrụ dị ntakịrị",
-        "corruption": "Nrụrụ aka",
-        "infrastructure_degradee": "Akụrụngwa mebiri emebi",
-        "insalubrite": "Unyi",
-        "probleme_securite": "Nsogbu nchekwa",
-        "service_public_defaillant": "Ọrụ ọha na-adịghị arụ nke ọma"
-      },
-      "courriel": "Email",
-      "description_placeholder_bonne": "Kọwaa nkenke ezi omume a…",
-      "description_placeholder_mauvaise": "Kọwaa nkenke nsogbu ahụ…",
-      "details": "Nkọwa zuru ezu nke nsogbu ahụ",
-      "details_placeholder": "Kọwaa nsogbu ahụ nke ọma, ọnọdụ ya, ihe ọ kpatara…",
+      "description_placeholder": "Kọwaa nkenke ezi omume a…",
       "erreurs": {
-        "courriel": "Biko, tinye email ziri ezi.",
-        "details": "Nkọwa nsogbu ahụ ga-enwe opekata mpe mkpụrụedemede 10.",
-        "identite": "Ọ dị mkpa ka i tinye aha gị na aha nna gị dịka ọ dị n'akwụkwọ gọọmentị maka akụkọ.",
-        "modalite": "Tinye opekata mpe otu usoro iṅomi ya.",
-        "telephone": "Biko, tinye nọmba ekwentị."
+        "modalite": "Tinye opekata mpe otu usoro iṅomi ya."
       },
       "etapes": {
         "detail": "Nkọwa",
@@ -500,35 +469,21 @@
         "preuves": "Ihe akaebe na ebe",
         "publication": "Gị na mbipụta"
       },
-      "identite": "Ozi njirimara gị",
-      "identite_aide": "Akụkọ enweghị ike ịbụ n'enweghị aha: ị ga-ekesa ezigbo njirimara gị na kọntaktị gị.",
       "modalite_placeholder": "Usoro {n}…",
       "modalites": "Usoro iji ṅomie ya",
       "modalites_aide": "Kọwaa usoro iji ṅomie ezi omume a: nzọụkwụ, ọnọdụ, ihe a chọrọ…",
       "modalites_max": "(kacha usoro 10)",
-      "nom": "Aha nna (akwụkwọ gọọmentị)",
-      "prenom": "Aha mbụ (akwụkwọ gọọmentị)",
       "preuves": "Ihe akaebe (foto ma ọ bụ PDF)",
       "preuves_aide": "Ruo faịlụ 5 (foto JPEG, PNG, WebP ma ọ bụ PDF).",
-      "publication_bonne": "A ga-ebipụta ekele gị ozugbo. Kwuo eziokwu ma kpalie mmụọ.",
-      "publication_mauvaise": "A ga-ebipụta akụkọ gị ozugbo. Kwuo eziokwu ma sọpụrụ mmadụ.",
+      "publication": "A ga-ebipụta ekele gị ozugbo. Kwuo eziokwu ma kpalie mmụọ.",
       "reproductibilite": "Iṅomi / Ibuga ebe ọzọ",
       "reproductibilite_placeholder": "Kedu ka obodo ndị ọzọ ga-esi ṅomie omume a?",
       "retirer_modalite": "Wepụ usoro {n}",
       "retirer_preuve": "Wepụ ihe akaebe {n}",
-      "retirer_solution": "Wepụ aro {n}",
-      "solution_placeholder": "Aro {n}…",
-      "solutions": "Ngwọta a tụrụ aro",
-      "solutions_max": "(kacha aro 10)",
-      "sous_titre_bonne": "Kwalite omume ọchịchị nlereanya",
-      "sous_titre_mauvaise": "Kọọ nsogbu ọchịchị",
-      "telephone": "Kọntaktị (ekwentị)",
-      "temoignages": "Akaebe",
-      "temoignages_placeholder_bonne": "Akaebe, ọnụọgụ, midia…",
-      "temoignages_placeholder_mauvaise": "Akaebe ndị ihe ahụ metụtara ma ọ bụ ndị hụrụ ya anya…",
-      "temoignages_preuves": "Akaebe / Ihe akaebe",
-      "titre_placeholder_bonne": "Chịkọta ezi omume ahụ n'otu ahịrịokwu…",
-      "titre_placeholder_mauvaise": "Chịkọta omume ọjọọ ahụ n'otu ahịrịokwu…"
+      "sous_titre": "Kwalite omume ọchịchị nlereanya",
+      "temoignages": "Akaebe / Ihe akaebe",
+      "temoignages_placeholder": "Akaebe, ọnụọgụ, midia…",
+      "titre_placeholder": "Chịkọta ezi omume ahụ n'otu ahịrịokwu…"
     },
     "modale_factcheck": {
       "caracteres": "mkpụrụedemede {n} (opekata mpe 10)",
@@ -615,17 +570,10 @@
       }
     },
     "niveaux": {
-      "gravite": {
-        "critique": "Dị oke mkpa",
-        "faible": "Dị ala",
-        "grave": "Dị njọ",
-        "moyenne": "Nọ n'etiti"
-      },
       "impact": {
         "exemplaire": "Nlereanya",
         "faible": "Dị obere",
-        "fort": "Dị ike",
-        "moyen": "Nọ n'etiti"
+        "fort": "Dị ike"
       }
     },
     "partage": {

@@ -126,7 +126,7 @@ const formaterDate = (iso: string) =>
                     <NuxtLink
                       :to="`/profil/${c.contrepartie.id}`"
                       class="transition hover:text-custom-chocolat"
-                    >{{ c.contrepartie.nom_affiche }}</NuxtLink>
+                    >{{ c.contrepartie.nom_affiche }}</NuxtLink> <AfricansPointIdentification :membre="c.contrepartie.id" />
                   </template>
                 </i18n-t>
               </p>

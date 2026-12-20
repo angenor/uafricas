@@ -13,6 +13,7 @@
     "fermer": "kokanga",
     "capitale": "Mboka-mokonzi :",
     "categories": {
+      "applications": "Ba applications",
       "evenements": "Makita",
       "marche": "Zando ya Afrika",
       "bibliotheque": "Bibliotɛki",
@@ -24,7 +25,7 @@
       "formations": "Mateya",
       "sabbatiques": "Bosangani ya sabatiki",
       "opportunites": "Mabaku na Afrika",
-      "africantives": "Africantives",
+      "africantives": "Africans International",
       "proverbes": "Masese mpe maloba ya bato",
       "membres": "Bandimi",
       "factcheck": "FactCheck",
@@ -66,131 +67,7 @@
   },
   "nav": {
     "fil": "Makambo ya sika",
-    "activites": "Misala",
-    "communaute": "Lisanga",
-    "application": "Application ya African",
-    "aria_principale": "Botamboli ya liboso",
-    "route_non_rattachee": "Nzela oyo ekangami naino te",
-    "replier": "Kokanga ba-application ya {univers}",
-    "deplier": "Kofungola ba-application ya {univers}"
-  },
-  "univers": {
-    "africarise": {
-      "label": "Africarise",
-      "subtitle": "Bonkoko & bomoto",
-      "description": "Boyeba mpe bosepela na bomengo ya bonkoko mpe ya bomoto ya Afrika",
-      "apps": {
-        "afrolang": {
-          "label": "Afrolang",
-          "description": "Tobikisa nkota na biso"
-        },
-        "codimoi": {
-          "label": "Codimoi",
-          "description": "Tobatela bonkoko na biso oyo eleki malamu"
-        },
-        "afripulse": {
-          "label": "Afripulse",
-          "description": "Tokumisa Afrika na biso"
-        },
-        "africaculture": {
-          "label": "Africa-culture",
-          "description": "Tomikolisa awa mpe bisika mosusu na bonkoko na biso ya mitindo ndenge na ndenge"
-        }
-      }
-    },
-    "opafrica": {
-      "label": "Opafrica",
-      "subtitle": "Mabaku",
-      "description": "Kozwa mabaku mpe kosala solo mpo na bokoli ya kontina",
-      "apps": {
-        "rootstree": {
-          "label": "Rootstree",
-          "description": "Kosala nzete ya libota na yo"
-        },
-        "africonnect": {
-          "label": "Africonnect",
-          "description": "Kozwa lisusu moto oyo obungisaki"
-        },
-        "diapertise": {
-          "label": "Diapertise",
-          "description": "Kobenga mayele ya likolo"
-        },
-        "sabbafrica": {
-          "label": "Sabbafrica",
-          "description": "Kopesa mayele na yo na bolingi mpe ofele"
-        },
-        "afromarket": {
-          "label": "AfroZMarket",
-          "description": "Zando ya Afrika mobimba"
-        }
-      }
-    },
-    "novagouv": {
-      "label": "Novagouv",
-      "subtitle": "Boyangeli",
-      "description": "Kotombola boyangeli ya polele mpe ya bokebi na Afrika",
-      "apps": {
-        "factcheck": {
-          "label": "Factcheck",
-          "description": "Kotalela makanisi ya lokuta na ntina na Afrika"
-        },
-        "ideaforces": {
-          "label": "Ideaforces",
-          "description": "Kokabola makanisi mpe banzela na makambo ya bokoli"
-        },
-        "badgoodhabits": {
-          "label": "BadGoodhabits",
-          "description": "Kofunda to kosanzola mimeseno"
-        }
-      }
-    },
-    "mindshiftlab": {
-      "label": "Mindshiftlab",
-      "subtitle": "Mateya & boyebi",
-      "description": "Koyekola mpe kokolisa mayele ya sika mpo na kontina",
-      "apps": {
-        "africalive": {
-          "label": "Africalive",
-          "description": "Kobongisa likita oyo ekumisi Afrika mpe bokoli na yango"
-        },
-        "humantech": {
-          "label": "Humantech",
-          "description": "Kosolola na bibliotɛki ya moto"
-        },
-        "librafrica": {
-          "label": "Librafrica",
-          "description": "Kopesa Baafrika mpe biteyelo nzela ya kotanga mikanda na bino"
-        },
-        "muniversa": {
-          "label": "Muniversa",
-          "description": "Mindshift University of Africa, koteya makambo ya ntina mingi"
-        }
-      }
-    },
-    "africantives": {
-      "label": "Africantives",
-      "subtitle": "Mabongisi & misala",
-      "description": "Kopesa motuya na mabongisi mpe misala oyo ekolisaka kontina"
-    },
-    "africamood": {
-      "label": "Africamood",
-      "subtitle": "Media",
-      "description": "Kolanda makambo ya sika ya media mpe ya bonkoko ya kontina ya Afrika",
-      "apps": {
-        "vidafrica": {
-          "label": "Vidafrica",
-          "description": "Miziki na bino mpe bavideo ya kokamwa na ntina na Afrika pene na bino"
-        },
-        "tele": {
-          "label": "Televizio",
-          "description": "Televizio na mosala ya bomoko mpe bokoli ya Afrika"
-        },
-        "radio": {
-          "label": "Radio",
-          "description": "Radio na mosala ya bomoko mpe bokoli ya Afrika"
-        }
-      }
-    }
+    "aria_principale": "Botamboli ya liboso"
   },
   "carte_evenement": {
     "type": "Lolenge : {type}"
@@ -285,8 +162,8 @@
     "rechercher": "Koluka na AfricanS",
     "rechercher_placeholder": "Koluka na AfricanS…",
     "mon_compte": "Kɔnti na ngai",
-    "decouvrir": "Koyeba AfricanS",
-    "administration": "Boyangeli ya site"
+    "administration": "Boyangeli ya site",
+    "decouvrir": "Koyeba AfricanS"
   },
   "lateral": {
     "attout": {
@@ -306,11 +183,11 @@
           "description": "Makita mpe makutani na direct"
         },
         "centres": {
-          "label": "Africa-culture",
+          "label": "Afroculture",
           "description": "Bosangani ya bonkoko Afrika-diaspora"
         },
         "marche_africain": {
-          "label": "AfroZMarket",
+          "label": "AfroZmarket",
           "description": "Zando ya Afrika mobimba"
         },
         "experts": {
@@ -342,7 +219,7 @@
           "description": "Media mpe makambo ya sika ya kontina"
         },
         "africantives": {
-          "label": "Africantives",
+          "label": "Africans International",
           "description": "Makambo ya sika mpe ba-startup ya Afrika"
         },
         "retrouve_amis": {
@@ -438,18 +315,17 @@
     "mon_espace": "Esika na ngai",
     "gouvernance": "Boyangeli",
     "factcheck": "FactCheck",
-    "badhabits": "BadGoodhabits",
-    "bad_good_habits": "BadGoodHabits",
+    "goodhabits": "Goodways",
     "ideaforces": "IdeaForces",
     "bibliotheques": "Babibliotɛki",
     "actions": "Misala",
     "medias": "Media",
-    "radios": "Baradio",
-    "radio": "Radio",
+    "radios": "Africans Radio",
+    "radio": "Africans Radio",
     "africans": "Africans",
     "nationales": "Ya bikolo",
-    "tele": "Televizio",
-    "africa_culture": "AfricaCulture",
+    "tele": "Africans Télé",
+    "africa_culture": "Afroculture",
     "echanges_sabbatiques": "Bosangani ya sabatiki",
     "opportunite_afrique": "Mabaku na Afrika",
     "africain_afro_americain": "Afrocult",

@@ -60,7 +60,7 @@ const lienDetail = computed(() =>
        retranchée : celle-ci est DANS le flux, au-dessus de la vedette. Sans ce
        retrait, l'ensemble mesure un écran plus 89 px, et la vedette est coupée
        en bas de tout ce qui la précède. -->
-  <section class="relative h-[calc(100svh-var(--spacing-af-barre))] w-full overflow-hidden bg-black">
+  <section class="relative h-[calc(100svh-var(--spacing-af-barre)-var(--af-onglets,0px))] w-full overflow-hidden bg-black">
     <!-- Le lecteur occupe tout le cadre. Il portait un `top-24` hérité du temps
          où la barre était posée EN SURIMPRESSION : depuis qu'elle occupe sa
          propre hauteur au-dessus, ce décalage n'esquivait plus rien et ouvrait

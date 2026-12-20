@@ -1,13 +1,13 @@
 <script setup lang="ts">
 /**
- * AfroZMarket : file de vérification des acteurs inscrits par les membres.
+ * AfroZmarket : file de vérification des acteurs inscrits par les membres.
  * Rien n'est publié avant cette vérification ; un refus exige un motif, que
  * l'auteur lit dans « Mes fiches ».
  */
 import { typeActeur, LIBELLES_ETAT, messageErreurZlecaf, type ActeurAPI, type EtatActeur } from '~/composables/useZlecaf'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
-useHead({ title: 'Acteurs AfroZMarket, Admin' })
+useHead({ title: 'Acteurs AfroZmarket, Admin' })
 
 const { listerActeurs, publier, refuser, suspendre } = useAdminZlecaf()
 
@@ -98,7 +98,7 @@ const dateCourte = (iso?: string) => iso ? new Date(iso).toLocaleDateString('fr-
 
 <template>
   <div>
-    <AdminPageHeader titre="Acteurs AfroZMarket" sous-titre="Vérifier les organisations inscrites dans l'annuaire de la ZLECAf" />
+    <AdminPageHeader titre="Acteurs AfroZmarket" sous-titre="Vérifier les organisations inscrites dans l'annuaire de la ZLECAf" />
 
     <div v-if="succes" class="alert alert-success mb-4">
       <font-awesome-icon icon="circle-check" /><span>{{ succes }}</span>

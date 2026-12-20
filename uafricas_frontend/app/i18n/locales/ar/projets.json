@@ -242,15 +242,6 @@
     }
   },
   "gouvernance": {
-    "categories_probleme": {
-      "corruption": "الفساد",
-      "service_public_defaillant": "خدمة عامة متعثرة",
-      "infrastructure_degradee": "بنية تحتية متدهورة",
-      "acces_services_limite": "وصول محدود إلى الخدمات",
-      "insalubrite": "انعدام النظافة",
-      "probleme_securite": "الأمن",
-      "autre": "أخرى"
-    },
     "categories_proposition": {
       "amelioration_gouvernance": "الحوكمة",
       "education_formation": "التعليم",

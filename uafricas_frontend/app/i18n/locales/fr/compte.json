@@ -156,5 +156,29 @@
     "intro": "Vous avez été recommandé(e) pour accompagner certaines salles Afrolang. Acceptez ou refusez chaque proposition.",
     "vide": "Aucune recommandation à afficher.",
     "filtres": { "acceptees": "Acceptées", "refusees": "Refusées", "retirees": "Retirées" }
+  },
+  "identification": {
+    "titre": "Niveau d'identification",
+    "intro": "Un point de couleur près de votre nom dit aux autres membres comment votre compte est identifié. Votre numéro et votre pièce ne sont jamais affichés.",
+    "votre_niveau": "Votre niveau",
+    "validee": "Votre identité est validée et votre pièce a été effacée. Changer de nom ou de date de naissance retire la validation.",
+    "en_attente": "Pièce déposée le {date}, en attente de contrôle par l'équipe.",
+    "retirer": "Retirer ma pièce",
+    "telephone_dabord": "Renseignez d'abord votre numéro de téléphone.",
+    "renseigner_numero": "Renseigner mon numéro",
+    "ferme": "Le dépôt de pièces d'identité n'est pas encore ouvert.",
+    "refusee": "Pièce refusée.",
+    "caduque": "Votre nom ou votre date de naissance a changé : déposez de nouveau une pièce.",
+    "type": "Pièce",
+    "carte_identite": "Carte d'identité",
+    "passeport": "Passeport",
+    "page_photo": "Page avec la photo",
+    "recto": "Recto",
+    "verso": "Verso",
+    "confidentialite": "Votre pièce est chiffrée, lue seulement par l'équipe de contrôle, puis effacée dès la décision. JPEG, PNG, WebP ou PDF, 10 Mo au plus.",
+    "trop_lourd": "Fichier trop lourd : 10 Mo au plus.",
+    "envoyer": "Envoyer ma pièce",
+    "envoi": "Envoi…",
+    "echec": "L'envoi a échoué. Réessayez."
   }
 }

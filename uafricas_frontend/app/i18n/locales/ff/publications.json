@@ -11,9 +11,7 @@
   "contribution": {
     "prejuge": "Miijo ɓennungo",
     "realite": "Goonga",
-    "objectif": "Faandaare",
-    "urgence": "Yaawre : {valeur}",
-    "gravite": "Teddeendi : {valeur}"
+    "objectif": "Faandaare"
   },
   "direct": {
     "live": "Jonta",

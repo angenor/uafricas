@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Ancienne adresse de la carte des filières, devenue l'entrée d'AfroZMarket
+ * Ancienne adresse de la carte des filières, devenue l'entrée d'AfroZmarket
  * (`/marche-africain`). Gardée pour les liens déjà partagés : la filière
  * choisie (`?filiere=`) suit.
  */

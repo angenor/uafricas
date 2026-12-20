@@ -250,7 +250,8 @@ const initiales = computed(() => {
 })
 
 const filAriane = computed(() => [
-  { libelle: t('opportunite.detail.ariane_opportunites'), vers: '/opportunite-afrique' },
+  { libelle: 'Opafrica', vers: '/actions' },
+  { libelle: 'Afripulse', vers: '/opportunite-afrique' },
   { libelle: t('commun.general.territoire'), vers: `/opportunite-afrique/${ficheId}` },
   { libelle: personnalite.value?.nom_complet || t('opportunite.personnalite.personnalite') },
 ])

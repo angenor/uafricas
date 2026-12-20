@@ -1,7 +1,7 @@
 <template>
   <AfricansModaleDecouverte
     :model-value="modelValue"
-    titre="AfroZMarket"
+    titre="AfroZmarket"
     :sous-titre="t('marche.decouverte.sous_titre')"
     icone="fa-solid fa-store"
     :nombre-etapes="3"
@@ -10,12 +10,12 @@
     <template #default="{ etape }">
       <div class="min-h-[240px]">
         <i18n-t scope="global" v-if="etape === 0" keypath="marche.presentation.intro" tag="p" class="text-[14px]/[1.4] text-af-corps">
-          <template #nom><strong class="font-bold text-af-encre">AfroZMarket</strong></template>
+          <template #nom><strong class="font-bold text-af-encre">AfroZmarket</strong></template>
           <template #actions><strong class="font-bold text-af-encre">{{ t('marche.presentation.intro_actions') }}</strong></template>
         </i18n-t>
         <p v-if="etape === 0" class="mt-3 text-[14px]/[1.4] text-af-corps">
           Le <strong class="font-bold text-af-encre">Z</strong> est celui de la ZLECAf, la Zone de
-          libre-échange continentale africaine : à côté des annonces, AfroZMarket montre les
+          libre-échange continentale africaine : à côté des annonces, AfroZmarket montre les
           filières de chaque pays et l'annuaire des acteurs qui font circuler les marchandises
           (autorités du commerce, chambres de commerce, normes, exportateurs, transporteurs,
           transitaires).
@@ -63,10 +63,10 @@
 
 <script setup lang="ts">
 /**
- * « C'est quoi AfroZMarket ? »
+ * « C'est quoi AfroZmarket ? »
  *
  * Contenu repris de `PresentationModal.vue`, sous le nom que porte le menu :
- * **AfroZMarket**. Le texte disait « le Marché africain ».
+ * **AfroZmarket**. Le texte disait « le Marché africain ».
  */
 defineProps<{ modelValue: boolean }>()
 defineEmits<{ 'update:modelValue': [boolean] }>()

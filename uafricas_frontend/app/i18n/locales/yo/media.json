@@ -103,22 +103,22 @@
     "territoires": "kò sí agbègbè kankan | agbègbè {n} | agbègbè {n}"
   },
   "nav": {
-    "tele": "Tẹlifíṣọ̀n",
-    "radio": "Rédíò",
+    "tele": "Africans Télé",
+    "radio": "Africans Radio",
     "international": "Àgbáyé",
     "thematiques": "Àwọn àkòrí",
     "territoires": "Àwọn agbègbè",
     "regles_contenu": "Òfin àkóónú",
-    "radios": "Àwọn rédíò",
+    "radios": "Africans Radio",
     "medias": "Ìròyìn",
-    "television": "Tẹlifíṣọ̀n",
+    "television": "Africans Télé",
     "mon_compte": "Àkọọ́lẹ̀ mi"
   },
   "page_tele": {
-    "meta_titre": "Tẹlifíṣọ̀n Áfíríkà | AfricanS",
+    "meta_titre": "Africans Télé : Tẹlifíṣọ̀n Áfíríkà | AfricanS",
     "meta_description": "Ẹ wo àwọn tẹlifíṣọ̀n Áfíríkà : ètò pàtàkì kan ní ojú ìbòjú kíkún, lẹ́yìn náà abala kan fún ìkànnì kọ̀ọ̀kan pẹ̀lú àwọn àkóónú rẹ̀.",
     "proposer_contenu": "Dábàá àkóónú kan",
-    "titre": "Àwọn tẹlifíṣọ̀n Áfíríkà wa",
+    "titre": "Africans Télé",
     "sous_titre": "Ìlà kan fún ìkànnì kọ̀ọ̀kan : a ń wo àwọn ètò rẹ̀ láti òsì sí ọ̀tún, bí àkójọ.",
     "c_est_quoi": "Kí ni Africans Télé?"
   },
@@ -154,22 +154,7 @@
     "vide_conseil": "Ẹ gbìyànjú agbègbè mìíràn."
   },
   "page_medias": {
-    "meta_titre": "Africamood : Rédíò & Tẹlifíṣọ̀n Áfíríkà | AfricanS",
-    "sous_titre": "Ẹ ṣàwárí àkójọ rédíò àti tẹlifíṣọ̀n Áfíríkà wa",
-    "slogan": "Ẹ̀rọ ìgbóhùnsáfẹ́fẹ́ méjì, ilẹ̀ ńlá kan",
-    "explorer": "Ṣàwárí",
-    "cartes": {
-      "tele": {
-        "titre": "Tẹlifíṣọ̀n Áfíríkà",
-        "description": "Ẹ ṣàwárí àwọn ìkànnì tẹlifíṣọ̀n Áfíríkà ní tààrà. Ìròyìn, eré ìnàjú àti àṣà ní ìtẹ̀ kan.",
-        "badge": "Tẹlifíṣọ̀n"
-      },
-      "radio": {
-        "titre": "Àwọn rédíò Áfíríkà",
-        "description": "Ẹ gbọ́ àwọn rédíò Áfíríkà tó dára jùlọ lórí ayélujára. Orin, ìròyìn àti onírúurú ètò ní wákàtí 24 lójúmọ́.",
-        "badge": "Rédíò"
-      }
-    }
+    "explorer": "Ṣàwárí"
   },
   "lecteur": {
     "reprendre_lecture": "Tẹ̀síwájú ìṣeré",
@@ -272,7 +257,7 @@
   "stations": "kò sí ilé iṣẹ́ rédíò kankan | ilé iṣẹ́ rédíò {n} | ilé iṣẹ́ rédíò {n}",
   "autres_medias": {
     "titre": "Bákan náà nínú Africamood",
-    "tele": "Tẹlifíṣọ̀n Áfíríkà"
+    "tele": "Africans Télé"
   },
   "page_radios": {
     "meta_titre": "Africans Radio : Àwọn rédíò Áfíríkà | AfricanS",
@@ -610,7 +595,7 @@
     "sous_titre": "Ẹ tẹ̀lé àyẹ̀wò àwọn àbá ìkànnì, ilé iṣẹ́ rédíò àti ètò yín.",
     "meta_titre": "Àwọn àbá ìkànnì ìròyìn mi | UAfricas",
     "vide": "Ẹ kò tíì dábàá ìkànnì ìròyìn kankan.",
-    "vide_conseil": "Bọ́tìnnì « Dábàá àkóónú kan » wà lórí ojú-ìwé Rédíò àti Tẹlifíṣọ̀n.",
+    "vide_conseil": "Bọ́tìnnì « Dábàá àkóónú kan » wà lórí ojú-ìwé Africans Radio àti Africans Télé.",
     "proposee_le": "a dábàá rẹ̀ ní {date}",
     "motif_refus": "Ìdí ìkọ̀sílẹ̀ :",
     "publiee": "Ti tẹ̀ jáde lórí sáìtì.",

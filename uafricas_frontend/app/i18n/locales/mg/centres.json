@@ -1,8 +1,8 @@
 {
   "liste": {
-    "titre_page": "Africa-culture: foibe ara-kolontsaina afrikana sy taranaka afrikana · AfricanS",
+    "titre_page": "Afroculture: foibe ara-kolontsaina afrikana sy taranaka afrikana · AfricanS",
     "meta_description": "Fantaro ireo foibe ara-kolontsaina afrikana sy taranaka afrikana manerana izao tontolo izao. Hetsika, fandaharana ary asa ara-kolontsaina.",
-    "aide": "Inona no atao hoe Africa-culture?",
+    "aide": "Inona no atao hoe Afroculture?",
     "intro": "Ireo foibe ara-kolontsaina afrikana sy taranaka afrikana (CCAD) dia mampisongadina ny soatoavina sy ny fomba fanao tsara iraisan'ireo vahoaka avy any Afrika na taranaka afrikana. Mandray fampirantiana, fampisehoana ary fihaonana iraisam-kolontsaina izy ireo, na any Afrika na any ivelany.",
     "erreur_chargement": "Tsy afaka nampidirina ireo foibe ara-kolontsaina",
     "aucune_correspondance": "Tsy misy foibe mifanaraka amin'ny fikarohanao",
@@ -101,8 +101,8 @@
   "detail": {
     "equipe": "Ekipa",
     "a_venir": "{compte} hetsika ho avy | {compte} hetsika ho avy",
-    "titre_page": "{nom}: Africa-culture · AfricanS",
-    "titre_page_defaut": "Foibe ara-kolontsaina: Africa-culture · AfricanS",
+    "titre_page": "{nom}: Afroculture · AfricanS",
+    "titre_page_defaut": "Foibe ara-kolontsaina: Afroculture · AfricanS",
     "meta_description": "{nom}: tsy misy hetsika voalahatra. | {nom}: {n} hetsika voalahatra. | {nom}: {n} hetsika voalahatra.",
     "meta_description_defaut": "Foibe ara-kolontsaina afrikana sy taranaka afrikana",
     "centre_culturel": "Foibe ara-kolontsaina",

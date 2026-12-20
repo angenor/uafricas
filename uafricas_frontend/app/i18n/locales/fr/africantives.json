@@ -1,11 +1,12 @@
 {
   "liste": {
-    "meta_titre": "Africantives - Initiatives Africaines - AfricanS",
+    "meta_titre": "Africans International - Initiatives Africaines - AfricanS",
     "meta_description": "Découvrez les initiatives africaines qui transforment le continent. Agriculture, technologie, éducation, santé et plus encore.",
     "sous_titre": "Valoriser une initiative mettant en avant l'Afrique, les afrodescendants ou la diaspora africaine",
-    "aide": "C'est quoi Africantives ?",
+    "aide": "C'est quoi Africans International ?",
     "total": "aucune initiative | {n} initiative | {n} initiatives",
-    "publier": "Publier une initiative",
+    "publier": "Publier mon initiative",
+    "promouvoir": "Promouvoir mon initiative",
     "recherche_libelle": "Rechercher une initiative",
     "recherche_placeholder": "Titre, mot-clé…",
     "erreur_titre": "Erreur de chargement",
@@ -15,7 +16,6 @@
     "page_precedente": "Page précédente",
     "page_suivante": "Page suivante",
     "filtres": "Filtres",
-    "domaine": "Domaine",
     "tous_territoires": "Tous les territoires",
     "trier_par": "Trier par",
     "tri_recent": "Plus récent",
@@ -24,11 +24,6 @@
     "panneau_publier": "Publier",
     "panneau_publier_texte": "Vous portez une initiative qui met en avant l'Afrique, les afrodescendants ou la diaspora ? Faites-la connaître.",
     "erreur_publication": "Une erreur est survenue lors de la publication."
-  },
-  "hero": {
-    "accroche": "Découvrez les initiatives africaines qui transforment le continent. Partagez la vôtre !",
-    "recherche_placeholder": "Rechercher une initiative...",
-    "initiatives": "Initiatives"
   },
   "carte": {
     "afrique": "Afrique"
@@ -52,7 +47,7 @@
     "connexion_texte": "Connectez-vous pour contacter le porteur de l'initiative",
     "retour_liste": "Retour à la liste des initiatives",
     "alerte_contact": "Votre demande de contact a été envoyée au porteur de l'initiative !",
-    "meta_titre": "{titre} - Africantives - AfricanS"
+    "meta_titre": "{titre} - Africans International - AfricanS"
   },
   "presentation": {
     "sous_titre": "Donner de la force aux initiatives qui font avancer l'Afrique",
@@ -64,7 +59,7 @@
     "objectif": "Valoriser l'engagement citoyen et associatif, soutenir les projets porteurs d'emplois et de valeur ajoutée, et renforcer la solidarité et la coopération entre les peuples africains et afrodescendants.",
     "compris": "J'ai compris",
     "fonctionnalites": {
-      "publier_titre": "Publier une initiative",
+      "publier_titre": "Publier mon initiative",
       "publier_texte": "Présentez votre projet : description détaillée, domaine, territoire, liens et coordonnées de contact, avec une image de couverture.",
       "explorer_titre": "Explorer les initiatives",
       "explorer_texte": "Parcourez et filtrez les initiatives par domaine d'activité et par territoire, ou lancez une recherche.",
@@ -81,10 +76,9 @@
     }
   },
   "publier": {
-    "titre": "Publier une initiative",
+    "titre": "Publier mon initiative",
     "sous_titre": "Partagez votre initiative africaine avec la communauté",
     "etape_initiative": "L'initiative",
-    "etape_domaine": "Domaine, lieu & liens",
     "etape_contacts": "Contacts & image",
     "succes": "Initiative publiée avec succès !",
     "champ_titre": "Titre de l'initiative",
@@ -92,8 +86,6 @@
     "compteur_titre": "{n}/350 caractères (minimum 5)",
     "champ_description_placeholder": "Décrivez votre initiative en détail : objectifs, impact, bénéficiaires…",
     "compteur_description": "{n} caractères (minimum 20)",
-    "champ_domaine": "Domaine d'activité",
-    "domaine_optionnel": "Sélectionnez un domaine (optionnel)",
     "champ_domaine_autre": "Précisez le domaine",
     "champ_domaine_autre_placeholder": "Ex : Diplomatie panafricaine",
     "territoire_choisir": "Sélectionnez un territoire",
@@ -129,28 +121,5 @@
     "introuvable": "Initiative non trouvée",
     "creation": "Erreur lors de la création de l'initiative",
     "reseau": "Erreur réseau"
-  },
-  "domaines": {
-    "tous": "Tous les domaines",
-    "agriculture": "Agriculture",
-    "technologie": "Technologie",
-    "education": "Éducation",
-    "sante": "Santé",
-    "energie": "Énergie",
-    "environnement": "Environnement",
-    "finance": "Finance",
-    "culture": "Culture",
-    "transport": "Transport",
-    "commerce": "Commerce",
-    "diaspora": "Associations de diaspora",
-    "transfert_argent": "Transfert d'argent",
-    "investissements": "Investissements en Afrique",
-    "reseautage": "Réseautage professionnel",
-    "integration": "Intégration dans les territoires d'accueil",
-    "solidarite": "Associations de solidarité et de développement en Afrique",
-    "innovations": "Innovations",
-    "entrepreneuriat": "Entrepreneuriat",
-    "union": "Union des africains",
-    "autre": "Autre"
   }
 }

@@ -103,22 +103,22 @@
     "territoires": "ምንም ግዛት የለም | {n} ግዛት | {n} ግዛቶች"
   },
   "nav": {
-    "tele": "ቴሌቪዥን",
-    "radio": "ሬዲዮ",
+    "tele": "Africans Télé",
+    "radio": "Africans Radio",
     "international": "ዓለም አቀፍ",
     "thematiques": "ርዕሰ ጉዳዮች",
     "territoires": "ግዛቶች",
     "regles_contenu": "የይዘት ደንቦች",
-    "radios": "ሬዲዮዎች",
+    "radios": "Africans Radio",
     "medias": "ሚዲያዎች",
-    "television": "ቴሌቪዥን",
+    "television": "Africans Télé",
     "mon_compte": "መለያዬ"
   },
   "page_tele": {
-    "meta_titre": "የአፍሪካ ቴሌቪዥን | AfricanS",
+    "meta_titre": "Africans Télé: የአፍሪካ ቴሌቪዥን | AfricanS",
     "meta_description": "የአፍሪካ ቴሌቪዥኖችን ይመልከቱ፤ ሙሉ ማያ ገጽ ላይ ተለይቶ የቀረበ ፕሮግራም፣ ከዚያም ለእያንዳንዱ ቻናል ከይዘቶቹ ጋር አንድ ክፍል።",
     "proposer_contenu": "ይዘት አቅርብ",
-    "titre": "የአፍሪካ ቴሌቪዥኖቻችን",
+    "titre": "Africans Télé",
     "sous_titre": "ለእያንዳንዱ ቻናል አንድ ረድፍ፤ ፕሮግራሞቹ እንደ ካታሎግ በአግድም ይቃኛሉ።",
     "c_est_quoi": "Africans Télé ምንድን ነው?"
   },
@@ -154,22 +154,7 @@
     "vide_conseil": "ሌላ ግዛት ይሞክሩ።"
   },
   "page_medias": {
-    "meta_titre": "Africamood: የአፍሪካ ሬዲዮዎች እና ቴሌቪዥኖች | AfricanS",
-    "sous_titre": "የአፍሪካ ሬዲዮዎች እና ቴሌቪዥኖች ስብስባችንን ይቃኙ",
-    "slogan": "ሁለት አንቴናዎች፣ አንድ አህጉር",
-    "explorer": "ቃኝ",
-    "cartes": {
-      "tele": {
-        "titre": "የአፍሪካ ቴሌቪዥን",
-        "description": "የአፍሪካ የቴሌቪዥን ቻናሎችን በቀጥታ ያግኙ። ዜና፣ መዝናኛ እና ባህል በአንድ ጠቅታ።",
-        "badge": "ቴሌቪዥን"
-      },
-      "radio": {
-        "titre": "የአፍሪካ ሬዲዮዎች",
-        "description": "ምርጥ የአፍሪካ ሬዲዮዎችን በዥረት ያዳምጡ። ሙዚቃ፣ ዜና እና የተለያዩ ፕሮግራሞች 24 ሰዓት።",
-        "badge": "ሬዲዮ"
-      }
-    }
+    "explorer": "ቃኝ"
   },
   "lecteur": {
     "reprendre_lecture": "ማጫወቱን ቀጥል",
@@ -272,7 +257,7 @@
   "stations": "ምንም ጣቢያ የለም | {n} ጣቢያ | {n} ጣቢያዎች",
   "autres_medias": {
     "titre": "በAfricamood ውስጥም",
-    "tele": "የአፍሪካ ቴሌቪዥን"
+    "tele": "Africans Télé"
   },
   "page_radios": {
     "meta_titre": "Africans Radio: የአፍሪካ ሬዲዮዎች | AfricanS",
@@ -610,7 +595,7 @@
     "sous_titre": "የቻናል፣ የጣቢያ እና የፕሮግራም ጥቆማዎችዎን ግምገማ ይከታተሉ።",
     "meta_titre": "የሚዲያ ጥቆማዎቼ | UAfricas",
     "vide": "እስካሁን ምንም ሚዲያ አላቀረቡም።",
-    "vide_conseil": "«ይዘት አቅርብ» የሚለው አዝራር በሬዲዮ እና በቴሌቪዥን ገጾች ላይ ይገኛል።",
+    "vide_conseil": "«ይዘት አቅርብ» የሚለው አዝራር በAfricans Radio እና በAfricans Télé ገጾች ላይ ይገኛል።",
     "proposee_le": "በ{date} የቀረበ",
     "motif_refus": "ውድቅ የተደረገበት ምክንያት:",
     "publiee": "በድረ ገጹ ላይ ታትሟል።",

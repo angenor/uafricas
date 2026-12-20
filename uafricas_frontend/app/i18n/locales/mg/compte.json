@@ -156,5 +156,29 @@
     "intro": "Notolorana hanotrona efitrano Afrolang sasany ianao. Ekeo na lavo ny tolo-kevitra tsirairay.",
     "vide": "Tsy misy torohevitra haseho.",
     "filtres": { "acceptees": "Nekena", "refusees": "Nolavina", "retirees": "Nesorina" }
+  },
+  "identification": {
+    "titre": "Haavon’ny famantarana",
+    "intro": "Teboka miloko eo akaikin’ny anaranao no milaza amin’ny mpikambana hafa ny fomba amantarana ny kaontinao. Tsy aseho mihitsy ny laharanao sy ny taratasinao.",
+    "votre_niveau": "Ny haavonao",
+    "validee": "Voamarina ny maha-ianao anao ary voafafa ny taratasinao. Esorina ny fanamarinana raha ovana ny anarana na ny daty nahaterahana.",
+    "en_attente": "Nalefa ny {date} ny taratasy, miandry ny fanamarinan’ny ekipa.",
+    "retirer": "Esory ny taratasiko",
+    "telephone_dabord": "Ampidiro aloha ny laharan-telefaoninao.",
+    "renseigner_numero": "Hampiditra ny laharako",
+    "ferme": "Mbola tsy misokatra ny fandefasana taratasy famantarana.",
+    "refusee": "Nolavina ny taratasy.",
+    "caduque": "Niova ny anaranao na ny daty nahaterahanao: mandefasa taratasy indray.",
+    "type": "Taratasy",
+    "carte_identite": "Kara-panondro",
+    "passeport": "Pasipaoro",
+    "page_photo": "Pejy misy ny sary",
+    "recto": "Anoloana",
+    "verso": "Ambadika",
+    "confidentialite": "Voaaro amin’ny kaody ny taratasinao, ny ekipa mpanamarina ihany no mamaky azy, ary fafana avy hatrany rehefa misy fanapahan-kevitra. JPEG, PNG, WebP na PDF, 10 MB farafahabetsany.",
+    "trop_lourd": "Lehibe loatra ny rakitra: 10 MB farafahabetsany.",
+    "envoyer": "Alefaso ny taratasiko",
+    "envoi": "Mandefa…",
+    "echec": "Tsy lasa ny fandefasana. Andramo indray."
   }
 }

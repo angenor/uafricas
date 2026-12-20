@@ -51,6 +51,9 @@ export default defineNuxtConfig({
       apiBaseUrl: process.env.NUXT_PUBLIC_API_BASE_URL || 'http://localhost:8080',
       // Adresse publique du site : URL canoniques, sitemap, données structurées.
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://www.africans-world.org',
+      // Fiches de l'application mobile. Vides : le menu annonce « Bientôt ».
+      appStoreUrl: process.env.NUXT_PUBLIC_APP_STORE_URL || '',
+      playStoreUrl: process.env.NUXT_PUBLIC_PLAY_STORE_URL || '',
       // Visioconférence P2P (feature 001-rendez-vous-visio) — surchargeable via NUXT_PUBLIC_*.
       // Hôte de signalisation PeerJS : vide = cloud public 0.peerjs.com.
       peerjsHost: process.env.NUXT_PUBLIC_PEERJS_HOST || '',
@@ -78,6 +81,14 @@ export default defineNuxtConfig({
   routeRules: {
     '/africain-afro-americain': {
       redirect: { to: '/centres', statusCode: 301 },
+    },
+    // Badhabits retiré : anciens liens (partages compris, `?pub=` conservé) vers Goodways.
+    '/universite/gouvernance/bad-good-habits': {
+      redirect: { to: '/universite/gouvernance/goodways', statusCode: 301 },
+    },
+    // Goodhabits s'appelle Goodways depuis le nouveau menu.
+    '/universite/gouvernance/goodhabits': {
+      redirect: { to: '/universite/gouvernance/goodways', statusCode: 301 },
     },
     // Espaces privés ou techniques : jamais indexés, même si un lien externe y mène
     // (robots.txt empêche l'exploration, pas l'indexation d'une URL connue).

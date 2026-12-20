@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Inscription (ou modification) d'un acteur dans l'annuaire AfroZMarket.
+ * Inscription (ou modification) d'un acteur dans l'annuaire AfroZmarket.
  * La fiche part en vérification : rien n'est publié avant le back-office, et
  * toute modification d'une fiche publiée la renvoie en vérification.
  */

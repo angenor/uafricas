@@ -22,7 +22,7 @@
     },
     "q6": {
       "question": "Kedu ka m ga-esi nye aka n'ọchịchị?",
-      "reponse": "Ngalaba “Ọchịchị” na-enye gị ohere isonye site n'ọtụtụ ngwa: FactCheck iji nyochaa ozi, IdeaForces iji tụọ aro echiche bara uru, na BadGoodhabits iji chọpụta omume ọjọọ a ga-alụso ọgụ. A na-enyocha onyinye ọ bụla tupu e bipụta ya."
+      "reponse": "Ngalaba “Ọchịchị” na-enye gị ohere isonye site n'ọtụtụ ngwa: FactCheck iji nyochaa ozi, IdeaForces iji tụọ aro echiche bara uru, na Goodways iji gosipụta ezi omume. A na-enyocha onyinye ọ bụla tupu e bipụta ya."
     },
     "q7": {
       "question": "Nyiwe a ọ bụ n'efu?",
@@ -83,12 +83,17 @@
     "message_placeholder": "Kọwaa arịrịọ gị…",
     "envoyer": "Ziga ozi",
     "coordonnees": "Kọntaktị anyị",
-    "telephone": "Ekwentị",
-    "suivez_nous": "Soro anyị",
     "questions_frequentes": "Ajụjụ a na-ajụkarị",
     "consulter_faq": "Lelee FAQ anyị iji chọta azịza ngwa ngwa.",
     "voir_faq": "Hụ FAQ",
     "titre_page": "Kọntaktị - AfricanS",
-    "meta_description": "Kpọtụrụ otu AfricanS maka ajụjụ ọ bụla ma ọ bụ arịrịọ maka mmekọ."
+    "meta_description": "Kpọtụrụ otu AfricanS maka ajụjụ ọ bụla ma ọ bụ arịrịọ maka mmekọ.",
+    "envoi_en_cours": "Na-eziga…",
+    "succes_titre": "Ezigala ozi ahụ",
+    "succes_texte": "Ndị otu anyị ga-aza gị na {email}.",
+    "nouveau_message": "Dee ozi ọzọ",
+    "erreur_champs": "Lelee oghere ndị ahụ: adreesị email ga-abụrịrị nke ziri ezi, ozi ahụ ga-enwekwa opekata mpe mkpụrụedemede 10.",
+    "erreur_limite": "Ezigala ọtụtụ ozi karịrị akarị site na njikọ a. Nwaa ọzọ mgbe otu awa gachara.",
+    "erreur_envoi": "Ozi ahụ agaghị. Nwaa ọzọ, ma ọ bụ degara anyị na {email}."
   }
 }

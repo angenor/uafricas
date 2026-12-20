@@ -1,4 +1,4 @@
-//! AfroZMarket : référents de pays et revendication des fiches publiques
+//! AfroZmarket : référents de pays et revendication des fiches publiques
 //! (migration 67, étape 4 de la refonte).
 //!
 //! Un référent est un membre nommé par l'équipe pour un ou plusieurs pays.
@@ -81,7 +81,7 @@ pub(crate) async fn decider_acteur(
 
     if avant.cree_par != decideur && avant.etat != etat {
         let message = match etat {
-            "publie" => format!("Votre fiche « {} » est publiée dans l'annuaire AfroZMarket.", avant.nom),
+            "publie" => format!("Votre fiche « {} » est publiée dans l'annuaire AfroZmarket.", avant.nom),
             "refuse" => format!(
                 "Votre fiche « {} » n'a pas été publiée : {}",
                 avant.nom,

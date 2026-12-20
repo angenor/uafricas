@@ -13,6 +13,7 @@
     "fermer": "vala",
     "capitale": "Inhloko-dolobha:",
     "categories": {
+      "applications": "Izinhlelo zokusebenza",
       "evenements": "Imicimbi",
       "marche": "Imakethe yase-Afrika",
       "bibliotheque": "Umtapo wolwazi",
@@ -24,7 +25,7 @@
       "formations": "Ukuqeqeshwa",
       "sabbatiques": "Ukushintshana Kwekhefu Lomsebenzi",
       "opportunites": "Amathuba e-Afrika",
-      "africantives": "Africantives",
+      "africantives": "Africans International",
       "proverbes": "Izaga nezicaphuno",
       "membres": "Amalungu",
       "factcheck": "FactCheck",
@@ -66,131 +67,7 @@
   },
   "nav": {
     "fil": "Okuphakelayo kwezindaba",
-    "activites": "Imisebenzi",
-    "communaute": "Umphakathi",
-    "application": "Uhlelo lokusebenza i-African",
-    "aria_principale": "Ukuzulazula okuyinhloko",
-    "route_non_rattachee": "Umzila ongakaxhunywa",
-    "replier": "Goqa izinhlelo zokusebenza ze-{univers}",
-    "deplier": "Vula izinhlelo zokusebenza ze-{univers}"
-  },
-  "univers": {
-    "africarise": {
-      "label": "Africarise",
-      "subtitle": "Amasiko nobunjalo",
-      "description": "Thola futhi ugubhe ingcebo yamasiko nobunjalo be-Afrika",
-      "apps": {
-        "afrolang": {
-          "label": "Afrolang",
-          "description": "Masisindise izilimi zethu"
-        },
-        "codimoi": {
-          "label": "Codimoi",
-          "description": "Masilondoloze amasiko ethu amahle kakhulu"
-        },
-        "afripulse": {
-          "label": "Afripulse",
-          "description": "Masikhuthaze i-Afrika yethu"
-        },
-        "africaculture": {
-          "label": "Africa-culture",
-          "description": "Masizicebise lapha nakwezinye izindawo ngamasiko ethu ahlukahlukene"
-        }
-      }
-    },
-    "opafrica": {
-      "label": "Opafrica",
-      "subtitle": "Amathuba",
-      "description": "Bamba amathuba futhi wenze okubonakalayo ukuze kuthuthuke izwekazi",
-      "apps": {
-        "rootstree": {
-          "label": "Rootstree",
-          "description": "Dweba isihlahla sozalo lwakho"
-        },
-        "africonnect": {
-          "label": "Africonnect",
-          "description": "Thola umuntu owalahlekelwa ngaye"
-        },
-        "diapertise": {
-          "label": "Diapertise",
-          "description": "Hlanganisa ubuchwepheshe obuphezulu"
-        },
-        "sabbafrica": {
-          "label": "Sabbafrica",
-          "description": "Nikela ngobuchwepheshe bakho ngokuzithandela"
-        },
-        "afromarket": {
-          "label": "AfroZMarket",
-          "description": "Imakethe ye-Afrika yonke"
-        }
-      }
-    },
-    "novagouv": {
-      "label": "Novagouv",
-      "subtitle": "Ukubusa",
-      "description": "Khuthaza ukubusa okusobala nokunesibopho e-Afrika",
-      "apps": {
-        "factcheck": {
-          "label": "Factcheck",
-          "description": "Qinisekisa imibono ejwayelekile nge-Afrika"
-        },
-        "ideaforces": {
-          "label": "Ideaforces",
-          "description": "Yabelana ngemibono nezinkomba ngezindaba zentuthuko"
-        },
-        "badgoodhabits": {
-          "label": "BadGoodhabits",
-          "description": "Veza noma ubonge imikhuba"
-        }
-      }
-    },
-    "mindshiftlab": {
-      "label": "Mindshiftlab",
-      "subtitle": "Ukuqeqeshwa nolwazi",
-      "description": "Ziqeqeshe futhi uthuthukise amakhono amasha ukuze kusizakale izwekazi",
-      "apps": {
-        "africalive": {
-          "label": "Africalive",
-          "description": "Hlela umcimbi ogqamisa i-Afrika nentuthuko yayo"
-        },
-        "humantech": {
-          "label": "Humantech",
-          "description": "Khuluma nomtapo wolwazi ongumuntu"
-        },
-        "librafrica": {
-          "label": "Librafrica",
-          "description": "Vumela ama-Afrika nezikole ukuthi zibone izincwadi zakho"
-        },
-        "muniversa": {
-          "label": "Muniversa",
-          "description": "Mindshift University of Africa, ukufundisa ngezindaba ezibaluleke kakhulu"
-        }
-      }
-    },
-    "africantives": {
-      "label": "Africantives",
-      "subtitle": "Izinhlelo namaphrojekthi",
-      "description": "Gqamisa izinhlelo namaphrojekthi aqhuba intuthuko yezwekazi"
-    },
-    "africamood": {
-      "label": "Africamood",
-      "subtitle": "Ezindaba",
-      "description": "Landela izindaba zemithombo yezindaba namasiko ezwekazi lase-Afrika",
-      "apps": {
-        "vidafrica": {
-          "label": "Vidafrica",
-          "description": "Umculo wakho namavidiyo akhethekile nge-Afrika eduze kwakho"
-        },
-        "tele": {
-          "label": "Ithelevishini",
-          "description": "Ithelevishini esebenzela ubunye nentuthuko ye-Afrika"
-        },
-        "radio": {
-          "label": "Umsakazo",
-          "description": "Umsakazo osebenzela ubunye nentuthuko ye-Afrika"
-        }
-      }
-    }
+    "aria_principale": "Ukuzulazula okuyinhloko"
   },
   "carte_evenement": {
     "type": "Uhlobo: {type}"
@@ -285,8 +162,8 @@
     "rechercher": "Sesha ku-AfricanS",
     "rechercher_placeholder": "Sesha ku-AfricanS…",
     "mon_compte": "I-akhawunti yami",
-    "decouvrir": "Thola i-AfricanS",
-    "administration": "Ukuphatha"
+    "administration": "Ukuphatha",
+    "decouvrir": "Thola i-AfricanS"
   },
   "lateral": {
     "attout": {
@@ -306,11 +183,11 @@
           "description": "Imicimbi nemihlangano ebukhoma"
         },
         "centres": {
-          "label": "Africa-culture",
+          "label": "Afroculture",
           "description": "Ukushintshana kwamasiko phakathi kwe-Afrika ne-diaspora"
         },
         "marche_africain": {
-          "label": "AfroZMarket",
+          "label": "AfroZmarket",
           "description": "Imakethe ye-Afrika yonke"
         },
         "experts": {
@@ -342,7 +219,7 @@
           "description": "Imithombo yezindaba nezindaba zezwekazi"
         },
         "africantives": {
-          "label": "Africantives",
+          "label": "Africans International",
           "description": "Izinto ezintsha nezinkampani ezisafufusa zase-Afrika"
         },
         "retrouve_amis": {
@@ -438,18 +315,17 @@
     "mon_espace": "Indawo Yami",
     "gouvernance": "Ukubusa",
     "factcheck": "FactCheck",
-    "badhabits": "BadGoodhabits",
-    "bad_good_habits": "BadGoodHabits",
+    "goodhabits": "Goodways",
     "ideaforces": "IdeaForces",
     "bibliotheques": "Imitapo yolwazi",
     "actions": "Izenzo",
     "medias": "Ezindaba",
-    "radios": "Imisakazo",
-    "radio": "Umsakazo",
+    "radios": "Africans Radio",
+    "radio": "Africans Radio",
     "africans": "Africans",
     "nationales": "Ezikazwelonke",
-    "tele": "Ithelevishini",
-    "africa_culture": "AfricaCulture",
+    "tele": "Africans Télé",
+    "africa_culture": "Afroculture",
     "echanges_sabbatiques": "Ukushintshana Kwekhefu Lomsebenzi",
     "opportunite_afrique": "Amathuba e-Afrika",
     "africain_afro_americain": "Afrocult",

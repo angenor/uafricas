@@ -57,11 +57,11 @@
     "vendeur_verifie": "Verified seller",
     "acheteur_verifie": "Verified buyer",
     "budget": "Budget: {prix}",
-    "verifie_aide": "listed in the AfroZMarket directory"
+    "verifie_aide": "listed in the AfroZmarket directory"
   },
   "fil": {
     "publie": "Posted {quand}",
-    "bandeau": "{type} on AfroZMarket",
+    "bandeau": "{type} on AfroZmarket",
     "voir_annonce": "View listing",
     "un_membre": "A member",
     "action": "posted a listing",
@@ -215,7 +215,7 @@
   },
   "favoris": {
     "titre": "My favourites",
-    "sous_titre": "The AfroZMarket listings you have saved.",
+    "sous_titre": "The AfroZmarket listings you have saved.",
     "vide_titre": "No favourites",
     "vide_texte": "Browse the market and add listings to your favourites.",
     "explorer": "Explore the market",
@@ -233,11 +233,11 @@
     "confirmer_supprimer": "Permanently delete this listing?"
   },
   "index": {
-    "titre_page": "AfroZMarket: Pan-African marketplace | AfricanS",
+    "titre_page": "AfroZmarket: Pan-African marketplace | AfricanS",
     "meta_description": "Listings for sale, barter and donation across Africa: agriculture, IT, real estate and more.",
     "tri_recentes": "Most recent",
     "sous_titre": "Buy, sell, exchange and help each other across the continent",
-    "aide": "What is AfroZMarket?",
+    "aide": "What is AfroZmarket?",
     "rechercher": "Search listings",
     "recherche_placeholder": "Product, service, keyword…",
     "annonces_mot": "listing | listing | listings",

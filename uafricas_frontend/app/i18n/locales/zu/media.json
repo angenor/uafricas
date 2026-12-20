@@ -103,22 +103,22 @@
     "territoires": "ayikho indawo | indawo engu-{n} | izindawo ezingu-{n}"
   },
   "nav": {
-    "tele": "Ithelevishini",
-    "radio": "Umsakazo",
+    "tele": "Africans Télé",
+    "radio": "Africans Radio",
     "international": "Amazwe ngamazwe",
     "thematiques": "Izihloko",
     "territoires": "Izindawo",
     "regles_contenu": "Imithetho yokuqukethwe",
-    "radios": "Imisakazo",
+    "radios": "Africans Radio",
     "medias": "Ezindaba",
-    "television": "Ithelevishini",
+    "television": "Africans Télé",
     "mon_compte": "I-akhawunti yami"
   },
   "page_tele": {
-    "meta_titre": "Ithelevishini yase-Afrika | AfricanS",
+    "meta_titre": "Africans Télé: Ithelevishini yase-Afrika | AfricanS",
     "meta_description": "Buka amathelevishini ase-Afrika: uhlelo olugqamile esikrinini sonke, bese kuba nesigaba ngasinye sesiteshi nokuqukethwe kwaso.",
     "proposer_contenu": "Phakamisa okuqukethwe",
-    "titre": "Amathelevishini ethu ase-Afrika",
+    "titre": "Africans Télé",
     "sous_titre": "Umugqa owodwa ngesiteshi ngasinye: izinhlelo zaso zipheqululwa ngokuvundlile, njengekhathalogi.",
     "c_est_quoi": "Yini i-Africans Télé?"
   },
@@ -154,22 +154,7 @@
     "vide_conseil": "Zama enye indawo."
   },
   "page_medias": {
-    "meta_titre": "Africamood: Imisakazo namathelevishini ase-Afrika | AfricanS",
-    "sous_titre": "Hlola iqoqo lethu lemisakazo namathelevishini ase-Afrika",
-    "slogan": "Izinlongoti ezimbili, izwekazi elilodwa",
-    "explorer": "Hlola",
-    "cartes": {
-      "tele": {
-        "titre": "Ithelevishini yase-Afrika",
-        "description": "Thola iziteshi zethelevishini zase-Afrika bukhoma. Izindaba, ukuzijabulisa namasiko ngokuchofoza nje.",
-        "badge": "Ithelevishini"
-      },
-      "radio": {
-        "titre": "Imisakazo yase-Afrika",
-        "description": "Lalela imisakazo emihle kakhulu yase-Afrika ku-inthanethi. Umculo, izindaba nezinhlelo ezahlukahlukene amahora angu-24 ngosuku.",
-        "badge": "Umsakazo"
-      }
-    }
+    "explorer": "Hlola"
   },
   "lecteur": {
     "reprendre_lecture": "Qhubeka nokudlala",
@@ -272,7 +257,7 @@
   "stations": "asikho isiteshi | isiteshi esingu-{n} | iziteshi ezingu-{n}",
   "autres_medias": {
     "titre": "Futhi ku-Africamood",
-    "tele": "Ithelevishini yase-Afrika"
+    "tele": "Africans Télé"
   },
   "page_radios": {
     "meta_titre": "Africans Radio: Imisakazo yase-Afrika | AfricanS",
@@ -610,7 +595,7 @@
     "sous_titre": "Landela ukuhlolwa kweziphakamiso zakho ziteshi zethelevishini, zomsakazo nezinhlelo.",
     "meta_titre": "Iziphakamiso zami zemithombo yezindaba | UAfricas",
     "vide": "Awukaphakamisi mthombo wezindaba.",
-    "vide_conseil": "Inkinobho ethi « Phakamisa okuqukethwe » itholakala emakhasini omsakazo nethelevishini.",
+    "vide_conseil": "Inkinobho ethi « Phakamisa okuqukethwe » itholakala emakhasini i-Africans Radio ne-Africans Télé.",
     "proposee_le": "kuphakanyiswe ngo-{date}",
     "motif_refus": "Isizathu sokwenqatshwa:",
     "publiee": "Kushicilelwe kusayithi.",

@@ -103,24 +103,24 @@
     "territoires": "no territories | {n} territory | {n} territories"
   },
   "nav": {
-    "tele": "TV",
-    "radio": "Radio",
+    "tele": "Africans TV",
+    "radio": "Africans Radio",
     "international": "International",
     "thematiques": "Themes",
     "territoires": "Territories",
     "regles_contenu": "Content guidelines",
-    "radios": "Radio",
+    "radios": "Africans Radio",
     "medias": "Media",
-    "television": "Television",
+    "television": "Africans TV",
     "mon_compte": "My account"
   },
   "page_tele": {
-    "meta_titre": "African television | AfricanS",
+    "meta_titre": "Africans TV: African television | AfricanS",
     "meta_description": "Watch African TV: a featured show in full screen, then one section per channel with its content.",
     "proposer_contenu": "Submit content",
-    "titre": "Our African TV channels",
+    "titre": "Africans TV",
     "sous_titre": "One row per channel: browse its shows horizontally, like a catalogue.",
-    "c_est_quoi": "What is Africans Télé?"
+    "c_est_quoi": "What is Africans TV?"
   },
   "page_tele_international": {
     "meta_description": "Channels produced by Africans, by editorial line.",
@@ -130,7 +130,7 @@
     "vide_conseil": "Try other ones, or all lines."
   },
   "page_tele_direct": {
-    "meta_titre": "Live | Africans Télé",
+    "meta_titre": "Live | Africans TV",
     "meta_description": "African TV channels on air right now.",
     "description": "Channels on air right now, based on their programme schedule.",
     "vide": "No channel is on air right now",
@@ -154,22 +154,7 @@
     "vide_conseil": "Try another territory."
   },
   "page_medias": {
-    "meta_titre": "Africamood: African radio & TV | AfricanS",
-    "sous_titre": "Explore our collection of African radio stations and TV channels",
-    "slogan": "Two airwaves, one continent",
-    "explorer": "Explore",
-    "cartes": {
-      "tele": {
-        "titre": "African Television",
-        "description": "Discover African TV channels live. News, entertainment and culture just a click away.",
-        "badge": "TV"
-      },
-      "radio": {
-        "titre": "African Radio",
-        "description": "Listen to the best African radio stations online. Music, news and varied shows around the clock.",
-        "badge": "Radio"
-      }
-    }
+    "explorer": "Explore"
   },
   "lecteur": {
     "reprendre_lecture": "Resume playback",
@@ -272,7 +257,7 @@
   "stations": "no stations | {n} station | {n} stations",
   "autres_medias": {
     "titre": "Also on Africamood",
-    "tele": "African television"
+    "tele": "Africans TV"
   },
   "page_radios": {
     "meta_titre": "Africans Radio: African radio stations | AfricanS",
@@ -610,7 +595,7 @@
     "sous_titre": "Track the review of your channel, station and show submissions.",
     "meta_titre": "My media submissions | UAfricas",
     "vide": "You have not submitted any media yet.",
-    "vide_conseil": "The “Submit content” button is on the Radio and TV pages.",
+    "vide_conseil": "The “Submit content” button is on the Africans Radio and Africans TV pages.",
     "proposee_le": "submitted on {date}",
     "motif_refus": "Reason for rejection:",
     "publiee": "Published on the site.",

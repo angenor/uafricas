@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Fiche d'un acteur de l'annuaire AfroZMarket : type, nom, pays ou portée
+ * Fiche d'un acteur de l'annuaire AfroZmarket : type, nom, pays ou portée
  * continentale, filières, contacts cliquables. L'état n'est montré qu'à son
  * auteur (page « Mes fiches »).
  *

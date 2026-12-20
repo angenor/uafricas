@@ -1,22 +1,5 @@
 {
   "applis": {
-    "items": {
-      "codimoi": "Intercâmbios culturais",
-      "afrolang": "Línguas africanas",
-      "africalive": "Eventos em direto",
-      "africa_culture": "Cultura afro",
-      "afromarket": "Mercado africano",
-      "afripulse": "Oportunidades",
-      "sabbafrica": "Intercâmbios sabáticos",
-      "librafrica": "Biblioteca digital",
-      "mindshiftlab": "Formação e saber",
-      "novagouv": "Governação",
-      "africamood": "Media africanos",
-      "africantives": "Inovações africanas",
-      "africonnect": "Reencontre os seus próximos",
-      "rootstree": "Árvore genealógica",
-      "diapertise": "Rede de especialistas"
-    },
     "surtitre": "Ecossistema digital",
     "titre": "As nossas aplicações",
     "intro": "Explore o nosso ecossistema de aplicações para ligar, desenvolver e valorizar África."
@@ -175,5 +158,9 @@
     "tous_territoires": "Todos os territórios",
     "membres": "Membros a descobrir",
     "expertise_validee": "Especialidade validada"
+  },
+  "a_propos": {
+    "titre": "Sobre a AfricanS",
+    "partenaires_vide": "A sua organização apoia África e a sua diáspora? Proponha uma parceria: a equipa responde-lhe."
   }
 }

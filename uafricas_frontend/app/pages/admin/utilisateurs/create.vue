@@ -110,9 +110,7 @@ const soumettre = async () => {
 
           <div class="form-control">
             <label class="label"><span class="label-text">Role initial (optionnel)</span></label>
-            <select v-model="form.role_id" class="select select-bordered">
-              <option value="">Aucun role specifique</option>
-            </select>
+            <AdminSelecteurRole v-model="form.role_id" vide="Aucun rôle spécifique" />
             <label class="label">
               <span class="label-text-alt text-base-content/50">Le role 'utilisateur' est attribue par defaut</span>
             </label>

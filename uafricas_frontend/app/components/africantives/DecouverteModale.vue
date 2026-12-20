@@ -1,7 +1,7 @@
 <template>
   <AfricansModaleDecouverte
     :model-value="modelValue"
-    titre="Africantives"
+    titre="Africans International"
     :sous-titre="t('africantives.presentation.sous_titre')"
     icone="fa-solid fa-lightbulb"
     :nombre-etapes="3"
@@ -12,7 +12,7 @@
            à l'autre et le bouton « Suivant » se dérobe sous le curseur. -->
       <div class="min-h-[240px]">
         <i18n-t scope="global" v-if="etape === 0" keypath="africantives.presentation.accroche" tag="p" class="text-[14px]/[1.4] text-af-corps">
-          <template #marque><strong class="font-bold text-af-encre">Africantives</strong></template>
+          <template #marque><strong class="font-bold text-af-encre">Africans International</strong></template>
           <template #publier><strong class="font-bold text-af-encre">{{ t('africantives.presentation.accroche_publier') }}</strong></template>
         </i18n-t>
 
@@ -58,7 +58,7 @@
 
 <script setup lang="ts">
 /**
- * « C'est quoi Africantives ? » : contenu repris mot pour mot de
+ * « C'est quoi Africans International ? » : contenu repris mot pour mot de
  * `AfricantivesPresentationModal`, redécoupé en trois écrans pour entrer dans
  * le composant partagé.
  */

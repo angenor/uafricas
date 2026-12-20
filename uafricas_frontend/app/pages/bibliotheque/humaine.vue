@@ -310,7 +310,7 @@ const dateFr = (d: string) => formaterDateCourte(d)
 
               <div class="flex min-w-0 flex-1 flex-col gap-1">
                 <p class="truncate text-[17px]/[1.4] font-bold text-af-encre transition group-hover:text-af-chocolat">
-                  {{ biblio.prenom }} <span class="uppercase">{{ biblio.nom }}</span>
+                  {{ biblio.prenom }} <span class="uppercase">{{ biblio.nom }}</span> <AfricansPointIdentification :membre="biblio.userId" />
                 </p>
                 <p v-if="biblio.fonction" class="flex items-center gap-1.5 text-[12px]/[1.4] text-af-corps">
                   <font-awesome-icon icon="fa-solid fa-briefcase" />

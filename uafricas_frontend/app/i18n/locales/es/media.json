@@ -103,22 +103,22 @@
     "territoires": "ningún territorio | {n} territorio | {n} territorios"
   },
   "nav": {
-    "tele": "Tele",
-    "radio": "Radio",
+    "tele": "Africans Télé",
+    "radio": "Africans Radio",
     "international": "Internacional",
     "thematiques": "Temáticas",
     "territoires": "Territorios",
     "regles_contenu": "Normas de contenido",
-    "radios": "Radios",
+    "radios": "Africans Radio",
     "medias": "Medios",
-    "television": "Televisión",
+    "television": "Africans Télé",
     "mon_compte": "Mi cuenta"
   },
   "page_tele": {
-    "meta_titre": "Televisión africana | AfricanS",
+    "meta_titre": "Africans Télé: Televisión africana | AfricanS",
     "meta_description": "Mira las televisiones africanas: un programa destacado a pantalla completa y, después, una sección por canal con sus contenidos.",
     "proposer_contenu": "Proponer un contenido",
-    "titre": "Nuestras televisiones africanas",
+    "titre": "Africans Télé",
     "sous_titre": "Una fila por canal: sus programas se recorren en horizontal, como un catálogo.",
     "c_est_quoi": "¿Qué es Africans Télé?"
   },
@@ -154,22 +154,7 @@
     "vide_conseil": "Prueba otro territorio."
   },
   "page_medias": {
-    "meta_titre": "Africamood: Radios y televisiones africanas | AfricanS",
-    "sous_titre": "Explora nuestra colección de radios y televisiones africanas",
-    "slogan": "Dos antenas, un continente",
-    "explorer": "Explorar",
-    "cartes": {
-      "tele": {
-        "titre": "Televisión Africana",
-        "description": "Descubre los canales de televisión africanos en directo. Noticias, entretenimiento y cultura a un clic.",
-        "badge": "Tele"
-      },
-      "radio": {
-        "titre": "Radios Africanas",
-        "description": "Escucha las mejores radios africanas en streaming. Música, información y programas variados 24 h al día.",
-        "badge": "Radio"
-      }
-    }
+    "explorer": "Explorar"
   },
   "lecteur": {
     "reprendre_lecture": "Reanudar la reproducción",
@@ -272,7 +257,7 @@
   "stations": "ninguna emisora | {n} emisora | {n} emisoras",
   "autres_medias": {
     "titre": "También en Africamood",
-    "tele": "Televisión africana"
+    "tele": "Africans Télé"
   },
   "page_radios": {
     "meta_titre": "Africans Radio: Radios africanas | AfricanS",
@@ -610,7 +595,7 @@
     "sous_titre": "Sigue la revisión de tus propuestas de canales, emisoras y programas.",
     "meta_titre": "Mis propuestas de medios | UAfricas",
     "vide": "Todavía no has propuesto ningún medio.",
-    "vide_conseil": "El botón «Proponer un contenido» aparece en las páginas de Radio y Tele.",
+    "vide_conseil": "El botón «Proponer un contenido» aparece en las páginas Africans Radio y Africans Télé.",
     "proposee_le": "propuesta el {date}",
     "motif_refus": "Motivo del rechazo:",
     "publiee": "Publicada en el sitio.",

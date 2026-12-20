@@ -264,11 +264,11 @@ for (const cle of Object.keys(fr)) {
 /** Marques et noms propres (plan § Conventions) : jamais traduits. */
 const MARQUES = [
   'Africans Télé International', 'Africans Thématique', 'Africans International', 'Africans Télé', 'Africans Radio',
-  'Retrouv\'Amis', 'AfricanS', 'HumanTech', 'NuMeTech', 'Badhabits', 'Goodhabits', 'MOOC', 'CLOM',
+  'Retrouv\'Amis', 'AfricanS', 'HumanTech', 'NuMeTech', 'Goodways', 'MOOC', 'CLOM',
   'UAfricas', 'Africans', 'Africans-world', 'Afrolang', 'Vidafrica', 'Afripulse', 'Codimoi', 'Codi-moi', 'Africamood',
-  'Humantech', 'Diapertise', 'Librafrica', 'Africantives', 'INUDA', 'Championship', 'Africarise', 'Opafrica', 'Novagouv',
-  'Muniversa', 'Mindshiftlab', 'Rootstree', 'Africonnect', 'Sabbafrica', 'Afromarket', 'Africa-culture', 'Africalive',
-  'FactCheck', 'Factcheck', 'BadGoodhabits', 'Ideaforces', 'IdeaForces', 'Excalidraw', 'LiveKit', 'YouTube', 'Facebook',
+  'Humantech', 'Diapertise', 'Librafrica', 'Africanphonie', 'INUDA', 'Championship', 'Africarise', 'Opafrica', 'Novagouv',
+  'Muniversa', 'Mindshiftlab', 'Rootstree', 'Africonnect', 'Sabbafrica', 'AfroZmarket', 'Afroculture', 'Africalive',
+  'FactCheck', 'Factcheck', 'Ideaforces', 'IdeaForces', 'Excalidraw', 'LiveKit', 'YouTube', 'Facebook',
   'WhatsApp', 'Telegram', 'LinkedIn', 'Twitter', 'Instagram', 'TikTok', 'Google', 'CinetPay', 'Afrique', 'Africa',
 ]
 /** Jetons techniques sans traduction. */

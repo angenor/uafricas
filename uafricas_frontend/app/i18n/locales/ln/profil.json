@@ -91,5 +91,10 @@
     "photo_modifiee": "Foto ebongolami malamu",
     "erreur_mot_de_passe": "Libunga na ntango ya kobongola liloba ya sekele",
     "mot_de_passe_modifie": "Liloba ya sekele ebongolami malamu"
+  },
+  "identification": {
+    "niveau_1": "Amikomisi na email",
+    "niveau_2": "Nimero ya telefone epesami",
+    "niveau_3": "Bomoto endimami"
   }
 }

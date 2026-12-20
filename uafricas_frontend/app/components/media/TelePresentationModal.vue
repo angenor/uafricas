@@ -25,7 +25,7 @@
               <font-awesome-icon :icon="['fas', 'tv']" class="w-6 h-6" />
             </div>
             <div>
-              <h2 class="text-xl md:text-2xl font-bold leading-tight">Africans Télé</h2>
+              <h2 class="text-xl md:text-2xl font-bold leading-tight">{{ t('media.nav.tele') }}</h2>
               <p class="text-white/90 text-sm">{{ t('media.presentation_tele.sous_titre') }}</p>
             </div>
           </div>
@@ -35,7 +35,7 @@
         <div class="overflow-y-auto px-6 py-6 space-y-8">
           <!-- Le pourquoi -->
           <i18n-t keypath="media.presentation_tele.intro" tag="p" scope="global" class="text-af-corps leading-relaxed">
-            <template #marque><strong class="text-af-encre">Africans Télé</strong></template>
+            <template #marque><strong class="text-af-encre">{{ t('media.nav.tele') }}</strong></template>
             <template #unite><strong class="text-af-encre">{{ t('media.presentation_tele.unite') }}</strong></template>
           </i18n-t>
 

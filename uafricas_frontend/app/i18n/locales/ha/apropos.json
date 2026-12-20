@@ -22,7 +22,7 @@
     },
     "q6": {
       "question": "Yaya zan ba da gudummawa ga shugabanci?",
-      "reponse": "Sashen \"Shugabanci\" yana ba ku damar shiga ta hanyar kayan aiki da dama: FactCheck don tabbatar da bayanai, IdeaForces don gabatar da ra'ayoyi masu amfani, da BadGoodhabits don gano munanan halaye da za a yaƙa. Ana duba kowace gudummawa kafin a wallafa ta."
+      "reponse": "Sashen \"Shugabanci\" yana ba ku damar shiga ta hanyar kayan aiki da dama: FactCheck don tabbatar da bayanai, IdeaForces don gabatar da ra'ayoyi masu amfani, da Goodways don haskaka kyawawan ɗabi'u. Ana duba kowace gudummawa kafin a wallafa ta."
     },
     "q7": {
       "question": "Dandalin kyauta ne?",
@@ -83,12 +83,17 @@
     "message_placeholder": "Ku bayyana buƙatarku...",
     "envoyer": "Aika saƙo",
     "coordonnees": "Bayanan tuntuɓarmu",
-    "telephone": "Waya",
-    "suivez_nous": "Ku bi mu",
     "questions_frequentes": "Tambayoyin da ake yawan yi",
     "consulter_faq": "Ku duba FAQ ɗinmu don samun amsoshi cikin sauri.",
     "voir_faq": "Duba FAQ",
     "titre_page": "Tuntuɓa - AfricanS",
-    "meta_description": "Ku tuntuɓi ƙungiyar AfricanS don kowace tambaya ko shawarar haɗin gwiwa."
+    "meta_description": "Ku tuntuɓi ƙungiyar AfricanS don kowace tambaya ko shawarar haɗin gwiwa.",
+    "envoi_en_cours": "Ana aikawa…",
+    "succes_titre": "An aika saƙo",
+    "succes_texte": "Tawagar za ta ba ku amsa a adireshin {email}.",
+    "nouveau_message": "Rubuta wani saƙo",
+    "erreur_champs": "Ku duba filayen: dole adireshin imel ya zama daidai, saƙon kuma ya kai aƙalla haruffa 10.",
+    "erreur_limite": "An aika saƙonni da yawa daga wannan haɗin. Ku sake gwadawa bayan awa ɗaya.",
+    "erreur_envoi": "Ba a aika saƙon ba. Ku sake gwadawa, ko ku rubuta mana a {email}."
   }
 }

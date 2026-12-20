@@ -1,11 +1,12 @@
 {
   "liste": {
-    "meta_titre": "Africantives - Àwọn Ìgbésẹ̀ Áfíríkà - AfricanS",
+    "meta_titre": "Africans International - Àwọn Ìgbésẹ̀ Áfíríkà - AfricanS",
     "meta_description": "Ẹ ṣàwárí àwọn ìgbésẹ̀ Áfíríkà tó ń yí ilẹ̀ ńlá náà padà. Iṣẹ́ àgbẹ̀, ìmọ̀ ẹ̀rọ, ẹ̀kọ́, ìlera àti bẹ́ẹ̀ bẹ́ẹ̀ lọ.",
     "sous_titre": "Gbé ìgbésẹ̀ kan ga tó ń gbé Áfíríkà, ìran Áfíríkà tàbí àwọn ọmọ Áfíríkà ní òkèèrè lárugẹ",
-    "aide": "Kí ni Africantives ?",
+    "aide": "Kí ni Africans International ?",
     "total": "Kò sí ìgbésẹ̀ | Ìgbésẹ̀ {n} | Àwọn ìgbésẹ̀ {n}",
-    "publier": "Tẹ ìgbésẹ̀ kan jáde",
+    "publier": "Tẹ ìgbésẹ̀ mi jáde",
+    "promouvoir": "Polongo ìgbésẹ̀ mi",
     "recherche_libelle": "Wá ìgbésẹ̀ kan",
     "recherche_placeholder": "Àkọlé, ọ̀rọ̀ pàtàkì…",
     "erreur_titre": "Àṣìṣe nígbà gbígbé wọlé",
@@ -15,7 +16,6 @@
     "page_precedente": "Ojú-ìwé tó ṣáájú",
     "page_suivante": "Ojú-ìwé tó kàn",
     "filtres": "Àwọn àṣẹ́",
-    "domaine": "Ẹ̀ka",
     "tous_territoires": "Gbogbo agbègbè",
     "trier_par": "Tò gẹ́gẹ́ bí",
     "tri_recent": "Tuntun jù lọ",
@@ -24,11 +24,6 @@
     "panneau_publier": "Tẹ̀ jáde",
     "panneau_publier_texte": "Ṣé ẹ ní ìgbésẹ̀ kan tó ń gbé Áfíríkà, ìran Áfíríkà tàbí àwọn ọmọ Áfíríkà ní òkèèrè lárugẹ ? Ẹ jẹ́ kí wọ́n mọ̀ ọ́n.",
     "erreur_publication": "Àṣìṣe kan ṣẹlẹ̀ nígbà títẹ̀ jáde."
-  },
-  "hero": {
-    "accroche": "Ẹ ṣàwárí àwọn ìgbésẹ̀ Áfíríkà tó ń yí ilẹ̀ ńlá náà padà. Ẹ pín tiyín !",
-    "recherche_placeholder": "Wá ìgbésẹ̀ kan...",
-    "initiatives": "Àwọn ìgbésẹ̀"
   },
   "carte": {
     "afrique": "Áfíríkà"
@@ -52,7 +47,7 @@
     "connexion_texte": "Ẹ wọlé láti kàn sí olùdarí ìgbésẹ̀ náà",
     "retour_liste": "Padà sí àkójọ àwọn ìgbésẹ̀",
     "alerte_contact": "A ti fi ìbéèrè ìbánisọ̀rọ̀ yín ránṣẹ́ sí olùdarí ìgbésẹ̀ náà !",
-    "meta_titre": "{titre} - Africantives - AfricanS"
+    "meta_titre": "{titre} - Africans International - AfricanS"
   },
   "presentation": {
     "sous_titre": "Fún àwọn ìgbésẹ̀ tó ń mú Áfíríkà tẹ̀síwájú lágbára",
@@ -64,7 +59,7 @@
     "objectif": "Láti gbé ìkópa ará ìlú àti ti ẹgbẹ́ ga, láti ṣe àtìlẹ́yìn fún àwọn iṣẹ́ àkànṣe tó ń mú iṣẹ́ àti èrè wá, àti láti mú ìṣọ̀kan àti ìfọwọ́sowọ́pọ̀ láàárín àwọn ènìyàn Áfíríkà àti ìran Áfíríkà lágbára síi.",
     "compris": "Ó yé mi",
     "fonctionnalites": {
-      "publier_titre": "Tẹ ìgbésẹ̀ kan jáde",
+      "publier_titre": "Tẹ ìgbésẹ̀ mi jáde",
       "publier_texte": "Ẹ ṣàlàyé iṣẹ́ àkànṣe yín : àpèjúwe kíkún, ẹ̀ka, agbègbè, àwọn lìǹkì àti ìbánisọ̀rọ̀, pẹ̀lú àwòrán èèpo.",
       "explorer_titre": "Ṣàwárí àwọn ìgbésẹ̀",
       "explorer_texte": "Ẹ wo àwọn ìgbésẹ̀, kí ẹ sì ṣẹ́ wọn gẹ́gẹ́ bí ẹ̀ka iṣẹ́ àti agbègbè, tàbí ẹ ṣe ìwádìí.",
@@ -81,10 +76,9 @@
     }
   },
   "publier": {
-    "titre": "Tẹ ìgbésẹ̀ kan jáde",
+    "titre": "Tẹ ìgbésẹ̀ mi jáde",
     "sous_titre": "Ẹ pín ìgbésẹ̀ Áfíríkà yín pẹ̀lú àwùjọ",
     "etape_initiative": "Ìgbésẹ̀ náà",
-    "etape_domaine": "Ẹ̀ka, ibi & àwọn lìǹkì",
     "etape_contacts": "Ìbánisọ̀rọ̀ & àwòrán",
     "succes": "A ti tẹ ìgbésẹ̀ náà jáde ní àṣeyọrí !",
     "champ_titre": "Àkọlé ìgbésẹ̀ náà",
@@ -92,8 +86,6 @@
     "compteur_titre": "{n}/350 àmì-ọ̀rọ̀ (ó kéré tán 5)",
     "champ_description_placeholder": "Ẹ ṣàpèjúwe ìgbésẹ̀ yín ní kíkún : àwọn àfojúsùn, ipa, àwọn olùjàǹfààní…",
     "compteur_description": "{n} àmì-ọ̀rọ̀ (ó kéré tán 20)",
-    "champ_domaine": "Ẹ̀ka iṣẹ́",
-    "domaine_optionnel": "Ẹ yan ẹ̀ka kan (Àṣàyàn)",
     "champ_domaine_autre": "Ẹ ṣàlàyé ẹ̀ka náà",
     "champ_domaine_autre_placeholder": "Àpẹẹrẹ : Ìṣèlú àjọṣe gbogbo Áfíríkà",
     "territoire_choisir": "Ẹ yan agbègbè kan",
@@ -129,28 +121,5 @@
     "introuvable": "A kò rí ìgbésẹ̀ náà",
     "creation": "Àṣìṣe nígbà ṣíṣẹ̀dá ìgbésẹ̀ náà",
     "reseau": "Àṣìṣe nẹ́tíwọ̀ọ̀kì"
-  },
-  "domaines": {
-    "tous": "Gbogbo ẹ̀ka",
-    "agriculture": "Iṣẹ́ àgbẹ̀",
-    "technologie": "Ìmọ̀ ẹ̀rọ",
-    "education": "Ẹ̀kọ́",
-    "sante": "Ìlera",
-    "energie": "Agbára iná",
-    "environnement": "Àyíká",
-    "finance": "Ètò ìnáwó",
-    "culture": "Àṣà",
-    "transport": "Ìrìnnà",
-    "commerce": "Òwò",
-    "diaspora": "Àwọn ẹgbẹ́ ọmọ Áfíríkà ní òkèèrè",
-    "transfert_argent": "Fífi owó ránṣẹ́",
-    "investissements": "Ìdókòwò ní Áfíríkà",
-    "reseautage": "Ìbáṣepọ̀ iṣẹ́",
-    "integration": "Ìṣepọ̀ ní àwọn agbègbè tí a ń gbé",
-    "solidarite": "Àwọn ẹgbẹ́ ìṣọ̀kan àti ìdàgbàsókè ní Áfíríkà",
-    "innovations": "Àwọn ìṣẹ̀dá tuntun",
-    "entrepreneuriat": "Iṣẹ́ òwò àdáni",
-    "union": "Ìṣọ̀kan àwọn ọmọ Áfíríkà",
-    "autre": "Òmíràn"
   }
 }

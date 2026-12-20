@@ -156,5 +156,29 @@
     "intro": "Bapesi kombo na bino mpo na kokamba bandako mosusu ya Afrolang. Bondima to boboya mopendekisi moko na moko.",
     "vide": "Toli moko te ya kolakisa.",
     "filtres": { "acceptees": "Endimami", "refusees": "Eboyami", "retirees": "Elongolami" }
+  },
+  "identification": {
+    "titre": "Nivo ya bomoto",
+    "intro": "Litono ya langi pembeni ya nkombo na yo eyebisaka bato mosusu ndenge konte na yo eyebani. Nimero na yo mpe mokanda na yo emonisamaka ata moke te.",
+    "votre_niveau": "Nivo na yo",
+    "validee": "Bomoto na yo endimami mpe mokanda na yo elongolami. Kobongola nkombo to mokolo ya kobotama elongolaka bondimi.",
+    "en_attente": "Mokanda etindamaki na {date}, ezali kozela botali ya ekipe.",
+    "retirer": "Kolongola mokanda na ngai",
+    "telephone_dabord": "Tya liboso nimero na yo ya telefone.",
+    "renseigner_numero": "Kotya nimero na ngai",
+    "ferme": "Kotinda mikanda ya bomoto efungwami naino te.",
+    "refusee": "Mokanda eboyami.",
+    "caduque": "Nkombo na yo to mokolo ya kobotama ebongwani: tinda lisusu mokanda.",
+    "type": "Mokanda",
+    "carte_identite": "Karte ya bomoto",
+    "passeport": "Pasepore",
+    "page_photo": "Lokasa ya foto",
+    "recto": "Liboso",
+    "verso": "Nsima",
+    "confidentialite": "Mokanda na yo ebombami na kode, kaka ekipe ya botali nde etangaka yango, mpe elongolamaka mbala moko nsima ya mokano. JPEG, PNG, WebP to PDF, 10 MB na koleka te.",
+    "trop_lourd": "Fichier eleki monene: 10 MB na koleka te.",
+    "envoyer": "Kotinda mokanda na ngai",
+    "envoi": "Ezali kotinda…",
+    "echec": "Kotinda elongi te. Meka lisusu."
   }
 }

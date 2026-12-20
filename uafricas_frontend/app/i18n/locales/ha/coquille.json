@@ -13,6 +13,7 @@
     "fermer": "rufe",
     "capitale": "Babban birni:",
     "categories": {
+      "applications": "Manhajoji",
       "evenements": "Taruka",
       "marche": "Kasuwar Afirka",
       "bibliotheque": "Ɗakin karatu",
@@ -24,7 +25,7 @@
       "formations": "Horarwa",
       "sabbatiques": "Musayar Hutun Aiki",
       "opportunites": "Damammaki a Afirka",
-      "africantives": "Africantives",
+      "africantives": "Africans International",
       "proverbes": "Karin magana da maganganu",
       "membres": "Membobi",
       "factcheck": "FactCheck",
@@ -66,131 +67,7 @@
   },
   "nav": {
     "fil": "Jerin labarai",
-    "activites": "Ayyuka",
-    "communaute": "Al'umma",
-    "application": "Manhajar African",
-    "aria_principale": "Babban kewayawa",
-    "route_non_rattachee": "Hanyar da ba a haɗa ba tukuna",
-    "replier": "Naɗe manhajojin {univers}",
-    "deplier": "Buɗe manhajojin {univers}"
-  },
-  "univers": {
-    "africarise": {
-      "label": "Africarise",
-      "subtitle": "Al'adu da asali",
-      "description": "Ku gano ku kuma yi murnar wadatar al'adu da asalin Afirka",
-      "apps": {
-        "afrolang": {
-          "label": "Afrolang",
-          "description": "Mu ceci harsunanmu"
-        },
-        "codimoi": {
-          "label": "Codimoi",
-          "description": "Mu kiyaye mafi kyawun al'adunmu"
-        },
-        "afripulse": {
-          "label": "Afripulse",
-          "description": "Mu ɗaukaka Afirkarmu"
-        },
-        "africaculture": {
-          "label": "Africa-culture",
-          "description": "Mu wadata kanmu a nan da can da al'adunmu daban-daban"
-        }
-      }
-    },
-    "opafrica": {
-      "label": "Opafrica",
-      "subtitle": "Damammaki",
-      "description": "Kama damammaki da ɗaukar mataki na zahiri don ci gaban nahiyar",
-      "apps": {
-        "rootstree": {
-          "label": "Rootstree",
-          "description": "Zana bishiyar zuriyarku"
-        },
-        "africonnect": {
-          "label": "Africonnect",
-          "description": "Nemo mutumin da aka daɗe ba a gani ba"
-        },
-        "diapertise": {
-          "label": "Diapertise",
-          "description": "Tara ƙwarewa ta musamman"
-        },
-        "sabbafrica": {
-          "label": "Sabbafrica",
-          "description": "Ba da ƙwarewarku a matsayin ɗan sa-kai"
-        },
-        "afromarket": {
-          "label": "AfroZMarket",
-          "description": "Kasuwar Afirka baki ɗaya"
-        }
-      }
-    },
-    "novagouv": {
-      "label": "Novagouv",
-      "subtitle": "Shugabanci",
-      "description": "Ɗaukaka shugabanci na gaskiya da riƙon amana a Afirka",
-      "apps": {
-        "factcheck": {
-          "label": "Factcheck",
-          "description": "Tantance ra'ayoyin da aka saba da su game da Afirka"
-        },
-        "ideaforces": {
-          "label": "Ideaforces",
-          "description": "Raba ra'ayoyi da shawarwari kan batutuwan ci gaba"
-        },
-        "badgoodhabits": {
-          "label": "BadGoodhabits",
-          "description": "Fallasa ko yaba wasu ɗabi'u"
-        }
-      }
-    },
-    "mindshiftlab": {
-      "label": "Mindshiftlab",
-      "subtitle": "Horo da ilimi",
-      "description": "Samun horo da haɓaka sababbin ƙwarewa don nahiyar",
-      "apps": {
-        "africalive": {
-          "label": "Africalive",
-          "description": "Shirya taron da ke ɗaukaka Afirka da ci gabanta"
-        },
-        "humantech": {
-          "label": "Humantech",
-          "description": "Yi magana da ɗakin karatu na ɗan adam"
-        },
-        "librafrica": {
-          "label": "Librafrica",
-          "description": "Ba 'yan Afirka da makarantu damar karanta wallafe-wallafenku"
-        },
-        "muniversa": {
-          "label": "Muniversa",
-          "description": "Mindshift University of Africa, ilmantarwa kan muhimman batutuwa"
-        }
-      }
-    },
-    "africantives": {
-      "label": "Africantives",
-      "subtitle": "Shirye-shirye da ayyuka",
-      "description": "Daraja shirye-shirye da ayyukan da ke kawo ci gaban nahiyar"
-    },
-    "africamood": {
-      "label": "Africamood",
-      "subtitle": "Kafofin yaɗa labarai",
-      "description": "Bibiyar labaran kafofin yaɗa labarai da al'adu na nahiyar Afirka",
-      "apps": {
-        "vidafrica": {
-          "label": "Vidafrica",
-          "description": "Waƙoƙinku da bidiyoyi na musamman game da Afirka a hannunku"
-        },
-        "tele": {
-          "label": "Talabijin",
-          "description": "Talabijin a hidimar haɗin kai da ci gaban Afirka"
-        },
-        "radio": {
-          "label": "Rediyo",
-          "description": "Rediyo a hidimar haɗin kai da ci gaban Afirka"
-        }
-      }
-    }
+    "aria_principale": "Babban kewayawa"
   },
   "carte_evenement": {
     "type": "Nau'i: {type}"
@@ -285,8 +162,8 @@
     "rechercher": "Bincika a AfricanS",
     "rechercher_placeholder": "Bincika a AfricanS…",
     "mon_compte": "Asusuna",
-    "decouvrir": "Gano AfricanS",
-    "administration": "Gudanarwa"
+    "administration": "Gudanarwa",
+    "decouvrir": "Gano AfricanS"
   },
   "lateral": {
     "attout": {
@@ -306,11 +183,11 @@
           "description": "Taruka da haɗuwa kai tsaye"
         },
         "centres": {
-          "label": "Africa-culture",
+          "label": "Afroculture",
           "description": "Musayar al'adu tsakanin Afirka da 'yan ƙasashen waje"
         },
         "marche_africain": {
-          "label": "AfroZMarket",
+          "label": "AfroZmarket",
           "description": "Kasuwar Afirka baki ɗaya"
         },
         "experts": {
@@ -342,7 +219,7 @@
           "description": "Kafofin yaɗa labarai da labaran nahiyar"
         },
         "africantives": {
-          "label": "Africantives",
+          "label": "Africans International",
           "description": "Ƙirƙire-ƙirƙire da sababbin kamfanonin Afirka"
         },
         "retrouve_amis": {
@@ -438,18 +315,17 @@
     "mon_espace": "Wurina",
     "gouvernance": "Shugabanci",
     "factcheck": "FactCheck",
-    "badhabits": "BadGoodhabits",
-    "bad_good_habits": "BadGoodHabits",
+    "goodhabits": "Goodways",
     "ideaforces": "IdeaForces",
     "bibliotheques": "Ɗakunan karatu",
     "actions": "Ayyuka",
     "medias": "Kafofin yaɗa labarai",
-    "radios": "Rediyo",
-    "radio": "Rediyo",
+    "radios": "Africans Radio",
+    "radio": "Africans Radio",
     "africans": "Africans",
     "nationales": "Na ƙasa",
-    "tele": "Talabijin",
-    "africa_culture": "AfricaCulture",
+    "tele": "Africans Télé",
+    "africa_culture": "Afroculture",
     "echanges_sabbatiques": "Musayar Hutun Aiki",
     "opportunite_afrique": "Damammaki a Afirka",
     "africain_afro_americain": "Afrocult",

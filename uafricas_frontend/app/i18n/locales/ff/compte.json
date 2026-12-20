@@ -156,5 +156,29 @@
     "intro": "Waajaama on ngam jokkude suuɗi Afrolang goɗɗi. Jaɓee walla salee ko hollaa kala.",
     "vide": "Alaa waajeende hollirteende.",
     "filtres": { "acceptees": "Jaɓaaɗe", "refusees": "Salaaɗe", "retirees": "Ittaaɗe" }
+  },
+  "identification": {
+    "titre": "Tolnde innitol",
+    "intro": "Toɓɓere nde mbaadi sera innde maa holli yimɓe woɗɓe no konte maa anndiraa. Limoore maa e ɗerewol maa kollataake abada.",
+    "votre_niveau": "Tolnde maa",
+    "validee": "Innitol maa goonɗinaama, ɗerewol maa momtaama. Waylude innde walla ñalnde jibineede ittan goonɗinol ngol.",
+    "en_attente": "Ɗerewol neldaama ñalnde {date}, ina fadi ƴeewto fedde nde.",
+    "retirer": "Ittu ɗerewol am",
+    "telephone_dabord": "Winndu tawo limoore telefoŋ maa.",
+    "renseigner_numero": "Winndu limoore am",
+    "ferme": "Neldugol ɗereeji innitol udditaaka tawo.",
+    "refusee": "Ɗerewol ngol salaama.",
+    "caduque": "Innde maa walla ñalnde jibineede maa waylii: neldu ɗerewol kadi.",
+    "type": "Ɗerewol",
+    "carte_identite": "Karte innitol",
+    "passeport": "Paaspoor",
+    "page_photo": "Hello natal",
+    "recto": "Yeeso",
+    "verso": "Caggal",
+    "confidentialite": "Ɗerewol maa suuɗaama, fedde ƴeewto tan janngata ngol, caggal ɗuum ngol momtee so feere ƴettaama. JPEG, PNG, WebP walla PDF, 10 MB ɓuri heewde.",
+    "trop_lourd": "Fiilde ndee ina mawni: 10 MB ɓuri heewde.",
+    "envoyer": "Neldu ɗerewol am",
+    "envoi": "Ina nelda…",
+    "echec": "Neldugol ngol horiima. Etto kadi."
   }
 }

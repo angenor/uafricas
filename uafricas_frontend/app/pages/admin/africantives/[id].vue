@@ -3,6 +3,8 @@ import { STATUTS } from '~/types/admin'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 
+const { libelleInitiative } = useThemesAfricalive()
+
 const route = useRoute()
 const id = route.params.id as string
 const { africantiveDetail, chargerDetail, modifier, changerEtat, loading, error } = useAdminAfricantives()
@@ -40,7 +42,7 @@ const sauvegarder = async () => {
     if (form.image_couverture_url.trim()) body.image_couverture_url = form.image_couverture_url.trim()
     if (form.ville.trim()) body.ville = form.ville.trim()
     await modifier(id, body)
-    successMsg.value = 'Africantive mise a jour'
+    successMsg.value = 'Initiative mise à jour'
     setTimeout(() => { successMsg.value = null }, 3000)
   }
   catch (e: any) {
@@ -69,7 +71,7 @@ onMounted(() => charger())
 
 <template>
   <div>
-    <AdminPageHeader :titre="africantiveDetail?.titre || 'Chargement...'" sous-titre="Modifier l'africantive">
+    <AdminPageHeader :titre="africantiveDetail?.titre || 'Chargement...'" sous-titre="Modifier l'initiative">
       <template #actions>
         <NuxtLink to="/admin/africantives" class="btn btn-ghost btn-sm">
           <font-awesome-icon icon="arrow-left" class="mr-1" /> Retour
@@ -158,8 +160,8 @@ onMounted(() => charger())
           <!-- Infos lecture seule -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
             <div class="text-sm">
-              <span class="font-semibold">Domaine :</span>
-              {{ africantiveDetail.domaine_nom || 'Non defini' }}
+              <span class="font-semibold">Thème :</span>
+              {{ libelleInitiative(africantiveDetail.theme, africantiveDetail.domaine_autre || africantiveDetail.domaine_nom) || 'Non défini' }}
             </div>
             <div class="text-sm">
               <span class="font-semibold">Territoire :</span>

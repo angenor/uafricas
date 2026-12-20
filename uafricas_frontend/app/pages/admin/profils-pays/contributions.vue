@@ -3,6 +3,8 @@ import type { AdminContributionDetail } from '~/types/admin'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 
+const { peut } = useAccesAdmin()
+
 const {
   contributions, contributionDetail, filtres,
   pagination, sort, loading, error,
@@ -124,7 +126,7 @@ watch([() => pagination.page, () => pagination.parPage, () => sort.column, () =>
     <!-- Header -->
     <AdminPageHeader titre="Contributions" sous-titre="Moderer les contributions aux fiches territoires">
       <template #actions>
-        <NuxtLink to="/admin/profils-pays" class="btn btn-ghost btn-sm">
+        <NuxtLink v-if="peut('fiche_pays.gerer')" to="/admin/profils-pays" class="btn btn-ghost btn-sm">
           <font-awesome-icon icon="arrow-left" class="mr-1" /> Retour
         </NuxtLink>
       </template>

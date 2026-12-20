@@ -103,22 +103,22 @@
     "territoires": "etuka moko te | etuka {n} | bituka {n}"
   },
   "nav": {
-    "tele": "Televizio",
-    "radio": "Radio",
+    "tele": "Africans Télé",
+    "radio": "Africans Radio",
     "international": "Mokili mobimba",
     "thematiques": "Mitindo",
     "territoires": "Bituka",
     "regles_contenu": "Mibeko ya makambo",
-    "radios": "Baradio",
+    "radios": "Africans Radio",
     "medias": "Media",
-    "television": "Televizio",
+    "television": "Africans Télé",
     "mon_compte": "Kɔnti na ngai"
   },
   "page_tele": {
-    "meta_titre": "Televizio ya Afrika | AfricanS",
+    "meta_titre": "Africans Télé : Televizio ya Afrika | AfricanS",
     "meta_description": "Botala batelevizio ya Afrika : emisio moko ya liboso na ekrani mobimba, na nsima eteni moko mpo na shene moko na moko elongo na makambo na yango.",
     "proposer_contenu": "Kopendekisa likambo",
-    "titre": "Batelevizio na biso ya Afrika",
+    "titre": "Africans Télé",
     "sous_titre": "Molongo moko mpo na shene moko : emisio na yango etalamaka na ngambo, lokola katalogi.",
     "c_est_quoi": "Africans Télé ezali nini?"
   },
@@ -154,22 +154,7 @@
     "vide_conseil": "Bomeka etuka mosusu."
   },
   "page_medias": {
-    "meta_titre": "Africamood : Baradio & Batelevizio ya Afrika | AfricanS",
-    "sous_titre": "Botala baradio mpe batelevizio ya Afrika oyo tosangisi",
-    "slogan": "Bantena mibale, kontina moko",
-    "explorer": "Kotala",
-    "cartes": {
-      "tele": {
-        "titre": "Televizio ya Afrika",
-        "description": "Botala bashene ya televizio ya Afrika na direct. Makambo ya sika, bisengo mpe bonkoko pene na bino.",
-        "badge": "Televizio"
-      },
-      "radio": {
-        "titre": "Baradio ya Afrika",
-        "description": "Boyoka baradio ya Afrika oyo eleki malamu na streaming. Miziki, sango mpe emisio ndenge na ndenge 24h/24.",
-        "badge": "Radio"
-      }
-    }
+    "explorer": "Kotala"
   },
   "lecteur": {
     "reprendre_lecture": "Kobanda lisusu kotala",
@@ -272,7 +257,7 @@
   "stations": "radio moko te | radio {n} | baradio {n}",
   "autres_medias": {
     "titre": "Mpe na Africamood",
-    "tele": "Televizio ya Afrika"
+    "tele": "Africans Télé"
   },
   "page_radios": {
     "meta_titre": "Africans Radio : Baradio ya Afrika | AfricanS",
@@ -610,7 +595,7 @@
     "sous_titre": "Bolanda botali ya bopendekisi na bino ya bashene, baradio mpe baemisio.",
     "meta_titre": "Bopendekisi na ngai ya media | UAfricas",
     "vide": "Bopendekisi naino media moko te.",
-    "vide_conseil": "Butɔ « Kopendekisa likambo » ezali na nkasa ya Radio mpe Televizio.",
+    "vide_conseil": "Butɔ « Kopendekisa likambo » ezali na nkasa ya Africans Radio mpe Africans Télé.",
     "proposee_le": "ependekisami na {date}",
     "motif_refus": "Ntina ya boboyi :",
     "publiee": "Epanzami na site.",

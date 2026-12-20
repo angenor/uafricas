@@ -1,0 +1,166 @@
+{
+  "nav": {
+    "agir": "Ɗauki mataki",
+    "jouer": "Yi wasa",
+    "reseauter": "Yi hulɗa",
+    "telecharger": "Sauke manhajar",
+    "bientot": "Nan gaba",
+    "deplier_agir": "Nuna rukunoni",
+    "replier_agir": "Ɓoye rukunoni",
+    "ranger": "Naɗe",
+    "ranger_aria": "Naɗe ginshiƙin menu",
+    "rouvrir_aria": "Sake buɗe ginshiƙin menu",
+    "fermer_panneau": "Rufe",
+    "autres_applications": "Sauran manhajoji: {categorie}"
+  },
+  "explorer": {
+    "titre": "Bincika",
+    "tout_fermer": "Rufe duka",
+    "fermer": "Cire {application} daga Bincika"
+  },
+  "panneau": {
+    "voir_tout": "Duba duka: {categorie}"
+  },
+  "categories": {
+    "heritage": {
+      "label": "Gado mai rai",
+      "titre": "Gado mai rai",
+      "description": "Harsuna, tunawa, iyalai da gadon al'adun Afirka"
+    },
+    "opportunites": {
+      "label": "Damammaki",
+      "titre": "Damammaki",
+      "description": "Yawon buɗe ido, kasuwa, aikin sa-kai da ƙwarewa a hidimar nahiyar"
+    },
+    "gouvernance": {
+      "label": "Shugabanci",
+      "titre": "Shugabanci",
+      "description": "Sahihan bayanai, ra'ayoyin 'yan ƙasa da kyawawan ɗabi'u"
+    },
+    "savoirs": {
+      "label": "Ilimi",
+      "titre": "Ilimi",
+      "description": "Taruka, ɗakunan karatu da jami'a"
+    },
+    "initiatives": {
+      "label": "Shirin Afirka",
+      "titre": "Shirye-shiryen Afirka da na zuriyar Afirka",
+      "description": "Ƙirƙire-ƙirƙire, kasuwanci da manyan ayyuka"
+    },
+    "medias": {
+      "label": "Kafofin labarai",
+      "titre": "Kafofin yaɗa labarai",
+      "description": "Bidiyoyi, talabijin da rediyo"
+    }
+  },
+  "apps": {
+    "afrolang": {
+      "label": "Afrolang",
+      "description": "Kiyaye harsunan gida"
+    },
+    "codimoi": {
+      "label": "Codimoi",
+      "description": "Rubuta da kiyaye tunawa da kyawawan ɗabi'u"
+    },
+    "rootstree": {
+      "label": "Rootstree",
+      "description": "Gina bishiyar zuri'a cikin tsaro"
+    },
+    "africonnect": {
+      "label": "Africonnect",
+      "description": "Sake haɗuwar mutanen da suka rabu"
+    },
+    "afroculture": {
+      "label": "Afroculture",
+      "description": "Ɗaukaka gadon al'adun Afirka da ya ketare iyakoki"
+    },
+    "afripulse": {
+      "label": "Afripulse",
+      "description": "Bunƙasa yawon buɗe ido"
+    },
+    "afrozmarket": {
+      "label": "AfroZmarket",
+      "description": "Kasuwar intanet don hanzarta ZLECAF"
+    },
+    "sabbafrica": {
+      "label": "Sabbafrica",
+      "description": "Aikin sa-kai na hutun aiki"
+    },
+    "diapertise": {
+      "label": "Diapertise",
+      "description": "Taskar ƙwararrun 'yan ƙasashen waje da na zuriyar Afirka"
+    },
+    "factcheck": {
+      "label": "Factcheck",
+      "description": "Yaƙi da labaran ƙarya game da Afirka"
+    },
+    "ideaforces": {
+      "label": "Ideaforces",
+      "description": "Ra'ayoyin 'yan ƙasa don ci gaba"
+    },
+    "goodways": {
+      "label": "Goodways",
+      "description": "Ƙarfafa kyawawan ɗabi'u a dukkan fannoni"
+    },
+    "africalive": {
+      "label": "Africalive",
+      "description": "Taruka kai tsaye don haɗin kai da kasuwanci a Afirka"
+    },
+    "humantech": {
+      "label": "Humantech",
+      "description": "Ɗakunan karatu na ɗan adam kan batutuwan haɗin kan Afirka"
+    },
+    "librafrica": {
+      "label": "Librafrica",
+      "description": "Littattafai masu sauƙin samu don bincike da ci gaba"
+    },
+    "muniversa": {
+      "label": "Muniversa",
+      "description": "Jami'ar da ta mai da hankali kan buƙatun ci gaba na gaggawa da masu tasowa"
+    },
+    "africans_international": {
+      "label": "Africans International",
+      "description": "Ƙirƙire-ƙirƙire da kasuwanci"
+    },
+    "dix_projets": {
+      "label": "Ayyuka 10 na Africans World",
+      "description": "Manyan ayyuka 10 da Africans World ke tallafa wa"
+    },
+    "vidafrica": {
+      "label": "Vidafrica",
+      "description": "Bidiyo da waƙoƙin gida masu rubutun fassara a harsunan duniya"
+    },
+    "tele": {
+      "label": "Africans Talabijin",
+      "description": "Hotuna don haɗin kan Afirka da ci gaba"
+    },
+    "radio": {
+      "label": "Africans Rediyo",
+      "description": "Muryoyi don haɗin kan Afirka da ci gaba"
+    }
+  },
+  "agir": {
+    "titre": "Ɗauki mataki",
+    "slogan": "Afirka, Al'umma ɗaya don ci gaba mai ɗorewa",
+    "meta_description": "Manhajoji ashirin da ɗaya na AfricanS, an jera su cikin rukunoni shida.",
+    "voir_tout": "Duba duka"
+  },
+  "categorie": {
+    "applications": "Manhajoji",
+    "voir_aussi": "Duba kuma"
+  },
+  "projets": {
+    "servi_par": "Manhajojin da ke ba da gudummawa",
+    "a_definir": "Manhaja mai zuwa",
+    "p1": "'Yancin zirga-zirga da ZLECAF",
+    "p2": "Cibiyar sa ido kan haɗin kai",
+    "p3": "Kasuwar intanet ta ZLECAF",
+    "p4": "Gudummawar 'yan ƙasashen waje",
+    "p5": "Yaƙi da labaran ƙarya",
+    "p6": "Tunawa da tarihin iyalai",
+    "p7": "Gadon kafin mulkin mallaka da na zamani",
+    "p8": "Cibiyar yawon buɗe ido ta Afirka",
+    "p9": "Ɗabi'u da kyawawan halaye",
+    "p10": "Harsunan gida na Afirka"
+  }
+}

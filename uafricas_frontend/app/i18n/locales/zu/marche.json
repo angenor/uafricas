@@ -57,11 +57,11 @@
     "vendeur_verifie": "Umthengisi oqinisekisiwe",
     "acheteur_verifie": "Umthengi oqinisekisiwe",
     "budget": "Isabelomali: {prix}",
-    "verifie_aide": "ubhalisiwe kuhla lwemibhalo lwe-AfroZMarket"
+    "verifie_aide": "ubhalisiwe kuhla lwemibhalo lwe-AfroZmarket"
   },
   "fil": {
     "publie": "Kushicilelwe {quand}",
-    "bandeau": "{type} ku-AfroZMarket",
+    "bandeau": "{type} ku-AfroZmarket",
     "voir_annonce": "Bona isikhangiso",
     "un_membre": "Ilungu",
     "action": "lishicilele isikhangiso",
@@ -215,7 +215,7 @@
   },
   "favoris": {
     "titre": "Engikuthandayo",
-    "sous_titre": "Izikhangiso ze-AfroZMarket ozilondolozile.",
+    "sous_titre": "Izikhangiso ze-AfroZmarket ozilondolozile.",
     "vide_titre": "Akukho okuthandwayo",
     "vide_texte": "Zulazula emakethe bese wengeza izikhangiso kokuthandwayo.",
     "explorer": "Hlola imakethe",
@@ -233,11 +233,11 @@
     "confirmer_supprimer": "Susa lesi sikhangiso unomphela?"
   },
   "index": {
-    "titre_page": "AfroZMarket: Imakethe yase-Afrika yonke | AfricanS",
+    "titre_page": "AfroZmarket: Imakethe yase-Afrika yonke | AfricanS",
     "meta_description": "Izikhangiso zokuthengisa, zokushintshana nezezipho kulo lonke elase-Afrika: ezolimo, ezobuchwepheshe bekhompyutha, izakhiwo nokunye.",
     "tri_recentes": "Okusha kakhulu",
     "sous_titre": "Thenga, thengisa, shintshana futhi nisizane kulo lonke izwekazi",
-    "aide": "Iyini i-AfroZMarket?",
+    "aide": "Iyini i-AfroZmarket?",
     "rechercher": "Sesha isikhangiso",
     "recherche_placeholder": "Umkhiqizo, insizakalo, igama elingukhiye…",
     "annonces_mot": "isikhangiso | isikhangiso | izikhangiso",

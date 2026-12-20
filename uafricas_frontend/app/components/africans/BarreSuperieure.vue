@@ -8,7 +8,7 @@
        `z-50` et non davantage : les modales montent à `z-100` et doivent
        continuer de la recouvrir. -->
   <header class="sticky top-0 z-50 h-af-barre border-b border-af-bordure bg-af-surface">
-    <div class="mx-auto flex h-full max-w-af-conteneur items-center gap-3 px-4 md:gap-6 md:px-6">
+    <div class="mx-auto flex h-full max-w-af-conteneur items-center gap-3 px-2.5 sm:px-4 md:gap-6 md:px-6">
       <!-- Trois zones, dont DEUX ÉLASTIQUES de part et d'autre. C'est ce qui
            centre réellement la recherche : un simple `mx-auto` la centrerait
            dans l'espace RESTANT, et se décalerait donc dès que le logo et les
@@ -151,32 +151,9 @@
               </button>
             </div>
           </div>
-
-          <!-- Il n'existe AUCUNE page d'aide dans le projet : ce lien mène à la
-               présentation de la plateforme, la seule page qui explique ce
-               qu'on peut y faire. Un vrai centre d'aide reste à écrire. -->
-          <NuxtLink
-            to="/decouvrir"
-            class="grid size-6 place-items-center text-af-chocolat transition hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-af-chocolat"
-            :aria-label="t('coquille.barre.decouvrir')"
-            :title="t('coquille.barre.decouvrir')"
-          >
-            <font-awesome-icon icon="fa-solid fa-circle-question" class="text-xl" />
-          </NuxtLink>
         </template>
 
         <template v-else>
-          <!-- La racine sert le fil d'actualité à TOUT LE MONDE : un visiteur y
-               arrive donc sans savoir ce qu'est AfricanS. Ce lien est sa seule
-               sortie vers la page qui le lui dit. -->
-          <NuxtLink
-            to="/decouvrir"
-            class="flex shrink-0 items-center gap-2 text-base font-bold text-af-encre transition hover:text-af-chocolat"
-          >
-            <font-awesome-icon icon="fa-solid fa-earth-africa" />
-            <span class="hidden sm:inline">{{ t('coquille.barre.decouvrir') }}</span>
-          </NuxtLink>
-
           <NuxtLink
             to="/login"
             class="shrink-0 whitespace-nowrap rounded-lg bg-af-degrade px-4 py-2 text-sm font-bold text-white transition hover:opacity-90 md:px-6 md:py-2.5 md:text-base"
@@ -231,7 +208,7 @@ const surRaccourciRecherche = (e: KeyboardEvent) => {
 // compte, lui, les donne toutes. Une seule source les décrit.
 const liensCompte = computed(() => [
   ...NAV_COMPTE.filter(e => e.dansLeMenu),
-  ...(userStore.isAdmin
+  ...(userStore.accesAdmin
     ? [{ libelle: 'Administration', cle: 'coquille.barre.administration', vers: '/admin', icone: 'fa-solid fa-shield-halved' }]
     : []),
 ])

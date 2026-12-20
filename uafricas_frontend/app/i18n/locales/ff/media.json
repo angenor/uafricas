@@ -103,22 +103,22 @@
     "territoires": "alaa leydi | leydi {n} | leyɗe {n}"
   },
   "nav": {
-    "tele": "Telee",
-    "radio": "Rajo",
+    "tele": "Africans Télé",
+    "radio": "Africans Radio",
     "international": "Hakkunde leyɗe",
     "thematiques": "Haalaaji",
     "territoires": "Leyɗe",
     "regles_contenu": "Doosɗe ko nder",
-    "radios": "Rajooji",
+    "radios": "Africans Radio",
     "medias": "Medyaaji",
-    "television": "Telee",
+    "television": "Africans Télé",
     "mon_compte": "Konte am"
   },
   "page_tele": {
-    "meta_titre": "Telee Afirik | AfricanS",
+    "meta_titre": "Africans Télé : Telee Afirik | AfricanS",
     "meta_description": "Ndaaree telee Afirik : porogaram ɓurɗo teeŋtude e yaajeende kaɓirgol fof, caggal ɗuum feccere e kala kanaal telee e ko woni nder mum.",
     "proposer_contenu": "Hollu ko nder",
-    "titre": "Telee Afirik amen",
+    "titre": "Africans Télé",
     "sous_titre": "Gorol gootol e kala kanaal telee : porogaramuuji mum ina njillee e yaajeende, no deftere.",
     "c_est_quoi": "Ko woni Africans Télé ?"
   },
@@ -154,22 +154,7 @@
     "vide_conseil": "Eto leydi goɗndi."
   },
   "page_medias": {
-    "meta_titre": "Africamood : Rajooji & Telee Afirik | AfricanS",
-    "sous_titre": "Njillee e rajooji e telee Afirik amen",
-    "slogan": "Antene ɗiɗi, kontinan gooto",
-    "explorer": "Njillu",
-    "cartes": {
-      "tele": {
-        "titre": "Telee Afirik",
-        "description": "Ndaaree kanaaluuji telee Afirik jonta. Kabaruuji, weltaare e pinal e nder ɓadaare.",
-        "badge": "Telee"
-      },
-      "radio": {
-        "titre": "Rajooji Afirik",
-        "description": "Heɗitee rajooji Afirik ɓurɗi moƴƴude e enternet. Gimi, kabaaru e porogaramuuji keewɗi waktuuji 24 e 24.",
-        "badge": "Rajo"
-      }
-    }
+    "explorer": "Njillu"
   },
   "lecteur": {
     "reprendre_lecture": "Fuɗɗito ndaargol",
@@ -272,7 +257,7 @@
   "stations": "alaa rajo | rajo {n} | rajooji {n}",
   "autres_medias": {
     "titre": "E nder Africamood kadi",
-    "tele": "Telee Afirik"
+    "tele": "Africans Télé"
   },
   "page_radios": {
     "meta_titre": "Africans Radio : Rajooji Afirik | AfricanS",
@@ -610,7 +595,7 @@
     "sous_titre": "Jokkee ndaargol kanaaluuji telee, rajooji e porogaramuuji ɗi kolliɗon.",
     "meta_titre": "Medyaaji ɗi kolliɗon | UAfricas",
     "vide": "On kolliraani hay medyaa gooto tawo.",
-    "vide_conseil": "Butoŋ « Hollu ko nder » ina woni e hello Rajo e Telee.",
+    "vide_conseil": "Butoŋ « Hollu ko nder » ina woni e hello Africans Radio e Africans Télé.",
     "proposee_le": "hollaama ñalnde {date}",
     "motif_refus": "Sabaabu salaare :",
     "publiee": "Bayyinaama e lowre.",

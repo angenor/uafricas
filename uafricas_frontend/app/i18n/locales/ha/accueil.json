@@ -1,22 +1,5 @@
 {
   "applis": {
-    "items": {
-      "codimoi": "Musayar al'adu",
-      "afrolang": "Harsunan Afirka",
-      "africalive": "Taruka kai tsaye",
-      "africa_culture": "Al'adun Afirka",
-      "afromarket": "Kasuwar Afirka",
-      "afripulse": "Damammaki",
-      "sabbafrica": "Musayar hutun aiki",
-      "librafrica": "Ɗakin karatu na intanet",
-      "mindshiftlab": "Horo da ilimi",
-      "novagouv": "Shugabanci",
-      "africamood": "Kafofin yaɗa labarai na Afirka",
-      "africantives": "Ƙirƙire-ƙirƙiren Afirka",
-      "africonnect": "Nemo ʼyan uwanku",
-      "rootstree": "Bishiyar zuri'a",
-      "diapertise": "Hanyar sadarwar ƙwararru"
-    },
     "surtitre": "Tsarin manhajoji na zamani",
     "titre": "Manhajojinmu",
     "intro": "Ku binciki tsarin manhajojinmu domin haɗa, bunƙasa da ɗaukaka Afirka."
@@ -175,5 +158,9 @@
     "tous_territoires": "Dukkan yankuna",
     "membres": "Membobin da za ku gano",
     "expertise_validee": "An amince da ƙwarewa"
+  },
+  "a_propos": {
+    "titre": "Game da AfricanS",
+    "partenaires_vide": "Ƙungiyarku tana goyon bayan Afirka da 'yan Afirka mazauna waje? Ku gabatar da haɗin gwiwa: tawagar za ta ba ku amsa."
   }
 }
