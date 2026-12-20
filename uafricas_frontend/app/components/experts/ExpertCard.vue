@@ -73,7 +73,7 @@ const lien = computed(() => {
       </span>
 
       <div class="absolute inset-x-0 bottom-0 p-4 bg-black/50">
-        <h3 class="text-[17px]/[1.4] font-bold text-white">{{ nomComplet }}</h3>
+        <h3 class="text-[17px]/[1.4] font-bold text-white">{{ nomComplet }} <AfricansPointIdentification :membre="expert.id" /></h3>
         <p class="mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px]/[1.4] text-white/85">
           <span v-if="lieu" class="flex items-center gap-1.5">
             <font-awesome-icon icon="fa-solid fa-location-dot" />

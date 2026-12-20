@@ -175,7 +175,7 @@ const pageSuivante = (): void => {
             </NuxtLink>
 
             <NuxtLink :to="`/profil/${u.id}`" class="flex-1 min-w-0">
-              <p class="font-semibold text-af-encre text-sm truncate">{{ u.prenom }} {{ u.nom }}</p>
+              <p class="flex items-center gap-1.5 text-sm font-semibold text-af-encre"><span class="truncate">{{ u.prenom }} {{ u.nom }}</span> <AfricansPointIdentification :membre="u.id" /></p>
               <p v-if="u.fonction" class="text-xs text-af-atone truncate">{{ u.fonction }}</p>
             </NuxtLink>
 
@@ -255,7 +255,7 @@ const pageSuivante = (): void => {
           </NuxtLink>
 
           <NuxtLink :to="`/profil/${m.id}`" class="flex-1 min-w-0">
-            <p class="font-semibold text-af-encre text-sm truncate">{{ m.prenom }} {{ m.nom }}</p>
+            <p class="flex items-center gap-1.5 text-sm font-semibold text-af-encre"><span class="truncate">{{ m.prenom }} {{ m.nom }}</span> <AfricansPointIdentification :membre="m.id" /></p>
             <p v-if="m.fonction" class="text-xs text-af-atone truncate">{{ m.fonction }}</p>
             <p v-else-if="localisation(m)" class="text-xs text-af-atone truncate">
               <font-awesome-icon icon="fa-solid fa-location-dot" class="me-1" />{{ localisation(m) }}

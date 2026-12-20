@@ -3,6 +3,7 @@ use sqlx::PgPool;
 use uuid::Uuid;
 
 use crate::errors::ApiErreur;
+use crate::handlers::gouvernance::valider_bonne_pratique;
 use crate::middleware::admin::AdminUtilisateur;
 use crate::models::admin::gouvernance::*;
 use crate::models::pagination::{PaginatedResponse, PaginationParams};
@@ -569,14 +570,14 @@ fn construire_arborescence_factcheck(rows: &[AdminFactcheckCommentaireRow]) -> V
 }
 
 // ════════════════════════════════════════════════════════════════
-// Bad Habits (Mauvaises pratiques)
+// Goodhabits (bonnes pratiques, table governance.bad_habit)
 // ════════════════════════════════════════════════════════════════
 
-/// GET /api/admin/bad-habits
-pub async fn lister_bad_habits(
+/// GET /api/admin/goodhabits
+pub async fn lister_bonnes_pratiques(
     admin: AdminUtilisateur,
     pool: web::Data<PgPool>,
-    params: web::Query<AdminBadHabitQueryParams>,
+    params: web::Query<AdminBonnePratiqueQueryParams>,
 ) -> Result<HttpResponse, ApiErreur> {
     verifier_permission!(admin, "gouvernance", "voir");
 
@@ -587,7 +588,11 @@ pub async fn lister_bad_habits(
         tri_dir: params.tri_dir.clone(),
     };
 
-    let mut conditions = vec!["b.deleted_at IS NULL".to_string()];
+    // Les anciens signalements (type « mauvaise ») restent en base, hors de portée.
+    let mut conditions = vec![
+        "b.deleted_at IS NULL".to_string(),
+        "b.type_pratique = 'bonne'".to_string(),
+    ];
     let mut bind_values: Vec<String> = Vec::new();
     let mut bind_uuids: Vec<Uuid> = Vec::new();
     let mut bind_index: u32 = 1;
@@ -613,10 +618,10 @@ pub async fn lister_bad_habits(
         }
     }
 
-    if let Some(ref gravite) = params.gravite {
-        let g = gravite.trim();
+    if let Some(ref impact) = params.impact {
+        let g = impact.trim();
         if !g.is_empty() {
-            conditions.push(format!("b.gravite::text = ${}", bind_index));
+            conditions.push(format!("b.impact = ${}", bind_index));
             bind_values.push(g.to_string());
             bind_index += 1;
         }
@@ -639,7 +644,7 @@ pub async fn lister_bad_habits(
     let _ = bind_index;
 
     let where_clause = conditions.join(" AND ");
-    let colonne = pagination.colonne_tri(BAD_HABIT_TRI_COLONNES, "created_at");
+    let colonne = pagination.colonne_tri(BONNE_PRATIQUE_TRI_COLONNES, "created_at");
     let direction = pagination.direction_tri();
     let page = pagination.page();
     let par_page = pagination.par_page();
@@ -647,7 +652,7 @@ pub async fn lister_bad_habits(
 
     let count_sql = format!(
         "SELECT COUNT(*) FROM governance.bad_habit b {} WHERE {}",
-        BAD_HABIT_JOINS, where_clause
+        BONNE_PRATIQUE_JOINS, where_clause
     );
     let mut count_q = sqlx::query_scalar::<_, i64>(&count_sql);
     for v in &bind_values { count_q = count_q.bind(v); }
@@ -656,10 +661,10 @@ pub async fn lister_bad_habits(
 
     let select_sql = format!(
         "SELECT {} FROM governance.bad_habit b {} WHERE {} ORDER BY b.{} {} LIMIT {} OFFSET {}",
-        ADMIN_BAD_HABIT_LISTE_COLONNES, BAD_HABIT_JOINS, where_clause,
+        ADMIN_BONNE_PRATIQUE_LISTE_COLONNES, BONNE_PRATIQUE_JOINS, where_clause,
         colonne, direction, par_page, offset
     );
-    let mut select_q = sqlx::query_as::<_, AdminBadHabitListeResponse>(&select_sql);
+    let mut select_q = sqlx::query_as::<_, AdminBonnePratiqueListeResponse>(&select_sql);
     for v in &bind_values { select_q = select_q.bind(v); }
     for v in &bind_uuids { select_q = select_q.bind(v); }
     let items = select_q.fetch_all(pool.get_ref()).await?;
@@ -671,8 +676,8 @@ pub async fn lister_bad_habits(
     }))
 }
 
-/// GET /api/admin/bad-habits/:id
-pub async fn obtenir_bad_habit(
+/// GET /api/admin/goodhabits/:id
+pub async fn obtenir_bonne_pratique(
     admin: AdminUtilisateur,
     pool: web::Data<PgPool>,
     path: web::Path<Uuid>,
@@ -681,14 +686,14 @@ pub async fn obtenir_bad_habit(
     let id = path.into_inner();
 
     let sql = format!(
-        "SELECT {} FROM governance.bad_habit b {} WHERE b.id = $1 AND b.deleted_at IS NULL",
-        ADMIN_BAD_HABIT_DETAIL_COLONNES, BAD_HABIT_JOINS
+        "SELECT {} FROM governance.bad_habit b {} WHERE b.id = $1 AND b.deleted_at IS NULL AND b.type_pratique = 'bonne'",
+        ADMIN_BONNE_PRATIQUE_DETAIL_COLONNES, BONNE_PRATIQUE_JOINS
     );
-    let row = sqlx::query_as::<_, AdminBadHabitDetailResponse>(&sql)
+    let row = sqlx::query_as::<_, AdminBonnePratiqueDetailResponse>(&sql)
         .bind(id)
         .fetch_optional(pool.get_ref())
         .await?
-        .ok_or_else(|| ApiErreur::NonTrouve("Mauvaise pratique non trouvee".into()))?;
+        .ok_or_else(|| ApiErreur::NonTrouve("Bonne pratique non trouvée".into()))?;
 
     Ok(HttpResponse::Ok().json(ApiResponse {
         success: true,
@@ -697,12 +702,12 @@ pub async fn obtenir_bad_habit(
     }))
 }
 
-/// POST /api/admin/bad-habits
-pub async fn creer_bad_habit(
+/// POST /api/admin/goodhabits
+pub async fn creer_bonne_pratique(
     admin: AdminUtilisateur,
     req: HttpRequest,
     pool: web::Data<PgPool>,
-    body: web::Json<CreerBadHabitRequest>,
+    body: web::Json<CreerBonnePratiqueRequest>,
 ) -> Result<HttpResponse, ApiErreur> {
     verifier_permission!(admin, "gouvernance", "modifier");
 
@@ -715,38 +720,21 @@ pub async fn creer_bad_habit(
         return Err(ApiErreur::Validation("La description est requise".into()));
     }
 
-    let categories_valides = [
-        "corruption", "service_public_defaillant", "infrastructure_degradee",
-        "acces_services_limite", "insalubrite", "probleme_securite", "autre",
-    ];
-    if !categories_valides.contains(&body.categorie_probleme.as_str()) {
-        return Err(ApiErreur::Validation(format!(
-            "Categorie invalide. Valeurs acceptees: {}", categories_valides.join(", ")
-        )));
-    }
-
-    if let Some(ref gravite) = body.gravite {
-        let gravites_valides = ["faible", "elevee", "critique"];
-        if !gravites_valides.contains(&gravite.as_str()) {
-            return Err(ApiErreur::Validation(format!(
-                "Gravite invalide. Valeurs acceptees: {}", gravites_valides.join(", ")
-            )));
-        }
-    }
+    valider_bonne_pratique(Some(body.categorie_probleme.as_str()), body.impact.as_deref())?;
 
     let etat = body.etat.as_deref().unwrap_or("en_attente");
-    let gravite = body.gravite.as_deref().unwrap_or("faible");
+    let impact = body.impact.as_deref().unwrap_or("fort");
     let id = Uuid::new_v4();
     let slug = generer_slug(titre);
 
     sqlx::query(
         "INSERT INTO governance.bad_habit
-         (id, titre, slug, description_generale, details_problematique,
-          categorie_probleme, categorie_probleme_detail, gravite,
+         (id, type_pratique, titre, slug, description_generale, details_problematique,
+          categorie_probleme, categorie_probleme_detail, impact,
           preuves_temoignages, solutions_proposees,
           publication_anonyme, geolocalisation_autorisee, longitude, latitude,
           pays_id, region, ville_quartier_zone, etat, cree_par)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8::governance.niveau_gravite, $9, $10,
+         VALUES ($1, 'bonne', $2, $3, $4, $5, $6, $7, $8, $9, $10,
                  $11, $12, $13, $14, $15, $16, $17, $18, $19)"
     )
     .bind(id)
@@ -756,7 +744,7 @@ pub async fn creer_bad_habit(
     .bind(body.details_problematique.trim())
     .bind(&body.categorie_probleme)
     .bind(body.categorie_probleme_detail.as_deref().map(|s| s.trim()))
-    .bind(gravite)
+    .bind(impact)
     .bind(body.preuves_temoignages.as_deref().map(|s| s.trim()))
     .bind(body.solutions_proposees.as_deref().map(|s| s.trim()))
     .bind(body.publication_anonyme.unwrap_or(false))
@@ -771,7 +759,7 @@ pub async fn creer_bad_habit(
     .execute(pool.get_ref())
     .await?;
 
-    log::info!("Admin {} a cree la mauvaise pratique {} ({})", admin.id, titre, id);
+    log::info!("Admin {} a cree la bonne pratique {} ({})", admin.id, titre, id);
 
     let ip = audit::extraire_ip(&req);
     let ua = audit::extraire_user_agent(&req);
@@ -780,7 +768,7 @@ pub async fn creer_bad_habit(
         Some(admin.id),
         "CREATE",
         "governance",
-        "mauvaise_pratique",
+        "bonne_pratique",
         Some(id),
         None,
         None,
@@ -795,47 +783,28 @@ pub async fn creer_bad_habit(
     }))
 }
 
-/// PUT /api/admin/bad-habits/:id
-pub async fn modifier_bad_habit(
+/// PUT /api/admin/goodhabits/:id
+pub async fn modifier_bonne_pratique(
     admin: AdminUtilisateur,
     req: HttpRequest,
     pool: web::Data<PgPool>,
     path: web::Path<Uuid>,
-    body: web::Json<ModifierBadHabitRequest>,
+    body: web::Json<ModifierBonnePratiqueRequest>,
 ) -> Result<HttpResponse, ApiErreur> {
     verifier_permission!(admin, "gouvernance", "modifier");
     let id = path.into_inner();
 
     let existe: bool = sqlx::query_scalar(
-        "SELECT EXISTS(SELECT 1 FROM governance.bad_habit WHERE id = $1 AND deleted_at IS NULL)"
+        "SELECT EXISTS(SELECT 1 FROM governance.bad_habit WHERE id = $1 AND deleted_at IS NULL AND type_pratique = 'bonne')"
     )
     .bind(id)
     .fetch_one(pool.get_ref())
     .await?;
     if !existe {
-        return Err(ApiErreur::NonTrouve("Mauvaise pratique non trouvee".into()));
+        return Err(ApiErreur::NonTrouve("Bonne pratique non trouvée".into()));
     }
 
-    if let Some(ref categorie) = body.categorie_probleme {
-        let categories_valides = [
-            "corruption", "service_public_defaillant", "infrastructure_degradee",
-            "acces_services_limite", "insalubrite", "probleme_securite", "autre",
-        ];
-        if !categories_valides.contains(&categorie.as_str()) {
-            return Err(ApiErreur::Validation(format!(
-                "Categorie invalide. Valeurs acceptees: {}", categories_valides.join(", ")
-            )));
-        }
-    }
-
-    if let Some(ref gravite) = body.gravite {
-        let gravites_valides = ["faible", "elevee", "critique"];
-        if !gravites_valides.contains(&gravite.as_str()) {
-            return Err(ApiErreur::Validation(format!(
-                "Gravite invalide. Valeurs acceptees: {}", gravites_valides.join(", ")
-            )));
-        }
-    }
+    valider_bonne_pratique(body.categorie_probleme.as_deref(), body.impact.as_deref())?;
 
     let mut sets = Vec::new();
     let mut bind_strings: Vec<String> = Vec::new();
@@ -860,13 +829,8 @@ pub async fn modifier_bad_habit(
     ajouter_champ!(body.solutions_proposees, "solutions_proposees");
     ajouter_champ!(body.region, "region");
     ajouter_champ!(body.ville_quartier_zone, "ville_quartier_zone");
+    ajouter_champ!(body.impact, "impact");
     ajouter_champ!(body.etat, "etat");
-
-    if let Some(ref gravite) = body.gravite {
-        sets.push(format!("gravite = ${}::governance.niveau_gravite", bind_index));
-        bind_strings.push(gravite.clone());
-        bind_index += 1;
-    }
 
     if let Some(publication_anonyme) = body.publication_anonyme {
         sets.push(format!("publication_anonyme = {}", publication_anonyme));
@@ -926,7 +890,7 @@ pub async fn modifier_bad_habit(
         }
     }
 
-    log::info!("Admin {} a modifie la mauvaise pratique {}", admin.id, id);
+    log::info!("Admin {} a modifie la bonne pratique {}", admin.id, id);
 
     let ip = audit::extraire_ip(&req);
     let ua = audit::extraire_user_agent(&req);
@@ -935,7 +899,7 @@ pub async fn modifier_bad_habit(
         Some(admin.id),
         "UPDATE",
         "governance",
-        "mauvaise_pratique",
+        "bonne_pratique",
         Some(id),
         None,
         None,
@@ -950,8 +914,8 @@ pub async fn modifier_bad_habit(
     }))
 }
 
-/// DELETE /api/admin/bad-habits/:id
-pub async fn supprimer_bad_habit(
+/// DELETE /api/admin/goodhabits/:id
+pub async fn supprimer_bonne_pratique(
     admin: AdminUtilisateur,
     req: HttpRequest,
     pool: web::Data<PgPool>,
@@ -969,10 +933,10 @@ pub async fn supprimer_bad_habit(
     .await?;
 
     if result.rows_affected() == 0 {
-        return Err(ApiErreur::NonTrouve("Mauvaise pratique non trouvee".into()));
+        return Err(ApiErreur::NonTrouve("Bonne pratique non trouvée".into()));
     }
 
-    log::info!("Admin {} a supprime la mauvaise pratique {}", admin.id, id);
+    log::info!("Admin {} a supprime la bonne pratique {}", admin.id, id);
 
     let ip = audit::extraire_ip(&req);
     let ua = audit::extraire_user_agent(&req);
@@ -981,7 +945,7 @@ pub async fn supprimer_bad_habit(
         Some(admin.id),
         "DELETE",
         "governance",
-        "mauvaise_pratique",
+        "bonne_pratique",
         Some(id),
         None,
         None,
@@ -996,13 +960,13 @@ pub async fn supprimer_bad_habit(
     }))
 }
 
-/// POST /api/admin/bad-habits/:id/medias
-pub async fn ajouter_media_bad_habit(
+/// POST /api/admin/goodhabits/:id/medias
+pub async fn ajouter_media_bonne_pratique(
     admin: AdminUtilisateur,
     req: HttpRequest,
     pool: web::Data<PgPool>,
     path: web::Path<Uuid>,
-    body: web::Json<AjouterMediaBadHabitRequest>,
+    body: web::Json<AjouterMediaBonnePratiqueRequest>,
 ) -> Result<HttpResponse, ApiErreur> {
     verifier_permission!(admin, "gouvernance", "modifier");
     let bad_habit_id = path.into_inner();
@@ -1020,7 +984,7 @@ pub async fn ajouter_media_bad_habit(
     .execute(pool.get_ref())
     .await?;
 
-    log::info!("Admin {} a ajoute un media a la mauvaise pratique {}", admin.id, bad_habit_id);
+    log::info!("Admin {} a ajoute un media a la bonne pratique {}", admin.id, bad_habit_id);
 
     let ip = audit::extraire_ip(&req);
     let ua = audit::extraire_user_agent(&req);
@@ -1029,7 +993,7 @@ pub async fn ajouter_media_bad_habit(
         Some(admin.id),
         "CREATE",
         "governance",
-        "mauvaise_pratique_media",
+        "bonne_pratique_media",
         Some(media_id),
         None,
         None,
@@ -1044,8 +1008,8 @@ pub async fn ajouter_media_bad_habit(
     }))
 }
 
-/// DELETE /api/admin/bad-habits/:id/medias/:media_id
-pub async fn retirer_media_bad_habit(
+/// DELETE /api/admin/goodhabits/:id/medias/:media_id
+pub async fn retirer_media_bonne_pratique(
     admin: AdminUtilisateur,
     req: HttpRequest,
     pool: web::Data<PgPool>,
@@ -1066,7 +1030,7 @@ pub async fn retirer_media_bad_habit(
         return Err(ApiErreur::NonTrouve("Media non trouve".into()));
     }
 
-    log::info!("Admin {} a retire le media {} de la mauvaise pratique {}", admin.id, media_id, bad_habit_id);
+    log::info!("Admin {} a retire le media {} de la bonne pratique {}", admin.id, media_id, bad_habit_id);
 
     let ip = audit::extraire_ip(&req);
     let ua = audit::extraire_user_agent(&req);
@@ -1075,7 +1039,7 @@ pub async fn retirer_media_bad_habit(
         Some(admin.id),
         "DELETE",
         "governance",
-        "mauvaise_pratique_media",
+        "bonne_pratique_media",
         Some(media_id),
         None,
         None,
@@ -1090,8 +1054,8 @@ pub async fn retirer_media_bad_habit(
     }))
 }
 
-/// GET /api/admin/bad-habits/:id/medias (helper interne, utilise dans obtenir_bad_habit si besoin)
-pub async fn lister_medias_bad_habit(
+/// GET /api/admin/goodhabits/:id/medias (helper interne, utilise dans obtenir_bonne_pratique si besoin)
+pub async fn lister_medias_bonne_pratique(
     admin: AdminUtilisateur,
     pool: web::Data<PgPool>,
     path: web::Path<Uuid>,
@@ -1099,7 +1063,7 @@ pub async fn lister_medias_bad_habit(
     verifier_permission!(admin, "gouvernance", "voir");
     let bad_habit_id = path.into_inner();
 
-    let medias = sqlx::query_as::<_, AdminBadHabitMedia>(
+    let medias = sqlx::query_as::<_, AdminBonnePratiqueMedia>(
         "SELECT id, media_url, type_mime, ordre, created_at
          FROM governance.bad_habit_media
          WHERE bad_habit_id = $1

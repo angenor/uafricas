@@ -27,9 +27,10 @@
         <div class="min-w-0 flex-1">
           <NuxtLink
             :to="`/profil/${ligne.utilisateur_id}`"
-            class="block truncate text-[15px]/[1.4] font-bold text-af-encre hover:text-af-chocolat"
+            class="flex min-w-0 items-center gap-1.5 text-[15px]/[1.4] font-bold text-af-encre hover:text-af-chocolat"
           >
-            {{ ligne.prenom }} {{ ligne.nom }}
+            <span class="truncate">{{ ligne.prenom }} {{ ligne.nom }}</span>
+            <AfricansPointIdentification :membre="ligne.utilisateur_id" />
             <span v-if="ligne.utilisateur_id === moiId" class="font-normal text-af-chocolat">{{ $t('jeu.tableau_classement.vous') }}</span>
           </NuxtLink>
           <p class="truncate text-[13px]/[1.4] text-af-atone">

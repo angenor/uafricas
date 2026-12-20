@@ -243,7 +243,7 @@ onMounted(() => charger())
               <AfricansAvatar :nom="nomComplet(membre)" :src="photoComplete(membre.photoUrl)" :taille="80" />
               <div>
                 <h3 class="text-[17px]/[1.4] font-bold text-af-encre transition hover:text-af-chocolat">
-                  {{ nomComplet(membre) }}
+                  {{ nomComplet(membre) }} <AfricansPointIdentification :membre="membre.id" />
                 </h3>
                 <p v-if="membre.fonction" class="mt-0.5 text-[14px]/[1.4] text-af-corps">
                   {{ membre.fonction }}

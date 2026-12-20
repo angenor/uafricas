@@ -15,7 +15,7 @@ use crate::models::afrolang::{
 use crate::models::notification;
 use crate::models::pagination::{PaginatedResponse, PaginationParams};
 use crate::services::audit;
-use crate::verifier_permission;
+use crate::{verifier_permission, verifier_une_permission};
 use crate::ApiResponse;
 
 /// GET /api/admin/sessions : historique paginé + filtres
@@ -285,7 +285,7 @@ async fn admin_ou_moderateur(
     pool: &PgPool,
     salle_id: Uuid,
 ) -> Result<(), ApiErreur> {
-    if admin.a_permission("afrolang", "moderer") || admin.a_permission("afrolang", "modifier") {
+    if admin.a_une_permission(&[("afrolang_publication", "moderer"), ("afrolang", "modifier")]) {
         return Ok(());
     }
     let mod_actif: bool = sqlx::query_scalar(
@@ -312,7 +312,7 @@ pub async fn lister_liens_en_attente(
     admin: AdminUtilisateur,
     pool: web::Data<PgPool>,
 ) -> Result<HttpResponse, ApiErreur> {
-    verifier_permission!(admin, "afrolang", "voir");
+    verifier_une_permission!(admin, [("afrolang_publication", "moderer"), ("afrolang", "modifier")]);
 
     let sql = format!(
         "SELECT {},

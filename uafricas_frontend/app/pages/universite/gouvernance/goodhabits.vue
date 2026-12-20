@@ -1,22 +1,13 @@
 <script setup lang="ts">
 import type { ContributionCitoyenne } from '~/types/gouvernance'
-import type { TypePratique } from '~/composables/useGouvernance'
 import { useUserStore } from '~/stores/user'
 
 /**
- * BadGoodhabits : porté sur le gabarit de la refonte.
+ * Goodhabits : les bonnes pratiques, seules. Le volet « Badhabits » a été retiré
+ * (migration 72) : la plateforme ne publie plus de dénonciation.
  *
- * Les deux familles cohabitent toujours sur une seule page, séparées par les
- * trois onglets (Toutes / Badhabits / Goodhabits) ; la gravité et l'impact
- * restent filtrables, chacun n'apparaissant que pour la famille qu'il
- * concerne. Ce qui change : les six fonctions de classes de couleur
- * (`getBandeClass`, `getIconeWrapperClass`, `getGraviteClass`,
- * `getImpactClass`…) tombent : quatre nuances de rouge et quatre de vert pour
- * dire un niveau que le libellé disait déjà. Le niveau reste écrit, en toutes
- * lettres, et l'icône distingue les deux familles.
- *
- * Le pied de carte perd « N vues » : `useGouvernance` écrit `vues: 0` en dur,
- * chaque contribution affichait donc « 0 vues » depuis toujours.
+ * Le pied de carte n'affiche pas les vues : `useGouvernance` écrit `vues: 0` en
+ * dur, chaque contribution aurait donc « 0 vues ».
  */
 definePageMeta({ layout: false })
 
@@ -27,11 +18,11 @@ const nomTerritoire = useNomTerritoire()
 const { localeIntl: localeTerritoires } = useFormatLocale()
 
 useHead({
-  title: () => t('universite.gouvernance.badhabits.meta_titre'),
+  title: () => t('universite.gouvernance.goodhabits.meta_titre'),
   meta: [
     {
       name: 'description',
-      content: () => t('universite.gouvernance.badhabits.meta_description'),
+      content: () => t('universite.gouvernance.goodhabits.meta_description'),
     }],
 })
 
@@ -40,20 +31,15 @@ const { pubCible, cibler } = usePartagePublication()
 const { redirigerVersConnexion } = useAuth()
 const userStore = useUserStore()
 
-type VueActive = 'toutes' | 'mauvaise' | 'bonne'
-
 // ─── État ─────────────────────────────────────────────────────────────────
 
 const contributions = ref<ContributionCitoyenne[]>([])
 const chargement = ref(false)
 const erreurChargement = ref<string | null>(null)
-const vueActive = ref<VueActive>('toutes')
 const recherche = ref('')
 const paysSelectionne = ref('')
-const graviteSelectionnee = ref('')
 const impactSelectionne = ref('')
 const modalOuvert = ref(false)
-const typePratiqueInitial = ref<TypePratique>('mauvaise')
 const decouverteOuverte = ref(false)
 
 // Partage vers le mur /publications
@@ -76,40 +62,16 @@ const estPdf = (url: string) => /\.pdf(\?|#|$)/i.test(url)
 const imagesPreuves = (c: ContributionCitoyenne) => (c.images ?? []).filter(u => !estPdf(u))
 const pdfsPreuves = (c: ContributionCitoyenne) => (c.images ?? []).filter(estPdf)
 
-// ─── Familles et onglets ──────────────────────────────────────────────────
-
-const contributionsMauvaises = computed(() => contributions.value.filter(c => c.typePratique !== 'bonne'))
-const contributionsBonnes = computed(() => contributions.value.filter(c => c.typePratique === 'bonne'))
-
-const onglets = computed(() => [
-  { valeur: 'toutes' as VueActive, libelle: t('commun.general.toutes'), icone: 'fa-solid fa-layer-group', compte: contributions.value.length },
-  { valeur: 'mauvaise' as VueActive, libelle: 'Badhabits', icone: 'fa-solid fa-triangle-exclamation', compte: contributionsMauvaises.value.length },
-  { valeur: 'bonne' as VueActive, libelle: 'Goodhabits', icone: 'fa-solid fa-thumbs-up', compte: contributionsBonnes.value.length }])
+// ─── Niveaux d'impact ─────────────────────────────────────────────────────
 
 // `libelle` porte la CLÉ de traduction, traduite à l'affichage.
-const NIVEAUX_GRAVITE = [
-  { valeur: 'critique', libelle: 'universite.gouvernance.niveaux.gravite.critique' },
-  { valeur: 'grave', libelle: 'universite.gouvernance.niveaux.gravite.grave' },
-  { valeur: 'moyenne', libelle: 'universite.gouvernance.niveaux.gravite.moyenne' },
-  { valeur: 'faible', libelle: 'universite.gouvernance.niveaux.gravite.faible' }]
-
 const NIVEAUX_IMPACT = [
   { valeur: 'exemplaire', libelle: 'universite.gouvernance.niveaux.impact.exemplaire' },
   { valeur: 'fort', libelle: 'universite.gouvernance.niveaux.impact.fort' },
-  { valeur: 'moyen', libelle: 'universite.gouvernance.niveaux.impact.moyen' },
   { valeur: 'faible', libelle: 'universite.gouvernance.niveaux.impact.faible' }]
 
-/** Libellé traduit d'un niveau connu ; valeur brute sinon. */
-const libelleNiveau = (niveaux: { valeur: string, libelle: string }[], valeur: string) => {
-  const n = niveaux.find(x => x.valeur === valeur)
-  return n ? t(n.libelle) : valeur
-}
-
-const compterParGravite = (gravite: string) =>
-  contributionsMauvaises.value.filter(c => c.problematique?.gravite === gravite).length
-
 const compterParImpact = (impact: string) =>
-  contributionsBonnes.value.filter(c => c.bonnePratique?.impact === impact).length
+  contributions.value.filter(c => c.bonnePratique?.impact === impact).length
 
 // ─── Filtres ──────────────────────────────────────────────────────────────
 
@@ -117,9 +79,6 @@ const paysDisponibles = computed(() =>
   Array.from(new Set(contributions.value.map(c => c.localisation.pays))).sort((a, b) => nomTerritoire(a).localeCompare(nomTerritoire(b), localeTerritoires.value)))
 
 const contributionsFiltrees = computed(() => contributions.value.filter((c) => {
-  if (vueActive.value === 'mauvaise' && c.typePratique === 'bonne') return false
-  if (vueActive.value === 'bonne' && c.typePratique !== 'bonne') return false
-
   if (recherche.value) {
     const search = recherche.value.toLowerCase()
     if (!c.titre.toLowerCase().includes(search) && !c.description.toLowerCase().includes(search)) {
@@ -127,48 +86,33 @@ const contributionsFiltrees = computed(() => contributions.value.filter((c) => {
     }
   }
   if (paysSelectionne.value && c.localisation.pays !== paysSelectionne.value) return false
-  if (vueActive.value !== 'bonne' && graviteSelectionnee.value && c.problematique?.gravite !== graviteSelectionnee.value) return false
-  if (vueActive.value !== 'mauvaise' && impactSelectionne.value && c.bonnePratique?.impact !== impactSelectionne.value) return false
+  if (impactSelectionne.value && c.bonnePratique?.impact !== impactSelectionne.value) return false
   return true
 }))
 
 const filtreActif = computed(() =>
-  Boolean(recherche.value || paysSelectionne.value || graviteSelectionnee.value || impactSelectionne.value))
+  Boolean(recherche.value || paysSelectionne.value || impactSelectionne.value))
 
 const reinitialiser = () => {
   recherche.value = ''
   paysSelectionne.value = ''
-  graviteSelectionnee.value = ''
   impactSelectionne.value = ''
 }
 
 // ─── Affichage d'une contribution ─────────────────────────────────────────
 
-const estBonne = (c: ContributionCitoyenne) => c.typePratique === 'bonne'
-
-/** Icône de tête : la famille, pas le niveau. */
-const iconeContribution = (c: ContributionCitoyenne) =>
-  estBonne(c) ? 'fa-solid fa-thumbs-up' : 'fa-solid fa-triangle-exclamation'
-
 const niveauAffiche = (c: ContributionCitoyenne) => {
-  if (estBonne(c)) {
-    const impact = c.bonnePratique?.impact
-    return impact ? t('universite.gouvernance.badhabits.impact_niveau', { niveau: libelleNiveau(NIVEAUX_IMPACT, impact) }) : null
-  }
-  const gravite = c.problematique?.gravite
-  return gravite ? libelleNiveau(NIVEAUX_GRAVITE, gravite) : null
+  const niveau = NIVEAUX_IMPACT.find(n => n.valeur === c.bonnePratique?.impact)
+  return niveau ? t('universite.gouvernance.goodhabits.impact_niveau', { niveau: t(niveau.libelle) }) : null
 }
 
 const categorieAffichee = (c: ContributionCitoyenne) =>
-  estBonne(c)
-    ? c.bonnePratique?.categorie
-    : (c.problematique?.categorieCle ? t(c.problematique.categorieCle) : c.problematique?.categorie)
+  c.bonnePratique?.categorieCle ? t(c.bonnePratique.categorieCle) : c.bonnePratique?.categorie
 
 // ─── Actions ──────────────────────────────────────────────────────────────
 
-function ouvrirModalPublication(type: TypePratique = 'mauvaise') {
+function ouvrirModalPublication() {
   if (!userStore.isAuthenticated) return redirigerVersConnexion()
-  typePratiqueInitial.value = type
   modalOuvert.value = true
 }
 
@@ -182,7 +126,7 @@ async function soumettrePartage(legende: string) {
   if (!contribAPartager.value) return
   modalPartageRef.value?.setLoading(true)
   try {
-    await partagerContribution('badhabits', contribAPartager.value.id, legende || undefined)
+    await partagerContribution('goodhabits', contribAPartager.value.id, legende || undefined)
     modalPartageRef.value?.setSuccess()
   }
   catch (e) {
@@ -196,7 +140,7 @@ async function chargerContributions() {
   chargement.value = true
   erreurChargement.value = null
   try {
-    const resultat = await getContributions({ type: 'badhabits', parPage: 50 })
+    const resultat = await getContributions({ type: 'goodhabits', parPage: 50 })
     contributions.value = resultat.contributions
     cibler(resultat.contributions.map(c => c.id))
   }
@@ -221,9 +165,9 @@ onMounted(chargerContributions)
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="BadGoodhabits"
-        :sous-titre="t('universite.gouvernance.badhabits.sous_titre')"
-        :aide="t('universite.gouvernance.badhabits.aide')"
+        titre="Goodhabits"
+        :sous-titre="t('universite.gouvernance.goodhabits.sous_titre')"
+        :aide="t('universite.gouvernance.goodhabits.aide')"
         @aide="decouverteOuverte = true"
       />
     </template>
@@ -232,39 +176,17 @@ onMounted(chargerContributions)
       <AfricansFilAriane
         :segments="[
           { libelle: 'Novagouv', vers: '/universite/gouvernance' },
-          { libelle: 'BadGoodhabits' }]"
+          { libelle: 'Goodhabits' }]"
       >
         <template #action>
-          <div class="flex flex-wrap gap-3">
-            <AfricansBouton variante="secondaire" icone="fa-solid fa-thumbs-up" @click="ouvrirModalPublication('bonne')">
-              {{ t('universite.gouvernance.badhabits.feliciter') }}
-            </AfricansBouton>
-            <AfricansBouton icone="fa-solid fa-flag" @click="ouvrirModalPublication('mauvaise')">
-              {{ t('commun.actions.signaler') }}
-            </AfricansBouton>
-          </div>
+          <AfricansBouton icone="fa-solid fa-thumbs-up" @click="ouvrirModalPublication">
+            {{ t('universite.gouvernance.goodhabits.feliciter') }}
+          </AfricansBouton>
         </template>
       </AfricansFilAriane>
     </template>
 
     <div class="flex flex-col gap-5">
-      <!-- Les trois familles -->
-      <div class="flex flex-wrap gap-2">
-        <button
-          v-for="onglet in onglets"
-          :key="onglet.valeur"
-          type="button"
-          class="flex items-center gap-2 rounded-full px-4 py-2 text-[14px]/[1.4] font-bold transition"
-          :class="vueActive === onglet.valeur ? 'bg-af-chocolat text-white' : 'bg-af-fond text-af-corps hover:bg-af-bordure'"
-          :aria-pressed="vueActive === onglet.valeur"
-          @click="vueActive = onglet.valeur"
-        >
-          <font-awesome-icon :icon="onglet.icone" />
-          {{ onglet.libelle }}
-          <span class="text-[12px]/[1.4] opacity-70">{{ onglet.compte }}</span>
-        </button>
-      </div>
-
       <p class="text-[14px]/[1.4] text-af-atone">
         <i18n-t scope="global" keypath="universite.gouvernance.liste.resultats" :plural="contributionsFiltrees.length" tag="span">
           <template #n><span class="font-bold text-af-encre">{{ contributionsFiltrees.length }}</span></template>
@@ -278,7 +200,7 @@ onMounted(chargerContributions)
 
       <div v-else-if="erreurChargement" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-triangle-exclamation" class="text-4xl text-af-live" />
-        <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('universite.gouvernance.badhabits.erreur_chargement') }}</p>
+        <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('universite.gouvernance.goodhabits.erreur_chargement') }}</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ erreurChargement }}</p>
         <AfricansBouton class="mt-6" variante="secondaire" icone="fa-solid fa-rotate-left" @click="chargerContributions">
           {{ t('commun.actions.reessayer') }}
@@ -289,7 +211,7 @@ onMounted(chargerContributions)
         <font-awesome-icon icon="fa-solid fa-magnifying-glass" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('universite.gouvernance.liste.aucun_resultat') }}</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">
-          {{ filtreActif ? t('universite.gouvernance.liste.modifier_filtres') : t('universite.gouvernance.badhabits.vide') }}
+          {{ filtreActif ? t('universite.gouvernance.liste.modifier_filtres') : t('universite.gouvernance.goodhabits.vide') }}
         </p>
       </div>
 
@@ -298,16 +220,13 @@ onMounted(chargerContributions)
           v-for="contribution in contributionsFiltrees"
           :key="contribution.id"
           :contribution="contribution"
-          :icone="iconeContribution(contribution)"
-          chemin="/universite/gouvernance/bad-good-habits"
+          icone="fa-solid fa-thumbs-up"
+          chemin="/universite/gouvernance/goodhabits"
           type-objet="bad_habit"
           :ciblee="pubCible === contribution.id"
         >
           <div class="flex flex-wrap items-center gap-2">
-            <AfricansEtiquette :ton="estBonne(contribution) ? 'vert' : 'gris'">
-              {{ estBonne(contribution) ? 'Goodhabits' : 'Badhabits' }}
-            </AfricansEtiquette>
-            <AfricansEtiquette v-if="niveauAffiche(contribution)" class="capitalize">
+            <AfricansEtiquette v-if="niveauAffiche(contribution)" ton="vert">
               {{ niveauAffiche(contribution) }}
             </AfricansEtiquette>
             <AfricansEtiquette v-if="categorieAffichee(contribution)">
@@ -324,7 +243,7 @@ onMounted(chargerContributions)
               class="size-20 cursor-zoom-in overflow-hidden rounded-lg border border-af-bordure"
               @click.stop="ouvrirViewer(imagesPreuves(contribution), idx)"
             >
-              <img :src="img" :alt="t('universite.gouvernance.badhabits.preuve')" class="size-full object-cover transition" />
+              <img :src="img" :alt="t('universite.gouvernance.goodhabits.preuve')" class="size-full object-cover transition" />
             </button>
             <a
               v-for="pdf in pdfsPreuves(contribution)"
@@ -342,8 +261,8 @@ onMounted(chargerContributions)
 
           <template #pied>
             <span class="flex items-center gap-1.5 px-2.5 py-1">
-              <font-awesome-icon :icon="estBonne(contribution) ? 'fa-solid fa-hands-clapping' : 'fa-solid fa-hand-fist'" />
-              {{ estBonne(contribution) ? t('universite.gouvernance.compteurs.felicitations', contribution.stats.soutiens || 0) : t('universite.gouvernance.compteurs.soutiens', contribution.stats.soutiens || 0) }}
+              <font-awesome-icon icon="fa-solid fa-hands-clapping" />
+              {{ t('universite.gouvernance.compteurs.felicitations', contribution.stats.soutiens || 0) }}
             </span>
             <button
               type="button"
@@ -389,26 +308,8 @@ onMounted(chargerContributions)
             </select>
           </label>
 
-          <!-- La gravité ne concerne que les Badhabits : elle disparaît dans la
-               vue Goodhabits, où elle ne filtrerait rien. -->
-          <div v-if="vueActive !== 'bonne'" class="flex flex-col gap-2">
-            <p class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('universite.gouvernance.badhabits.gravite') }}</p>
-            <div class="flex flex-wrap gap-2">
-              <button
-                v-for="n in NIVEAUX_GRAVITE"
-                :key="n.valeur"
-                type="button"
-                class="rounded-full px-3 py-1.5 text-[12px]/[1.4] font-bold transition"
-                :class="graviteSelectionnee === n.valeur ? 'bg-af-chocolat text-white' : 'bg-af-fond text-af-corps hover:bg-af-bordure'"
-                @click="graviteSelectionnee = graviteSelectionnee === n.valeur ? '' : n.valeur"
-              >
-                {{ t(n.libelle) }} ({{ compterParGravite(n.valeur) }})
-              </button>
-            </div>
-          </div>
-
-          <div v-if="vueActive !== 'mauvaise'" class="flex flex-col gap-2">
-            <p class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('universite.gouvernance.badhabits.impact') }}</p>
+          <div class="flex flex-col gap-2">
+            <p class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('universite.gouvernance.goodhabits.impact') }}</p>
             <div class="flex flex-wrap gap-2">
               <button
                 v-for="n in NIVEAUX_IMPACT"
@@ -426,9 +327,8 @@ onMounted(chargerContributions)
       </AfricansPanneau>
     </template>
 
-    <UniversiteGouvernanceBadHabitsCreateModal
+    <UniversiteGouvernanceGoodhabitsCreateModal
       :open="modalOuvert"
-      :type-pratique-initial="typePratiqueInitial"
       @close="modalOuvert = false"
       @created="apresPublication"
     />
@@ -448,6 +348,6 @@ onMounted(chargerContributions)
       @close="viewerOuvert = false"
     />
 
-    <UniversiteGouvernanceDecouverteBadGoodhabits v-model="decouverteOuverte" />
+    <UniversiteGouvernanceDecouverteGoodhabits v-model="decouverteOuverte" />
   </NuxtLayout>
 </template>

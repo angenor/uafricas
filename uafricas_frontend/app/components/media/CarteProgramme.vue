@@ -9,10 +9,10 @@ const LienNuxt = resolveComponent('NuxtLink')
 /**
  * Carte d'un **programme** dans une section de vitrine, feature 010.
  *
- * Trois informations, pas une de plus : couverture, nom, description tronquée
- * par des points de suspension (FR-004). La vitrine annonce une offre
- * éditoriale ; le détail : périodicité, équipe, vidéos, appartient à la page du
- * programme, vers laquelle la carte mène (FR-006).
+ * Couverture, nom, description tronquée par des points de suspension (FR-004),
+ * et, en rangée, le nombre d'épisodes et la périodicité. Le reste du détail
+ * (équipe, vidéos) appartient à la page du programme, vers laquelle la carte
+ * mène (FR-006).
  *
  * Deux formats, même carte :
  *  • `grille` : la carte s'étale dans la grille qui la contient (radio) ;
@@ -24,8 +24,8 @@ const LienNuxt = resolveComponent('NuxtLink')
  *    largeur fixe, la dernière tuile visible était coupée n'importe où. Le
  *    plafond de 340 px borne le pourcentage : au-delà, un très grand écran
  *    étirerait cinq tuiles jusqu'à l'affiche de cinéma. La
- *    couverture porte alors tout le poids visuel : la description ne s'affiche
- *    plus qu'au survol, sous un voile, comme la vignette d'un service de VOD.
+ *    couverture porte alors tout le poids visuel ; nom, repères et description
+ *    tiennent dessous, toujours visibles.
  *
  * Remplace `CarteEmission.vue`, qui annonçait un décompte d'épisodes et une
  * cadence : deux repères devenus hors sujet dès lors que la vitrine ne promet
@@ -124,10 +124,10 @@ const reperes = computed(() => {
         <font-awesome-icon :icon="iconeRepli" class="text-3xl text-af-atone-2" />
       </span>
 
-      <!-- Voile de survol propre au format rangée : bouton de lecture et
-           repères, façon vignette de service de streaming. Il ne remplace pas
-           le titre, qui reste lisible sous la tuile, y compris au doigt, où
-           aucun survol n'existe. -->
+      <!-- Voile de survol propre au format rangée : bouton de lecture seul,
+           façon vignette de service de streaming. Tout ce qui informe (titre,
+           repères, description) reste sous la tuile, lisible sans survol, donc
+           aussi au doigt. -->
       <template v-if="format === 'rangee'">
         <span
           class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 bg-black/50"
@@ -137,14 +137,6 @@ const reperes = computed(() => {
         >
           <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-af-encre shadow-md">
             <font-awesome-icon :icon="['fas', 'play']" />
-          </span>
-        </span>
-        <span
-          v-if="reperes.length"
-          class="pointer-events-none absolute inset-x-3 bottom-2 flex flex-wrap gap-x-2 text-[11px] font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
-        >
-          <span v-for="(repere, index) in reperes" :key="repere">
-            <span v-if="index > 0" class="me-2 text-white/60">·</span>{{ repere }}
           </span>
         </span>
       </template>
@@ -157,6 +149,14 @@ const reperes = computed(() => {
     >
       {{ programme.titre }}
     </h4>
+
+    <!-- Nombre d'épisodes et périodicité, affichés d'office. -->
+    <p
+      v-if="format === 'rangee' && reperes.length"
+      class="mt-0.5 text-xs font-semibold tabular-nums text-af-atone"
+    >
+      {{ reperes.join(' · ') }}
+    </p>
 
     <!-- Ellipse figée, sans commande de dépliage : en vitrine, FR-003 demande
          des points de suspension et non un « voir plus », celui-là est réservé

@@ -453,6 +453,7 @@ onMounted(async () => {
             <NuxtLink :to="`/profil/${ami.id}`" class="flex min-w-0 flex-1 items-center gap-3 hover:text-af-chocolat">
               <AfricansAvatar :nom="`${ami.prenom} ${ami.nom}`" :src="photoComplete(ami.photoUrl)" :taille="32" />
               <span class="truncate text-[14px]/[1.4] font-bold">{{ ami.prenom }} {{ ami.nom }}</span>
+              <AfricansPointIdentification :membre="ami.id" />
             </NuxtLink>
             <button
               type="button"

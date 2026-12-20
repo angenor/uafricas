@@ -139,6 +139,8 @@ pub struct UtilisateurResponse {
     pub photo_url: Option<String>,
     pub etat: String,
     pub roles: Vec<String>,
+    /// Droits de back-office, `ressource.action` ; vide pour un membre ordinaire
+    pub permissions: Vec<String>,
     pub created_at: DateTime<Utc>,
 }
 
@@ -176,13 +178,15 @@ pub struct ProfilResponse {
     pub email_verifie: bool,
     pub est_trouvable: bool,
     pub roles: Vec<String>,
+    /// Droits de back-office, `ressource.action` ; vide pour un membre ordinaire
+    pub permissions: Vec<String>,
     pub derniere_connexion: Option<DateTime<Utc>>,
     pub created_at: DateTime<Utc>,
 }
 
 impl Utilisateur {
     /// Convertir en DTO de reponse (sans hash ni champs sensibles)
-    pub fn to_response(&self, roles: Vec<String>) -> UtilisateurResponse {
+    pub fn to_response(&self, roles: Vec<String>, permissions: Vec<String>) -> UtilisateurResponse {
         UtilisateurResponse {
             id: self.id,
             nom: self.nom.clone(),
@@ -192,6 +196,7 @@ impl Utilisateur {
             photo_url: self.photo_url.clone(),
             etat: self.etat.clone(),
             roles,
+            permissions,
             created_at: self.created_at,
         }
     }
@@ -199,7 +204,7 @@ impl Utilisateur {
 
 impl ProfilUtilisateur {
     /// Convertir en DTO profil etendu (sans hash ni champs sensibles)
-    pub fn to_profil_response(&self, roles: Vec<String>) -> ProfilResponse {
+    pub fn to_profil_response(&self, roles: Vec<String>, permissions: Vec<String>) -> ProfilResponse {
         ProfilResponse {
             id: self.id,
             nom: self.nom.clone(),
@@ -223,6 +228,7 @@ impl ProfilUtilisateur {
             email_verifie: self.email_verifie,
             est_trouvable: self.est_trouvable,
             roles,
+            permissions,
             derniere_connexion: self.derniere_connexion,
             created_at: self.created_at,
         }

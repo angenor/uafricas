@@ -245,17 +245,16 @@
     "fil_mon_espace": "Wurina"
   },
   "gouvernance": {
-    "badhabits": {
-      "aide": "Mene ne BadGoodhabits?",
+    "goodhabits": {
+      "aide": "Mene ne Goodhabits?",
       "erreur_chargement": "Ba a iya loda gudummawa ba",
       "feliciter": "Taya murna",
-      "gravite": "Tsanani",
       "impact": "Tasiri",
       "impact_niveau": "Tasiri {niveau}",
-      "meta_description": "Fallasa munanan ɗabi'u da taya murna kan ayyuka nagari.",
-      "meta_titre": "BadGoodhabits: Shugabancin 'yan ƙasa | AfricanS",
+      "meta_description": "Ku haskaka shirye-shirye abin koyi masu ƙarfafa gwiwa.",
+      "meta_titre": "Goodhabits: Shugabancin 'yan ƙasa | AfricanS",
       "preuve": "Shaida",
-      "sous_titre": "Fallasa munanan ɗabi'u da taya murna kan ayyuka nagari",
+      "sous_titre": "Ku haskaka shirye-shirye abin koyi masu ƙarfafa gwiwa.",
       "vide": "Gudummawar da aka wallafa za su bayyana a nan."
     },
     "compteurs": {
@@ -264,7 +263,7 @@
       "soutiens": "goyon baya {n} | goyon baya {n} | goyon baya {n}"
     },
     "decouverte": {
-      "badhabits": {
+      "goodhabits": {
         "fonctions": {
           "capitaliser": {
             "texte": "Ku gina tarin kyawawan ɗabi'u da za a iya maimaitawa.",
@@ -274,26 +273,19 @@
             "texte": "Ku yaɗa gudummawa a bangon al'umma don a san su.",
             "titre": "Raba sosai"
           },
-          "signaler": {
-            "texte": "Ku rubuta munanan ɗabi'u tare da shaida (hotuna, takardun PDF).",
-            "titre": "Bayar da rahoton abin da ke cutarwa"
-          },
           "valoriser": {
             "texte": "Ku haskaka shirye-shirye abin koyi masu ƙarfafa gwiwa.",
             "titre": "Daraja mafi kyau"
           }
         },
-        "intro": "Ayyukanmu na yau da kullum suna gina Afirka ta gobe. {marque} wuri ne na 'yan ƙasa don {bonnes} da {nuit} ga amfanin jama'a, bisa hujjoji da za a iya tabbatarwa: don mu raya tare ɗaukar nauyi, bayyana komai da shigar 'yan ƙasa cikin al'amura.",
+        "intro": "Ayyukanmu na yau da kullum suna gina Afirka ta gobe. {marque} wuri ne na 'yan ƙasa don {bonnes}, bisa hujjoji da za a iya tabbatarwa: don mu raya tare ɗaukar nauyi, bayyana komai da shigar 'yan ƙasa cikin al'amura.",
         "intro_bonnes": "haskaka kyawawan ɗabi'u",
-        "intro_nuit": "bayar da rahoton abin da ke cutarwa",
         "objectif": "Ƙarfafa kishin ƙasa da sanin nauyi, inganta bayyana komai da ba da lissafi, da yaɗa misalai nagari da ke ƙarfafa mutane da yawa.",
         "outils": {
-          "gravite": "Tsanani & tasiri",
           "partage": "Rabawa ga al'umma",
-          "photos": "Hotuna & takardu (PDF)",
-          "signalements": "Rahotanni tare da shaida"
+          "photos": "Hotuna & takardu (PDF)"
         },
-        "sous_titre": "Fallasa abin da ke cutarwa, taya murna kan abin da ke ƙarfafawa"
+        "sous_titre": "Daraja mafi kyau"
       },
       "commun": {
         "faire": "Abin da za ku iya yi a nan",
@@ -408,7 +400,7 @@
       "contributions": "Gudummawa",
       "dernieres": "Sabbin gudummawa",
       "espaces": {
-        "badhabits": "Bayar da rahoton munanan ɗabi'u da halaye masu cutarwa.",
+        "goodhabits": "Ku haskaka shirye-shirye abin koyi masu ƙarfafa gwiwa.",
         "factcheck": "Tantance hujjoji da yaƙi da labaran ƙarya.",
         "ideaforces": "Gabatar da ra'ayoyi da ƙarfi nagari don Afirka."
       },
@@ -454,15 +446,13 @@
       "televersement_impossible": "Ba a iya ɗorawa ba",
       "ville": "Birni / Unguwa / Yanki"
     },
-    "modale_badhabits": {
+    "modale_goodhabits": {
       "ajouter_modalite": "Ƙara hanya",
-      "ajouter_solution": "Ƙara shawara",
       "anonyme": "Wallafa ba tare da suna ba",
       "anonyme_aide": "Ba za a nuna sunanku a bainar jama'a ba",
       "aucun_media": "Babu kafafen yaɗa labarai. Ku ƙara URL na hotuna ko bidiyoyi idan ya cancanta.",
       "aucune_modalite": "Babu hanya. Ku ƙara aƙalla hanya ɗaya ta zahiri.",
-      "aucune_solution": "Babu shawara. Ku ba da shawarar mafita na zahiri (na zaɓi).",
-      "categories_bonne": {
+      "categories": {
         "civisme": "Kishin ƙasa",
         "education": "Ilimi",
         "environnement": "Muhalli",
@@ -474,25 +464,9 @@
         "solidarite": "Haɗin kai",
         "transparence": "Bayyana komai"
       },
-      "categories_mauvaise": {
-        "acces_services_limite": "Ƙarancin samun hidimomi",
-        "corruption": "Cin hanci da rashawa",
-        "infrastructure_degradee": "Lalacewar ababen more rayuwa",
-        "insalubrite": "Rashin tsafta",
-        "probleme_securite": "Matsalar tsaro",
-        "service_public_defaillant": "Gazawar hidimar gwamnati"
-      },
-      "courriel": "Imel",
-      "description_placeholder_bonne": "Ku bayyana wannan kyakkyawar ɗabi'a a taƙaice…",
-      "description_placeholder_mauvaise": "Ku bayyana matsalar a taƙaice…",
-      "details": "Cikakken bayanin matsalar",
-      "details_placeholder": "Ku bayyana matsalar dalla-dalla, yanayinta, sakamakonta…",
+      "description_placeholder": "Ku bayyana wannan kyakkyawar ɗabi'a a taƙaice…",
       "erreurs": {
-        "courriel": "Ku shigar da imel mai inganci.",
-        "details": "Dole cikakken bayanin matsalar ya ƙunshi aƙalla haruffa 10.",
-        "identite": "Ana buƙatar sunanku da sunan farko na hukuma don bayar da rahoto.",
-        "modalite": "Ku ƙara aƙalla hanya ɗaya ta maimaitawa.",
-        "telephone": "Ku shigar da lambar waya."
+        "modalite": "Ku ƙara aƙalla hanya ɗaya ta maimaitawa."
       },
       "etapes": {
         "detail": "Cikakken bayani",
@@ -500,35 +474,21 @@
         "preuves": "Shaida & wuri",
         "publication": "Ku & wallafawa"
       },
-      "identite": "Bayanan shaidarku",
-      "identite_aide": "Ba za a iya bayar da rahoto ba tare da suna ba: dole ku raba ainihin shaidarku da bayanan tuntuɓarku.",
       "modalite_placeholder": "Hanya {n}…",
       "modalites": "Hanyoyin aiki na maimaitawa",
       "modalites_aide": "Ku bayyana hanyoyin aiki don maimaita wannan kyakkyawar ɗabi'a: matakai, sharuɗɗa, kayan aiki…",
       "modalites_max": "(iyaka hanyoyi 10)",
-      "nom": "Suna (na hukuma)",
-      "prenom": "Sunan farko (na hukuma)",
       "preuves": "Shaida (hotuna ko PDF)",
       "preuves_aide": "Har zuwa fayiloli 5 (hotunan JPEG, PNG, WebP ko PDF).",
-      "publication_bonne": "Za a wallafa taya murnarku nan take. Ku tsaya kan hujjoji kuma ku ƙarfafa gwiwa.",
-      "publication_mauvaise": "Za a wallafa rahotonku nan take. Ku tsaya kan hujjoji kuma ku nuna ladabi.",
+      "publication": "Za a wallafa taya murnarku nan take. Ku tsaya kan hujjoji kuma ku ƙarfafa gwiwa.",
       "reproductibilite": "Maimaitawa / Kwaikwayo",
       "reproductibilite_placeholder": "Ta yaya sauran al'ummomi za su iya maimaita wannan aikin?",
       "retirer_modalite": "Cire hanya {n}",
       "retirer_preuve": "Cire shaida {n}",
-      "retirer_solution": "Cire shawara {n}",
-      "solution_placeholder": "Shawara {n}…",
-      "solutions": "Mafitar da aka gabatar",
-      "solutions_max": "(iyaka shawarwari 10)",
-      "sous_titre_bonne": "Daraja aikin shugabanci abin koyi",
-      "sous_titre_mauvaise": "Fallasa matsalar shugabanci",
-      "telephone": "Tuntuɓa (waya)",
-      "temoignages": "Shaidu",
-      "temoignages_placeholder_bonne": "Shaidu, alƙaluma, kafafen yaɗa labarai…",
-      "temoignages_placeholder_mauvaise": "Shaidun mutanen da abin ya shafa ko waɗanda suka ga abin…",
-      "temoignages_preuves": "Shaidu / Hujjoji",
-      "titre_placeholder_bonne": "Ku taƙaita kyakkyawar ɗabi'ar cikin jimla ɗaya…",
-      "titre_placeholder_mauvaise": "Ku taƙaita mummunar ɗabi'ar cikin jimla ɗaya…"
+      "sous_titre": "Daraja aikin shugabanci abin koyi",
+      "temoignages": "Shaidu / Hujjoji",
+      "temoignages_placeholder": "Shaidu, alƙaluma, kafafen yaɗa labarai…",
+      "titre_placeholder": "Ku taƙaita kyakkyawar ɗabi'ar cikin jimla ɗaya…"
     },
     "modale_factcheck": {
       "caracteres": "haruffa {n} (aƙalla 10)",
@@ -615,17 +575,10 @@
       }
     },
     "niveaux": {
-      "gravite": {
-        "critique": "Mai tsanani ƙwarai",
-        "faible": "Ƙarami",
-        "grave": "Mai tsanani",
-        "moyenne": "Matsakaici"
-      },
       "impact": {
         "exemplaire": "Abin koyi",
         "faible": "Ɗan kaɗan",
-        "fort": "Mai ƙarfi",
-        "moyen": "Matsakaici"
+        "fort": "Mai ƙarfi"
       }
     },
     "partage": {

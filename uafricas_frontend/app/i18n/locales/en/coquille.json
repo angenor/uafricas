@@ -138,9 +138,9 @@
           "label": "Ideaforces",
           "description": "Share ideas and directions on development issues"
         },
-        "badgoodhabits": {
-          "label": "BadGoodhabits",
-          "description": "Call out or praise habits"
+        "goodhabits": {
+          "label": "Goodhabits",
+          "description": "Showcase the best"
         }
       }
     },
@@ -438,8 +438,7 @@
     "mon_espace": "My Space",
     "gouvernance": "Governance",
     "factcheck": "FactCheck",
-    "badhabits": "BadGoodhabits",
-    "bad_good_habits": "BadGoodHabits",
+    "goodhabits": "Goodhabits",
     "ideaforces": "IdeaForces",
     "bibliotheques": "Libraries",
     "actions": "Actions",

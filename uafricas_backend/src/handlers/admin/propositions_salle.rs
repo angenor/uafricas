@@ -21,7 +21,7 @@ use crate::models::afrolang::{
 };
 use crate::models::notification;
 use crate::services::audit;
-use crate::verifier_permission;
+use crate::{verifier_permission, verifier_une_permission};
 use crate::ApiResponse;
 
 // ── Helpers SQL communs ────────────────────────────────────────────────
@@ -208,7 +208,7 @@ pub async fn valider_proposition(
     path: web::Path<Uuid>,
     body: web::Json<DecisionRequest>,
 ) -> Result<HttpResponse, ApiErreur> {
-    verifier_permission!(admin, "afrolang", "modifier");
+    verifier_une_permission!(admin, [("afrolang", "moderer"), ("afrolang", "modifier")]);
     let proposition_id = path.into_inner();
 
     let commentaire = body
@@ -401,7 +401,7 @@ pub async fn rejeter_proposition(
     path: web::Path<Uuid>,
     body: web::Json<DecisionRequest>,
 ) -> Result<HttpResponse, ApiErreur> {
-    verifier_permission!(admin, "afrolang", "modifier");
+    verifier_une_permission!(admin, [("afrolang", "moderer"), ("afrolang", "modifier")]);
     let proposition_id = path.into_inner();
 
     let commentaire = body

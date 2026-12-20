@@ -91,5 +91,10 @@
     "photo_modifiee": "Photo mise à jour avec succès",
     "erreur_mot_de_passe": "Erreur lors du changement de mot de passe",
     "mot_de_passe_modifie": "Mot de passe modifié avec succès"
+  },
+  "identification": {
+    "niveau_1": "Inscrit avec son e-mail",
+    "niveau_2": "Numéro de téléphone renseigné",
+    "niveau_3": "Identité validée"
   }
 }

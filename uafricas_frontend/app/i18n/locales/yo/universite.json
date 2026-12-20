@@ -245,17 +245,16 @@
     "fil_mon_espace": "Àyè mi"
   },
   "gouvernance": {
-    "badhabits": {
-      "aide": "Kí ni BadGoodhabits ?",
+    "goodhabits": {
+      "aide": "Kí ni Goodhabits ?",
       "erreur_chargement": "A kò lè gbé àwọn ìdásí wọlé",
       "feliciter": "Kí i kú iṣẹ́",
-      "gravite": "Bí ó ṣe le tó",
       "impact": "Ipa",
       "impact_niveau": "Ipa {niveau}",
-      "meta_description": "Fífi àwọn ìwà burúkú hàn àti kíkí àwọn ìṣe rere kú iṣẹ́.",
-      "meta_titre": "BadGoodhabits : Ìjọba aráàlú | AfricanS",
+      "meta_description": "Ẹ gbé àwọn ìgbésẹ̀ àwòkọ́ṣe tó ń ṣíni lórí lárugẹ.",
+      "meta_titre": "Goodhabits : Ìjọba aráàlú | AfricanS",
       "preuve": "Ẹ̀rí",
-      "sous_titre": "Fífi àwọn ìwà burúkú hàn àti kíkí àwọn ìṣe rere kú iṣẹ́",
+      "sous_titre": "Ẹ gbé àwọn ìgbésẹ̀ àwòkọ́ṣe tó ń ṣíni lórí lárugẹ.",
       "vide": "Àwọn ìdásí tí a tẹ̀ jáde yóò hàn níbí."
     },
     "compteurs": {
@@ -264,7 +263,7 @@
       "soutiens": "àtìlẹ́yìn {n} | àtìlẹ́yìn {n} | àtìlẹ́yìn {n}"
     },
     "decouverte": {
-      "badhabits": {
+      "goodhabits": {
         "fonctions": {
           "capitaliser": {
             "texte": "Ẹ ṣe àkójọ àwọn ìṣe rere tí a lè tún ṣe.",
@@ -274,26 +273,19 @@
             "texte": "Ẹ tan àwọn ìdásí kálẹ̀ sórí ògiri àwùjọ kí wọ́n lè di mímọ̀.",
             "titre": "Pín káàkiri"
           },
-          "signaler": {
-            "texte": "Ẹ ṣàkọsílẹ̀ àwọn ìwà burúkú pẹ̀lú ẹ̀rí (fọ́tò, ìwé PDF).",
-            "titre": "Jábọ̀ ohun tó ń panilára"
-          },
           "valoriser": {
             "texte": "Ẹ gbé àwọn ìgbésẹ̀ àwòkọ́ṣe tó ń ṣíni lórí lárugẹ.",
             "titre": "Gbé èyí tó dára jù ga"
           }
         },
-        "intro": "Àwọn ìṣe wa ojoojúmọ́ ló ń ṣe Áfíríkà ọ̀la. {marque} jẹ́ àyè aráàlú láti {bonnes} àti láti {nuit} sí ire gbogbo ènìyàn, lórí àwọn òtítọ́ tí a lè ṣàyẹ̀wò : kí a lè jọ gbin ojúṣe, àìfọ̀rọ̀pamọ́ àti ìkópa aráàlú.",
+        "intro": "Àwọn ìṣe wa ojoojúmọ́ ló ń ṣe Áfíríkà ọ̀la. {marque} jẹ́ àyè aráàlú láti {bonnes}, lórí àwọn òtítọ́ tí a lè ṣàyẹ̀wò : kí a lè jọ gbin ojúṣe, àìfọ̀rọ̀pamọ́ àti ìkópa aráàlú.",
         "intro_bonnes": "ṣàfihàn àwọn ìṣe rere",
-        "intro_nuit": "jábọ̀ ohun tó ń panilára",
         "objectif": "Láti fún ìwà ọmọlúàbí àti ìmọ̀lára ojúṣe lókun, láti gbé àìfọ̀rọ̀pamọ́ àti ìjíhìn lárugẹ, àti láti tan àwọn àpẹẹrẹ rere tó ń ṣíni lórí kálẹ̀.",
         "outils": {
-          "gravite": "Bí ó ṣe le tó & ipa",
           "partage": "Ìpín àwùjọ",
-          "photos": "Fọ́tò & ìwé (PDF)",
-          "signalements": "Ìjábọ̀ pẹ̀lú ẹ̀rí"
+          "photos": "Fọ́tò & ìwé (PDF)"
         },
-        "sous_titre": "Ẹ fi ohun tó ń panilára hàn, ẹ kí ohun tó ń ṣíni lórí kú iṣẹ́"
+        "sous_titre": "Gbé èyí tó dára jù ga"
       },
       "commun": {
         "faire": "Ohun tí ẹ lè ṣe níbẹ̀",
@@ -408,7 +400,7 @@
       "contributions": "Àwọn ìdásí",
       "dernieres": "Àwọn ìdásí tuntun",
       "espaces": {
-        "badhabits": "Ìjábọ̀ àwọn ìwà burúkú àti àṣà tó ń panilára.",
+        "goodhabits": "Ẹ gbé àwọn ìgbésẹ̀ àwòkọ́ṣe tó ń ṣíni lórí lárugẹ.",
         "factcheck": "Ìṣàyẹ̀wò òtítọ́ àti ìjàkadì sí ìròyìn èké.",
         "ideaforces": "Àbá èrò àti agbára rere fún Áfíríkà."
       },
@@ -454,15 +446,13 @@
       "televersement_impossible": "A kò lè gbé e sókè",
       "ville": "Ìlú / Àdúgbò / Agbègbè kékeré"
     },
-    "modale_badhabits": {
+    "modale_goodhabits": {
       "ajouter_modalite": "Fi ọ̀nà ìṣe kún",
-      "ajouter_solution": "Fi àbá kún",
       "anonyme": "Tẹ̀ ẹ́ jáde láìsí orúkọ",
       "anonyme_aide": "Orúkọ yín kò ní hàn fún gbogbo ènìyàn",
       "aucun_media": "Kò sí mídíà. Ẹ fi URL àwòrán tàbí fídíò kún bí ó bá pọndandan.",
       "aucune_modalite": "Kò sí ọ̀nà ìṣe. Ẹ fi ó kéré tán ọ̀nà ìṣe gidi kan kún.",
-      "aucune_solution": "Kò sí àbá. Ẹ dábàá àwọn ojútùú gidi (àṣàyàn).",
-      "categories_bonne": {
+      "categories": {
         "civisme": "Ìwà ọmọlúàbí aráàlú",
         "education": "Ẹ̀kọ́",
         "environnement": "Àyíká",
@@ -474,25 +464,9 @@
         "solidarite": "Ìfọwọ́sowọ́pọ̀",
         "transparence": "Àìfọ̀rọ̀pamọ́"
       },
-      "categories_mauvaise": {
-        "acces_services_limite": "Ìwọlé sí iṣẹ́ tó lópin",
-        "corruption": "Ìwà ìbàjẹ́",
-        "infrastructure_degradee": "Ohun amáyédẹrùn tó ti bàjẹ́",
-        "insalubrite": "Ìdọ̀tí",
-        "probleme_securite": "Ìṣòro ààbò",
-        "service_public_defaillant": "Iṣẹ́ ìjọba tí kò ṣiṣẹ́ dáadáa"
-      },
-      "courriel": "Ímeèlì",
-      "description_placeholder_bonne": "Ẹ ṣàpèjúwe ìṣe rere yìí ní ṣókí…",
-      "description_placeholder_mauvaise": "Ẹ ṣàpèjúwe ìṣòro náà ní ṣókí…",
-      "details": "Àlàyé ìṣòro náà",
-      "details_placeholder": "Ẹ ṣàlàyé ìṣòro náà ní kíkún, àyíká rẹ̀, àwọn àbájáde rẹ̀…",
+      "description_placeholder": "Ẹ ṣàpèjúwe ìṣe rere yìí ní ṣókí…",
       "erreurs": {
-        "courriel": "Ẹ kọ ímeèlì tó tọ̀nà.",
-        "details": "Àlàyé ìṣòro náà gbọ́dọ̀ ní ó kéré tán àmì-ọ̀rọ̀ 10.",
-        "identite": "A nílò orúkọ àkọ́kọ́ àti orúkọ ìdílé yín gẹ́gẹ́ bí ó ṣe wà nínú ìwé ìdánimọ̀ fún ìjábọ̀.",
-        "modalite": "Ẹ fi ó kéré tán ọ̀nà àtúnṣe kan kún.",
-        "telephone": "Ẹ kọ nọ́mbà fóònù kan."
+        "modalite": "Ẹ fi ó kéré tán ọ̀nà àtúnṣe kan kún."
       },
       "etapes": {
         "detail": "Àlàyé",
@@ -500,35 +474,21 @@
         "preuves": "Ẹ̀rí & ibi",
         "publication": "Ẹ̀yin & àtẹ̀jáde"
       },
-      "identite": "Àlàyé ìdánimọ̀ yín",
-      "identite_aide": "Ìjábọ̀ kò lè jẹ́ aláìlórúkọ : ẹ gbọ́dọ̀ pín ìdánimọ̀ gidi yín àti bí a ṣe lè kàn sí yín.",
       "modalite_placeholder": "Ọ̀nà ìṣe {n}…",
       "modalites": "Àwọn ọ̀nà ìṣe gidi fún àtúnṣe",
       "modalites_aide": "Ẹ ṣàpèjúwe àwọn ọ̀nà ìṣe láti tún ìṣe rere yìí ṣe : ìgbésẹ̀, àwọn ohun tí a nílò, ohun èlò…",
       "modalites_max": "(ọ̀nà ìṣe 10 ní púpọ̀ jù)",
-      "nom": "Orúkọ ìdílé (ìwé ìdánimọ̀)",
-      "prenom": "Orúkọ àkọ́kọ́ (ìwé ìdánimọ̀)",
       "preuves": "Ẹ̀rí (àwòrán tàbí PDF)",
       "preuves_aide": "Títí dé fáìlì 5 (àwòrán JPEG, PNG, WebP tàbí PDF).",
-      "publication_bonne": "A ó tẹ ìkíni yín jáde lẹ́sẹ̀kẹsẹ̀. Ẹ dúró lórí òtítọ́, kí ẹ sì ṣíni lórí.",
-      "publication_mauvaise": "A ó tẹ ìjábọ̀ yín jáde lẹ́sẹ̀kẹsẹ̀. Ẹ dúró lórí òtítọ́, kí ẹ sì bọ̀wọ̀ fúnni.",
+      "publication": "A ó tẹ ìkíni yín jáde lẹ́sẹ̀kẹsẹ̀. Ẹ dúró lórí òtítọ́, kí ẹ sì ṣíni lórí.",
       "reproductibilite": "Àtúnṣe / Ìgbékalẹ̀ sí ibòmíràn",
       "reproductibilite_placeholder": "Báwo ni àwọn àwùjọ mìíràn ṣe lè tún ìgbésẹ̀ yìí ṣe ?",
       "retirer_modalite": "Yọ ọ̀nà ìṣe {n} kúrò",
       "retirer_preuve": "Yọ ẹ̀rí {n} kúrò",
-      "retirer_solution": "Yọ àbá {n} kúrò",
-      "solution_placeholder": "Àbá {n}…",
-      "solutions": "Àwọn ojútùú tí a dábàá",
-      "solutions_max": "(àbá 10 ní púpọ̀ jù)",
-      "sous_titre_bonne": "Gbé ìgbésẹ̀ ìjọba àwòkọ́ṣe kan lárugẹ",
-      "sous_titre_mauvaise": "Fi ìṣòro ìjọba kan hàn",
-      "telephone": "Olùbásọ̀rọ̀ (fóònù)",
-      "temoignages": "Ẹ̀rí àwọn ẹlẹ́rìí",
-      "temoignages_placeholder_bonne": "Ẹ̀rí àwọn ẹlẹ́rìí, iye, mídíà…",
-      "temoignages_placeholder_mauvaise": "Ẹ̀rí àwọn tí ó kàn tàbí tí wọ́n rí ohun tó ṣẹlẹ̀…",
-      "temoignages_preuves": "Ẹ̀rí ẹlẹ́rìí / Ẹ̀rí",
-      "titre_placeholder_bonne": "Ẹ ṣàkópọ̀ ìṣe rere náà ní gbólóhùn kan…",
-      "titre_placeholder_mauvaise": "Ẹ ṣàkópọ̀ ìwà burúkú náà ní gbólóhùn kan…"
+      "sous_titre": "Gbé ìgbésẹ̀ ìjọba àwòkọ́ṣe kan lárugẹ",
+      "temoignages": "Ẹ̀rí ẹlẹ́rìí / Ẹ̀rí",
+      "temoignages_placeholder": "Ẹ̀rí àwọn ẹlẹ́rìí, iye, mídíà…",
+      "titre_placeholder": "Ẹ ṣàkópọ̀ ìṣe rere náà ní gbólóhùn kan…"
     },
     "modale_factcheck": {
       "caracteres": "àmì-ọ̀rọ̀ {n} (ó kéré tán 10)",
@@ -615,17 +575,10 @@
       }
     },
     "niveaux": {
-      "gravite": {
-        "critique": "Ó le gidigidi",
-        "faible": "Ó kéré",
-        "grave": "Ó le",
-        "moyenne": "Àárín"
-      },
       "impact": {
         "exemplaire": "Àwòkọ́ṣe",
         "faible": "Díẹ̀",
-        "fort": "Ó lágbára",
-        "moyen": "Àárín"
+        "fort": "Ó lágbára"
       }
     },
     "partage": {

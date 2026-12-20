@@ -147,7 +147,7 @@
                 {{ annonce.user.prenom.charAt(0) }}{{ annonce.user.nom.charAt(0) }}
               </span>
               <p class="text-[14px]/[1.4] font-bold text-af-encre">
-                {{ annonce.user.prenom }} {{ annonce.user.nom }}
+                {{ annonce.user.prenom }} {{ annonce.user.nom }} <AfricansPointIdentification :membre="annonce.user.uid" />
               </p>
             </div>
 

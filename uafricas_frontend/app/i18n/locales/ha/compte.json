@@ -156,5 +156,29 @@
     "intro": "An ba da shawarar ku don raka wasu ɗakunan Afrolang. Ku amince ko ku ƙi kowace shawara.",
     "vide": "Babu shawarar da za a nuna.",
     "filtres": { "acceptees": "An amince", "refusees": "An ƙi", "retirees": "An cire" }
+  },
+  "identification": {
+    "titre": "Matakin shaidar mutum",
+    "intro": "Digo mai launi kusa da sunanka yana nuna wa sauran mambobi yadda aka tantance asusunka. Ba a taɓa nuna lambarka ko takardarka ba.",
+    "votre_niveau": "Matakinka",
+    "validee": "An tabbatar da shaidarka kuma an goge takardarka. Canza suna ko ranar haihuwa yana cire tabbacin.",
+    "en_attente": "An aika takarda ranar {date}, tana jiran binciken tawaga.",
+    "retirer": "Janye takardata",
+    "telephone_dabord": "Ka fara shigar da lambar wayarka.",
+    "renseigner_numero": "Shigar da lambata",
+    "ferme": "Ba a buɗe aika takardun shaida ba tukuna.",
+    "refusee": "An ƙi takardar.",
+    "caduque": "Sunanka ko ranar haihuwarka ta canza: sake aika takarda.",
+    "type": "Takarda",
+    "carte_identite": "Katin shaida",
+    "passeport": "Fasfo",
+    "page_photo": "Shafin hoto",
+    "recto": "Gaba",
+    "verso": "Baya",
+    "confidentialite": "Ana ɓoye takardarka, tawagar bincike kaɗai ke karantawa, sannan a goge ta da zarar an yanke shawara. JPEG, PNG, WebP ko PDF, 10 MB aƙalla.",
+    "trop_lourd": "Fayil ya yi girma: 10 MB aƙalla.",
+    "envoyer": "Aika takardata",
+    "envoi": "Ana aikawa…",
+    "echec": "Aikawa ta gaza. Sake gwadawa."
   }
 }

@@ -6,6 +6,10 @@ const id = route.params.id as string
 
 const { sessionDetail, tableauBlanc, loading, error, chargerDetail, chargerTableauBlanc } = useAdminSessions()
 
+const { peut } = useAccesAdmin()
+const modalFermeture = ref(false)
+const peutFermer = computed(() => sessionDetail.value?.etat === 'en_cours' && peut('afrolang.moderer'))
+
 const ongletActif = ref('infos')
 
 const formatDuree = (secondes: number | null) => {
@@ -69,11 +73,22 @@ onMounted(() => chargerDetail(id))
       sous-titre="Détail de la session AfroLang"
     >
       <template #actions>
+        <button v-if="peutFermer" type="button" class="btn btn-error btn-outline btn-sm" @click="modalFermeture = true">
+          <font-awesome-icon icon="ban" class="me-1" /> Fermer pour abus
+        </button>
         <NuxtLink to="/admin/sessions" class="btn btn-ghost btn-sm">
           <font-awesome-icon icon="arrow-left" class="mr-1" /> Retour
         </NuxtLink>
       </template>
     </AdminPageHeader>
+
+    <AdminAfrolangSessionFermetureModal
+      :open="modalFermeture"
+      :session-id="id"
+      :session-titre="sessionDetail?.titre"
+      @close="modalFermeture = false"
+      @success="chargerDetail(id)"
+    />
 
     <div v-if="loading && !sessionDetail" class="flex justify-center py-12">
       <span class="loading loading-spinner loading-lg" />

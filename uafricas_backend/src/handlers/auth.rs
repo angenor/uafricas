@@ -10,6 +10,7 @@ use uuid::Uuid;
 use crate::config::{JwtConfig, SmtpConfig};
 use crate::errors::ApiErreur;
 use crate::jwt;
+use crate::middleware::admin::charger_permissions;
 use crate::models::utilisateur::*;
 use crate::services::audit;
 
@@ -52,6 +53,16 @@ async fn recuperer_roles(pool: &PgPool, utilisateur_id: Uuid) -> Result<Vec<Stri
     .await?;
 
     Ok(roles)
+}
+
+/// Droits de back-office au format `ressource.action`, pour que l'interface
+/// n'affiche que les ecrans ouverts. Le serveur reste seul juge.
+async fn recuperer_permissions(pool: &PgPool, utilisateur_id: Uuid) -> Result<Vec<String>, ApiErreur> {
+    Ok(charger_permissions(pool, utilisateur_id)
+        .await?
+        .into_iter()
+        .map(|p| format!("{}.{}", p.type_ressource, p.action))
+        .collect())
 }
 
 /// Generer le slug utilisateur : prenom-nom-{8 chars uuid}
@@ -336,6 +347,7 @@ pub async fn connexion(
 
     // Recuperer les roles
     let roles = recuperer_roles(pool.get_ref(), utilisateur.id).await?;
+    let permissions = recuperer_permissions(pool.get_ref(), utilisateur.id).await?;
 
     // Generer les tokens
     let access_token = jwt::generer_access_token(utilisateur.id, jwt_config.get_ref())?;
@@ -351,7 +363,7 @@ pub async fn connexion(
     Ok(HttpResponse::Ok().json(ApiResponse {
         success: true,
         data: Some(AuthResponse {
-            utilisateur: utilisateur.to_response(roles),
+            utilisateur: utilisateur.to_response(roles, permissions),
             access_token,
             refresh_token,
         }),
@@ -414,10 +426,11 @@ pub async fn moi(
     .ok_or_else(|| ApiErreur::NonAutorise("Utilisateur non trouve".into()))?;
 
     let roles = recuperer_roles(pool.get_ref(), profil.id).await?;
+    let permissions = recuperer_permissions(pool.get_ref(), profil.id).await?;
 
     Ok(HttpResponse::Ok().json(ApiResponse {
         success: true,
-        data: Some(profil.to_profil_response(roles)),
+        data: Some(profil.to_profil_response(roles, permissions)),
         error: None,
     }))
 }
@@ -469,6 +482,7 @@ pub async fn rafraichir_token(
     .ok_or_else(|| ApiErreur::NonAutorise("Utilisateur non trouve".into()))?;
 
     let roles = recuperer_roles(pool.get_ref(), utilisateur.id).await?;
+    let permissions = recuperer_permissions(pool.get_ref(), utilisateur.id).await?;
 
     // Generer de nouveaux tokens
     let access_token = jwt::generer_access_token(utilisateur.id, jwt_config.get_ref())?;
@@ -478,7 +492,7 @@ pub async fn rafraichir_token(
     Ok(HttpResponse::Ok().json(ApiResponse {
         success: true,
         data: Some(AuthResponse {
-            utilisateur: utilisateur.to_response(roles),
+            utilisateur: utilisateur.to_response(roles, permissions),
             access_token,
             refresh_token,
         }),
@@ -548,6 +562,7 @@ pub async fn verifier_email(
     .await?;
 
     let roles = recuperer_roles(pool.get_ref(), utilisateur.id).await?;
+    let permissions = recuperer_permissions(pool.get_ref(), utilisateur.id).await?;
 
     // Generer les tokens de session (l'utilisateur est maintenant connecte)
     let access_token = jwt::generer_access_token(utilisateur.id, jwt_config.get_ref())?;
@@ -563,7 +578,7 @@ pub async fn verifier_email(
     Ok(HttpResponse::Ok().json(ApiResponse {
         success: true,
         data: Some(AuthResponse {
-            utilisateur: utilisateur.to_response(roles),
+            utilisateur: utilisateur.to_response(roles, permissions),
             access_token,
             refresh_token,
         }),
@@ -857,10 +872,11 @@ pub async fn modifier_profil(
     .await?;
 
     let roles = recuperer_roles(pool.get_ref(), profil.id).await?;
+    let permissions = recuperer_permissions(pool.get_ref(), profil.id).await?;
 
     Ok(HttpResponse::Ok().json(ApiResponse {
         success: true,
-        data: Some(profil.to_profil_response(roles)),
+        data: Some(profil.to_profil_response(roles, permissions)),
         error: None,
     }))
 }

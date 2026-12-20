@@ -245,17 +245,16 @@
     "fil_mon_espace": "Mon Espace"
   },
   "gouvernance": {
-    "badhabits": {
-      "aide": "C'est quoi BadGoodhabits ?",
+    "goodhabits": {
+      "aide": "C'est quoi Goodhabits ?",
       "erreur_chargement": "Impossible de charger les contributions",
       "feliciter": "Féliciter",
-      "gravite": "Gravité",
       "impact": "Impact",
       "impact_niveau": "Impact {niveau}",
-      "meta_description": "Dénoncer les mauvaises pratiques et féliciter les bonnes actions.",
-      "meta_titre": "BadGoodhabits : Gouvernance citoyenne | AfricanS",
+      "meta_description": "Mettez en avant des initiatives exemplaires et inspirantes.",
+      "meta_titre": "Goodhabits : Gouvernance citoyenne | AfricanS",
       "preuve": "Preuve",
-      "sous_titre": "Dénoncer les mauvaises pratiques et féliciter les bonnes actions",
+      "sous_titre": "Mettez en avant des initiatives exemplaires et inspirantes.",
       "vide": "Les contributions publiées apparaîtront ici."
     },
     "compteurs": {
@@ -264,7 +263,7 @@
       "soutiens": "{n} soutien | {n} soutien | {n} soutiens"
     },
     "decouverte": {
-      "badhabits": {
+      "goodhabits": {
         "fonctions": {
           "capitaliser": {
             "texte": "Constituez un répertoire de bonnes pratiques reproductibles.",
@@ -274,26 +273,19 @@
             "texte": "Diffusez les contributions sur le mur communautaire pour les faire connaître.",
             "titre": "Partager largement"
           },
-          "signaler": {
-            "texte": "Documentez les mauvaises pratiques avec preuves (photos, documents PDF).",
-            "titre": "Signaler ce qui nuit"
-          },
           "valoriser": {
             "texte": "Mettez en avant des initiatives exemplaires et inspirantes.",
             "titre": "Valoriser le meilleur"
           }
         },
-        "intro": "Nos gestes du quotidien façonnent l'Afrique de demain. {marque} est un espace citoyen pour {bonnes} et {nuit} à l'intérêt commun, sur la base de faits vérifiables : afin de cultiver ensemble responsabilité, transparence et citoyenneté active.",
+        "intro": "Nos gestes du quotidien façonnent l'Afrique de demain. {marque} est un espace citoyen pour {bonnes}, sur la base de faits vérifiables : afin de cultiver ensemble responsabilité, transparence et citoyenneté active.",
         "intro_bonnes": "mettre en lumière les bonnes pratiques",
-        "intro_nuit": "signaler ce qui nuit",
         "objectif": "Renforcer le civisme et le sens des responsabilités, promouvoir la transparence et la redevabilité, et diffuser des modèles positifs qui inspirent le plus grand nombre.",
         "outils": {
-          "gravite": "Gravité & impact",
           "partage": "Partage communautaire",
-          "photos": "Photos & documents (PDF)",
-          "signalements": "Signalements avec preuves"
+          "photos": "Photos & documents (PDF)"
         },
-        "sous_titre": "Dénoncer ce qui nuit, féliciter ce qui inspire"
+        "sous_titre": "Valoriser le meilleur"
       },
       "commun": {
         "faire": "Ce que vous pouvez y faire",
@@ -408,7 +400,7 @@
       "contributions": "Contributions",
       "dernieres": "Dernières contributions",
       "espaces": {
-        "badhabits": "Signalement des mauvaises pratiques et des habitudes néfastes.",
+        "goodhabits": "Mettez en avant des initiatives exemplaires et inspirantes.",
         "factcheck": "Vérification des faits et lutte contre la désinformation.",
         "ideaforces": "Propositions d'idées et forces positives pour l'Afrique."
       },
@@ -454,15 +446,13 @@
       "televersement_impossible": "Téléversement impossible",
       "ville": "Ville / Quartier / Zone"
     },
-    "modale_badhabits": {
+    "modale_goodhabits": {
       "ajouter_modalite": "Ajouter une modalité",
-      "ajouter_solution": "Ajouter une proposition",
       "anonyme": "Publier de manière anonyme",
       "anonyme_aide": "Votre nom ne sera pas affiché publiquement",
       "aucun_media": "Aucun média. Ajoutez des URLs d'images ou vidéos si nécessaire.",
       "aucune_modalite": "Aucune modalité. Ajoutez au moins une modalité concrète.",
-      "aucune_solution": "Aucune proposition. Suggérez des solutions concrètes (facultatif).",
-      "categories_bonne": {
+      "categories": {
         "civisme": "Civisme",
         "education": "Éducation",
         "environnement": "Environnement",
@@ -474,25 +464,9 @@
         "solidarite": "Solidarité",
         "transparence": "Transparence"
       },
-      "categories_mauvaise": {
-        "acces_services_limite": "Accès aux services limité",
-        "corruption": "Corruption",
-        "infrastructure_degradee": "Infrastructure dégradée",
-        "insalubrite": "Insalubrité",
-        "probleme_securite": "Problème de sécurité",
-        "service_public_defaillant": "Service public défaillant"
-      },
-      "courriel": "Courriel",
-      "description_placeholder_bonne": "Décrivez brièvement cette bonne pratique…",
-      "description_placeholder_mauvaise": "Décrivez brièvement la problématique…",
-      "details": "Détails de la problématique",
-      "details_placeholder": "Expliquez en détail le problème, son contexte, ses conséquences…",
+      "description_placeholder": "Décrivez brièvement cette bonne pratique…",
       "erreurs": {
-        "courriel": "Indiquez un courriel valide.",
-        "details": "Les détails de la problématique doivent contenir au moins 10 caractères.",
-        "identite": "Vos nom et prénom à l'état civil sont requis pour un signalement.",
-        "modalite": "Ajoutez au moins une modalité de reproductibilité.",
-        "telephone": "Indiquez un contact téléphonique."
+        "modalite": "Ajoutez au moins une modalité de reproductibilité."
       },
       "etapes": {
         "detail": "Le détail",
@@ -500,35 +474,21 @@
         "preuves": "Preuves & lieu",
         "publication": "Vous & publication"
       },
-      "identite": "Vos informations d'identité",
-      "identite_aide": "Un signalement ne peut pas être anonyme : vous devez partager votre identité réelle et vos coordonnées.",
       "modalite_placeholder": "Modalité {n}…",
       "modalites": "Modalités pratiques de reproductibilité",
       "modalites_aide": "Décrivez les modalités pratiques pour reproduire cette bonne pratique : étapes, conditions, moyens…",
       "modalites_max": "(10 modalités maximum)",
-      "nom": "Nom (état civil)",
-      "prenom": "Prénom (état civil)",
       "preuves": "Preuves (images ou PDF)",
       "preuves_aide": "Jusqu'à 5 fichiers (images JPEG, PNG, WebP ou PDF).",
-      "publication_bonne": "Votre félicitation sera publiée immédiatement. Restez factuel et inspirant.",
-      "publication_mauvaise": "Votre signalement sera publié immédiatement. Restez factuel et respectueux.",
+      "publication": "Votre félicitation sera publiée immédiatement. Restez factuel et inspirant.",
       "reproductibilite": "Reproductibilité / Transposition",
       "reproductibilite_placeholder": "Comment d'autres communautés peuvent reproduire cette action ?",
       "retirer_modalite": "Retirer la modalité {n}",
       "retirer_preuve": "Retirer la preuve {n}",
-      "retirer_solution": "Retirer la proposition {n}",
-      "solution_placeholder": "Proposition {n}…",
-      "solutions": "Solutions proposées",
-      "solutions_max": "(10 propositions maximum)",
-      "sous_titre_bonne": "Valoriser une action exemplaire de gouvernance",
-      "sous_titre_mauvaise": "Dénoncer un problème de gouvernance",
-      "telephone": "Contact (téléphone)",
-      "temoignages": "Témoignages",
-      "temoignages_placeholder_bonne": "Témoignages, chiffres, médias…",
-      "temoignages_placeholder_mauvaise": "Témoignages de personnes affectées ou ayant constaté les faits…",
-      "temoignages_preuves": "Témoignages / Preuves",
-      "titre_placeholder_bonne": "Résumez la bonne pratique en une phrase…",
-      "titre_placeholder_mauvaise": "Résumez la mauvaise pratique en une phrase…"
+      "sous_titre": "Valoriser une action exemplaire de gouvernance",
+      "temoignages": "Témoignages / Preuves",
+      "temoignages_placeholder": "Témoignages, chiffres, médias…",
+      "titre_placeholder": "Résumez la bonne pratique en une phrase…"
     },
     "modale_factcheck": {
       "caracteres": "{n} caractères (minimum 10)",
@@ -615,17 +575,10 @@
       }
     },
     "niveaux": {
-      "gravite": {
-        "critique": "Critique",
-        "faible": "Faible",
-        "grave": "Grave",
-        "moyenne": "Moyenne"
-      },
       "impact": {
         "exemplaire": "Exemplaire",
         "faible": "Modeste",
-        "fort": "Fort",
-        "moyen": "Moyen"
+        "fort": "Fort"
       }
     },
     "partage": {

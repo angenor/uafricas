@@ -281,6 +281,9 @@ pub async fn creer_utilisateur(
     body: web::Json<CreerUtilisateurRequest>,
 ) -> Result<HttpResponse, ApiErreur> {
     verifier_permission!(admin, "utilisateur", "modifier");
+    if let Some(role_id) = body.role_id {
+        admin.exiger_role_delegable(pool.get_ref(), role_id).await?;
+    }
 
     // Validation basique
     if body.nom.trim().is_empty() || body.prenom.trim().is_empty() {
@@ -681,6 +684,11 @@ pub async fn supprimer_utilisateur(
 
     log::info!("Admin {} a supprime l'utilisateur {}", admin.id, utilisateur_id);
 
+    // Une pièce d'identité en attente n'a plus lieu d'être conservée.
+    if let Err(e) = crate::handlers::identite::purger_en_attente(pool.get_ref(), utilisateur_id).await {
+        log::error!("Pièce d'identité non effacée pour {utilisateur_id} : {e}");
+    }
+
     // Cascade FR-022 (feature 001-admin-salles-publiques T045)
     crate::handlers::admin::salles::cascader_suspendre_admins_utilisateur(
         pool.get_ref(),
@@ -751,6 +759,7 @@ pub async fn assigner_role(
     if !role_existe {
         return Err(ApiErreur::NonTrouve("Role non trouve".into()));
     }
+    admin.exiger_role_delegable(pool.get_ref(), body.role_id).await?;
 
     sqlx::query(
         "INSERT INTO iam.utilisateur_role (utilisateur_id, role_id, attribue_par)
@@ -803,6 +812,7 @@ pub async fn retirer_role(
     verifier_permission!(admin, "utilisateur", "modifier");
 
     let (utilisateur_id, role_id) = chemin.into_inner();
+    admin.exiger_role_delegable(pool.get_ref(), role_id).await?;
 
     let result = sqlx::query(
         "DELETE FROM iam.utilisateur_role WHERE utilisateur_id = $1 AND role_id = $2"

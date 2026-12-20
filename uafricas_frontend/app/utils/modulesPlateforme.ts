@@ -15,7 +15,7 @@ export const MODULES_PLATEFORME: Array<{ code: string, libelle: string }> = [
   { code: 'afromarket', libelle: 'AfroZMarket' },
   { code: 'factcheck', libelle: 'FactCheck Africa' },
   { code: 'ideaforces', libelle: 'IdeaForces' },
-  { code: 'badgoodhabit', libelle: 'BadGoodHabit' },
+  { code: 'badgoodhabit', libelle: 'Goodhabits' },
   { code: 'africalive', libelle: 'AfricaLive' },
   { code: 'humantech', libelle: 'HumanTech' },
   { code: 'numetech', libelle: 'NuMeTech' },

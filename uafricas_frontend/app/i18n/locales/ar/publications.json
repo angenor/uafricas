@@ -11,9 +11,7 @@
   "contribution": {
     "prejuge": "حكم مسبق",
     "realite": "الواقع",
-    "objectif": "الهدف",
-    "urgence": "الإلحاح: {valeur}",
-    "gravite": "الخطورة: {valeur}"
+    "objectif": "الهدف"
   },
   "direct": {
     "live": "مباشر",

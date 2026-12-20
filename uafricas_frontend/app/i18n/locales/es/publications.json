@@ -11,9 +11,7 @@
   "contribution": {
     "prejuge": "Prejuicio",
     "realite": "Realidad",
-    "objectif": "Objetivo",
-    "urgence": "Urgencia: {valeur}",
-    "gravite": "Gravedad: {valeur}"
+    "objectif": "Objetivo"
   },
   "direct": {
     "live": "Live",

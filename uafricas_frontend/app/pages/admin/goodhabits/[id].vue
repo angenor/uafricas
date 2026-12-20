@@ -5,9 +5,9 @@ const route = useRoute()
 const id = route.params.id as string
 
 const {
-  badHabitDetail, medias, loading, error,
+  bonnePratique, medias, loading, error,
   chargerDetail, modifier, chargerMedias, ajouterMedia, retirerMedia,
-} = useAdminBadHabits()
+} = useAdminGoodhabits()
 
 const ongletActif = ref('infos')
 const saving = ref(false)
@@ -19,7 +19,7 @@ const form = reactive({
   titre: '',
   categorie_probleme: '',
   categorie_probleme_detail: '',
-  gravite: '',
+  impact: '',
   pays_id: '',
   region: '',
   ville_quartier_zone: '',
@@ -41,45 +41,14 @@ const mediaForm = reactive({
   ordre: null as number | null,
 })
 
-const graviteBadgeClass = (gravite: string | null): string => {
-  const classes: Record<string, string> = {
-    faible: 'badge-success',
-    elevee: 'badge-warning',
-    critique: 'badge-error',
-  }
-  return classes[gravite || ''] || 'badge-neutral'
-}
-
-const graviteLabel = (gravite: string | null): string => {
-  const labels: Record<string, string> = {
-    faible: 'Faible',
-    elevee: 'Elevee',
-    critique: 'Critique',
-  }
-  return labels[gravite || ''] || gravite || 'Non defini'
-}
-
-const categorieLabel = (categorie: string | null): string => {
-  const labels: Record<string, string> = {
-    corruption: 'Corruption',
-    service_public_defaillant: 'Service public defaillant',
-    infrastructure_degradee: 'Infrastructure degradee',
-    acces_services_limite: 'Acces services limite',
-    insalubrite: 'Insalubrite',
-    probleme_securite: 'Probleme securite',
-    autre: 'Autre',
-  }
-  return labels[categorie || ''] || categorie || 'Non defini'
-}
-
 const charger = async () => {
   await Promise.all([chargerDetail(id), chargerMedias(id)])
-  if (badHabitDetail.value) {
-    const d = badHabitDetail.value
+  if (bonnePratique.value) {
+    const d = bonnePratique.value
     form.titre = d.titre
     form.categorie_probleme = d.categorie_probleme || ''
     form.categorie_probleme_detail = d.categorie_probleme_detail || ''
-    form.gravite = d.gravite || ''
+    form.impact = d.impact || ''
     form.pays_id = d.pays_id || ''
     form.region = d.region || ''
     form.ville_quartier_zone = d.ville_quartier_zone || ''
@@ -103,7 +72,7 @@ const sauvegarderInfos = async () => {
     const body: any = {
       titre: form.titre.trim(),
       categorie_probleme: form.categorie_probleme,
-      gravite: form.gravite,
+      impact: form.impact,
       description_generale: form.description_generale.trim(),
       details_problematique: form.details_problematique.trim(),
       publication_anonyme: form.publication_anonyme,
@@ -123,7 +92,7 @@ const sauvegarderInfos = async () => {
       if (form.latitude !== null) body.latitude = form.latitude
     }
     await modifier(id, body)
-    successMsg.value = 'Signalement mis a jour avec succes'
+    successMsg.value = 'Bonne pratique mise à jour'
     setTimeout(() => { successMsg.value = null }, 3000)
   } catch (e: any) {
     erreurLocale.value = e?.data?.error || e?.message || 'Erreur lors de la sauvegarde'
@@ -165,45 +134,45 @@ onMounted(() => charger())
 <template>
   <div>
     <AdminPageHeader
-      :titre="badHabitDetail?.titre || 'Chargement...'"
-      sous-titre="Edition du signalement"
+      :titre="bonnePratique?.titre || 'Chargement...'"
+      sous-titre="Modifier la bonne pratique"
     >
       <template #actions>
-        <NuxtLink to="/admin/bad-habits" class="btn btn-ghost btn-sm">
+        <NuxtLink to="/admin/goodhabits" class="btn btn-ghost btn-sm">
           <font-awesome-icon icon="arrow-left" class="mr-1" /> Retour
         </NuxtLink>
       </template>
     </AdminPageHeader>
 
-    <div v-if="loading && !badHabitDetail" class="flex justify-center py-12">
+    <div v-if="loading && !bonnePratique" class="flex justify-center py-12">
       <span class="loading loading-spinner loading-lg" />
     </div>
 
-    <template v-else-if="badHabitDetail">
+    <template v-else-if="bonnePratique">
       <!-- Infos rapides -->
       <div class="flex items-center gap-4 mb-6">
         <div class="avatar placeholder">
           <div class="bg-neutral text-neutral-content rounded-full w-16 h-16 flex items-center justify-center">
-            <font-awesome-icon icon="triangle-exclamation" class="text-xl" />
+            <font-awesome-icon icon="thumbs-up" class="text-xl" />
           </div>
         </div>
         <div>
-          <h2 class="text-lg font-bold">{{ badHabitDetail.titre }}</h2>
+          <h2 class="text-lg font-bold">{{ bonnePratique.titre }}</h2>
           <p class="text-sm text-base-content/60">
-            Par {{ badHabitDetail.auteur_prenom }} {{ badHabitDetail.auteur_nom }} &mdash; {{ new Date(badHabitDetail.created_at).toLocaleDateString('fr-FR') }}
+            Par {{ bonnePratique.auteur_prenom }} {{ bonnePratique.auteur_nom }} &mdash; {{ new Date(bonnePratique.created_at).toLocaleDateString('fr-FR') }}
           </p>
           <div class="flex gap-2 mt-1">
-            <span class="badge badge-sm" :class="graviteBadgeClass(badHabitDetail.gravite)">
-              {{ graviteLabel(badHabitDetail.gravite) }}
+            <span class="badge badge-sm">
+              {{ libelleImpactGoodhabit(bonnePratique.impact) }}
             </span>
             <span class="badge badge-sm badge-outline">
-              {{ categorieLabel(badHabitDetail.categorie_probleme) }}
+              {{ libelleCategorieGoodhabit(bonnePratique.categorie_probleme) }}
             </span>
-            <span v-if="badHabitDetail.pays_nom" class="badge badge-xs badge-outline">
-              {{ badHabitDetail.pays_nom }}
+            <span v-if="bonnePratique.pays_nom" class="badge badge-xs badge-outline">
+              {{ bonnePratique.pays_nom }}
             </span>
             <span class="badge badge-xs badge-outline">
-              <font-awesome-icon icon="thumbs-up" class="mr-1" /> {{ badHabitDetail.nombre_soutiens }}
+              <font-awesome-icon icon="thumbs-up" class="mr-1" /> {{ bonnePratique.nombre_soutiens }}
             </span>
           </div>
         </div>
@@ -248,33 +217,25 @@ onMounted(() => charger())
                 <input v-model="form.titre" type="text" class="input input-bordered" required>
               </div>
               <div class="form-control">
-                <label class="label"><span class="label-text">Catégorie du probleme *</span></label>
+                <label class="label"><span class="label-text">Catégorie *</span></label>
                 <select v-model="form.categorie_probleme" class="select select-bordered" required>
-                  <option value="corruption">Corruption</option>
-                  <option value="service_public_defaillant">Service public defaillant</option>
-                  <option value="infrastructure_degradee">Infrastructure degradee</option>
-                  <option value="acces_services_limite">Acces services limite</option>
-                  <option value="insalubrite">Insalubrite</option>
-                  <option value="probleme_securite">Probleme sécurité</option>
-                  <option value="autre">Autre</option>
+                  <option v-for="o in CATEGORIES_GOODHABITS" :key="o.value" :value="o.value">{{ o.label }}</option>
                 </select>
               </div>
             </div>
 
             <!-- Detail categorie (si autre) -->
             <div v-if="form.categorie_probleme === 'autre'" class="form-control">
-              <label class="label"><span class="label-text">Preciser la catégorie</span></label>
-              <input v-model="form.categorie_probleme_detail" type="text" class="input input-bordered" placeholder="Preciser le type de probleme...">
+              <label class="label"><span class="label-text">Préciser la catégorie</span></label>
+              <input v-model="form.categorie_probleme_detail" type="text" class="input input-bordered" placeholder="Préciser la catégorie…">
             </div>
 
             <!-- Gravite + Etat -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div class="form-control">
-                <label class="label"><span class="label-text">Gravité</span></label>
-                <select v-model="form.gravite" class="select select-bordered">
-                  <option value="faible">Faible</option>
-                  <option value="elevee">Elevee</option>
-                  <option value="critique">Critique</option>
+                <label class="label"><span class="label-text">Impact</span></label>
+                <select v-model="form.impact" class="select select-bordered">
+                  <option v-for="o in IMPACTS_GOODHABITS" :key="o.value" :value="o.value">{{ o.label }}</option>
                 </select>
               </div>
               <div class="form-control">
@@ -305,26 +266,26 @@ onMounted(() => charger())
 
             <!-- Description generale -->
             <div class="form-control">
-              <label class="label"><span class="label-text">Description generale *</span></label>
+              <label class="label"><span class="label-text">Description générale *</span></label>
               <textarea v-model="form.description_generale" class="textarea textarea-bordered" rows="4" required />
             </div>
 
             <!-- Details problematique -->
             <div class="form-control">
-              <label class="label"><span class="label-text">Détails de la problematique *</span></label>
+              <label class="label"><span class="label-text">Modalités pour reproduire l’action *</span></label>
               <textarea v-model="form.details_problematique" class="textarea textarea-bordered" rows="4" required />
             </div>
 
-            <!-- Preuves et temoignages -->
+            <!-- Preuves et témoignages -->
             <div class="form-control">
-              <label class="label"><span class="label-text">Preuves et temoignages</span></label>
-              <textarea v-model="form.preuves_temoignages" class="textarea textarea-bordered" rows="3" placeholder="Temoignages, faits verifiables..." />
+              <label class="label"><span class="label-text">Preuves et témoignages</span></label>
+              <textarea v-model="form.preuves_temoignages" class="textarea textarea-bordered" rows="3" placeholder="Témoignages, faits vérifiables…" />
             </div>
 
-            <!-- Solutions proposees -->
+            <!-- Reproductibilité ailleurs -->
             <div class="form-control">
-              <label class="label"><span class="label-text">Solutions proposees</span></label>
-              <textarea v-model="form.solutions_proposees" class="textarea textarea-bordered" rows="3" placeholder="Quelles solutions envisagez-vous ?" />
+              <label class="label"><span class="label-text">Reproductibilité ailleurs</span></label>
+              <textarea v-model="form.solutions_proposees" class="textarea textarea-bordered" rows="3" placeholder="Comment d’autres communautés peuvent-elles s’en inspirer ?" />
             </div>
 
             <!-- Options de publication -->
@@ -338,7 +299,7 @@ onMounted(() => charger())
               <div class="form-control">
                 <label class="label cursor-pointer justify-start gap-3">
                   <input v-model="form.geolocalisation_autorisee" type="checkbox" class="toggle toggle-primary" />
-                  <span class="label-text">Geolocalisation autorisee</span>
+                  <span class="label-text">Géolocalisation autorisée</span>
                 </label>
               </div>
             </div>
@@ -408,7 +369,7 @@ onMounted(() => charger())
             </div>
           </div>
           <div v-else class="text-center text-base-content/50 py-8">
-            Aucune preuve associee a ce signalement
+            Aucune preuve associée à cette bonne pratique
           </div>
         </div>
       </div>

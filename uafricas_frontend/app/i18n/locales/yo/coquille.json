@@ -138,9 +138,9 @@
           "label": "Ideaforces",
           "description": "Pín àwọn èrò àti ìtọ́sọ́nà lórí àwọn ọ̀rọ̀ ìdàgbàsókè"
         },
-        "badgoodhabits": {
-          "label": "BadGoodhabits",
-          "description": "Tú àṣírí tàbí gbóríyìn fún àwọn ìwà"
+        "goodhabits": {
+          "label": "Goodhabits",
+          "description": "Gbé èyí tó dára jù ga"
         }
       }
     },
@@ -438,8 +438,7 @@
     "mon_espace": "Àyè mi",
     "gouvernance": "Ìṣèjọba",
     "factcheck": "FactCheck",
-    "badhabits": "BadGoodhabits",
-    "bad_good_habits": "BadGoodHabits",
+    "goodhabits": "Goodhabits",
     "ideaforces": "IdeaForces",
     "bibliotheques": "Àwọn ilé ìkàwé",
     "actions": "Àwọn ìgbésẹ̀",

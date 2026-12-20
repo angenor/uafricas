@@ -496,9 +496,14 @@ onMounted(async () => {
           <!-- La maquette écrit « Nouvelle Salle ». Le bouton n'en crée aucune :
                une salle publique naît d'une proposition soumise à validation.
                Le libellé dit ce qui va réellement se passer. -->
-          <AfricansBouton icone="fa-solid fa-lightbulb" @click="ouvrirProposition">
-            {{ $t('afrolang.accueil.proposer') }}
-          </AfricansBouton>
+          <div class="flex flex-wrap gap-3">
+            <AfricansBouton variante="secondaire" icone="fa-solid fa-book-open" vers="/afrolang/lexique">
+              {{ $t('afrolang.lexique.lien') }}
+            </AfricansBouton>
+            <AfricansBouton icone="fa-solid fa-lightbulb" @click="ouvrirProposition">
+              {{ $t('afrolang.accueil.proposer') }}
+            </AfricansBouton>
+          </div>
         </template>
       </AfricansFilAriane>
     </template>

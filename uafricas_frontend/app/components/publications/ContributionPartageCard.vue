@@ -16,7 +16,7 @@ const resoudreUrl = (url: string | null | undefined): string | null => {
   return url.startsWith('http') ? url : `${apiBase}${url}`
 }
 
-type TypeContribution = 'factcheck' | 'badhabits' | 'ideaforces'
+type TypeContribution = 'factcheck' | 'goodhabits' | 'ideaforces'
 
 const STYLES: Record<TypeContribution, {
   label: string
@@ -48,15 +48,15 @@ const STYLES: Record<TypeContribution, {
     bordureHover: 'hover:border-af-or/40',
     path: '/universite/gouvernance/ideaforces',
   },
-  badhabits: {
-    label: 'BadGoodhabits',
-    icon: ['fas', 'triangle-exclamation'],
-    bande: 'from-af-faux to-af-faux',
-    badge: 'bg-af-faux/10 text-af-faux',
-    iconeBg: 'bg-af-faux/10 text-af-faux',
-    titreHover: 'group-hover:text-af-faux',
-    bordureHover: 'hover:border-af-faux/40',
-    path: '/universite/gouvernance/bad-good-habits',
+  goodhabits: {
+    label: 'Goodhabits',
+    icon: ['fas', 'thumbs-up'],
+    bande: 'from-af-vert to-af-vert',
+    badge: 'bg-af-vert/10 text-af-vert',
+    iconeBg: 'bg-af-vert/10 text-af-vert',
+    titreHover: 'group-hover:text-af-vert',
+    bordureHover: 'hover:border-af-vert/40',
+    path: '/universite/gouvernance/goodhabits',
   },
 }
 

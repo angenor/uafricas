@@ -91,5 +91,10 @@
     "photo_modifiee": "Fotografia atualizada com sucesso",
     "erreur_mot_de_passe": "Erro ao alterar a palavra-passe",
     "mot_de_passe_modifie": "Palavra-passe alterada com sucesso"
+  },
+  "identification": {
+    "niveau_1": "Inscrito com o e-mail",
+    "niveau_2": "Número de telefone indicado",
+    "niveau_3": "Identidade validada"
   }
 }

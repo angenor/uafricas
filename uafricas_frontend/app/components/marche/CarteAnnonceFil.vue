@@ -48,6 +48,7 @@ const photo = computed(() => urlMedia(props.annonce.photo_url))
 const auteur = computed(() => ({
   nom: `${props.annonce.user.prenom ?? ''} ${props.annonce.user.nom ?? ''}`.trim() || t('marche.fil.un_membre'),
   action: t('marche.fil.action'),
+  id: props.annonce.user.uid,
 }))
 
 /**

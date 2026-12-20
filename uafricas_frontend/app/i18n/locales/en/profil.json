@@ -91,5 +91,10 @@
     "photo_modifiee": "Photo updated successfully",
     "erreur_mot_de_passe": "Failed to change the password",
     "mot_de_passe_modifie": "Password changed successfully"
+  },
+  "identification": {
+    "niveau_1": "Signed up with email",
+    "niveau_2": "Phone number provided",
+    "niveau_3": "Identity verified"
   }
 }

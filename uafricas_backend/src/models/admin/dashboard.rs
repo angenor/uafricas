@@ -23,7 +23,7 @@ pub struct DashboardStats {
     pub livres: StatsSimple,
     pub radio_tv: StatsRadioTv,
     pub factchecks: StatsFactchecks,
-    pub bad_habits: StatsBadHabits,
+    pub goodhabits: StatsBonnesPratiques,
     pub idea_forces: StatsSimple,
     pub fiches_pays: StatsFichesPays,
     pub audit: StatsAudit,
@@ -127,16 +127,16 @@ pub struct FactcheckParVerdict {
 }
 
 #[derive(Debug, Serialize)]
-pub struct StatsBadHabits {
+pub struct StatsBonnesPratiques {
     pub total: i64,
-    pub par_gravite: BadHabitParGravite,
+    pub par_impact: BonnePratiqueParImpact,
 }
 
 #[derive(Debug, Serialize)]
-pub struct BadHabitParGravite {
+pub struct BonnePratiqueParImpact {
     pub faible: i64,
-    pub elevee: i64,
-    pub critique: i64,
+    pub fort: i64,
+    pub exemplaire: i64,
 }
 
 #[derive(Debug, Serialize)]
@@ -196,10 +196,10 @@ pub struct StatsRow {
     pub factchecks_partiellement_vrai: i64,
     pub factchecks_trompeur: i64,
     pub factchecks_non_verifie: i64,
-    pub bad_habits_total: i64,
-    pub bad_habits_faible: i64,
-    pub bad_habits_elevee: i64,
-    pub bad_habits_critique: i64,
+    pub goodhabits_total: i64,
+    pub goodhabits_faible: i64,
+    pub goodhabits_fort: i64,
+    pub goodhabits_exemplaire: i64,
     pub idea_forces_total: i64,
     pub fiches_pays_total: i64,
     pub contributions_en_attente: i64,
@@ -278,12 +278,12 @@ impl StatsRow {
                     non_verifie: self.factchecks_non_verifie,
                 },
             },
-            bad_habits: StatsBadHabits {
-                total: self.bad_habits_total,
-                par_gravite: BadHabitParGravite {
-                    faible: self.bad_habits_faible,
-                    elevee: self.bad_habits_elevee,
-                    critique: self.bad_habits_critique,
+            goodhabits: StatsBonnesPratiques {
+                total: self.goodhabits_total,
+                par_impact: BonnePratiqueParImpact {
+                    faible: self.goodhabits_faible,
+                    fort: self.goodhabits_fort,
+                    exemplaire: self.goodhabits_exemplaire,
                 },
             },
             idea_forces: StatsSimple { total: self.idea_forces_total },

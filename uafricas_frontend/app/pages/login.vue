@@ -77,6 +77,7 @@ const handleLogin = async () => {
         :placeholder="t('auth.champs.mot_de_passe_placeholder')"
         autocomplete="current-password"
         obligatoire
+        revelable
         :desactive="loading"
       />
 

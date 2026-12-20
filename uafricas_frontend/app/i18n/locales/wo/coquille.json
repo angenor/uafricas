@@ -138,9 +138,9 @@
           "label": "Ideaforces",
           "description": "Séddoo xalaat ak yoon ci mbiri yokkute"
         },
-        "badgoodhabits": {
-          "label": "BadGoodhabits",
-          "description": "Yégle walla sant ay jikko"
+        "goodhabits": {
+          "label": "Goodhabits",
+          "description": "Yëkkatil li gëna baax"
         }
       }
     },
@@ -438,8 +438,7 @@
     "mon_espace": "Sama Béreb",
     "gouvernance": "Njiiteef",
     "factcheck": "FactCheck",
-    "badhabits": "BadGoodhabits",
-    "bad_good_habits": "BadGoodHabits",
+    "goodhabits": "Goodhabits",
     "ideaforces": "IdeaForces",
     "bibliotheques": "Dencukaay téere yi",
     "actions": "Jëf yi",

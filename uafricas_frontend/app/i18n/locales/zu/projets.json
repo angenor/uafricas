@@ -242,15 +242,6 @@
     }
   },
   "gouvernance": {
-    "categories_probleme": {
-      "corruption": "Inkohlakalo",
-      "service_public_defaillant": "Insizakalo yomphakathi ehlulekayo",
-      "infrastructure_degradee": "Ingqalasizinda ewohlokile",
-      "acces_services_limite": "Ukufinyelela okulinganiselwe ezinsizakalweni",
-      "insalubrite": "Ukungcola",
-      "probleme_securite": "Ezokuphepha",
-      "autre": "Okunye"
-    },
     "categories_proposition": {
       "amelioration_gouvernance": "Ukubusa",
       "education_formation": "Imfundo",

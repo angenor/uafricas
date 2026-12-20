@@ -245,7 +245,7 @@ const onFicheCreee = () => {
               </span>
             </div>
             <p class="text-[14px]/[1.5] text-af-corps">
-              <NuxtLink :to="`/profil/${r.demandeur_id}`" class="font-semibold text-af-chocolat hover:underline">{{ r.demandeur_nom }}</NuxtLink>,
+              <NuxtLink :to="`/profil/${r.demandeur_id}`" class="font-semibold text-af-chocolat hover:underline">{{ r.demandeur_nom }}</NuxtLink> <AfricansPointIdentification :membre="r.demandeur_id" />,
               {{ r.fonction }}, le {{ formaterDate(r.created_at) }}
             </p>
             <blockquote class="border-s-2 border-af-bordure ps-3 text-[14px]/[1.5] whitespace-pre-line text-af-corps">{{ r.message }}</blockquote>

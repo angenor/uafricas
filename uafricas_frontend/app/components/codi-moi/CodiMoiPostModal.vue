@@ -23,7 +23,7 @@
                 </div>
                 <div>
                   <h2 class="font-bold text-xl text-af-encre">
-                    {{ post.auteur.prenom }} {{ post.auteur.nom }}
+                    {{ post.auteur.prenom }} {{ post.auteur.nom }} <AfricansPointIdentification :membre="post.auteur.id" />
                   </h2>
                   <div class="flex items-center flex-wrap gap-x-2 text-sm text-af-atone">
                     <span>{{ formaterRelatif(post.created_at) }}</span>
@@ -223,7 +223,7 @@
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center space-x-2 mb-1">
                     <span class="font-semibold text-af-encre text-sm">
-                      {{ commentaire.auteur.prenom }} {{ commentaire.auteur.nom }}
+                      {{ commentaire.auteur.prenom }} {{ commentaire.auteur.nom }} <AfricansPointIdentification :membre="commentaire.auteur.id" />
                     </span>
                     <span class="text-xs text-af-atone">
                       {{ formaterRelatif(commentaire.created_at) }}

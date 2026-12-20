@@ -180,7 +180,7 @@ onMounted(async () => {
               <span class="grid size-8 shrink-0 place-items-center rounded-full text-[13px] font-bold tabular-nums" :class="MEDAILLES[ligne.rang] ?? 'bg-af-bordure text-af-corps'">{{ ligne.rang }}</span>
               <AfricansAvatar :nom="`${ligne.prenom} ${ligne.nom}`" :src="urlMedia(ligne.photo_url) ?? undefined" :taille="36" />
               <NuxtLink :to="`/profil/${ligne.utilisateur_id}`" class="min-w-0 flex-1 truncate text-[15px]/[1.4] font-bold text-af-encre hover:text-af-chocolat">
-                {{ ligne.prenom }} {{ ligne.nom }}<template v-if="ligne.utilisateur_id === resultats.moi?.utilisateur_id"> (vous)</template>
+                {{ ligne.prenom }} {{ ligne.nom }} <AfricansPointIdentification :membre="ligne.utilisateur_id" /><template v-if="ligne.utilisateur_id === resultats.moi?.utilisateur_id"> (vous)</template>
               </NuxtLink>
               <span class="shrink-0 text-[14px]/[1.4] tabular-nums text-af-corps">
                 <strong class="text-af-encre">{{ ligne.bonnes }}</strong>/{{ resultats.defi.nombre_epreuves }}

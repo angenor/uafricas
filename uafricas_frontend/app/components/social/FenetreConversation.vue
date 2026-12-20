@@ -73,6 +73,7 @@ watch(() => messages.value.length, defilerEnBas)
       <NuxtLink :to="`/profil/${ami.id}`" class="font-semibold text-af-encre text-sm truncate hover:text-custom-chocolat">
         {{ ami.prenom }} {{ ami.nom }}
       </NuxtLink>
+      <AfricansPointIdentification :membre="ami.id" />
     </header>
 
     <!-- Contexte annonce (Marché Africain) -->

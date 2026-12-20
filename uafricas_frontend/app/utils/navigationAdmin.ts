@@ -8,6 +8,11 @@
  * porte une `file` affiche le nombre d'éléments qui attendent une décision ;
  * ce nombre vient de `GET /api/admin/a-traiter`, dont la clé est le seul
  * contrat (`handlers/admin/dashboard.rs`).
+ *
+ * Chaque écran dit quelle permission l'ouvre (`acces`, sur le groupe ou sur
+ * l'entrée) : celle que le serveur exige pour sa liste. Le menu, ⌘K et le
+ * middleware s'en servent pour ne montrer à un modérateur que ses écrans ;
+ * la vraie garde reste celle du serveur.
  */
 
 /** Clés servies par `GET /api/admin/a-traiter`. */
@@ -22,6 +27,7 @@ export type CleFileAdmin =
   | 'partenariats'
   | 'publicites'
   | 'experts'
+  | 'identites'
   | 'bibliotheques'
   | 'contributions'
   | 'contributions_signalees'
@@ -29,9 +35,18 @@ export type CleFileAdmin =
   | 'propositions_medias'
   | 'medias_signales'
   | 'propositions_afrolang'
+  | 'liens_afrolang'
+  | 'mots_lexique'
   | 'candidatures'
   | 'factcheck_signales'
   | 'signalements_retrouve_amis'
+
+/**
+ * Permissions `ressource.action` dont une seule suffit. `ADMINISTRATEUR` :
+ * réservé aux rôles admin et super_admin, quelle que soit la permission.
+ */
+export type AccesAdmin = readonly string[]
+export const ADMINISTRATEUR = 'administrateur'
 
 export interface EntreeAdmin {
   libelle: string
@@ -45,10 +60,13 @@ export interface EntreeAdmin {
   motsCles?: string[]
   /** Filtres posés quand on ouvre l'écran DEPUIS sa file (tuile, « À traiter »). */
   filtre?: Record<string, string>
+  /** Remplace l'accès du groupe. */
+  acces?: AccesAdmin
 }
 
 export interface GroupeAdmin {
   libelle: string
+  acces: AccesAdmin
   entrees: EntreeAdmin[]
 }
 
@@ -67,14 +85,16 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
     groupes: [
       {
         libelle: 'Afripulse',
+        acces: ['fiche_pays.gerer'],
         entrees: [
           { libelle: 'Fiches territoires', icone: 'earth-africa', route: '/admin/profils-pays', motsCles: ['pays', 'profils', 'sites', 'recettes', 'personnalités'] },
-          { libelle: 'Contributions', icone: 'clipboard-list', route: '/admin/profils-pays/contributions', file: 'contributions', attente: ['contribution aux fiches pays', 'contributions aux fiches pays'] },
-          { libelle: 'Contributions signalées', icone: 'flag', route: '/admin/profils-pays/contributions-suspendues', file: 'contributions_signalees', attente: ['contribution suspendue par ses signalements', 'contributions suspendues par leurs signalements'] },
+          { libelle: 'Contributions', icone: 'clipboard-list', route: '/admin/profils-pays/contributions', acces: ['fiche_pays.moderer', 'fiche_pays.gerer'], file: 'contributions', attente: ['contribution aux fiches pays', 'contributions aux fiches pays'] },
+          { libelle: 'Contributions signalées', icone: 'flag', route: '/admin/profils-pays/contributions-suspendues', acces: ['fiche_pays.moderer', 'fiche_pays.gerer'], file: 'contributions_signalees', attente: ['contribution suspendue par ses signalements', 'contributions suspendues par leurs signalements'] },
         ],
       },
       {
         libelle: 'Culture',
+        acces: ['culture.voir'],
         entrees: [
           { libelle: 'Codi-Moi', icone: 'quote-left', route: '/admin/codimoi', motsCles: ['proverbes', 'citations'] },
           { libelle: 'Centres culturels', icone: 'landmark', route: '/admin/centres-culturels' },
@@ -83,14 +103,16 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
       },
       {
         libelle: 'Gouvernance',
+        acces: ['gouvernance.voir'],
         entrees: [
           { libelle: 'FactCheck', icone: 'circle-check', route: '/admin/factcheck', file: 'factcheck_signales', filtre: { etat: 'suspendu' }, attente: ['FactCheck suspendu par ses signalements', 'FactCheck suspendus par leurs signalements'], motsCles: ['préjugés', 'vérification'] },
-          { libelle: 'Mauvaises pratiques', icone: 'triangle-exclamation', route: '/admin/bad-habits' },
+          { libelle: 'Bonnes pratiques', icone: 'thumbs-up', route: '/admin/goodhabits' },
           { libelle: 'Idées forces', icone: 'star', route: '/admin/idea-forces' },
         ],
       },
       {
         libelle: 'Médias',
+        acces: ['media.voir'],
         entrees: [
           { libelle: 'Télévision', icone: 'tv', route: '/admin/television', motsCles: ['chaînes'] },
           { libelle: 'Radio', icone: 'radio', route: '/admin/radio', motsCles: ['stations'] },
@@ -98,14 +120,15 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
           { libelle: 'Épisodes à valider', icone: 'clipboard-check', route: '/admin/medias/moderation-episodes', file: 'episodes', attente: ['épisode à valider', 'épisodes à valider'] },
           { libelle: 'Propositions médias', icone: 'inbox', route: '/admin/medias/propositions', file: 'propositions_medias', attente: ['proposition de média', 'propositions de médias'] },
           { libelle: 'Médias signalés', icone: 'flag', route: '/admin/medias/signalements', file: 'medias_signales', attente: ['média suspendu par ses signalements', 'médias suspendus par leurs signalements'] },
-          { libelle: 'Vidafrica', icone: 'closed-captioning', route: '/admin/vidafrica', motsCles: ['vidéos', 'sous-titres'] },
-          { libelle: 'Bibliothèque', icone: 'book', route: '/admin/livres', motsCles: ['livres', 'publications'] },
+          { libelle: 'Vidafrica', icone: 'closed-captioning', route: '/admin/vidafrica', acces: ['media_content.voir'], motsCles: ['vidéos', 'sous-titres'] },
+          { libelle: 'Bibliothèque', icone: 'book', route: '/admin/livres', acces: ['livre.voir'], motsCles: ['livres', 'publications'] },
         ],
       },
       {
         libelle: 'Université',
+        acces: ['programme.voir'],
         entrees: [
-          { libelle: 'Formations', icone: 'chalkboard-user', route: '/admin/mooc', motsCles: ['mooc', 'cours'] },
+          { libelle: 'Formations', icone: 'chalkboard-user', route: '/admin/mooc', acces: ['mooc.voir'], motsCles: ['mooc', 'cours'] },
           { libelle: 'Facultés (INUDA)', icone: 'building-columns', route: '/admin/facultes' },
           { libelle: 'Écoles partenaires', icone: 'school', route: '/admin/ecoles-partenaires' },
           { libelle: "Programmes d'échange", icone: 'plane', route: '/admin/programmes', motsCles: ['sabbatiques'] },
@@ -114,6 +137,7 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
       },
       {
         libelle: 'Innovation',
+        acces: ['innovation.voir'],
         entrees: [
           { libelle: 'Innovations', icone: 'rocket', route: '/admin/innovations' },
           { libelle: 'Projets', icone: 'diagram-project', route: '/admin/projets' },
@@ -122,13 +146,16 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
       },
       {
         libelle: 'AfroLang',
+        acces: ['afrolang.voir'],
         entrees: [
           { libelle: 'Salles publiques', icone: 'door-open', route: '/admin/salles' },
-          { libelle: 'Salles privées', icone: 'lock', route: '/admin/salles-privees' },
+          { libelle: 'Salles privées', icone: 'lock', route: '/admin/salles-privees', acces: ['afrolang.modifier'] },
           { libelle: 'Sessions', icone: 'display', route: '/admin/sessions' },
           { libelle: 'Propositions de salles', icone: 'circle-check', route: '/admin/afrolang/propositions', file: 'propositions_afrolang', attente: ['proposition de salle AfroLang', 'propositions de salles AfroLang'] },
-          { libelle: 'Modérateurs attitrés', icone: 'user-shield', route: '/admin/afrolang/moderateurs' },
-          { libelle: 'Liens externes', icone: 'link', route: '/admin/afrolang/liens-externes' },
+          { libelle: 'Modérateurs attitrés', icone: 'user-shield', route: '/admin/afrolang/moderateurs', acces: ['afrolang.modifier'] },
+          { libelle: 'Publications des salles', icone: 'file-lines', route: '/admin/afrolang/publications', acces: ['afrolang_publication.moderer', 'afrolang.modifier'], motsCles: ['documents', 'vidéos', 'ressources'] },
+          { libelle: 'Liens à valider', icone: 'link', route: '/admin/afrolang/liens-externes', file: 'liens_afrolang', attente: ['lien Afrolang à valider', 'liens Afrolang à valider'], acces: ['afrolang_publication.moderer', 'afrolang.modifier'] },
+          { libelle: 'Lexique', icone: 'book-open', route: '/admin/afrolang/lexique', file: 'mots_lexique', attente: ['mot du lexique Afrolang à valider', 'mots du lexique Afrolang à valider'], acces: ['afrolang_publication.moderer', 'afrolang.modifier'], motsCles: ['mots', 'dictionnaire', 'traduction'] },
         ],
       },
     ],
@@ -140,6 +167,7 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
     groupes: [
       {
         libelle: 'Épreuves',
+        acces: ['jeu.gerer'],
         entrees: [
           { libelle: 'Revue des épreuves', icone: 'list-check', route: '/admin/activites/revue', file: 'epreuves', attente: ['épreuve à revoir', 'épreuves à revoir'], motsCles: ['candidates', 'dériver', 'valider'] },
           { libelle: 'Épreuves', icone: 'circle-question', route: '/admin/activites/epreuves', motsCles: ['questions'] },
@@ -150,13 +178,15 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
       },
       {
         libelle: 'Contes',
+        acces: ['jeu.gerer'],
         entrees: [
           { libelle: 'Contes du terroir', icone: 'book-open', route: '/admin/activites/contes', motsCles: ['veillée', 'griot'] },
-          { libelle: 'Relecture des contes', icone: 'feather', route: '/admin/activites/contes/relecture', file: 'contes', attente: ['conte à relire', 'contes à relire'] },
+          { libelle: 'Relecture des contes', icone: 'feather', route: '/admin/activites/contes/relecture', acces: ['conte.relire'], file: 'contes', attente: ['conte à relire', 'contes à relire'] },
         ],
       },
       {
         libelle: 'Concours et joutes',
+        acces: ['jeu.gerer'],
         entrees: [
           { libelle: 'Concours', icone: 'images', route: '/admin/activites/concours', motsCles: ['tournois', 'photos'] },
           { libelle: 'Participations', icone: 'image', route: '/admin/activites/participations', file: 'participations', attente: ['participation de concours', 'participations de concours'] },
@@ -168,6 +198,7 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
       },
       {
         libelle: 'Joueurs',
+        acces: ['jeu.gerer'],
         entrees: [
           { libelle: 'Joueurs', icone: 'users', route: '/admin/activites/joueurs', motsCles: ['scores'] },
         ],
@@ -181,6 +212,7 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
     groupes: [
       {
         libelle: 'Rendez-vous du jeu',
+        acces: ['jeu.gerer'],
         entrees: [
           { libelle: "Journées d'un pays", icone: 'calendar-day', route: '/admin/activites/journees' },
           { libelle: 'Grand Quiz', icone: 'list-ol', route: '/admin/activites/quiz' },
@@ -192,6 +224,7 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
       },
       {
         libelle: 'Plateforme',
+        acces: ['evenement.voir'],
         entrees: [
           { libelle: 'Événements', icone: 'calendar', route: '/admin/evenements', motsCles: ['webinaires', 'streaming'] },
         ],
@@ -205,17 +238,20 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
     groupes: [
       {
         libelle: 'Membres',
+        acces: ['utilisateur.voir'],
         entrees: [
           { libelle: 'Utilisateurs', icone: 'user', route: '/admin/utilisateurs', motsCles: ['membres', 'comptes'] },
-          { libelle: 'Experts', icone: 'user-tie', route: '/admin/experts', file: 'experts', attente: ['candidature d\'expert', 'candidatures d\'experts'], motsCles: ['diapertise', 'expertise'] },
-          { libelle: 'Bibliothèques humaines', icone: 'book-open', route: '/admin/bibliotheques-humaines', motsCles: ['humantech'] },
-          { libelle: 'Demandes de bibliothèque humaine', icone: 'inbox', route: '/admin/bibliotheque/humaine', file: 'bibliotheques', attente: ['demande de bibliothèque humaine', 'demandes de bibliothèque humaine'] },
-          { libelle: 'Retrouve Amis', icone: 'magnifying-glass', route: '/admin/retrouve-amis' },
-          { libelle: 'Signalements Retrouve Amis', icone: 'flag', route: '/admin/retrouve-amis/signalements', file: 'signalements_retrouve_amis', attente: ['signalement Retrouve Amis', 'signalements Retrouve Amis'] },
+          { libelle: "Pièces d'identité", icone: 'id-card', route: '/admin/identites', acces: ['identite.verifier'], file: 'identites', attente: ['pièce d\'identité à contrôler', 'pièces d\'identité à contrôler'], motsCles: ['passeport', 'vérification', 'point vert'] },
+          { libelle: 'Experts', icone: 'user-tie', route: '/admin/experts', acces: ['expertise.voir'], file: 'experts', attente: ['candidature d\'expert', 'candidatures d\'experts'], motsCles: ['diapertise', 'expertise'] },
+          { libelle: 'Bibliothèques humaines', icone: 'book-open', route: '/admin/bibliotheques-humaines', acces: ['bibliotheque_humaine.voir'], motsCles: ['humantech'] },
+          { libelle: 'Demandes de bibliothèque humaine', icone: 'inbox', route: '/admin/bibliotheque/humaine', acces: ['bibliotheque_humaine.voir'], file: 'bibliotheques', attente: ['demande de bibliothèque humaine', 'demandes de bibliothèque humaine'] },
+          { libelle: 'Retrouve Amis', icone: 'magnifying-glass', route: '/admin/retrouve-amis', acces: ['retrouve_amis.voir'] },
+          { libelle: 'Signalements Retrouve Amis', icone: 'flag', route: '/admin/retrouve-amis/signalements', acces: ['retrouve_amis.voir'], file: 'signalements_retrouve_amis', attente: ['signalement Retrouve Amis', 'signalements Retrouve Amis'] },
         ],
       },
       {
         libelle: 'Partenaires',
+        acces: ['utilisateur.voir'],
         entrees: [
           { libelle: 'Demandes de partenariat', icone: 'handshake', route: '/admin/partenaires/demandes', file: 'partenariats', attente: ['demande de partenariat', 'demandes de partenariat'] },
           { libelle: 'Annonces du fil', icone: 'bullhorn', route: '/admin/partenaires/publicites', file: 'publicites', attente: ['annonce de partenaire à relire', 'annonces de partenaires à relire'], motsCles: ['publicités', 'sponsorisé'] },
@@ -225,6 +261,7 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
       },
       {
         libelle: 'AfroZMarket',
+        acces: ['marketplace.voir'],
         entrees: [
           { libelle: 'Annonces du marché', icone: 'store', route: '/admin/annonces', file: 'annonces', filtre: { etat: 'en_attente' }, attente: ['annonce du marché en attente', 'annonces du marché en attente'], motsCles: ['marketplace'] },
           { libelle: 'Acteurs ZLECAf', icone: 'building', route: '/admin/zlecaf/acteurs', file: 'acteurs_zlecaf', attente: ['acteur AfroZMarket à vérifier', 'acteurs AfroZMarket à vérifier'], motsCles: ['annuaire', 'fiches'] },
@@ -236,6 +273,7 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
       },
       {
         libelle: 'Engagement',
+        acces: ['engagement.gerer'],
         entrees: [
           { libelle: 'Barème', icone: 'sliders', route: '/admin/engagement/regles', motsCles: ['points', 'règles'] },
           { libelle: 'Catégories de points', icone: 'layer-group', route: '/admin/engagement/categories' },
@@ -255,6 +293,7 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
     groupes: [
       {
         libelle: 'Référentiels',
+        acces: ['referentiel.voir'],
         entrees: [
           { libelle: 'Territoires', icone: 'globe', route: '/admin/pays', motsCles: ['pays'] },
           { libelle: 'Domaines et secteurs', icone: 'layer-group', route: '/admin/domaines' },
@@ -266,6 +305,7 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
       },
       {
         libelle: 'Traductions',
+        acces: ['i18n.gerer'],
         entrees: [
           { libelle: 'Langues', icone: 'language', route: '/admin/traductions/langues' },
           { libelle: 'Clés à traduire', icone: 'key', route: '/admin/traductions/cles', motsCles: ['i18n'] },
@@ -273,10 +313,11 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
       },
       {
         libelle: 'Accès et suivi',
+        acces: ['utilisateur.voir'],
         entrees: [
           { libelle: 'Rôles et permissions', icone: 'shield-halved', route: '/admin/roles' },
-          { libelle: "Journal d'audit", icone: 'clock-rotate-left', route: '/admin/audit', motsCles: ['logs', 'historique'] },
-          { libelle: 'Statistiques', icone: 'chart-column', route: '/admin/statistiques', motsCles: ['tableau de bord', 'totaux', 'tendances', 'chiffres'] },
+          { libelle: "Journal d'audit", icone: 'clock-rotate-left', route: '/admin/audit', acces: ['audit.voir'], motsCles: ['logs', 'historique'] },
+          { libelle: 'Statistiques', icone: 'chart-column', route: '/admin/statistiques', acces: [ADMINISTRATEUR], motsCles: ['tableau de bord', 'totaux', 'tendances', 'chiffres'] },
         ],
       },
     ],
@@ -287,10 +328,11 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
 export interface EntreeSituee extends EntreeAdmin {
   espace: EspaceAdmin
   groupe: GroupeAdmin
+  acces: AccesAdmin
 }
 
 export const ENTREES_ADMIN: EntreeSituee[] = ESPACES_ADMIN.flatMap(espace =>
-  espace.groupes.flatMap(groupe => groupe.entrees.map(e => ({ ...e, espace, groupe }))),
+  espace.groupes.flatMap(groupe => groupe.entrees.map(e => ({ ...e, espace, groupe, acces: e.acces ?? groupe.acces }))),
 )
 
 /** Les entrées qui portent une file, dans l'ordre du menu. */

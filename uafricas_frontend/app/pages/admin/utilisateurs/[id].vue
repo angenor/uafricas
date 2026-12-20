@@ -357,7 +357,7 @@ onMounted(() => charger())
             </tbody>
           </table>
           <div class="flex gap-2 mt-4">
-            <input v-model="nouveauRoleId" type="text" class="input input-bordered input-sm flex-1" placeholder="ID du role a assigner">
+            <AdminSelecteurRole v-model="nouveauRoleId" class="select-sm flex-1" :exclus="utilisateurDetail.roles.map(r => r.id)" />
             <button class="btn btn-primary btn-sm" :disabled="!nouveauRoleId" @click="ajouterRole">
               <font-awesome-icon icon="plus" class="mr-1" /> Assigner
             </button>

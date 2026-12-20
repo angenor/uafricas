@@ -231,7 +231,7 @@ const surRaccourciRecherche = (e: KeyboardEvent) => {
 // compte, lui, les donne toutes. Une seule source les décrit.
 const liensCompte = computed(() => [
   ...NAV_COMPTE.filter(e => e.dansLeMenu),
-  ...(userStore.isAdmin
+  ...(userStore.accesAdmin
     ? [{ libelle: 'Administration', cle: 'coquille.barre.administration', vers: '/admin', icone: 'fa-solid fa-shield-halved' }]
     : []),
 ])

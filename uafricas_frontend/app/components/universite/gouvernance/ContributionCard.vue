@@ -34,7 +34,8 @@
           </svg>
         </div>
         <div class="text-sm">
-          <span class="font-medium">{{ contribution.auteur.prenom }} {{ contribution.auteur.nom }}</span>
+          <span class="font-medium">{{ `${contribution.auteur.prenom} ${contribution.auteur.nom}`.trim() || $t('publications.anonyme') }}</span>
+          <AfricansPointIdentification class="ms-1" :membre="contribution.auteur.id" />
           <span class="text-af-atone ms-2">{{ formatDate(contribution.dateCreation) }}</span>
         </div>
       </div>
@@ -45,7 +46,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
         </svg>
-        <span>{{ contribution.localisation.ville }}, {{ contribution.localisation.pays }}</span>
+        <span>{{ [contribution.localisation.ville, contribution.localisation.pays].filter(Boolean).join(', ') }}</span>
       </div>
 
       <!-- Tags -->
@@ -81,7 +82,7 @@
         </div>
         <!-- `contribution.type` est transmis tel quel : seul `factcheck` figure
              parmi les familles éligibles, le bouton se masque donc de lui-même
-             pour les mauvaises habitudes et les idées-forces. -->
+             pour les bonnes pratiques et les idées-forces. -->
         <span @click.stop>
           <EngagementOffrirCadeauBouton
             :type-objet="contribution.type"
@@ -109,7 +110,7 @@ defineProps<{
 const getTypeLabel = (type: string) => {
   const labels: Record<string, string> = {
     factcheck: 'FactCheck',
-    badhabits: 'BadGoodhabits',
+    goodhabits: 'Goodhabits',
     ideaforces: 'IdeaForces'
   }
   return labels[type] || type
@@ -118,7 +119,7 @@ const getTypeLabel = (type: string) => {
 const getTypeClasses = (type: string) => {
   const classes: Record<string, string> = {
     factcheck: 'bg-af-indigo/10 text-af-indigo',
-    badhabits: 'bg-af-faux/10 text-af-faux',
+    goodhabits: 'bg-af-vert/10 text-af-vert',
     ideaforces: 'bg-af-or/15 text-af-chocolat'
   }
   return classes[type] || 'bg-af-fond text-af-encre'

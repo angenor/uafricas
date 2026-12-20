@@ -235,6 +235,7 @@ pub async fn modifier_role(
     verifier_permission!(admin, "utilisateur", "modifier");
 
     let id = chemin.into_inner();
+    admin.exiger_role_delegable(pool.get_ref(), id).await?;
 
     // Verifier que le role n'est pas systeme
     let est_systeme: bool = sqlx::query_scalar(
@@ -321,6 +322,7 @@ pub async fn supprimer_role(
     verifier_permission!(admin, "utilisateur", "supprimer");
 
     let id = chemin.into_inner();
+    admin.exiger_role_delegable(pool.get_ref(), id).await?;
 
     // Verifier que le role n'est pas systeme
     let est_systeme: bool = sqlx::query_scalar(
@@ -392,6 +394,9 @@ pub async fn assigner_permissions(
     verifier_permission!(admin, "utilisateur", "modifier");
 
     let role_id = chemin.into_inner();
+    // Le rôle tel qu'il est, puis tel qu'on veut le faire.
+    admin.exiger_role_delegable(pool.get_ref(), role_id).await?;
+    admin.exiger_permissions_delegables(pool.get_ref(), &body.permission_ids).await?;
 
     // Verifier que le role existe
     let existe: bool = sqlx::query_scalar(
@@ -405,23 +410,23 @@ pub async fn assigner_permissions(
         return Err(ApiErreur::NonTrouve("Role non trouve".into()));
     }
 
-    // Supprimer les permissions existantes et reassigner
+    // Supprimer les permissions existantes et reassigner, d'un seul tenant :
+    // une erreur au milieu laissait le rôle sans aucun droit.
+    let mut tx = pool.begin().await?;
     sqlx::query("DELETE FROM iam.role_permission WHERE role_id = $1")
         .bind(role_id)
-        .execute(pool.get_ref())
+        .execute(&mut *tx)
         .await?;
-
-    for perm_id in &body.permission_ids {
-        sqlx::query(
-            "INSERT INTO iam.role_permission (role_id, permission_id)
-             VALUES ($1, $2)
-             ON CONFLICT DO NOTHING"
-        )
-        .bind(role_id)
-        .bind(perm_id)
-        .execute(pool.get_ref())
-        .await?;
-    }
+    sqlx::query(
+        "INSERT INTO iam.role_permission (role_id, permission_id)
+         SELECT $1, id FROM iam.permission WHERE id = ANY($2)
+         ON CONFLICT DO NOTHING",
+    )
+    .bind(role_id)
+    .bind(&body.permission_ids)
+    .execute(&mut *tx)
+    .await?;
+    tx.commit().await?;
 
     log::info!(
         "Admin {} a assigne {} permissions au role {}",
@@ -468,6 +473,7 @@ pub async fn retirer_permission(
     verifier_permission!(admin, "utilisateur", "modifier");
 
     let (role_id, permission_id) = chemin.into_inner();
+    admin.exiger_role_delegable(pool.get_ref(), role_id).await?;
 
     let result = sqlx::query(
         "DELETE FROM iam.role_permission WHERE role_id = $1 AND permission_id = $2"

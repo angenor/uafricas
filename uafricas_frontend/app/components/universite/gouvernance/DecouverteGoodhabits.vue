@@ -1,19 +1,18 @@
 <template>
   <AfricansModaleDecouverte
     :model-value="modelValue"
-    titre="BadGoodhabits"
-    :sous-titre="t('universite.gouvernance.decouverte.badhabits.sous_titre')"
-    icone="fa-solid fa-triangle-exclamation"
+    titre="Goodhabits"
+    :sous-titre="t('universite.gouvernance.decouverte.goodhabits.sous_titre')"
+    icone="fa-solid fa-thumbs-up"
     :nombre-etapes="3"
     @update:model-value="$emit('update:modelValue', $event)"
   >
     <template #default="{ etape }">
       <div class="min-h-[240px]">
         <p v-if="etape === 0" class="text-[14px]/[1.4] text-af-corps">
-          <i18n-t scope="global" keypath="universite.gouvernance.decouverte.badhabits.intro" tag="span">
-            <template #marque><strong class="font-bold text-af-encre">BadGoodhabits</strong></template>
-            <template #bonnes><strong class="font-bold text-af-encre">{{ t('universite.gouvernance.decouverte.badhabits.intro_bonnes') }}</strong></template>
-            <template #nuit><strong class="font-bold text-af-encre">{{ t('universite.gouvernance.decouverte.badhabits.intro_nuit') }}</strong></template>
+          <i18n-t scope="global" keypath="universite.gouvernance.decouverte.goodhabits.intro" tag="span">
+            <template #marque><strong class="font-bold text-af-encre">Goodhabits</strong></template>
+            <template #bonnes><strong class="font-bold text-af-encre">{{ t('universite.gouvernance.decouverte.goodhabits.intro_bonnes') }}</strong></template>
           </i18n-t>
         </p>
 
@@ -49,7 +48,7 @@
             {{ t('universite.gouvernance.decouverte.commun.notre_objectif') }}
           </h3>
           <p class="text-[14px]/[1.4] text-af-corps">
-            {{ t('universite.gouvernance.decouverte.badhabits.objectif') }}
+            {{ t('universite.gouvernance.decouverte.goodhabits.objectif') }}
           </p>
         </div>
       </div>
@@ -58,7 +57,7 @@
 </template>
 
 <script setup lang="ts">
-/** « C'est quoi BadGoodhabits ? » : contenu repris de la modale inline. */
+/** « C'est quoi Goodhabits ? » : contenu repris de la modale inline. */
 defineProps<{ modelValue: boolean }>()
 defineEmits<{ 'update:modelValue': [boolean] }>()
 
@@ -66,14 +65,12 @@ const { t } = useI18n()
 
 // Les constantes portent des CLÉS de traduction, traduites à l'affichage.
 const FONCTIONNALITES = [
-  { icone: 'fa-solid fa-flag', titre: 'universite.gouvernance.decouverte.badhabits.fonctions.signaler.titre', texte: 'universite.gouvernance.decouverte.badhabits.fonctions.signaler.texte' },
-  { icone: 'fa-solid fa-thumbs-up', titre: 'universite.gouvernance.decouverte.badhabits.fonctions.valoriser.titre', texte: 'universite.gouvernance.decouverte.badhabits.fonctions.valoriser.texte' },
-  { icone: 'fa-solid fa-share-nodes', titre: 'universite.gouvernance.decouverte.badhabits.fonctions.partager.titre', texte: 'universite.gouvernance.decouverte.badhabits.fonctions.partager.texte' },
-  { icone: 'fa-solid fa-book-open', titre: 'universite.gouvernance.decouverte.badhabits.fonctions.capitaliser.titre', texte: 'universite.gouvernance.decouverte.badhabits.fonctions.capitaliser.texte' }]
+  { icone: 'fa-solid fa-thumbs-up', titre: 'universite.gouvernance.decouverte.goodhabits.fonctions.valoriser.titre', texte: 'universite.gouvernance.decouverte.goodhabits.fonctions.valoriser.texte' },
+  { icone: 'fa-solid fa-share-nodes', titre: 'universite.gouvernance.decouverte.goodhabits.fonctions.partager.titre', texte: 'universite.gouvernance.decouverte.goodhabits.fonctions.partager.texte' },
+  { icone: 'fa-solid fa-book-open', titre: 'universite.gouvernance.decouverte.goodhabits.fonctions.capitaliser.titre', texte: 'universite.gouvernance.decouverte.goodhabits.fonctions.capitaliser.texte' }]
 
 const OUTILS = [
-  'universite.gouvernance.decouverte.badhabits.outils.signalements',
-  'universite.gouvernance.decouverte.badhabits.outils.photos',
-  'universite.gouvernance.decouverte.badhabits.outils.gravite',
-  'universite.gouvernance.decouverte.badhabits.outils.partage']
+  'universite.gouvernance.decouverte.goodhabits.outils.photos',
+  'universite.gouvernance.goodhabits.impact',
+  'universite.gouvernance.decouverte.goodhabits.outils.partage']
 </script>

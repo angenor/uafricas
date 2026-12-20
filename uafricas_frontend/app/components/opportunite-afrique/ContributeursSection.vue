@@ -85,7 +85,7 @@ const formatDateRelative = (iso: string | null): string => {
               {{ t('opportunite.contributeurs.contributeur_retire') }}
             </template>
             <template v-else>
-              {{ c.prenom }} {{ c.nom }}
+              {{ c.prenom }} {{ c.nom }} <AfricansPointIdentification :membre="c.utilisateur_id" />
             </template>
           </p>
           <p class="text-xs text-af-atone">

@@ -44,6 +44,7 @@ const auteur = computed(() => ({
   photo: urlMedia(props.expert.photoURL),
   lieu: [props.expert.ville, props.expert.pays].filter(Boolean).join(', ') || undefined,
   vers: `/profil/${props.expert.id}`,
+  id: props.expert.id,
   action: t('experts.carte_fil.action'),
 }))
 

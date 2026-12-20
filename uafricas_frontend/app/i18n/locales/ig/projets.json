@@ -242,15 +242,6 @@
     }
   },
   "gouvernance": {
-    "categories_probleme": {
-      "corruption": "Nrụrụ aka",
-      "service_public_defaillant": "Ọrụ ọha na-adịghị arụ ọrụ",
-      "infrastructure_degradee": "Akụrụngwa mebiri emebi",
-      "acces_services_limite": "Ohere ọrụ dị ntakịrị",
-      "insalubrite": "Unyi",
-      "probleme_securite": "Nchekwa",
-      "autre": "Ọzọ"
-    },
     "categories_proposition": {
       "amelioration_gouvernance": "Ọchịchị",
       "education_formation": "Agụmakwụkwọ",

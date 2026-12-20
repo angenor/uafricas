@@ -56,7 +56,7 @@ useHead({
   title: () => t('accueil.fil.titre_page'),
 })
 
-type FiltreValue = 'tous' | 'codimoi' | 'factcheck' | 'ideaforces' | 'badhabits' | 'territoire_partage' | 'element_partage' | 'profil_partage' | 'video_partage' | 'media_partage' | 'afrolang_direct' | 'avis_recherche' | 'annonce' | 'sabbatique' | 'expert' | 'activites'
+type FiltreValue = 'tous' | 'codimoi' | 'factcheck' | 'ideaforces' | 'goodhabits' | 'territoire_partage' | 'element_partage' | 'profil_partage' | 'video_partage' | 'media_partage' | 'afrolang_direct' | 'avis_recherche' | 'annonce' | 'sabbatique' | 'expert' | 'activites'
 
 interface BasePublication {
   key: string
@@ -72,7 +72,7 @@ interface PublicationCodimoi extends BasePublication {
 interface PublicationGouvernance extends BasePublication {
   source: 'gouvernance'
   data: ContributionCitoyenne
-  typeFiltre: 'factcheck' | 'ideaforces' | 'badhabits'
+  typeFiltre: 'factcheck' | 'ideaforces' | 'goodhabits'
 }
 
 interface PublicationTerritoirePartage extends BasePublication {
@@ -96,7 +96,7 @@ interface PublicationProfilPartage extends BasePublication {
 interface PublicationContributionPartage extends BasePublication {
   source: 'contribution_partage'
   data: PartageContributionAPI
-  typeFiltre: 'factcheck' | 'ideaforces' | 'badhabits'
+  typeFiltre: 'factcheck' | 'ideaforces' | 'goodhabits'
 }
 
 interface PublicationVideoPartage extends BasePublication {
@@ -173,7 +173,7 @@ const FILTRES: { value: FiltreValue, label: string, icone: string }[] = [
   { value: 'codimoi', label: 'Codimoi', icone: 'fa-solid fa-quote-left' },
   { value: 'factcheck', label: 'FactCheck', icone: 'fa-solid fa-magnifying-glass' },
   { value: 'ideaforces', label: 'IdeaForces', icone: 'fa-solid fa-lightbulb' },
-  { value: 'badhabits', label: 'BadGoodhabits', icone: 'fa-solid fa-triangle-exclamation' },
+  { value: 'goodhabits', label: 'Goodhabits', icone: 'fa-solid fa-thumbs-up' },
   { value: 'territoire_partage', label: 'accueil.fil.filtres.territoires', icone: 'fa-solid fa-earth-africa' },
   { value: 'element_partage', label: 'accueil.fil.filtres.decouvertes', icone: 'fa-solid fa-share-nodes' },
   { value: 'profil_partage', label: 'accueil.fil.filtres.profils', icone: 'fa-solid fa-user' },
@@ -315,7 +315,7 @@ const compteurs = computed<Record<FiltreValue, number>>(() => {
     codimoi: 0,
     factcheck: 0,
     ideaforces: 0,
-    badhabits: 0,
+    goodhabits: 0,
     territoire_partage: 0,
     element_partage: 0,
     profil_partage: 0,
@@ -963,7 +963,7 @@ const METAS_MEDIA: Record<string, { cle: string, icone: string }> = {
 const LABELS_CONTRIBUTION: Record<string, { label: string, path: string }> = {
   factcheck: { label: 'FactCheck', path: '/universite/gouvernance/factcheck' },
   ideaforces: { label: 'IdeaForces', path: '/universite/gouvernance/ideaforces' },
-  badhabits: { label: 'BadGoodhabits', path: '/universite/gouvernance/bad-good-habits' },
+  goodhabits: { label: 'Goodhabits', path: '/universite/gouvernance/goodhabits' },
 }
 
 /**
@@ -972,7 +972,7 @@ const LABELS_CONTRIBUTION: Record<string, { label: string, path: string }> = {
  * gouvernance) : elles ont leur propre carte.
  */
 function partageEn(pub: Publication) {
-  const auteurBase = { nom: nomAuteur(pub), photo: resoudreUrl((pub.data as any).auteur?.photo_url) }
+  const auteurBase = { nom: nomAuteur(pub), photo: resoudreUrl((pub.data as any).auteur?.photo_url), id: (pub.data as any).auteur?.id as string | undefined }
   const quand = formatDate(pub.date)
 
   if (pub.source === 'territoire_partage') {
@@ -1212,7 +1212,7 @@ onMounted(async () => {
             :salle="pub.data"
           />
 
-          <!-- Contribution citoyenne : FactCheck, IdeaForces, BadGoodhabits. -->
+          <!-- Contribution citoyenne : FactCheck, IdeaForces, Goodhabits. -->
           <PublicationsCarteContribution
             v-else-if="pub.source === 'gouvernance'"
             :contribution="pub.data"
@@ -1388,6 +1388,7 @@ onMounted(async () => {
               <span class="min-w-0 flex-1">
                 <span class="flex items-center gap-2 text-[14px]/[1.4] font-bold">
                   <span class="truncate">{{ membre.prenom }} {{ membre.nom }}</span>
+                  <AfricansPointIdentification :membre="membre.id" />
                   <!-- Rosette de la maquette, en chocolat. Elle dit une
                        expertise VALIDÉE par la plateforme, pas une popularité. -->
                   <font-awesome-icon

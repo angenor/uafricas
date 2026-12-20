@@ -24,7 +24,7 @@ use crate::models::admin::profils_pays::{
 };
 use crate::models::pagination::{PaginatedResponse, PaginationParams};
 use crate::services::audit;
-use crate::verifier_permission;
+use crate::{verifier_permission, verifier_une_permission};
 
 const TYPES_CONTE_VALIDES: &[&str] = &["conte", "histoire_drole", "legende", "mythe"];
 const ETATS_CONTRIBUTION_VALIDES: &[&str] = &["approuvee", "rejetee"];
@@ -2098,7 +2098,7 @@ pub async fn lister_contributions(
     admin: AdminUtilisateur,
     pool: web::Data<PgPool>,
     params: web::Query<AdminContributionQueryParams>) -> Result<HttpResponse, ApiErreur> {
-    verifier_permission!(admin, "fiche_pays", "gerer");
+    verifier_une_permission!(admin, [("fiche_pays", "moderer"), ("fiche_pays", "gerer")]);
 
     let page = params.page.unwrap_or(1).max(1);
     let par_page = params.par_page.unwrap_or(20).min(100);
@@ -2225,7 +2225,7 @@ pub async fn obtenir_contribution(
     admin: AdminUtilisateur,
     pool: web::Data<PgPool>,
     path: web::Path<Uuid>) -> Result<HttpResponse, ApiErreur> {
-    verifier_permission!(admin, "fiche_pays", "gerer");
+    verifier_une_permission!(admin, [("fiche_pays", "moderer"), ("fiche_pays", "gerer")]);
     let id = path.into_inner();
 
     // Ligne principale (colonnes legacy + base)
@@ -2376,7 +2376,7 @@ pub async fn moderer_contribution(
     pool: web::Data<PgPool>,
     path: web::Path<Uuid>,
     body: web::Json<ModererContributionRequest>) -> Result<HttpResponse, ApiErreur> {
-    verifier_permission!(admin, "fiche_pays", "gerer");
+    verifier_une_permission!(admin, [("fiche_pays", "moderer"), ("fiche_pays", "gerer")]);
     let id = path.into_inner();
 
     let etat = body.etat.trim().to_lowercase();
@@ -2595,7 +2595,7 @@ pub async fn retirer_contribution_approuvee(
     pool: web::Data<PgPool>,
     path: web::Path<Uuid>,
     body: web::Json<RetirerContributionRequest>) -> Result<HttpResponse, ApiErreur> {
-    verifier_permission!(admin, "fiche_pays", "gerer");
+    verifier_une_permission!(admin, [("fiche_pays", "moderer"), ("fiche_pays", "gerer")]);
     let id = path.into_inner();
 
     let motif = body.motif.trim().to_string();
@@ -3410,7 +3410,7 @@ pub struct ContributionSuspendueRow {
 pub async fn lister_contributions_suspendues(
     admin: AdminUtilisateur,
     pool: web::Data<PgPool>) -> Result<HttpResponse, ApiErreur> {
-    verifier_permission!(admin, "fiche_pays", "gerer");
+    verifier_une_permission!(admin, [("fiche_pays", "moderer"), ("fiche_pays", "gerer")]);
 
     // UNION ALL des 5 objets signalables ; libellé = colonne nom/titre propre à chaque table.
     let rows: Vec<ContributionSuspendueRow> = sqlx::query_as(
@@ -3467,7 +3467,7 @@ pub async fn reactiver_contribution(
     pool: web::Data<PgPool>,
     path: web::Path<(String, Uuid)>,
     req: HttpRequest) -> Result<HttpResponse, ApiErreur> {
-    verifier_permission!(admin, "fiche_pays", "gerer");
+    verifier_une_permission!(admin, [("fiche_pays", "moderer"), ("fiche_pays", "gerer")]);
     let (type_objet, objet_id) = path.into_inner();
 
     let (table, _) = crate::handlers::contribution_signalement::table_et_softdelete(&type_objet)

@@ -1,14 +1,14 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 
-const { creer, loading, error } = useAdminBadHabits()
+const { creer, loading, error } = useAdminGoodhabits()
 const router = useRouter()
 
 const form = reactive({
   titre: '',
-  categorie_probleme: 'corruption',
+  categorie_probleme: 'initiative_citoyenne',
   categorie_probleme_detail: '',
-  gravite: 'elevee',
+  impact: 'fort',
   pays_id: '',
   region: '',
   ville_quartier_zone: '',
@@ -32,18 +32,18 @@ const soumettre = async () => {
     return
   }
   if (!form.description_generale.trim()) {
-    erreurLocale.value = 'La description generale est requise'
+    erreurLocale.value = 'La description générale est requise'
     return
   }
   if (!form.details_problematique.trim()) {
-    erreurLocale.value = 'Les details de la problematique sont requis'
+    erreurLocale.value = 'Indiquez comment reproduire l’action'
     return
   }
   try {
     const body: any = {
       titre: form.titre.trim(),
       categorie_probleme: form.categorie_probleme,
-      gravite: form.gravite,
+      impact: form.impact,
       description_generale: form.description_generale.trim(),
       details_problematique: form.details_problematique.trim(),
       publication_anonyme: form.publication_anonyme,
@@ -63,7 +63,7 @@ const soumettre = async () => {
       if (form.latitude !== null) body.latitude = form.latitude
     }
     await creer(body)
-    router.push('/admin/bad-habits')
+    router.push('/admin/goodhabits')
   } catch (e: any) {
     erreurLocale.value = e?.data?.error || e?.message || 'Erreur lors de la creation'
   }
@@ -72,9 +72,9 @@ const soumettre = async () => {
 
 <template>
   <div>
-    <AdminPageHeader titre="Nouveau signalement" sous-titre="Ajouter une mauvaise pratique">
+    <AdminPageHeader titre="Nouvelle bonne pratique" sous-titre="Ajouter une action exemplaire">
       <template #actions>
-        <NuxtLink to="/admin/bad-habits" class="btn btn-ghost btn-sm">
+        <NuxtLink to="/admin/goodhabits" class="btn btn-ghost btn-sm">
           <font-awesome-icon icon="arrow-left" class="mr-1" /> Retour
         </NuxtLink>
       </template>
@@ -92,36 +92,28 @@ const soumettre = async () => {
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="form-control">
               <label class="label"><span class="label-text">Titre *</span></label>
-              <input v-model="form.titre" type="text" class="input input-bordered" required placeholder="Titre du signalement">
+              <input v-model="form.titre" type="text" class="input input-bordered" required placeholder="Résumez l’action en une phrase">
             </div>
             <div class="form-control">
-              <label class="label"><span class="label-text">Catégorie du probleme *</span></label>
+              <label class="label"><span class="label-text">Catégorie *</span></label>
               <select v-model="form.categorie_probleme" class="select select-bordered" required>
-                <option value="corruption">Corruption</option>
-                <option value="service_public_defaillant">Service public defaillant</option>
-                <option value="infrastructure_degradee">Infrastructure degradee</option>
-                <option value="acces_services_limite">Acces services limite</option>
-                <option value="insalubrite">Insalubrite</option>
-                <option value="probleme_securite">Probleme sécurité</option>
-                <option value="autre">Autre</option>
+                <option v-for="o in CATEGORIES_GOODHABITS" :key="o.value" :value="o.value">{{ o.label }}</option>
               </select>
             </div>
           </div>
 
           <!-- Detail categorie (si autre) -->
           <div v-if="form.categorie_probleme === 'autre'" class="form-control">
-            <label class="label"><span class="label-text">Preciser la catégorie</span></label>
-            <input v-model="form.categorie_probleme_detail" type="text" class="input input-bordered" placeholder="Preciser le type de probleme...">
+            <label class="label"><span class="label-text">Préciser la catégorie</span></label>
+            <input v-model="form.categorie_probleme_detail" type="text" class="input input-bordered" placeholder="Préciser la catégorie…">
           </div>
 
           <!-- Gravite + Etat -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="form-control">
-              <label class="label"><span class="label-text">Gravité</span></label>
-              <select v-model="form.gravite" class="select select-bordered">
-                <option value="faible">Faible</option>
-                <option value="elevee">Elevee</option>
-                <option value="critique">Critique</option>
+              <label class="label"><span class="label-text">Impact</span></label>
+              <select v-model="form.impact" class="select select-bordered">
+                <option v-for="o in IMPACTS_GOODHABITS" :key="o.value" :value="o.value">{{ o.label }}</option>
               </select>
             </div>
             <div class="form-control">
@@ -151,26 +143,26 @@ const soumettre = async () => {
 
           <!-- Description generale -->
           <div class="form-control">
-            <label class="label"><span class="label-text">Description generale *</span></label>
-            <textarea v-model="form.description_generale" class="textarea textarea-bordered" rows="4" required placeholder="Decrivez la situation de maniere generale..." />
+            <label class="label"><span class="label-text">Description générale *</span></label>
+            <textarea v-model="form.description_generale" class="textarea textarea-bordered" rows="4" required placeholder="Décrivez l’action et ses effets…" />
           </div>
 
           <!-- Details problematique -->
           <div class="form-control">
-            <label class="label"><span class="label-text">Détails de la problematique *</span></label>
-            <textarea v-model="form.details_problematique" class="textarea textarea-bordered" rows="4" required placeholder="Detaillez la problematique specifique..." />
+            <label class="label"><span class="label-text">Modalités pour reproduire l’action *</span></label>
+            <textarea v-model="form.details_problematique" class="textarea textarea-bordered" rows="4" required placeholder="Une modalité par ligne : étapes, conditions, moyens…" />
           </div>
 
-          <!-- Preuves et temoignages -->
+          <!-- Preuves et témoignages -->
           <div class="form-control">
-            <label class="label"><span class="label-text">Preuves et temoignages</span></label>
-            <textarea v-model="form.preuves_temoignages" class="textarea textarea-bordered" rows="3" placeholder="Temoignages, faits verifiables..." />
+            <label class="label"><span class="label-text">Preuves et témoignages</span></label>
+            <textarea v-model="form.preuves_temoignages" class="textarea textarea-bordered" rows="3" placeholder="Témoignages, faits vérifiables…" />
           </div>
 
-          <!-- Solutions proposees -->
+          <!-- Reproductibilité ailleurs -->
           <div class="form-control">
-            <label class="label"><span class="label-text">Solutions proposees</span></label>
-            <textarea v-model="form.solutions_proposees" class="textarea textarea-bordered" rows="3" placeholder="Quelles solutions envisagez-vous ?" />
+            <label class="label"><span class="label-text">Reproductibilité ailleurs</span></label>
+            <textarea v-model="form.solutions_proposees" class="textarea textarea-bordered" rows="3" placeholder="Comment d’autres communautés peuvent-elles s’en inspirer ?" />
           </div>
 
           <!-- Options de publication -->
@@ -184,7 +176,7 @@ const soumettre = async () => {
             <div class="form-control">
               <label class="label cursor-pointer justify-start gap-3">
                 <input v-model="form.geolocalisation_autorisee" type="checkbox" class="toggle toggle-primary" />
-                <span class="label-text">Geolocalisation autorisee</span>
+                <span class="label-text">Géolocalisation autorisée</span>
               </label>
             </div>
           </div>
@@ -202,7 +194,7 @@ const soumettre = async () => {
           </div>
 
           <div class="flex justify-end gap-2 pt-4">
-            <NuxtLink to="/admin/bad-habits" class="btn btn-ghost">Annuler</NuxtLink>
+            <NuxtLink to="/admin/goodhabits" class="btn btn-ghost">Annuler</NuxtLink>
             <button type="submit" class="btn btn-primary" :class="{ loading }" :disabled="loading">
               <font-awesome-icon v-if="!loading" icon="plus" class="mr-1" /> Creer
             </button>

@@ -16,7 +16,7 @@ function mapperUrlAbsolue(url: string | null | undefined, apiBase: string): stri
 interface ApiGouvernanceStats {
   total: number
   factcheck: number
-  badhabits: number
+  goodhabits: number
   ideaforces: number
   total_likes: number
 }
@@ -64,7 +64,7 @@ interface ApiFactcheckDetail {
 
 interface ApiContribution {
   id: string
-  type: 'factcheck' | 'badhabits' | 'ideaforces'
+  type: 'factcheck' | 'goodhabits' | 'ideaforces'
   statut: string
   titre: string
   description: string
@@ -74,7 +74,6 @@ interface ApiContribution {
   stats: ApiContributionStats
   categorie?: string | null
   gravite?: string | null
-  type_pratique?: string | null
   type_publication?: string | null
   preuve_url?: string | null
   preuve_type?: string | null
@@ -119,17 +118,29 @@ export interface SignalementEtat {
   suspendu: boolean
 }
 
-/** Mapping slug categorie DB → label FR pour affichage */
-const LIBELLES_CATEGORIE_PROBLEME: Record<string, string> = {
-  corruption: 'Corruption',
-  service_public_defaillant: 'Service public défaillant',
-  infrastructure_degradee: 'Infrastructure dégradée',
-  acces_services_limite: 'Accès services limité',
-  insalubrite: 'Insalubrité',
-  probleme_securite: 'Sécurité',
-  autre: 'Autre',
-}
+/** Catégories d'une bonne pratique (mêmes valeurs que le CHECK de la migration 72) */
+export const CATEGORIES_BONNE_PRATIQUE = [
+  'civisme',
+  'service_public_exemplaire',
+  'solidarite',
+  'innovation_sociale',
+  'initiative_citoyenne',
+  'leadership_exemplaire',
+  'transparence',
+  'environnement',
+  'education',
+  'sante',
+  'autre',
+] as const
+export type CategorieBonnePratique = typeof CATEGORIES_BONNE_PRATIQUE[number]
 
+/** Clé i18n d'une catégorie de bonne pratique */
+export const cleCategorieBonnePratique = (slug: CategorieBonnePratique) =>
+  slug === 'autre'
+    ? 'universite.gouvernance.modale_ideaforces.categories.autre'
+    : `universite.gouvernance.modale_goodhabits.categories.${slug}`
+
+/** Mapping slug categorie DB → label FR pour affichage */
 const LIBELLES_CATEGORIE_PROPOSITION: Record<string, string> = {
   amelioration_gouvernance: 'Gouvernance',
   education_formation: 'Éducation',
@@ -145,15 +156,6 @@ const LIBELLES_CATEGORIE_PROPOSITION: Record<string, string> = {
   urbanisation_durable: 'Urbanisation durable',
   acces_energie: "Accès à l'énergie",
   autre: 'Autre',
-}
-
-/** Mapping niveau gravite DB (faible/elevee/critique) → niveau affiche sur la page */
-function mapperGraviteProblematique(g: string | null | undefined): 'faible' | 'moyenne' | 'grave' | 'critique' | undefined {
-  if (!g) return undefined
-  if (g === 'critique') return 'critique'
-  if (g === 'elevee') return 'grave'
-  if (g === 'faible') return 'faible'
-  return undefined
 }
 
 interface ApiContributionListeResponse {
@@ -178,7 +180,7 @@ interface ApiResponse<T> {
 function libelleCategorie(
   slug: string | null | undefined,
   libelles: Record<string, string>,
-  famille: 'categories_probleme' | 'categories_proposition',
+  famille: 'categories_proposition',
   traduire?: (cle: string) => string,
 ): string {
   const cle = slug ?? 'autre'
@@ -190,7 +192,7 @@ function libelleCategorie(
 function cleCategorie(
   slug: string | null | undefined,
   libelles: Record<string, string>,
-  famille: 'categories_probleme' | 'categories_proposition',
+  famille: 'categories_proposition',
 ): string | undefined {
   const cle = slug ?? 'autre'
   return cle in libelles ? `projets.gouvernance.${famille}.${cle}` : undefined
@@ -202,10 +204,6 @@ function mapperContribution(
   apiBase: string,
   traduire?: (cle: string) => string,
 ): ContributionCitoyenne {
-  const typePratique = api.type_pratique === 'mauvaise' || api.type_pratique === 'bonne'
-    ? (api.type_pratique as TypePratique)
-    : undefined
-
   const base: ContributionCitoyenne = {
     id: api.id,
     type: api.type,
@@ -233,7 +231,6 @@ function mapperContribution(
       soutiens: api.stats.soutiens,
     },
     tags: [],
-    typePratique,
     images: (api.images ?? [])
       .map(u => mapperUrlAbsolue(u, apiBase))
       .filter((u): u is string => !!u),
@@ -259,12 +256,14 @@ function mapperContribution(
     base.preuveUrl = mapperUrlAbsolue(api.preuve_url, apiBase)
     base.preuveType = (api.preuve_type as TypePreuve | null) ?? undefined
     base.imageUrl = mapperUrlAbsolue(api.image_couverture_url, apiBase)
-  } else if (api.type === 'badhabits') {
-    const categorieLabel = libelleCategorie(api.categorie, LIBELLES_CATEGORIE_PROBLEME, 'categories_probleme', traduire)
-    base.problematique = {
-      categorie: categorieLabel,
-      categorieCle: cleCategorie(api.categorie, LIBELLES_CATEGORIE_PROBLEME, 'categories_probleme'),
-      gravite: mapperGraviteProblematique(api.gravite),
+  } else if (api.type === 'goodhabits') {
+    const slug = CATEGORIES_BONNE_PRATIQUE.find(c => c === api.categorie)
+    const cle = slug ? cleCategorieBonnePratique(slug) : undefined
+    base.bonnePratique = {
+      categorie: cle && traduire ? traduire(cle) : (api.categorie ?? ''),
+      categorieCle: cle,
+      // L'API range le niveau propre à chaque espace dans `gravite`
+      impact: (['faible', 'fort', 'exemplaire'] as const).find(n => n === api.gravite),
     }
   } else if (api.type === 'ideaforces') {
     const categorieLabel = libelleCategorie(api.categorie, LIBELLES_CATEGORIE_PROPOSITION, 'categories_proposition', traduire)
@@ -307,7 +306,7 @@ export interface PartageContributionAuteurAPI {
 
 export interface PartageContributionApercuAPI {
   id: string
-  type_contribution: 'factcheck' | 'badhabits' | 'ideaforces'
+  type_contribution: 'factcheck' | 'goodhabits' | 'ideaforces'
   titre: string
   description: string | null
   categorie: string | null
@@ -330,56 +329,23 @@ export interface PartageContributionListeAPI {
   total_pages: number
 }
 
-export type TypePratique = 'mauvaise' | 'bonne'
-
-export type CategorieProbleme =
-  | 'corruption'
-  | 'service_public_defaillant'
-  | 'infrastructure_degradee'
-  | 'acces_services_limite'
-  | 'insalubrite'
-  | 'probleme_securite'
-  | 'autre'
-
-export type CategorieBonnePratique =
-  | 'civisme'
-  | 'service_public_exemplaire'
-  | 'solidarite'
-  | 'innovation_sociale'
-  | 'initiative_citoyenne'
-  | 'leadership_exemplaire'
-  | 'transparence'
-  | 'environnement'
-  | 'education'
-  | 'sante'
-  | 'autre'
-
-export interface CreerBadHabitPayload {
-  type_pratique?: TypePratique
+export interface CreerBonnePratiquePayload {
   titre: string
   description_generale: string
-  details_problematique: string
-  categorie_probleme: CategorieProbleme | CategorieBonnePratique
-  categorie_probleme_detail?: string
-  gravite?: 'faible' | 'elevee' | 'critique'
+  /** Modalités pratiques de reproductibilité, une par ligne */
+  modalites: string
+  categorie: CategorieBonnePratique
+  categorie_detail?: string
   impact?: 'faible' | 'fort' | 'exemplaire'
   preuves_temoignages?: string
-  solutions_proposees?: string
   reproductibilite?: string
   publication_anonyme?: boolean
-  pays_id?: string
+  pays_id: string
   region?: string
   ville_quartier_zone?: string
   medias_urls?: string[]
-  /** Preuves (photos) : URLs relatives uploadées (mauvaise pratique) */
+  /** Preuves (images ou PDF) : URLs relatives uploadées, 5 au plus */
   preuves_photos?: string[]
-  /** Solutions proposées (10 propositions maximum) */
-  solutions_propositions?: string[]
-  /** Identité réelle de l'auteur (obligatoire pour une mauvaise pratique) */
-  identite_nom?: string
-  identite_prenom?: string
-  identite_courriel?: string
-  identite_contact?: string
 }
 
 export interface PaysPublic {
@@ -448,7 +414,7 @@ export function useGouvernance() {
   }
 
   /** Recuperer les statistiques de gouvernance */
-  async function getStats(): Promise<{ factcheck: number; badhabits: number; ideaforces: number; total: number; totalLikes: number }> {
+  async function getStats(): Promise<{ factcheck: number; goodhabits: number; ideaforces: number; total: number; totalLikes: number }> {
     const reponse = await $fetch<ApiResponse<ApiGouvernanceStats>>(
       `${apiBase}/gouvernance/stats`
     )
@@ -460,7 +426,7 @@ export function useGouvernance() {
     return {
       total: reponse.data.total,
       factcheck: reponse.data.factcheck,
-      badhabits: reponse.data.badhabits,
+      goodhabits: reponse.data.goodhabits,
       ideaforces: reponse.data.ideaforces,
       totalLikes: reponse.data.total_likes,
     }
@@ -557,8 +523,8 @@ export function useGouvernance() {
     return { url: reponse.data.url, preuveType: reponse.data.preuve_type }
   }
 
-  /** Publier une mauvaise pratique (BadHabit) */
-  async function creerBadHabit(payload: CreerBadHabitPayload): Promise<string> {
+  /** Publier une bonne pratique (Goodhabits) */
+  async function creerBonnePratique(payload: CreerBonnePratiquePayload): Promise<string> {
     if (!userStore.accessToken) {
       throw new Error('Authentification requise pour publier')
     }
@@ -566,7 +532,7 @@ export function useGouvernance() {
     error.value = null
     try {
       const reponse = await $fetch<ApiResponse<{ id: string }>>(
-        `${apiBase}/gouvernance/bad-habits`,
+        `${apiBase}/gouvernance/goodhabits`,
         {
           method: 'POST',
           headers: authHeaders(),
@@ -655,11 +621,11 @@ export function useGouvernance() {
   }
 
   /**
-   * Partager une contribution (factcheck/badhabits/ideaforces) sur le mur
+   * Partager une contribution (factcheck/goodhabits/ideaforces) sur le mur
    * /publications, avec une légende facultative. JWT requis.
    */
   async function partagerContribution(
-    typeContribution: 'factcheck' | 'badhabits' | 'ideaforces',
+    typeContribution: 'factcheck' | 'goodhabits' | 'ideaforces',
     contributionId: string,
     legende?: string,
   ): Promise<PartageContributionAPI> {
@@ -744,7 +710,7 @@ export function useGouvernance() {
     uploaderPreuve,
     partagerContribution,
     listerPartagesContributions,
-    creerBadHabit,
+    creerBonnePratique,
     creerIdeaForce,
     reagir,
     signaler,

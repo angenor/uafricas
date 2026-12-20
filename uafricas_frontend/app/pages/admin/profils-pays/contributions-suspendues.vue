@@ -1,6 +1,8 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 
+const { peut } = useAccesAdmin()
+
 const {
   contributionsSuspendues, loading, error,
   chargerContributionsSuspendues, reactiverContribution,
@@ -49,7 +51,7 @@ onMounted(() => chargerContributionsSuspendues())
         <button class="btn btn-ghost btn-sm" @click="chargerContributionsSuspendues">
           <font-awesome-icon icon="rotate-right" class="mr-1" /> Rafraîchir
         </button>
-        <NuxtLink to="/admin/profils-pays" class="btn btn-ghost btn-sm">
+        <NuxtLink v-if="peut('fiche_pays.gerer')" to="/admin/profils-pays" class="btn btn-ghost btn-sm">
           <font-awesome-icon icon="arrow-left" class="mr-1" /> Retour
         </NuxtLink>
       </template>

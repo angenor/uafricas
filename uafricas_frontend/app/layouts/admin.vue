@@ -135,7 +135,6 @@
 <script setup lang="ts">
 import { useUserStore } from '~/stores/user'
 import { NAV_COMPTE } from '~/utils/navigation-compte'
-import { ENTREES_ADMIN } from '~/utils/navigationAdmin'
 
 const route = useRoute()
 const userStore = useUserStore()
@@ -217,8 +216,9 @@ onMounted(() => {
 onBeforeUnmount(() => requeteEcran?.removeEventListener('change', surEcran))
 
 // ── ⌘K : les écrans d'abord, puis les contenus du site ────────────────────
+const { entrees } = useAccesAdmin()
 const ecransRecherche = computed(() =>
-  ENTREES_ADMIN.map(e => ({
+  entrees.value.map(e => ({
     libelle: e.libelle,
     lien: e.route,
     icone: `fa-solid fa-${e.icone}`,

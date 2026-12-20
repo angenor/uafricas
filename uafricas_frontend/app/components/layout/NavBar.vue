@@ -197,7 +197,7 @@
                 </NuxtLink>
 
                 <NuxtLink
-                  v-if="isAdmin"
+                  v-if="accesAdmin"
                   to="/admin"
                   class="flex items-center gap-3 px-4 py-2.5 text-sm text-af-corps hover:bg-af-fond hover:text-af-vert transition-colors"
                 >
@@ -370,7 +370,7 @@
               </NuxtLink>
 
               <NuxtLink
-                v-if="isAdmin"
+                v-if="accesAdmin"
                 to="/admin"
                 class="flex items-center gap-3 py-2 text-sm text-af-corps hover:text-af-vert transition-colors"
                 @click="mobileOpen = false"
@@ -416,7 +416,7 @@ const mobileOpen = ref(false)
 const mobileSection = ref<string | null>(null)
 const rechercheOuverte = ref(false)
 
-const { isAuthenticated, user, fullName, isAdmin, logout } = useAuth()
+const { isAuthenticated, user, fullName, accesAdmin, logout } = useAuth()
 const route = useRoute()
 
 // Feature 001-ressources-fermeture-session : badge recommandations accompagnateur

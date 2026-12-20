@@ -62,7 +62,7 @@
       </section>
 
       <!-- Espaces -->
-      <section v-for="espace in ESPACES_ADMIN" :key="espace.cle" class="mt-4">
+      <section v-for="espace in espaces" :key="espace.cle" class="mt-4">
         <!-- Menu replié : une icône par espace, qui le déplie dans le menu. -->
         <button
           v-if="replie"
@@ -142,13 +142,14 @@
 </template>
 
 <script setup lang="ts">
-import { ESPACES_ADMIN, ENTREES_ADMIN, entreePourChemin, type EspaceAdmin } from '~/utils/navigationAdmin'
+import { entreePourChemin, type EspaceAdmin } from '~/utils/navigationAdmin'
 
 const props = defineProps<{ replie?: boolean }>()
 const emit = defineEmits<{ basculer: [] }>()
 
 const route = useRoute()
 const { nombre, total } = useAdminATraiter()
+const { espaces, entrees } = useAccesAdmin()
 
 // Pastille d'une entrée : rien quand la file est à jour.
 const CompteurFile = defineComponent({
@@ -201,7 +202,7 @@ const CLE_EPINGLES = 'admin-menu-epingles'
 const MAX_EPINGLES = 6
 const routesEpinglees = ref<string[]>([])
 const epingles = computed(() =>
-  routesEpinglees.value.map(r => ENTREES_ADMIN.find(e => e.route === r)).filter(e => !!e),
+  routesEpinglees.value.map(r => entrees.value.find(e => e.route === r)).filter(e => !!e),
 )
 const estEpingle = (r: string) => routesEpinglees.value.includes(r)
 const basculerEpingle = (r: string) => {
@@ -223,7 +224,7 @@ const lire = (cle: string): string[] => {
 onMounted(() => {
   ouverts.value = new Set(lire(CLE_OUVERTS))
   if (espaceActif.value) ouverts.value.add(espaceActif.value)
-  routesEpinglees.value = lire(CLE_EPINGLES).filter(r => ENTREES_ADMIN.some(e => e.route === r))
+  routesEpinglees.value = lire(CLE_EPINGLES)
 })
 </script>
 

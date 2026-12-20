@@ -81,9 +81,9 @@ pub async fn obtenir_stats(pool: web::Data<PgPool>) -> Result<HttpResponse, ApiE
     .fetch_one(pool.get_ref())
     .await?;
 
-    let (badhabits,): (i64,) = sqlx::query_as(
+    let (goodhabits,): (i64,) = sqlx::query_as(
         "SELECT COUNT(*) FROM governance.bad_habit
-         WHERE deleted_at IS NULL AND etat = 'publie'",
+         WHERE deleted_at IS NULL AND etat = 'publie' AND type_pratique = 'bonne'",
     )
     .fetch_one(pool.get_ref())
     .await?;
@@ -104,9 +104,9 @@ pub async fn obtenir_stats(pool: web::Data<PgPool>) -> Result<HttpResponse, ApiE
     .await?;
 
     let stats = GouvernanceStats {
-        total: factcheck + badhabits + ideaforces,
+        total: factcheck + goodhabits + ideaforces,
         factcheck,
-        badhabits,
+        goodhabits,
         ideaforces,
         total_likes,
     };
@@ -183,7 +183,7 @@ fn build_contributions_query(filtre_type: Option<&str>) -> String {
     let mut sous_requetes = Vec::new();
 
     let inclure_factcheck = filtre_type.is_none() || filtre_type == Some("factcheck");
-    let inclure_badhabits = filtre_type.is_none() || filtre_type == Some("badhabits");
+    let inclure_goodhabits = filtre_type.is_none() || filtre_type == Some("goodhabits");
     let inclure_ideaforces = filtre_type.is_none() || filtre_type == Some("ideaforces");
 
     if inclure_factcheck {
@@ -207,24 +207,25 @@ fn build_contributions_query(filtre_type: Option<&str>) -> String {
         );
     }
 
-    if inclure_badhabits {
+    if inclure_goodhabits {
         sous_requetes.push(
-            "SELECT b.id, 'badhabits'::TEXT AS type_contribution,
+            "SELECT b.id, 'goodhabits'::TEXT AS type_contribution,
                     b.titre,
                     b.description_generale AS description,
                     0 AS nombre_likes, b.nombre_soutiens,
                     b.etat AS statut,
-                    b.cree_par, b.pays_id, b.created_at,
+                    CASE WHEN b.publication_anonyme THEN NULL ELSE b.cree_par END AS cree_par,
+                    b.pays_id, b.created_at,
                     b.region, b.ville_quartier_zone AS ville,
                     b.categorie_probleme::TEXT AS categorie,
-                    b.gravite::TEXT AS gravite,
+                    b.impact::TEXT AS gravite,
                     NULL::VARCHAR AS type_publication, NULL::VARCHAR AS preuve_url, NULL::VARCHAR AS preuve_type, NULL::VARCHAR AS image_couverture_url,
                     b.preuves_photos AS images,
                     NULL::VARCHAR AS prejuge_titre, NULL::TEXT AS prejuge_description, 0 AS prejuge_likes,
                     NULL::VARCHAR AS realite_titre, NULL::TEXT AS realite_description, 0 AS realite_likes,
                     0 AS nombre_coeur, 0 AS nombre_pouce, 0 AS nombre_rire, 0 AS nombre_jaime_pas
              FROM governance.bad_habit b
-             WHERE b.deleted_at IS NULL AND b.etat = 'publie'"
+             WHERE b.deleted_at IS NULL AND b.etat = 'publie' AND b.type_pratique = 'bonne'"
                 .to_string(),
         );
     }
@@ -341,8 +342,8 @@ const PARTAGE_CONTRIBUTION_SELECT: &str = "SELECT
          ON pc.type_contribution = 'factcheck' AND f.id = pc.contribution_id
             AND f.deleted_at IS NULL AND f.etat = 'publie'
      LEFT JOIN governance.bad_habit b
-         ON pc.type_contribution = 'badhabits' AND b.id = pc.contribution_id
-            AND b.deleted_at IS NULL AND b.etat = 'publie'
+         ON pc.type_contribution = 'goodhabits' AND b.id = pc.contribution_id
+            AND b.deleted_at IS NULL AND b.etat = 'publie' AND b.type_pratique = 'bonne'
      LEFT JOIN governance.idea_force i
          ON pc.type_contribution = 'ideaforces' AND i.id = pc.contribution_id
             AND i.deleted_at IS NULL AND i.etat = 'publie'
@@ -357,7 +358,7 @@ async fn contribution_publiee_existe(
 ) -> Result<bool, ApiErreur> {
     let table = match type_contribution {
         "factcheck" => "governance.factcheck",
-        "badhabits" => "governance.bad_habit",
+        "goodhabits" => "governance.bad_habit",
         "ideaforces" => "governance.idea_force",
         _ => return Ok(false),
     };
@@ -380,7 +381,7 @@ pub async fn partager_contribution(
     let utilisateur_id = exiger_utilisateur_id(&req)?;
 
     let type_contribution = body.type_contribution.trim();
-    let types_valides = ["factcheck", "badhabits", "ideaforces"];
+    let types_valides = ["factcheck", "goodhabits", "ideaforces"];
     if !types_valides.contains(&type_contribution) {
         return Err(ApiErreur::Validation(format!(
             "type_contribution invalide. Valeurs acceptees: {}",
@@ -420,7 +421,7 @@ pub async fn partager_contribution(
 
     // Engagement : 1 point à l'auteur de la contribution par partage reçu.
     // `type_contribution` est transmis tel quel : seul `factcheck` a aujourd'hui
-    // une résolution d'auteur ; `badhabits` et `ideaforces` ne créditent personne
+    // une résolution d'auteur ; `goodhabits` et `ideaforces` ne créditent personne
     // et n'échouent pas : brancher leur famille plus tard ne demandera rien ici.
     if let Some(auteur_id) = crate::services::engagement::resoudre_beneficiaire(
         pool.get_ref(),
@@ -487,8 +488,8 @@ pub async fn lister_partages_contributions(
              ON pc.type_contribution = 'factcheck' AND f.id = pc.contribution_id
                 AND f.deleted_at IS NULL AND f.etat = 'publie'
          LEFT JOIN governance.bad_habit b
-             ON pc.type_contribution = 'badhabits' AND b.id = pc.contribution_id
-                AND b.deleted_at IS NULL AND b.etat = 'publie'
+             ON pc.type_contribution = 'goodhabits' AND b.id = pc.contribution_id
+                AND b.deleted_at IS NULL AND b.etat = 'publie' AND b.type_pratique = 'bonne'
          LEFT JOIN governance.idea_force i
              ON pc.type_contribution = 'ideaforces' AND i.id = pc.contribution_id
                 AND i.deleted_at IS NULL AND i.etat = 'publie'
@@ -1129,44 +1130,79 @@ pub async fn uploader_preuve_factcheck(
 }
 
 // ──────────────────────────────────────────────────────────────
-// POST /api/gouvernance/bad-habits : Publier une mauvaise pratique
+// POST /api/gouvernance/goodhabits : Publier une bonne pratique
 // ──────────────────────────────────────────────────────────────
+//
+// Les signalements (« Badhabits ») ne sont plus acceptés : la table ne peut
+// plus en publier (migration 72), et cette route n'écrit que des bonnes
+// pratiques, quel que soit le corps reçu.
+
+/// Catégories d'une bonne pratique, les mêmes que le CHECK de la migration 72
+pub const CATEGORIES_BONNE_PRATIQUE: &[&str] = &[
+    "civisme",
+    "service_public_exemplaire",
+    "solidarite",
+    "innovation_sociale",
+    "initiative_citoyenne",
+    "leadership_exemplaire",
+    "transparence",
+    "environnement",
+    "education",
+    "sante",
+    "autre",
+];
+
+/// Niveaux d'impact d'une bonne pratique
+pub const IMPACTS_BONNE_PRATIQUE: &[&str] = &["faible", "fort", "exemplaire"];
+
+/// Refuse une catégorie ou un impact hors liste (partagé avec le back-office)
+pub fn valider_bonne_pratique(
+    categorie: Option<&str>,
+    impact: Option<&str>,
+) -> Result<(), ApiErreur> {
+    if let Some(c) = categorie {
+        if !CATEGORIES_BONNE_PRATIQUE.contains(&c) {
+            return Err(ApiErreur::Validation(format!(
+                "Catégorie invalide. Valeurs acceptées : {}",
+                CATEGORIES_BONNE_PRATIQUE.join(", ")
+            )));
+        }
+    }
+    if let Some(i) = impact {
+        if !IMPACTS_BONNE_PRATIQUE.contains(&i) {
+            return Err(ApiErreur::Validation(format!(
+                "Impact invalide. Valeurs acceptées : {}",
+                IMPACTS_BONNE_PRATIQUE.join(", ")
+            )));
+        }
+    }
+    Ok(())
+}
 
 #[derive(Debug, Deserialize)]
-pub struct CreerBadHabitPublicRequest {
+pub struct CreerBonnePratiquePublicRequest {
     pub titre: String,
     pub description_generale: String,
-    pub details_problematique: String,
-    pub categorie_probleme: String,
-    pub categorie_probleme_detail: Option<String>,
-    pub gravite: Option<String>,
+    /// Modalités pratiques pour reproduire l'action, une par ligne
+    pub modalites: String,
+    pub categorie: String,
+    pub categorie_detail: Option<String>,
+    pub impact: Option<String>,
     pub preuves_temoignages: Option<String>,
-    pub solutions_proposees: Option<String>,
+    pub reproductibilite: Option<String>,
     pub publication_anonyme: Option<bool>,
-    pub geolocalisation_autorisee: Option<bool>,
-    pub longitude: Option<f64>,
-    pub latitude: Option<f64>,
     pub pays_id: Option<Uuid>,
     pub region: Option<String>,
     pub ville_quartier_zone: Option<String>,
     pub medias_urls: Option<Vec<String>>,
-    /// 'mauvaise' | 'bonne' : pour une mauvaise pratique, l'identité est obligatoire
-    pub type_pratique: Option<String>,
-    /// Preuves (photos) : URLs relatives uploadées
+    /// Preuves (images ou PDF) : URLs relatives uploadées, 5 au plus
     pub preuves_photos: Option<Vec<String>>,
-    /// Solutions proposées (10 propositions maximum)
-    pub solutions_propositions: Option<Vec<String>>,
-    /// Identité réelle de l'auteur (obligatoire pour une mauvaise pratique)
-    pub identite_nom: Option<String>,
-    pub identite_prenom: Option<String>,
-    pub identite_courriel: Option<String>,
-    pub identite_contact: Option<String>,
 }
 
-pub async fn creer_bad_habit_public(
+pub async fn creer_bonne_pratique_public(
     req: HttpRequest,
     pool: web::Data<PgPool>,
-    body: web::Json<CreerBadHabitPublicRequest>,
+    body: web::Json<CreerBonnePratiquePublicRequest>,
 ) -> Result<HttpResponse, ApiErreur> {
     let auteur_id = exiger_utilisateur_id(&req)?;
 
@@ -1178,133 +1214,60 @@ pub async fn creer_bad_habit_public(
     if description.is_empty() {
         return Err(ApiErreur::Validation("La description est requise".into()));
     }
-    let details = body.details_problematique.trim();
-    if details.is_empty() {
-        return Err(ApiErreur::Validation("Les details de la problematique sont requis".into()));
+    let modalites = body.modalites.trim();
+    if modalites.is_empty() {
+        return Err(ApiErreur::Validation(
+            "Ajoutez au moins une modalité de reproductibilité".into(),
+        ));
     }
     if body.pays_id.is_none() {
-        return Err(ApiErreur::Validation("Le pays est requis".into()));
+        return Err(ApiErreur::Validation("Le territoire est requis".into()));
     }
+    let impact = body.impact.as_deref().unwrap_or("fort");
+    valider_bonne_pratique(Some(body.categorie.as_str()), Some(impact))?;
 
-    let categories_valides = [
-        "corruption",
-        "service_public_defaillant",
-        "infrastructure_degradee",
-        "acces_services_limite",
-        "insalubrite",
-        "probleme_securite",
-        "autre",
-    ];
-    if !categories_valides.contains(&body.categorie_probleme.as_str()) {
-        return Err(ApiErreur::Validation(format!(
-            "Categorie invalide. Valeurs acceptees: {}",
-            categories_valides.join(", ")
-        )));
-    }
-
-    if let Some(ref gravite) = body.gravite {
-        let gravites_valides = ["faible", "elevee", "critique"];
-        if !gravites_valides.contains(&gravite.as_str()) {
-            return Err(ApiErreur::Validation(format!(
-                "Gravite invalide. Valeurs acceptees: {}",
-                gravites_valides.join(", ")
-            )));
-        }
-    }
-
-    let gravite = body.gravite.as_deref().unwrap_or("faible");
-
-    // Helpers de nettoyage
     let nettoyer = |o: &Option<String>| -> Option<String> {
         o.as_deref().map(str::trim).filter(|s| !s.is_empty()).map(str::to_string)
     };
-    let nettoyer_liste = |o: &Option<Vec<String>>, max: usize| -> Option<Vec<String>> {
-        o.as_ref()
-            .map(|v| {
-                v.iter()
-                    .map(|s| s.trim().to_string())
-                    .filter(|s| !s.is_empty())
-                    .take(max)
-                    .collect::<Vec<_>>()
-            })
-            .filter(|v| !v.is_empty())
-    };
-
-    // Pour une mauvaise pratique : anonymat impossible + identité réelle obligatoire
-    let est_bonne = body.type_pratique.as_deref() == Some("bonne");
-    let publication_anonyme = if est_bonne {
-        body.publication_anonyme.unwrap_or(false)
-    } else {
-        false
-    };
-
-    let identite_nom = nettoyer(&body.identite_nom);
-    let identite_prenom = nettoyer(&body.identite_prenom);
-    let identite_courriel = nettoyer(&body.identite_courriel);
-    let identite_contact = nettoyer(&body.identite_contact);
-    if !est_bonne {
-        if identite_nom.is_none() || identite_prenom.is_none() {
-            return Err(ApiErreur::Validation(
-                "Vos nom et prénom à l'état civil sont requis pour un signalement".into(),
-            ));
-        }
-        match identite_courriel {
-            Some(ref c) if c.contains('@') && c.contains('.') => {}
-            _ => {
-                return Err(ApiErreur::Validation(
-                    "Un courriel valide est requis pour un signalement".into(),
-                ));
-            }
-        }
-        if identite_contact.is_none() {
-            return Err(ApiErreur::Validation(
-                "Un contact (téléphone) est requis pour un signalement".into(),
-            ));
-        }
-    }
-
-    let preuves_photos = nettoyer_liste(&body.preuves_photos, 5);
-    let solutions_propositions = nettoyer_liste(&body.solutions_propositions, 10);
+    let preuves_photos = body
+        .preuves_photos
+        .as_ref()
+        .map(|v| {
+            v.iter()
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty())
+                .take(5)
+                .collect::<Vec<_>>()
+        })
+        .filter(|v| !v.is_empty());
 
     let id = Uuid::new_v4();
     let slug = format!("{}-{}", generer_slug(titre), &id.to_string()[..8]);
 
     sqlx::query(
         "INSERT INTO governance.bad_habit
-         (id, titre, slug, description_generale, details_problematique,
-          categorie_probleme, categorie_probleme_detail, gravite,
-          preuves_temoignages, solutions_proposees,
-          publication_anonyme, geolocalisation_autorisee, longitude, latitude,
-          pays_id, region, ville_quartier_zone,
-          preuves_photos, solutions_propositions,
-          identite_nom, identite_prenom, identite_courriel, identite_contact,
-          etat, cree_par)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8::governance.niveau_gravite, $9, $10,
-                 $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, 'publie', $24)",
+         (id, type_pratique, titre, slug, description_generale, details_problematique,
+          categorie_probleme, categorie_probleme_detail, impact,
+          preuves_temoignages, solutions_proposees, publication_anonyme,
+          pays_id, region, ville_quartier_zone, preuves_photos, etat, cree_par)
+         VALUES ($1, 'bonne', $2, $3, $4, $5, $6, $7, $8, $9, $10, $11,
+                 $12, $13, $14, $15, 'publie', $16)",
     )
     .bind(id)
     .bind(titre)
     .bind(&slug)
     .bind(description)
-    .bind(details)
-    .bind(&body.categorie_probleme)
-    .bind(body.categorie_probleme_detail.as_deref().map(|s| s.trim()))
-    .bind(gravite)
-    .bind(body.preuves_temoignages.as_deref().map(|s| s.trim()))
-    .bind(body.solutions_proposees.as_deref().map(|s| s.trim()))
-    .bind(publication_anonyme)
-    .bind(body.geolocalisation_autorisee.unwrap_or(false))
-    .bind(body.longitude)
-    .bind(body.latitude)
+    .bind(modalites)
+    .bind(&body.categorie)
+    .bind(nettoyer(&body.categorie_detail))
+    .bind(impact)
+    .bind(nettoyer(&body.preuves_temoignages))
+    .bind(nettoyer(&body.reproductibilite))
+    .bind(body.publication_anonyme.unwrap_or(false))
     .bind(body.pays_id)
-    .bind(body.region.as_deref().map(|s| s.trim()))
-    .bind(body.ville_quartier_zone.as_deref().map(|s| s.trim()))
+    .bind(nettoyer(&body.region))
+    .bind(nettoyer(&body.ville_quartier_zone))
     .bind(preuves_photos.as_deref())
-    .bind(solutions_propositions.as_deref())
-    .bind(&identite_nom)
-    .bind(&identite_prenom)
-    .bind(&identite_courriel)
-    .bind(&identite_contact)
     .bind(auteur_id)
     .execute(pool.get_ref())
     .await?;
@@ -1329,7 +1292,7 @@ pub async fn creer_bad_habit_public(
         }
     }
 
-    log::info!("Utilisateur {} a publie la mauvaise pratique {} ({})", auteur_id, titre, id);
+    log::info!("Utilisateur {} a publie la bonne pratique {} ({})", auteur_id, titre, id);
 
     let ip = audit::extraire_ip(&req);
     let ua = audit::extraire_user_agent(&req);
@@ -1338,7 +1301,7 @@ pub async fn creer_bad_habit_public(
         Some(auteur_id),
         "CREATE",
         "governance",
-        "mauvaise_pratique",
+        "bonne_pratique",
         Some(id),
         None,
         None,

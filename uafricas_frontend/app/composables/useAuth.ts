@@ -267,6 +267,7 @@ export const useAuth = () => {
     displayName: computed(() => userStore.displayName),
     isValidated: computed(() => userStore.isValidated),
     isAdmin: computed(() => userStore.isAdmin),
+    accesAdmin: computed(() => userStore.accesAdmin),
 
     // Actions
     register,

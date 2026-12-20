@@ -242,15 +242,6 @@
     }
   },
   "gouvernance": {
-    "categories_probleme": {
-      "corruption": "Ìwà ìbàjẹ́",
-      "service_public_defaillant": "Iṣẹ́ ìjọba tí kò ṣiṣẹ́ dáadáa",
-      "infrastructure_degradee": "Ohun amáyédẹrùn tó ti bàjẹ́",
-      "acces_services_limite": "Ààlà nínú ìráàyè sí iṣẹ́",
-      "insalubrite": "Àìmọ́tótó",
-      "probleme_securite": "Ààbò",
-      "autre": "Òmíràn"
-    },
     "categories_proposition": {
       "amelioration_gouvernance": "Ìṣèjọba",
       "education_formation": "Ẹ̀kọ́",

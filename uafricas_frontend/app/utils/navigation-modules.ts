@@ -86,7 +86,7 @@ export const MODULES_AFRICANS: ModuleAfricans[] = [
     items: [
       { label: 'Factcheck', cle: 'coquille.univers.novagouv.apps.factcheck', to: '/universite/gouvernance/factcheck', description: 'Vérifier des idées reçues sur l\'Afrique', icon: 'fa-solid fa-scale-balanced' },
       { label: 'Ideaforces', cle: 'coquille.univers.novagouv.apps.ideaforces', to: '/universite/gouvernance/ideaforces', description: 'Partager des idées et orientations sur les enjeux de développement', icon: 'fa-solid fa-lightbulb' },
-      { label: 'BadGoodhabits', cle: 'coquille.univers.novagouv.apps.badgoodhabits', to: '/universite/gouvernance/bad-good-habits', description: 'Dénoncer ou féliciter des habitudes', icon: 'fa-solid fa-triangle-exclamation' }]
+      { label: 'Goodhabits', cle: 'coquille.univers.novagouv.apps.goodhabits', to: '/universite/gouvernance/goodhabits', description: 'Valoriser le meilleur', icon: 'fa-solid fa-thumbs-up' }]
   },
   {
     id: 'mindshiftlab',

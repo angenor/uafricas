@@ -138,9 +138,9 @@
           "label": "Ideaforces",
           "description": "Kokabola makanisi mpe banzela na makambo ya bokoli"
         },
-        "badgoodhabits": {
-          "label": "BadGoodhabits",
-          "description": "Kofunda to kosanzola mimeseno"
+        "goodhabits": {
+          "label": "Goodhabits",
+          "description": "Kopesa motuya na oyo eleki malamu"
         }
       }
     },
@@ -438,8 +438,7 @@
     "mon_espace": "Esika na ngai",
     "gouvernance": "Boyangeli",
     "factcheck": "FactCheck",
-    "badhabits": "BadGoodhabits",
-    "bad_good_habits": "BadGoodHabits",
+    "goodhabits": "Goodhabits",
     "ideaforces": "IdeaForces",
     "bibliotheques": "Babibliotɛki",
     "actions": "Misala",

@@ -11,6 +11,10 @@ const { salleDetail, loading, error, chargerDetail, modifier, chargerGroupesEthn
 const { ajouterPaysOrigine, retirerPaysOrigine } = useAdminAfrolangSalles()
 const { pays: paysListe, chargerListe: chargerPaysListe, filtres: filtresPays } = useAdminPays()
 
+// Un modérateur lit la fiche et réactive la salle ; il ne la modifie pas.
+const { peut } = useAccesAdmin()
+const peutModifier = computed(() => peut('afrolang.modifier'))
+
 const ongletActif = ref('infos')
 const saving = ref(false)
 const erreurLocale = ref<string | null>(null)
@@ -150,8 +154,10 @@ onMounted(() => {
   charger()
   chargerGroupes()
   // Charger la liste complète des pays (référentiel ~54 entrées) pour le sélecteur
-  filtresPays.recherche = ''
-  chargerPaysListe()
+  if (peutModifier.value) {
+    filtresPays.recherche = ''
+    chargerPaysListe()
+  }
 })
 </script>
 
@@ -159,7 +165,7 @@ onMounted(() => {
   <div>
     <AdminPageHeader
       :titre="salleDetail?.titre || 'Chargement...'"
-      sous-titre="Édition de la salle AfroLang"
+      :sous-titre="peutModifier ? 'Édition de la salle AfroLang' : 'Fiche de la salle AfroLang'"
     >
       <template #actions>
         <NuxtLink to="/admin/salles" class="btn btn-ghost btn-sm">
@@ -221,7 +227,7 @@ onMounted(() => {
         <button role="tab" class="tab" :class="{ 'tab-active': ongletActif === 'pays' }" @click="ongletActif = 'pays'">
           <font-awesome-icon icon="globe" class="mr-1" /> Territoire d'origine
         </button>
-        <button role="tab" class="tab" :class="{ 'tab-active': ongletActif === 'administrateurs' }" @click="ongletActif = 'administrateurs'">
+        <button v-if="peutModifier" role="tab" class="tab" :class="{ 'tab-active': ongletActif === 'administrateurs' }" @click="ongletActif = 'administrateurs'">
           <font-awesome-icon icon="user-shield" class="mr-1" /> Administrateurs de salle
         </button>
         <button role="tab" class="tab" :class="{ 'tab-active': ongletActif === 'historique-moderation' }" @click="ongletActif = 'historique-moderation'">
@@ -253,7 +259,8 @@ onMounted(() => {
       <!-- Onglet Infos -->
       <div v-if="ongletActif === 'infos'" class="card bg-base-100 shadow-sm">
         <div class="card-body">
-          <form @submit.prevent="sauvegarderInfos" class="space-y-4">
+          <form @submit.prevent="sauvegarderInfos">
+            <fieldset :disabled="!peutModifier" class="space-y-4">
             <div class="form-control">
               <label class="label"><span class="label-text">Titre de la salle *</span></label>
               <input v-model="form.titre" type="text" class="input input-bordered" required>
@@ -326,10 +333,11 @@ onMounted(() => {
               <div class="text-sm text-base-content/50">
                 ID: {{ salleDetail.id.substring(0, 8) }}... | Slug: {{ salleDetail.slug }}
               </div>
-              <button type="submit" class="btn btn-primary" :class="{ loading: saving }" :disabled="saving">
+              <button v-if="peutModifier" type="submit" class="btn btn-primary" :class="{ loading: saving }" :disabled="saving">
                 <font-awesome-icon v-if="!saving" icon="floppy-disk" class="mr-1" /> Enregistrer
               </button>
             </div>
+            </fieldset>
           </form>
         </div>
       </div>
@@ -364,6 +372,7 @@ onMounted(() => {
               <span>{{ p.nom }}</span>
               <span v-if="paysListe.find(pl => pl.id === p.id && !pl.actif)" class="text-[10px]">(archivé)</span>
               <button
+                v-if="peutModifier"
                 class="btn btn-ghost btn-xs btn-circle"
                 :disabled="sauvegardePays"
                 @click="retirerPays(p.id)"
@@ -378,7 +387,7 @@ onMounted(() => {
           </div>
 
           <!-- Sélecteur d'ajout -->
-          <div class="flex items-end gap-2">
+          <div v-if="peutModifier" class="flex items-end gap-2">
             <div class="form-control flex-1">
               <label class="label"><span class="label-text">Ajouter un territoire</span></label>
               <select v-model="paysSelectionne" class="select select-bordered" :disabled="sauvegardePays">

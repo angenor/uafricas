@@ -95,7 +95,7 @@ const formaterDate = (iso: string) =>
             :to="`/profil/${d.offreur.id}`"
             class="font-medium transition hover:text-custom-chocolat"
             :class="sombre ? 'text-af-surface' : 'text-af-encre'"
-          >{{ d.offreur.nom_affiche }}</NuxtLink>
+          >{{ d.offreur.nom_affiche }}</NuxtLink> <AfricansPointIdentification :membre="d.offreur.id" />
           {{ t('engagement.cadeaux_recus.a_offert', { cadeau: d.cadeau.libelle.toLowerCase() }) }}
           <span class="text-af-atone">· {{ formaterDate(d.created_at) }}</span>
           <em v-if="d.message" class="mt-0.5 block truncate text-af-atone">« {{ d.message }} »</em>

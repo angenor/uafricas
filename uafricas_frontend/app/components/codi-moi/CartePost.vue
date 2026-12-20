@@ -116,5 +116,6 @@ const auteur = computed(() => ({
   nom: `${props.post.auteur.prenom ?? ''} ${props.post.auteur.nom}`.trim(),
   lieu: [props.post.pays, props.post.groupe_ethnique].filter(Boolean).join(' · ') || undefined,
   vers: `/profil/${props.post.auteur.id}`,
+  id: props.post.auteur.id,
 }))
 </script>

@@ -245,17 +245,16 @@
     "fil_mon_espace": "የእኔ ቦታ"
   },
   "gouvernance": {
-    "badhabits": {
-      "aide": "BadGoodhabits ምንድን ነው?",
+    "goodhabits": {
+      "aide": "Goodhabits ምንድን ነው?",
       "erreur_chargement": "አስተዋጽኦዎችን መጫን አልተቻለም",
       "feliciter": "አመስግን",
-      "gravite": "ክብደት",
       "impact": "ተጽዕኖ",
       "impact_niveau": "ተጽዕኖ: {niveau}",
-      "meta_description": "መጥፎ ልማዶችን ማጋለጥና መልካም ተግባራትን ማመስገን።",
-      "meta_titre": "BadGoodhabits: የዜጎች አስተዳደር | AfricanS",
+      "meta_description": "አርአያና አነሳሽ ተነሳሽነቶችን ያጉሉ።",
+      "meta_titre": "Goodhabits: የዜጎች አስተዳደር | AfricanS",
       "preuve": "ማስረጃ",
-      "sous_titre": "መጥፎ ልማዶችን ያጋልጡ፣ መልካም ተግባራትን ያመስግኑ",
+      "sous_titre": "አርአያና አነሳሽ ተነሳሽነቶችን ያጉሉ።",
       "vide": "የታተሙ አስተዋጽኦዎች እዚህ ይታያሉ።"
     },
     "compteurs": {
@@ -264,7 +263,7 @@
       "soutiens": "{n} ድጋፍ | {n} ድጋፍ | {n} ድጋፎች"
     },
     "decouverte": {
-      "badhabits": {
+      "goodhabits": {
         "fonctions": {
           "capitaliser": {
             "texte": "ሊደገሙ የሚችሉ መልካም ተሞክሮዎችን ማህደር ያደራጁ።",
@@ -274,26 +273,19 @@
             "texte": "አስተዋጽኦዎች እንዲታወቁ በማህበረሰቡ ግድግዳ ላይ ያሰራጩ።",
             "titre": "በሰፊው ያጋሩ"
           },
-          "signaler": {
-            "texte": "መጥፎ ልማዶችን ከማስረጃ (ፎቶዎች፣ PDF ሰነዶች) ጋር ይመዝግቡ።",
-            "titre": "የሚጎዳውን ሪፖርት ያድርጉ"
-          },
           "valoriser": {
             "texte": "አርአያና አነሳሽ ተነሳሽነቶችን ያጉሉ።",
             "titre": "ምርጡን ያጉሉ"
           }
         },
-        "intro": "የዕለት ተዕለት ድርጊቶቻችን የነገዋን አፍሪካ ይቀርጻሉ። {marque} በተረጋገጡ እውነታዎች ላይ ተመስርቶ {bonnes} እና የጋራ ጥቅምን የሚጎዳውን {nuit} የዜጎች ቦታ ነው፤ በአንድነት ኃላፊነትን፣ ግልጽነትንና ንቁ ዜግነትን ለማዳበር።",
+        "intro": "የዕለት ተዕለት ድርጊቶቻችን የነገዋን አፍሪካ ይቀርጻሉ። {marque} በተረጋገጡ እውነታዎች ላይ ተመስርቶ {bonnes} የተዘጋጀ የዜጎች ቦታ ነው፤ በአንድነት ኃላፊነትን፣ ግልጽነትንና ንቁ ዜግነትን ለማዳበር።",
         "intro_bonnes": "መልካም ተሞክሮዎችን ለማጉላት",
-        "intro_nuit": "ሪፖርት ለማድረግ",
         "objectif": "የዜግነት ግዴታንና የኃላፊነት ስሜትን ማጠናከር፣ ግልጽነትንና ተጠያቂነትን ማስፋፋት፣ እንዲሁም ብዙዎችን የሚያነሳሱ አዎንታዊ አርአያዎችን ማሰራጨት።",
         "outils": {
-          "gravite": "ክብደት እና ተጽዕኖ",
           "partage": "የማህበረሰብ ማጋራት",
-          "photos": "ፎቶዎች እና ሰነዶች (PDF)",
-          "signalements": "በማስረጃ የተደገፉ ሪፖርቶች"
+          "photos": "ፎቶዎች እና ሰነዶች (PDF)"
         },
-        "sous_titre": "የሚጎዳውን ያጋልጡ፣ የሚያነሳሳውን ያመስግኑ"
+        "sous_titre": "ምርጡን ያጉሉ"
       },
       "commun": {
         "faire": "እዚህ ምን ማድረግ ይችላሉ",
@@ -408,7 +400,7 @@
       "contributions": "አስተዋጽኦዎች",
       "dernieres": "የቅርብ ጊዜ አስተዋጽኦዎች",
       "espaces": {
-        "badhabits": "መጥፎ ልማዶችንና ጎጂ ባህሪያትን ሪፖርት ማድረግ።",
+        "goodhabits": "አርአያና አነሳሽ ተነሳሽነቶችን ያጉሉ።",
         "factcheck": "እውነታዎችን ማረጋገጥና የሐሰት መረጃን መዋጋት።",
         "ideaforces": "ለአፍሪካ የሃሳብ ጥቆማዎችና አዎንታዊ ኃይሎች።"
       },
@@ -454,15 +446,13 @@
       "televersement_impossible": "መስቀል አልተቻለም",
       "ville": "ከተማ / ሰፈር / አካባቢ"
     },
-    "modale_badhabits": {
+    "modale_goodhabits": {
       "ajouter_modalite": "ስልት አክል",
-      "ajouter_solution": "ጥቆማ አክል",
       "anonyme": "በስም-አልባ ለጥፍ",
       "anonyme_aide": "ስምዎ ለሕዝብ አይታይም",
       "aucun_media": "ምንም ሚዲያ የለም። አስፈላጊ ከሆነ የምስሎች ወይም የቪዲዮዎች URL ያክሉ።",
       "aucune_modalite": "ምንም ስልት የለም። ቢያንስ አንድ ተጨባጭ ስልት ያክሉ።",
-      "aucune_solution": "ምንም ጥቆማ የለም። ተጨባጭ መፍትሄዎችን ይጠቁሙ (አማራጭ)።",
-      "categories_bonne": {
+      "categories": {
         "civisme": "የዜግነት ግዴታ",
         "education": "ትምህርት",
         "environnement": "አካባቢ",
@@ -474,25 +464,9 @@
         "solidarite": "መተባበር",
         "transparence": "ግልጽነት"
       },
-      "categories_mauvaise": {
-        "acces_services_limite": "ውስን የአገልግሎት ተደራሽነት",
-        "corruption": "ሙስና",
-        "infrastructure_degradee": "የተበላሸ መሠረተ ልማት",
-        "insalubrite": "የንጽሕና ጉድለት",
-        "probleme_securite": "የደህንነት ችግር",
-        "service_public_defaillant": "ደካማ የሕዝብ አገልግሎት"
-      },
-      "courriel": "ኢሜይል",
-      "description_placeholder_bonne": "ይህንን መልካም ተሞክሮ በአጭሩ ይግለጹ…",
-      "description_placeholder_mauvaise": "ችግሩን በአጭሩ ይግለጹ…",
-      "details": "የችግሩ ዝርዝሮች",
-      "details_placeholder": "ችግሩን፣ ዐውዱንና መዘዞቹን በዝርዝር ያብራሩ…",
+      "description_placeholder": "ይህንን መልካም ተሞክሮ በአጭሩ ይግለጹ…",
       "erreurs": {
-        "courriel": "ትክክለኛ ኢሜይል ያስገቡ።",
-        "details": "የችግሩ ዝርዝሮች ቢያንስ 10 ቁምፊዎች ሊኖራቸው ይገባል።",
-        "identite": "ሪፖርት ለማድረግ በሕጋዊ መታወቂያዎ ላይ ያለው ስምና የአባት ስም ያስፈልጋል።",
-        "modalite": "ቢያንስ አንድ የመደገም ስልት ያክሉ።",
-        "telephone": "የስልክ አድራሻ ያስገቡ።"
+        "modalite": "ቢያንስ አንድ የመደገም ስልት ያክሉ።"
       },
       "etapes": {
         "detail": "ዝርዝሩ",
@@ -500,35 +474,21 @@
         "preuves": "ማስረጃዎች እና ቦታ",
         "publication": "እርስዎ እና ህትመት"
       },
-      "identite": "የማንነት መረጃዎ",
-      "identite_aide": "ሪፖርት ስም-አልባ ሊሆን አይችልም: እውነተኛ ማንነትዎንና አድራሻዎን ማጋራት አለብዎት።",
       "modalite_placeholder": "ስልት {n}…",
       "modalites": "ለመደገም የሚያስችሉ ተግባራዊ ስልቶች",
       "modalites_aide": "ይህንን መልካም ተሞክሮ ለመድገም የሚያስችሉ ተግባራዊ ስልቶችን ይግለጹ: ደረጃዎች፣ ሁኔታዎች፣ ግብዓቶች…",
       "modalites_max": "(ቢበዛ 10 ስልቶች)",
-      "nom": "የአባት ስም (በሕጋዊ መታወቂያ)",
-      "prenom": "የመጀመሪያ ስም (በሕጋዊ መታወቂያ)",
       "preuves": "ማስረጃዎች (ምስሎች ወይም PDF)",
       "preuves_aide": "እስከ 5 ፋይሎች (JPEG፣ PNG፣ WebP ምስሎች ወይም PDF)።",
-      "publication_bonne": "ምስጋናዎ ወዲያውኑ ይታተማል። በእውነታ ላይ የተመሠረቱና አነሳሽ ይሁኑ።",
-      "publication_mauvaise": "ሪፖርትዎ ወዲያውኑ ይታተማል። በእውነታ ላይ የተመሠረቱና ጨዋ ይሁኑ።",
+      "publication": "ምስጋናዎ ወዲያውኑ ይታተማል። በእውነታ ላይ የተመሠረቱና አነሳሽ ይሁኑ።",
       "reproductibilite": "መደገም / ማሸጋገር",
       "reproductibilite_placeholder": "ሌሎች ማህበረሰቦች ይህንን ተግባር እንዴት ሊደግሙት ይችላሉ?",
       "retirer_modalite": "ስልት {n}ን አስወግድ",
       "retirer_preuve": "ማስረጃ {n}ን አስወግድ",
-      "retirer_solution": "ጥቆማ {n}ን አስወግድ",
-      "solution_placeholder": "ጥቆማ {n}…",
-      "solutions": "የቀረቡ መፍትሄዎች",
-      "solutions_max": "(ቢበዛ 10 ጥቆማዎች)",
-      "sous_titre_bonne": "አርአያ የሆነ የአስተዳደር ተግባርን ያጉሉ",
-      "sous_titre_mauvaise": "የአስተዳደር ችግርን ያጋልጡ",
-      "telephone": "አድራሻ (ስልክ)",
-      "temoignages": "ምስክርነቶች",
-      "temoignages_placeholder_bonne": "ምስክርነቶች፣ አሃዞች፣ ሚዲያ…",
-      "temoignages_placeholder_mauvaise": "የተጎዱ ወይም ድርጊቱን የተመለከቱ ሰዎች ምስክርነቶች…",
-      "temoignages_preuves": "ምስክርነቶች / ማስረጃዎች",
-      "titre_placeholder_bonne": "መልካሙን ተሞክሮ በአንድ ዓረፍተ ነገር ያጠቃልሉ…",
-      "titre_placeholder_mauvaise": "መጥፎውን ልማድ በአንድ ዓረፍተ ነገር ያጠቃልሉ…"
+      "sous_titre": "አርአያ የሆነ የአስተዳደር ተግባርን ያጉሉ",
+      "temoignages": "ምስክርነቶች / ማስረጃዎች",
+      "temoignages_placeholder": "ምስክርነቶች፣ አሃዞች፣ ሚዲያ…",
+      "titre_placeholder": "መልካሙን ተሞክሮ በአንድ ዓረፍተ ነገር ያጠቃልሉ…"
     },
     "modale_factcheck": {
       "caracteres": "{n} ቁምፊዎች (ቢያንስ 10)",
@@ -615,17 +575,10 @@
       }
     },
     "niveaux": {
-      "gravite": {
-        "critique": "እጅግ አሳሳቢ",
-        "faible": "ዝቅተኛ",
-        "grave": "ከባድ",
-        "moyenne": "መካከለኛ"
-      },
       "impact": {
         "exemplaire": "አርአያ የሆነ",
         "faible": "መጠነኛ",
-        "fort": "ጠንካራ",
-        "moyen": "መካከለኛ"
+        "fort": "ጠንካራ"
       }
     },
     "partage": {

@@ -11,9 +11,7 @@
   "contribution": {
     "prejuge": "Echiche ajọ",
     "realite": "Eziokwu",
-    "objectif": "Ebumnuche",
-    "urgence": "Ngwa ngwa: {valeur}",
-    "gravite": "Ịdị njọ: {valeur}"
+    "objectif": "Ebumnuche"
   },
   "direct": {
     "live": "Live",

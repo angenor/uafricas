@@ -138,9 +138,9 @@
           "label": "Ideaforces",
           "description": "Hizara hevitra sy torolalana momba ny olana amin'ny fampandrosoana"
         },
-        "badgoodhabits": {
-          "label": "BadGoodhabits",
-          "description": "Hitsikera na hidera fahazarana"
+        "goodhabits": {
+          "label": "Goodhabits",
+          "description": "Hanome lanja ny tsara indrindra"
         }
       }
     },
@@ -438,8 +438,7 @@
     "mon_espace": "Ny toerako",
     "gouvernance": "Fitantanana",
     "factcheck": "FactCheck",
-    "badhabits": "BadGoodhabits",
-    "bad_good_habits": "BadGoodHabits",
+    "goodhabits": "Goodhabits",
     "ideaforces": "IdeaForces",
     "bibliotheques": "Tranomboky",
     "actions": "Hetsika",

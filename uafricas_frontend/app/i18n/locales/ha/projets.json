@@ -242,15 +242,6 @@
     }
   },
   "gouvernance": {
-    "categories_probleme": {
-      "corruption": "Cin hanci",
-      "service_public_defaillant": "Raunin ayyukan gwamnati",
-      "infrastructure_degradee": "Lalacewar ababen more rayuwa",
-      "acces_services_limite": "Ƙarancin samun ayyuka",
-      "insalubrite": "Ƙazanta",
-      "probleme_securite": "Tsaro",
-      "autre": "Wani"
-    },
     "categories_proposition": {
       "amelioration_gouvernance": "Shugabanci",
       "education_formation": "Ilimi",

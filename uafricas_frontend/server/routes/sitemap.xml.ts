@@ -19,6 +19,7 @@ const RUBRIQUES: Array<{ chemin: string, priorite: number, frequence: string }> 
   { chemin: '/evenements', priorite: 0.7, frequence: 'daily' },
   { chemin: '/universite', priorite: 0.7, frequence: 'weekly' },
   { chemin: '/afrolang', priorite: 0.7, frequence: 'weekly' },
+  { chemin: '/afrolang/lexique', priorite: 0.6, frequence: 'weekly' },
   { chemin: '/codi-moi', priorite: 0.6, frequence: 'weekly' },
   { chemin: '/centres', priorite: 0.6, frequence: 'monthly' },
   { chemin: '/bibliotheques', priorite: 0.6, frequence: 'monthly' },

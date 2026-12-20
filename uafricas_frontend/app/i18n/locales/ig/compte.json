@@ -156,5 +156,29 @@
     "intro": "A tụrụ aro gị ka ị duzie ụfọdụ ụlọ Afrolang. Nabata ma ọ bụ jụ aro ọ bụla.",
     "vide": "Enweghị ndụmọdụ a ga-egosi.",
     "filtres": { "acceptees": "Anabatara", "refusees": "A jụrụ", "retirees": "Ewepụrụ" }
+  },
+  "identification": {
+    "titre": "Ọkwa njirimara",
+    "intro": "Ntụpọ nwere agba n’akụkụ aha gị na-agwa ndị otu ndị ọzọ otú e si mata akaụntụ gị. A naghị egosi nọmba gị ma ọ bụ akwụkwọ gị.",
+    "votre_niveau": "Ọkwa gị",
+    "validee": "Akwadola njirimara gị, ehichapụkwala akwụkwọ gị. Ịgbanwe aha ma ọ bụ ụbọchị ọmụmụ na-ewepụ nkwado ahụ.",
+    "en_attente": "Ezigara akwụkwọ na {date}, ọ na-eche nnyocha nke ndị otu.",
+    "retirer": "Wepụ akwụkwọ m",
+    "telephone_dabord": "Buru ụzọ tinye nọmba ekwentị gị.",
+    "renseigner_numero": "Tinye nọmba m",
+    "ferme": "Emeghebeghị izipu akwụkwọ njirimara.",
+    "refusee": "Ajụrụ akwụkwọ ahụ.",
+    "caduque": "Aha gị ma ọ bụ ụbọchị ọmụmụ gị agbanweela: zigaghachi akwụkwọ.",
+    "type": "Akwụkwọ",
+    "carte_identite": "Kaadị njirimara",
+    "passeport": "Paspọtụ",
+    "page_photo": "Ibe nwere foto",
+    "recto": "Ihu",
+    "verso": "Azụ",
+    "confidentialite": "E zoro akwụkwọ gị ezo, naanị ndị otu nnyocha na-agụ ya, a na-ehichapụ ya ozugbo ekpebiri. JPEG, PNG, WebP ma ọ bụ PDF, 10 MB kacha.",
+    "trop_lourd": "Faịlụ buru oke ibu: 10 MB kacha.",
+    "envoyer": "Ziga akwụkwọ m",
+    "envoi": "Na-eziga…",
+    "echec": "Izipu dara. Nwaa ọzọ."
   }
 }

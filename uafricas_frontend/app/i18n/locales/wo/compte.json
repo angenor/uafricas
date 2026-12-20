@@ -156,5 +156,29 @@
     "intro": "Digal nañu la ngir nga ànd ak yenn néegu Afrolang. Nanguwal walla gàntal ndigal gu nekk.",
     "vide": "Amul benn ndigal bu ñu wone.",
     "filtres": { "acceptees": "Nangu nañu ko", "refusees": "Gàntees na", "retirees": "Dindees na" }
+  },
+  "identification": {
+    "titre": "Tolluwaayu xàmmee",
+    "intro": "Tomb bu am melo ci wetu sa tur dafay wax yeneen membre yi ni ñu xàmmee sa kontu. Duñu wone mukk sa nimero walla sa kayit.",
+    "votre_niveau": "Sa tolluwaay",
+    "validee": "Dëggal nañu ki nga doon te far nañu sa kayit. Soo soppee sa tur walla sa bésu juddu, dëggal gi dina dindi.",
+    "en_attente": "Yónnee nañu kayit gi ci {date}, mu ngi xaar ekip bi saytu ko.",
+    "retirer": "Dindi sama kayit",
+    "telephone_dabord": "Jëkkal bind sa nimero telefon.",
+    "renseigner_numero": "Bind sama nimero",
+    "ferme": "Yónnee kayitu dàntite ubbeeguñu ko.",
+    "refusee": "Gàntu nañu kayit gi.",
+    "caduque": "Sa tur walla sa bésu juddu soppeeku na: yónneewaatal kayit.",
+    "type": "Kayit",
+    "carte_identite": "Kàrt dàntite",
+    "passeport": "Paaspoor",
+    "page_photo": "Xët wi am nataal",
+    "recto": "Kanam",
+    "verso": "Ginnaaw",
+    "confidentialite": "Dañuy nëbb sa kayit, ekip biy saytu rekk moo koy jàng, te dañu koy far ni dogal bi jëlee. JPEG, PNG, WebP walla PDF, 10 MB gën a bari.",
+    "trop_lourd": "Fichier bi dafa rëy lool: 10 MB gën a bari.",
+    "envoyer": "Yónnee sama kayit",
+    "envoi": "Mu ngi yónnee…",
+    "echec": "Yónnee gi antuwul. Jéemaatal."
   }
 }

@@ -104,13 +104,13 @@ const segmentsFactchecks = computed<ChartSegment[]>(() => {
   ]
 })
 
-const segmentsBadHabits = computed<ChartSegment[]>(() => {
+const segmentsGoodhabits = computed<ChartSegment[]>(() => {
   if (!stats.value) return []
-  const g = stats.value.bad_habits.par_gravite
+  const g = stats.value.goodhabits.par_impact
   return [
-    { label: 'Faible', valeur: g.faible, couleur: 'bg-success' },
-    { label: 'Elevee', valeur: g.elevee, couleur: 'bg-warning' },
-    { label: 'Critique', valeur: g.critique, couleur: 'bg-error' },
+    { label: 'Modeste', valeur: g.faible, couleur: 'bg-neutral' },
+    { label: 'Fort', valeur: g.fort, couleur: 'bg-info' },
+    { label: 'Exemplaire', valeur: g.exemplaire, couleur: 'bg-success' },
   ]
 })
 
@@ -234,11 +234,11 @@ const modulesOverview = computed(() => {
             type="donut"
             :segments="segmentsFactchecks"
           />
-          <!-- Barres mauvaises pratiques -->
+          <!-- Barres bonnes pratiques -->
           <AdminChart
-            titre="Mauvaises pratiques par gravité"
+            titre="Bonnes pratiques par impact"
             type="barres"
-            :segments="segmentsBadHabits"
+            :segments="segmentsGoodhabits"
           />
         </div>
       </div>

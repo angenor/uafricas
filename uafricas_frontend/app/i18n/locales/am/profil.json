@@ -91,5 +91,10 @@
     "photo_modifiee": "ፎቶው በተሳካ ሁኔታ ተዘምኗል",
     "erreur_mot_de_passe": "የይለፍ ቃሉን በመቀየር ወቅት ስህተት ተፈጥሯል",
     "mot_de_passe_modifie": "የይለፍ ቃሉ በተሳካ ሁኔታ ተቀይሯል"
+  },
+  "identification": {
+    "niveau_1": "በኢሜይል የተመዘገበ",
+    "niveau_2": "ስልክ ቁጥር ተሰጥቷል",
+    "niveau_3": "ማንነት ተረጋግጧል"
   }
 }

@@ -11,9 +11,7 @@
   "contribution": {
     "prejuge": "Xalaat bu jiitu",
     "realite": "Dëgg",
-    "objectif": "Jubluwaay",
-    "urgence": "Gaawaay : {valeur}",
-    "gravite": "Diis : {valeur}"
+    "objectif": "Jubluwaay"
   },
   "direct": {
     "live": "Live",

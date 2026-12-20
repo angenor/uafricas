@@ -123,10 +123,10 @@ WITH
   bh_stats AS (
     SELECT
       COUNT(*) as total,
-      COUNT(*) FILTER (WHERE gravite::text = 'faible') as faible,
-      COUNT(*) FILTER (WHERE gravite::text = 'elevee') as elevee,
-      COUNT(*) FILTER (WHERE gravite::text = 'critique') as critique
-    FROM governance.bad_habit WHERE deleted_at IS NULL
+      COUNT(*) FILTER (WHERE impact = 'faible') as faible,
+      COUNT(*) FILTER (WHERE impact = 'fort') as fort,
+      COUNT(*) FILTER (WHERE impact = 'exemplaire') as exemplaire
+    FROM governance.bad_habit WHERE deleted_at IS NULL AND type_pratique = 'bonne'
   ),
   if_stats AS (
     SELECT COUNT(*) as total
@@ -189,10 +189,10 @@ SELECT
   fc_stats.partiellement_vrai as factchecks_partiellement_vrai,
   fc_stats.trompeur   as factchecks_trompeur,
   fc_stats.non_verifie as factchecks_non_verifie,
-  bh_stats.total      as bad_habits_total,
-  bh_stats.faible     as bad_habits_faible,
-  bh_stats.elevee     as bad_habits_elevee,
-  bh_stats.critique   as bad_habits_critique,
+  bh_stats.total      as goodhabits_total,
+  bh_stats.faible     as goodhabits_faible,
+  bh_stats.fort       as goodhabits_fort,
+  bh_stats.exemplaire as goodhabits_exemplaire,
   if_stats.total      as idea_forces_total,
   fp_stats.total      as fiches_pays_total,
   contrib_stats.en_attente as contributions_en_attente,
@@ -206,9 +206,11 @@ FROM u_stats, org_stats, ann_stats, prog_stats, cand_stats, innov_stats,
 
 /// GET /api/admin/dashboard/stats
 pub async fn obtenir_stats(
-    _admin: AdminUtilisateur,
+    admin: AdminUtilisateur,
     pool: web::Data<PgPool>,
 ) -> Result<HttpResponse, ApiErreur> {
+    admin.exiger_administrateur()?;
+
     let row = sqlx::query_as::<_, StatsRow>(STATS_SQL)
         .fetch_one(pool.get_ref())
         .await?;
@@ -222,9 +224,11 @@ pub async fn obtenir_stats(
 
 /// GET /api/admin/dashboard/activite-recente
 pub async fn lister_activite_recente(
-    _admin: AdminUtilisateur,
+    admin: AdminUtilisateur,
     pool: web::Data<PgPool>,
 ) -> Result<HttpResponse, ApiErreur> {
+    admin.exiger_administrateur()?;
+
     let items = sqlx::query_as::<_, ActiviteRecenteItem>(
         "SELECT
            a.id, a.action, a.schema_name, a.table_name, a.record_id,
@@ -248,10 +252,12 @@ pub async fn lister_activite_recente(
 
 /// GET /api/admin/dashboard/tendances?periode=7j|30j|90j
 pub async fn obtenir_tendances(
-    _admin: AdminUtilisateur,
+    admin: AdminUtilisateur,
     pool: web::Data<PgPool>,
     params: web::Query<TendancesQueryParams>,
 ) -> Result<HttpResponse, ApiErreur> {
+    admin.exiger_administrateur()?;
+
     let (jours, periode_label) = match params.periode.as_deref() {
         Some("30j") => (30, "30j"),
         Some("90j") => (90, "90j"),
@@ -345,6 +351,10 @@ SELECT cle, nombre, plus_ancien FROM (
     FROM iam.publicite WHERE etat = 'en_attente'
   UNION ALL SELECT 'experts', COUNT(*), MIN(created_at)
     FROM iam.expertise WHERE statut::text = 'en_attente'
+  UNION ALL SELECT 'identites', COUNT(*), MIN(p.created_at)
+    FROM iam.piece_identite p
+    JOIN iam.utilisateur u ON u.id = p.utilisateur_id AND u.deleted_at IS NULL
+   WHERE p.etat = 'en_attente'
   UNION ALL SELECT 'bibliotheques', COUNT(*), MIN(created_at)
     FROM iam.demande_biblio_humaine WHERE statut::text = 'en_attente'
   UNION ALL SELECT 'contributions', COUNT(*), MIN(created_at)
@@ -375,6 +385,11 @@ SELECT cle, nombre, plus_ancien FROM (
     ) m
   UNION ALL SELECT 'propositions_afrolang', COUNT(*), MIN(created_at)
     FROM afrolang.proposition_salle WHERE statut::text = 'en_attente'
+  UNION ALL SELECT 'liens_afrolang', COUNT(*), MIN(created_at)
+    FROM afrolang.ressource_salle
+   WHERE type = 'lien_externe' AND etat = 'en_attente_validation' AND deleted_at IS NULL
+  UNION ALL SELECT 'mots_lexique', COUNT(*), MIN(created_at)
+    FROM afrolang.mot_lexique WHERE etat = 'en_attente'
   UNION ALL SELECT 'candidatures', COUNT(*), MIN(created_at)
     FROM exchange.candidature WHERE statut::text IN ('soumise', 'en_revue')
   UNION ALL SELECT 'factcheck_signales', COUNT(*), MIN(updated_at)
@@ -383,14 +398,42 @@ SELECT cle, nombre, plus_ancien FROM (
     FROM retrouve_amis.signalement WHERE etat::text = 'en_attente'
 ) f";
 
+/// Permissions dont l'une suffit à ouvrir l'écran d'une file. Une clé inconnue
+/// n'est servie à personne : l'oublier ici se voit tout de suite.
+fn permissions_de_la_file(cle: &str) -> &'static [(&'static str, &'static str)] {
+    match cle {
+        "epreuves" | "signalements_jeu" | "participations" | "repliques" => &[("jeu", "gerer")],
+        "contes" => &[("conte", "relire")],
+        "acteurs_zlecaf" | "annonces" => &[("marketplace", "voir")],
+        "partenariats" | "publicites" => &[("utilisateur", "voir")],
+        "experts" => &[("expertise", "voir")],
+        "identites" => &[("identite", "verifier")],
+        "bibliotheques" => &[("bibliotheque_humaine", "voir")],
+        "contributions" | "contributions_signalees" => {
+            &[("fiche_pays", "moderer"), ("fiche_pays", "gerer")]
+        }
+        "episodes" | "propositions_medias" | "medias_signales" => &[("media", "voir")],
+        "propositions_afrolang" => &[("afrolang", "voir")],
+        "liens_afrolang" | "mots_lexique" => &[("afrolang_publication", "moderer"), ("afrolang", "modifier")],
+        "candidatures" => &[("programme", "voir")],
+        "factcheck_signales" => &[("gouvernance", "voir")],
+        "signalements_retrouve_amis" => &[("retrouve_amis", "voir")],
+        _ => &[],
+    }
+}
+
 /// GET /api/admin/a-traiter
+///
+/// Ne sert que les files que le compte peut ouvrir : un modérateur d'Afripulse
+/// ne voit ni le nombre ni l'existence des autres.
 pub async fn lister_a_traiter(
-    _admin: AdminUtilisateur,
+    admin: AdminUtilisateur,
     pool: web::Data<PgPool>,
 ) -> Result<HttpResponse, ApiErreur> {
-    let files = sqlx::query_as::<_, FileATraiter>(A_TRAITER_SQL)
+    let mut files = sqlx::query_as::<_, FileATraiter>(A_TRAITER_SQL)
         .fetch_all(pool.get_ref())
         .await?;
+    files.retain(|f| admin.a_une_permission(permissions_de_la_file(&f.cle)));
 
     Ok(HttpResponse::Ok().json(ApiResponse {
         success: true,
@@ -460,9 +503,11 @@ LIMIT 8";
 
 /// GET /api/admin/aujourdhui
 pub async fn obtenir_aujourdhui(
-    _admin: AdminUtilisateur,
+    admin: AdminUtilisateur,
     pool: web::Data<PgPool>,
 ) -> Result<HttpResponse, ApiErreur> {
+    admin.exiger_administrateur()?;
+
     let semaine = sqlx::query_as::<_, SemaineAdmin>(SEMAINE_SQL)
         .fetch_one(pool.get_ref())
         .await?;

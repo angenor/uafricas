@@ -27,7 +27,7 @@ useHead({
 const { getStats, getContributions } = useGouvernance()
 
 const chargement = ref(true)
-const stats = ref({ total: 0, factcheck: 0, badhabits: 0, ideaforces: 0, totalLikes: 0 })
+const stats = ref({ total: 0, factcheck: 0, goodhabits: 0, ideaforces: 0, totalLikes: 0 })
 const dernieresContributions = ref<ContributionCitoyenne[]>([])
 
 /** Les trois espaces citoyens. Le compteur est celui du même espace. `description` porte une CLÉ de traduction. */
@@ -47,11 +47,11 @@ const ESPACES = [
     cle: 'ideaforces' as const,
   },
   {
-    titre: 'BadGoodhabits',
-    description: 'universite.gouvernance.index.espaces.badhabits',
-    icone: 'fa-solid fa-triangle-exclamation',
-    vers: '/universite/gouvernance/bad-good-habits',
-    cle: 'badhabits' as const,
+    titre: 'Goodhabits',
+    description: 'universite.gouvernance.index.espaces.goodhabits',
+    icone: 'fa-solid fa-thumbs-up',
+    vers: '/universite/gouvernance/goodhabits',
+    cle: 'goodhabits' as const,
   }]
 
 onMounted(async () => {

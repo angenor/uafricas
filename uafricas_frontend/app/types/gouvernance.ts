@@ -33,20 +33,11 @@ export interface Prejudice {
   likes?: number
 }
 
-export interface ContributionProblematique {
+export interface ContributionBonnePratique {
   categorie: string
   /** Clé i18n du libellé (slug connu) : à traduire à l'affichage, `categorie` en repli. */
   categorieCle?: string
-  gravite?: 'faible' | 'moyenne' | 'grave' | 'critique'
-  urgence?: string
-}
-
-export type TypePratique = 'mauvaise' | 'bonne'
-
-export interface ContributionBonnePratique {
-  categorie: string
-  impact?: 'faible' | 'moyen' | 'fort' | 'exemplaire'
-  reproductibilite?: string
+  impact?: 'faible' | 'fort' | 'exemplaire'
 }
 
 export interface ContributionMedias {
@@ -74,7 +65,7 @@ export interface ReactionsGlobales {
 
 export interface ContributionCitoyenne {
   id: string
-  type: 'factcheck' | 'badhabits' | 'ideaforces'
+  type: 'factcheck' | 'goodhabits' | 'ideaforces'
   statut: 'brouillon' | 'publie' | 'archive'
   titre: string
   description: string
@@ -82,8 +73,6 @@ export interface ContributionCitoyenne {
   localisation: ContributionLocalisation
   dateCreation: Date
   dateMiseAJour?: Date
-  typePratique?: TypePratique
-  problematique?: ContributionProblematique
   bonnePratique?: ContributionBonnePratique
   factcheck?: {
     prejuge: Prejudice
@@ -97,7 +86,7 @@ export interface ContributionCitoyenne {
   preuveType?: TypePreuve
   /** URL absolue de l'image illustrative (couverture) */
   imageUrl?: string
-  /** URLs absolues des images à visualiser (preuves photos d'une mauvaise pratique) */
+  /** URLs absolues des images à visualiser (preuves photos d'une bonne pratique) */
   images?: string[]
   proposition?: {
     objectif: string

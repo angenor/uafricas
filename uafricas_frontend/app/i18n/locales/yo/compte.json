@@ -156,5 +156,29 @@
     "intro": "Wọ́n ti ṣedúró yín láti bá àwọn yàrá Afrolang kan rìn. Ẹ gbà tàbí kí ẹ kọ àbá kọ̀ọ̀kan.",
     "vide": "Kò sí ìṣedúró láti fihàn.",
     "filtres": { "acceptees": "Tí a gbà", "refusees": "Tí a kọ̀", "retirees": "Tí a yọ kúrò" }
+  },
+  "identification": {
+    "titre": "Ìpele ìdánimọ̀",
+    "intro": "Àmì aláwọ̀ lẹ́gbẹ̀ẹ́ orúkọ yín ń sọ fún àwọn ọmọ ẹgbẹ́ mìíràn bí a ṣe dá àkáǹtì yín mọ̀. A kì í fi nọ́ḿbà yín tàbí ìwé yín hàn rárá.",
+    "votre_niveau": "Ìpele yín",
+    "validee": "A ti fìdí ìdánimọ̀ yín múlẹ̀, a sì ti pa ìwé yín rẹ́. Yíyí orúkọ tàbí ọjọ́ ìbí padà ń yọ ìfìdímúlẹ̀ náà kúrò.",
+    "en_attente": "A fi ìwé ránṣẹ́ ní {date}, ó ń dúró de àyẹ̀wò ẹgbẹ́ náà.",
+    "retirer": "Yọ ìwé mi kúrò",
+    "telephone_dabord": "Ẹ kọ́kọ́ tẹ nọ́ḿbà fóònù yín.",
+    "renseigner_numero": "Tẹ nọ́ḿbà mi",
+    "ferme": "A kò tíì ṣí fífi ìwé ìdánimọ̀ ránṣẹ́.",
+    "refusee": "A kọ ìwé náà.",
+    "caduque": "Orúkọ yín tàbí ọjọ́ ìbí yín ti yí padà: ẹ tún fi ìwé ránṣẹ́.",
+    "type": "Ìwé",
+    "carte_identite": "Káàdì ìdánimọ̀",
+    "passeport": "Ìwé ìrìnnà",
+    "page_photo": "Ojú ewé àwòrán",
+    "recto": "Iwájú",
+    "verso": "Ẹ̀yìn",
+    "confidentialite": "A fi àṣírí pa ìwé yín mọ́, ẹgbẹ́ àyẹ̀wò nìkan ló ń kà á, a ó sì pa á rẹ́ ní kété tí a bá ti ṣe ìpinnu. JPEG, PNG, WebP tàbí PDF, 10 MB ó pọ̀ jù.",
+    "trop_lourd": "Fáìlì ti tóbi jù: 10 MB ó pọ̀ jù.",
+    "envoyer": "Fi ìwé mi ránṣẹ́",
+    "envoi": "Ó ń lọ…",
+    "echec": "Ìfiránṣẹ́ kùnà. Ẹ gbìyànjú lẹ́ẹ̀kan sí i."
   }
 }

@@ -91,5 +91,10 @@
     "photo_modifiee": "Nataal bi yeesal nañu ko",
     "erreur_mot_de_passe": "Njuumte ci soppi baatu jàll bi",
     "mot_de_passe_modifie": "Baatu jàll bi soppi nañu ko"
+  },
+  "identification": {
+    "niveau_1": "Bindu na ak imeelam",
+    "niveau_2": "Joxe na nimero telefonam",
+    "niveau_3": "Dëggal nañu ki mu doon"
   }
 }

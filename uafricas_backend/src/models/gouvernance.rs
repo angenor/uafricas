@@ -9,7 +9,7 @@ use uuid::Uuid;
 pub struct GouvernanceStats {
     pub total: i64,
     pub factcheck: i64,
-    pub badhabits: i64,
+    pub goodhabits: i64,
     pub ideaforces: i64,
     pub total_likes: i64,
 }
@@ -36,15 +36,15 @@ pub struct ContributionRow {
     pub categorie: Option<String>,
     pub gravite: Option<String>,
     // Type de publication factcheck (on_dit | adage_legende | fait_vecu) + preuve
-    // NULL pour badhabits/ideaforces
+    // NULL pour goodhabits/ideaforces
     pub type_publication: Option<String>,
     pub preuve_url: Option<String>,
     pub preuve_type: Option<String>,
     // Image illustrative (couverture) : factcheck uniquement
     pub image_couverture_url: Option<String>,
-    // Images additionnelles à visualiser (preuves photos d'une mauvaise pratique)
+    // Images additionnelles à visualiser (preuves photos d'une bonne pratique)
     pub images: Option<Vec<String>>,
-    // Volets factcheck (préjugé / réalité), NULL pour badhabits/ideaforces
+    // Volets factcheck (préjugé / réalité), NULL pour goodhabits/ideaforces
     pub prejuge_titre: Option<String>,
     pub prejuge_description: Option<String>,
     pub prejuge_likes: i32,
@@ -132,8 +132,8 @@ pub struct ContributionResponse {
     pub date_creation: DateTime<Utc>,
     pub stats: ContributionStatsResponse,
     pub categorie: Option<String>,
+    /// Niveau propre à l'espace : urgence d'une ideaforce, impact d'une goodhabit
     pub gravite: Option<String>,
-    pub type_pratique: Option<String>,
     /// Type de publication factcheck : 'on_dit' | 'adage_legende' | 'fait_vecu'
     pub type_publication: Option<String>,
     /// URL de la preuve jointe (photo ou PDF) pour un fait vécu
@@ -142,7 +142,7 @@ pub struct ContributionResponse {
     pub preuve_type: Option<String>,
     /// Image illustrative (couverture) : factcheck uniquement
     pub image_couverture_url: Option<String>,
-    /// Images à visualiser (preuves photos d'une mauvaise pratique)
+    /// Images à visualiser (preuves photos d'une bonne pratique)
     pub images: Option<Vec<String>>,
     /// Présent uniquement pour les contributions de type factcheck
     pub factcheck: Option<FactcheckDetailResponse>,
@@ -198,14 +198,6 @@ pub struct ContributionListeResponse {
 
 impl ContributionRow {
     pub fn to_response(&self) -> ContributionResponse {
-        // Pour l'instant, le backend ne stocke que des mauvaises pratiques
-        // dans governance.bad_habit. Les bonnes pratiques n'ont pas encore
-        // de table dediee : on expose donc "mauvaise" pour badhabits.
-        let type_pratique = match self.type_contribution.as_str() {
-            "badhabits" => Some("mauvaise".to_string()),
-            _ => None,
-        };
-
         // Détail factcheck (volets + réactions) uniquement pour les factchecks
         let factcheck = if self.type_contribution == "factcheck" {
             Some(FactcheckDetailResponse {
@@ -258,7 +250,6 @@ impl ContributionRow {
             },
             categorie: self.categorie.clone(),
             gravite: self.gravite.clone(),
-            type_pratique,
             type_publication: if self.type_contribution == "factcheck" {
                 self.type_publication.clone()
             } else {
@@ -282,7 +273,7 @@ impl ContributionRow {
 /// Corps de requête pour partager une contribution
 #[derive(Debug, Deserialize)]
 pub struct PartageContributionRequest {
-    /// 'factcheck' | 'badhabits' | 'ideaforces'
+    /// 'factcheck' | 'goodhabits' | 'ideaforces'
     pub type_contribution: String,
     pub contribution_id: Uuid,
     pub legende: Option<String>,

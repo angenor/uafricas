@@ -79,6 +79,10 @@ export default defineNuxtConfig({
     '/africain-afro-americain': {
       redirect: { to: '/centres', statusCode: 301 },
     },
+    // Badhabits retiré : anciens liens (partages compris, `?pub=` conservé) vers Goodhabits.
+    '/universite/gouvernance/bad-good-habits': {
+      redirect: { to: '/universite/gouvernance/goodhabits', statusCode: 301 },
+    },
     // Espaces privés ou techniques : jamais indexés, même si un lien externe y mène
     // (robots.txt empêche l'exploration, pas l'indexation d'une URL connue).
     '/admin/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
