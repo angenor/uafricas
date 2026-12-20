@@ -88,8 +88,14 @@ BEGIN
     SELECT array_agg(DISTINCT code) INTO v_codes FROM afrolang.nom_langue
      WHERE nom_norm = afrolang.normaliser_terme('Hausa');
     ASSERT v_codes = ARRAY['hau'], '« Hausa » doit rester un nom du haoussa, et de lui seul.';
-    ASSERT EXISTS (SELECT 1 FROM afrolang.nom_langue WHERE code = 'hau' AND origine = 'ancien_site'),
-        'Les anciens noms du site sont gardés (origine ancien_site).';
+    -- Un ancien nom déjà connu de l'inventaire (même forme normalisée) n'est
+    -- pas recopié en `ancien_site` : ce qui compte, c'est qu'il mène à sa langue.
+    ASSERT NOT EXISTS (
+        SELECT 1 FROM afrolang.correspondance_nom c
+         WHERE c.cas IN ('ok', 'doublon', 'variante') AND cardinality(c.codes) = 1
+           AND NOT EXISTS (SELECT 1 FROM afrolang.nom_langue n
+                            WHERE n.code = c.codes[1] AND n.nom_norm = c.nom_norm)),
+        'Chaque ancien nom du site rattachable mène à sa langue.';
     ASSERT NOT EXISTS (SELECT 1 FROM afrolang.nom_langue WHERE nom_norm = afrolang.normaliser_terme('Blancs')),
         '« Blancs » ne doit être le nom d''aucune langue.';
 
