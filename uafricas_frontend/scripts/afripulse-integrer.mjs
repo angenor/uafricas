@@ -13,7 +13,7 @@
 //                                                    les .js de données ne sont
 //                                                    pas des composants)
 //   public/afripulse/      →  public/afripulse/
-//   pages/                 →  ignoré : app/pages/afripulse/[[...chemin]].vue
+//   pages/                 →  ignoré : app/pages/afripulse/[...chemin].vue
 //                             est écrite pour la plateforme.
 import { cpSync, readFileSync, rmSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'

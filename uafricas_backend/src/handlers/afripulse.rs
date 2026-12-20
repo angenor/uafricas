@@ -244,7 +244,7 @@ async fn membre_actif(pool: &PgPool, req: &HttpRequest) -> Result<(Uuid, String)
 
 /// Administrateur, ou permission `fiche_pays.moderer` ou `fiche_pays.gerer`
 /// (comme la file « contributions » du back-office). Même règle que la page
-/// (`app/pages/afripulse/[[...chemin]].vue`).
+/// (`app/pages/afripulse/[...chemin].vue`).
 async fn peut_relire(pool: &PgPool, uid: Uuid) -> Result<bool, ApiErreur> {
     let roles: Vec<String> = sqlx::query_scalar(
         "SELECT r.slug FROM iam.role r JOIN iam.utilisateur_role ur ON r.id = ur.role_id
