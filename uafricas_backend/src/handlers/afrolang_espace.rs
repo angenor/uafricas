@@ -959,3 +959,72 @@ pub async fn pas_encore() -> HttpResponse {
         error: Some(BIENTOT.to_string()),
     })
 }
+
+/// POST /api/afrolang/espace/langues/{code}/salle : la salle publique d'une
+/// langue de l'inventaire, ouverte au premier qui y entre (« toutes les salles
+/// répondent », 21/12/2026). Une langue sans salle en reçoit une, rattachée à
+/// elle seule : aucun groupe ethnique (une langue n'est pas un peuple), tenue
+/// par le premier administrateur (`cree_par` ne donne aucun droit sur une salle
+/// publique). Un verrou par langue empêche deux salles si deux personnes
+/// entrent ensemble. Rend l'identifiant de la salle.
+pub async fn ouvrir_salle_langue(
+    pool: web::Data<PgPool>,
+    req: HttpRequest,
+    chemin: web::Path<String>,
+) -> Result<HttpResponse, ApiErreur> {
+    let pool = pool.get_ref();
+    let uid = membre_actif(pool, &req).await?;
+    let code = chemin.trim().to_string();
+    let mut tx = pool.begin().await?;
+    sqlx::query("SELECT pg_advisory_xact_lock(hashtext('afrolang-salle-langue:' || $1))")
+        .bind(&code)
+        .execute(&mut *tx)
+        .await?;
+    let nom: Option<String> = sqlx::query_scalar("SELECT nom FROM afrolang.langue WHERE code = $1")
+        .bind(&code)
+        .fetch_optional(&mut *tx)
+        .await?;
+    let Some(nom) = nom else {
+        return Err(ApiErreur::NonTrouve("Langue introuvable.".into()));
+    };
+    let existante: Option<(Uuid, bool)> = sqlx::query_as(
+        "SELECT id, (actif AND NOT suspendu AND desactivee_admin_at IS NULL) FROM afrolang.salle
+          WHERE langue_inventaire = $1 AND deleted_at IS NULL
+          ORDER BY (actif AND NOT suspendu AND desactivee_admin_at IS NULL) DESC,
+                   (inventaire_cas = 'ok') DESC, created_at
+          LIMIT 1",
+    )
+    .bind(&code)
+    .fetch_optional(&mut *tx)
+    .await?;
+    if let Some((id, ouverte)) = existante {
+        if !ouverte {
+            return Err(ApiErreur::AccesInterdit("La salle de cette langue est fermée par la modération.".into()));
+        }
+        tx.commit().await?;
+        return Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(json!({ "id": id })), error: None }));
+    }
+    let tenue_par: Uuid = sqlx::query_scalar(
+        "SELECT COALESCE((SELECT u.id FROM iam.utilisateur u
+                            JOIN iam.utilisateur_role ur ON ur.utilisateur_id = u.id
+                            JOIN iam.role r ON r.id = ur.role_id
+                           WHERE r.slug IN ('admin', 'super_admin') AND u.deleted_at IS NULL
+                           ORDER BY u.created_at LIMIT 1), $1)",
+    )
+    .bind(uid)
+    .fetch_one(&mut *tx)
+    .await?;
+    let id: Uuid = sqlx::query_scalar(
+        "INSERT INTO afrolang.salle (titre, langue_cible, langue_code, cree_par, langue_inventaire, inventaire_cas)
+         VALUES ($1, $2, $3, $4, $3, 'ok') RETURNING id",
+    )
+    .bind(format!("Salle {}", nom))
+    .bind(&nom)
+    .bind(&code)
+    .bind(tenue_par)
+    .fetch_one(&mut *tx)
+    .await?;
+    tx.commit().await?;
+    log::info!("AfroLang : salle publique {} ouverte pour la langue {}", id, code);
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(json!({ "id": id })), error: None }))
+}

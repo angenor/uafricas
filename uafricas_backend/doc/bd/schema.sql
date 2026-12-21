@@ -317,6 +317,7 @@
 \ir schemas/78_afrolang_inventaire.sql
 -- AfroLang, étape 2 : rencontres à heure fixe, réservations, tour de parole.
 \ir schemas/79_afrolang_rencontres.sql
+\ir schemas/80_afrolang_salles_langues.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════
