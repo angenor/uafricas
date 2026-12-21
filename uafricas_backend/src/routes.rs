@@ -1373,6 +1373,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                             .route("/rencontres/code", web::post().to(afrolang_espace::rejoindre_par_code))
                             .route("/rencontres/{id}", web::get().to(afrolang_espace::lire_rencontre))
                             .route("/rencontres/{id}/entrer", web::post().to(afrolang_espace::entrer_rencontre))
+                            .route("/langues/{code}/salle", web::post().to(afrolang_espace::ouvrir_salle_langue))
                             .route("/{reste:.*}", web::route().to(afrolang_espace::pas_encore)),
                     )
                     // Tour de parole en salle (étape 2, migration 79)

@@ -205,7 +205,11 @@ export function creerPont() {
     try {
       let r;
       if (s.publique) {
-        r = await appel('POST', `/salles/${s.id}/sessions/demarrer-ou-rejoindre`);
+        // Une langue sans salle encore (la page montre « pub-{code} ») : le
+        // serveur l'ouvre au premier qui entre.
+        let salleId = String(s.id);
+        if (salleId.startsWith('pub-')) salleId = (await appel('POST', `/espace/langues/${encodeURIComponent(s.code)}/salle`)).id;
+        r = await appel('POST', `/salles/${salleId}/sessions/demarrer-ou-rejoindre`);
       } else {
         // Une rencontre : le serveur vérifie la place et l'heure, puis ouvre sa salle privée.
         const e = await appel('POST', `/espace/rencontres/${s.id}/entrer`);
