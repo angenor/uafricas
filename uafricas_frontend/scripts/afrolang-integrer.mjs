@@ -154,4 +154,18 @@ raccorder('Afrolang.vue', [
   ['    creee(s) { this.creation = null; ', '    creee(s) { this.creation = null; if (s.adresse) { this.$emit(\'naviguer\', s.adresse); return; } '],
 ])
 
+// 6. Accueil : la carte des perles couvre tout le haut de page et l'Afrique s'y
+//    cale à droite, à une taille tirée de la HAUTEUR seule. Sur un écran haut
+//    par rapport à sa largeur, elle grandit vers la gauche et passe sous le
+//    texte. Ici, elle ne dépasse plus le bord droit de la colonne de texte
+//    (`.appel`) quand les deux sont côte à côte ; l'arc de la diaspora, qui
+//    passe sous le texte, garde sa place. Sur téléphone (texte au-dessus de la
+//    carte), rien ne change.
+raccorder('Perles.vue', [
+  ['k = Math.min((this.l - 2 * marge) / (e - o), (this.h - 2 * marge) / 73.5)',
+    'k = Math.min((this.l - 2 * marge) / (e - o), (this.h - 2 * marge) / 73.5, this.collier ? this.placeLibre(r, marge) / (e - o) : Infinity)'],
+  ['methods: {',
+    'methods: { placeLibre(r, marge) { const t = this.$el.parentElement && this.$el.parentElement.querySelector(\'.appel\'); if (!t) return this.l - 2 * marge; const a = t.getBoundingClientRect(); if (!a.width || a.bottom <= r.top || a.top >= r.bottom) return this.l - 2 * marge; return Math.max(260, this.l - marge - (a.right - r.left) - 32); },'],
+])
+
 console.log('AfroLang installé dans app/afrolang et public/afrolang (images et voix).')

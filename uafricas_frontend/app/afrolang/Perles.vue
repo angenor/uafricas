@@ -13,12 +13,12 @@ export default {
   watch: { cadre() { this.mesurer(!this.instant); }, visibles() { this.peindre(); }, mode() { this.peindre(); }, choisie() { this.peindre(); } },
   mounted() { this.obs = new ResizeObserver(() => this.mesurer()); this.obs.observe(this.$el); this.mesurer(); },
   unmounted() { this.boucle = false; this.vif = false; this.obs.disconnect(); cancelAnimationFrame(this.image); },
-  methods: {
+  methods: { placeLibre(r, marge) { const t = this.$el.parentElement && this.$el.parentElement.querySelector('.appel'); if (!t) return this.l - 2 * marge; const a = t.getBoundingClientRect(); if (!a.width || a.bottom <= r.top || a.top >= r.bottom) return this.l - 2 * marge; return Math.max(260, this.l - marge - (a.right - r.left) - 32); },
     quitter() { this.doigt = null; this.survol = null; },
     mesurer(glisse) {
       const r = this.$el.getBoundingClientRect(); if (!r.width) return; const premier = !this.points, anciens = glisse && this.points ? this.points.map((p) => [p.x, p.y]) : null; cancelAnimationFrame(this.image); this.l = r.width; this.h = r.height;
       const c = this.$refs.toile, d = Math.min(2, window.devicePixelRatio || 1); c.width = this.l * d; c.height = this.h * d; this.ctx = c.getContext('2d'); this.ctx.setTransform(d, 0, 0, d, 0, 0);
-      const o = this.collier || this.afrique ? -19 : -93, e = this.collier ? 58.5 : 58.5, marge = 14, petit = this.l < 620, k = Math.min((this.l - 2 * marge) / (e - o), (this.h - 2 * marge) / 73.5), dx = this.collier ? this.l - marge - (e - o) * k : (this.l - (e - o) * k) / 2, dy = this.collier ? (this.h - 73.5 * k) / 2 : (this.h - 73.5 * k) / 2;
+      const o = this.collier || this.afrique ? -19 : -93, e = this.collier ? 58.5 : 58.5, marge = 14, petit = this.l < 620, k = Math.min((this.l - 2 * marge) / (e - o), (this.h - 2 * marge) / 73.5, this.collier ? this.placeLibre(r, marge) / (e - o) : Infinity), dx = this.collier ? this.l - marge - (e - o) * k : (this.l - (e - o) * k) / 2, dy = this.collier ? (this.h - 73.5 * k) / 2 : (this.h - 73.5 * k) / 2;
       const dia = this.langues.filter((x) => x.diaspora), ouest = dx + 1.5 * k, yk = dy + 23 * k;
       this.points = this.langues.filter((x) => x.lon != null).map((x, i) => {
         let px = dx + (x.lon - o) * k, py = dy + (38 - x.lat) * k;
