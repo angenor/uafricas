@@ -175,8 +175,9 @@ raccorder('Perles.vue', [
 //    l'écran partagé, le tour de parole, le fil, les réactions et les
 //    signalements viennent de LiveKit et des routes `/api/afrolang/sessions/*`
 //    (`app/afrolang-pont/salle.js`), et le serveur vérifie chaque droit.
-//    Ce que le site n'a pas encore est caché ici, en mode `api` seulement :
-//    thème du jour, sanctions minutées, écran et crayon confiés, tableau,
+//    Le thème du jour et le tableau (écrit par la modération, vu par tous)
+//    sont partagés. Ce que le site n'a pas encore est caché ici, en mode `api`
+//    seulement : roue du thème, sanctions minutées, écran et crayon confiés,
 //    passation de la modération, salles privées créées depuis la salle (un
 //    lien mène aux rencontres), et les réactions ou réponses à un message.
 raccorder('Direct.vue', [
@@ -189,9 +190,13 @@ raccorder('Direct.vue', [
   [`<span v-if="peutSanctionner && g !== 'moi'" class="barre-modo-suite"`, `<span v-if="peutSanctionner && g !== 'moi' && !pont" class="barre-modo-suite"`],
   [`<b>Tu partages ton écran</b> · tout le monde le voit<button type="button" class="bouton rouge petit-s" @click="finPartage">Arrêter le partage</button>`,
     `<template v-if="partageur === 'moi' || !pont"><b>Tu partages ton écran</b> · tout le monde le voit<button type="button" class="bouton rouge petit-s" @click="finPartage">Arrêter le partage</button></template><b v-else>{{ MEMBRES[partageur]?.nom || 'Quelqu’un' }} partage son écran</b>`],
-  [`<button v-if="peutSanctionner" type="button" class="pil pil-theme"`, `<button v-if="peutSanctionner && !pont" type="button" class="pil pil-theme"`],
+  [`<button type="button" :aria-pressed="modeTheme === 'roue'" @click="modeTheme = 'roue'">`, `<button v-if="!pont" type="button" :aria-pressed="modeTheme === 'roue'" @click="modeTheme = 'roue'">`],
+  ['<div v-if="peutSanctionner" class="groupe-t crayon-t"', '<div v-if="peutSanctionner && !pont" class="groupe-t crayon-t"'],
+  [`<button type="button" class="bouton ocre" :disabled="demandesMain.some((d) => d.qui === 'moi' && d.quoi === 'tableau')" @click="demanderMain('tableau')">`,
+    `<button v-if="!pont" type="button" class="bouton ocre" :disabled="demandesMain.some((d) => d.qui === 'moi' && d.quoi === 'tableau')" @click="demanderMain('tableau')">`],
+  [`'Tout le monde voit le tableau. La modération écrit et donne le crayon.'`, `(pont ? 'Tout le monde voit le tableau. La modération y écrit.' : 'Tout le monde voit le tableau. La modération écrit et donne le crayon.')`],
+  ['<span><b>Tu regardes le tableau.</b>La modération donne le crayon.</span>', `<span><b>Tu regardes le tableau.</b>{{ pont ? 'La modération y écrit.' : 'La modération donne le crayon.' }}</span>`],
   ['<p class="note-direct">', '<p v-if="!pont" class="note-direct">'],
-  ['<button type="button" class="cmd" data-l="Tableau"', '<button v-if="!pont" type="button" class="cmd" data-l="Tableau"'],
   [`<span v-if="peutSanctionner && g !== 'moi' && g !== 'afrolang'" class="mains"`, `<span v-if="peutSanctionner && g !== 'moi' && g !== 'afrolang' && !pont" class="mains"`],
   [`<template v-if="peutSanctionner && g !== 'moi' && g !== 'afrolang'"><button v-if="sanctions[g]"`, `<template v-if="peutSanctionner && g !== 'moi' && g !== 'afrolang' && !pont"><button v-if="sanctions[g]"`],
   ['<template v-if="jeModere && !designe">', '<template v-if="jeModere && !designe && !pont">'],

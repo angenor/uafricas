@@ -14,6 +14,7 @@
 //   POST   /api/afrolang/sessions/{id}/parole/refuser    modération : { utilisateur_id }
 //   POST   /api/afrolang/sessions/{id}/parole/rendre     celui qui parle, ou la modération
 //   POST   /api/afrolang/sessions/{id}/reaction          présent : { animal }, montré à toute la salle
+//   PUT    /api/afrolang/sessions/{id}/etat-salle        modération : { theme, tableau }, dans la room
 //
 // Donner la parole n'ouvre pas le micro de force : la personne l'ouvre elle-même.
 // ════════════════════════════════════════════════════════════════════════════
@@ -292,4 +293,38 @@ pub async fn reagir(
     )
     .await;
     Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(json!({})), error: None }))
+}
+
+#[derive(Deserialize)]
+pub struct CorpsEtatSalle {
+    theme: String,
+    tableau: bool,
+}
+
+/// PUT /api/afrolang/sessions/{id}/etat-salle : le thème du jour et le tableau
+/// ouvert, réglés par la modération. L'état vit dans les métadonnées de la room
+/// LiveKit (le temps de la séance, rien en base) : qui entre ensuite le reçoit.
+pub async fn etat_salle(
+    pool: web::Data<PgPool>,
+    livekit: web::Data<LivekitConfig>,
+    req: HttpRequest,
+    chemin: web::Path<Uuid>,
+    corps: web::Json<CorpsEtatSalle>,
+) -> Result<HttpResponse, ApiErreur> {
+    let uid = connecte(&req)?;
+    let session_id = chemin.into_inner();
+    let pool = pool.get_ref();
+    session_en_cours(pool, session_id).await?;
+    if est_moderateur_actif(pool, session_id, uid).await?.is_none() {
+        return Err(ApiErreur::AccesInterdit("La modération de la salle règle le thème et le tableau.".into()));
+    }
+    let theme: String = corps.theme.trim().chars().take(80).collect();
+    let etat = json!({ "theme": theme, "tableau": corps.tableau });
+    crate::services::livekit_moderation::fixer_metadata_room(
+        livekit.get_ref(),
+        &format!("afrolang-{}", session_id),
+        &etat.to_string(),
+    )
+    .await?;
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(etat), error: None }))
 }
