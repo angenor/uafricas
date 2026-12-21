@@ -290,6 +290,24 @@ pub async fn publier_evenement_moderation(
     publier_evenement(cfg, room_name, payload, "moderation").await
 }
 
+/// Écrit les métadonnées d'une room : l'état partagé de la salle (thème du jour,
+/// tableau ouvert). LiveKit les sert à qui entre ensuite et annonce chaque
+/// changement aux présents (`RoomMetadataChanged`).
+pub async fn fixer_metadata_room(
+    cfg: &LivekitConfig,
+    room_name: &str,
+    metadata: &str,
+) -> Result<(), ApiErreur> {
+    room_client(cfg)
+        .update_room_metadata(room_name, metadata)
+        .await
+        .map(|_| ())
+        .map_err(|e| {
+            log::warn!("fixer_metadata_room({}) échec: {}", room_name, e);
+            ApiErreur::Validation("La salle en direct ne répond pas. Réessayez dans un instant.".into())
+        })
+}
+
 /// Publie un DataPacket JSON `RELIABLE` sur un `topic` donné.
 ///
 /// Passer par le serveur plutôt que par le client émetteur est nécessaire dès

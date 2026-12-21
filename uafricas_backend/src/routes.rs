@@ -1383,6 +1383,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/sessions/{id}/parole/refuser", web::post().to(afrolang_parole::refuser))
                     .route("/sessions/{id}/parole/rendre", web::post().to(afrolang_parole::rendre))
                     .route("/sessions/{id}/reaction", web::post().to(afrolang_parole::reagir))
+                    .route("/sessions/{id}/etat-salle", web::put().to(afrolang_parole::etat_salle))
                     // Annuaire des groupes ethniques (utilisé côté admin uniquement)
                     .route("/groupes-ethniques", web::get().to(afrolang::lister_groupes_ethniques))
                     // Salles publiques (création restreinte aux admins)

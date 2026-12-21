@@ -6,9 +6,11 @@
 // Sans pont (la maquette seule, mode démo), chaque doublure rend la main à
 // l'original : rien ne change.
 //
-// Ce que le site n'a pas encore (thème du jour, roue, sanctions minutées,
-// crayon et écran confiés, tableau partagé, salles privées créées depuis la
-// salle) est caché par les raccords du gabarit, dans le script d'intégration.
+// Le thème du jour et le tableau ouvert sont réglés par la modération pour
+// toute la salle ; le tableau, écrit par la modération, est envoyé en image.
+// Ce que le site n'a pas encore (roue, sanctions minutées, crayon et écran
+// confiés, salles privées créées depuis la salle) est caché par les raccords du
+// gabarit, dans le script d'intégration.
 
 import { markRaw } from 'vue';
 import { creerPont } from './salle.js';
@@ -57,6 +59,7 @@ export function brancherDirect(def) {
       const pont = this.pont;
       pont.surAnnonce = (t) => this.$emit('annonce', t);
       pont.surReaction = (a) => this.envolAnimal(a);
+      pont.surTableau = (t) => this.dessinerTableau(t);
       try {
         await pont.entrer(this.s);
       } catch (e) {
@@ -145,6 +148,46 @@ export function brancherDirect(def) {
     setTimeout(() => { this.vole = this.vole.filter((v) => v.id !== k); }, 2400);
   };
 
+  // Le thème du jour et le tableau ouvert : la modération les règle pour toute
+  // la salle (métadonnées de la room, `PUT …/etat-salle`).
+  for (const nom of ['poserTheme', 'basculerTableau']) {
+    const original = def.methods[nom];
+    def.methods[nom] = function (...args) {
+      const r = original.apply(this, args);
+      if (this.pont?.jeModere) this.pont.fixerEtat({ theme: this.theme, tableau: this.tableauOuvert });
+      if (nom === 'basculerTableau' && this.tableauOuvert) this.diffuserTableau();
+      return r;
+    };
+  }
+  // Le tableau : après chaque trait, mot, effacement ou changement de fond, la
+  // modération envoie l'image aux présents (une fois le geste fini).
+  for (const nom of ['lever2', 'effacer', 'annuler', 'ecrireTableau', 'changerFond']) {
+    const original = def.methods[nom];
+    def.methods[nom] = function (...args) {
+      const r = original.apply(this, args);
+      this.diffuserTableau();
+      return r;
+    };
+  }
+  def.methods.diffuserTableau = function () {
+    if (!this.pont || !this.peutEcrire) return;
+    clearTimeout(this.tTableau);
+    this.tTableau = setTimeout(() => {
+      const c = this.$refs.ardoise;
+      if (c) this.pont.envoyerTableau(JSON.stringify({ fond: this.fond, image: c.toDataURL('image/webp', 0.7) }));
+    }, 400);
+  };
+  def.methods.dessinerTableau = function (texte) {
+    let d;
+    try { d = JSON.parse(texte); } catch { return; }
+    if (['ardoise', 'blanc', 'cahier'].includes(d.fond)) this.fond = d.fond;
+    const c = this.$refs.ardoise;
+    if (!c || typeof d.image !== 'string' || !d.image.startsWith('data:image/')) return;
+    const img = new Image();
+    img.onload = () => { const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); };
+    img.src = d.image;
+  };
+
   const sortir = def.methods.sortir;
   def.methods.sortir = function () { this.pont?.quitter(); return sortir.call(this); };
 
@@ -161,11 +204,18 @@ export function brancherDirect(def) {
   };
 
   const unmounted = def.unmounted;
-  def.unmounted = function () { unmounted.call(this); this.pont?.quitter(); };
+  def.unmounted = function () { unmounted.call(this); clearTimeout(this.tTableau); this.pont?.quitter(); };
 
   def.watch = {
     ...def.watch,
     haut(v) { this.pont?.son(v); },
+    'pont.theme'(v) { if (this.pont) this.theme = v; },
+    'pont.tableau'(v) { if (this.pont) this.tableauOuvert = v; },
+    // Le tableau qui s'ouvre montre la dernière image reçue de la modération.
+    tableauOuvert(v) {
+      if (!v || !this.pont || this.pont.jeModere) return;
+      this.$nextTick(() => { const t = this.pont.dernierTableau(); if (t) this.dessinerTableau(t); });
+    },
     'pont.parole.demandes'(v) { this.main = v.includes('moi'); },
     'pont.micros.moi'(v) { if (this.pont && typeof v === 'boolean') this.micro = v; },
     'pont.messages.length'(n, a) {
