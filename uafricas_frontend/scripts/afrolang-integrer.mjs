@@ -214,16 +214,23 @@ raccorder('Afrolang.vue', [
   ['    creer(code) { this.rendre = document.activeElement;',
     '    async ouvrirParAdresse(id) { if (!this.pret) await new Promise((ok) => { const fin = this.$watch(\'pret\', (v) => { if (v) { fin(); ok(); } }); }); let s = null; try { s = await trouverSalle(id); } catch (e) { this.annoncer(e.message); } location.replace(s ? \'#/langue/\' + s.code : \'#/accueil\'); if (s) this.salle = s; },\n    creer(code) { this.rendre = document.activeElement;'],
 ])
-// L'accueil montre toutes les salles où l'on parle en ce moment (une salle
-// publique compte quand quelqu'un y est), et non plus une seule par jour.
+// L'accueil ne montre qu'une salle en direct à la fois (décision du 21/12),
+// prise parmi celles où l'on parle en ce moment (une salle publique compte
+// quand quelqu'un y est) et changée toutes les 8 secondes, au lieu d'une
+// seule par jour. Le premier tirage est au hasard : deux visiteurs ne voient
+// pas la même. La rotation s'arrête quand l'onglet est caché.
 raccorder('Accueil.vue', [
   ['directs: () => toutesSalles().filter((s) => s.dans <= 0),',
     'directs: () => toutesSalles().filter((s) => s.dans <= 0 && (!s.publique || s.pris > 0)).sort((a, b) => (b.pris || 0) - (a.pris || 0)),'],
-  ['this.enDirect?.code,', '...this.directs.slice(0, 6).map((s) => s.code),'],
+  ['enDirect() { const d = this.directs; if (!d.length) return null; const j = Math.floor(Date.now() / 864e5); return d[j % d.length]; },',
+    'enDirect() { const d = this.directs; if (!d.length) return null; return d[this.tourDirect % d.length]; },'],
+  ['data: () => ({ PAR_CODE, ETAT, PAS, q: \'\', plus: false, joue: false, entendu: false }),\n  computed: {',
+    'data: () => ({ PAR_CODE, ETAT, PAS, q: \'\', plus: false, joue: false, entendu: false, tourDirect: Math.floor(Math.random() * 1000) }),\n  mounted() { this.tDirect = setInterval(() => { if (!document.hidden && this.directs.length > 1) this.tourDirect += 1; }, 8000); },\n  unmounted() { clearInterval(this.tDirect); },\n  computed: {'],
   [`<div v-if="enDirect" class="direct-v52"><a class="direct-une" :href="'#/langue/' + enDirect.code">`,
-    `<div v-if="enDirect" class="direct-v52"><a v-for="enDirect in directs.slice(0, 6)" :key="enDirect.id" class="direct-une" :href="'#/langue/' + enDirect.code">`],
-  ['<em>Entrer<Trait nom="suite"></Trait></em></a></div>',
-    '<em>Entrer<Trait nom="suite"></Trait></em></a><a v-if="directs.length > 6" class="direct-une" href="#/langues"><span class="direct-texte"><b>{{ directs.length - 6 }} autres salles en direct</b></span></a></div>'],
+    `<div v-if="enDirect" class="direct-v52"><Transition name="direct-tour" mode="out-in"><a :key="enDirect.id" class="direct-une" :href="'#/langue/' + enDirect.code">`],
+  ['<em>Entrer<Trait nom="suite"></Trait></em></a></div>', '<em>Entrer<Trait nom="suite"></Trait></em></a></Transition></div>'],
+  ['<template v-if="enDirect.pris"> · {{ enDirect.pris }} personnes</template>',
+    '<template v-if="enDirect.pris"> · {{ enDirect.pris }} {{ enDirect.pris > 1 ? \'personnes\' : \'personne\' }}</template>'],
 ])
 
 console.log('AfroLang installé dans app/afrolang et public/afrolang (images et voix).')

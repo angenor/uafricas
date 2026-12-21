@@ -144,4 +144,10 @@ useHead({
    montrent aussi les caméras des autres : seule la sienne, quand le réglage
    « miroir » est choisi, reste retournée (`app/afrolang-pont/direct.js`). */
 :root .afrolang .video figure video.ma-camera:not(.miroir) { transform: none; }
+/* La salle en direct de l'accueil change toutes les 8 secondes : fondu court. */
+.afrolang .direct-tour-enter-active, .afrolang .direct-tour-leave-active { transition: opacity 250ms ease-out; }
+.afrolang .direct-tour-enter-from, .afrolang .direct-tour-leave-to { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .afrolang .direct-tour-enter-active, .afrolang .direct-tour-leave-active { transition: none; }
+}
 </style>
