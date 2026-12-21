@@ -75,17 +75,18 @@ raccorder('services.js', [
 ])
 
 // 2. L'enveloppe : renouvellement du jeton, et entrée dans une salle.
-//    Une salle publique servie par le serveur porte l'adresse de la
-//    visioconférence actuelle (`/afrolang/session/{id}`) : la page change
-//    d'adresse dans le site, sans recharger. Sans adresse, en mode `api`, la
-//    langue n'a pas encore de salle réelle : la scène de la maquette (`Direct`)
-//    est une simulation avec des personnes fictives, on ne l'ouvre pas.
+//    Une salle publique servie par le serveur s'ouvre dans la salle en direct
+//    de la maquette (`Direct`), branchée sur la visioconférence (section 7).
+//    Une rencontre porte l'adresse de sa page (`/afrolang/rencontre/{id}`) : on
+//    y réserve, et son bouton « Entrer » revient sur `/afrolang#/salle/{id}`.
+//    Sans adresse ni salle publique, en mode `api`, la langue n'a pas encore de
+//    salle réelle : on ne montre pas la scène d'exemple, aux personnes fictives.
 raccorder('Afrolang.vue', [
   ['jeton: { type: String, default: \'\' } },', 'jeton: { type: String, default: \'\' }, rafraichir: { type: Function, default: null } },'],
   ['  emits: [\'connexion\'],', '  emits: [\'connexion\', \'naviguer\'],'],
   ['surConnexion: () => this.$emit(\'connexion\') });', 'surConnexion: () => this.$emit(\'connexion\'), rafraichir: () => this.rafraichir?.() });'],
   ['    entrer(s) { if (s.adresse) { location.href = s.adresse; return; } this.salle = s; gagner(s.code); },',
-    '    entrer(s) { if (s.adresse) { gagner(s.code); this.$emit(\'naviguer\', s.adresse); return; } if (this.mode === \'api\') { this.annoncer(\'La salle de cette langue ouvre bientôt. Tu peux déjà l’écouter, chercher ses mots et jouer.\'); return; } this.salle = s; gagner(s.code); },'],
+    '    entrer(s) { if (this.mode === \'api\' && s.publique) { this.salle = s; gagner(s.code); return; } if (s.adresse) { gagner(s.code); this.$emit(\'naviguer\', s.adresse); return; } if (this.mode === \'api\') { this.annoncer(\'La salle de cette langue ouvre bientôt. Tu peux déjà l’écouter, chercher ses mots et jouer.\'); return; } this.salle = s; gagner(s.code); },'],
 ])
 
 // 3. La langue de l'interface suit celle du site (la page règle `REGLAGES.langue`) :
@@ -166,6 +167,63 @@ raccorder('Perles.vue', [
     'k = Math.min((this.l - 2 * marge) / (e - o), (this.h - 2 * marge) / 73.5, this.collier ? this.placeLibre(r, marge) / (e - o) : Infinity)'],
   ['methods: {',
     'methods: { placeLibre(r, marge) { const t = this.$el.parentElement && this.$el.parentElement.querySelector(\'.appel\'); if (!t) return this.l - 2 * marge; const a = t.getBoundingClientRect(); if (!a.width || a.bottom <= r.top || a.top >= r.bottom) return this.l - 2 * marge; return Math.max(260, this.l - marge - (a.right - r.left) - 32); },'],
+])
+
+// 7. La salle en direct (`Direct.vue`) sur la visioconférence du site. La
+//    définition de la maquette passe par `brancherDirect` (`app/afrolang-pont/
+//    direct.js`) : en mode `api`, les personnes, les caméras, les micros,
+//    l'écran partagé, le tour de parole, le fil, les réactions et les
+//    signalements viennent de LiveKit et des routes `/api/afrolang/sessions/*`
+//    (`app/afrolang-pont/salle.js`), et le serveur vérifie chaque droit.
+//    Ce que le site n'a pas encore est caché ici, en mode `api` seulement :
+//    thème du jour, sanctions minutées, écran et crayon confiés, tableau,
+//    passation de la modération, salles privées créées depuis la salle (un
+//    lien mène aux rencontres), et les réactions ou réponses à un message.
+raccorder('Direct.vue', [
+  [`import { REACTIONS_SALLE, frapperRoue } from './salle.js';`,
+    `import { REACTIONS_SALLE, frapperRoue } from './salle.js';\nimport { brancherDirect } from '../afrolang-pont/direct.js';`],
+  ['export default {\n  // Salle en direct', 'export default brancherDirect({\n  // Salle en direct'],
+  ['  },\n};\n</script>', '  },\n});\n</script>'],
+  [`<video v-if="g === 'moi' && camera" :ref="lierCamera" class="ma-camera" :class="{ miroir }" autoplay muted playsinline></video>`,
+    `<video v-if="pont ? pont.aVideo(g) : g === 'moi' && camera" :ref="(el) => pont ? pont.lier(el, g) : lierCamera(el)" class="ma-camera" :class="{ miroir: miroir && g === 'moi' }" autoplay muted playsinline></video>`],
+  [`<span v-if="peutSanctionner && g !== 'moi'" class="barre-modo-suite"`, `<span v-if="peutSanctionner && g !== 'moi' && !pont" class="barre-modo-suite"`],
+  [`<b>Tu partages ton écran</b> · tout le monde le voit<button type="button" class="bouton rouge petit-s" @click="finPartage">Arrêter le partage</button>`,
+    `<template v-if="partageur === 'moi' || !pont"><b>Tu partages ton écran</b> · tout le monde le voit<button type="button" class="bouton rouge petit-s" @click="finPartage">Arrêter le partage</button></template><b v-else>{{ MEMBRES[partageur]?.nom || 'Quelqu’un' }} partage son écran</b>`],
+  [`<button v-if="peutSanctionner" type="button" class="pil pil-theme"`, `<button v-if="peutSanctionner && !pont" type="button" class="pil pil-theme"`],
+  ['<p class="note-direct">', '<p v-if="!pont" class="note-direct">'],
+  ['<button type="button" class="cmd" data-l="Tableau"', '<button v-if="!pont" type="button" class="cmd" data-l="Tableau"'],
+  [`<span v-if="peutSanctionner && g !== 'moi' && g !== 'afrolang'" class="mains"`, `<span v-if="peutSanctionner && g !== 'moi' && g !== 'afrolang' && !pont" class="mains"`],
+  [`<template v-if="peutSanctionner && g !== 'moi' && g !== 'afrolang'"><button v-if="sanctions[g]"`, `<template v-if="peutSanctionner && g !== 'moi' && g !== 'afrolang' && !pont"><button v-if="sanctions[g]"`],
+  ['<template v-if="jeModere && !designe">', '<template v-if="jeModere && !designe && !pont">'],
+  ['<section id="salles-privees" class="salles-privees">', '<template v-if="!pont"><section id="salles-privees" class="salles-privees">'],
+  ['Vérifie-le auprès de la personne qui t’invite.</p></form></template>',
+    'Vérifie-le auprès de la personne qui t’invite.</p></form></template><section v-else id="salles-privees" class="salles-privees"><h3><Trait nom="cadenas"></Trait>Salles privées</h3><p class="note">Une salle privée ou une rencontre se propose pour une heure choisie, puis se rejoint avec son code.</p><button type="button" class="bouton plein" @click="$emit(\'creer\', s.code)"><Trait nom="plus"></Trait>Proposer une rencontre</button> <a class="bouton" href="/afrolang/rencontre"><Trait nom="cadenas"></Trait>J’ai un code</a></section></template>'],
+  ['<div class="reac-chat animaux" role="group" aria-label="Réactions">', '<div v-if="!pont" class="reac-chat animaux" role="group" aria-label="Réactions">'],
+  ['<button type="button" class="aime-chat"', '<button v-if="!pont" type="button" class="aime-chat"'],
+  ['<button type="button" @click="ouvrirReponse(m)">', '<button v-if="!pont" type="button" @click="ouvrirReponse(m)">'],
+  ['<button type="button" @click="auTableau(m)">', '<button v-if="!pont" type="button" @click="auTableau(m)">'],
+  ['<button type="button" class="bouton plein grand" @click="entrer">J’accepte et j’entre<Trait nom="suite"></Trait></button>',
+    '<button type="button" class="bouton plein grand" :disabled="pont && pont.etat === \'connexion\'" @click="entrer">{{ pont && pont.etat === \'connexion\' ? \'Connexion…\' : \'J’accepte et j’entre\' }}<Trait nom="suite"></Trait></button>'],
+])
+// Une salle se change sans fermer la page : chaque salle a son propre pont.
+// Une rencontre s'ouvre aussi par son adresse, `#/salle/{id}`.
+raccorder('Afrolang.vue', [
+  ['<direct v-if="salle" :s="salle"', '<direct v-if="salle" :key="salle.id" :s="salle"'],
+  [`import { MENU, SOUS, PAGES } from './menu.js';`, `import { MENU, SOUS, PAGES } from './menu.js';\nimport { trouverSalle } from '../afrolang-pont/direct.js';`],
+  [`if (p === 'salles') { location.replace('#/langues'); return; }`, `if (p === 'salles') { location.replace('#/langues'); return; } if (p === 'salle' && x) { this.ouvrirParAdresse(x); return; }`],
+  ['    creer(code) { this.rendre = document.activeElement;',
+    '    async ouvrirParAdresse(id) { if (!this.pret) await new Promise((ok) => { const fin = this.$watch(\'pret\', (v) => { if (v) { fin(); ok(); } }); }); let s = null; try { s = await trouverSalle(id); } catch (e) { this.annoncer(e.message); } location.replace(s ? \'#/langue/\' + s.code : \'#/accueil\'); if (s) this.salle = s; },\n    creer(code) { this.rendre = document.activeElement;'],
+])
+// L'accueil montre toutes les salles où l'on parle en ce moment (une salle
+// publique compte quand quelqu'un y est), et non plus une seule par jour.
+raccorder('Accueil.vue', [
+  ['directs: () => toutesSalles().filter((s) => s.dans <= 0),',
+    'directs: () => toutesSalles().filter((s) => s.dans <= 0 && (!s.publique || s.pris > 0)).sort((a, b) => (b.pris || 0) - (a.pris || 0)),'],
+  ['this.enDirect?.code,', '...this.directs.slice(0, 6).map((s) => s.code),'],
+  [`<div v-if="enDirect" class="direct-v52"><a class="direct-une" :href="'#/langue/' + enDirect.code">`,
+    `<div v-if="enDirect" class="direct-v52"><a v-for="enDirect in directs.slice(0, 6)" :key="enDirect.id" class="direct-une" :href="'#/langue/' + enDirect.code">`],
+  ['<em>Entrer<Trait nom="suite"></Trait></em></a></div>',
+    '<em>Entrer<Trait nom="suite"></Trait></em></a><a v-if="directs.length > 6" class="direct-une" href="#/langues"><span class="direct-texte"><b>{{ directs.length - 6 }} autres salles en direct</b></span></a></div>'],
 ])
 
 console.log('AfroLang installé dans app/afrolang et public/afrolang (images et voix).')

@@ -140,4 +140,8 @@ useHead({
   --orange: var(--color-af-orange);
   --indigo: var(--color-af-indigo);
 }
+/* La maquette retourne toute caméra en miroir ; sur le site, les tuiles
+   montrent aussi les caméras des autres : seule la sienne, quand le réglage
+   « miroir » est choisi, reste retournée (`app/afrolang-pont/direct.js`). */
+:root .afrolang .video figure video.ma-camera:not(.miroir) { transform: none; }
 </style>

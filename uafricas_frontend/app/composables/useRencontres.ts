@@ -1,9 +1,10 @@
 /**
  * AfroLang, étape 2 : les rencontres à heure fixe (migration 79).
  *
- * Une rencontre se tient dans une salle privée créée pour elle : entrer, c'est
- * obtenir du serveur le jeton de cette salle (`POST …/entrer`), le garder dans
- * la mémoire de `useAfrolang`, puis ouvrir `/afrolang/session/privee/{id}`.
+ * Une rencontre se tient dans une salle privée créée pour elle. Entrer : le
+ * serveur vérifie l'heure et la place (`POST …/entrer`), puis la salle en direct
+ * de la maquette s'ouvre sur `/afrolang#/salle/{id}` et redemande elle-même le
+ * jeton de la salle (`app/afrolang-pont/salle.js`).
  * Le code d'une rencontre privée n'est rendu qu'à sa création : la page le garde
  * le temps de l'onglet (`sessionStorage`) pour que le guide le donne.
  */
@@ -64,7 +65,6 @@ export const lireCodeRencontre = (id: string): string => {
 export const useRencontres = () => {
   const apiBase = useRuntimeConfig().public.apiBaseUrl as string
   const userStore = useUserStore()
-  const { memoriserAccesJeton } = useAfrolang()
 
   const appeler = async <T>(chemin: string, options: Record<string, unknown> = {}): Promise<T> => {
     const r = await $fetch<ApiResponse<T>>(`${apiBase}/api/afrolang/espace${chemin}`, {
@@ -81,11 +81,10 @@ export const useRencontres = () => {
     annuler: (id: string) => appeler<object>(`/salles/${id}`, { method: 'DELETE' }),
     rejoindre: (code: string) =>
       appeler<{ id: string, code: string, titre: string }>('/rencontres/code', { method: 'POST', body: { code } }),
-    /** Rend l'adresse de la salle, jeton gardé. */
+    /** Vérifie qu'on peut entrer maintenant, puis rend l'adresse de la salle en direct. */
     entrer: async (id: string): Promise<string> => {
-      const e = await appeler<Entree>(`/rencontres/${id}/entrer`, { method: 'POST' })
-      memoriserAccesJeton(e.salle_privee_id, e.jeton, e.expire_at)
-      return `/afrolang/session/privee/${e.salle_privee_id}`
+      await appeler<Entree>(`/rencontres/${id}/entrer`, { method: 'POST' })
+      return `/afrolang#/salle/${id}`
     },
   }
 }

@@ -31,7 +31,7 @@
   <aide v-if="aide" @fermer="aide = false"></aide>
   <palette v-if="palette" @fermer="palette = false"></palette>
   <creer v-if="creation" :code="creation.code" @fermer="fermer" @fait="creee"></creer>
-  <direct v-if="salle" :s="salle" :admin="admin" @quitter="salle = null" @annonce="annoncer" @creer="salle = null; creer($event)" @changer="salle = $event"></direct>
+  <direct v-if="salle" :key="salle.id" :s="salle" :admin="admin" @quitter="salle = null" @annonce="annoncer" @creer="salle = null; creer($event)" @changer="salle = $event"></direct>
   <button v-if="descendre && !salle && !aide && !palette && !creation" type="button" class="indice-defiler" @click="suite">{{ $al('Descends pour voir la suite') }}<trait nom="suite"></trait></button>
   <p v-if="message" class="annonce" role="status">{{ message }}</p>
 </div>
@@ -67,6 +67,7 @@ import { mesPoints } from './plateforme.js';
 import Relecture from './Relecture.vue';
 import { enRelecture } from './relecture.js';
 import { MENU, SOUS, PAGES } from './menu.js';
+import { trouverSalle } from '../afrolang-pont/direct.js';
 
 export default {
   // entete : l'en-tête de démonstration ; sur le site, celui d'AfricanS le remplace.
@@ -96,9 +97,10 @@ export default {
     retour() { if (history.length > 1) history.back(); else location.hash = '#/accueil'; },
     async charger() { this.panne = ''; try { await SERVICES.demarrer({ mode: this.mode, api: this.api, jeton: this.jeton, surErreur: (m) => this.annoncer(m), surConnexion: () => this.$emit('connexion'), rafraichir: () => this.rafraichir?.() }); this.pret = true; } catch (e) { this.panne = e.message; } },
     // Sur le site, la salle ouvre la visioconférence actuelle (adresse donnée par le serveur).
-    entrer(s) { if (s.adresse) { gagner(s.code); this.$emit('naviguer', s.adresse); return; } if (this.mode === 'api') { this.annoncer('La salle de cette langue ouvre bientôt. Tu peux déjà l’écouter, chercher ses mots et jouer.'); return; } this.salle = s; gagner(s.code); },
-    lire() { const [p, x] = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/'); if (p === 'salles') { location.replace('#/langues'); return; } this.page = PAGES.includes(p) ? p : 'accueil'; this.param = x || ''; },
+    entrer(s) { if (this.mode === 'api' && s.publique) { this.salle = s; gagner(s.code); return; } if (s.adresse) { gagner(s.code); this.$emit('naviguer', s.adresse); return; } if (this.mode === 'api') { this.annoncer('La salle de cette langue ouvre bientôt. Tu peux déjà l’écouter, chercher ses mots et jouer.'); return; } this.salle = s; gagner(s.code); },
+    lire() { const [p, x] = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/'); if (p === 'salles') { location.replace('#/langues'); return; } if (p === 'salle' && x) { this.ouvrirParAdresse(x); return; } this.page = PAGES.includes(p) ? p : 'accueil'; this.param = x || ''; },
     annoncer(m) { this.message = m; clearTimeout(this.h); this.h = setTimeout(() => { this.message = ''; }, 4500); },
+    async ouvrirParAdresse(id) { if (!this.pret) await new Promise((ok) => { const fin = this.$watch('pret', (v) => { if (v) { fin(); ok(); } }); }); let s = null; try { s = await trouverSalle(id); } catch (e) { this.annoncer(e.message); } location.replace(s ? '#/langue/' + s.code : '#/accueil'); if (s) this.salle = s; },
     creer(code) { this.rendre = document.activeElement; this.creation = { code }; this.$nextTick(() => document.querySelector('.fenetre h2')?.focus()); },
     fermer() { this.creation = null; this.rendre?.focus?.(); },
     creee(s) { this.creation = null; if (s.adresse) { this.$emit('naviguer', s.adresse); return; } if (s.dans <= 0) this.entrer(s); else location.hash = '#/langue/' + s.code; this.annoncer(s.prive ? `Salle ouverte. Code à donner : ${s.codeSecret}` : 'Salle ouverte et visible dans la liste.'); },

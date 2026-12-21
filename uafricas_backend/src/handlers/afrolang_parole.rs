@@ -13,6 +13,7 @@
 //   POST   /api/afrolang/sessions/{id}/parole/donner     modération : { utilisateur_id }
 //   POST   /api/afrolang/sessions/{id}/parole/refuser    modération : { utilisateur_id }
 //   POST   /api/afrolang/sessions/{id}/parole/rendre     celui qui parle, ou la modération
+//   POST   /api/afrolang/sessions/{id}/reaction          présent : { animal }, montré à toute la salle
 //
 // Donner la parole n'ouvre pas le micro de force : la personne l'ouvre elle-même.
 // ════════════════════════════════════════════════════════════════════════════
@@ -108,7 +109,10 @@ pub async fn lire(
     let uid = connecte(&req)?;
     let session_id = chemin.into_inner();
     verifier_participant_actif(pool.get_ref(), session_id, uid).await?;
-    let v = etat(pool.get_ref(), session_id).await?;
+    let mut v = etat(pool.get_ref(), session_id).await?;
+    // Qui modère : la salle montre la carte de la modération à qui y a droit ;
+    // le serveur revérifie chaque geste.
+    v["je_modere"] = json!(est_moderateur_actif(pool.get_ref(), session_id, uid).await?.is_some());
     Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(v), error: None }))
 }
 
@@ -249,4 +253,43 @@ pub async fn rendre(
         .execute(pool)
         .await?;
     annoncer(pool, livekit.get_ref(), session_id).await
+}
+
+/// Les réactions de la salle (la ronde des animaux, `app/afrolang/ronde.js`).
+const ANIMAUX: [&str; 10] = [
+    "jaime", "fierte", "rire", "bizarre", "triste", "pasaime", "partage", "appris", "cheznous", "reconnais",
+];
+
+#[derive(Deserialize)]
+pub struct CorpsReaction {
+    animal: String,
+}
+
+/// POST /api/afrolang/sessions/{id}/reaction : une réaction montrée à toute la
+/// salle. Le canal de données de LiveKit est réservé à la modération : le
+/// serveur diffuse après avoir vérifié la présence. Rien n'est gardé.
+pub async fn reagir(
+    pool: web::Data<PgPool>,
+    livekit: web::Data<LivekitConfig>,
+    req: HttpRequest,
+    chemin: web::Path<Uuid>,
+    corps: web::Json<CorpsReaction>,
+) -> Result<HttpResponse, ApiErreur> {
+    let uid = connecte(&req)?;
+    let session_id = chemin.into_inner();
+    let pool = pool.get_ref();
+    let animal = corps.animal.trim();
+    if !ANIMAUX.contains(&animal) {
+        return Err(ApiErreur::Validation("Réaction inconnue.".into()));
+    }
+    session_en_cours(pool, session_id).await?;
+    verifier_participant_actif(pool, session_id, uid).await?;
+    diffuser_moderation(
+        livekit.get_ref(),
+        session_id,
+        "reaction",
+        json!({ "session_id": session_id, "animal": animal, "identite": uid }),
+    )
+    .await;
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(json!({})), error: None }))
 }
