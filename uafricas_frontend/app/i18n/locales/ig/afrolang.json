@@ -286,6 +286,50 @@
   "redirection": {
     "ouverture_livestream": "Ọ na-emepe livestream…"
   },
+  "rencontre": {
+    "titre_page": "Nzukọ AfroLang",
+    "introuvable": "Ahụghị nzukọ ahụ.",
+    "retour_afrolang": "Laghachi na AfroLang",
+    "retour_langue": "Laghachi n’asụsụ: {langue}",
+    "avec_code": "Na koodu",
+    "duree": "Nkeji {n}",
+    "guide": "Onye ndu",
+    "places_titre": "Oche",
+    "places": "Oche {n} tọgbọ chakoo | Oche {n} tọgbọ chakoo",
+    "complet": "Ọ juputala",
+    "enfants_note": "Nkuzi maka ụmụaka: okenye na-ahụ maka ha na-anọnyere nwa ọ bụla, a naghị edekọ ihe ọ bụla, ndị nlekọta nwekwara ike ịbanye mgbe ọ bụla.",
+    "annulee": "Akagbuola nzukọ a.",
+    "finie": "Nzukọ a agwụla.",
+    "code_a_donner": "Koodu ị ga-enye ndị ị kpọrọ",
+    "code_une_fois": "Naanị ebe a ka koodu a na-egosi, ma ọ bụrụ na taabụ a ka mepere emepe. Dee ya.",
+    "code_perdu": "Naanị mgbe a na-emepe nzukọ ka koodu na-egosi. Ọ bụrụ na ọ furu gị, kagbuo nzukọ ahụ ma mepee ọzọ.",
+    "lien_a_donner": "Njikọ ị ga-eke",
+    "copier": "Detuo",
+    "copie": "Edetuola",
+    "entrer": "Banye",
+    "annuler": "Kagbuo nzukọ",
+    "annuler_confirmer": "Ị chọrọ ịkagbu nzukọ a? Ndị debanyere aha agaghị enwe ike ịbanye ọzọ.",
+    "place_gardee": "Echekwara oche gị.",
+    "connecter": "Banye n’akaụntụ gị iji debe oche",
+    "rendre": "Hapụ oche m",
+    "reserver": "Debe oche m",
+    "ouvre_avant": "A na-abanye nkeji iri tupu oge eruo.",
+    "code_titre": "Sonye na koodu",
+    "code_intro": "Onye ndu nzukọ nzuzo na-enye ndị ọ kpọrọ koodu ya.",
+    "code_champ": "Koodu",
+    "code_valider": "Sonye",
+    "types": {
+      "cours": "Nkuzi",
+      "causerie": "Mkparịta ụka",
+      "atelier": "Ọmụmụ ihe",
+      "pratique": "Otu omume"
+    },
+    "pour": {
+      "adultes": "Maka ndị okenye",
+      "enfants": "Ụmụaka, ya na ndị nne na nna na ndị okenye",
+      "tous": "Afọ niile"
+    }
+  },
   "ressource_form": {
     "contribuer": "Nye onyinye",
     "description": "Nkọwa (ọ bụghị iwu)",
@@ -516,6 +560,19 @@
       "sans_reponse": "Ọ bụrụ na ọ nweghị azịza, a ga-enyefe ya n'ime {minuteur}.",
       "titre": "Nnyefe nlekọta",
       "transmettre": "Nyefee ugbu a"
+    },
+    "parole": {
+      "titre": "Oge ikwu okwu",
+      "toi": "Ọ bụ oge gị ikwu okwu. Gbanye igwe okwu gị.",
+      "a_la_parole": "Ọ bụ oge {nom} ikwu okwu",
+      "libre": "Onweghị onye na-ekwu okwu",
+      "en_attente": "Mmadụ {n} na-echere oge ikwu okwu | Mmadụ {n} na-echere oge ikwu okwu",
+      "donner_a": "Nye {nom} oge ikwu okwu",
+      "refuser_a": "Jụ arịrịọ {nom}",
+      "rendre": "Ị gụchaala? Nyeghachi oge ikwu okwu",
+      "reprendre": "Weghachi oge ikwu okwu",
+      "demander": "Rịọ ikwu okwu",
+      "retirer": "Wepụ arịrịọ m"
     },
     "reactions": {
       "envoyer": "Ziga mmeghachi omume",

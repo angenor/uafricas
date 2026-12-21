@@ -3,7 +3,7 @@ import { ETAT, COMMUNS } from './services.js';
 
 // Les écrans d'AfroLang. ETAT et COMMUNS viennent de services.js.
 const direQuand = (m) => { if (m <= 0) return traduire('En cours'); if (m < 60) return `Dans ${m} min`; const d = new Date(Date.now() + m * 6e4); d.setMinutes(Math.round(d.getMinutes() / 10) * 10); const h = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', ' h '); return d.toDateString() === new Date().toDateString() ? `Aujourd’hui, ${h}` : `${d.toLocaleDateString('fr-FR', { weekday: 'long' })}, ${h}`.replace(/^./, (c) => c.toUpperCase()); };
-const toutesSalles = () => [...COMMUNS.salles, ...ETAT.creees].sort((a, b) => a.dans - b.dans);
+const toutesSalles = () => [...COMMUNS.salles, ...ETAT.creees].sort((a, b) => (a.publique ? 1 : 0) - (b.publique ? 1 : 0) || a.dans - b.dans);
 
 
 

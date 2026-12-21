@@ -286,6 +286,50 @@
   "redirection": {
     "ouverture_livestream": "Iyavula i-livestream…"
   },
+  "rencontre": {
+    "titre_page": "Umhlangano we-AfroLang",
+    "introuvable": "Umhlangano awutholakali.",
+    "retour_afrolang": "Buyela ku-AfroLang",
+    "retour_langue": "Buyela olimini: {langue}",
+    "avec_code": "Ngekhodi",
+    "duree": "Imizuzu engu-{n}",
+    "guide": "Umholi",
+    "places_titre": "Izihlalo",
+    "places": "Isihlalo esingu-{n} esingenamuntu | Izihlalo ezingu-{n} ezingenamuntu",
+    "complet": "Kugcwele",
+    "enfants_note": "Isifundo sezingane: umuntu omdala onomthwalo uhlala nengane ngayinye, akukho okuqoshwayo, futhi abaphathi bangangena noma nini.",
+    "annulee": "Lo mhlangano ukhanseliwe.",
+    "finie": "Lo mhlangano usuphelile.",
+    "code_a_donner": "Ikhodi ozoyinika abantu obamemile",
+    "code_une_fois": "Le khodi iboniswa lapha kuphela, uma leli thebhu livuliwe. Yibhale phansi.",
+    "code_perdu": "Ikhodi iboniswa kuphela lapho umhlangano uvulwa. Uma uyilahlekelwe, khansela umhlangano bese uvula omunye.",
+    "lien_a_donner": "Isixhumanisi sokwabelana",
+    "copier": "Kopisha",
+    "copie": "Kukopishiwe",
+    "entrer": "Ngena",
+    "annuler": "Khansela umhlangano",
+    "annuler_confirmer": "Khansela lo mhlangano? Abantu ababhalisile ngeke besakwazi ukungena.",
+    "place_gardee": "Isihlalo sakho sigciniwe.",
+    "connecter": "Ngena ukuze ubhukhe",
+    "rendre": "Yeka isihlalo sami",
+    "reserver": "Bhukha isihlalo sami",
+    "ouvre_avant": "Ungangena imizuzu eyishumi ngaphambi kwesikhathi.",
+    "code_titre": "Joyina ngekhodi",
+    "code_intro": "Umholi womhlangano oyimfihlo unika ikhodi abantu abamemayo.",
+    "code_champ": "Ikhodi",
+    "code_valider": "Joyina",
+    "types": {
+      "cours": "Isifundo",
+      "causerie": "Ingxoxo",
+      "atelier": "Iworkshop",
+      "pratique": "Iqembu lokuzijwayeza"
+    },
+    "pour": {
+      "adultes": "Abantu abadala",
+      "enfants": "Izingane, nabazali nabadala",
+      "tous": "Yonke iminyaka"
+    }
+  },
   "ressource_form": {
     "contribuer": "Nikela",
     "description": "Incazelo (kuyazikhethela)",
@@ -516,6 +560,19 @@
       "sans_reponse": "Uma kungekho mpendulo, uzokunikezwa ku-{minuteur}.",
       "titre": "Ukudluliswa kokulawula",
       "transmettre": "Dlulisela manje"
+    },
+    "parole": {
+      "titre": "Ithuba lokukhuluma",
+      "toi": "Yithuba lakho. Vula imakrofoni yakho.",
+      "a_la_parole": "Yithuba lika-{nom}",
+      "libre": "Akekho okhulumayo",
+      "en_attente": "Umuntu ongu-{n} ulinde ithuba | Abantu abangu-{n} balinde ithuba",
+      "donner_a": "Nika u-{nom} ithuba",
+      "refuser_a": "Yenqaba isicelo sika-{nom}",
+      "rendre": "Usuqedile? Buyisela ithuba",
+      "reprendre": "Buyisa ithuba",
+      "demander": "Cela ukukhuluma",
+      "retirer": "Hoxisa isicelo sami"
     },
     "reactions": {
       "envoyer": "Thumela ukusabela",

@@ -286,6 +286,50 @@
   "redirection": {
     "ouverture_livestream": "Ana buɗe watsa kai tsaye…"
   },
+  "rencontre": {
+    "titre_page": "Taron AfroLang",
+    "introuvable": "Ba a sami taron ba.",
+    "retour_afrolang": "Koma AfroLang",
+    "retour_langue": "Koma ga harshen: {langue}",
+    "avec_code": "Da lamba",
+    "duree": "Minti {n}",
+    "guide": "Jagora",
+    "places_titre": "Kujeru",
+    "places": "Kujera {n} a sarari | Kujeru {n} a sarari",
+    "complet": "Ya cika",
+    "enfants_note": "Darasi na yara: babban mutum mai kulawa yana tare da kowane yaro, ba a naɗar komai, masu sa ido za su iya shiga kowane lokaci.",
+    "annulee": "An soke wannan taron.",
+    "finie": "Wannan taron ya ƙare.",
+    "code_a_donner": "Lambar da za ka ba waɗanda ka gayyata",
+    "code_une_fois": "Ana nuna wannan lambar a nan kawai, muddin wannan shafin a buɗe yake. Rubuta ta.",
+    "code_perdu": "Ana nuna lambar ne kawai lokacin buɗe taron. Idan ka rasa ta, soke taron ka buɗe wani.",
+    "lien_a_donner": "Mahaɗin da za a raba",
+    "copier": "Kwafa",
+    "copie": "An kwafa",
+    "entrer": "Shiga",
+    "annuler": "Soke taron",
+    "annuler_confirmer": "Soke wannan taron? Waɗanda suka yi rajista ba za su iya shiga ba.",
+    "place_gardee": "An ajiye maka kujerarka.",
+    "connecter": "Shiga asusunka don yin rajista",
+    "rendre": "Bar kujerata",
+    "reserver": "Ajiye min kujera",
+    "ouvre_avant": "Ana shiga minti goma kafin lokaci.",
+    "code_titre": "Shiga da lamba",
+    "code_intro": "Jagoran taro na sirri yana ba da lambarsa ga waɗanda ya gayyata.",
+    "code_champ": "Lamba",
+    "code_valider": "Shiga",
+    "types": {
+      "cours": "Darasi",
+      "causerie": "Hira",
+      "atelier": "Bita",
+      "pratique": "Ƙungiyar aiki"
+    },
+    "pour": {
+      "adultes": "Na manya",
+      "enfants": "Yara, tare da iyaye da dattawa",
+      "tous": "Kowane shekaru"
+    }
+  },
   "ressource_form": {
     "contribuer": "Ba da gudummawa",
     "description": "Bayani (na zaɓi)",
@@ -516,6 +560,19 @@
       "sans_reponse": "Idan babu amsa, za a miƙa masa cikin {minuteur}.",
       "titre": "Miƙa ikon sa ido",
       "transmettre": "Miƙa yanzu"
+    },
+    "parole": {
+      "titre": "Lokacin magana",
+      "toi": "Kai ne ke da magana. Buɗe makirufonka.",
+      "a_la_parole": "{nom} ne ke da magana",
+      "libre": "Babu mai magana",
+      "en_attente": "Mutum {n} yana jiran magana | Mutane {n} suna jiran magana",
+      "donner_a": "Ba {nom} magana",
+      "refuser_a": "Ƙi roƙon {nom}",
+      "rendre": "Ka gama? Mayar da magana",
+      "reprendre": "Karɓe magana",
+      "demander": "Nemi magana",
+      "retirer": "Janye roƙona"
     },
     "reactions": {
       "envoyer": "Aika martani",

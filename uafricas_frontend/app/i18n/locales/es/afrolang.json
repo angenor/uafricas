@@ -286,6 +286,50 @@
   "redirection": {
     "ouverture_livestream": "Abriendo el livestream…"
   },
+  "rencontre": {
+    "titre_page": "Encuentro AfroLang",
+    "introuvable": "Encuentro no encontrado.",
+    "retour_afrolang": "Volver a AfroLang",
+    "retour_langue": "Volver a la lengua: {langue}",
+    "avec_code": "Con código",
+    "duree": "{n} min",
+    "guide": "Guía",
+    "places_titre": "Plazas",
+    "places": "{n} plaza libre | {n} plazas libres",
+    "complet": "Completo",
+    "enfants_note": "Clase para niños: un adulto responsable acompaña a cada niño, no se graba nada y la moderación puede entrar en cualquier momento.",
+    "annulee": "Este encuentro fue cancelado.",
+    "finie": "Este encuentro ha terminado.",
+    "code_a_donner": "Código para las personas invitadas",
+    "code_une_fois": "Este código solo se muestra aquí, mientras esta pestaña esté abierta. Anótalo.",
+    "code_perdu": "El código solo se muestra al abrir el encuentro. Si lo perdiste, cancélalo y abre otro.",
+    "lien_a_donner": "Enlace para compartir",
+    "copier": "Copiar",
+    "copie": "Copiado",
+    "entrer": "Entrar",
+    "annuler": "Cancelar el encuentro",
+    "annuler_confirmer": "¿Cancelar este encuentro? Las personas inscritas ya no podrán entrar.",
+    "place_gardee": "Tu plaza está guardada.",
+    "connecter": "Inicia sesión para reservar",
+    "rendre": "Dejar mi plaza",
+    "reserver": "Reservar mi plaza",
+    "ouvre_avant": "Se entra diez minutos antes de la hora.",
+    "code_titre": "Unirse con un código",
+    "code_intro": "El guía de un encuentro privado da su código a las personas que invita.",
+    "code_champ": "Código",
+    "code_valider": "Unirse",
+    "types": {
+      "cours": "Clase",
+      "causerie": "Charla",
+      "atelier": "Taller",
+      "pratique": "Grupo de práctica"
+    },
+    "pour": {
+      "adultes": "Para adultos",
+      "enfants": "Niños, con padres y mayores",
+      "tous": "Todas las edades"
+    }
+  },
   "ressource_form": {
     "contribuer": "Contribuir",
     "description": "Descripción (opcional)",
@@ -516,6 +560,19 @@
       "sans_reponse": "Sin respuesta, se le transferirá en {minuteur}.",
       "titre": "Traspaso de moderación",
       "transmettre": "Transferir ahora"
+    },
+    "parole": {
+      "titre": "Turno de palabra",
+      "toi": "Tienes la palabra. Activa tu micrófono.",
+      "a_la_parole": "{nom} tiene la palabra",
+      "libre": "Nadie tiene la palabra",
+      "en_attente": "{n} persona espera la palabra | {n} personas esperan la palabra",
+      "donner_a": "Dar la palabra a {nom}",
+      "refuser_a": "Rechazar la petición de {nom}",
+      "rendre": "¿Terminaste? Devolver la palabra",
+      "reprendre": "Retomar la palabra",
+      "demander": "Pedir la palabra",
+      "retirer": "Retirar mi petición"
     },
     "reactions": {
       "envoyer": "Enviar una reacción",

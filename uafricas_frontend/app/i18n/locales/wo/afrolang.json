@@ -286,6 +286,50 @@
   "redirection": {
     "ouverture_livestream": "Mi ngi ubbi live bi…"
   },
+  "rencontre": {
+    "titre_page": "Ndajem AfroLang",
+    "introuvable": "Ndajem bi feeñul.",
+    "retour_afrolang": "Dellu ci AfroLang",
+    "retour_langue": "Dellu ci làkk wi: {langue}",
+    "avec_code": "Ak kood",
+    "duree": "{n} simili",
+    "guide": "Jiite",
+    "places_titre": "Palaas",
+    "places": "{n} palaas bu des | {n} palaas yu des",
+    "complet": "Fees na",
+    "enfants_note": "Njàng mu xale yi: mag mu yor wareef dina toog ak xale bu nekk, duñu dugal dara, te ñiy saytu man nañoo dugg saa su nekk.",
+    "annulee": "Ndajem bii dañu ko neenal.",
+    "finie": "Ndajem bii jeex na.",
+    "code_a_donner": "Kood bi ngay jox ñi nga woo",
+    "code_une_fois": "Kood bii fii rekk lay feeñ, li feek xët wii ubbiku. Bindal ko.",
+    "code_perdu": "Kood bi day feeñ rekk bu ñuy ubbi ndajem bi. Bu réeree, neenal ndajem bi te ubbi beneen.",
+    "lien_a_donner": "Lëkkalekaay bu ñuy séddoo",
+    "copier": "Duppi",
+    "copie": "Duppi nañu ko",
+    "entrer": "Dugg",
+    "annuler": "Neenal ndajem bi",
+    "annuler_confirmer": "Ndax danga bëgg neenal ndajem bii? Ñi bindu duñu mana dugg ci kanam.",
+    "place_gardee": "Sa palaas denc nañu ko.",
+    "connecter": "Duggal ngir denc palaas",
+    "rendre": "Bàyyi sama palaas",
+    "reserver": "Denc sama palaas",
+    "ouvre_avant": "Dañuy dugg fukki simili laata waxtu wi.",
+    "code_titre": "Bokk ak kood",
+    "code_intro": "Jiitu ndajem bu sutura day jox kood bi ñi mu woo.",
+    "code_champ": "Kood",
+    "code_valider": "Bokk",
+    "types": {
+      "cours": "Njàng",
+      "causerie": "Waxtaan",
+      "atelier": "Liggéeyukaay",
+      "pratique": "Mbootaayu jàngoo"
+    },
+    "pour": {
+      "adultes": "Ngir mag ñi",
+      "enfants": "Xale yi, ak waajur yi ak mag ñi",
+      "tous": "At yépp"
+    }
+  },
   "ressource_form": {
     "contribuer": "Yokkal sa wàll",
     "description": "Melokaan (warul)",
@@ -516,6 +560,19 @@
       "sans_reponse": "Soo tontuwul, dinañu ko ko jox ci {minuteur}.",
       "titre": "Jox saytu gi",
       "transmettre": "Joxal ko leegi"
+    },
+    "parole": {
+      "titre": "Wàllu wax",
+      "toi": "Yaa yor wax ji. Taal sa mikoro.",
+      "a_la_parole": "{nom} moo yor wax ji",
+      "libre": "Kenn yorul wax ji",
+      "en_attente": "{n} nit mi ngi xaar wax ji | {n} nit ñi ngi xaar wax ji",
+      "donner_a": "Jox {nom} wax ji",
+      "refuser_a": "Bañ laaj bu {nom}",
+      "rendre": "Pare nga? Delloo wax ji",
+      "reprendre": "Jëlaat wax ji",
+      "demander": "Laaj wax ji",
+      "retirer": "Dindi sama laaj"
     },
     "reactions": {
       "envoyer": "Yónneel ab réaksiyoŋ",

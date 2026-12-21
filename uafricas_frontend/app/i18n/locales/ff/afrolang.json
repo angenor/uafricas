@@ -286,6 +286,50 @@
   "redirection": {
     "ouverture_livestream": "Ina uddita livestream…"
   },
+  "rencontre": {
+    "titre_page": "Kawral AfroLang",
+    "introuvable": "Kawral ngal yiyaaka.",
+    "retour_afrolang": "Rutto e AfroLang",
+    "retour_langue": "Rutto e ɗemngal ngal: {langue}",
+    "avec_code": "E kood",
+    "duree": "Hojomaaji {n}",
+    "guide": "Gardiiɗo",
+    "places_titre": "Nokkuuje",
+    "places": "Nokku {n} woni ɓoli | Nokkuuje {n} ɗe ɓoli",
+    "complet": "Heewii",
+    "enfants_note": "Jaŋde sukaaɓe: mawɗo jogiiɗo hoore makko wonay e sukaajo kala, alaa ko winndetee, ɓe ndeenooɓe mbaawi naatde sahaa kala.",
+    "annulee": "Kawral ngal haaytaama.",
+    "finie": "Kawral ngal gasii.",
+    "code_a_donner": "Kood mo hokkataa ɓe noddu-ɗaa",
+    "code_une_fois": "Kood oo yiyetee ɗoo tan, so hello ngoo udditii. Winndu mo.",
+    "code_perdu": "Kood oo yiyetee tan so kawral ngal udditaama. So majjii, haaytu kawral ngal, uddit goɗngal.",
+    "lien_a_donner": "Jokkol ngol lollinta",
+    "copier": "Natto",
+    "copie": "Nattaama",
+    "entrer": "Naat",
+    "annuler": "Haaytu kawral ngal",
+    "annuler_confirmer": "A yiɗi haaytude kawral ngal? Ɓe winndiiɓe innde maɓɓe mbaawataa naatde kadi.",
+    "place_gardee": "Nokku maa danndaama.",
+    "connecter": "Seŋo ngam danndude nokku",
+    "rendre": "Accu nokku am",
+    "reserver": "Dannd nokku am",
+    "ouvre_avant": "Naatetee hojomaaji sappo ado waktu oo.",
+    "code_titre": "Naat e kood",
+    "code_intro": "Gardiiɗo kawral suturo hokkata kood mum ɓe o noddi.",
+    "code_champ": "Kood",
+    "code_valider": "Naat",
+    "types": {
+      "cours": "Jaŋde",
+      "causerie": "Kaawral",
+      "atelier": "Golle",
+      "pratique": "Fedde jaŋdeteendi"
+    },
+    "pour": {
+      "adultes": "Mawɓe",
+      "enfants": "Sukaaɓe, e jinnaaɓe e mawɓe",
+      "tous": "Duuɓi fof"
+    }
+  },
   "ressource_form": {
     "contribuer": "Wallit",
     "description": "Sifaa (suɓaade)",
@@ -516,6 +560,19 @@
       "sans_reponse": "Si alaa jaabawol, rokkete mo e {minuteur}.",
       "titre": "Rokkugol ndeenagol",
       "transmettre": "Rokku jooni"
+    },
+    "parole": {
+      "titre": "Nokku haala",
+      "toi": "Ko an woni e haala. Uddit mikoro maa.",
+      "a_la_parole": "{nom} woni e haala",
+      "libre": "Alaa mo woni e haala",
+      "en_attente": "Neɗɗo {n} ina habba haala | Yimɓe {n} ina habba haala",
+      "donner_a": "Hokku {nom} haala",
+      "refuser_a": "Salo ɗaɓɓaande {nom}",
+      "rendre": "A gasii? Rutto haala",
+      "reprendre": "Jaɓtu haala",
+      "demander": "Ɗaɓɓu haala",
+      "retirer": "Itt ɗaɓɓaande am"
     },
     "reactions": {
       "envoyer": "Neldu jaabawol",

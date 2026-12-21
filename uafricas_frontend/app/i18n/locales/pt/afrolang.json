@@ -286,6 +286,50 @@
   "redirection": {
     "ouverture_livestream": "A abrir o livestream…"
   },
+  "rencontre": {
+    "titre_page": "Encontro AfroLang",
+    "introuvable": "Encontro não encontrado.",
+    "retour_afrolang": "Voltar ao AfroLang",
+    "retour_langue": "Voltar à língua: {langue}",
+    "avec_code": "Com código",
+    "duree": "{n} min",
+    "guide": "Guia",
+    "places_titre": "Lugares",
+    "places": "{n} lugar livre | {n} lugares livres",
+    "complet": "Completo",
+    "enfants_note": "Aula para crianças: um adulto responsável acompanha cada criança, nada é gravado e a moderação pode entrar a qualquer momento.",
+    "annulee": "Este encontro foi cancelado.",
+    "finie": "Este encontro terminou.",
+    "code_a_donner": "Código para dar às pessoas convidadas",
+    "code_une_fois": "Este código só aparece aqui, enquanto este separador estiver aberto. Anote-o.",
+    "code_perdu": "O código só aparece quando o encontro é aberto. Se o perdeu, cancele-o e abra outro.",
+    "lien_a_donner": "Ligação para partilhar",
+    "copier": "Copiar",
+    "copie": "Copiado",
+    "entrer": "Entrar",
+    "annuler": "Cancelar o encontro",
+    "annuler_confirmer": "Cancelar este encontro? As pessoas inscritas deixarão de poder entrar.",
+    "place_gardee": "O seu lugar está guardado.",
+    "connecter": "Iniciar sessão para reservar",
+    "rendre": "Deixar o meu lugar",
+    "reserver": "Reservar o meu lugar",
+    "ouvre_avant": "Entra-se dez minutos antes da hora.",
+    "code_titre": "Entrar com um código",
+    "code_intro": "O guia de um encontro privado dá o código às pessoas que convida.",
+    "code_champ": "Código",
+    "code_valider": "Entrar",
+    "types": {
+      "cours": "Aula",
+      "causerie": "Conversa",
+      "atelier": "Oficina",
+      "pratique": "Grupo de prática"
+    },
+    "pour": {
+      "adultes": "Para adultos",
+      "enfants": "Crianças, com pais e mais velhos",
+      "tous": "Todas as idades"
+    }
+  },
   "ressource_form": {
     "contribuer": "Contribuir",
     "description": "Descrição (opcional)",
@@ -516,6 +560,19 @@
       "sans_reponse": "Sem resposta, ser-lhe-á transmitida dentro de {minuteur}.",
       "titre": "Passagem da moderação",
       "transmettre": "Transmitir agora"
+    },
+    "parole": {
+      "titre": "Vez de falar",
+      "toi": "Tem a palavra. Ligue o seu microfone.",
+      "a_la_parole": "{nom} tem a palavra",
+      "libre": "Ninguém tem a palavra",
+      "en_attente": "{n} pessoa espera a palavra | {n} pessoas esperam a palavra",
+      "donner_a": "Dar a palavra a {nom}",
+      "refuser_a": "Recusar o pedido de {nom}",
+      "rendre": "Terminou? Devolver a palavra",
+      "reprendre": "Retomar a palavra",
+      "demander": "Pedir a palavra",
+      "retirer": "Retirar o meu pedido"
     },
     "reactions": {
       "envoyer": "Enviar uma reação",

@@ -209,6 +209,14 @@
         </aside>
       </div>
 
+      <!-- Tour de parole (AfroLang, étape 2) : demander, donner, rendre la parole -->
+      <AfrolangTourParole
+        v-if="connectionState === 'connected'"
+        :session-id="session.id"
+        :room="room"
+        :est-moderateur="estModerateurEffectif"
+      />
+
       <!-- Controles -->
       <AfrolangControls
         :micro-actif="microActif"

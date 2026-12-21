@@ -286,6 +286,50 @@
   "redirection": {
     "ouverture_livestream": "Eo am-panokafana ny livestream…"
   },
+  "rencontre": {
+    "titre_page": "Fihaonana AfroLang",
+    "introuvable": "Tsy hita ilay fihaonana.",
+    "retour_afrolang": "Hiverina any amin’ny AfroLang",
+    "retour_langue": "Hiverina any amin’ilay fiteny: {langue}",
+    "avec_code": "Misy kaody",
+    "duree": "{n} minitra",
+    "guide": "Mpitarika",
+    "places_titre": "Toerana",
+    "places": "Toerana malalaka {n} | Toerana malalaka {n}",
+    "complet": "Feno",
+    "enfants_note": "Lesona ho an’ny ankizy: misy olon-dehibe tompon’andraikitra miaraka amin’ny ankizy tsirairay, tsy misy raketina, ary afaka miditra amin’ny fotoana rehetra ny mpandrindra.",
+    "annulee": "Nofoanana ity fihaonana ity.",
+    "finie": "Vita ity fihaonana ity.",
+    "code_a_donner": "Kaody homena ireo olona nasaina",
+    "code_une_fois": "Eto ihany no miseho ity kaody ity, raha mbola misokatra ity pejy ity. Soraty.",
+    "code_perdu": "Rehefa sokafana ny fihaonana ihany no miseho ny kaody. Raha very izany, foano ny fihaonana ary manokafa vaovao.",
+    "lien_a_donner": "Rohy hozaraina",
+    "copier": "Adikao",
+    "copie": "Voadika",
+    "entrer": "Hiditra",
+    "annuler": "Foano ny fihaonana",
+    "annuler_confirmer": "Hofoanana ve ity fihaonana ity? Tsy afaka hiditra intsony ireo nisoratra anarana.",
+    "place_gardee": "Voatahiry ny toeranao.",
+    "connecter": "Midira mba hamandrihana",
+    "rendre": "Hamela ny toerako",
+    "reserver": "Hamandrika toerana",
+    "ouvre_avant": "Folo minitra mialoha ny ora no afaka miditra.",
+    "code_titre": "Hiditra amin’ny kaody",
+    "code_intro": "Ny mpitarika fihaonana manokana no manome ny kaodiny ho an’ireo nasainy.",
+    "code_champ": "Kaody",
+    "code_valider": "Hiditra",
+    "types": {
+      "cours": "Lesona",
+      "causerie": "Resadresaka",
+      "atelier": "Atrikasa",
+      "pratique": "Vondrona fanazaran-tena"
+    },
+    "pour": {
+      "adultes": "Ho an’ny olon-dehibe",
+      "enfants": "Ankizy, miaraka amin’ny ray aman-dreny sy ny zokiolona",
+      "tous": "Taona rehetra"
+    }
+  },
   "ressource_form": {
     "contribuer": "Handray anjara",
     "description": "Famaritana (tsy voatery)",
@@ -516,6 +560,19 @@
       "sans_reponse": "Raha tsy misy valiny, hampitaina aminy izany afaka {minuteur}.",
       "titre": "Fifandimbiasana amin'ny fandrindrana",
       "transmettre": "Hampita izao"
+    },
+    "parole": {
+      "titre": "Anjara miteny",
+      "toi": "Anjaranao ny miteny. Alefaso ny mikrônao.",
+      "a_la_parole": "Anjaran’i {nom} ny miteny",
+      "libre": "Tsy misy miteny",
+      "en_attente": "Olona {n} miandry anjara | Olona {n} miandry anjara",
+      "donner_a": "Omeo an’i {nom} ny teny",
+      "refuser_a": "Lavo ny fangatahan’i {nom}",
+      "rendre": "Vita? Avereno ny teny",
+      "reprendre": "Raiso indray ny teny",
+      "demander": "Hangataka hiteny",
+      "retirer": "Hanaisotra ny fangatahako"
     },
     "reactions": {
       "envoyer": "Handefa fihetseham-po",
