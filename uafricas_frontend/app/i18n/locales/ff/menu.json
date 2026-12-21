@@ -1,6 +1,7 @@
 {
   "nav": {
     "agir": "Gollu",
+    "devenir_expert": "Anndin ganndal am",
     "jouer": "Fijo",
     "reseauter": "Jokkondir",
     "telecharger": "Jippin aplikasiyoŋ oo",
@@ -143,7 +144,9 @@
     "titre": "Gollu",
     "slogan": "Afirik, Ngenndi wootiri ngam ɓamtaare duumiinde",
     "meta_description": "Aplikasiyoŋuuji AfricanS noogaas e gooto, peccaaɗi e fannuuji jeegom.",
-    "voir_tout": "Yiy fof"
+    "voir_tout": "Yiy fof",
+    "nb_applications": "Jaaɓnirgal {n} | Jaaɓnirɗe {n}",
+    "sommaire": "Fedde jeegom ɗee"
   },
   "categorie": {
     "applications": "Aplikasiyoŋuuji",
@@ -151,7 +154,12 @@
   },
   "projets": {
     "servi_par": "Aplikasiyoŋuuji ballitooji",
-    "a_definir": "Aplikasiyoŋ garoowo",
+    "problemes": "Caɗeele cafrateeɗe",
+    "objectifs": "Paandaale",
+    "solutions": "Cafrirɗe e laabi golle",
+    "initiatives": "Golle Africans World",
+    "rang": "Eɓɓoore {numero} e nder {total}",
+    "globaux": "Paandaale amen ɗiɗi",
     "p1": "Jahde e ngartam ndimɗam e ZLECAF",
     "p2": "Nokku ƴeewirɗo kawtal",
     "p3": "Luumo dijitaal ZLECAF",

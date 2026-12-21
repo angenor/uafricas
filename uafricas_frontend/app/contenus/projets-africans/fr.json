@@ -1,0 +1,648 @@
+{
+  "globaux": [
+    "Rapprocher les Africains, les afrodescendants et les diasporas, et leur permettre de contribuer ensemble au développement du continent",
+    "Soutenir l’intégration économique et la mobilité entre les pays africains, et faire connaître l’histoire et les informations stratégiques utiles au développement"
+  ],
+  "projets": [
+    {
+      "titre": "Accélérer la libre circulation des personnes et des biens en Afrique, et rendre la ZLECAf concrète",
+      "problemes": [
+        {
+          "points": [
+            "Les territoires africains échangent encore très peu entre eux",
+            "Les barrières douanières, tarifaires et non tarifaires persistent",
+            "Visas, contrôles aux frontières, rackets policiers et autres tracasseries freinent ceux qui veulent circuler",
+            "Les engagements pris à l’échelle du continent peinent à se traduire concrètement sur le terrain",
+            "Les citoyens et les entreprises se sont encore peu approprié les opportunités de la ZLECAf"
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "points": [
+            "Rendre la libre circulation des personnes et la ZLECAf réellement applicables dans les territoires africains, en levant les obstacles au passage des personnes et des biens, pour que citoyens et entreprises en voient enfin les bénéfices concrets",
+            "Aider à mettre en œuvre la ZLECAf dans les territoires africains, et à ce que les citoyens s’en saisissent"
+          ]
+        }
+      ],
+      "solutions": [
+        {
+          "points": [
+            "Faire connaître les opportunités qu’ouvrent la ZLECAf et la libre circulation",
+            "Mener des campagnes d’information auprès des citoyens, des commerçants, des transporteurs et des agents publics, relayées à travers Africans World",
+            "Plaider auprès des États pour qu’ils ratifient et appliquent les protocoles de libre circulation et le passeport africain",
+            "Élaborer et diffuser des textes modèles qui intègrent la ZLECAf et la libre circulation, à l’échelle des territoires africains",
+            "Mettre en avant les réussites des pays qui ont levé les restrictions de visa pour les Africains",
+            "Appuyer les États dans la formation et la sensibilisation des agents des douanes, de la police et de l’immigration",
+            "Ouvrir un desk d’accompagnement pour aider les entreprises et les PME à saisir les opportunités de la ZLECAf et à lever les obstacles",
+            "Créer un marché numérique africain de la ZLECAf qui met en relation vendeurs et acheteurs",
+            "Lancer un programme de mobilité pour les jeunes, centré sur l’entrepreneuriat, la technologie, l’innovation et les métiers du tourisme",
+            "Publier un baromètre des bonnes pratiques et des frictions rencontrées dans la mise en œuvre",
+            "Mettre en place une plateforme où les citoyens peuvent signaler les tracasseries, avec garantie d’anonymat",
+            "Calculer, pays par pays, un indice de libre circulation et d’application de la ZLECAf"
+          ]
+        }
+      ],
+      "initiatives": [
+        {
+          "nom": "Africansdevmobility",
+          "annee": 2026,
+          "texte": "Mobilité des jeunes : entrepreneuriat, technologie, innovation et métiers du tourisme"
+        },
+        {
+          "nom": "AfroZmarket",
+          "annee": 2024,
+          "vers": "/marche-africain",
+          "texte": "Marché numérique de soutien à la mise en œuvre de la ZLECAf"
+        },
+        {
+          "texte": "Baromètre des bonnes pratiques et des frictions dans la mise en œuvre de la ZLECAf et de la libre circulation"
+        },
+        {
+          "texte": "Signalement des tracasseries sur l’application web Novagouv"
+        },
+        {
+          "texte": "Desk numérique sur les opportunités de la ZLECAf et les textes modèles"
+        }
+      ]
+    },
+    {
+      "titre": "Un observatoire de la ZLECAf, de la mobilité entre pays africains et du retour des diasporas et des afrodescendants",
+      "problemes": [
+        {
+          "points": [
+            "On manque de données sur l’application réelle de la ZLECAf et sur la circulation des Africains et des biens sur le continent",
+            "Personne ne mesure le retour et l’installation des diasporas et des afrodescendants",
+            "Les effets concrets de la ZLECAf restent peu visibles pour les citoyens, les entreprises et les territoires",
+            "Le retour des diasporas et des afrodescendants est mal connu : on ne suit pas les obstacles qu’ils rencontrent pour s’installer, investir ou faire reconnaître leurs acquis",
+            "Ces trois sujets souffrent de données dispersées, sans outil commun pour mesurer les progrès de l’union des Africains",
+            "Faute de données, il est plus difficile de prendre des décisions favorables à la ZLECAf et à la libre circulation des biens et des personnes"
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "points": [
+            "Créer un observatoire de l’intégration africaine, centré sur la mobilité et la circulation des biens et des personnes",
+            "Suivre et rendre visibles la mise en œuvre de la ZLECAf, la mobilité sur le continent et le retour des diasporas et des afrodescendants"
+          ]
+        }
+      ],
+      "solutions": [
+        {
+          "titre": "Libre circulation des personnes",
+          "points": [
+            "Préparer un indice de libre circulation par pays et par région : visas, délais, coûts, durée de séjour, passage aux frontières",
+            "Suivre l’application des protocoles de libre circulation",
+            "Mettre en place une plateforme de signalement citoyen des tracasseries",
+            "Sonder l’opinion sur l’intérêt d’un passeport africain, et plaider en sa faveur",
+            "Comparer les mesures d’isolement de certains pays avec l’application effective de la libre circulation et de la ZLECAf"
+          ]
+        },
+        {
+          "titre": "Retour des diasporas et des afrodescendants",
+          "points": [
+            "Recenser les dispositifs d’accueil : visas dédiés, facilités de séjour, accès à la nationalité, reconnaissance des diplômes",
+            "Suivre les parcours de retour, temporaire ou définitif : installation, études, investissement, transfert de compétences",
+            "Interroger les personnes de retour sur les obstacles rencontrés et sur leurs attentes",
+            "Recenser les initiatives réussies pour inspirer les territoires d’accueil"
+          ]
+        },
+        {
+          "titre": "ZLECAf",
+          "points": [
+            "Construire un tableau de bord des échanges intra-africains, par pays et par secteur",
+            "Suivre la ratification des protocoles complémentaires sur l’investissement, la concurrence, la propriété intellectuelle, le commerce numérique, ainsi que sur les femmes et les jeunes dans le commerce",
+            "Recenser, pays par pays, les textes nationaux adoptés pour faciliter la mise en œuvre de la ZLECAf",
+            "Surveiller les barrières non tarifaires en reprenant les données du baromètre UA–ZLECAf",
+            "Recueillir les témoignages d’entreprises et de PME sur leur expérience de la ZLECAf"
+          ]
+        }
+      ],
+      "initiatives": [
+        {
+          "texte": "Un indice d’intégration africaine mettant en avant les efforts par État"
+        },
+        {
+          "texte": "Un baromètre de perception citoyenne : sentiment d’appartenance, confiance entre territoires, connaissance de la ZLECAf"
+        },
+        {
+          "texte": "Un rapport annuel"
+        },
+        {
+          "texte": "Des notes et des alertes destinées aux États et à l’Union africaine"
+        },
+        {
+          "texte": "Un portail de données ouvertes, accessible aux citoyens, aux médias et aux chercheurs"
+        }
+      ]
+    },
+    {
+      "titre": "Un marché numérique pour faciliter les échanges de la ZLECAf",
+      "problemes": [
+        {
+          "points": [
+            "On manque d’information sur les opportunités économiques et commerciales au- delà des frontières de chaque État",
+            "Les procédures et les réglementations d’import-export sont mal connues",
+            "On sait peu de choses sur les fournisseurs et sur ce que chaque territoire produit de mieux"
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "points": [
+            "Bâtir une infrastructure de marché numérique africain pour appuyer la mise en œuvre de la ZLECAf"
+          ]
+        }
+      ],
+      "solutions": [
+        {
+          "points": [
+            "Répertorier, pays par pays, les autorités chargées des échanges commerciaux et économiques",
+            "Répertorier les produits phares et les spécialisations de production de chaque pays",
+            "Répertorier les fournisseurs de ces produits phares, par pays",
+            "Répertorier les transporteurs actifs entre pays africains",
+            "Enregistrer les demandes et les offres pour ces produits et ces spécialisations",
+            "Rassembler les réglementations et les normes à respecter à l’importation et à l’exportation",
+            "Faciliter les échanges entre les acteurs concernés : autorités, commerçants, consommateurs, transporteurs, transitaires, autorités portuaires et autres intermédiaires"
+          ]
+        }
+      ],
+      "initiatives": [
+        {
+          "nom": "Produits phares ZLECAf",
+          "vers": "/marche-africain/filieres",
+          "texte": "Liste, par État, des produits importables intra-Afrique"
+        },
+        {
+          "nom": "AfriZtransit",
+          "texte": "Liste des transporteurs actifs à l’échelle continentale"
+        },
+        {
+          "nom": "Guide Import-Export ZLECAf",
+          "texte": "Textes et normes"
+        },
+        {
+          "nom": "AfroZmarket",
+          "vers": "/marche-africain",
+          "texte": "Facilitation des échanges"
+        }
+      ]
+    },
+    {
+      "titre": "Un cadre pour renforcer la contribution des diasporas et des afrodescendants au développement de l’Afrique",
+      "problemes": [
+        {
+          "points": [
+            "La contribution des diasporas au développement du continent n’est pas assez structurée",
+            "Le retour, temporaire ou définitif, se heurte à des obstacles : reconnaissance des diplômes, accès à la nationalité, au foncier et au financement, lourdeurs administratives",
+            "L’accueil des afrodescendants varie beaucoup d’un pays à l’autre, et les dispositifs sont mal connus",
+            "Les compétences et les capitaux de la diaspora sont peu mobilisés au profit des territoires",
+            "Les transferts financiers coûtent cher et vont peu vers l’investissement productif",
+            "Les liens entre le continent et les afrodescendants se sont distendus",
+            "Les diasporas et les afrodescendants sont peu mobilisés pour transformer localement les ressources naturelles",
+            "Ils le sont aussi peu pour développer et déployer des technologies et des innovations"
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "points": [
+            "Faciliter le retour, l’installation et la contribution des diasporas et des afrodescendants au développement du continent, et resserrer leurs liens avec les territoires africains",
+            "Développer et mobiliser l’expertise des diasporas et des afrodescendants, et encourager des cadres nationaux favorables à la transformation locale des ressources naturelles"
+          ]
+        }
+      ],
+      "solutions": [
+        {
+          "points": [
+            "Proposer des textes modèles sur le statut, les visas, le séjour et l’accès à la nationalité des diasporas et des afrodescendants",
+            "Créer un mécanisme de reconnaissance des diplômes et des qualifications",
+            "Ouvrir des guichets uniques d’accueil, physiques et numériques, pour les démarches administratives, foncières et fiscales",
+            "Offrir des formules de retour temporaire : missions d’expertise, volontariat, chaires universitaires",
+            "Accompagner l’installation et la réinsertion grâce à des relais locaux et à des réseaux",
+            "Tenir un répertoire des compétences de la diaspora et le relier aux besoins des territoires",
+            "Organiser des programmes de transfert de compétences en agriculture, en santé, en éducation, dans le numérique, en ingénierie, etc.",
+            "Mettre en place des outils d’accompagnement de l’investissement et de minimisation des risques d’arnaques",
+            "Accompagner les entrepreneurs de retour, à travers le desk ZLECAf",
+            "Organiser des forums sur la contribution des diasporas et des afrodescendants à la transformation des ressources naturelles, aux technologies et à l’innovation"
+          ]
+        }
+      ],
+      "initiatives": [
+        {
+          "nom": "Afroback",
+          "annee": 2026,
+          "texte": "Guichet d’informations et de facilités pour le retour des diasporas et des afrodescendants, et opportunités de contribution au développement par État"
+        },
+        {
+          "nom": "Diapertise",
+          "annee": 2023,
+          "vers": "/experts",
+          "texte": "Banque des talents et compétences des diasporas et des afrodescendants"
+        },
+        {
+          "nom": "Pontafrodia",
+          "annee": 2026,
+          "texte": "Forum international rassemblant afrodescendants et diasporas sur le continent"
+        }
+      ]
+    },
+    {
+      "titre": "Une plateforme africaine contre la désinformation et la mauvaise gouvernance",
+      "problemes": [
+        {
+          "points": [
+            "La désinformation et la manipulation de l’information minent la confiance dans les institutions, dans la gouvernance et dans la circulation des biens et des personnes entre pays africains",
+            "Rumeurs, discours de haine et xénophobie attisent les tensions entre communautés et entre pays, et freinent l’union des Africains",
+            "De fausses informations circulent sur la ZLECAf, la libre circulation, les migrations et les diasporas",
+            "Les campagnes d’influence et les ingérences extérieures, souvent coordonnées, passent largement inaperçues",
+            "La vérification des faits est dispersée, peu financée et très insuffisante dans les langues africaines",
+            "Nous dépendons de plateformes extérieures, dont la modération s’adapte mal aux langues et aux contextes africains",
+            "L’éducation aux médias et à l’information reste limitée",
+            "La lutte contre la désinformation peut être détournée pour restreindre la liberté d’expression",
+            "Les cadres de gouvernance laissent trop de place à la mauvaise gouvernance et à la corruption, ce qui nuit au développement"
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "points": [
+            "Détecter, comprendre et contrer la désinformation en Afrique grâce à une infrastructure commune de veille, de vérification et de données ouvertes, pour protéger l’espace d’information, renforcer la confiance des citoyens et soutenir la bonne gouvernance, dans le respect de la liberté d’expression"
+          ]
+        }
+      ],
+      "solutions": [
+        {
+          "points": [
+            "Surveiller l’information avec des outils d’analyse",
+            "Ouvrir une ligne de signalement citoyen",
+            "Publier des données publiques de référence, accessibles et à jour",
+            "Héberger en Afrique, de façon souveraine, les données et les outils d’analyse",
+            "Mener des recherches sur les dynamiques de la désinformation sur le continent"
+          ]
+        }
+      ],
+      "initiatives": []
+    },
+    {
+      "titre": "Sauvegarder numériquement les mémoires de l’Afrique précoloniale et les souvenirs que détiennent les familles, avant qu’ils ne disparaissent",
+      "problemes": [
+        {
+          "points": [
+            "Les familles gardent des souvenirs (photos, lettres, carnets, objets, récits, généalogies…) que personne n’a jamais répertoriés, et que les institutions ne voient donc pas",
+            "Ces fonds disparaissent avec les décès, les déménagements, les héritages et les sinistres, sans être transmis aux jeunes",
+            "La mémoire orale précoloniale et coloniale repose sur des aînés de moins en moins nombreux",
+            "Les documents fragiles se dégradent sous l’effet de l’humidité, des insectes, de la chaleur ou de l’abandon",
+            "Les familles se méfient des institutions : elles craignent de perdre leurs objets, de les voir exploités ou de déclencher des conflits d’héritage",
+            "Les moyens de numérisation se concentrent dans quelques capitales, alors que les familles vivent partout",
+            "La fracture numérique pèse lourd : connexion limitée, coût des données, compétences inégales",
+            "Les outils de transcription et de traduction prennent mal en charge les langues africaines",
+            "Les outils et plateformes dominants sont hébergés hors du continent, au risque de perdre le contrôle de ces mémoires",
+            "Il n’existe pas de méthode simple pour décrire un souvenir (date, lieu, personnes, contexte) : sans description, une image reste muette"
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "points": [
+            "Donner aux familles et aux communautés les moyens numériques de sauvegarder elles-mêmes les mémoires menacées de l’histoire précoloniale et coloniale, ainsi que leurs souvenirs, en gardant la propriété de leurs originaux, afin de les verser aux archives numériques souveraines et de les transmettre aux générations futures"
+          ]
+        }
+      ],
+      "solutions": [
+        {
+          "points": [
+            "Proposer une application mobile gratuite de collecte, utilisable hors connexion et sur des téléphones peu puissants, avec des guides en langues africaines",
+            "Stocker les données localement de façon sécurisée, puis les envoyer automatiquement dès que la connexion revient",
+            "Installer des points de numérisation familiale dans les bibliothèques, les écoles, les centres culturels, les mairies et les lieux de culte",
+            "Organiser des journées « Mémoire des familles » : les habitants apportent leurs documents, qui sont numérisés sur place et rendus aussitôt",
+            "Laisser la famille propriétaire de l’original ; le projet n’en conserve qu’une copie",
+            "Recueillir un consentement éclairé en langue locale, avec des niveaux d’accès au choix : privé, familial, communautaire, public",
+            "Tenir compte des personnes représentées et des conflits possibles : accord des ayants droit, mécanisme de médiation",
+            "Prévoir des protocoles pour les souvenirs sensibles, secrets ou douloureux (violences, ruptures familiales)",
+            "Remettre une copie à la famille et reconnaître sa contribution",
+            "Protéger ces fonds contre l’usage commercial et le trafic d’objets"
+          ]
+        }
+      ],
+      "initiatives": []
+    },
+    {
+      "titre": "Un programme pour valoriser les données et les pratiques positives de l’Afrique précoloniale et moderne",
+      "problemes": [
+        {
+          "points": [
+            "L’histoire de l’Afrique précoloniale est largement absente des programmes scolaires et des médias, ou réduite à des clichés",
+            "Les savoirs, techniques et réalisations précoloniaux (métallurgie, agriculture, architecture, médecine, astronomie, écriture, institutions, commerce…) sont dispersés dans des publications spécialisées, souvent hors du continent et en langues étrangères",
+            "Les données scientifiques sur les bonnes pratiques de l’époque précoloniale sont peu mises en valeur",
+            "Le grand public, les enseignants et les décideurs connaissent peu les résultats de la recherche",
+            "Les données sont éparses, sans standard de description ni catalogue commun : difficile de les retrouver et de les comparer",
+            "Des communautés et des praticiens détiennent des savoirs qui ne sont pas documentés, ou qui le sont sans eux",
+            "Une glorification sélective ou une mythification affaiblirait la crédibilité scientifique du projet",
+            "Ces savoirs africains sont peu reliés aux enjeux d’aujourd’hui : éducation, santé, agriculture, construction, gouvernance",
+            "Les Africains connaissent et partagent peu la fierté d’un héritage commun, ce qui freine leur union"
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "points": [
+            "Rassembler, valider et valoriser les données sur les réalisations, les savoirs et les pratiques de l’Afrique précoloniale et moderne, pour les mettre au service de l’éducation, de l’innovation et de la bonne gouvernance, et faire mieux connaître cet héritage commun aux Africains et aux afrodescendants"
+          ]
+        }
+      ],
+      "solutions": [
+        {
+          "points": [
+            "Dresser un inventaire continental des sources : recherches archéologiques, historiques et linguistiques, traditions orales, objets, sites",
+            "Se doter d’une grille de pertinence commune : fiabilité des sources, utilité éducative, intérêt pour l’innovation ou la gouvernance, valeur pour la mémoire collective, demande des communautés",
+            "Créer une banque ouverte des savoirs africains pour l’éducation et la bonne gouvernance",
+            "Rendre accessibles les bonnes pratiques et les savoirs endogènes, pour que l’éducation et la gouvernance en Afrique puissent s’en emparer",
+            "Rapatrier numériquement les études publiées hors du continent, et les traduire en langues africaines",
+            "Documenter les savoirs avec leurs détenteurs : praticiens, artisans, guérisseurs, anciens",
+            "Ouvrir des laboratoires pour reconstituer les savoir-faire précoloniaux : métallurgie, textiles, construction, agriculture, médecine, calendriers",
+            "Évaluer leur utilité aujourd’hui, avec les universités et les écoles techniques",
+            "Transférer ces savoir-faire vers l’innovation et l’artisanat",
+            "Les appliquer à des besoins actuels : habitat durable, semences, plantes médicinales, gestion de l’eau"
+          ]
+        }
+      ],
+      "initiatives": []
+    },
+    {
+      "titre": "Un pôle africain d’attraction touristique",
+      "problemes": [
+        {
+          "points": [
+            "L’offre touristique est dispersée et peu lisible : chaque État la promeut de son côté plutôt qu’à l’échelle du continent",
+            "Visas, contrôles aux frontières, rackets policiers et autres tracasseries découragent les voyageurs",
+            "Les engagements continentaux de libre circulation ne sont pas appliqués sur le terrain",
+            "Les liaisons aériennes et routières entre pays africains sont insuffisantes et coûteuses",
+            "La qualité de service, la sécurité et la formation varient fortement d’un territoire à l’autre",
+            "Les communautés, les PME et les artisans profitent peu des retombées locales",
+            "Les données manquent pour piloter l’offre et mesurer les flux",
+            "Les Africains voyagent peu entre pays africains, et le continent est surtout promu auprès des visiteurs venus d’ailleurs",
+            "Les Africains eux-mêmes connaissent mal le patrimoine et les destinations de leur continent",
+            "L’image de l’Afrique se réduit à quelques produits (safari, plages) et se brouille derrière les stéréotypes",
+            "Les circuits multi-pays sont compliqués : un visa, une réservation et un transport par pays",
+            "Une bonne part des revenus est captée par des opérateurs extérieurs au continent",
+            "Le tourisme historique et mémoriel est peu structuré, avec un accueil inégal",
+            "Les démarches (visas, séjour, accès à la nationalité, recherche des origines familiales) sont compliquées et difficiles à trouver",
+            "Il existe un risque de banaliser ou de commercialiser des lieux de mémoire douloureux"
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "points": [
+            "Faire de l’Afrique une destination attrayante et lisible, en développant le tourisme entre Africains comme celui qui vient de l’extérieur du continent, pour que les territoires, les citoyens et les entreprises en tirent des bénéfices concrets",
+            "Promouvoir le tourisme historique auprès des Africains et des afrodescendants, notamment grâce à des routes de la mémoire",
+            "Faire du voyage des afrodescendants un moyen de renouer avec le continent et de contribuer à son développement"
+          ]
+        }
+      ],
+      "solutions": [
+        {
+          "points": [
+            "Promouvoir les destinations de façon coordonnée, en s’appuyant sur le canal de l’unité africaine",
+            "Créer des circuits et des forfaits transfrontaliers qui associent plusieurs pays",
+            "Réunir au même endroit les informations sur les formalités de visa",
+            "Lancer des corridors pilotes « sans friction » avec des États volontaires : guichets uniques, procédures de visa et de passage des frontières simplifiées",
+            "Plaider auprès des États pour qu’ils ratifient et appliquent les protocoles de libre circulation et le passeport africain",
+            "Plaider pour des liaisons aériennes et routières plus nombreuses et moins chères",
+            "Proposer une charte d’engagement contre les rackets et les tracasseries, avec une plateforme de signalement citoyen garantissant l’anonymat",
+            "Créer un label qualité et sécurité pour les hébergements, les guides et les transporteurs",
+            "Développer un tourisme communautaire et durable, avec un partage équitable des retombées et la protection du patrimoine",
+            "Ouvrir un desk pour accompagner les entreprises et les PME touristiques face aux opportunités de la ZLECAf et à la levée des obstacles",
+            "S’appuyer sur le marché numérique africain de la ZLECAf pour mettre en relation prestataires locaux et voyageurs",
+            "Proposer des textes modèles qui intègrent le tourisme et la libre circulation, à l’échelle des territoires africains",
+            "Lancer un pass touristique africain (les pays sont invités à y adhérer), avec des tarifs préférentiels pour les résidents africains",
+            "Mener des campagnes « Découvre ton continent », notamment dans les écoles, les universités et les entreprises",
+            "Proposer des offres adaptées aux revenus et aux calendriers des familles, des étudiants et des groupes associatifs",
+            "Faire des événements culturels, sportifs et religieux autant d’occasions de voyager entre pays"
+          ]
+        },
+        {
+          "titre": "Tourisme en provenance de l’extérieur d’Afrique",
+          "points": [
+            "Créer un visa touristique unique, ou une procédure électronique commune, valable dans plusieurs pays africains",
+            "Proposer des offres multi-destinations, construites avec des opérateurs africains pour que la valeur reste sur le continent",
+            "Promouvoir l’Afrique sur les principaux marchés émetteurs, avec une image diversifiée : patrimoine, culture, nature, gastronomie, affaires, événements",
+            "Développer des centrales de réservation en ligne africaines, reliées au marché numérique",
+            "Donner une information fiable sur la sécurité, la santé et les conditions d’entrée",
+            "Soigner l’accueil dans les aéroports et aux frontières : signalétique multilingue, services d’information, guichets dédiés"
+          ]
+        },
+        {
+          "titre": "Tourisme des afrodescendants",
+          "points": [
+            "Créer des routes de la mémoire : parcours historiques et mémoriels, avec des sites labellisés et des guides formés",
+            "Proposer des parcours de retour aux racines, reliés aux archives numériques souveraines et à la recherche généalogique",
+            "Ouvrir des guichets d’accueil et d’information sur les visas, le séjour et l’accès à la nationalité",
+            "Organiser des séjours de longue durée : stages, échanges universitaires, volontariat, jumelages entre communautés afrodescendantes et territoires africains",
+            "Adopter une charte éthique des sites de mémoire : respect des victimes, médiation de qualité, aucune mise en scène commerciale",
+            "Organiser chaque année des événements de retrouvailles et de commémoration, avec l’alliance continent–afrodescendants",
+            "Ouvrir des passerelles vers l’investissement et la contribution au développement, en lien avec le cadre continental de contribution de la diaspora"
+          ]
+        }
+      ],
+      "initiatives": []
+    },
+    {
+      "titre": "Un programme pour retrouver les valeurs et les bonnes pratiques africaines, et faire grandir des mentalités favorables au développement durable",
+      "problemes": [
+        {
+          "titre": "Bonnes pratiques",
+          "points": [
+            "Des pratiques éprouvées (gestion communautaire des ressources, entraide, semences paysannes, médecine, construction adaptée au climat) sont peu documentées et en voie de disparition",
+            "Des praticiens et des anciens détiennent des savoirs qui ne sont pas transmis aux jeunes",
+            "Les bonnes pratiques actuelles d’un territoire restent inconnues des autres, faute de partage à l’échelle du continent",
+            "Ces pratiques ne sont pas évaluées, ce qui rend leur reproduction ou leur adaptation aux enjeux actuels difficile",
+            "Praticiens, chercheurs, innovateurs et décideurs se parlent peu"
+          ]
+        },
+        {
+          "titre": "Mentalités",
+          "points": [
+            "Les valeurs de solidarité, de bien commun, de respect de la nature et de responsabilité entre générations se sont affaiblies, ou sont peu mobilisées dans l’action publique et économique",
+            "Certains comportements freinent le développement durable : corruption, rackets, gaspillage, mépris des savoirs locaux, dévalorisation de soi",
+            "Les modèles de développement importés conviennent parfois mal aux contextes africains",
+            "Il n’existe pas de cadre partagé pour définir des valeurs pertinentes et les traduire en pratiques"
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "points": [
+            "Identifier, évaluer et remettre en usage les valeurs et les bonnes pratiques africaines, anciennes et actuelles, utiles au développement durable",
+            "Faire émerger, de façon participative, des mentalités fondées sur des valeurs africaines pertinentes pour le développement durable, et les traduire en comportements, en pratiques et en politiques"
+          ]
+        }
+      ],
+      "solutions": [
+        {
+          "titre": "Repérage et reconstitution des valeurs et des bonnes pratiques",
+          "points": [
+            "Dresser un inventaire continental des bonnes pratiques par domaine : agriculture, eau, santé, habitat, énergie, gestion des ressources, médiation, solidarité, etc.",
+            "Se doter d’une grille de pertinence commune : efficacité prouvée, durabilité, coût, adaptation au contexte, acceptation par les communautés",
+            "Ouvrir des laboratoires de reconstitution des savoir-faire : documenter, reproduire et tester avec les praticiens et les universités",
+            "Élaborer une stratégie de préservation de la culture biologique « Bio »",
+            "Évaluer scientifiquement les résultats, en distinguant clairement ce qui est prouvé de ce qui reste à vérifier",
+            "Favoriser l’apprentissage entre pairs : praticiens et anciens qui forment les jeunes, écoles de métiers, compagnonnage",
+            "Partager les bonnes pratiques d’un territoire à l’autre, par des échanges, des jumelages et des visites",
+            "Alimenter la banque ouverte des savoirs africains avec des fiches pratiques en langues africaines",
+            "Adapter et tester ces pratiques dans des territoires pilotes, avec les collectivités et les PME"
+          ]
+        },
+        {
+          "titre": "Innovations",
+          "points": [
+            "Créer des incubateurs et laboratoires d’innovation endogènes et participatifs",
+            "Reconnaître et valoriser les détenteurs de savoirs"
+          ]
+        },
+        {
+          "titre": "Co-construction du cadre des valeurs africaines",
+          "points": [
+            "Organiser des consultations citoyennes dans tous les territoires : jeunes, femmes, anciens, chefs traditionnels et religieux, diasporas, entrepreneurs",
+            "Rédiger un cadre des valeurs africaines pour un développement durable",
+            "Confronter ces valeurs aux défis actuels du développement",
+            "Traduire le cadre en engagements concrets : intégrité, sobriété, hospitalité, responsabilité entre générations, etc."
+          ]
+        },
+        {
+          "titre": "Éducation et appropriation",
+          "points": [
+            "Intégrer les valeurs et les bonnes pratiques aux programmes scolaires, à la formation professionnelle et à l’enseignement supérieur",
+            "Favoriser le dialogue entre générations et entre territoires",
+            "Soutenir des récits, des films, de la musique, du théâtre et des contenus de réseaux sociaux portés par des créateurs africains, relayés par le canal de l’unité africaine",
+            "Compter sur l’exemplarité des leaders, des élus, des chefs d’entreprise et des figures publiques",
+            "Valoriser les réussites locales avec un prix annuel des bonnes pratiques",
+            "Obtenir le consentement des communautés avant de documenter et de diffuser leurs pratiques",
+            "Protéger les savoirs sacrés ou sensibles, avec des niveaux d’accès définis par les communautés",
+            "Se protéger de la biopiraterie et de l’appropriation commerciale sans consentement"
+          ]
+        }
+      ],
+      "initiatives": [
+        {
+          "nom": "Atlas des bonnes pratiques africaines",
+          "texte": "Inventaire par domaine : agriculture, eau, santé, habitat, énergie, gestion des ressources, médiation, solidarité, etc."
+        },
+        {
+          "nom": "Labo savoir-faire ancestraux",
+          "texte": "Documenter, reproduire et tester les savoir-faire avec les praticiens et les universités"
+        }
+      ]
+    },
+    {
+      "titre": "Un cadre pour préserver et promouvoir les langues locales d’Afrique",
+      "problemes": [
+        {
+          "titre": "Transmission et vitalité des langues",
+          "points": [
+            "Beaucoup de langues locales reculent : certaines sont menacées de disparition et leurs locuteurs âgés sont de moins en moins nombreux",
+            "La transmission entre générations s’interrompt, surtout en ville et dans les familles migrantes ou de la diaspora",
+            "On juge les langues locales peu utiles pour réussir à l’école, dans la société et dans le travail",
+            "Des langues de tradition orale n’ont ni écriture normalisée, ni dictionnaires, ni grammaires"
+          ]
+        },
+        {
+          "titre": "Éducation et services publics",
+          "points": [
+            "L’enseignement se donne surtout dans des langues héritées de la colonisation, ce qui complique l’apprentissage des enfants",
+            "Les manuels, les supports pédagogiques et les enseignants formés en langues locales manquent",
+            "L’administration, la justice, la santé et les autres services publics sont peu accessibles aux locuteurs de langues locales"
+          ]
+        },
+        {
+          "titre": "Numérique et économie",
+          "points": [
+            "Les langues africaines sont peu présentes sur internet et dans les outils numériques",
+            "Nous dépendons de plateformes extérieures qui prennent mal en charge ces langues",
+            "Les débouchés économiques sont rares : traduction, interprétation, édition, contenus numériques"
+          ]
+        },
+        {
+          "titre": "Coordination et politiques",
+          "points": [
+            "Les politiques linguistiques nationales sont inégales, souvent mal appliquées et sans coordination à l’échelle du continent",
+            "La recherche est dispersée : données, corpus et standards ne sont pas partagés entre pays",
+            "Des langues transfrontalières sont coupées en deux par les frontières, sans coopération entre les États concernés",
+            "Les langues risquent d’être opposées entre elles, ou instrumentalisées à des fins politiques ou identitaires"
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "points": [
+            "Préserver les langues locales d’Afrique, en particulier les plus menacées, et les transmettre aux jeunes générations",
+            "Encourager leur usage dans l’éducation, l’administration, les médias, le numérique et l’économie",
+            "Faire de la diversité linguistique un levier pour unir les Africains, faciliter la communication entre territoires et permettre aux citoyens de s’approprier les projets du continent"
+          ]
+        }
+      ],
+      "solutions": [
+        {
+          "titre": "Cadre politique et engagements des États",
+          "points": [
+            "Aider les États à concevoir, adopter et appliquer des politiques linguistiques nationales",
+            "Proposer des textes modèles sur le statut des langues locales dans l’éducation, l’administration, la justice et les médias",
+            "Favoriser la coopération entre États autour des langues transfrontalières"
+          ]
+        },
+        {
+          "titre": "Diagnostic et suivi",
+          "points": [
+            "Dresser un inventaire continental des langues : nombre de locuteurs, vitalité, statut, niveau de documentation",
+            "Publier chaque année une liste d’alerte des langues en danger, avec un plan d’urgence pour les plus menacées",
+            "Suivre des indicateurs de vitalité et d’usage par langue et par pays, consolidés par l’observatoire"
+          ]
+        },
+        {
+          "titre": "Documentation et sauvegarde",
+          "points": [
+            "Développer une langue continentale à partir des langues les plus populaires : swahili, bambara, arabe, fulfulde, malgache, zoulou, amharique, haoussa, yorouba, igbo, lingala, wolof, créole",
+            "Enregistrer, avec les communautés, les locuteurs âgés : récits, chants, proverbes, vocabulaire spécialisé",
+            "Élaborer avec les locuteurs et les universités des dictionnaires, des grammaires et des systèmes d’écriture normalisés",
+            "Mettre en place des programmes de transmission : « nids linguistiques » pour la petite enfance, ateliers parents-enfants, rôle des anciens",
+            "Proposer le parcours « Interroge tes aînés », avec une dimension linguistique : les élèves enregistrent et transcrivent",
+            "Créer des réseaux de locuteurs dans les villes et dans les diasporas, avec des cours en ligne et des groupes de pratique",
+            "Organiser un festival des langues vernaculaires",
+            "Organiser un festival des alliances interethniques",
+            "Rendre visibles les alliances interethniques sur la plateforme Afrolang"
+          ]
+        },
+        {
+          "titre": "Éducation et formation",
+          "points": [
+            "Enseigner en bilingue ou en multilingue, avec la langue locale comme langue d’apprentissage les premières années",
+            "Produire des manuels et des ressources pédagogiques en langues locales, avec les ministères de l’éducation",
+            "Former des enseignants, des traducteurs, des interprètes et des linguistes",
+            "Créer des chaires et des centres de recherche sur les langues africaines, en réseau entre universités"
+          ]
+        },
+        {
+          "titre": "Services publics, médias et culture",
+          "points": [
+            "Utiliser l’intelligence artificielle pour mettre à disposition, en langues nationales, des textes essentiels : constitutions, codes, formulaires, informations de santé, etc.",
+            "Produire des programmes de radio et de télévision, des podcasts et des vidéos en langues locales, relayés par le canal de l’unité africaine",
+            "Soutenir l’édition, le cinéma, la musique, le théâtre et la littérature en langues africaines",
+            "Décerner chaque année un prix de création en langues africaines"
+          ]
+        }
+      ],
+      "initiatives": [
+        {
+          "nom": "Crézoubamfuhili",
+          "texte": "Accompagner le développement d’une langue continentale construite à partir des langues les plus parlées : swahili, bambara, arabe, fulfulde, malgache, zoulou, amharique, haoussa, yorouba, igbo, lingala, wolof, créole"
+        },
+        {
+          "nom": "Festival des alliances interethniques et des langues vernaculaires",
+          "texte": "Célébration des alliances interethniques, rendues visibles sur la plateforme Afrolang des langues dérivées"
+        }
+      ]
+    }
+  ]
+}

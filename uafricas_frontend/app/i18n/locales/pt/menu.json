@@ -1,6 +1,7 @@
 {
   "nav": {
     "agir": "Agir",
+    "devenir_expert": "Dar a conhecer a minha especialidade",
     "jouer": "Jogar",
     "reseauter": "Conectar",
     "telecharger": "Transferir a aplicação",
@@ -143,7 +144,9 @@
     "titre": "Agir",
     "slogan": "África, uma Nação para o desenvolvimento sustentável",
     "meta_description": "As vinte e uma aplicações da AfricanS, organizadas em seis categorias.",
-    "voir_tout": "Ver tudo"
+    "voir_tout": "Ver tudo",
+    "nb_applications": "{n} aplicação | {n} aplicações",
+    "sommaire": "As seis categorias"
   },
   "categorie": {
     "applications": "Aplicações",
@@ -151,7 +154,12 @@
   },
   "projets": {
     "servi_par": "Aplicações que contribuem",
-    "a_definir": "Aplicação em breve",
+    "problemes": "Problemas a resolver",
+    "objectifs": "Objetivos",
+    "solutions": "Soluções e meios de ação",
+    "initiatives": "Iniciativas da Africans World",
+    "rang": "Projeto {numero} de {total}",
+    "globaux": "Os nossos dois objetivos",
     "p1": "Livre circulação e ZCLCA",
     "p2": "Observatório da integração",
     "p3": "Mercado digital ZCLCA",

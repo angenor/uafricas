@@ -1,6 +1,7 @@
 {
   "nav": {
     "agir": "ተንቀሳቀስ",
+    "devenir_expert": "ሙያዬን አስተዋውቅ",
     "jouer": "ተጫወት",
     "reseauter": "ተገናኝ",
     "telecharger": "መተግበሪያውን አውርድ",
@@ -143,7 +144,9 @@
     "titre": "ተንቀሳቀስ",
     "slogan": "አፍሪካ፣ ለዘላቂ ልማት አንድ ሀገር",
     "meta_description": "ሃያ አንዱ የAfricanS መተግበሪያዎች፣ በስድስት ምድቦች ተደራጅተው።",
-    "voir_tout": "ሁሉንም ይመልከቱ"
+    "voir_tout": "ሁሉንም ይመልከቱ",
+    "nb_applications": "{n} መተግበሪያ | {n} መተግበሪያዎች",
+    "sommaire": "ስድስቱ ምድቦች"
   },
   "categorie": {
     "applications": "መተግበሪያዎች",
@@ -151,7 +154,12 @@
   },
   "projets": {
     "servi_par": "አስተዋጽኦ የሚያደርጉ መተግበሪያዎች",
-    "a_definir": "መጪ መተግበሪያ",
+    "problemes": "የሚፈቱ ችግሮች",
+    "objectifs": "ዓላማዎች",
+    "solutions": "መፍትሔዎችና የተግባር ዘዴዎች",
+    "initiatives": "የAfricans World ተነሳሽነቶች",
+    "rang": "ፕሮጀክት {numero} ከ{total}",
+    "globaux": "ሁለቱ ዓላማዎቻችን",
     "p1": "ነፃ ዝውውር እና AfCFTA",
     "p2": "የውህደት ምልከታ ማዕከል",
     "p3": "የAfCFTA ዲጂታል ገበያ",

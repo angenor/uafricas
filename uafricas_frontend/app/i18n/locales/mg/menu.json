@@ -1,6 +1,7 @@
 {
   "nav": {
     "agir": "Hihetsika",
+    "devenir_expert": "Hampahafantatra ny fahaizako",
     "jouer": "Hilalao",
     "reseauter": "Hifandray",
     "telecharger": "Hisintona ny aplikasiona",
@@ -143,7 +144,9 @@
     "titre": "Hihetsika",
     "slogan": "Afrika, Firenena iray ho an'ny fampandrosoana maharitra",
     "meta_description": "Ny aplikasiona iraika amby roapolo an'ny AfricanS, voazara ho sokajy enina.",
-    "voir_tout": "Jereo daholo"
+    "voir_tout": "Jereo daholo",
+    "nb_applications": "Fampiharana {n} | Fampiharana {n}",
+    "sommaire": "Ireo sokajy enina"
   },
   "categorie": {
     "applications": "Aplikasiona",
@@ -151,7 +154,12 @@
   },
   "projets": {
     "servi_par": "Aplikasiona mandray anjara",
-    "a_definir": "Aplikasiona ho avy",
+    "problemes": "Olana hovahana",
+    "objectifs": "Tanjona",
+    "solutions": "Vahaolana sy fomba fiasa",
+    "initiatives": "Hetsika ataon’ny Africans World",
+    "rang": "Tetikasa {numero} amin’ny {total}",
+    "globaux": "Ny tanjontsika roa",
     "p1": "Fivezivezena malalaka sy ZLECAF",
     "p2": "Ivon-toerana fanaraha-maso ny firaisana",
     "p3": "Tsena nomerika ZLECAF",

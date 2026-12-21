@@ -1,0 +1,648 @@
+{
+  "globaux": [
+    "Bring Africans, people of African descent and diasporas closer together, and enable them to contribute jointly to the continent’s development",
+    "Support economic integration and mobility between African countries, and share the history and strategic information that development needs"
+  ],
+  "projets": [
+    {
+      "titre": "Speeding up the free movement of people and goods in Africa, and making the AfCFTA a reality",
+      "problemes": [
+        {
+          "points": [
+            "African territories still trade very little with one another",
+            "Customs, tariff and non-tariff barriers persist",
+            "Visas, border checks, police extortion and other harassment hold back people who want to move",
+            "Commitments made at continental level are slow to take effect on the ground",
+            "Citizens and businesses have yet to make the opportunities of the AfCFTA their own"
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "points": [
+            "Make the free movement of people and the AfCFTA truly applicable in African territories, by removing obstacles to the passage of people and goods, so that citizens and businesses finally see concrete benefits",
+            "Help implement the AfCFTA in African territories, and help citizens take hold of it"
+          ]
+        }
+      ],
+      "solutions": [
+        {
+          "points": [
+            "Raise awareness of the opportunities opened up by the AfCFTA and free movement",
+            "Run information campaigns for citizens, traders, transporters and public officials, relayed through Africans World",
+            "Call on States to ratify and apply the free movement protocols and the African passport",
+            "Draft and circulate model texts that incorporate the AfCFTA and free movement, across African territories",
+            "Highlight the successes of countries that have lifted visa restrictions for Africans",
+            "Support States in training and raising awareness among customs, police and immigration officers",
+            "Open a support desk to help businesses and SMEs seize the opportunities of the AfCFTA and overcome obstacles",
+            "Create an African digital marketplace for the AfCFTA that connects sellers and buyers",
+            "Launch a mobility programme for young people, focused on entrepreneurship, technology, innovation and tourism careers",
+            "Publish a barometer of good practices and of the friction encountered in implementation",
+            "Set up a platform where citizens can report harassment, with guaranteed anonymity",
+            "Calculate, country by country, an index of free movement and AfCFTA implementation"
+          ]
+        }
+      ],
+      "initiatives": [
+        {
+          "nom": "Africansdevmobility",
+          "annee": 2026,
+          "texte": "Youth mobility: entrepreneurship, technology, innovation and tourism careers"
+        },
+        {
+          "nom": "AfroZmarket",
+          "annee": 2024,
+          "vers": "/marche-africain",
+          "texte": "Digital marketplace supporting the implementation of the AfCFTA"
+        },
+        {
+          "texte": "Barometer of good practices and friction in implementing the AfCFTA and free movement"
+        },
+        {
+          "texte": "Reporting of harassment on the Novagouv web application"
+        },
+        {
+          "texte": "Digital desk on AfCFTA opportunities and model texts"
+        }
+      ]
+    },
+    {
+      "titre": "An observatory of the AfCFTA, of mobility between African countries and of the return of diasporas and people of African descent",
+      "problemes": [
+        {
+          "points": [
+            "Data is lacking on the actual application of the AfCFTA and on the movement of Africans and goods across the continent",
+            "Nobody measures the return and settlement of diasporas and people of African descent",
+            "The concrete effects of the AfCFTA remain barely visible to citizens, businesses and territories",
+            "The return of diasporas and people of African descent is poorly understood: the obstacles they face in settling, investing or having their experience recognised are not tracked",
+            "All three subjects suffer from scattered data, with no shared tool to measure progress towards African unity",
+            "Without data, it is harder to take decisions that favour the AfCFTA and the free movement of goods and people"
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "points": [
+            "Create an observatory of African integration, focused on mobility and the movement of goods and people",
+            "Monitor and make visible the implementation of the AfCFTA, mobility across the continent and the return of diasporas and people of African descent"
+          ]
+        }
+      ],
+      "solutions": [
+        {
+          "titre": "Free movement of people",
+          "points": [
+            "Prepare a free movement index by country and by region: visas, delays, costs, length of stay, border crossings",
+            "Monitor the application of the free movement protocols",
+            "Set up a platform for citizens to report harassment",
+            "Survey public opinion on the value of an African passport, and advocate for it",
+            "Compare the isolation measures of certain countries with the effective application of free movement and the AfCFTA"
+          ]
+        },
+        {
+          "titre": "Return of diasporas and people of African descent",
+          "points": [
+            "List reception schemes: dedicated visas, easier residence, access to nationality, recognition of qualifications",
+            "Follow return journeys, temporary or permanent: settlement, studies, investment, skills transfer",
+            "Ask returnees about the obstacles they met and what they expect",
+            "List successful initiatives to inspire host territories"
+          ]
+        },
+        {
+          "titre": "AfCFTA",
+          "points": [
+            "Build a dashboard of intra-African trade, by country and by sector",
+            "Monitor ratification of the additional protocols on investment, competition, intellectual property and digital trade, and on women and youth in trade",
+            "List, country by country, the national texts adopted to facilitate implementation of the AfCFTA",
+            "Monitor non-tariff barriers using data from the AU–AfCFTA barometer",
+            "Collect accounts from businesses and SMEs of their experience of the AfCFTA"
+          ]
+        }
+      ],
+      "initiatives": [
+        {
+          "texte": "An African integration index highlighting the efforts of each State"
+        },
+        {
+          "texte": "A barometer of citizens’ perceptions: sense of belonging, trust between territories, knowledge of the AfCFTA"
+        },
+        {
+          "texte": "An annual report"
+        },
+        {
+          "texte": "Briefings and alerts for States and the African Union"
+        },
+        {
+          "texte": "An open data portal, accessible to citizens, the media and researchers"
+        }
+      ]
+    },
+    {
+      "titre": "A digital marketplace to facilitate AfCFTA trade",
+      "problemes": [
+        {
+          "points": [
+            "Information is lacking on economic and commercial opportunities beyond each State’s borders",
+            "Import and export procedures and regulations are poorly known",
+            "Little is known about suppliers and about what each territory produces best"
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "points": [
+            "Build an African digital marketplace infrastructure to support the implementation of the AfCFTA"
+          ]
+        }
+      ],
+      "solutions": [
+        {
+          "points": [
+            "List, country by country, the authorities in charge of trade and economic exchange",
+            "List each country’s flagship products and production specialities",
+            "List the suppliers of these flagship products, by country",
+            "List the transporters operating between African countries",
+            "Record demand and supply for these products and specialities",
+            "Bring together the regulations and standards that apply to imports and exports",
+            "Facilitate exchanges between those involved: authorities, traders, consumers, transporters, freight forwarders, port authorities and other intermediaries"
+          ]
+        }
+      ],
+      "initiatives": [
+        {
+          "nom": "AfCFTA flagship products",
+          "vers": "/marche-africain/filieres",
+          "texte": "List, by State, of products that can be imported within Africa"
+        },
+        {
+          "nom": "AfriZtransit",
+          "texte": "List of transporters operating across the continent"
+        },
+        {
+          "nom": "AfCFTA Import-Export Guide",
+          "texte": "Texts and standards"
+        },
+        {
+          "nom": "AfroZmarket",
+          "vers": "/marche-africain",
+          "texte": "Trade facilitation"
+        }
+      ]
+    },
+    {
+      "titre": "A framework to strengthen the contribution of diasporas and people of African descent to Africa’s development",
+      "problemes": [
+        {
+          "points": [
+            "The contribution of diasporas to the continent’s development is not structured enough",
+            "Return, temporary or permanent, runs into obstacles: recognition of qualifications, access to nationality, land and finance, red tape",
+            "The reception of people of African descent varies widely from one country to another, and existing schemes are poorly known",
+            "The skills and capital of the diaspora are little used for the benefit of territories",
+            "Money transfers are expensive and rarely go towards productive investment",
+            "The ties between the continent and people of African descent have loosened",
+            "Diasporas and people of African descent are rarely involved in processing natural resources locally",
+            "Nor are they much involved in developing and deploying technologies and innovations"
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "points": [
+            "Facilitate the return, settlement and contribution of diasporas and people of African descent to the continent’s development, and strengthen their ties with African territories",
+            "Develop and mobilise the expertise of diasporas and people of African descent, and encourage national frameworks that favour the local processing of natural resources"
+          ]
+        }
+      ],
+      "solutions": [
+        {
+          "points": [
+            "Propose model texts on the status, visas, residence and access to nationality of diasporas and people of African descent",
+            "Create a mechanism for recognising diplomas and qualifications",
+            "Open one-stop reception centres, physical and digital, for administrative, land and tax procedures",
+            "Offer temporary return options: expert assignments, volunteering, university chairs",
+            "Support settlement and reintegration through local contacts and networks",
+            "Maintain a directory of diaspora skills and link it to the needs of territories",
+            "Organise skills transfer programmes in agriculture, health, education, digital technology, engineering and more",
+            "Set up tools to support investment and reduce the risk of scams",
+            "Support returning entrepreneurs through the AfCFTA desk",
+            "Organise forums on the contribution of diasporas and people of African descent to the processing of natural resources, technology and innovation"
+          ]
+        }
+      ],
+      "initiatives": [
+        {
+          "nom": "Afroback",
+          "annee": 2026,
+          "texte": "Information desk and support for the return of diasporas and people of African descent, and opportunities to contribute to development, by State"
+        },
+        {
+          "nom": "Diapertise",
+          "annee": 2023,
+          "vers": "/experts",
+          "texte": "Talent and skills bank of diasporas and people of African descent"
+        },
+        {
+          "nom": "Pontafrodia",
+          "annee": 2026,
+          "texte": "International forum bringing together people of African descent and diasporas on the continent"
+        }
+      ]
+    },
+    {
+      "titre": "An African platform against disinformation and bad governance",
+      "problemes": [
+        {
+          "points": [
+            "Disinformation and the manipulation of information undermine trust in institutions, in governance and in the movement of goods and people between African countries",
+            "Rumours, hate speech and xenophobia stoke tensions between communities and between countries, and hold back African unity",
+            "False information circulates about the AfCFTA, free movement, migration and diasporas",
+            "Influence campaigns and foreign interference, often coordinated, go largely unnoticed",
+            "Fact-checking is scattered, underfunded and far from sufficient in African languages",
+            "We depend on outside platforms whose moderation is poorly suited to African languages and contexts",
+            "Media and information literacy remains limited",
+            "The fight against disinformation can be misused to restrict freedom of expression",
+            "Governance frameworks leave too much room for bad governance and corruption, which harms development"
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "points": [
+            "Detect, understand and counter disinformation in Africa through a shared infrastructure for monitoring, verification and open data, in order to protect the information space, strengthen citizens’ trust and support good governance, while respecting freedom of expression"
+          ]
+        }
+      ],
+      "solutions": [
+        {
+          "points": [
+            "Monitor information with analysis tools",
+            "Open a reporting line for citizens",
+            "Publish public reference data that is accessible and up to date",
+            "Host data and analysis tools in Africa, under African sovereignty",
+            "Conduct research into how disinformation works on the continent"
+          ]
+        }
+      ],
+      "initiatives": []
+    },
+    {
+      "titre": "Digitally preserving the memories of precolonial Africa and the keepsakes held by families, before they disappear",
+      "problemes": [
+        {
+          "points": [
+            "Families keep mementoes (photos, letters, notebooks, objects, stories, genealogies…) that nobody has ever catalogued, and that institutions therefore do not see",
+            "These collections disappear with deaths, house moves, inheritances and disasters, without being passed on to young people",
+            "Precolonial and colonial oral memory rests on fewer and fewer elders",
+            "Fragile documents deteriorate through damp, insects, heat or neglect",
+            "Families distrust institutions: they fear losing their objects, seeing them exploited or triggering inheritance disputes",
+            "Digitisation facilities are concentrated in a few capitals, while families live everywhere",
+            "The digital divide weighs heavily: limited connections, cost of data, unequal skills",
+            "Transcription and translation tools handle African languages poorly",
+            "The dominant tools and platforms are hosted outside the continent, at the risk of losing control over these memories",
+            "There is no simple method for describing a memento (date, place, people, context): without a description, an image stays silent"
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "points": [
+            "Give families and communities the digital means to safeguard for themselves the endangered memories of precolonial and colonial history, as well as their own mementoes, while keeping ownership of their originals, so that they can be added to sovereign digital archives and passed on to future generations"
+          ]
+        }
+      ],
+      "solutions": [
+        {
+          "points": [
+            "Offer a free mobile app for collecting memories, usable offline and on low-powered phones, with guides in African languages",
+            "Store data locally and securely, then send it automatically as soon as the connection returns",
+            "Set up family digitisation points in libraries, schools, cultural centres, town halls and places of worship",
+            "Organise “Family Memory” days: residents bring their documents, which are digitised on the spot and returned immediately",
+            "Leave the family as owner of the original; the project keeps only a copy",
+            "Obtain informed consent in the local language, with a choice of access levels: private, family, community, public",
+            "Take account of the people depicted and of possible conflicts: agreement of rights holders, mediation mechanism",
+            "Provide protocols for sensitive, secret or painful memories (violence, family breakdowns)",
+            "Give the family a copy and acknowledge its contribution",
+            "Protect these collections against commercial use and trafficking in objects"
+          ]
+        }
+      ],
+      "initiatives": []
+    },
+    {
+      "titre": "A programme to promote the data and positive practices of precolonial and modern Africa",
+      "problemes": [
+        {
+          "points": [
+            "The history of precolonial Africa is largely absent from school curricula and the media, or reduced to clichés",
+            "Precolonial knowledge, techniques and achievements (metallurgy, agriculture, architecture, medicine, astronomy, writing, institutions, trade…) are scattered across specialist publications, often outside the continent and in foreign languages",
+            "Scientific data on good practices from the precolonial era receives little attention",
+            "The general public, teachers and decision-makers know little about research findings",
+            "Data is scattered, with no descriptive standard or shared catalogue, making it hard to find and compare",
+            "Communities and practitioners hold knowledge that is not documented, or is documented without them",
+            "Selective glorification or myth-making would weaken the project’s scientific credibility",
+            "This African knowledge is rarely connected to today’s issues: education, health, agriculture, construction, governance",
+            "Africans know and share little of the pride of a common heritage, which holds back their unity"
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "points": [
+            "Gather, validate and promote data on the achievements, knowledge and practices of precolonial and modern Africa, put it at the service of education, innovation and good governance, and make this common heritage better known to Africans and people of African descent"
+          ]
+        }
+      ],
+      "solutions": [
+        {
+          "points": [
+            "Draw up a continental inventory of sources: archaeological, historical and linguistic research, oral traditions, objects, sites",
+            "Adopt a shared relevance grid: reliability of sources, educational use, value for innovation or governance, value for collective memory, community demand",
+            "Create an open bank of African knowledge for education and good governance",
+            "Make good practices and indigenous knowledge accessible, so that education and governance in Africa can draw on them",
+            "Digitally repatriate studies published outside the continent, and translate them into African languages",
+            "Document knowledge with those who hold it: practitioners, craftspeople, healers, elders",
+            "Open laboratories to reconstruct precolonial know-how: metallurgy, textiles, construction, agriculture, medicine, calendars",
+            "Assess its usefulness today, with universities and technical schools",
+            "Transfer this know-how to innovation and crafts",
+            "Apply it to current needs: sustainable housing, seeds, medicinal plants, water management"
+          ]
+        }
+      ],
+      "initiatives": []
+    },
+    {
+      "titre": "An African hub for tourism",
+      "problemes": [
+        {
+          "points": [
+            "The tourism offer is scattered and hard to read: each State promotes it on its own rather than at continental level",
+            "Visas, border checks, police extortion and other harassment discourage travellers",
+            "Continental commitments on free movement are not applied on the ground",
+            "Air and road links between African countries are insufficient and expensive",
+            "Service quality, safety and training vary greatly from one territory to another",
+            "Communities, SMEs and craftspeople benefit little from the local spin-offs",
+            "Data is lacking to steer the offer and measure flows",
+            "Africans travel little between African countries, and the continent is mainly promoted to visitors from elsewhere",
+            "Africans themselves know little about their continent’s heritage and destinations",
+            "Africa’s image is reduced to a few products (safari, beaches) and blurred by stereotypes",
+            "Multi-country tours are complicated: one visa, one booking and one form of transport per country",
+            "A large share of the income goes to operators from outside the continent",
+            "Historical and memorial tourism is poorly structured, with uneven reception",
+            "Procedures (visas, residence, access to nationality, research into family origins) are complicated and hard to find",
+            "There is a risk of trivialising or commercialising painful places of memory"
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "points": [
+            "Make Africa an attractive and easily understood destination, by developing tourism among Africans as well as from outside the continent, so that territories, citizens and businesses gain concrete benefits",
+            "Promote historical tourism among Africans and people of African descent, in particular through memory routes",
+            "Make travel by people of African descent a way to reconnect with the continent and contribute to its development"
+          ]
+        }
+      ],
+      "solutions": [
+        {
+          "points": [
+            "Promote destinations in a coordinated way, drawing on the African unity channel",
+            "Create cross-border tours and packages that combine several countries",
+            "Bring information on visa formalities together in one place",
+            "Launch pilot “frictionless” corridors with volunteer States: one-stop shops, simplified visa and border procedures",
+            "Call on States to ratify and apply the free movement protocols and the African passport",
+            "Advocate for more numerous and cheaper air and road links",
+            "Propose a charter of commitment against extortion and harassment, with a citizen reporting platform that guarantees anonymity",
+            "Create a quality and safety label for accommodation, guides and transporters",
+            "Develop sustainable, community-based tourism, with fair sharing of the benefits and protection of heritage",
+            "Open a desk to support tourism businesses and SMEs with AfCFTA opportunities and the removal of obstacles",
+            "Use the African digital marketplace of the AfCFTA to connect local providers and travellers",
+            "Propose model texts that incorporate tourism and free movement, across African territories",
+            "Launch an African tourism pass (countries are invited to join), with preferential rates for African residents",
+            "Run “Discover your continent” campaigns, particularly in schools, universities and businesses",
+            "Offer packages suited to the incomes and calendars of families, students and community groups",
+            "Turn cultural, sporting and religious events into opportunities to travel between countries"
+          ]
+        },
+        {
+          "titre": "Tourism from outside Africa",
+          "points": [
+            "Create a single tourist visa, or a common electronic procedure, valid in several African countries",
+            "Offer multi-destination packages, built with African operators so that value stays on the continent",
+            "Promote Africa in the main source markets, with a diversified image: heritage, culture, nature, gastronomy, business, events",
+            "Develop African online booking platforms, linked to the digital marketplace",
+            "Provide reliable information on safety, health and entry requirements",
+            "Improve the welcome at airports and borders: multilingual signage, information services, dedicated desks"
+          ]
+        },
+        {
+          "titre": "Tourism by people of African descent",
+          "points": [
+            "Create memory routes: historical and memorial trails, with labelled sites and trained guides",
+            "Offer back-to-the-roots journeys, linked to sovereign digital archives and genealogical research",
+            "Open reception and information desks on visas, residence and access to nationality",
+            "Organise long stays: internships, university exchanges, volunteering, twinning between communities of African descent and African territories",
+            "Adopt an ethical charter for memorial sites: respect for victims, quality interpretation, no commercial staging",
+            "Organise annual reunion and commemoration events, with the alliance between the continent and people of African descent",
+            "Open pathways to investment and to contributing to development, in connection with the continental framework for diaspora contributions"
+          ]
+        }
+      ],
+      "initiatives": []
+    },
+    {
+      "titre": "A programme to recover African values and good practices, and to nurture mindsets that favour sustainable development",
+      "problemes": [
+        {
+          "titre": "Good practices",
+          "points": [
+            "Proven practices (community management of resources, mutual aid, farmers’ seeds, medicine, construction suited to the climate) are poorly documented and disappearing",
+            "Practitioners and elders hold knowledge that is not passed on to young people",
+            "A territory’s current good practices remain unknown to others, for lack of sharing across the continent",
+            "These practices are not assessed, which makes them hard to reproduce or adapt to current issues",
+            "Practitioners, researchers, innovators and decision-makers rarely talk to one another"
+          ]
+        },
+        {
+          "titre": "Mindsets",
+          "points": [
+            "The values of solidarity, the common good, respect for nature and responsibility between generations have weakened, or are little used in public and economic action",
+            "Certain behaviours hold back sustainable development: corruption, extortion, waste, contempt for local knowledge, self-deprecation",
+            "Imported development models are sometimes poorly suited to African contexts",
+            "There is no shared framework for defining relevant values and turning them into practice"
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "points": [
+            "Identify, assess and bring back into use African values and good practices, old and new, that serve sustainable development",
+            "Bring about, in a participatory way, mindsets based on African values relevant to sustainable development, and turn them into behaviours, practices and policies"
+          ]
+        }
+      ],
+      "solutions": [
+        {
+          "titre": "Identifying and reconstructing values and good practices",
+          "points": [
+            "Draw up a continental inventory of good practices by field: agriculture, water, health, housing, energy, resource management, mediation, solidarity, etc.",
+            "Adopt a shared relevance grid: proven effectiveness, sustainability, cost, suitability to the context, acceptance by communities",
+            "Open laboratories to reconstruct know-how: document, reproduce and test with practitioners and universities",
+            "Draw up a strategy to preserve organic farming",
+            "Assess results scientifically, clearly distinguishing what is proven from what remains to be verified",
+            "Encourage peer learning: practitioners and elders training young people, trade schools, apprenticeship with masters",
+            "Share good practices between territories through exchanges, twinning and visits",
+            "Feed the open bank of African knowledge with practical guides in African languages",
+            "Adapt and test these practices in pilot territories, with local authorities and SMEs"
+          ]
+        },
+        {
+          "titre": "Innovation",
+          "points": [
+            "Create home-grown, participatory incubators and innovation laboratories",
+            "Recognise and honour those who hold knowledge"
+          ]
+        },
+        {
+          "titre": "Building the framework of African values together",
+          "points": [
+            "Organise citizen consultations in every territory: young people, women, elders, traditional and religious leaders, diasporas, entrepreneurs",
+            "Draft a framework of African values for sustainable development",
+            "Test these values against today’s development challenges",
+            "Turn the framework into concrete commitments: integrity, restraint, hospitality, responsibility between generations, etc."
+          ]
+        },
+        {
+          "titre": "Education and ownership",
+          "points": [
+            "Include values and good practices in school curricula, vocational training and higher education",
+            "Encourage dialogue between generations and between territories",
+            "Support stories, films, music, theatre and social media content by African creators, relayed by the African unity channel",
+            "Count on the example set by leaders, elected officials, business heads and public figures",
+            "Celebrate local successes with an annual good practices award",
+            "Obtain communities’ consent before documenting and sharing their practices",
+            "Protect sacred or sensitive knowledge, with access levels set by communities",
+            "Guard against biopiracy and commercial appropriation without consent"
+          ]
+        }
+      ],
+      "initiatives": [
+        {
+          "nom": "Atlas of African good practices",
+          "texte": "Inventory by field: agriculture, water, health, housing, energy, resource management, mediation, solidarity, etc."
+        },
+        {
+          "nom": "Ancestral know-how lab",
+          "texte": "Document, reproduce and test know-how with practitioners and universities"
+        }
+      ]
+    },
+    {
+      "titre": "A framework to preserve and promote Africa’s local languages",
+      "problemes": [
+        {
+          "titre": "Transmission and vitality of languages",
+          "points": [
+            "Many local languages are declining: some are threatened with extinction and their older speakers are fewer and fewer",
+            "Transmission between generations is breaking down, especially in cities and in migrant or diaspora families",
+            "Local languages are seen as of little use for success at school, in society and at work",
+            "Languages with an oral tradition have no standardised writing system, dictionaries or grammars"
+          ]
+        },
+        {
+          "titre": "Education and public services",
+          "points": [
+            "Teaching is mostly given in languages inherited from colonisation, which makes learning harder for children",
+            "Textbooks, teaching materials and teachers trained in local languages are lacking",
+            "Administration, justice, health and other public services are hard to access for speakers of local languages"
+          ]
+        },
+        {
+          "titre": "Digital technology and the economy",
+          "points": [
+            "African languages have little presence on the internet and in digital tools",
+            "We depend on outside platforms that handle these languages poorly",
+            "Economic openings are rare: translation, interpreting, publishing, digital content"
+          ]
+        },
+        {
+          "titre": "Coordination and policies",
+          "points": [
+            "National language policies are uneven, often poorly applied and not coordinated across the continent",
+            "Research is scattered: data, corpora and standards are not shared between countries",
+            "Cross-border languages are cut in two by borders, without cooperation between the States concerned",
+            "Languages risk being set against one another, or used for political or identity-based ends"
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "points": [
+            "Preserve Africa’s local languages, especially the most endangered, and pass them on to younger generations",
+            "Encourage their use in education, administration, the media, digital technology and the economy",
+            "Make linguistic diversity a lever to unite Africans, ease communication between territories and enable citizens to take ownership of the continent’s projects"
+          ]
+        }
+      ],
+      "solutions": [
+        {
+          "titre": "Policy framework and commitments by States",
+          "points": [
+            "Help States design, adopt and apply national language policies",
+            "Propose model texts on the status of local languages in education, administration, justice and the media",
+            "Encourage cooperation between States on cross-border languages"
+          ]
+        },
+        {
+          "titre": "Assessment and monitoring",
+          "points": [
+            "Draw up a continental inventory of languages: number of speakers, vitality, status, level of documentation",
+            "Publish an annual alert list of endangered languages, with an emergency plan for the most threatened",
+            "Track indicators of vitality and use by language and by country, consolidated by the observatory"
+          ]
+        },
+        {
+          "titre": "Documentation and preservation",
+          "points": [
+            "Develop a continental language from the most popular languages: Swahili, Bambara, Arabic, Fulfulde, Malagasy, Zulu, Amharic, Hausa, Yoruba, Igbo, Lingala, Wolof, Creole",
+            "Record older speakers together with their communities: stories, songs, proverbs, specialised vocabulary",
+            "Develop dictionaries, grammars and standardised writing systems with speakers and universities",
+            "Set up transmission programmes: “language nests” for early childhood, parent-child workshops, a role for elders",
+            "Offer the “Ask your elders” pathway, with a language dimension: pupils record and transcribe",
+            "Create networks of speakers in cities and diasporas, with online courses and practice groups",
+            "Organise a festival of vernacular languages",
+            "Organise a festival of interethnic alliances",
+            "Make interethnic alliances visible on the Afrolang platform"
+          ]
+        },
+        {
+          "titre": "Education and training",
+          "points": [
+            "Teach bilingually or multilingually, with the local language as the language of learning in the early years",
+            "Produce textbooks and teaching resources in local languages, with ministries of education",
+            "Train teachers, translators, interpreters and linguists",
+            "Create chairs and research centres on African languages, networked between universities"
+          ]
+        },
+        {
+          "titre": "Public services, media and culture",
+          "points": [
+            "Use artificial intelligence to make essential texts available in national languages: constitutions, codes, forms, health information, etc.",
+            "Produce radio and television programmes, podcasts and videos in local languages, relayed by the African unity channel",
+            "Support publishing, cinema, music, theatre and literature in African languages",
+            "Award an annual prize for creative work in African languages"
+          ]
+        }
+      ],
+      "initiatives": [
+        {
+          "nom": "Crézoubamfuhili",
+          "texte": "Support the development of a continental language built from the most widely spoken languages: Swahili, Bambara, Arabic, Fulfulde, Malagasy, Zulu, Amharic, Hausa, Yoruba, Igbo, Lingala, Wolof, Creole"
+        },
+        {
+          "nom": "Festival of interethnic alliances and vernacular languages",
+          "texte": "Celebration of interethnic alliances, made visible on Afrolang, the platform for derived languages"
+        }
+      ]
+    }
+  ]
+}

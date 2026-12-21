@@ -23,6 +23,9 @@
       <button type="button" :class="classeIcone(actif === 'agir' || !!situation.categorie)" :aria-label="t('menu.nav.agir')" @click="rouvrirSurAgir">
         <AfricansIconeMenu nom="hand-finger" class="size-5" />
       </button>
+      <NuxtLink to="/devenir-expert" :class="classeIcone(actif === 'devenir-expert')" :aria-label="t('menu.nav.devenir_expert')">
+        <AfricansIconeMenu nom="user-plus" class="size-5" />
+      </NuxtLink>
       <NuxtLink v-for="e in ENTREES" :key="e.id" :to="e.vers" :class="classeIcone(actif === e.id)" :aria-label="t(e.cle)">
         <AfricansIconeMenu :nom="e.icone" class="size-5" />
       </NuxtLink>
@@ -141,6 +144,21 @@
           </div>
         </li>
 
+        <!-- Appel à rejoindre Diapertise, posé sous le bloc « Agir ». Bouton
+             secondaire : le menu ne porte pas l'action principale de la page. -->
+        <li class="px-2 py-2">
+          <NuxtLink
+            to="/devenir-expert"
+            class="flex w-full items-center justify-center gap-2 rounded border px-3 py-2 text-[14px]/[1.4] font-semibold transition-colors duration-150 ease-out"
+            :class="actif === 'devenir-expert'
+              ? 'border-af-chocolat bg-af-chocolat/15 text-af-chocolat'
+              : 'border-af-encre text-af-encre hover:bg-af-chocolat/[0.07]'"
+          >
+            <AfricansIconeMenu nom="user-plus" class="size-[18px] text-af-chocolat" />
+            <span class="min-w-0">{{ t('menu.nav.devenir_expert') }}</span>
+          </NuxtLink>
+        </li>
+
         <li v-for="e in ENTREES" :key="e.id">
           <NuxtLink :to="e.vers" class="ps-9 pe-4" :class="classeLigne(actif === e.id)">
             <AfricansIconeMenu :nom="e.icone" :class="classeGlyphe(actif === e.id)" />
@@ -188,6 +206,7 @@ const ENTREES: Array<{ id: string, cle: string, icone: NomIconeMenu, vers: strin
 const actif = computed(() => {
   if (route.path === '/') return 'fil'
   if (route.path === '/agir') return 'agir'
+  if (route.path === '/devenir-expert' || route.path.startsWith('/devenir-expert/')) return 'devenir-expert'
   return ENTREES.find(e => route.path === e.vers || route.path.startsWith(`${e.vers}/`))?.id ?? null
 })
 

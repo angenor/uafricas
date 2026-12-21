@@ -1,6 +1,7 @@
 {
   "nav": {
     "agir": "Ɗauki mataki",
+    "devenir_expert": "Bayyana ƙwarewata",
     "jouer": "Yi wasa",
     "reseauter": "Yi hulɗa",
     "telecharger": "Sauke manhajar",
@@ -143,7 +144,9 @@
     "titre": "Ɗauki mataki",
     "slogan": "Afirka, Al'umma ɗaya don ci gaba mai ɗorewa",
     "meta_description": "Manhajoji ashirin da ɗaya na AfricanS, an jera su cikin rukunoni shida.",
-    "voir_tout": "Duba duka"
+    "voir_tout": "Duba duka",
+    "nb_applications": "Manhaja {n} | Manhajoji {n}",
+    "sommaire": "Rukunoni shida"
   },
   "categorie": {
     "applications": "Manhajoji",
@@ -151,7 +154,12 @@
   },
   "projets": {
     "servi_par": "Manhajojin da ke ba da gudummawa",
-    "a_definir": "Manhaja mai zuwa",
+    "problemes": "Matsalolin da za a warware",
+    "objectifs": "Manufofi",
+    "solutions": "Mafita da hanyoyin aiki",
+    "initiatives": "Shirye-shiryen Africans World",
+    "rang": "Aiki na {numero} cikin {total}",
+    "globaux": "Manufofinmu biyu",
     "p1": "'Yancin zirga-zirga da ZLECAF",
     "p2": "Cibiyar sa ido kan haɗin kai",
     "p3": "Kasuwar intanet ta ZLECAF",

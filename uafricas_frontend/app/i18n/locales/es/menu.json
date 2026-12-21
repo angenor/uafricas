@@ -1,6 +1,7 @@
 {
   "nav": {
     "agir": "Actuar",
+    "devenir_expert": "Dar a conocer mi experiencia",
     "jouer": "Jugar",
     "reseauter": "Conectar",
     "telecharger": "Descargar la aplicación",
@@ -143,7 +144,9 @@
     "titre": "Actuar",
     "slogan": "África, una Nación para el desarrollo sostenible",
     "meta_description": "Las veintiuna aplicaciones de AfricanS, ordenadas en seis categorías.",
-    "voir_tout": "Ver todo"
+    "voir_tout": "Ver todo",
+    "nb_applications": "{n} aplicación | {n} aplicaciones",
+    "sommaire": "Las seis categorías"
   },
   "categorie": {
     "applications": "Aplicaciones",
@@ -151,7 +154,12 @@
   },
   "projets": {
     "servi_par": "Aplicaciones que contribuyen",
-    "a_definir": "Aplicación próximamente",
+    "problemes": "Problemas por resolver",
+    "objectifs": "Objetivos",
+    "solutions": "Soluciones y medios de acción",
+    "initiatives": "Iniciativas de Africans World",
+    "rang": "Proyecto {numero} de {total}",
+    "globaux": "Nuestros dos objetivos",
     "p1": "Libre circulación y ZLECAF",
     "p2": "Observatorio de la integración",
     "p3": "Mercado digital ZLECAF",

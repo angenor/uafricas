@@ -1,6 +1,7 @@
 {
   "nav": {
     "agir": "Mee ihe",
+    "devenir_expert": "Mee ka a mara ọkachamara m",
     "jouer": "Gwuo egwu",
     "reseauter": "Jikọọ",
     "telecharger": "Budata ngwa ahụ",
@@ -143,7 +144,9 @@
     "titre": "Mee ihe",
     "slogan": "Afrịka, otu Mba maka mmepe na-adigide",
     "meta_description": "Ngwa iri abụọ na otu nke AfricanS, ahaziri n'ụdị isii.",
-    "voir_tout": "Hụ ha niile"
+    "voir_tout": "Hụ ha niile",
+    "nb_applications": "Ngwa {n} | Ngwa {n}",
+    "sommaire": "Ngalaba isii"
   },
   "categorie": {
     "applications": "Ngwa",
@@ -151,7 +154,12 @@
   },
   "projets": {
     "servi_par": "Ngwa ndị na-enye aka",
-    "a_definir": "Ngwa na-abịa",
+    "problemes": "Nsogbu ndị a ga-edozi",
+    "objectifs": "Ebumnuche",
+    "solutions": "Ngwọta na ụzọ ime ihe",
+    "initiatives": "Atụmatụ Africans World",
+    "rang": "Ọrụ {numero} n’ime {total}",
+    "globaux": "Ebumnuche anyị abụọ",
     "p1": "Nnwere onwe ịgagharị na ZLECAF",
     "p2": "Ebe nleba anya njikọ",
     "p3": "Ahịa dijitalụ ZLECAF",

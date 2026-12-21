@@ -1,6 +1,7 @@
 {
   "nav": {
     "agir": "بادر",
+    "devenir_expert": "التعريف بخبرتي",
     "jouer": "العب",
     "reseauter": "تواصل",
     "telecharger": "قم بتنزيل التطبيق",
@@ -143,7 +144,9 @@
     "titre": "بادر",
     "slogan": "أفريقيا، أمة واحدة من أجل التنمية المستدامة",
     "meta_description": "تطبيقات AfricanS الواحد والعشرون، مرتبة في ست فئات.",
-    "voir_tout": "عرض الكل"
+    "voir_tout": "عرض الكل",
+    "nb_applications": "{n} تطبيق | {n} تطبيقات",
+    "sommaire": "الفئات الست"
   },
   "categorie": {
     "applications": "التطبيقات",
@@ -151,7 +154,12 @@
   },
   "projets": {
     "servi_par": "التطبيقات المساهمة",
-    "a_definir": "تطبيق قادم",
+    "problemes": "المشكلات المطلوب حلها",
+    "objectifs": "الأهداف",
+    "solutions": "الحلول ووسائل العمل",
+    "initiatives": "مبادرات Africans World",
+    "rang": "المشروع {numero} من {total}",
+    "globaux": "هدفانا",
     "p1": "حرية التنقل ومنطقة ZLECAF",
     "p2": "مرصد التكامل",
     "p3": "سوق ZLECAF الرقمية",

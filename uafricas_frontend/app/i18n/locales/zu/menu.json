@@ -1,6 +1,7 @@
 {
   "nav": {
     "agir": "Yenza okuthile",
+    "devenir_expert": "Yazisa ubuchwepheshe bami",
     "jouer": "Dlala",
     "reseauter": "Xhumana",
     "telecharger": "Landa uhlelo lokusebenza",
@@ -143,7 +144,9 @@
     "titre": "Yenza okuthile",
     "slogan": "I-Afrika, iSizwe esisodwa sentuthuko esimeme",
     "meta_description": "Izinhlelo zokusebenza ezingama-21 ze-AfricanS, ngezigaba eziyisithupha.",
-    "voir_tout": "Bona konke"
+    "voir_tout": "Bona konke",
+    "nb_applications": "uhlelo lokusebenza olu-{n} | izinhlelo zokusebenza ezi-{n}",
+    "sommaire": "Izigaba eziyisithupha"
   },
   "categorie": {
     "applications": "Izinhlelo zokusebenza",
@@ -151,7 +154,12 @@
   },
   "projets": {
     "servi_par": "Izinhlelo zokusebenza ezinegalelo",
-    "a_definir": "Uhlelo lokusebenza oluzayo",
+    "problemes": "Izinkinga okufanele zixazululwe",
+    "objectifs": "Izinhloso",
+    "solutions": "Izixazululo nezindlela zokusebenza",
+    "initiatives": "Imizamo ye-Africans World",
+    "rang": "Iphrojekthi {numero} kwezingu-{total}",
+    "globaux": "Izinhloso zethu ezimbili",
     "p1": "Ukuhamba ngokukhululeka ne-ZLECAF",
     "p2": "Isikhungo sokuqapha ukuhlanganiswa",
     "p3": "Imakethe yedijithali ye-ZLECAF",

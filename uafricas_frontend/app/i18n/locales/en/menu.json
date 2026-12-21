@@ -1,6 +1,7 @@
 {
   "nav": {
     "agir": "Take action",
+    "devenir_expert": "Showcase my expertise",
     "jouer": "Play",
     "reseauter": "Connect",
     "telecharger": "Download the app",
@@ -143,7 +144,9 @@
     "titre": "Take action",
     "slogan": "Africa, one Nation for sustainable development",
     "meta_description": "The twenty-one AfricanS apps, arranged in six categories.",
-    "voir_tout": "See all"
+    "voir_tout": "See all",
+    "nb_applications": "{n} app | {n} apps",
+    "sommaire": "The six categories"
   },
   "categorie": {
     "applications": "Apps",
@@ -151,7 +154,12 @@
   },
   "projets": {
     "servi_par": "Contributing apps",
-    "a_definir": "App coming soon",
+    "problemes": "Problems to solve",
+    "objectifs": "Objectives",
+    "solutions": "Solutions and means of action",
+    "initiatives": "Africans World initiatives",
+    "rang": "Project {numero} of {total}",
+    "globaux": "Our two objectives",
     "p1": "Free movement and the AfCFTA",
     "p2": "Integration observatory",
     "p3": "AfCFTA digital marketplace",

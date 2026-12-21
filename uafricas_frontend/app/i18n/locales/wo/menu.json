@@ -1,6 +1,7 @@
 {
   "nav": {
     "agir": "Jëfal",
+    "devenir_expert": "Xamal sama xam-xam",
     "jouer": "Fowal",
     "reseauter": "Jokkool",
     "telecharger": "Yebbil aplikaasiyoŋ bi",
@@ -143,7 +144,9 @@
     "titre": "Jëfal",
     "slogan": "Afrig, benn Nasiyoŋ ngir yokkute bu yàgg",
     "meta_description": "Ñaar-fukki aplikaasiyoŋ ak benn yu AfricanS, ñu séddale leen ci juróom-benni xeet.",
-    "voir_tout": "Gis lépp"
+    "voir_tout": "Gis lépp",
+    "nb_applications": "{n} jumtukaay | {n} jumtukaay",
+    "sommaire": "Juroom-benn wàll yi"
   },
   "categorie": {
     "applications": "Aplikaasiyoŋ",
@@ -151,7 +154,12 @@
   },
   "projets": {
     "servi_par": "Aplikaasiyoŋ yi ciy jàppale",
-    "a_definir": "Aplikaasiyoŋ buy ñëw",
+    "problemes": "Jafe-jafe yi ñu wara saafara",
+    "objectifs": "Jubluwaay yi",
+    "solutions": "Saafara yi ak pexe yi",
+    "initiatives": "Yëngu-yëngu Africans World",
+    "rang": "Sémb {numero} ci {total}",
+    "globaux": "Sunuy ñaari jubluwaay",
     "p1": "Dem ak dikk bu ubbeeku ak ZLECAF",
     "p2": "Bërëbu topp bennoo bi",
     "p3": "Marse nimerik ZLECAF",

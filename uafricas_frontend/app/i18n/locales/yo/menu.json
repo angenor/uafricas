@@ -1,6 +1,7 @@
 {
   "nav": {
     "agir": "Gbé ìgbésẹ̀",
+    "devenir_expert": "Ẹ jẹ́ kí wọ́n mọ ìmọ̀ mi",
     "jouer": "Ṣeré",
     "reseauter": "Ìbáṣepọ̀",
     "telecharger": "Gba áàpù náà sílẹ̀",
@@ -143,7 +144,9 @@
     "titre": "Gbé ìgbésẹ̀",
     "slogan": "Áfíríkà, Orílẹ̀-èdè kan fún ìdàgbàsókè alágbero",
     "meta_description": "Àwọn áàpù mọ́kànlélógún ti AfricanS, tí a tò sí ẹ̀ka mẹ́fà.",
-    "voir_tout": "Wo gbogbo rẹ̀"
+    "voir_tout": "Wo gbogbo rẹ̀",
+    "nb_applications": "Ohun èlò {n} | Àwọn ohun èlò {n}",
+    "sommaire": "Àwọn ẹ̀ka mẹ́fà"
   },
   "categorie": {
     "applications": "Àwọn áàpù",
@@ -151,7 +154,12 @@
   },
   "projets": {
     "servi_par": "Àwọn áàpù tó ń kópa níbẹ̀",
-    "a_definir": "Áàpù tó ń bọ̀",
+    "problemes": "Àwọn ìṣòro tó yẹ ká yanjú",
+    "objectifs": "Àwọn àfojúsùn",
+    "solutions": "Àwọn ojútùú àti ọ̀nà ìṣe",
+    "initiatives": "Àwọn ìdáwọ́lé Africans World",
+    "rang": "Iṣẹ́ àkànṣe {numero} nínú {total}",
+    "globaux": "Àfojúsùn wa méjèèjì",
     "p1": "Ìrìnkiri òmìnira àti ZLECAF",
     "p2": "Ibùdó àkíyèsí ìṣọ̀kan",
     "p3": "Ọjà dìjítà ZLECAF",

@@ -1,6 +1,7 @@
 {
   "nav": {
     "agir": "Agir",
+    "devenir_expert": "Faire connaître mon expertise",
     "jouer": "Jouer",
     "reseauter": "Réseauter",
     "telecharger": "Télécharger l’application",
@@ -143,7 +144,9 @@
     "titre": "Agir",
     "slogan": "Afrique, une Nation pour le développement durable",
     "meta_description": "Les vingt et une applications d’AfricanS, rangées en six catégories.",
-    "voir_tout": "Voir tout"
+    "voir_tout": "Voir tout",
+    "nb_applications": "{n} application | {n} applications",
+    "sommaire": "Les six catégories"
   },
   "categorie": {
     "applications": "Applications",
@@ -151,7 +154,12 @@
   },
   "projets": {
     "servi_par": "Applications qui y contribuent",
-    "a_definir": "Application à venir",
+    "problemes": "Problèmes à résoudre",
+    "objectifs": "Objectifs",
+    "solutions": "Solutions et moyens d’action",
+    "initiatives": "Initiatives d’Africans World",
+    "rang": "Projet {numero} sur {total}",
+    "globaux": "Nos deux objectifs",
     "p1": "Libre circulation et ZLECAf",
     "p2": "Observatoire de l’intégration",
     "p3": "Marché numérique ZLECAf",

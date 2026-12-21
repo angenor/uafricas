@@ -1,6 +1,7 @@
 {
   "nav": {
     "agir": "Kosala",
+    "devenir_expert": "Koyebisa mayele na ngai",
     "jouer": "Kosakana",
     "reseauter": "Kosangana",
     "telecharger": "Kokitisa application",
@@ -143,7 +144,9 @@
     "titre": "Kosala",
     "slogan": "Afrika, Ekolo moko mpo na bokoli ya seko",
     "meta_description": "Ba-application ntuku mibale na moko ya AfricanS, na biteni motoba.",
-    "voir_tout": "Tala nyonso"
+    "voir_tout": "Tala nyonso",
+    "nb_applications": "Application {n} | Ba application {n}",
+    "sommaire": "Bituluku motoba"
   },
   "categorie": {
     "applications": "Ba-application",
@@ -151,7 +154,12 @@
   },
   "projets": {
     "servi_par": "Ba-application oyo ezali kosunga",
-    "a_definir": "Application oyo ekoya",
+    "problemes": "Mikakatano ya kosilisa",
+    "objectifs": "Mikano",
+    "solutions": "Biyano mpe ndenge ya kosala",
+    "initiatives": "Misala ya Africans World",
+    "rang": "Mosala {numero} na {total}",
+    "globaux": "Mikano na biso mibale",
     "p1": "Botamboli ya bonsomi mpe ZLECAF",
     "p2": "Esika ya kolandela bosangani",
     "p3": "Zando ya internet ZLECAF",
