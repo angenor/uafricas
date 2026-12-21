@@ -101,7 +101,7 @@ export default {
     annoncer(m) { this.message = m; clearTimeout(this.h); this.h = setTimeout(() => { this.message = ''; }, 4500); },
     creer(code) { this.rendre = document.activeElement; this.creation = { code }; this.$nextTick(() => document.querySelector('.fenetre h2')?.focus()); },
     fermer() { this.creation = null; this.rendre?.focus?.(); },
-    creee(s) { this.creation = null; if (s.dans <= 0) this.entrer(s); else location.hash = '#/langue/' + s.code; this.annoncer(s.prive ? `Salle ouverte. Code à donner : ${s.codeSecret}` : 'Salle ouverte et visible dans la liste.'); },
+    creee(s) { this.creation = null; if (s.adresse) { this.$emit('naviguer', s.adresse); return; } if (s.dans <= 0) this.entrer(s); else location.hash = '#/langue/' + s.code; this.annoncer(s.prive ? `Salle ouverte. Code à donner : ${s.codeSecret}` : 'Salle ouverte et visible dans la liste.'); },
   },
 };
 </script>

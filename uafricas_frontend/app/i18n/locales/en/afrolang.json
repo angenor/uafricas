@@ -286,6 +286,50 @@
   "redirection": {
     "ouverture_livestream": "Opening the livestream…"
   },
+  "rencontre": {
+    "titre_page": "AfroLang meeting",
+    "introuvable": "Meeting not found.",
+    "retour_afrolang": "Back to AfroLang",
+    "retour_langue": "Back to the language: {langue}",
+    "avec_code": "With a code",
+    "duree": "{n} min",
+    "guide": "Guide",
+    "places_titre": "Seats",
+    "places": "{n} seat left | {n} seats left",
+    "complet": "Full",
+    "enfants_note": "Lesson for children: a responsible adult stays with each child, nothing is recorded, and moderators can come in at any time.",
+    "annulee": "This meeting was cancelled.",
+    "finie": "This meeting is over.",
+    "code_a_donner": "Code to give to the people you invite",
+    "code_une_fois": "This code is shown only here, while this tab is open. Write it down.",
+    "code_perdu": "The code is shown only when the meeting is opened. If you lost it, cancel the meeting and open another one.",
+    "lien_a_donner": "Link to share",
+    "copier": "Copy",
+    "copie": "Copied",
+    "entrer": "Enter",
+    "annuler": "Cancel the meeting",
+    "annuler_confirmer": "Cancel this meeting? People who booked will no longer be able to enter.",
+    "place_gardee": "Your seat is kept.",
+    "connecter": "Sign in to book",
+    "rendre": "Give up my seat",
+    "reserver": "Book my seat",
+    "ouvre_avant": "You can enter ten minutes before the start.",
+    "code_titre": "Join with a code",
+    "code_intro": "The guide of a private meeting gives its code to the people they invite.",
+    "code_champ": "Code",
+    "code_valider": "Join",
+    "types": {
+      "cours": "Lesson",
+      "causerie": "Chat",
+      "atelier": "Workshop",
+      "pratique": "Practice group"
+    },
+    "pour": {
+      "adultes": "For adults",
+      "enfants": "Children, with parents and elders",
+      "tous": "All ages"
+    }
+  },
   "ressource_form": {
     "contribuer": "Contribute",
     "description": "Description (optional)",
@@ -516,6 +560,19 @@
       "sans_reponse": "If you don't reply, it will be handed over in {minuteur}.",
       "titre": "Moderation handover",
       "transmettre": "Hand over now"
+    },
+    "parole": {
+      "titre": "Turn to speak",
+      "toi": "You have the floor. Turn on your microphone.",
+      "a_la_parole": "{nom} has the floor",
+      "libre": "Nobody has the floor",
+      "en_attente": "{n} person is waiting to speak | {n} people are waiting to speak",
+      "donner_a": "Give the floor to {nom}",
+      "refuser_a": "Decline {nom}’s request",
+      "rendre": "Done? Give the floor back",
+      "reprendre": "Take the floor back",
+      "demander": "Ask to speak",
+      "retirer": "Withdraw my request"
     },
     "reactions": {
       "envoyer": "Send a reaction",

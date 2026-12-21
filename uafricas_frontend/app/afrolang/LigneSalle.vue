@@ -15,6 +15,6 @@ import { direQuand } from './ecrans.js';
 export default {
   components: { Icone, Trait, Portrait, Etoffe }, props: { s: Object }, emits: ['entrer', 'annonce'],
   data: () => ({ TYPES, MEMBRES, PHRASES }), computed: { l() { return PAR_CODE.get(this.s.code); }, t() { return TYPES[this.s.type]; }, mienne() { return ETAT.reservees.includes(this.s.id); }, exemple() { return SERVICES.mode !== 'api' && !ETAT.creees.includes(this.s); } },
-  methods: { direQuand, reserver() { const i = ETAT.reservees.indexOf(this.s.id); if (i < 0) ETAT.reservees.push(this.s.id); else ETAT.reservees.splice(i, 1); this.$emit('annonce', i < 0 ? 'Place réservée. Un rappel partira une heure avant.' : 'Réservation annulée.'); } },
+  methods: { direQuand, reserver() { const i = ETAT.reservees.indexOf(this.s.id); if (i < 0) ETAT.reservees.push(this.s.id); else ETAT.reservees.splice(i, 1); this.$emit('annonce', i < 0 ? 'Place réservée.' : 'Réservation annulée.'); } },
 };
 </script>

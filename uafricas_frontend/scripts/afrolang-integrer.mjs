@@ -117,4 +117,41 @@ raccorder('Jouer.vue', [
   [':href="\'https://www.africans-world.org/activites/\' + q[3]" target="_blank" rel="noopener"', ':href="\'/activites/\' + q[3]"'],
 ])
 
+// 5. Étape 2 : les rencontres à heure fixe (migration 79, `afrolang_espace.rs`).
+//    Le serveur crée la rencontre, fixe sa durée et ses places, et fait le code
+//    d'une rencontre privée (la maquette le tirait dans le navigateur). Une
+//    rencontre porte l'adresse de sa page, `/afrolang/rencontre/{id}`, où l'on
+//    réserve et d'où l'on entre ; le code ne s'y montre au guide que le temps de
+//    l'onglet. Les salles publiques passent après les rencontres dans les listes,
+//    et la page d'une langue reconnaît sa salle publique à `publique`.
+raccorder('ecrans.js', [
+  ['const toutesSalles = () => [...COMMUNS.salles, ...ETAT.creees].sort((a, b) => a.dans - b.dans);',
+    'const toutesSalles = () => [...COMMUNS.salles, ...ETAT.creees].sort((a, b) => (a.publique ? 1 : 0) - (b.publique ? 1 : 0) || a.dans - b.dans);'],
+])
+raccorder('Fiche.vue', [
+  ['publique() { return this.salles.find((s) => s.dans <= 0 && !s.prive) || {',
+    'publique() { return this.salles.find((s) => s.publique) || this.salles.find((s) => s.dans <= 0 && !s.prive && !s.adresse) || {'],
+  ['    salles() { return toutesSalles().filter((s) => s.code === this.l.code); },',
+    '    salles() { return toutesSalles().filter((s) => s.code === this.l.code); }, rencontres() { return this.salles.filter((s) => !s.publique && s.adresse); },'],
+  ['components: { Etoffe, Ecoute, Icone, Trait, Portrait }', 'components: { Etoffe, Ecoute, Icone, Trait, Portrait, LigneSalle }'],
+  ['import { toutesSalles } from \'./ecrans.js\';', 'import { toutesSalles } from \'./ecrans.js\';\nimport LigneSalle from \'./LigneSalle.vue\';'],
+  ['<Trait nom="plus"></Trait>Proposer une rencontre</button>',
+    '<Trait nom="plus"></Trait>Proposer une rencontre</button><a href="/afrolang/rencontre"><Trait nom="cadenas"></Trait>Rejoindre avec un code</a>'],
+  ['</button></nav></div>',
+    '</button></nav><section v-if="rencontres.length" class="largeur rencontres-langue" aria-labelledby="t-rencontres"><h2 id="t-rencontres">Rencontres</h2><LigneSalle v-for="s in rencontres" :key="s.id" :s="s" @entrer="$emit(\'entrer\', $event)" @annonce="$emit(\'annonce\', $event)"></LigneSalle></section></div>'],
+])
+raccorder('LigneSalle.vue', [
+  ['\'Place réservée. Un rappel partira une heure avant.\'', '\'Place réservée.\''],
+])
+raccorder('Creer.vue', [
+  ['import { ETAT } from \'./services.js\';', 'import { ETAT, SERVICES, gardable } from \'./services.js\';'],
+  ['erreur: \'\' }; },', 'erreur: \'\', envoi: false }; },'],
+  ['<button class="bouton plein grand">Ouvrir la salle</button>', '<button class="bouton plein grand" :disabled="envoi">Ouvrir la salle</button>'],
+  ['methods: { valider() {',
+    'methods: { async ouvrirSurServeur() { if (!this.l) { this.erreur = \'Choisissez la langue de la salle.\'; return; } if (!SERVICES.jeton) { SERVICES.surConnexion(); return; } if (this.envoi) return; this.envoi = true; this.erreur = \'\'; try { const s = await SERVICES.appeler(\'POST\', \'/salles\', { code: this.l.code, type: this.type, pour: this.type === \'cours\' ? this.pour : undefined, titre: this.titre.trim(), debut: Date.now() + +this.quand * 6e4, prive: this.prive }); if (s.codeSecret) { try { sessionStorage.setItem(\'afrolang-code-\' + s.id, s.codeSecret); } catch { /* stockage bloqué */ } } ETAT.creees.push(s); SERVICES.photo = gardable(ETAT); this.$emit(\'fait\', s); } catch (e) { this.erreur = e.message; } finally { this.envoi = false; } }, valider() { if (SERVICES.mode === \'api\') { this.ouvrirSurServeur(); return; }'],
+])
+raccorder('Afrolang.vue', [
+  ['    creee(s) { this.creation = null; ', '    creee(s) { this.creation = null; if (s.adresse) { this.$emit(\'naviguer\', s.adresse); return; } '],
+])
+
 console.log('AfroLang installé dans app/afrolang et public/afrolang (images et voix).')

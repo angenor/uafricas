@@ -286,6 +286,50 @@
   "redirection": {
     "ouverture_livestream": "የቀጥታ ስርጭቱን በመክፈት ላይ…"
   },
+  "rencontre": {
+    "titre_page": "የAfroLang ስብሰባ",
+    "introuvable": "ስብሰባው አልተገኘም።",
+    "retour_afrolang": "ወደ AfroLang ተመለስ",
+    "retour_langue": "ወደ ቋንቋው ተመለስ፦ {langue}",
+    "avec_code": "በኮድ",
+    "duree": "{n} ደቂቃ",
+    "guide": "መሪ",
+    "places_titre": "ቦታዎች",
+    "places": "{n} ክፍት ቦታ | {n} ክፍት ቦታዎች",
+    "complet": "ሞልቷል",
+    "enfants_note": "ለልጆች የሚሰጥ ትምህርት፦ ለእያንዳንዱ ልጅ ኃላፊነት ያለው አዋቂ አብሮ ይቆያል፣ ምንም አይቀረጽም፣ አወያዮችም በማንኛውም ጊዜ መግባት ይችላሉ።",
+    "annulee": "ይህ ስብሰባ ተሰርዟል።",
+    "finie": "ይህ ስብሰባ አልቋል።",
+    "code_a_donner": "ለተጋበዙ ሰዎች የሚሰጥ ኮድ",
+    "code_une_fois": "ይህ ኮድ የሚታየው እዚህ ብቻ ነው፣ ይህ ገጽ ክፍት እስካለ ድረስ። ይጻፉት።",
+    "code_perdu": "ኮዱ የሚታየው ስብሰባው ሲከፈት ብቻ ነው። ከጠፋብዎ ስብሰባውን ሰርዘው ሌላ ይክፈቱ።",
+    "lien_a_donner": "የሚጋራ አገናኝ",
+    "copier": "ቅዳ",
+    "copie": "ተቀድቷል",
+    "entrer": "ግባ",
+    "annuler": "ስብሰባውን ሰርዝ",
+    "annuler_confirmer": "ይህን ስብሰባ ይሰርዙ? የተመዘገቡ ሰዎች ከዚህ በኋላ መግባት አይችሉም።",
+    "place_gardee": "ቦታዎ ተይዟል።",
+    "connecter": "ለመያዝ ይግቡ",
+    "rendre": "ቦታዬን ልቀቅ",
+    "reserver": "ቦታ ያዝልኝ",
+    "ouvre_avant": "ከሰዓቱ አሥር ደቂቃ በፊት መግባት ይቻላል።",
+    "code_titre": "በኮድ ተቀላቀል",
+    "code_intro": "የግል ስብሰባ መሪ ኮዱን ለሚጋብዛቸው ሰዎች ይሰጣል።",
+    "code_champ": "ኮድ",
+    "code_valider": "ተቀላቀል",
+    "types": {
+      "cours": "ትምህርት",
+      "causerie": "ውይይት",
+      "atelier": "ዎርክሾፕ",
+      "pratique": "የልምምድ ቡድን"
+    },
+    "pour": {
+      "adultes": "ለአዋቂዎች",
+      "enfants": "ልጆች፣ ከወላጆችና ከሽማግሌዎች ጋር",
+      "tous": "ለሁሉም ዕድሜ"
+    }
+  },
   "ressource_form": {
     "contribuer": "አስተዋጽኦ አድርግ",
     "description": "መግለጫ (አማራጭ)",
@@ -516,6 +560,19 @@
       "sans_reponse": "ምላሽ ካልተሰጠ በ{minuteur} ውስጥ ይተላለፍለታል።",
       "titre": "የአወያይነት ርክክብ",
       "transmettre": "አሁን አስተላልፍ"
+    },
+    "parole": {
+      "titre": "የመናገር ተራ",
+      "toi": "ተራው የእርስዎ ነው። ማይክሮፎንዎን ያብሩ።",
+      "a_la_parole": "ተራው የ{nom} ነው",
+      "libre": "ማንም እየተናገረ አይደለም",
+      "en_attente": "{n} ሰው ተራ እየጠበቀ ነው | {n} ሰዎች ተራ እየጠበቁ ነው",
+      "donner_a": "ተራውን ለ{nom} ስጥ",
+      "refuser_a": "የ{nom}ን ጥያቄ አትቀበል",
+      "rendre": "ጨረሱ? ተራውን መልሱ",
+      "reprendre": "ተራውን መልሰህ ውሰድ",
+      "demander": "ለመናገር ጠይቅ",
+      "retirer": "ጥያቄዬን አንሳ"
     },
     "reactions": {
       "envoyer": "ምላሽ ላክ",

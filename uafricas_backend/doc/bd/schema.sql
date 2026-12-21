@@ -315,6 +315,8 @@
 -- AfroLang : inventaire des langues (Glottolog), noms, pays, rattachement des salles.
 -- Lignes : seed manuel seeds/028_afrolang_inventaire.sql.
 \ir schemas/78_afrolang_inventaire.sql
+-- AfroLang, étape 2 : rencontres à heure fixe, réservations, tour de parole.
+\ir schemas/79_afrolang_rencontres.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

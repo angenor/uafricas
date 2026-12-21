@@ -498,7 +498,7 @@ async fn resoudre_passation_tx(
 }
 
 /// Diffuse un DataPacket `moderation.<subtype>` à toute la room (best-effort).
-async fn diffuser_moderation(
+pub(crate) async fn diffuser_moderation(
     livekit: &LivekitConfig,
     session_id: Uuid,
     subtype: &str,
@@ -1450,6 +1450,7 @@ pub async fn lister_salles_privees_par_salle_publique(
          WHERE sp.salle_id = $1
            AND sp.actif = TRUE
            AND sp.archivee_at IS NULL
+           AND NOT sp.pour_rencontre
            AND sp.deleted_at IS NULL
          ORDER BY sp.created_at DESC",
         SALLE_PRIVEE_COLONNES
@@ -2876,6 +2877,27 @@ pub async fn generer_token_session(
     //    `demarrer-ou-rejoindre`. Plus de vérification ici.
     let _ = &body;
 
+    // 3b. Session d'une salle privée : le jeton ne part qu'à qui y a droit (le
+    //     créateur, un accès par code, une personne déjà entrée par
+    //     `demarrer-ou-rejoindre`, ou la modération). Connaître l'identifiant de
+    //     la session ne suffit pas.
+    if let Some(sp_id) = session.salle_privee_id {
+        let deja_entre: bool = sqlx::query_scalar(
+            "SELECT EXISTS(SELECT 1 FROM afrolang.session_participant
+                            WHERE session_id = $1 AND utilisateur_id = $2)",
+        )
+        .bind(session_id)
+        .bind(utilisateur_id)
+        .fetch_one(pool.get_ref())
+        .await?;
+        let autorise = deja_entre
+            || a_acces_salle_privee_actif(pool.get_ref(), sp_id, utilisateur_id).await?
+            || est_moderateur_actif(pool.get_ref(), session_id, utilisateur_id).await?.is_some();
+        if !autorise {
+            return Err(ApiErreur::AccesInterdit("Cette salle demande un code.".into()));
+        }
+    }
+
     // 4. Verifier max_participants
     let nb_actifs: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM afrolang.session_participant
@@ -3540,7 +3562,7 @@ pub async fn modifier_max_participants_salle_privee(
 // ══════════════════════════════════════════════════════════════════════════
 
 /// Vérifie que l'utilisateur est participant actif d'une session
-async fn verifier_participant_actif(
+pub(crate) async fn verifier_participant_actif(
     pool: &PgPool,
     session_id: Uuid,
     utilisateur_id: Uuid,

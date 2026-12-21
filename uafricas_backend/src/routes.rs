@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil_contenus, coffre, i18n, identite, contact};
+use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil_contenus, coffre, i18n, identite, contact};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -1357,9 +1357,10 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
             // Routes Afrolang (visioconference WebRTC)
             .service(
                 web::scope("/afrolang")
-                    // La nouvelle page (maquette du 18/12/2026, migration 78) : son propre
-                    // sous-scope, déclaré en tête. Étape 1 : lire ; toute autre adresse
-                    // répond « ouvre bientôt » (dernière route du sous-scope).
+                    // La nouvelle page (maquette du 18/12/2026, migrations 78 et 79) : son
+                    // propre sous-scope, déclaré en tête. Étape 1 : lire ; étape 2 :
+                    // rencontres et places. Toute autre adresse répond « ouvre bientôt »
+                    // (dernière route du sous-scope).
                     .service(
                         web::scope("/espace")
                             .route("", web::get().to(afrolang_espace::lire_public))
@@ -1367,8 +1368,20 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                             .route("/noms/{nom}", web::get().to(afrolang_espace::resoudre_nom))
                             .route("/moi/{liste}/{code}", web::put().to(afrolang_espace::marquer))
                             .route("/moi/{liste}/{code}", web::delete().to(afrolang_espace::demarquer))
+                            .route("/salles", web::post().to(afrolang_espace::creer_rencontre))
+                            .route("/salles/{id}", web::delete().to(afrolang_espace::annuler_rencontre))
+                            .route("/rencontres/code", web::post().to(afrolang_espace::rejoindre_par_code))
+                            .route("/rencontres/{id}", web::get().to(afrolang_espace::lire_rencontre))
+                            .route("/rencontres/{id}/entrer", web::post().to(afrolang_espace::entrer_rencontre))
                             .route("/{reste:.*}", web::route().to(afrolang_espace::pas_encore)),
                     )
+                    // Tour de parole en salle (étape 2, migration 79)
+                    .route("/sessions/{id}/parole", web::get().to(afrolang_parole::lire))
+                    .route("/sessions/{id}/parole/demande", web::post().to(afrolang_parole::demander))
+                    .route("/sessions/{id}/parole/demande", web::delete().to(afrolang_parole::retirer_demande))
+                    .route("/sessions/{id}/parole/donner", web::post().to(afrolang_parole::donner))
+                    .route("/sessions/{id}/parole/refuser", web::post().to(afrolang_parole::refuser))
+                    .route("/sessions/{id}/parole/rendre", web::post().to(afrolang_parole::rendre))
                     // Annuaire des groupes ethniques (utilisé côté admin uniquement)
                     .route("/groupes-ethniques", web::get().to(afrolang::lister_groupes_ethniques))
                     // Salles publiques (création restreinte aux admins)

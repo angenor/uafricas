@@ -286,6 +286,50 @@
   "redirection": {
     "ouverture_livestream": "Ń ṣí livestream…"
   },
+  "rencontre": {
+    "titre_page": "Ìpàdé AfroLang",
+    "introuvable": "A kò rí ìpàdé náà.",
+    "retour_afrolang": "Padà sí AfroLang",
+    "retour_langue": "Padà sí èdè náà: {langue}",
+    "avec_code": "Pẹ̀lú kóòdù",
+    "duree": "Ìṣẹ́jú {n}",
+    "guide": "Atọ́nà",
+    "places_titre": "Àyè",
+    "places": "Àyè {n} ló ṣófo | Àyè {n} ló ṣófo",
+    "complet": "Ó ti kún",
+    "enfants_note": "Ẹ̀kọ́ fún àwọn ọmọdé: àgbàlagbà kan tó ń bójú tó máa wà pẹ̀lú ọmọ kọ̀ọ̀kan, a kò ní ká ohunkóhun sílẹ̀, àwọn alábòójútó sì lè wọlé nígbàkígbà.",
+    "annulee": "A ti fagilé ìpàdé yìí.",
+    "finie": "Ìpàdé yìí ti parí.",
+    "code_a_donner": "Kóòdù tí o máa fún àwọn tí o pè",
+    "code_une_fois": "Ibí nìkan ni kóòdù yìí ti ń hàn, níwọ̀n ìgbà tí ojú-ewé yìí bá ṣí sílẹ̀. Kọ ọ́ sílẹ̀.",
+    "code_perdu": "Ìgbà tí a bá ṣí ìpàdé nìkan ni kóòdù máa ń hàn. Tí ó bá sọnù, fagilé ìpàdé náà kí o sì ṣí òmíràn.",
+    "lien_a_donner": "Ìjápọ̀ láti pín",
+    "copier": "Dà á kọ",
+    "copie": "A ti dà á kọ",
+    "entrer": "Wọlé",
+    "annuler": "Fagilé ìpàdé",
+    "annuler_confirmer": "Ṣé kí a fagilé ìpàdé yìí? Àwọn tó forúkọ sílẹ̀ kò ní lè wọlé mọ́.",
+    "place_gardee": "A ti pa àyè rẹ mọ́.",
+    "connecter": "Wọlé sí àkáǹtì rẹ láti forúkọ sílẹ̀",
+    "rendre": "Fi àyè mi sílẹ̀",
+    "reserver": "Gba àyè fún mi",
+    "ouvre_avant": "A máa ń wọlé ní ìṣẹ́jú mẹ́wàá ṣáájú àkókò.",
+    "code_titre": "Darapọ̀ pẹ̀lú kóòdù",
+    "code_intro": "Atọ́nà ìpàdé àdáni máa ń fún àwọn tó pè ní kóòdù rẹ̀.",
+    "code_champ": "Kóòdù",
+    "code_valider": "Darapọ̀",
+    "types": {
+      "cours": "Ẹ̀kọ́",
+      "causerie": "Ìjíròrò",
+      "atelier": "Ìdánilẹ́kọ̀ọ́",
+      "pratique": "Ẹgbẹ́ ìdánrawò"
+    },
+    "pour": {
+      "adultes": "Fún àgbàlagbà",
+      "enfants": "Àwọn ọmọdé, pẹ̀lú òbí àti àgbà",
+      "tous": "Gbogbo ọjọ́ orí"
+    }
+  },
   "ressource_form": {
     "contribuer": "Ṣe ìdásí",
     "description": "Àpèjúwe (àṣàyàn)",
@@ -516,6 +560,19 @@
       "sans_reponse": "Bí kò bá sí ìdáhùn, a ó fi lé e lọ́wọ́ ní {minuteur}.",
       "titre": "Ìfàṣẹlé àbójútó",
       "transmettre": "Fi lé e lọ́wọ́ báyìí"
+    },
+    "parole": {
+      "titre": "Àkókò ọ̀rọ̀",
+      "toi": "Ìwọ ló kàn láti sọ̀rọ̀. Ṣí gbohùngbohùn rẹ.",
+      "a_la_parole": "{nom} ló ń sọ̀rọ̀",
+      "libre": "Kò sí ẹni tó ń sọ̀rọ̀",
+      "en_attente": "Ènìyàn {n} ń dúró láti sọ̀rọ̀ | Ènìyàn {n} ń dúró láti sọ̀rọ̀",
+      "donner_a": "Fún {nom} ní àǹfààní ọ̀rọ̀",
+      "refuser_a": "Kọ ìbéèrè {nom}",
+      "rendre": "O ti parí? Dá ọ̀rọ̀ padà",
+      "reprendre": "Gba ọ̀rọ̀ padà",
+      "demander": "Béèrè láti sọ̀rọ̀",
+      "retirer": "Fa ìbéèrè mi sẹ́yìn"
     },
     "reactions": {
       "envoyer": "Fi ìfèsì ránṣẹ́",

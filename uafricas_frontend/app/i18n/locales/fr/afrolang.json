@@ -286,6 +286,50 @@
   "redirection": {
     "ouverture_livestream": "Ouverture du livestream…"
   },
+  "rencontre": {
+    "titre_page": "Rencontre AfroLang",
+    "introuvable": "Rencontre introuvable.",
+    "retour_afrolang": "Revenir à AfroLang",
+    "retour_langue": "Revenir à la langue : {langue}",
+    "avec_code": "Avec code",
+    "duree": "{n} min",
+    "guide": "Guide",
+    "places_titre": "Places",
+    "places": "{n} place libre | {n} places libres",
+    "complet": "Complet",
+    "enfants_note": "Leçon pour enfants : un adulte responsable reste présent pour chaque enfant, rien n’est enregistré, et la modération peut entrer à tout moment.",
+    "annulee": "Cette rencontre a été annulée.",
+    "finie": "Cette rencontre est finie.",
+    "code_a_donner": "Code à donner aux personnes invitées",
+    "code_une_fois": "Ce code ne se montre qu’ici, le temps de cet onglet. Notez-le.",
+    "code_perdu": "Le code ne se montre qu’à l’ouverture de la rencontre. Si vous l’avez perdu, annulez-la et ouvrez-en une autre.",
+    "lien_a_donner": "Lien à partager",
+    "copier": "Copier",
+    "copie": "Copié",
+    "entrer": "Entrer",
+    "annuler": "Annuler la rencontre",
+    "annuler_confirmer": "Annuler cette rencontre ? Les personnes inscrites ne pourront plus y entrer.",
+    "place_gardee": "Votre place est gardée.",
+    "connecter": "Se connecter pour réserver",
+    "rendre": "Rendre ma place",
+    "reserver": "Réserver ma place",
+    "ouvre_avant": "On entre dix minutes avant l’heure.",
+    "code_titre": "Rejoindre avec un code",
+    "code_intro": "Le guide d’une rencontre privée donne son code aux personnes qu’il invite.",
+    "code_champ": "Code",
+    "code_valider": "Rejoindre",
+    "types": {
+      "cours": "Leçon",
+      "causerie": "Causerie",
+      "atelier": "Atelier",
+      "pratique": "Groupe de pratique"
+    },
+    "pour": {
+      "adultes": "Pour adultes",
+      "enfants": "Enfants, avec parents et anciens",
+      "tous": "Tous âges"
+    }
+  },
   "ressource_form": {
     "contribuer": "Contribuer",
     "description": "Description (optionnelle)",
@@ -516,6 +560,19 @@
       "sans_reponse": "Sans réponse, elle lui sera transmise dans {minuteur}.",
       "titre": "Passation de modération",
       "transmettre": "Transmettre maintenant"
+    },
+    "parole": {
+      "titre": "Tour de parole",
+      "toi": "Tu as la parole. Ouvre ton micro.",
+      "a_la_parole": "{nom} a la parole",
+      "libre": "Personne n’a la parole",
+      "en_attente": "{n} personne attend la parole | {n} personnes attendent la parole",
+      "donner_a": "Donner la parole à {nom}",
+      "refuser_a": "Refuser la parole à {nom}",
+      "rendre": "Fini ? Rendre la parole",
+      "reprendre": "Reprendre la parole",
+      "demander": "Demander la parole",
+      "retirer": "Retirer ma demande"
     },
     "reactions": {
       "envoyer": "Envoyer une réaction",

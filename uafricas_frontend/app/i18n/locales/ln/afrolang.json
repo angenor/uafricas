@@ -286,6 +286,50 @@
   "redirection": {
     "ouverture_livestream": "Kofungola livestream…"
   },
+  "rencontre": {
+    "titre_page": "Likita ya AfroLang",
+    "introuvable": "Likita yango ezwami te.",
+    "retour_afrolang": "Kozonga na AfroLang",
+    "retour_langue": "Kozonga na monoko: {langue}",
+    "avec_code": "Na kode",
+    "duree": "Miniti {n}",
+    "guide": "Motambwisi",
+    "places_titre": "Bisika",
+    "places": "Esika {n} ezali pamba | Bisika {n} ezali pamba",
+    "complet": "Etondi",
+    "enfants_note": "Liteya mpo na bana: mokóló moko oyo azali na mokumba atikalaka na mwana na mwana, eloko moko te ekomamaka, mpe bakengeli bakoki kokɔta ntango nyonso.",
+    "annulee": "Likita oyo elongolami.",
+    "finie": "Likita oyo esili.",
+    "code_a_donner": "Kode oyo okopesa bato oyo obengi",
+    "code_une_fois": "Kode oyo emonanaka kaka awa, soki lokasa oyo ezali kofungwama. Koma yango.",
+    "code_perdu": "Kode emonanaka kaka ntango likita efungwami. Soki ebungi, longola likita yango mpe fungola mosusu.",
+    "lien_a_donner": "Lien ya kokabola",
+    "copier": "Kokopia",
+    "copie": "Ekopiami",
+    "entrer": "Kokɔta",
+    "annuler": "Kolongola likita",
+    "annuler_confirmer": "Olongola likita oyo? Bato oyo bamikomisaki bakokoka lisusu kokɔta te.",
+    "place_gardee": "Esika na yo ebombami.",
+    "connecter": "Kɔta na konti na yo mpo na kobomba esika",
+    "rendre": "Kotika esika na ngai",
+    "reserver": "Kobomba esika na ngai",
+    "ouvre_avant": "Bakɔtaka miniti zomi liboso ya ngonga.",
+    "code_titre": "Kokɔta na kode",
+    "code_intro": "Motambwisi ya likita ya kobombama apesaka kode na ye na bato oyo abengi.",
+    "code_champ": "Kode",
+    "code_valider": "Kokɔta",
+    "types": {
+      "cours": "Liteya",
+      "causerie": "Lisolo",
+      "atelier": "Atelier",
+      "pratique": "Etuluku ya komeka"
+    },
+    "pour": {
+      "adultes": "Mpo na bakóló",
+      "enfants": "Bana, elongo na baboti mpe bankóko",
+      "tous": "Mibu nyonso"
+    }
+  },
   "ressource_form": {
     "contribuer": "Kosalisa",
     "description": "Ndimbola (ezali na bopusi te)",
@@ -516,6 +560,19 @@
       "sans_reponse": "Soki eyano ezali te, ekopesama na ye na {minuteur}.",
       "titre": "Bopesi bokengeli",
       "transmettre": "Kopesa sikoyo"
+    },
+    "parole": {
+      "titre": "Ngala ya koloba",
+      "toi": "Ezali ngala na yo ya koloba. Fungola mikro na yo.",
+      "a_la_parole": "Ezali ngala ya {nom} ya koloba",
+      "libre": "Moto moko te azali koloba",
+      "en_attente": "Moto {n} azali kozela ngala | Bato {n} bazali kozela ngala",
+      "donner_a": "Pesa {nom} ngala ya koloba",
+      "refuser_a": "Boya bosɛngi ya {nom}",
+      "rendre": "Osilisi? Zongisa ngala",
+      "reprendre": "Zwa lisusu ngala",
+      "demander": "Sɛnga koloba",
+      "retirer": "Longola bosɛngi na ngai"
     },
     "reactions": {
       "envoyer": "Kotinda eyano",
