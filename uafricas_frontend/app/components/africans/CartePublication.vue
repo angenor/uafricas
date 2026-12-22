@@ -38,9 +38,12 @@
 
     <h3 v-if="titre" class="px-4 pb-1 text-[14px]/[1.4] font-bold first:pt-4">{{ titre }}</h3>
 
-    <p v-if="texte" class="px-4 pb-3 text-[14px]/[1.4] whitespace-pre-line text-af-corps">
-      {{ texte }}
-    </p>
+    <!-- `texte` : une publication libre y rend ses @ et # cliquables. -->
+    <slot name="texte">
+      <p v-if="texte" class="px-4 pb-3 text-[14px]/[1.4] whitespace-pre-line text-af-corps">
+        {{ texte }}
+      </p>
+    </slot>
 
     <div v-if="etiquettes?.length" class="flex flex-wrap gap-2 px-4 pb-3">
       <AfricansEtiquette v-for="e in etiquettes" :key="e">{{ e }}</AfricansEtiquette>

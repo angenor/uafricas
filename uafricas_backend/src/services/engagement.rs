@@ -749,6 +749,13 @@ pub async fn resoudre_beneficiaire(
 
         // ── Contenus dotés d'un `cree_par` ───────────────────────────────────
         "codimoi" => auteur_simple(pool, "culture.codimoi", objet_id).await,
+        // Publication libre du fil (migration 83) : son auteur.
+        "publication" => sqlx::query_scalar("SELECT auteur_id FROM social.publication WHERE id = $1 AND deleted_at IS NULL")
+            .bind(objet_id)
+            .fetch_optional(pool)
+            .await
+            .ok()
+            .flatten(),
         "factcheck" => auteur_simple(pool, "governance.factcheck", objet_id).await,
         "video" => auteur_simple(pool, "media_content.video", objet_id).await,
         "fiche_pays" => auteur_simple(pool, "country_profile.fiche_pays", objet_id).await,

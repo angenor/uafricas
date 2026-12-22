@@ -32,7 +32,7 @@ use crate::services::fil::{
     self as regle, Ajout, Ajouts, Choix, Element, Fiche, Lecteur, Partenaire, Raison, Reglage, Sensible,
 };
 use crate::services::jeu_fil;
-use crate::services::reaction;
+use crate::services::{publication, reaction};
 use crate::ApiResponse;
 
 /// Nombre d'éléments demandés à chaque source, comme la page le faisait.
@@ -51,7 +51,7 @@ const COMPOSITIONS_MAX: usize = 2_000;
 
 /// Les applications présentées, dans l'ordre de la maquette v2 (partie 6),
 /// puis les autres. Identifiants de `utils/navigation-modules.ts`.
-const APPLICATIONS_PRESENTEES: [&str; 21] = [
+pub const APPLICATIONS_PRESENTEES: [&str; 21] = [
     "afrolang", "rootstree", "afrozmarket", "humantech", "ideaforces", "sabbafrica", "codimoi", "afripulse",
     "diapertise", "factcheck", "goodways", "africalive", "librafrica", "muniversa", "africans_international",
     "vidafrica", "tele", "radio", "afroculture", "africonnect", "dix_projets",
@@ -537,6 +537,7 @@ fn cible_de(genre: &str, id: &str, d: &Value) -> Option<(&'static str, Uuid)> {
     let propre = || Uuid::parse_str(id).ok();
     match genre {
         "codimoi" => Some(("codimoi", propre()?)),
+        "publication" => Some(("publication", propre()?)),
         "gouvernance" => Some((connu(&["type"])?, propre()?)),
         "territoire_partage" => Some(("fiche_pays", uuid(d, &["fiche", "id"])?)),
         "element_partage" => Some((connu(&["element", "type_objet"])?, uuid(d, &["element", "objet_id"])?)),
@@ -619,7 +620,7 @@ async fn collecter(
     }
     let (
         posts, contributions, p_fiches, p_elements, p_profils, p_contrib, p_videos, p_medias, salles, avis, annonces_,
-        programmes, experts_, evenements_, contenus, publicites, cartes_jeu, mots,
+        programmes, experts_, evenements_, contenus, publicites, cartes_jeu, mots, publications_,
     ) = tokio::join!(
         async { donnee(codimoi::lister_posts(pool.clone(), req.clone(), q()?).await).await },
         async { donnee(gouvernance::lister_contributions(req.clone(), pool.clone(), q()?).await).await },
@@ -650,6 +651,8 @@ async fn collecter(
         },
         jeu_fil::cartes_du_fil(pool.get_ref(), lecteur),
         sqlx::query_as::<_, LigneMot>(SQL_MOTS).fetch_all(pool.get_ref()),
+        // Publications libres que CE lecteur peut lire (audience, blocages).
+        publication::cartes(pool.get_ref(), lecteur, None, 60),
     );
 
     let p = Patron { ctx };
@@ -798,6 +801,18 @@ async fn collecter(
         let mut f = p.fiche("mot", &m.cle, "mot", "afrolang", donnee, Some(m.le), None, false, &[]);
         f.langues = m.codes;
         fiches.push(f);
+    }
+
+    // Publications libres (étape 3). Un ami qui publie : raison « ami ».
+    match publications_ {
+        Ok(liste) => {
+            for (l, d) in liste {
+                let mut f = p.fiche("publication", &l.id.to_string(), "message", "africans", d, Some(l.created_at), Some(l.auteur_id), true, &[]);
+                f.pays = l.pays_iso.into_iter().collect();
+                fiches.push(f);
+            }
+        }
+        Err(e) => log::error!("Fil : publications illisibles : {e}"),
     }
 
     // Cartes ajoutées au fil complet ; sous une envie, des cartes ordinaires.

@@ -159,16 +159,23 @@ fn signature_connue(source: &Path) -> bool {
 
 /// Contrôle une vidéo à l'arrivée, sans la convertir. Rend sa durée (ms).
 pub async fn controler_longue(source: PathBuf) -> Result<i32, ApiErreur> {
+    controler_duree(source, DUREE_LONGUE_MAX_MS).await
+}
+
+/// Comme `controler_longue`, pour une durée maximale choisie (avec la seconde
+/// de tolérance comprise) : 3 minutes pour une publication du fil.
+pub async fn controler_duree(source: PathBuf, max_ms: i64) -> Result<i32, ApiErreur> {
     tokio::task::spawn_blocking(move || {
         if !signature_connue(&source) {
             return Err(illisible());
         }
         let (duree_ms, _) = sonder(&source)?;
-        if duree_ms > DUREE_LONGUE_MAX_MS {
+        if duree_ms > max_ms {
             return Err(ApiErreur::Validation(format!(
-                "Vidéo trop longue : {} min {:02} s pour 5 minutes au plus. Raccourcissez-la avant de l'envoyer.",
+                "Vidéo trop longue : {} min {:02} s pour {} minutes au plus. Raccourcissez-la avant de l'envoyer.",
                 duree_ms / 60_000,
-                duree_ms % 60_000 / 1000
+                duree_ms % 60_000 / 1000,
+                max_ms / 60_000
             )));
         }
         Ok(duree_ms as i32)

@@ -2,6 +2,7 @@ import { mapperContribution, type ApiContribution } from '~/composables/useGouve
 import { prefixerFichiers } from '~/composables/usePartenariat'
 import type { EnvieFil, RaisonFil } from '~/utils/filEnvies'
 import type { CibleReaction, ResumeReactions, Sobre } from '~/utils/reactionsFil'
+import { preparerPublication, type Publication } from '~/composables/usePublications'
 
 /**
  * Le fil d'actualité composé par le serveur (`GET /api/fil`, fil v2 étape 1).
@@ -27,7 +28,7 @@ export interface CarteFil {
    * element_partage, profil_partage, contribution_partage, video_partage,
    * media_partage, afrolang_direct, avis_recherche, annonce, sabbatique,
    * expert, evenement, mot, jeu, decouvrir, partenaire, application,
-   * bienvenue, profil, engager.
+   * bienvenue, profil, engager, publication.
    */
   genre: string
   sorte: string
@@ -84,6 +85,8 @@ export const useFil = () => {
         return { ...c, donnee: { ...d, couverture_url: absolue(d.couverture_url) } }
       case 'partenaire':
         return { ...c, donnee: prefixerFichiers(d, apiBase) }
+      case 'publication':
+        return { ...c, donnee: preparerPublication(d as Publication, apiBase) }
       case 'decouvrir':
         // Photos des fiches servies par l'API, schémas des Découvertes par le site.
         return { ...c, donnee: { ...d, image_url: d.image_url?.startsWith('/uploads/') ? `${apiBase}${d.image_url}` : d.image_url } }

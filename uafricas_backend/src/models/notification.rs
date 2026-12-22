@@ -62,6 +62,13 @@ pub mod africalive {
     pub const VIDEO_REFUSEE: &str = "africalive.video_refusee";
 }
 
+pub mod fil {
+    pub const MENTION: &str = "fil.mention";
+    pub const PUBLICATION_PARUE: &str = "fil.publication_parue";
+    pub const PUBLICATION_REFUSEE: &str = "fil.publication_refusee";
+    pub const VIDEO_ILLISIBLE: &str = "fil.video_illisible";
+}
+
 pub mod identite {
     pub const VALIDEE: &str = "identite.validee";
     pub const REFUSEE: &str = "identite.refusee";

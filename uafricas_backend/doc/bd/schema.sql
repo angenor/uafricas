@@ -322,6 +322,7 @@
 -- Le fil d'actualité composé par le serveur : cadences des cartes ajoutées.
 \ir schemas/81_fil_reglage.sql
 \ir schemas/82_social_reaction.sql
+\ir schemas/83_social_publication.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

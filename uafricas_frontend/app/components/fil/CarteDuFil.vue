@@ -4,7 +4,9 @@
   <div class="flex flex-col gap-2">
     <FilRaisonCarte v-if="carte.raison" :raison="carte.raison" />
 
-    <PublicationsCarteDecouvrir v-if="carte.genre === 'decouvrir'" :contenu="d" />
+    <!-- Publication libre d'un membre (étape 3). -->
+    <FilCartePublicationLibre v-if="carte.genre === 'publication'" :p="d" @retiree="emit('retiree', carte.cle)" @message="emit('message', $event)" />
+    <PublicationsCarteDecouvrir v-else-if="carte.genre === 'decouvrir'" :contenu="d" />
     <PartenairesCartePublicite v-else-if="carte.genre === 'partenaire'" :publicite="d" />
     <FilCarteApplication v-else-if="carte.genre === 'application' && carte.application" :application="carte.application" />
     <FilCarteBienvenue v-else-if="carte.genre === 'bienvenue'" />
@@ -54,6 +56,8 @@ const emit = defineEmits<{
   codimoi: [action: 'like' | 'dislike' | 'ouvrir' | 'partager', post: any]
   avis: [avis: any]
   copier: [chemin: string]
+  retiree: [cle: string]
+  message: [texte: string]
 }>()
 
 const { t } = useI18n()

@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, reactions, coffre, i18n, identite, contact};
+use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, reactions, publications, coffre, i18n, identite, contact};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -603,6 +603,9 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/dashboard/tendances", web::get().to(admin::dashboard::obtenir_tendances))
                     .route("/a-traiter", web::get().to(admin::dashboard::lister_a_traiter))
                     .route("/aujourdhui", web::get().to(admin::dashboard::obtenir_aujourdhui))
+                    // Relecture des publications du fil (migration 83)
+                    .route("/fil/publications", web::get().to(admin::publications_fil::lister))
+                    .route("/fil/publications/{id}/decision", web::put().to(admin::publications_fil::decider))
                     // Audit & Logs
                     .route("/audit", web::get().to(admin::audit::lister_audit))
                     .route("/audit/{id}", web::get().to(admin::audit::obtenir_audit))
@@ -998,6 +1001,17 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
             .route("/reactions/{type_objet}/{objet_id}", web::put().to(reactions::reagir))
             .route("/reactions/{type_objet}/{objet_id}", web::delete().to(reactions::retirer))
             .route("/animaux/propositions", web::post().to(reactions::proposer_animal))
+            // Publication libre (fil v2, étape 3, migration 83). Littéraux AVANT `{id}`.
+            .route("/fil/publications", web::post().to(publications::publier))
+            .route("/fil/publications/{id}", web::get().to(publications::lire))
+            .route("/fil/publications/{id}", web::delete().to(publications::retirer))
+            .route("/fil/publications/{id}/signaler", web::post().to(publications::signaler))
+            .route("/fil/medias/{id}/{nom}", web::get().to(publications::media))
+            .route("/fil/suggestions", web::get().to(publications::suggestions))
+            .route("/moi/cercles", web::get().to(publications::mes_cercles))
+            .route("/moi/cercles", web::post().to(publications::creer_cercle))
+            .route("/moi/cercles/{id}", web::put().to(publications::modifier_cercle))
+            .route("/moi/cercles/{id}", web::delete().to(publications::supprimer_cercle))
             // Identification des membres (migration 69)
             .route("/identite", web::get().to(identite::mon_identification))
             .route("/identite", web::post().to(identite::deposer))

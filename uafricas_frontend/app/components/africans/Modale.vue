@@ -39,7 +39,7 @@
             <button
               ref="boutonFermer"
               type="button"
-              class="absolute top-8 right-6 grid size-6 place-items-center text-af-encre transition hover:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-af-chocolat"
+              class="absolute top-8 end-6 grid size-6 place-items-center text-af-encre transition hover:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-af-chocolat"
               :aria-label="$t('commun.actions.fermer')"
               @click="fermer"
             >

@@ -46,3 +46,5 @@ pub mod youtube_url;
 pub mod coffre;
 pub mod fil;
 pub mod reaction;
+pub mod publication;
+pub mod publication_video;

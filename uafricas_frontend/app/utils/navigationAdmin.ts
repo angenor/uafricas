@@ -42,6 +42,7 @@ export type CleFileAdmin =
   | 'candidatures'
   | 'factcheck_signales'
   | 'signalements_retrouve_amis'
+  | 'publications_fil'
 
 /**
  * Permissions `ressource.action` dont une seule suffit. `ADMINISTRATEUR` :
@@ -241,6 +242,14 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
     libelle: 'Communauté et économie',
     icone: 'users',
     groupes: [
+      {
+        // Publications libres du fil (étape 3) : premières publications et suspendues.
+        libelle: 'Fil d\'actualité',
+        acces: ['publication.moderer'],
+        entrees: [
+          { libelle: 'Publications du fil', icone: 'pen-to-square', route: '/admin/fil/publications', file: 'publications_fil', attente: ['publication du fil à relire', 'publications du fil à relire'], motsCles: ['fil', 'relecture', 'photos', 'signalements', 'modération'] },
+        ],
+      },
       {
         libelle: 'Membres',
         acces: ['utilisateur.voir'],

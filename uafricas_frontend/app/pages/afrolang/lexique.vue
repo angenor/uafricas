@@ -81,6 +81,8 @@ const ouvrirProposition = () => {
   }
   propositionOuverte.value = true
 }
+// Venu du fil (« Plus ») avec `?proposer=1` : le formulaire s'ouvre d'emblée.
+useOuvrirDepuisAdresse(ouvrirProposition)
 const apresEnvoi = async (nombre: number) => {
   envoyes.value = nombre
   if (surMesMots.value) mesMots.value?.recharger()

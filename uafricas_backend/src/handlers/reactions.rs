@@ -17,7 +17,7 @@ use uuid::Uuid;
 use crate::errors::ApiErreur;
 use crate::handlers::media_detention::exiger_utilisateur_id;
 use crate::handlers::media_social::extraire_utilisateur_id;
-use crate::services::{engagement, reaction};
+use crate::services::{engagement, publication, reaction};
 use crate::ApiResponse;
 
 /// Résumés lus d'un coup, au plus.
@@ -44,6 +44,12 @@ async fn cible(pool: &PgPool, type_objet: &str, objet_id: Uuid) -> Result<(&'sta
     }
 }
 
+/// Une publication libre ne se réagit que si on peut la lire (étape 3) :
+/// sinon, 200 ou 404 révélerait qu'elle existe.
+async fn lisible(pool: &PgPool, t: &str, objet_id: Uuid, moi: Option<Uuid>) -> Result<bool, ApiErreur> {
+    Ok(t != "publication" || publication::visible(pool, objet_id, moi).await?)
+}
+
 async fn resume_de(pool: &PgPool, t: &str, objet_id: Uuid, moi: Uuid) -> Result<reaction::Resume, ApiErreur> {
     let cle = (t.to_string(), objet_id);
     let mut r = reaction::resumes(pool, std::slice::from_ref(&cle), Some(moi)).await?;
@@ -63,6 +69,9 @@ pub async fn reagir(
         return Err(ApiErreur::Validation("Animal inconnu".into()));
     }
     let (t, sobre) = cible(pool.get_ref(), &type_objet, objet_id).await?;
+    if !lisible(pool.get_ref(), t, objet_id, Some(moi)).await? {
+        return Err(ApiErreur::NonTrouve("Contenu introuvable".into()));
+    }
     if !reaction::permis(sobre, animal) {
         return Err(ApiErreur::Validation("Cet animal n'est pas proposé pour ce contenu".into()));
     }
@@ -134,6 +143,12 @@ pub async fn resumes(
     }
     if cibles.len() > CIBLES_MAX {
         return Err(ApiErreur::Validation(format!("{CIBLES_MAX} contenus au plus")));
+    }
+    // Les publications qu'on ne peut pas lire sont tues, comme si elles n'existaient pas.
+    let a_verifier: Vec<Uuid> = cibles.iter().filter(|(t, _)| t == "publication").map(|(_, id)| *id).collect();
+    if !a_verifier.is_empty() {
+        let lisibles = publication::visibles(pool.get_ref(), &a_verifier, lecteur).await?;
+        cibles.retain(|(t, id)| t != "publication" || lisibles.contains(id));
     }
     let r = reaction::resumes(pool.get_ref(), &cibles, lecteur).await?;
     let liste: Vec<serde_json::Value> = cibles

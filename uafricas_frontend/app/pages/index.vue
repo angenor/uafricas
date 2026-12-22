@@ -4,6 +4,8 @@ import type { AvisPublicResume } from '~/composables/useRetrouvAmis'
 import type { AuteurAfricanitesAPI } from '~/composables/useAfricanite'
 import type { BrouillonCodimoi } from '~/components/codi-moi/PublierModale.vue'
 import type { CarteFil, ChoixFil } from '~/composables/useFil'
+import type { Publication } from '~/composables/usePublications'
+import { RESUME_VIDE } from '~/utils/reactionsFil'
 import { ENVIES_FIL, estEnvie, type EnvieFil } from '~/utils/filEnvies'
 
 /**
@@ -223,6 +225,43 @@ const publierDepuisLeFil = async (donnees: BrouillonCodimoi & { hashtags: string
   await charger()
 }
 
+// ── Publication libre (étape 3) ───────────────────────────────────────────
+
+const publicationOuverte = ref(false)
+const fichiersDepart = ref<File[]>([])
+
+/** Un visiteur peut lire le fil, pas y publier : il se connecte d'abord. */
+const ouvrirPublication = (fichiers: File[]) => {
+  if (!userStore.isAuthenticated) return redirigerVersConnexion()
+  fichiersDepart.value = fichiers
+  publicationOuverte.value = true
+}
+
+/** La publication paraît en tête du fil de son auteur, sans recharger. */
+const apresPublication = (p: Publication) => {
+  fichiersDepart.value = []
+  cartes.value.unshift({
+    cle: `publication:${p.id}`,
+    genre: 'publication',
+    sorte: 'message',
+    application: 'africans',
+    cible: { type: 'publication', id: p.id },
+    sobre: null,
+    reactions: RESUME_VIDE,
+    donnee: p,
+  })
+  const video = p.medias.find(m => m.sorte === 'video')
+  notifier(
+    p.etat === 'relecture' ? t('accueil.publier.relecture')
+      : video && video.sorte === 'video' && !video.prete ? t('accueil.publier.conversion')
+        : t('accueil.publier.parue'),
+  )
+}
+
+const retirerCarte = (cle: string) => {
+  cartes.value = cartes.value.filter(c => c.cle !== cle)
+}
+
 // ── Cartes Codimoi : réagir, ouvrir, partager ─────────────────────────────
 
 const selectedPost = ref<CodiMoiPostAPI | null>(null)
@@ -337,7 +376,7 @@ onMounted(async () => {
       <!-- Toujours rendue, même pour un visiteur : le cercle « + » est une entrée en soi. -->
       <AfricansRangeeAfricanites :groupes="africanites" @publier="ouvrirAfricanite" @ouvrir="ouvrirVisionneuse" />
 
-      <PublicationsComposeur @publier="ouvrirComposeur" />
+      <FilPublier @ecrire="ouvrirPublication" @proverbe="ouvrirComposeur()" />
 
       <!-- Téléphone et tablette : les envies en pastilles, au nom seul. -->
       <FilMesEnvies
@@ -416,6 +455,8 @@ onMounted(async () => {
             @codimoi="surCodimoi"
             @avis="partagerAvis"
             @copier="copierLien"
+            @retiree="retirerCarte"
+            @message="notifier"
           />
         </div>
 
@@ -445,6 +486,7 @@ onMounted(async () => {
     </template>
 
     <AfricansComposeurAfricanite v-model="composeurAfricaniteOuvert" @publiee="chargerAfricanites" />
+    <FilFenetrePublier v-model="publicationOuverte" :fichiers="fichiersDepart" @publiee="apresPublication" />
 
     <AfricansVisionneuseAfricanite
       v-model="visionneuseOuverte"

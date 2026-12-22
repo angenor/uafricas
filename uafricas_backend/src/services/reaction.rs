@@ -107,6 +107,9 @@ const TYPES: &[Type] = &[
     Type { nom: "programme_sabbatique", table: "exchange.programme", publie: "etat = 'publie' AND deleted_at IS NULL", sobre: None },
     Type { nom: "evenement", table: "media_content.evenement", publie: "etat = 'publie' AND deleted_at IS NULL", sobre: None },
     Type { nom: "decouverte", table: "jeu.decouverte", publie: "etat = 'publiee'", sobre: None },
+    // Publication libre (migration 83) : l'audience se vérifie EN PLUS, par
+    // `publication::visible` (la route des réactions s'en charge).
+    Type { nom: "publication", table: "social.publication", publie: "etat = 'publiee' AND deleted_at IS NULL", sobre: None },
 ];
 
 fn type_de(nom: &str) -> Option<&'static Type> {
@@ -268,10 +271,13 @@ mod tests {
     }
 
     #[test]
-    fn types_et_animaux_suivent_la_migration_82() {
+    fn types_et_animaux_suivent_les_migrations_82_et_83() {
         let sql = include_str!("../../doc/bd/schemas/82_social_reaction.sql");
+        // La liste des types vit désormais dans la 83, qui redéfinit le CHECK.
+        let types = include_str!("../../doc/bd/schemas/83_social_publication.sql");
+        let types = &types[types.find("ADD CONSTRAINT ck_reaction_type_objet").expect("CHECK des types")..];
         for t in TYPES {
-            assert!(sql.contains(&format!("'{}'", t.nom)), "type absent du CHECK : {}", t.nom);
+            assert!(types.contains(&format!("'{}'", t.nom)), "type absent du CHECK : {}", t.nom);
         }
         for a in ANIMAUX {
             assert!(sql.contains(&format!("'{a}'")), "animal absent du CHECK : {a}");
