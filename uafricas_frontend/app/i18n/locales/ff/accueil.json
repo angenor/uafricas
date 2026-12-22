@@ -382,6 +382,19 @@
       "lien_inconnu": "Jokkol ngol wonaa widewo mo min mbaawi tottude.",
       "lien_https": "Ɗakkee jokkol fuɗɗoowol e https://",
       "choisir": "Suɓee neɗɗo gooto tal-tal."
+    },
+    "lieu_detail": "ngam yillaade",
+    "suivants": "Yiy ɗi ɗi rewi",
+    "precedents": "Yiy ɗi ɗi adii",
+    "court": {
+      "proverbe": "Taali",
+      "recette": "Defte",
+      "mot": "Konngol",
+      "idee": "Miijo",
+      "verite": "Miijo meeɗaaɗo",
+      "evenement": "Huuwaandu",
+      "pratique": "Golle moƴƴe",
+      "initiative": "Fuɗɗoode"
     }
   },
   "audience": {

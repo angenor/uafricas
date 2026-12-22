@@ -411,5 +411,69 @@
     "d_africans": "AfricanS",
     "nos": "Ndị mmekọ",
     "partenaires": "anyị"
+  },
+  "fenetre_apropos": {
+    "titre": "Maka AfricanS",
+    "fermer": "Mechie",
+    "photo_alt": "Ahịa jupụtara na ndụ",
+    "mission_sur": "Ọrụ anyị",
+    "mission": "Ịkwalite ụkpụrụ ndị Africa na ndị sitere na Africa maka mmepe na-adigide.",
+    "en_savoir_plus": "Mụtakwuo",
+    "gouv_sur": "Ọchịchị",
+    "gouv": "Itinye ụmụ amaala Africa n’imeziwanye ọchịchị ndọrọ ndọrọ ọchịchị na nke obodo.",
+    "applis_sur": "Ngwa anyị",
+    "applis": "Ngwa {n} iji mee ihe, mụta ihe ma jikọọ, n’ezinụlọ isii.",
+    "part_sur": "Ndị mmekọ anyị",
+    "part_titre": "Ọnụ maka Africa",
+    "option": "Nhọrọ {n}",
+    "sponsors_titre": "Ndị na-akwado ego",
+    "sponsors_qui": "Ntọala · ụlọ ọrụ · ụlọ ọrụ gọọmentị",
+    "sponsors_sous": "Ha na-akwado anyị",
+    "exemples": "Ihe atụ",
+    "exemple": "Ihe atụ",
+    "cette_semaine": "N’izu a",
+    "tous_sponsors": "Ndị niile na-akwado anyị",
+    "place_photo": "Foto nke ọrụ ị na-akwado",
+    "vous": "gị",
+    "votre_organisation": "Nzukọ gị",
+    "place_soutien": "Na-akwado ọrụ ị họọrọ",
+    "devenir_sponsor": "Bụrụ onye nkwado",
+    "tech_titre": "Ndị mmekọ teknụzụ na atụmatụ",
+    "tech_qui": "Mahadum · NGO · ụlọ ọrụ · netwọk ndị nọ n’mba ọzọ",
+    "tech_sous": "Ha na-enye aka n’atụmatụ anyị",
+    "tous_partenaires": "Ndị mmekọ anyị niile",
+    "logo_ici": "Akara gị ebe a",
+    "logo_aide": "ya na weebụsaịtị gị na netwọk gị",
+    "devenir_tech": "Bụrụ onye mmekọ teknụzụ na atụmatụ",
+    "voir_tous": "Hụ ndị niile na-akwado anyị na ndị mmekọ anyị",
+    "revenir_semaine": "Laghachi na nhọrọ izu a",
+    "faq_sur": "Ajụjụ a na-ajụkarị",
+    "faq_titre": "Ajụjụ gị, azịza anyị",
+    "faq_sous": "Isi ihe, n’okwu ole na ole.",
+    "toutes_questions": "Ajụjụ niile",
+    "autre_question": "Ajụjụ ọzọ? Dee anyị",
+    "contact_titre": "Kpọtụrụ anyị",
+    "contact_chapeau": "Ajụjụ, aro, mmekọrịta?",
+    "faq": {
+      "q1": {
+        "q": "Gịnị bụ AfricanS?",
+        "r": "Netwọk mba ụwa na-ezukọta ndị Africa na ndị sitere na Africa gburugburu ụkpụrụ omenala, akụ na ụba na sayensị nke Africa, maka mmepe na-adigide nke kọntinent ahụ.",
+        "geste": "Gụọ ọrụ anyị"
+      },
+      "q2": {
+        "q": "Kedu ka m ga-esi deba aha?",
+        "r": "Pịa “Banye”, wee pịa “Mepụta akaụntụ”. Ozi-e nyocha ga-eme ka akaụntụ gị rụọ ọrụ.",
+        "geste": "Mepụta akaụntụ"
+      },
+      "q3": {
+        "q": "Ikpo okwu a ọ̀ bụ n’efu?",
+        "r": "Ee, maka ndị otu: ndebanye aha na ọrụ ndị bụ isi bụ n’efu. Ikpo okwu a na-adị ndụ site n’ọrụ afọ ofufo nke ndị otu ya na nkwado nke ndị mmekọ ya."
+      },
+      "q4": {
+        "q": "Gịnị bụ mgbanwe ezumike?",
+        "r": "Mgbanwe n’etiti mpaghara Africa na ndị nọ n’mba ọzọ, iji kesaa nkà ma nyefee ihe ọmụma.",
+        "geste": "Hụ mgbanwe ndị ahụ"
+      }
+    }
   }
 }

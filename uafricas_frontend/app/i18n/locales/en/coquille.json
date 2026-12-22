@@ -411,5 +411,69 @@
     "d_africans": "AfricanS",
     "nos": "Our",
     "partenaires": "partners"
+  },
+  "fenetre_apropos": {
+    "titre": "About AfricanS",
+    "fermer": "Close",
+    "photo_alt": "A lively market",
+    "mission_sur": "Our mission",
+    "mission": "Promoting African and Afro-descendant values for sustainable development.",
+    "en_savoir_plus": "Learn more",
+    "gouv_sur": "Governance",
+    "gouv": "Engaging African citizens in improving political and social governance.",
+    "applis_sur": "Our applications",
+    "applis": "{n} applications to act, learn and connect, in six families.",
+    "part_sur": "Our partners",
+    "part_titre": "Together for Africa",
+    "option": "Option {n}",
+    "sponsors_titre": "Financial sponsors",
+    "sponsors_qui": "Foundations · companies · institutions",
+    "sponsors_sous": "They support us",
+    "exemples": "Examples",
+    "exemple": "Example",
+    "cette_semaine": "This week",
+    "tous_sponsors": "All our sponsors",
+    "place_photo": "A photo of the project you fund",
+    "vous": "you",
+    "votre_organisation": "Your organisation",
+    "place_soutien": "Supports the project of your choice",
+    "devenir_sponsor": "Become a sponsor",
+    "tech_titre": "Technical and strategic partners",
+    "tech_qui": "Universities · NGOs · companies · diaspora networks",
+    "tech_sous": "They contribute to our initiatives",
+    "tous_partenaires": "All our partners",
+    "logo_ici": "Your logo here",
+    "logo_aide": "with your website and networks",
+    "devenir_tech": "Become a technical and strategic partner",
+    "voir_tous": "See all our sponsors and partners",
+    "revenir_semaine": "Back to this week’s selection",
+    "faq_sur": "Frequently asked questions",
+    "faq_titre": "Your questions, our answers",
+    "faq_sous": "The essentials, in a few words.",
+    "toutes_questions": "All questions",
+    "autre_question": "Another question? Write to us",
+    "contact_titre": "Contact us",
+    "contact_chapeau": "A question, a suggestion, a collaboration?",
+    "faq": {
+      "q1": {
+        "q": "What is AfricanS?",
+        "r": "An international network bringing Africans and people of African descent together around Africa’s cultural, economic and scientific values, for the continent’s sustainable development.",
+        "geste": "Read our mission"
+      },
+      "q2": {
+        "q": "How do I sign up?",
+        "r": "Tap “Sign in”, then “Create an account”. A verification e-mail activates your account.",
+        "geste": "Create an account"
+      },
+      "q3": {
+        "q": "Is the platform free?",
+        "r": "Yes, for members: signing up and the basic features are free. The platform lives on its members’ volunteering and its partners’ support."
+      },
+      "q4": {
+        "q": "What is the sabbatical exchange?",
+        "r": "Exchanges between African territories and the diaspora, to share skills and pass on know-how.",
+        "geste": "See the exchanges"
+      }
+    }
   }
 }

@@ -382,6 +382,19 @@
       "lien_inconnu": "Lesi sixhumanisi akuyona ividiyo esikwazi ukuyidlala.",
       "lien_https": "Namathisela isixhumanisi esiqala ngo-https://",
       "choisir": "Khetha okungenani umuntu oyedwa."
+    },
+    "lieu_detail": "okuvakashelwa",
+    "suivants": "Bona okulandelayo",
+    "precedents": "Bona okwangaphambili",
+    "court": {
+      "proverbe": "Isaga",
+      "recette": "Iresiphi",
+      "mot": "Igama",
+      "idee": "Umbono",
+      "verite": "Inkolelo engeyiqiniso",
+      "evenement": "Umcimbi",
+      "pratique": "Isenzo esihle",
+      "initiative": "Isinyathelo"
     }
   },
   "audience": {

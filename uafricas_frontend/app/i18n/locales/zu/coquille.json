@@ -411,5 +411,69 @@
     "d_africans": "AfricanS",
     "nos": "Abalingani",
     "partenaires": "bethu"
+  },
+  "fenetre_apropos": {
+    "titre": "Mayelana ne-AfricanS",
+    "fermer": "Vala",
+    "photo_alt": "Imakethe ephithizelayo",
+    "mission_sur": "Umsebenzi wethu",
+    "mission": "Ukuthuthukisa izimiso zase-Afrika nezenzalo yase-Afrika ukuze kube nentuthuko esimeme.",
+    "en_savoir_plus": "Funda kabanzi",
+    "gouv_sur": "Ukubusa",
+    "gouv": "Ukubandakanya izakhamuzi zase-Afrika ekuthuthukiseni ukubusa kwezepolitiki nezenhlalo.",
+    "applis_sur": "Izinhlelo zethu",
+    "applis": "Izinhlelo ezingu-{n} zokwenza, ukufunda nokuxhumana, emindenini eyisithupha.",
+    "part_sur": "Abalingani bethu",
+    "part_titre": "Ndawonye ngenxa ye-Afrika",
+    "option": "Ukukhetha {n}",
+    "sponsors_titre": "Abaxhasi bezimali",
+    "sponsors_qui": "Izisekelo · izinkampani · izikhungo",
+    "sponsors_sous": "Bayasisekela",
+    "exemples": "Izibonelo",
+    "exemple": "Isibonelo",
+    "cette_semaine": "Kuleli sonto",
+    "tous_sponsors": "Bonke abaxhasi bethu",
+    "place_photo": "Isithombe sephrojekthi oyixhasayo",
+    "vous": "wena",
+    "votre_organisation": "Inhlangano yakho",
+    "place_soutien": "Ixhasa iphrojekthi oyikhethayo",
+    "devenir_sponsor": "Yiba umxhasi",
+    "tech_titre": "Abalingani bezobuchwepheshe namasu",
+    "tech_qui": "Amanyuvesi · ama-NGO · izinkampani · amanethiwekhi abasemazweni angaphandle",
+    "tech_sous": "Banikela ezinhlelweni zethu",
+    "tous_partenaires": "Bonke abalingani bethu",
+    "logo_ici": "Ilogo lakho lapha",
+    "logo_aide": "newebhusayithi yakho namanethiwekhi",
+    "devenir_tech": "Yiba umlingani wezobuchwepheshe namasu",
+    "voir_tous": "Bona bonke abaxhasi nabalingani bethu",
+    "revenir_semaine": "Buyela kokukhethiwe kwaleli sonto",
+    "faq_sur": "Imibuzo evame ukubuzwa",
+    "faq_titre": "Imibuzo yakho, izimpendulo zethu",
+    "faq_sous": "Okubalulekile ngamazwi ambalwa.",
+    "toutes_questions": "Yonke imibuzo",
+    "autre_question": "Omunye umbuzo? Sibhalele",
+    "contact_titre": "Xhumana nathi",
+    "contact_chapeau": "Umbuzo, isiphakamiso, ukubambisana?",
+    "faq": {
+      "q1": {
+        "q": "Yini i-AfricanS?",
+        "r": "Inethiwekhi yamazwe ngamazwe ehlanganisa abantu base-Afrika nenzalo yabo mayelana nezimiso zamasiko, zomnotho nezesayensi zase-Afrika, ukuze izwekazi lithuthuke ngokuzinzile.",
+        "geste": "Funda umsebenzi wethu"
+      },
+      "q2": {
+        "q": "Ngingabhalisa kanjani?",
+        "r": "Thinta “Ngena”, bese uthi “Dala i-akhawunti”. I-imeyili yokuqinisekisa ivula i-akhawunti yakho.",
+        "geste": "Dala i-akhawunti"
+      },
+      "q3": {
+        "q": "Ingabe inkundla imahhala?",
+        "r": "Yebo, kumalungu: ukubhalisa nemisebenzi eyisisekelo kumahhala. Inkundla iphila ngokuzinikela kwamalungu ayo nangokwesekwa ngabalingani bayo."
+      },
+      "q4": {
+        "q": "Yini ukushintshana kwekhefu?",
+        "r": "Ukushintshana phakathi kwezindawo zase-Afrika nabasemazweni angaphandle, ukuze kwabelwane ngamakhono kudluliselwe ulwazi.",
+        "geste": "Bona ukushintshana"
+      }
+    }
   }
 }

@@ -382,6 +382,19 @@
       "lien_inconnu": "Tsy horonan-tsary azonay alefa ity rohy ity.",
       "lien_https": "Apetaho rohy manomboka amin'ny https://",
       "choisir": "Mifidiana olona iray farafahakeliny."
+    },
+    "lieu_detail": "fizahan-tany",
+    "suivants": "Hijery ny manaraka",
+    "precedents": "Hijery ny teo aloha",
+    "court": {
+      "proverbe": "Ohabolana",
+      "recette": "Fomba fahandro",
+      "mot": "Teny",
+      "idee": "Hevitra",
+      "verite": "Hevitra diso",
+      "evenement": "Hetsika",
+      "pratique": "Asa tsara",
+      "initiative": "Hetsika vaovao"
     }
   },
   "audience": {

@@ -382,6 +382,19 @@
       "lien_inconnu": "Lìǹkì yìí kì í ṣe fídíò tí a lè ṣe.",
       "lien_https": "Ẹ lẹ lìǹkì tí ó bẹ̀rẹ̀ pẹ̀lú https://",
       "choisir": "Ẹ yan ó kéré tán ẹnìkan."
+    },
+    "lieu_detail": "ìrìnàjò",
+    "suivants": "Wo àwọn tó kàn",
+    "precedents": "Wo àwọn ti tẹ́lẹ̀",
+    "court": {
+      "proverbe": "Òwe",
+      "recette": "Ìlànà oúnjẹ",
+      "mot": "Ọ̀rọ̀",
+      "idee": "Èrò",
+      "verite": "Èrò àtọwọ́dọ́wọ́",
+      "evenement": "Ìṣẹ̀lẹ̀",
+      "pratique": "Iṣẹ́ rere",
+      "initiative": "Ìgbésẹ̀"
     }
   },
   "audience": {

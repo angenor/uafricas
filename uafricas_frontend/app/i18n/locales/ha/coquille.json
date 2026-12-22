@@ -411,5 +411,69 @@
     "d_africans": "AfricanS",
     "nos": "Abokan",
     "partenaires": "hulɗarmu"
+  },
+  "fenetre_apropos": {
+    "titre": "Game da AfricanS",
+    "fermer": "Rufe",
+    "photo_alt": "Kasuwa mai cike da jama’a",
+    "mission_sur": "Manufarmu",
+    "mission": "Haɓaka dabi’un Afirka da na zuriyar Afirka don ci gaba mai ɗorewa.",
+    "en_savoir_plus": "Ƙara sani",
+    "gouv_sur": "Shugabanci",
+    "gouv": "Shigar da ’yan Afirka cikin inganta shugabanci na siyasa da zamantakewa.",
+    "applis_sur": "Manhajojinmu",
+    "applis": "Manhajoji {n} don aiki, koyo da haɗuwa, a cikin iyalai shida.",
+    "part_sur": "Abokan hulɗarmu",
+    "part_titre": "Tare don Afirka",
+    "option": "Zaɓi na {n}",
+    "sponsors_titre": "Masu ɗaukar nauyin kuɗi",
+    "sponsors_qui": "Gidauniyoyi · kamfanoni · cibiyoyi",
+    "sponsors_sous": "Suna tallafa mana",
+    "exemples": "Misalai",
+    "exemple": "Misali",
+    "cette_semaine": "Wannan makon",
+    "tous_sponsors": "Duk masu ɗaukar nauyinmu",
+    "place_photo": "Hoton aikin da kuke ɗaukar nauyi",
+    "vous": "ku",
+    "votre_organisation": "Ƙungiyarku",
+    "place_soutien": "Yana tallafa wa aikin da kuka zaɓa",
+    "devenir_sponsor": "Zama mai ɗaukar nauyi",
+    "tech_titre": "Abokan hulɗa na fasaha da dabaru",
+    "tech_qui": "Jami’o’i · ƙungiyoyi masu zaman kansu · kamfanoni · cibiyoyin ’yan ƙasashen waje",
+    "tech_sous": "Suna ba da gudummawa ga shirye-shiryenmu",
+    "tous_partenaires": "Duk abokan hulɗarmu",
+    "logo_ici": "Tambarinku a nan",
+    "logo_aide": "tare da shafinku da hanyoyin sadarwarku",
+    "devenir_tech": "Zama abokin hulɗa na fasaha da dabaru",
+    "voir_tous": "Duba duk masu ɗaukar nauyi da abokan hulɗarmu",
+    "revenir_semaine": "Koma zuwa zaɓin wannan makon",
+    "faq_sur": "Tambayoyin da ake yawan yi",
+    "faq_titre": "Tambayoyinku, amsoshinmu",
+    "faq_sous": "Muhimman abubuwa a taƙaice.",
+    "toutes_questions": "Duk tambayoyi",
+    "autre_question": "Wata tambaya? Ku rubuto mana",
+    "contact_titre": "Tuntuɓe mu",
+    "contact_chapeau": "Tambaya, shawara, haɗin gwiwa?",
+    "faq": {
+      "q1": {
+        "q": "Menene AfricanS?",
+        "r": "Cibiya ta ƙasa da ƙasa da ke haɗa ’yan Afirka da zuriyarsu a kan dabi’un al’ada, tattalin arziki da kimiyya na Afirka, don ci gaban nahiyar mai ɗorewa.",
+        "geste": "Karanta manufarmu"
+      },
+      "q2": {
+        "q": "Ta yaya zan yi rajista?",
+        "r": "Danna “Shiga”, sannan “Ƙirƙiri asusu”. Imel na tabbatarwa zai kunna asusunka.",
+        "geste": "Ƙirƙiri asusu"
+      },
+      "q3": {
+        "q": "Shin dandalin kyauta ne?",
+        "r": "I, ga mambobi: rajista da ayyukan farko kyauta ne. Dandalin yana rayuwa ne ta aikin sa-kai na mambobinsa da tallafin abokan hulɗarsa."
+      },
+      "q4": {
+        "q": "Menene musayar hutu?",
+        "r": "Musaya tsakanin yankunan Afirka da ’yan ƙasashen waje, don raba ƙwarewa da isar da sana’o’i.",
+        "geste": "Duba musayar"
+      }
+    }
   }
 }

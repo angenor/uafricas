@@ -382,6 +382,19 @@
       "lien_inconnu": "ይህ ሊንክ ልናጫውተው የምንችለው ቪዲዮ አይደለም።",
       "lien_https": "በhttps:// የሚጀምር ሊንክ ይለጥፉ",
       "choisir": "ቢያንስ አንድ ሰው ይምረጡ።"
+    },
+    "lieu_detail": "የጉብኝት",
+    "suivants": "ቀጣዮቹን ይመልከቱ",
+    "precedents": "ቀዳሚዎቹን ይመልከቱ",
+    "court": {
+      "proverbe": "ምሳሌ",
+      "recette": "የምግብ አዘገጃጀት",
+      "mot": "ቃል",
+      "idee": "ሐሳብ",
+      "verite": "የተለመደ እምነት",
+      "evenement": "ዝግጅት",
+      "pratique": "መልካም ተግባር",
+      "initiative": "ተነሳሽነት"
     }
   },
   "audience": {

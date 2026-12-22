@@ -411,5 +411,69 @@
     "d_africans": "AfricanS",
     "nos": "Àwọn alábàáṣiṣẹ́pọ̀",
     "partenaires": "wa"
+  },
+  "fenetre_apropos": {
+    "titre": "Nípa AfricanS",
+    "fermer": "Pa á dé",
+    "photo_alt": "Ọjà tó kún fún èrò",
+    "mission_sur": "Iṣẹ́ àfojúsùn wa",
+    "mission": "Gbígbé àṣà Áfíríkà àti ti àwọn ìran Áfíríkà lárugẹ fún ìdàgbàsókè tó lọ́jọ́ pípẹ́.",
+    "en_savoir_plus": "Mọ̀ sí i",
+    "gouv_sur": "Ìṣèjọba",
+    "gouv": "Kíkó àwọn ọmọ Áfíríkà sínú ìmúdára ìṣèjọba òṣèlú àti àwùjọ.",
+    "applis_sur": "Àwọn ohun èlò wa",
+    "applis": "Àwọn ohun èlò {n} láti ṣiṣẹ́, kẹ́kọ̀ọ́ àti ní àjọṣe, ní ìdílé mẹ́fà.",
+    "part_sur": "Àwọn alábàáṣiṣẹ́pọ̀ wa",
+    "part_titre": "Papọ̀ fún Áfíríkà",
+    "option": "Àṣàyàn {n}",
+    "sponsors_titre": "Àwọn onígbọ̀wọ́ owó",
+    "sponsors_qui": "Àwọn àjọ · ilé-iṣẹ́ · ilé-ẹ̀kọ́",
+    "sponsors_sous": "Wọ́n ń ṣe àtìlẹ́yìn fún wa",
+    "exemples": "Àpẹẹrẹ",
+    "exemple": "Àpẹẹrẹ",
+    "cette_semaine": "Ọ̀sẹ̀ yìí",
+    "tous_sponsors": "Gbogbo àwọn onígbọ̀wọ́ wa",
+    "place_photo": "Fọ́tò iṣẹ́ àkànṣe tí ẹ ń ṣe onígbọ̀wọ́ fún",
+    "vous": "ẹ̀yin",
+    "votre_organisation": "Àjọ yín",
+    "place_soutien": "Ń ṣe àtìlẹ́yìn fún iṣẹ́ tí ẹ yàn",
+    "devenir_sponsor": "Di onígbọ̀wọ́",
+    "tech_titre": "Àwọn alábàáṣiṣẹ́pọ̀ ìmọ̀-ẹ̀rọ àti ọgbọ́n",
+    "tech_qui": "Ilé-ẹ̀kọ́ gíga · àjọ aládàáni · ilé-iṣẹ́ · àwọn ẹgbẹ́ ará òkèèrè",
+    "tech_sous": "Wọ́n ń kópa nínú àwọn ìgbésẹ̀ wa",
+    "tous_partenaires": "Gbogbo àwọn alábàáṣiṣẹ́pọ̀ wa",
+    "logo_ici": "Àmì yín níbí",
+    "logo_aide": "pẹ̀lú ojú-òpó àti àwọn ìkànnì yín",
+    "devenir_tech": "Di alábàáṣiṣẹ́pọ̀ ìmọ̀-ẹ̀rọ àti ọgbọ́n",
+    "voir_tous": "Wo gbogbo àwọn onígbọ̀wọ́ àti alábàáṣiṣẹ́pọ̀ wa",
+    "revenir_semaine": "Padà sí àṣàyàn ọ̀sẹ̀ yìí",
+    "faq_sur": "Àwọn ìbéèrè tí wọ́n sábà ń béèrè",
+    "faq_titre": "Ìbéèrè yín, ìdáhùn wa",
+    "faq_sous": "Kókó ọ̀rọ̀ ní ṣókí.",
+    "toutes_questions": "Gbogbo ìbéèrè",
+    "autre_question": "Ìbéèrè mìíràn? Ẹ kọ̀wé sí wa",
+    "contact_titre": "Ẹ kàn sí wa",
+    "contact_chapeau": "Ìbéèrè, àbá, àjọṣepọ̀?",
+    "faq": {
+      "q1": {
+        "q": "Kí ni AfricanS?",
+        "r": "Ìkànnì àgbáyé tó ń kó àwọn ọmọ Áfíríkà àti ìran wọn jọ yíká àṣà, ọrọ̀ ajé àti sáyẹ́ǹsì Áfíríkà, fún ìdàgbàsókè tó lọ́jọ́ pípẹ́ ti ilẹ̀ náà.",
+        "geste": "Ka iṣẹ́ àfojúsùn wa"
+      },
+      "q2": {
+        "q": "Báwo ni mo ṣe lè forúkọ sílẹ̀?",
+        "r": "Tẹ “Wọlé”, lẹ́yìn náà “Ṣẹ̀dá àkọọ́lẹ̀”. Ímeèlì ìjẹ́rìísí yóò mú àkọọ́lẹ̀ yín ṣiṣẹ́.",
+        "geste": "Ṣẹ̀dá àkọọ́lẹ̀"
+      },
+      "q3": {
+        "q": "Ṣé ọ̀fẹ́ ni pèpéle náà?",
+        "r": "Bẹ́ẹ̀ ni, fún àwọn ọmọ ẹgbẹ́: ìforúkọsílẹ̀ àti àwọn iṣẹ́ ìpìlẹ̀ jẹ́ ọ̀fẹ́. Pèpéle náà ń gbé nípa iṣẹ́ àṣesínú àwọn ọmọ ẹgbẹ́ àti àtìlẹ́yìn àwọn alábàáṣiṣẹ́pọ̀."
+      },
+      "q4": {
+        "q": "Kí ni pàṣípààrọ̀ ìsinmi?",
+        "r": "Pàṣípààrọ̀ láàrin àwọn agbègbè Áfíríkà àti àwọn ará òkèèrè, láti pín ọgbọ́n àti láti fi ìmọ̀ ṣíṣe lélẹ̀.",
+        "geste": "Wo àwọn pàṣípààrọ̀"
+      }
+    }
   }
 }

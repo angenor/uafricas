@@ -411,5 +411,69 @@
     "d_africans": "AfricanS",
     "nos": "Sunu",
     "partenaires": "àndandoo"
+  },
+  "fenetre_apropos": {
+    "titre": "Ci mbiru AfricanS",
+    "fermer": "Tëj",
+    "photo_alt": "Marse bu fees dell",
+    "mission_sur": "Sunu yoon",
+    "mission": "Yokk gëm-gëm yu Afrig ak yu askanu Afrig ngir suqali gu yàgg.",
+    "en_savoir_plus": "Xam ci lu ëpp",
+    "gouv_sur": "Jiite",
+    "gouv": "Boole doomi Afrig yi ci suqali jiite politig ak askan.",
+    "applis_sur": "Sunu jumtukaay yi",
+    "applis": "{n} jumtukaay ngir jëf, jàng ak jokkoo, ci juróom-benni njaboot.",
+    "part_sur": "Sunu àndandoo yi",
+    "part_titre": "Ànd ngir Afrig",
+    "option": "Tànneef {n}",
+    "sponsors_titre": "Ñiy jàppale ci xaalis",
+    "sponsors_qui": "Fondaasioŋ · liggéeyukaay · kurél",
+    "sponsors_sous": "Ñoo nu jàppale",
+    "exemples": "Misaal",
+    "exemple": "Misaal",
+    "cette_semaine": "Ayubés bii",
+    "tous_sponsors": "Sunu ñiy jàppale ñépp",
+    "place_photo": "Nataalu liggéey bi ngay jàppale",
+    "vous": "yow",
+    "votre_organisation": "Sa kurél",
+    "place_soutien": "Di jàppale liggéey bi nga tànn",
+    "devenir_sponsor": "Nekk ñiy jàppale",
+    "tech_titre": "Àndandoo ci xarala ak pexe",
+    "tech_qui": "Daara ju kawe · ONG · liggéeyukaay · lëkkalekaay diaspora",
+    "tech_sous": "Ñoo booloo ci sunu ndàmmal yi",
+    "tous_partenaires": "Sunu àndandoo yépp",
+    "logo_ici": "Sa logo fii",
+    "logo_aide": "ak sa sit ak say lëkkalekaay",
+    "devenir_tech": "Nekk àndandoo ci xarala ak pexe",
+    "voir_tous": "Gis sunu ñiy jàppale ak sunu àndandoo yépp",
+    "revenir_semaine": "Dellu ci tànneefu ayubés bi",
+    "faq_sur": "Laaj yi ñuy faral di laaj",
+    "faq_titre": "Seen laaj, sunu tontu",
+    "faq_sous": "Li am solo, ci kàddu yu néew.",
+    "toutes_questions": "Laaj yépp",
+    "autre_question": "Beneen laaj? Bindal nu",
+    "contact_titre": "Jokkool ak nun",
+    "contact_chapeau": "Laaj, xalaat, liggéey ànd?",
+    "faq": {
+      "q1": {
+        "q": "Lan la AfricanS?",
+        "r": "Lëkkalekaay bu àddina bu dajale doomi Afrig ak seen askan ci gëm-gëmu aada, koom ak xam-xamu Afrig, ngir suqali gu yàgg ci kontinaa bi.",
+        "geste": "Jàngal sunu yoon"
+      },
+      "q2": {
+        "q": "Naka laa mana bindu?",
+        "r": "Bësal « Dugg », te « Sos kont ». Imeel bu firndeel day taal sa kont.",
+        "geste": "Sos kont"
+      },
+      "q3": {
+        "q": "Ndax jëfandikoo bi dafa ñàkk pey?",
+        "r": "Waaw, ngir ñi bokk: bindu ak liggéey yu njëkk yi amul pey. Jëfandikoo bi dafay dund ci liggéeyu bopp ñi ko bokk ak ndimbalu àndandoo yi."
+      },
+      "q4": {
+        "q": "Lan la weccoo noflaay?",
+        "r": "Weccoo diggante gox yu Afrig ak diaspora, ngir séddoo xam-xam ak jàppale mbir.",
+        "geste": "Gis weccoo yi"
+      }
+    }
   }
 }

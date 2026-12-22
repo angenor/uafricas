@@ -382,6 +382,19 @@
       "lien_inconnu": "هذا الرابط ليس فيديو نستطيع تشغيله.",
       "lien_https": "ألصقوا رابطًا يبدأ بـ https://",
       "choisir": "اختاروا شخصًا واحدًا على الأقل."
+    },
+    "lieu_detail": "سياحي",
+    "suivants": "عرض التالي",
+    "precedents": "عرض السابق",
+    "court": {
+      "proverbe": "مثل",
+      "recette": "وصفة",
+      "mot": "كلمة",
+      "idee": "فكرة",
+      "verite": "فكرة شائعة",
+      "evenement": "حدث",
+      "pratique": "فعل حسن",
+      "initiative": "مبادرة"
     }
   },
   "audience": {

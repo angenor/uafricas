@@ -382,6 +382,19 @@
       "lien_inconnu": "This link is not a video we can play.",
       "lien_https": "Paste a link that starts with https://",
       "choisir": "Choose at least one person."
+    },
+    "lieu_detail": "to visit",
+    "suivants": "See the next ones",
+    "precedents": "See the previous ones",
+    "court": {
+      "proverbe": "Proverb",
+      "recette": "Recipe",
+      "mot": "Word",
+      "idee": "Idea",
+      "verite": "Myth",
+      "evenement": "Event",
+      "pratique": "Good deed",
+      "initiative": "Initiative"
     }
   },
   "audience": {

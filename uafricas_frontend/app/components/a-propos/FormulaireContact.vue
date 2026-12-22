@@ -18,6 +18,23 @@
     </button>
   </div>
 
+  <!-- Variante de la fenêtre « À propos » (maquette du fil v2) : champs sable, bouton pleine largeur. -->
+  <form v-else-if="carnet" class="relative grid gap-2.5" @submit.prevent="envoyer">
+    <div class="grid gap-2.5 sm:grid-cols-2">
+      <label :class="LIBELLE">{{ t('apropos.contact.nom_complet') }}<input v-model="formulaire.nom" :class="CHAMP" required autocomplete="name" maxlength="120" :disabled="enCours" :placeholder="t('auth.champs.nom_placeholder')"></label>
+      <label :class="LIBELLE">{{ t('auth.champs.email') }}<input v-model="formulaire.email" :class="CHAMP" type="email" required autocomplete="email" maxlength="254" :disabled="enCours" :placeholder="t('auth.champs.email_placeholder')"></label>
+    </div>
+    <label :class="LIBELLE">{{ t('apropos.contact.sujet') }}<input v-model="formulaire.sujet" :class="CHAMP" required maxlength="150" :disabled="enCours" :placeholder="t('apropos.contact.sujet_placeholder')"></label>
+    <label :class="LIBELLE">{{ t('apropos.contact.message') }}<textarea v-model="formulaire.message" :class="CHAMP" required rows="4" maxlength="5000" :disabled="enCours" :placeholder="t('apropos.contact.message_placeholder')" /></label>
+    <div class="absolute size-px overflow-hidden opacity-0" aria-hidden="true">
+      <input v-model="formulaire.site_web" type="text" name="site_web" tabindex="-1" autocomplete="off">
+    </div>
+    <p v-if="erreur" role="alert" class="text-[14px]/[1.5] text-af-faux">{{ t(erreur, { email: EMAIL_EQUIPE }) }}</p>
+    <button type="submit" class="mt-1 min-h-[46px] rounded bg-af-chocolat px-4 text-[16px] font-bold text-af-surface transition-colors duration-150 hover:bg-af-tampon disabled:opacity-60" :disabled="enCours">
+      {{ enCours ? t('apropos.contact.envoi_en_cours') : t('apropos.contact.envoyer') }}
+    </button>
+  </form>
+
   <form v-else class="@container relative flex flex-col gap-4" @submit.prevent="envoyer">
     <div class="grid gap-4 @md:grid-cols-2">
       <AfricansChamp
@@ -89,7 +106,11 @@
  */
 import { useUserStore } from '~/stores/user'
 
+defineProps<{ carnet?: boolean }>()
+
 const EMAIL_EQUIPE = 'uafricas@gmail.com'
+const LIBELLE = 'grid gap-1 text-[14px] font-semibold text-af-encre'
+const CHAMP = 'w-full resize-y rounded border border-af-bordure bg-af-fond px-3 py-2.5 text-[15px]/[1.4] font-normal text-af-encre placeholder:text-af-atone focus:border-af-chocolat focus:bg-af-surface focus:outline-2 focus:outline-af-chocolat'
 const MESSAGE_MIN = 10
 
 const { t } = useI18n()

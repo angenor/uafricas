@@ -32,7 +32,7 @@
         <span class="grid size-[34px] shrink-0 place-items-center rounded-full bg-af-surface text-af-chocolat"><AfricansIconeMenu nom="map-pin" class="size-5" /></span>
         <span class="grid min-w-0 flex-1">
           <small class="text-[12px] text-af-atone">{{ t('accueil.aujourdhui.vous_vivez_a') }}</small>
-          <select :value="donnees?.pays_residence?.id ?? ''" class="w-full cursor-pointer border-0 bg-transparent p-0 text-[16px]/[1.3] font-bold text-af-encre" @change="changerPays(($event.target as HTMLSelectElement).value)">
+          <select :value="donnees?.pays_residence?.id ?? ''" class="mt-1 min-h-[34px] w-full cursor-pointer rounded-md border border-af-bordure bg-af-surface px-2 text-[14px] font-semibold text-af-encre focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-indigo" @change="changerPays(($event.target as HTMLSelectElement).value)">
             <option value="" disabled>{{ t('accueil.aujourdhui.choisir_pays') }}</option>
             <option v-for="p in pays" :key="p.id" :value="p.id">{{ p.nom }}</option>
           </select>

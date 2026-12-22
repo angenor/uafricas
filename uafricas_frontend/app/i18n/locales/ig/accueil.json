@@ -382,6 +382,19 @@
       "lien_inconnu": "Njikọ a abụghị vidiyo anyị nwere ike ịkpọ.",
       "lien_https": "Mado njikọ na-amalite na https://",
       "choisir": "Họrọ opekata mpe otu onye."
+    },
+    "lieu_detail": "nleta",
+    "suivants": "Hụ ndị na-esote",
+    "precedents": "Hụ ndị gara aga",
+    "court": {
+      "proverbe": "Ilu",
+      "recette": "Usoro nri",
+      "mot": "Okwu",
+      "idee": "Echiche",
+      "verite": "Echiche ụgha",
+      "evenement": "Mmemme",
+      "pratique": "Omume ọma",
+      "initiative": "Atụmatụ"
     }
   },
   "audience": {

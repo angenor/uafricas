@@ -382,6 +382,19 @@
       "lien_inconnu": "Wannan mahaɗin ba bidiyo ba ne da muka iya kunnawa.",
       "lien_https": "Liƙa mahaɗin da ya fara da https://",
       "choisir": "Zaɓi aƙalla mutum ɗaya."
+    },
+    "lieu_detail": "na yawon buɗe ido",
+    "suivants": "Duba na gaba",
+    "precedents": "Duba na baya",
+    "court": {
+      "proverbe": "Karin magana",
+      "recette": "Girki",
+      "mot": "Kalma",
+      "idee": "Ra’ayi",
+      "verite": "Tunanin da aka saba",
+      "evenement": "Taron biki",
+      "pratique": "Kyakkyawan aiki",
+      "initiative": "Shiri"
     }
   },
   "audience": {

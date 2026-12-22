@@ -1,127 +1,179 @@
 <template>
-  <!-- « Qu'avez-vous à partager ? » puis une rangée d'actions. Une publication
-       libre s'écrit ici ; les autres envois ouvrent le formulaire qui existe
-       déjà dans leur application (étape 3). -->
-  <section class="rounded-lg border border-af-bordure bg-af-surface p-4">
+  <!-- « Qu'avez-vous à partager ? » puis la rangée des gestes, comme dans la
+       maquette : sur ordinateur, des tuiles qui défilent (flèche) suivies de
+       « Plus », qui déplie toute la liste ; sur téléphone, quatre tuiles
+       entières (Photo, Lieu, Vendre ou acheter, Plus). Une publication libre
+       s'écrit ici ; les autres gestes ouvrent le formulaire de leur application. -->
+  <section class="rounded-lg bg-af-surface px-3 pt-3 pb-3.5 md:px-[18px] md:pt-4">
     <div class="flex items-center gap-3">
-      <AfricansAvatar :nom="nom" :src="photo" :taille="44" />
+      <label class="relative shrink-0 cursor-pointer rounded-full focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-af-indigo" :title="t('accueil.publier.photo')">
+        <AfricansAvatar :nom="nom" :src="photo" :taille="52" />
+        <span class="absolute -end-0.5 -bottom-0.5 grid size-[22px] place-items-center rounded-full border-2 border-af-surface bg-af-encre text-af-surface" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="size-3 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z" /><circle cx="12" cy="13" r="3.2" /></svg>
+        </span>
+        <span class="sr-only">{{ t('accueil.publier.photo') }} {{ t('accueil.publier.photo_detail') }}</span>
+        <input type="file" accept="image/jpeg,image/png,image/webp,video/*" multiple class="sr-only" @change="choisir">
+      </label>
       <button
         type="button"
-        class="min-h-11 flex-1 rounded-full border border-af-bordure px-4 text-start text-[16px]/[1.4] text-af-atone transition-colors duration-150 hover:border-af-encre"
+        class="min-h-[54px] flex-1 rounded-lg bg-af-fond px-3.5 text-start text-[16px]/[1.4] text-af-atone transition-colors duration-150 hover:bg-af-sable md:px-[18px]"
         @click="emit('ecrire', [])"
       >
         {{ t('accueil.publier.case') }}
       </button>
     </div>
 
-    <div role="group" :aria-label="t('accueil.publier.actions_label')" class="mt-3 grid grid-cols-4 gap-1 border-t border-af-bordure pt-3 lg:flex lg:flex-wrap">
-      <label class="flex cursor-pointer flex-col items-center gap-1 rounded px-1 py-2 text-center text-[13px]/[1.2] text-af-encre hover:bg-af-fond focus-within:outline-2 focus-within:outline-af-chocolat lg:flex-row lg:gap-2 lg:px-3 lg:text-[14px]">
-        <font-awesome-icon icon="fa-solid fa-photo-film" class="text-lg text-af-chocolat lg:text-base" />
-        <span>{{ t('accueil.publier.photo') }}<span class="ms-1 hidden lg:inline">{{ t('accueil.publier.photo_detail') }}</span></span>
-        <input type="file" accept="image/jpeg,image/png,image/webp,video/*" multiple class="sr-only" @change="choisir">
-      </label>
-      <template v-for="(a, i) in VISIBLES" :key="a.cle">
-        <button
-          v-if="a.evenement"
-          type="button"
-          class="flex-col items-center gap-1 rounded px-1 py-2 text-center text-[13px]/[1.2] text-af-encre hover:bg-af-fond lg:flex-row lg:gap-2 lg:px-3 lg:text-[14px]"
-          :class="i < 2 ? 'flex' : 'hidden lg:flex'"
-          @click="emit(a.evenement)"
+    <div
+      role="group"
+      :aria-label="t('accueil.publier.actions_label')"
+      class="mt-2.5 grid grid-cols-4 gap-1.5 md:flex md:items-center md:gap-2"
+      :class="tout && 'md:flex-wrap'"
+    >
+      <button
+        v-if="debut === false && !tout"
+        type="button"
+        class="hidden size-[34px] shrink-0 place-items-center rounded-full bg-af-sable-fonce text-af-chocolat hover:bg-af-chocolat hover:text-af-surface md:grid"
+        :aria-label="t('accueil.publier.precedents')"
+        @click="defiler(-1)"
+      >
+        <svg viewBox="0 0 24 24" class="size-[18px] fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+      </button>
+
+      <div
+        ref="bande"
+        class="contents md:flex md:min-w-0 md:flex-1 md:gap-2 md:[scrollbar-width:none] md:[&::-webkit-scrollbar]:hidden"
+        :class="tout ? 'md:basis-full md:flex-wrap' : 'md:snap-x md:snap-proximity md:overflow-x-auto'"
+        @scroll.passive="mesurer"
+      >
+        <!-- Photo ou vidéo : la seule tuile pleine. -->
+        <label :class="[TUILE, 'cursor-pointer border-af-chocolat bg-af-chocolat text-af-surface hover:border-af-chocolat-fonce hover:bg-af-chocolat-fonce focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-af-indigo']">
+          <span :class="[ROND, 'bg-af-surface/20']" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z" /><circle cx="12" cy="13" r="3.2" /></svg>
+          </span>
+          <b class="font-semibold">{{ t('accueil.publier.photo') }}<span class="ms-1 hidden text-[12px] font-normal text-af-sable md:inline">{{ t('accueil.publier.photo_detail') }}</span></b>
+          <input type="file" accept="image/jpeg,image/png,image/webp,video/*" multiple class="sr-only" @change="choisir">
+        </label>
+
+        <component
+          :is="g.evenement ? 'button' : NuxtLink"
+          v-for="(g, i) in GESTES"
+          :key="g.cle"
+          v-bind="g.evenement ? { type: 'button' } : { to: g.vers }"
+          :class="[TUILE, 'border-af-bordure bg-af-surface text-af-encre hover:border-af-encre', !tout && i >= 2 ? 'hidden md:inline-flex' : '']"
+          @click="g.evenement && emit(g.evenement)"
         >
-          <font-awesome-icon :icon="a.icone" class="text-lg text-af-chocolat lg:text-base" />
-          <span>{{ t(`accueil.publier.envois.${a.cle}`) }}</span>
-        </button>
-        <NuxtLink
-          v-else
-          :to="a.vers"
-          class="flex-col items-center gap-1 rounded px-1 py-2 text-center text-[13px]/[1.2] text-af-encre hover:bg-af-fond lg:flex-row lg:gap-2 lg:px-3 lg:text-[14px]"
-          :class="i < 2 ? 'flex' : 'hidden lg:flex'"
-        >
-          <font-awesome-icon :icon="a.icone" class="text-lg text-af-chocolat lg:text-base" />
-          <span>{{ t(`accueil.publier.envois.${a.cle}`) }}</span>
-        </NuxtLink>
-      </template>
+          <span :class="ROND" :style="{ background: TEINTES[(i + 1) % TEINTES.length] }" aria-hidden="true"><FilIcone :nom="g.icone" class="size-[22px]" /></span>
+          <b class="font-semibold">
+            <span class="md:hidden">{{ t(g.long) }}</span>
+            <span class="hidden md:inline">{{ t(g.court) }}</span>
+            <span v-if="g.detail" class="ms-1 hidden text-[12px] font-normal text-af-atone md:inline">{{ t(g.detail) }}</span>
+          </b>
+        </component>
+      </div>
+
+      <button
+        v-if="fin === false && !tout"
+        type="button"
+        class="hidden size-[34px] shrink-0 place-items-center rounded-full bg-af-chocolat text-af-surface hover:bg-af-chocolat-fonce md:grid"
+        :aria-label="t('accueil.publier.suivants')"
+        @click="defiler(1)"
+      >
+        <svg viewBox="0 0 24 24" class="size-[18px] fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </button>
+
       <button
         type="button"
         :aria-expanded="tout"
-        :aria-controls="idSuite"
-        class="flex flex-col items-center gap-1 rounded px-1 py-2 text-center text-[13px]/[1.2] text-af-encre hover:bg-af-fond lg:ms-auto lg:flex-row lg:gap-2 lg:px-3 lg:text-[14px]"
-        @click="tout = !tout"
+        :class="[TUILE, 'border-af-bordure bg-af-surface text-af-encre hover:border-af-chocolat', tout ? 'border-af-chocolat md:ms-auto' : '']"
+        @click="basculer"
       >
-        <font-awesome-icon :icon="tout ? 'fa-solid fa-minus' : 'fa-solid fa-plus'" class="text-lg text-af-chocolat lg:text-base" />
-        <span>{{ tout ? t('accueil.publier.moins') : t('accueil.publier.plus') }}</span>
+        <span :class="[ROND, 'bg-[#DFE0EE] text-af-indigo']" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="size-4 fill-none stroke-current" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path v-if="tout" d="M19 12H5M11 6l-6 6 6 6" /><path v-else d="M12 5v14M5 12h14" /></svg>
+        </span>
+        <b class="font-semibold">{{ tout ? t('accueil.publier.moins') : t('accueil.publier.plus') }}</b>
       </button>
     </div>
-
-    <ul v-if="tout" :id="idSuite" class="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2">
-      <!-- Proverbe est déjà dans la rangée sur ordinateur : rien ne paraît deux fois. -->
-      <li v-for="(a, i) in suite" :key="a.cle" :class="i === 0 ? 'lg:hidden' : ''">
-        <component
-          :is="a.evenement ? 'button' : NuxtLink"
-          v-bind="a.evenement ? { type: 'button' } : { to: a.vers }"
-          class="flex w-full items-center gap-3 rounded px-3 py-2 text-start hover:bg-af-fond"
-          @click="a.evenement && emit(a.evenement)"
-        >
-          <font-awesome-icon :icon="a.icone" class="w-5 text-af-chocolat" />
-          <span class="min-w-0">
-            <span class="block text-[14px]/[1.3] font-semibold text-af-encre">{{ t(`accueil.publier.envois.${a.cle}`) }}</span>
-            <span class="block text-[12px]/[1.3] text-af-atone">{{ nomApplication(a.application) }}</span>
-          </span>
-        </component>
-      </li>
-    </ul>
   </section>
 </template>
 
 <script setup lang="ts">
 import { NuxtLink } from '#components'
-import { MODULES_AFRICANS } from '~/utils/navigation-modules'
+import type { NomIconeFil } from '~/utils/iconesFil'
 
-interface Envoi {
+interface Geste {
   cle: string
-  icone: string
-  application: string
+  icone: NomIconeFil
+  long: string
+  court: string
+  detail?: string
   vers?: string
   evenement?: 'proverbe'
 }
 
 /**
- * Les envois vers une application : leur formulaire existe déjà, on y mène.
- * Les questionnaires question par question de la maquette (et le conte, la
- * question à un aîné, qui n'ont pas de formulaire membre) viendront plus tard.
+ * Les gestes de la maquette (PENDENTIFS, ordre « court » : Lieu et Vendre ou
+ * acheter d'abord, la recette à la fin), avec leurs dessins (SORTES). Le
+ * conte et la question à un aîné n'ont pas de formulaire membre : absents.
  */
-const ENVOIS: Envoi[] = [
-  { cle: 'lieu', icone: 'fa-solid fa-location-dot', application: 'afripulse', vers: '/afripulse/contribuer' },
-  { cle: 'annonce', icone: 'fa-solid fa-store', application: 'afrozmarket', vers: '/marche-africain/annonces?publier=1' },
-  { cle: 'proverbe', icone: 'fa-solid fa-quote-left', application: 'codimoi', evenement: 'proverbe' },
-  { cle: 'evenement', icone: 'fa-solid fa-calendar-days', application: 'africalive', vers: '/evenements/liste?proposer=1' },
-  { cle: 'recette', icone: 'fa-solid fa-utensils', application: 'afripulse', vers: '/afripulse/contribuer' },
-  { cle: 'mot', icone: 'fa-solid fa-language', application: 'afrolang', vers: '/afrolang/lexique?proposer=1' },
-  { cle: 'idee', icone: 'fa-solid fa-lightbulb', application: 'ideaforces', vers: '/universite/gouvernance/ideaforces?proposer=1' },
-  { cle: 'verite', icone: 'fa-solid fa-scale-balanced', application: 'factcheck', vers: '/universite/gouvernance/factcheck?proposer=1' },
-  { cle: 'pratique', icone: 'fa-solid fa-thumbs-up', application: 'goodways', vers: '/universite/gouvernance/goodways?proposer=1' },
-  { cle: 'initiative', icone: 'fa-solid fa-globe', application: 'africans_international', vers: '/africantives?publier=1' },
-  { cle: 'video', icone: 'fa-solid fa-video', application: 'africalive', vers: '/evenements/videos?publier=1' },
+const GESTES: Geste[] = [
+  { cle: 'lieu', icone: 'decouvrir', long: 'accueil.publier.envois.lieu', court: 'accueil.publier.envois.lieu', detail: 'accueil.publier.lieu_detail', vers: '/afripulse/contribuer' },
+  { cle: 'annonce', icone: 'nid', long: 'accueil.publier.envois.annonce', court: 'accueil.publier.envois.annonce', vers: '/marche-africain/annonces?publier=1' },
+  { cle: 'proverbe', icone: 'bulles', long: 'accueil.publier.envois.proverbe', court: 'accueil.publier.court.proverbe', evenement: 'proverbe' },
+  { cle: 'mot', icone: 'ecouter', long: 'accueil.publier.envois.mot', court: 'accueil.publier.court.mot', vers: '/afrolang/lexique?proposer=1' },
+  { cle: 'idee', icone: 'apprendre', long: 'accueil.publier.envois.idee', court: 'accueil.publier.court.idee', vers: '/universite/gouvernance/ideaforces?proposer=1' },
+  { cle: 'verite', icone: 'loupe', long: 'accueil.publier.envois.verite', court: 'accueil.publier.court.verite', vers: '/universite/gouvernance/factcheck?proposer=1' },
+  { cle: 'evenement', icone: 'rencontrer', long: 'accueil.publier.envois.evenement', court: 'accueil.publier.court.evenement', vers: '/evenements/liste?proposer=1' },
+  { cle: 'pratique', icone: 'alliances', long: 'accueil.publier.envois.pratique', court: 'accueil.publier.court.pratique', vers: '/universite/gouvernance/goodways?proposer=1' },
+  { cle: 'initiative', icone: 'atelier', long: 'accueil.publier.envois.initiative', court: 'accueil.publier.court.initiative', vers: '/africantives?publier=1' },
+  { cle: 'recette', icone: 'nid', long: 'accueil.publier.envois.recette', court: 'accueil.publier.court.recette', vers: '/afripulse/contribuer' },
 ]
-/** Dans la rangée : Lieu et Vendre ou acheter partout, Proverbe en plus sur ordinateur (une ligne). */
-const VISIBLES = ENVOIS.slice(0, 3)
+
+/** Teintes des ronds, dans l'ordre de la maquette (la photo, pleine, est la première tuile). */
+const TEINTES = ['#F3E1D3', '#F8EBCB', '#DDEBDA', '#DFE0EE', '#FBE3D5']
+const TUILE = 'flex min-h-[72px] min-w-0 flex-col items-center justify-start gap-1 rounded-lg border px-1 py-2 text-center text-[13px]/[1.15] transition-colors duration-150 md:inline-flex md:min-h-11 md:shrink-0 md:snap-start md:flex-row md:gap-2 md:py-0 md:ps-1.5 md:pe-4 md:text-start md:text-[14px]/[1.2]'
+const ROND = 'mt-1 grid size-[34px] shrink-0 place-items-center rounded-full md:mt-0 md:size-8'
 
 const emit = defineEmits<{ ecrire: [fichiers: File[]], proverbe: [] }>()
 
-const { t, te } = useI18n()
+const { t } = useI18n()
 const userStore = useUserStore()
-const idSuite = useId()
 const tout = ref(false)
+const bande = ref<HTMLElement | null>(null)
+/** Bords de la bande qui défile (null tant qu'on n'a pas mesuré : aucune flèche au rendu serveur). */
+const debut = ref<boolean | null>(null)
+const fin = ref<boolean | null>(null)
 
 const nom = computed(() => userStore.fullName || userStore.displayName || t('accueil.publier.vous'))
 const photo = computed(() => userStore.user?.photo_url ?? null)
-// « Plus » montre ce qui n'est pas dans la rangée (Proverbe de moins sur ordinateur).
-const suite = computed(() => ENVOIS.slice(2))
 
-const nomApplication = (id: string) => {
-  const a = MODULES_AFRICANS.flatMap((m) => m.items).find((x) => x.id === id)
-  return a ? (te(`${a.cle}.label`) ? t(`${a.cle}.label`) : a.label) : ''
+function mesurer() {
+  const b = bande.value
+  if (!b || getComputedStyle(b).display === 'contents') { debut.value = null; fin.value = null; return }
+  debut.value = b.scrollLeft <= 2
+  fin.value = b.scrollLeft + b.clientWidth >= b.scrollWidth - 2
 }
+
+function defiler(sens: 1 | -1) {
+  const b = bande.value
+  if (!b) return
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches
+  b.scrollBy({ left: sens * b.clientWidth * 0.8, behavior: reduit ? 'auto' : 'smooth' })
+}
+
+function basculer() {
+  tout.value = !tout.value
+  nextTick(mesurer)
+}
+
+let observateur: ResizeObserver | null = null
+onMounted(() => {
+  mesurer()
+  if (bande.value) {
+    observateur = new ResizeObserver(mesurer)
+    observateur.observe(bande.value)
+  }
+})
+onBeforeUnmount(() => observateur?.disconnect())
 
 function choisir(e: Event) {
   const champ = e.target as HTMLInputElement

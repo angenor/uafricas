@@ -411,5 +411,69 @@
     "d_africans": "ny AfricanS",
     "nos": "Ireo mpiara-miasa",
     "partenaires": "aminay"
+  },
+  "fenetre_apropos": {
+    "titre": "Momba ny AfricanS",
+    "fermer": "Hidio",
+    "photo_alt": "Tsena feno olona",
+    "mission_sur": "Ny iraka ataonay",
+    "mission": "Mampiroborobo ny soatoavina afrikana sy ny an’ny taranaka afrikana ho amin’ny fampandrosoana maharitra.",
+    "en_savoir_plus": "Hahalala bebe kokoa",
+    "gouv_sur": "Fitantanana",
+    "gouv": "Mampandray anjara ny olom-pirenena afrikana amin’ny fanatsarana ny fitantanana politika sy sosialy.",
+    "applis_sur": "Ireo rindranasanay",
+    "applis": "Rindranasa {n} hiasana, hianarana ary hifandraisana, ao anatin’ny fianakaviana enina.",
+    "part_sur": "Ireo mpiara-miasa aminay",
+    "part_titre": "Miaraka ho an’i Afrika",
+    "option": "Safidy {n}",
+    "sponsors_titre": "Mpanohana ara-bola",
+    "sponsors_qui": "Fondation · orinasa · andrim-panjakana",
+    "sponsors_sous": "Manohana anay izy ireo",
+    "exemples": "Ohatra",
+    "exemple": "Ohatra",
+    "cette_semaine": "Amin’ity herinandro ity",
+    "tous_sponsors": "Ireo mpanohana anay rehetra",
+    "place_photo": "Ny sarin’ny tetikasa vatsianao",
+    "vous": "ianao",
+    "votre_organisation": "Ny fikambananao",
+    "place_soutien": "Manohana ny tetikasa tianao",
+    "devenir_sponsor": "Lasa mpanohana",
+    "tech_titre": "Mpiara-miasa ara-teknika sy stratejika",
+    "tech_qui": "Oniversite · ONG · orinasa · tambajotran’ny diaspora",
+    "tech_sous": "Mandray anjara amin’ny hetsikay izy ireo",
+    "tous_partenaires": "Ireo mpiara-miasa aminay rehetra",
+    "logo_ici": "Ny sarin-tsoratrao eto",
+    "logo_aide": "miaraka amin’ny tranokalanao sy ny tambajotranao",
+    "devenir_tech": "Lasa mpiara-miasa ara-teknika sy stratejika",
+    "voir_tous": "Hijery ireo mpanohana sy mpiara-miasa aminay rehetra",
+    "revenir_semaine": "Hiverina amin’ny safidin’ny herinandro",
+    "faq_sur": "Fanontaniana matetika",
+    "faq_titre": "Ny fanontanianareo, ny valinay",
+    "faq_sous": "Ny tena ilaina, amin’ny teny vitsivitsy.",
+    "toutes_questions": "Ny fanontaniana rehetra",
+    "autre_question": "Fanontaniana hafa? Manorata aminay",
+    "contact_titre": "Mifandraisa aminay",
+    "contact_chapeau": "Fanontaniana, soso-kevitra, fiaraha-miasa?",
+    "faq": {
+      "q1": {
+        "q": "Inona no atao hoe AfricanS?",
+        "r": "Tambajotra iraisam-pirenena mampivondrona ny Afrikana sy ny taranaka afrikana manodidina ny soatoavina ara-kolontsaina, ara-toekarena ary ara-tsiansa an’i Afrika, ho fampandrosoana maharitra ny kaontinanta.",
+        "geste": "Vakio ny irakay"
+      },
+      "q2": {
+        "q": "Ahoana no hisoratako anarana?",
+        "r": "Tsindrio ny « Hiditra », avy eo « Hamorona kaonty ». Mailaka fanamarinana no mampandeha ny kaontinao.",
+        "geste": "Hamorona kaonty"
+      },
+      "q3": {
+        "q": "Maimaim-poana ve ny sehatra?",
+        "r": "Eny, ho an’ny mpikambana: maimaim-poana ny fisoratana anarana sy ny asa fototra. Velona amin’ny asa an-tsitrapon’ny mpikambana sy ny fanohanan’ny mpiara-miasa ny sehatra."
+      },
+      "q4": {
+        "q": "Inona no atao hoe fifanakalozana sabbatique?",
+        "r": "Fifanakalozana eo amin’ny faritany afrikana sy ny diaspora, hizarana fahaiza-manao sy hampitana traikefa.",
+        "geste": "Hijery ny fifanakalozana"
+      }
+    }
   }
 }

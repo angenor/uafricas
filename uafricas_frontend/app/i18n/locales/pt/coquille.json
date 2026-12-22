@@ -411,5 +411,69 @@
     "d_africans": "a AfricanS",
     "nos": "Os nossos",
     "partenaires": "parceiros"
+  },
+  "fenetre_apropos": {
+    "titre": "Sobre a AfricanS",
+    "fermer": "Fechar",
+    "photo_alt": "Um mercado animado",
+    "mission_sur": "A nossa missão",
+    "mission": "Promover os valores africanos e afrodescendentes para um desenvolvimento sustentável.",
+    "en_savoir_plus": "Saber mais",
+    "gouv_sur": "Governação",
+    "gouv": "Envolver os cidadãos africanos na melhoria da governação política e social.",
+    "applis_sur": "As nossas aplicações",
+    "applis": "{n} aplicações para agir, aprender e ligar-se, em seis famílias.",
+    "part_sur": "Os nossos parceiros",
+    "part_titre": "Juntos por África",
+    "option": "Opção {n}",
+    "sponsors_titre": "Patrocinadores financeiros",
+    "sponsors_qui": "Fundações · empresas · instituições",
+    "sponsors_sous": "Apoiam-nos",
+    "exemples": "Exemplos",
+    "exemple": "Exemplo",
+    "cette_semaine": "Esta semana",
+    "tous_sponsors": "Todos os nossos patrocinadores",
+    "place_photo": "A fotografia do projeto que financia",
+    "vous": "você",
+    "votre_organisation": "A sua organização",
+    "place_soutien": "Apoia o projeto à sua escolha",
+    "devenir_sponsor": "Tornar-se patrocinador",
+    "tech_titre": "Parceiros técnicos e estratégicos",
+    "tech_qui": "Universidades · ONG · empresas · redes da diáspora",
+    "tech_sous": "Contribuem para as nossas iniciativas",
+    "tous_partenaires": "Todos os nossos parceiros",
+    "logo_ici": "O seu logótipo aqui",
+    "logo_aide": "com o seu site e as suas redes",
+    "devenir_tech": "Tornar-se parceiro técnico e estratégico",
+    "voir_tous": "Ver todos os nossos patrocinadores e parceiros",
+    "revenir_semaine": "Voltar à seleção da semana",
+    "faq_sur": "Perguntas frequentes",
+    "faq_titre": "As suas perguntas, as nossas respostas",
+    "faq_sous": "O essencial, em poucas palavras.",
+    "toutes_questions": "Todas as perguntas",
+    "autre_question": "Outra pergunta? Escreva-nos",
+    "contact_titre": "Contacte-nos",
+    "contact_chapeau": "Uma pergunta, uma sugestão, uma colaboração?",
+    "faq": {
+      "q1": {
+        "q": "O que é a AfricanS?",
+        "r": "Uma rede internacional que reúne africanos e afrodescendentes em torno dos valores culturais, económicos e científicos de África, para um desenvolvimento sustentável do continente.",
+        "geste": "Ler a nossa missão"
+      },
+      "q2": {
+        "q": "Como me inscrevo?",
+        "r": "Toque em «Entrar» e depois em «Criar uma conta». Um e-mail de verificação ativa a sua conta.",
+        "geste": "Criar uma conta"
+      },
+      "q3": {
+        "q": "A plataforma é gratuita?",
+        "r": "Sim, para os membros: a inscrição e as funções básicas são gratuitas. A plataforma vive do voluntariado dos seus membros e do apoio dos seus parceiros."
+      },
+      "q4": {
+        "q": "O que é o intercâmbio sabático?",
+        "r": "Intercâmbios entre territórios africanos e a diáspora, para partilhar competências e transmitir saberes.",
+        "geste": "Ver os intercâmbios"
+      }
+    }
   }
 }

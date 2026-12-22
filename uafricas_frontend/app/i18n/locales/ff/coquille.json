@@ -411,5 +411,69 @@
     "d_africans": "AfricanS",
     "nos": "Kawtuɓe",
     "partenaires": "amen"
+  },
+  "fenetre_apropos": {
+    "titre": "Baɗte AfricanS",
+    "fermer": "Uddu",
+    "photo_alt": "Luumo heewngo",
+    "mission_sur": "Golle amen",
+    "mission": "Ɓeydude jikkuuji Afrik e ɗi lenyol Afrik ngam ɓamtaare duumiinde.",
+    "en_savoir_plus": "Anndu ɓuri",
+    "gouv_sur": "Laamu",
+    "gouv": "Naatnude yimɓe Afrik e moƴƴinde laamu politik e renndo.",
+    "applis_sur": "Jaaɓnirɗe amen",
+    "applis": "Jaaɓnirɗe {n} ngam golle, janngude e jokkondirde, e ɗeeɗi njeegom.",
+    "part_sur": "Gollidiiɓe amen",
+    "part_titre": "Kawral ngam Afrik",
+    "option": "Suɓaare {n}",
+    "sponsors_titre": "Wallooɓe e ngalu",
+    "sponsors_qui": "Fondaasiyon · isiji · juɓɓule",
+    "sponsors_sous": "Ɓe walli min",
+    "exemples": "Misaalaaji",
+    "exemple": "Misaal",
+    "cette_semaine": "Ndee yontere",
+    "tous_sponsors": "Wallooɓe amen fof",
+    "place_photo": "Natal golle ndee mballiɗaa",
+    "vous": "an",
+    "votre_organisation": "Fedde maa",
+    "place_soutien": "Ina walla golle ngam suɓaaɗaa",
+    "devenir_sponsor": "Wonu walloowo",
+    "tech_titre": "Gollidiiɓe karallaagal e feere",
+    "tech_qui": "Duɗe jaaɓi-haaɗtirde · ONG · isiji · ceŋe diaspora",
+    "tech_sous": "Ɓe naatti e fuɗɗoode amen",
+    "tous_partenaires": "Gollidiiɓe amen fof",
+    "logo_ici": "Logo maa ɗoo",
+    "logo_aide": "e lowre maa e ceŋe maa",
+    "devenir_tech": "Wonu gollidiiɗo karallaagal e feere",
+    "voir_tous": "Yiy wallooɓe e gollidiiɓe amen fof",
+    "revenir_semaine": "Rutto e suɓaaɗe yontere ndee",
+    "faq_sur": "Naamne ɗe ɓuri naameede",
+    "faq_titre": "Naamne mon, jaabawol amen",
+    "faq_sous": "Ko ɓuri hitude, e konnguɗi seeɗa.",
+    "toutes_questions": "Naamne fof",
+    "autre_question": "Naamne goɗɗo? Windanee min",
+    "contact_titre": "Jokkondir e amen",
+    "contact_chapeau": "Naamne, miijo, gollondiral?",
+    "faq": {
+      "q1": {
+        "q": "Ko woni AfricanS?",
+        "r": "Ceŋol winndere mo hawrata yimɓe Afrik e lenyol mum e jikkuuji ndonu, faggudu e ganndal Afrik, ngam ɓamtaare duumiinde leydi ndii.",
+        "geste": "Jangu golle amen"
+      },
+      "q2": {
+        "q": "Hol no mbinndirtee-mi?",
+        "r": "Ñoƴƴu « Naatu », refti « Sosu konte ». Iimeel ƴeewtingol ina huuwna konte maa.",
+        "geste": "Sosu konte"
+      },
+      "q3": {
+        "q": "Hol tawi ndee jaaɓnirgal ko yeeso-yeeso?",
+        "r": "Eey, ngam terɗe: winndital e golle ɗe ɓadɗi ko yeeso-yeeso. Jaaɓnirgal ngal yeeƴtirta golle yiɗɗe terɗe mum e wallitte gollidiiɓe mum."
+      },
+      "q4": {
+        "q": "Ko woni lomtondiral fowtere?",
+        "r": "Lomtondiral hakkunde diiwanuuji Afrik e diaspora, ngam lomtondirde baawɗe e jokkinde ganndal.",
+        "geste": "Yiy lomtondirɗe"
+      }
+    }
   }
 }

@@ -382,6 +382,19 @@
       "lien_inconnu": "Esta ligação não é um vídeo que saibamos reproduzir.",
       "lien_https": "Cole uma ligação que comece por https://",
       "choisir": "Escolha pelo menos uma pessoa."
+    },
+    "lieu_detail": "turístico",
+    "suivants": "Ver os seguintes",
+    "precedents": "Ver os anteriores",
+    "court": {
+      "proverbe": "Provérbio",
+      "recette": "Receita",
+      "mot": "Palavra",
+      "idee": "Ideia",
+      "verite": "Ideia feita",
+      "evenement": "Evento",
+      "pratique": "Bom gesto",
+      "initiative": "Iniciativa"
     }
   },
   "audience": {

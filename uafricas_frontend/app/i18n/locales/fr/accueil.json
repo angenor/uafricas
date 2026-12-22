@@ -382,6 +382,19 @@
       "lien_inconnu": "Ce lien n’est pas une vidéo que nous savons lire.",
       "lien_https": "Collez un lien qui commence par https://",
       "choisir": "Choisissez au moins une personne."
+    },
+    "lieu_detail": "touristique",
+    "suivants": "Voir les suivants",
+    "precedents": "Voir les précédents",
+    "court": {
+      "proverbe": "Proverbe",
+      "recette": "Recette",
+      "mot": "Mot",
+      "idee": "Idée",
+      "verite": "Idée reçue",
+      "evenement": "Événement",
+      "pratique": "Bon geste",
+      "initiative": "Initiative"
     }
   },
   "audience": {

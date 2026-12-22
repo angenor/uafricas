@@ -411,5 +411,69 @@
     "d_africans": "AfricanS",
     "nos": "Baninga",
     "partenaires": "na biso"
+  },
+  "fenetre_apropos": {
+    "titre": "Na ntina ya AfricanS",
+    "fermer": "Kanga",
+    "photo_alt": "Zando ya bato ebele",
+    "mission_sur": "Mosala na biso",
+    "mission": "Kopesa valɛ́ri ya Afrika mpe ya bana ya Afrika mpo na bokóli oyo ekowumela.",
+    "en_savoir_plus": "Koyeba mingi",
+    "gouv_sur": "Boyangeli",
+    "gouv": "Kokotisa bana mboka ya Afrika na kobongisa boyangeli ya politiki mpe ya bomoi ya bato.",
+    "applis_sur": "Ba application na biso",
+    "applis": "Ba application {n} mpo na kosala, koyekola mpe kokangana, na mabota motoba.",
+    "part_sur": "Baninga na biso",
+    "part_titre": "Elongo mpo na Afrika",
+    "option": "Liponi {n}",
+    "sponsors_titre": "Basungi na mbongo",
+    "sponsors_qui": "Ba fondation · ba entreprise · ba institution",
+    "sponsors_sous": "Basungaka biso",
+    "exemples": "Bandakisa",
+    "exemple": "Ndakisa",
+    "cette_semaine": "Pɔsɔ oyo",
+    "tous_sponsors": "Basungi na biso nyonso",
+    "place_photo": "Foto ya mosala oyo ozali kosunga",
+    "vous": "yo",
+    "votre_organisation": "Ebongiseli na yo",
+    "place_soutien": "Ezali kosunga mosala oyo opona",
+    "devenir_sponsor": "Kokóma mosungi",
+    "tech_titre": "Baninga ya tekiniki mpe ya mayele",
+    "tech_qui": "Ba université · ba ONG · ba entreprise · ba réseau ya diaspora",
+    "tech_sous": "Bazali kosalisa na misala na biso",
+    "tous_partenaires": "Baninga na biso nyonso",
+    "logo_ici": "Elembo na yo awa",
+    "logo_aide": "na site na yo mpe ba réseau na yo",
+    "devenir_tech": "Kokóma moninga ya tekiniki mpe ya mayele",
+    "voir_tous": "Tala basungi mpe baninga na biso nyonso",
+    "revenir_semaine": "Zonga na maponi ya pɔsɔ",
+    "faq_sur": "Mituna oyo batunaka mingi",
+    "faq_titre": "Mituna na bino, biyano na biso",
+    "faq_sous": "Oyo ya ntina, na maloba moke.",
+    "toutes_questions": "Mituna nyonso",
+    "autre_question": "Motuna mosusu? Bokomela biso",
+    "contact_titre": "Benga biso",
+    "contact_chapeau": "Motuna, likanisi, mosala elongo?",
+    "faq": {
+      "q1": {
+        "q": "AfricanS ezali nini?",
+        "r": "Réseau ya mokili mobimba oyo esangisaka bato ya Afrika mpe bana na bango zingazinga ya valɛ́ri ya bonkɔ́kɔ, ya nkita mpe ya siansi ya Afrika, mpo na bokóli oyo ekowumela ya mokili.",
+        "geste": "Tanga mosala na biso"
+      },
+      "q2": {
+        "q": "Ndenge nini nakoki komikomisa?",
+        "r": "Finá « Kokɔta », na sima « Kosala compte ». E-mail ya kondima ekofungola compte na yo.",
+        "geste": "Kosala compte"
+      },
+      "q3": {
+        "q": "Esika oyo ezali ofele?",
+        "r": "Ɛɛ, mpo na bato ya lisanga: komikomisa mpe misala ya ebandeli ezali ofele. Esika oyo ezali na bomoi na mosala ya bolingo ya bato na yango mpe lisungi ya baninga na yango."
+      },
+      "q4": {
+        "q": "Échange sabbatique ezali nini?",
+        "r": "Bosangani kati ya bisika ya Afrika mpe diaspora, mpo na kokabola mayele mpe koteya boyebi.",
+        "geste": "Tala bosangani"
+      }
+    }
   }
 }

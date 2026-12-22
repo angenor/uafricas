@@ -382,6 +382,19 @@
       "lien_inconnu": "Lëkkalekaay bii du wideyo bu nu mën a doxal.",
       "lien_https": "Taqal lëkkalekaay bu tàmbalee ak https://",
       "choisir": "Tànnal benn nit lu mu néew-néew."
+    },
+    "lieu_detail": "ngir wër",
+    "suivants": "Gis yi topp",
+    "precedents": "Gis yi jiitu",
+    "court": {
+      "proverbe": "Léeb",
+      "recette": "Lekk",
+      "mot": "Baat",
+      "idee": "Xalaat",
+      "verite": "Xalaat bu dëggul",
+      "evenement": "Xew-xew",
+      "pratique": "Jëf ju baax",
+      "initiative": "Ndàmmal"
     }
   },
   "audience": {

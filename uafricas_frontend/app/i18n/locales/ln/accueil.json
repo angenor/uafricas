@@ -382,6 +382,19 @@
       "lien_inconnu": "Lien oyo ezali video oyo tokoki kobeta te.",
       "lien_https": "Kangisá lien oyo ebandi na https://",
       "choisir": "Pona ata moto moko."
+    },
+    "lieu_detail": "ya kotala",
+    "suivants": "Tala oyo elandi",
+    "precedents": "Tala oyo eleki",
+    "court": {
+      "proverbe": "Lisese",
+      "recette": "Ndenge ya kolamba",
+      "mot": "Liloba",
+      "idee": "Likanisi",
+      "verite": "Likanisi ya lokuta",
+      "evenement": "Likambo",
+      "pratique": "Likambo ya malamu",
+      "initiative": "Likanisi ya sika"
     }
   },
   "audience": {
