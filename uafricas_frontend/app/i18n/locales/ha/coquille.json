@@ -404,7 +404,12 @@
     "aucune": "Babu sabon abu.",
     "aucune_filtre": "Babu komai a wannan tacewa.",
     "plus_anciennes": "Na baya",
-    "voir_toutes": "Duba duk sanarwa"
+    "voir_toutes": "Duba duk sanarwa",
+    "court": {
+      "minutes": "{n} min",
+      "heures": "{n} h",
+      "jours": "{n} k"
+    }
   },
   "pied_colonne": {
     "a_propos": "Game da",

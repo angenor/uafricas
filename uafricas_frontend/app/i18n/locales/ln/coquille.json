@@ -404,7 +404,12 @@
     "aucune": "Eloko ya sika ezali te.",
     "aucune_filtre": "Eloko moko te na boponi oyo.",
     "plus_anciennes": "Ya kala",
-    "voir_toutes": "Talá mayebisi nyonso"
+    "voir_toutes": "Talá mayebisi nyonso",
+    "court": {
+      "minutes": "{n} min",
+      "heures": "{n} ng",
+      "jours": "{n} mk"
+    }
   },
   "pied_colonne": {
     "a_propos": "Na ntina",

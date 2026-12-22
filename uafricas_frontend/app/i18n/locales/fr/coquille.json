@@ -372,7 +372,7 @@
     "titre": "Notifications",
     "aria_nouvelles": "Notifications, {n} nouvelle | Notifications, {n} nouvelles",
     "nouvelles": "{n} nouvelle | {n} nouvelles",
-    "tout_lu": "Tout marquer lu",
+    "tout_lu": "Tout marquer comme lu",
     "regler": "Régler les notifications",
     "prevenir": "Me prévenir pour",
     "reglage_jeu": "Le jeu : duels, ligues, concours",
@@ -401,10 +401,15 @@
     "fait_duel": "Duel accepté : à vous de jouer.",
     "fait_plus_tard": "Rappel dans 24 h.",
     "echec": "Impossible pour le moment. Réessayez.",
-    "aucune": "Rien de nouveau.",
+    "aucune": "Rien de neuf ici",
     "aucune_filtre": "Rien dans ce filtre.",
     "plus_anciennes": "Plus anciennes",
-    "voir_toutes": "Voir toutes les notifications"
+    "voir_toutes": "Voir toutes les notifications",
+    "court": {
+      "minutes": "{n} min",
+      "heures": "{n} h",
+      "jours": "{n} j"
+    }
   },
   "pied_colonne": {
     "a_propos": "À propos",

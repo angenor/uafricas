@@ -76,10 +76,31 @@ const quand = (iso: string) => {
   return formaterDate(iso)
 }
 
+/** Heure courte, comme la maquette : « 12 min », « 5 h », « 2 j ». */
+const quandCourt = (iso: string) => {
+  const minutes = Math.floor((Date.now() - new Date(iso).getTime()) / 60000)
+  if (minutes < 1) return t('commun.temps.a_l_instant')
+  if (minutes < 60) return t('coquille.cloche.court.minutes', { n: minutes })
+  const heures = Math.floor(minutes / 60)
+  if (heures < 24) return t('coquille.cloche.court.heures', { n: heures })
+  const jours = Math.floor(heures / 24)
+  if (jours < 7) return t('coquille.cloche.court.jours', { n: jours })
+  return formaterDate(iso)
+}
+
 const nomActeur = (n: NotificationCloche) => n.acteur ? `${n.acteur.prenom} ${n.acteur.nom}`.trim() : t('social.amis.un_membre')
 const texte = (n: NotificationCloche) => {
   const cle = cleMessageCloche(n)
   return cle ? t(cle, { acteur: nomActeur(n) }) : (n.message ?? '')
+}
+
+/** Titre en gras, détail dessous (maquette) : la phrase est coupée au premier « : ». */
+const decoupe = (n: NotificationCloche) => {
+  const phrase = texte(n).trim()
+  const i = phrase.indexOf(' : ')
+  if (i < 0) return { titre: phrase.replace(/\.$/, ''), detail: '' }
+  const detail = phrase.slice(i + 3).trim().replace(/\.$/, '')
+  return { titre: phrase.slice(0, i), detail: detail.charAt(0).toLocaleUpperCase() + detail.slice(1) }
 }
 
 // ── Actions sur place ──
@@ -158,123 +179,120 @@ const REGLAGES: Array<{ cle: keyof ReglagesNotifications, libelle: string }> = [
 </script>
 
 <template>
-  <section :aria-label="t('coquille.cloche.titre')">
-    <header class="flex items-center gap-2 border-b border-af-bordure px-4 py-3">
-      <h2 class="text-[17px]/[1.3] text-af-encre">{{ t('coquille.cloche.titre') }}</h2>
-      <span v-if="nbNonLues" class="rounded-full bg-af-chocolat/10 px-2 py-0.5 text-[12px] font-semibold text-af-chocolat">
+  <section :aria-label="t('coquille.cloche.titre')" class="flex min-h-0 flex-1 flex-col">
+    <header class="flex shrink-0 items-center gap-2.5 pb-2.5 pe-3.5 ps-[18px] pt-4">
+      <h2 class="text-[21px]/[1.1] text-af-encre">{{ t('coquille.cloche.titre') }}</h2>
+      <span v-if="nbNonLues" class="rounded-full bg-af-sable px-2 py-0.5 text-[12.5px] font-bold text-af-tampon">
         {{ t('coquille.cloche.nouvelles', { n: nbNonLues }, nbNonLues) }}
       </span>
-      <span class="flex-1" />
-      <button
-        v-if="nbNonLues && !regler"
-        type="button"
-        class="text-[13px] text-af-chocolat hover:underline"
-        @click="toutLire"
-      >
-        {{ t('coquille.cloche.tout_lu') }}
-      </button>
       <button
         type="button"
-        class="grid size-8 place-items-center rounded-full border transition-colors duration-150"
-        :class="regler ? 'border-af-chocolat bg-af-chocolat text-af-surface' : 'border-af-bordure text-af-atone hover:border-af-chocolat hover:text-af-chocolat'"
+        class="ms-auto grid size-9 place-items-center rounded transition-colors duration-150 ease-out hover:bg-af-fond hover:text-af-chocolat"
+        :class="regler ? 'bg-af-fond text-af-chocolat' : 'text-af-atone'"
         :aria-pressed="regler"
         :aria-label="t('coquille.cloche.regler')"
         :title="t('coquille.cloche.regler')"
         @click="ouvrirReglages"
       >
-        <font-awesome-icon icon="fa-solid fa-sliders" class="text-[13px]" />
+        <AfricansIconeMenu nom="adjustments-horizontal" class="size-5" />
       </button>
     </header>
 
     <!-- Régler -->
-    <div v-if="regler" class="px-4 py-3">
-      <p class="mb-2 text-[13px] font-semibold text-af-atone">{{ t('coquille.cloche.prevenir') }}</p>
+    <div v-if="regler" class="border-t border-af-bordure px-[18px] pb-4 pt-1">
+      <p class="mb-1.5 mt-3 text-[12px] font-bold uppercase tracking-[.08em] text-af-atone">{{ t('coquille.cloche.prevenir') }}</p>
       <p v-if="!reglages" class="py-3 text-[14px] text-af-atone">{{ t('commun.etats.chargement') }}</p>
       <template v-else>
-        <label v-for="r in REGLAGES" :key="r.cle" class="flex cursor-pointer items-center gap-3 py-2 text-[14px]/[1.4] text-af-encre">
-          <span class="flex-1">{{ t(r.libelle) }}</span>
+        <label v-for="r in REGLAGES" :key="r.cle" class="flex min-h-[46px] cursor-pointer items-center justify-between gap-4 text-[14.5px]/[1.4] text-af-encre">
+          <span>{{ t(r.libelle) }}</span>
           <input type="checkbox" role="switch" class="size-4 accent-af-chocolat" :checked="reglages[r.cle]" @change="changerReglage(r.cle)">
         </label>
-        <label class="mt-1 flex cursor-pointer items-start gap-3 border-t border-af-bordure pt-3 text-[14px]/[1.4] text-af-encre">
-          <span class="flex-1">
+        <label class="mt-1.5 flex min-h-[46px] cursor-pointer items-center justify-between gap-4 border-t border-af-bordure pt-2 text-[14.5px]/[1.4] text-af-encre">
+          <span>
             {{ t('coquille.cloche.courriel') }}
             <small class="block text-[12px] text-af-atone">{{ t('coquille.cloche.courriel_aide') }}</small>
           </span>
-          <input type="checkbox" role="switch" class="mt-1 size-4 accent-af-chocolat" :checked="reglages.courriel" @change="changerReglage('courriel')">
+          <input type="checkbox" role="switch" class="size-4 accent-af-chocolat" :checked="reglages.courriel" @change="changerReglage('courriel')">
         </label>
       </template>
       <p class="mt-2 min-h-5 text-[12px] text-af-atone" aria-live="polite">{{ reglageDit }}</p>
     </div>
 
     <template v-else>
-      <div class="flex gap-1 overflow-x-auto border-b border-af-bordure px-3 py-2" role="tablist" :aria-label="t('coquille.cloche.filtres_aria')">
+      <div class="flex shrink-0 gap-1.5 overflow-x-auto border-b border-af-bordure px-[18px] pb-3 [scrollbar-width:none]" role="tablist" :aria-label="t('coquille.cloche.filtres_aria')">
         <button
           v-for="f in FILTRES"
           :key="f"
           type="button"
           role="tab"
           :aria-selected="filtre === f"
-          class="flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] transition-colors duration-150"
+          class="flex min-h-[30px] shrink-0 items-center gap-1.5 rounded-full border px-[11px] text-[13.5px] font-semibold transition-colors duration-150 ease-out"
           :class="filtre === f ? 'border-af-encre bg-af-encre text-af-surface' : 'border-af-bordure text-af-corps hover:border-af-chocolat hover:text-af-chocolat'"
           @click="filtre = f"
         >
           {{ t(`coquille.cloche.filtre.${f}`) }}
-          <b v-if="f === 'non_lues' && nbNonLues" class="tabular-nums">{{ nbNonLues }}</b>
+          <b v-if="f === 'non_lues' && nbNonLues" class="min-w-[17px] rounded-full bg-af-chocolat px-1 text-center text-[11px]/[17px] tabular-nums text-af-surface">{{ nbNonLues }}</b>
         </button>
       </div>
 
-      <div :class="props.compact ? 'max-h-[60vh] overflow-y-auto' : ''">
+      <div class="pb-1.5" :class="props.compact ? 'min-h-0 flex-1 overflow-y-auto [scrollbar-width:thin]' : ''">
         <p v-if="chargement && !liste.length" class="p-5 text-center text-[14px] text-af-atone">{{ t('commun.etats.chargement') }}</p>
         <p v-else-if="erreur" class="p-5 text-center text-[14px] text-af-faux">{{ t('coquille.cloche.echec') }}</p>
-        <div v-else-if="!liste.length" class="p-6 text-center">
-          <font-awesome-icon icon="fa-solid fa-bell" class="mb-2 text-2xl text-af-atone" />
-          <p class="text-[14px] text-af-atone">{{ filtre === 'tout' ? t('coquille.cloche.aucune') : t('coquille.cloche.aucune_filtre') }}</p>
+        <div v-else-if="!liste.length" class="grid justify-items-center gap-1 px-5 py-9 text-center">
+          <span class="grid size-11 place-items-center rounded-full bg-af-fond text-af-atone"><AfricansIconeMenu nom="bell" class="size-[22px]" /></span>
+          <p class="mt-2 font-af-titre text-[17px] text-af-encre">{{ filtre === 'tout' ? t('coquille.cloche.aucune') : t('coquille.cloche.aucune_filtre') }}</p>
         </div>
 
         <template v-for="g in groupes" :key="g.cle">
-          <h3 class="bg-af-fond px-4 py-1.5 font-sans text-[12px] font-semibold uppercase tracking-wide text-af-atone">
+          <p role="heading" aria-level="3" class="px-[18px] pb-1.5 pt-3.5 text-[11.5px]/[1] font-bold uppercase tracking-[.08em] text-af-atone">
             {{ t(`coquille.cloche.groupe.${g.cle}`) }}
-          </h3>
+          </p>
           <ul>
             <li
               v-for="n in g.items"
               :key="n.source + n.id"
-              class="border-b border-af-bordure last:border-b-0"
-              :class="!n.lu && 'bg-af-chocolat/5'"
+              class="relative"
+              :class="!n.lu && 'bg-af-sable/35 before:absolute before:inset-y-0 before:start-0 before:w-[3px] before:bg-af-chocolat'"
             >
-              <button type="button" class="flex w-full items-start gap-3 px-4 pt-3 text-start" :class="gestes(n).length || faits[n.id] ? 'pb-1' : 'pb-3'" @click="ouvrir(n)">
-                <span class="relative shrink-0">
-                  <AfricansAvatar v-if="n.acteur" :nom="nomActeur(n)" :src="urlMedia(n.acteur.photo_url)" :taille="40" />
-                  <span v-else class="grid size-10 place-items-center rounded-full bg-af-fond text-af-chocolat">
-                    <font-awesome-icon :icon="['fas', iconeNotification(n.type)]" />
+              <button
+                type="button"
+                class="grid w-full grid-cols-[46px_minmax(0,1fr)_auto] items-start gap-3 pb-[11px] pe-4 ps-[18px] pt-[11px] text-start transition-colors duration-150 ease-out hover:bg-af-fond"
+                @click="ouvrir(n)"
+              >
+                <span class="relative size-11">
+                  <AfricansAvatar v-if="n.acteur" :nom="nomActeur(n)" :src="urlMedia(n.acteur.photo_url)" :taille="44" />
+                  <span v-else class="grid size-11 place-items-center rounded-full bg-af-sable text-af-chocolat">
+                    <font-awesome-icon :icon="['fas', iconeNotification(n.type)]" class="text-[17px]" />
                   </span>
                   <span
                     v-if="n.acteur"
-                    class="absolute -bottom-0.5 -end-0.5 grid size-5 place-items-center rounded-full border border-af-surface bg-af-fond text-[10px] text-af-chocolat"
+                    class="absolute -bottom-[3px] -end-1 grid size-[22px] place-items-center rounded-full border-2 bg-af-chocolat text-[10px] text-af-surface"
+                    :class="n.lu ? 'border-af-surface' : 'border-af-sable'"
                     aria-hidden="true"
                   >
                     <font-awesome-icon :icon="['fas', iconeNotification(n.type)]" />
                   </span>
                 </span>
-                <span class="min-w-0 flex-1">
-                  <span class="block text-[14px]/[1.4]" :class="n.lu ? 'text-af-corps' : 'font-semibold text-af-encre'">{{ texte(n) }}</span>
-                  <span class="text-[12px] text-af-atone">{{ quand(n.quand) }}</span>
+                <span class="grid min-w-0 gap-0.5 pt-0.5">
+                  <b class="text-[15px]/[1.3] text-af-encre" :class="n.lu ? 'font-semibold' : 'font-bold'">{{ decoupe(n).titre }}</b>
+                  <small v-if="decoupe(n).detail" class="text-[13.5px]/[1.35] text-af-atone">{{ decoupe(n).detail }}</small>
                 </span>
-                <span v-if="!n.lu" class="mt-1.5 size-2 shrink-0 rounded-full bg-af-chocolat">
-                  <span class="sr-only">{{ t('social.notifications.non_lue') }}</span>
+                <span class="flex flex-col items-end gap-2 pt-[3px]">
+                  <time :datetime="n.quand" :title="quand(n.quand)" class="whitespace-nowrap text-[12.5px] tabular-nums text-af-atone">{{ quandCourt(n.quand) }}</time>
+                  <i v-if="!n.lu" class="size-[9px] rounded-full bg-af-chocolat"><span class="sr-only">{{ t('social.notifications.non_lue') }}</span></i>
                 </span>
               </button>
-              <div v-if="gestes(n).length || faits[n.id]" class="flex flex-wrap items-center gap-2 pb-3 ps-[68px] pe-4" aria-live="polite">
-                <p v-if="faits[n.id]" class="text-[13px] text-af-vert">
-                  <font-awesome-icon icon="fa-solid fa-check" class="me-1" />{{ faits[n.id] }}
+              <div v-if="gestes(n).length || faits[n.id]" class="-mt-[3px] flex flex-wrap items-center gap-2 pb-3 pe-4 ps-[76px]" aria-live="polite">
+                <p v-if="faits[n.id]" class="flex items-center gap-1.5 text-[13.5px] font-semibold text-af-vert">
+                  <AfricansIconeMenu nom="check" class="size-4" />{{ faits[n.id] }}
                 </p>
                 <button
                   v-for="(g2, i) in gestes(n)"
                   :key="g2"
                   type="button"
                   :disabled="enCours === n.id"
-                  class="rounded px-3 py-1.5 text-[13px] font-semibold transition-colors duration-150 disabled:opacity-50"
-                  :class="i === 0 ? 'bg-af-chocolat text-af-surface hover:bg-af-encre' : 'border border-af-encre text-af-encre hover:border-af-chocolat hover:text-af-chocolat'"
+                  class="min-h-8 rounded border px-3.5 text-[13.5px] font-bold transition-colors duration-150 ease-out disabled:opacity-50"
+                  :class="i === 0 ? 'border-af-chocolat bg-af-chocolat text-af-surface hover:bg-af-chocolat-fonce' : 'border-af-encre text-af-encre hover:bg-af-fond'"
                   @click="agir(n, g2)"
                 >
                   {{ t(`coquille.cloche.${g2}`) }}
@@ -285,17 +303,20 @@ const REGLAGES: Array<{ cle: keyof ReglagesNotifications, libelle: string }> = [
         </template>
 
         <div v-if="suite" class="p-3 text-center">
-          <button type="button" class="text-[13px] text-af-chocolat hover:underline" :disabled="chargement" @click="plus">
+          <button type="button" class="text-[13.5px] font-semibold text-af-chocolat hover:underline" :disabled="chargement" @click="plus">
             {{ t('coquille.cloche.plus_anciennes') }}
           </button>
         </div>
       </div>
 
-      <div v-if="props.compact" class="border-t border-af-bordure px-4 py-2 text-center">
-        <NuxtLink to="/notifications" class="text-[13px] text-af-chocolat hover:underline" @click="emit('fermer')">
+      <footer v-if="nbNonLues || props.compact" class="flex shrink-0 justify-between gap-3 border-t border-af-bordure px-[18px] py-3">
+        <button v-if="nbNonLues" type="button" class="text-[13.5px] font-semibold text-af-atone hover:text-af-chocolat hover:underline" @click="toutLire">
+          {{ t('coquille.cloche.tout_lu') }}
+        </button>
+        <NuxtLink v-if="props.compact" to="/notifications" class="ms-auto text-[13.5px] font-bold text-af-chocolat hover:underline" @click="emit('fermer')">
           {{ t('coquille.cloche.voir_toutes') }}
         </NuxtLink>
-      </div>
+      </footer>
     </template>
   </section>
 </template>

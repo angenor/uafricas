@@ -404,7 +404,12 @@
     "aucune": "አዲስ ነገር የለም።",
     "aucune_filtre": "በዚህ ማጣሪያ ውስጥ ምንም የለም።",
     "plus_anciennes": "የቆዩ",
-    "voir_toutes": "ሁሉንም ማሳወቂያዎች ተመልከት"
+    "voir_toutes": "ሁሉንም ማሳወቂያዎች ተመልከት",
+    "court": {
+      "minutes": "{n} ደ",
+      "heures": "{n} ሰ",
+      "jours": "{n} ቀ"
+    }
   },
   "pied_colonne": {
     "a_propos": "ስለ",

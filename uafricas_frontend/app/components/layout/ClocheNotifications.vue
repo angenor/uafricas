@@ -19,16 +19,16 @@ onBeforeUnmount(() => document.removeEventListener('click', dehors))
   <div ref="racine" class="relative" @keydown.esc="ouvert = false">
     <button
       type="button"
-      class="relative grid size-10 place-items-center rounded-full border text-af-atone transition-colors duration-150 hover:border-af-chocolat hover:text-af-chocolat"
-      :class="ouvert ? 'border-af-chocolat text-af-chocolat' : 'border-af-bordure'"
+      class="relative grid size-10 place-items-center rounded text-af-chocolat transition-colors duration-150 ease-out hover:bg-af-fond"
+      :class="ouvert && 'bg-af-fond'"
       :aria-expanded="ouvert"
       :aria-label="nbNonLues ? t('coquille.cloche.aria_nouvelles', { n: nbNonLues }, nbNonLues) : t('coquille.cloche.titre')"
       @click="ouvert = !ouvert"
     >
-      <font-awesome-icon :icon="['fas', 'bell']" class="text-[16px]" />
+      <AfricansIconeMenu nom="bell" class="size-[22px]" />
       <span
         v-if="nbNonLues > 0"
-        class="absolute -end-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-af-faux px-1 text-[10px] font-bold tabular-nums text-white"
+        class="absolute end-0.5 top-[5px] h-[18px] min-w-[18px] rounded-full border-2 border-af-surface bg-af-chocolat px-[5px] text-center text-[11px]/[14px] font-bold tabular-nums text-af-surface"
         aria-hidden="true"
       >
         {{ nbNonLues > 9 ? '9+' : nbNonLues }}
@@ -39,7 +39,7 @@ onBeforeUnmount(() => document.removeEventListener('click', dehors))
       v-if="ouvert"
       role="dialog"
       :aria-label="t('coquille.cloche.titre')"
-      class="absolute end-0 top-full z-50 mt-2 w-[min(400px,calc(100vw-16px))] rounded-lg border border-af-bordure bg-af-surface shadow-md max-sm:fixed max-sm:inset-x-2 max-sm:top-16 max-sm:w-auto"
+      class="absolute -end-16 top-full z-50 mt-2.5 flex max-h-[min(600px,calc(100vh-110px))] w-[min(400px,calc(100vw-16px))] flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface shadow-md max-sm:fixed max-sm:inset-x-2 max-sm:top-16 max-sm:w-auto"
     >
       <LayoutListeCloche compact @fermer="ouvert = false" />
     </div>

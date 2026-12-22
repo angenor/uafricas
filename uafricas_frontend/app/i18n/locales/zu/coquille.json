@@ -404,7 +404,12 @@
     "aucune": "Akukho okusha.",
     "aucune_filtre": "Akukho lutho kulesi sihlungi.",
     "plus_anciennes": "Ezindala",
-    "voir_toutes": "Bona zonke izaziso"
+    "voir_toutes": "Bona zonke izaziso",
+    "court": {
+      "minutes": "{n} min",
+      "heures": "{n} h",
+      "jours": "{n} s"
+    }
   },
   "pied_colonne": {
     "a_propos": "Mayelana",

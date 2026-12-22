@@ -404,7 +404,12 @@
     "aucune": "Alaa ko kesum.",
     "aucune_filtre": "Alaa hay huunde e ndee suɓannde.",
     "plus_anciennes": "Ɓuri booyde",
-    "voir_toutes": "Yiy tintine fof"
+    "voir_toutes": "Yiy tintine fof",
+    "court": {
+      "minutes": "{n} min",
+      "heures": "{n} w",
+      "jours": "{n} ñ"
+    }
   },
   "pied_colonne": {
     "a_propos": "Baɗte",

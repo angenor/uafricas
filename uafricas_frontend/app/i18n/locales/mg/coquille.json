@@ -404,7 +404,12 @@
     "aucune": "Tsy misy vaovao.",
     "aucune_filtre": "Tsy misy na inona na inona ato.",
     "plus_anciennes": "Taloha kokoa",
-    "voir_toutes": "Jereo ny fampandrenesana rehetra"
+    "voir_toutes": "Jereo ny fampandrenesana rehetra",
+    "court": {
+      "minutes": "{n} min",
+      "heures": "{n} o",
+      "jours": "{n} a"
+    }
   },
   "pied_colonne": {
     "a_propos": "Momba",

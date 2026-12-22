@@ -404,7 +404,12 @@
     "aucune": "لا جديد.",
     "aucune_filtre": "لا شيء في هذا التصنيف.",
     "plus_anciennes": "أقدم",
-    "voir_toutes": "عرض كل الإشعارات"
+    "voir_toutes": "عرض كل الإشعارات",
+    "court": {
+      "minutes": "{n} د",
+      "heures": "{n} س",
+      "jours": "{n} ي"
+    }
   },
   "pied_colonne": {
     "a_propos": "حول",

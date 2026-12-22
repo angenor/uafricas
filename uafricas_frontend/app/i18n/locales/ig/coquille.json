@@ -404,7 +404,12 @@
     "aucune": "Ọ dịghị ihe ọhụrụ.",
     "aucune_filtre": "Ọ dịghị ihe na nhọcha a.",
     "plus_anciennes": "Ndị ochie",
-    "voir_toutes": "Hụ ọkwa niile"
+    "voir_toutes": "Hụ ọkwa niile",
+    "court": {
+      "minutes": "{n} min",
+      "heures": "{n} h",
+      "jours": "{n} ụ"
+    }
   },
   "pied_colonne": {
     "a_propos": "Maka",

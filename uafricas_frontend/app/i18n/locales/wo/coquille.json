@@ -404,7 +404,12 @@
     "aucune": "Dara bu bees amul.",
     "aucune_filtre": "Dara amul ci tànn bii.",
     "plus_anciennes": "Yu yàgg",
-    "voir_toutes": "Xool yëgle yépp"
+    "voir_toutes": "Xool yëgle yépp",
+    "court": {
+      "minutes": "{n} simili",
+      "heures": "{n} w",
+      "jours": "{n} f"
+    }
   },
   "pied_colonne": {
     "a_propos": "Ci mbirum",

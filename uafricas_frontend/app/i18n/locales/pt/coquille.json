@@ -404,7 +404,12 @@
     "aucune": "Nada de novo.",
     "aucune_filtre": "Nada neste filtro.",
     "plus_anciennes": "Mais antigas",
-    "voir_toutes": "Ver todas as notificações"
+    "voir_toutes": "Ver todas as notificações",
+    "court": {
+      "minutes": "{n} min",
+      "heures": "{n} h",
+      "jours": "{n} d"
+    }
   },
   "pied_colonne": {
     "a_propos": "Sobre",

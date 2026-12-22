@@ -404,7 +404,12 @@
     "aucune": "Kò sí nǹkan tuntun.",
     "aucune_filtre": "Kò sí nǹkan nínú àlẹ̀mọ́ yìí.",
     "plus_anciennes": "Àtijọ́",
-    "voir_toutes": "Wo gbogbo ìfitónilétí"
+    "voir_toutes": "Wo gbogbo ìfitónilétí",
+    "court": {
+      "minutes": "{n} ìṣ",
+      "heures": "{n} wk",
+      "jours": "{n} ọj"
+    }
   },
   "pied_colonne": {
     "a_propos": "Nípa",
