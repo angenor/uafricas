@@ -3,8 +3,12 @@
        Colonne de gauche sur ordinateur ; pastilles au nom seul au-dessus du fil
        sur téléphone. Le nombre de cartes ne s'affiche que pour l'envie choisie. -->
   <section v-if="variante === 'colonne'" :aria-label="t('accueil.envies.aria')">
-    <h2 class="ms-4 text-[17px]/[1.3]">{{ t('accueil.envies.titre') }}</h2>
-    <p class="mx-4 mt-1 mb-3 text-[13px]/[1.35] text-af-atone">{{ t('accueil.envies.consigne') }}</p>
+    <!-- Un symbole de filtre à la place du titre et de la consigne (demande du 22/12) ;
+         les mots restent pour les lecteurs d'écran et au survol. -->
+    <h2 class="mb-2 ms-3 flex items-center text-af-chocolat" :title="t('accueil.envies.consigne')">
+      <AfricansIconeMenu nom="filter" class="size-[22px]" />
+      <span class="sr-only">{{ t('accueil.envies.titre') }} : {{ t('accueil.envies.consigne') }}</span>
+    </h2>
     <ul class="flex flex-col gap-0.5">
       <li v-for="e in ENVIES_FIL" :key="e.id">
         <button
@@ -14,7 +18,9 @@
           :aria-pressed="e.id === modelValue"
           @click="choisir(e.id)"
         >
-          <FilTirageEnvie :envie="e.id" :couleurs="e.id === modelValue" class="size-11 shrink-0" />
+          <span class="grid size-11 shrink-0 place-items-center rounded-full" :style="{ background: DESSINS[e.id].teinte }" aria-hidden="true">
+            <FilIcone :nom="DESSINS[e.id].icone" class="size-7" />
+          </span>
           <span class="grid min-w-0 flex-1 leading-tight">
             <span class="flex items-center gap-2">
               <b class="font-semibold text-af-encre group-hover:text-af-chocolat" :class="e.id === modelValue && 'text-af-chocolat'">{{ t(e.cle) }}</b>
@@ -56,6 +62,17 @@
 
 <script setup lang="ts">
 import { ENVIES_FIL, type EnvieFil } from '~/utils/filEnvies'
+
+/** Un dessin du fil sur une pastille teintée par envie, à la place des photos. */
+const DESSINS: Record<EnvieFil, { icone: string, teinte: string }> = {
+  tout: { icone: 'cercle', teinte: '#F3E1D3' },
+  voir: { icone: 'decouvrir', teinte: '#F8EBCB' },
+  savoir: { icone: 'livre', teinte: '#DFE0EE' },
+  ecouter: { icone: 'ecouter', teinte: '#FBE3D5' },
+  relier: { icone: 'salut', teinte: '#DDEBDA' },
+  agir: { icone: 'atelier', teinte: '#EAD3BF' },
+  jouer: { icone: 'jouer', teinte: '#F8EBCB' },
+}
 
 const props = withDefaults(defineProps<{
   modelValue: EnvieFil
