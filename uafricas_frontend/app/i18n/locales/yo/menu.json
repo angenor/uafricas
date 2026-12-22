@@ -149,7 +149,17 @@
     "meta_description": "Àwọn áàpù mọ́kànlélógún ti AfricanS, tí a tò sí ẹ̀ka mẹ́fà.",
     "voir_tout": "Wo gbogbo rẹ̀",
     "commencer_titre": "Ẹ kò mọ ibi tí ẹ ó ti bẹ̀rẹ̀?",
-    "commencer_texte": "Dá èrò kan, fi wákàtí ìmọ̀ kan sílẹ̀, kọ́ èdè kan: yan ọ̀nà tí ẹ ó gbà kópa."
+    "commencer_texte": "Dá èrò kan, fi wákàtí ìmọ̀ kan sílẹ̀, kọ́ èdè kan: yan ọ̀nà tí ẹ ó gbà kópa.",
+    "aller": "Lọ sí ẹbí kan",
+    "nb": "Àwọn ohun èlò {n}",
+    "mot": {
+      "africarise": "Pípa èdè, ìrántí àti ẹbí wa mọ́ láàyè.",
+      "opafrica": "Rírìn àjò, ṣíṣòwò, fífúnni ní àkókò àti ìmọ̀ rẹ.",
+      "novagouv": "Gbígba ìròyìn tó péye, dídábàá, yíyin ohun tó ń ṣiṣẹ́.",
+      "mindshiftlab": "Kíkọ́ àti fífi lélẹ̀, láti orí ìgbéjáde tààrà dé yunifásítì.",
+      "africanphonie": "Ṣíṣe àtinúdá àti ìdáwọ́lé, papọ̀ àti níbi gbogbo.",
+      "africamood": "Rírí, gbígbọ́ àti sísọ ìtàn Áfíríkà."
+    }
   },
   "categorie": {
     "applications": "Àwọn áàpù",

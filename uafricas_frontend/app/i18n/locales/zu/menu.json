@@ -149,7 +149,17 @@
     "meta_description": "Izinhlelo zokusebenza ezingama-21 ze-AfricanS, ngezigaba eziyisithupha.",
     "voir_tout": "Bona konke",
     "commencer_titre": "Awazi ukuthi uqalaphi?",
-    "commencer_texte": "Phakamisa umqondo, nikela ngehora lolwazi, dlulisa ulimi: khetha indlela yakho yokuzibandakanya."
+    "commencer_texte": "Phakamisa umqondo, nikela ngehora lolwazi, dlulisa ulimi: khetha indlela yakho yokuzibandakanya.",
+    "aller": "Iya emndenini",
+    "nb": "Izinhlelo ezingu-{n}",
+    "mot": {
+      "africarise": "Ukugcina izilimi zethu, izinkumbulo nemindeni yethu kuphila.",
+      "opafrica": "Ukuhamba, ukuhweba, ukunikela ngesikhathi nangolwazi lwakho.",
+      "novagouv": "Ukwazi iqiniso, ukuphakamisa, ukuncoma okusebenzayo.",
+      "mindshiftlab": "Ukufunda nokudlulisela, kusukela kokubukhoma kuya enyuvesi.",
+      "africanphonie": "Ukusungula nokuqala amabhizinisi, ndawonye futhi yonke indawo.",
+      "africamood": "Ukubona, ukulalela nokuxoxa nge-Afrika."
+    }
   },
   "categorie": {
     "applications": "Izinhlelo zokusebenza",

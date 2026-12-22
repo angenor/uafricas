@@ -149,7 +149,17 @@
     "meta_description": "Ny aplikasiona iraika amby roapolo an'ny AfricanS, voazara ho sokajy enina.",
     "voir_tout": "Jereo daholo",
     "commencer_titre": "Tsy fantatrao izay hanombohana?",
-    "commencer_texte": "Manolora hevitra, manome ora iray fahalalana, mampita fiteny: safidio ny fomba handraisanao anjara."
+    "commencer_texte": "Manolora hevitra, manome ora iray fahalalana, mampita fiteny: safidio ny fomba handraisanao anjara.",
+    "aller": "Mankany amin’ny fianakaviana",
+    "nb": "Rindranasa {n}",
+    "mot": {
+      "africarise": "Mitazona ho velona ny fiteninay, ny fahatsiarovanay ary ny fianakavianay.",
+      "opafrica": "Mandeha, manao varotra, manome ny fotoanao sy ny fahalalanao.",
+      "novagouv": "Mahazo vaovao marina, manolotra hevitra, midera izay mandeha tsara.",
+      "mindshiftlab": "Mianatra sy mampita, manomboka amin’ny mivantana ka hatramin’ny anjerimanontolo.",
+      "africanphonie": "Manavao sy mandraharaha, miaraka sy na aiza na aiza.",
+      "africamood": "Mahita, mihaino ary mitantara an’i Afrika."
+    }
   },
   "categorie": {
     "applications": "Aplikasiona",

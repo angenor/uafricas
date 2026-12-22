@@ -149,7 +149,17 @@
     "meta_description": "Aplikasiyoŋuuji AfricanS noogaas e gooto, peccaaɗi e fannuuji jeegom.",
     "voir_tout": "Yiy fof",
     "commencer_titre": "A anndaa toon fuɗɗortaa?",
-    "commencer_texte": "Hollu miijo, hokku waktu gooto ganndal, jannde ɗemngal: suɓo laawol maa naatde."
+    "commencer_texte": "Hollu miijo, hokku waktu gooto ganndal, jannde ɗemngal: suɓo laawol maa naatde.",
+    "aller": "Yah e besngu",
+    "nb": "Jaaɓnirɗe {n}",
+    "mot": {
+      "africarise": "Reenude ɗemɗe men, ciftorɗe men e besngu men ɓe wuuri.",
+      "opafrica": "Yahde, yeeyde, rokkude saa’i maa e ganndal maa.",
+      "novagouv": "Humpitaade goonga, wasiyaade, mantude ko gollata.",
+      "mindshiftlab": "Janngude e rokkude, gila e ndaarorgal haa e duɗal mawngal.",
+      "africanphonie": "Sosde e gollude, kawral e nokku kala.",
+      "africamood": "Yiyde, nanude e haalde Afrik."
+    }
   },
   "categorie": {
     "applications": "Aplikasiyoŋuuji",

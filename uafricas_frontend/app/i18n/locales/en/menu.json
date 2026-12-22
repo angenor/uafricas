@@ -149,7 +149,17 @@
     "meta_description": "The twenty-one AfricanS apps, arranged in six categories.",
     "voir_tout": "See all",
     "commencer_titre": "Not sure where to start?",
-    "commencer_texte": "Suggest an idea, give an hour of knowledge, pass on a language: choose your way to get involved."
+    "commencer_texte": "Suggest an idea, give an hour of knowledge, pass on a language: choose your way to get involved.",
+    "aller": "Go to a family",
+    "nb": "{n} applications",
+    "mot": {
+      "africarise": "Keeping our languages, memories and families alive.",
+      "opafrica": "Travel, trade, give your time and your know-how.",
+      "novagouv": "Getting the facts right, proposing, praising what works.",
+      "mindshiftlab": "Learning and passing on, from live events to university.",
+      "africanphonie": "Innovating and starting up, together and everywhere.",
+      "africamood": "Seeing, hearing and telling Africa."
+    }
   },
   "categorie": {
     "applications": "Apps",

@@ -149,7 +149,17 @@
     "meta_description": "Manhajoji ashirin da ɗaya na AfricanS, an jera su cikin rukunoni shida.",
     "voir_tout": "Duba duka",
     "commencer_titre": "Ba ku san ta ina za ku fara ba?",
-    "commencer_texte": "Ba da shawara, ba da awa ɗaya na ilimi, isar da harshe: zaɓi hanyarka ta shiga."
+    "commencer_texte": "Ba da shawara, ba da awa ɗaya na ilimi, isar da harshe: zaɓi hanyarka ta shiga.",
+    "aller": "Je zuwa iyali",
+    "nb": "Manhajoji {n}",
+    "mot": {
+      "africarise": "Kiyaye harsunanmu, tunaninmu da iyalanmu a raye.",
+      "opafrica": "Tafiya, kasuwanci, bayar da lokacinka da iliminka.",
+      "novagouv": "Samun sahihin labari, ba da shawara, yaba abin da ke aiki.",
+      "mindshiftlab": "Koyo da isarwa, daga kai tsaye zuwa jami’a.",
+      "africanphonie": "Ƙirƙira da kasuwanci, tare kuma ko’ina.",
+      "africamood": "Gani, ji da ba da labarin Afirka."
+    }
   },
   "categorie": {
     "applications": "Manhajoji",

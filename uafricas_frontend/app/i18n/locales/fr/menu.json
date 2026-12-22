@@ -149,7 +149,17 @@
     "meta_description": "Les vingt et une applications d’AfricanS, rangées en six catégories.",
     "voir_tout": "Voir tout",
     "commencer_titre": "Vous ne savez pas par où commencer ?",
-    "commencer_texte": "Proposer une idée, offrir une heure de savoir, transmettre une langue : choisissez votre façon de vous engager."
+    "commencer_texte": "Proposer une idée, offrir une heure de savoir, transmettre une langue : choisissez votre façon de vous engager.",
+    "aller": "Aller à une famille",
+    "nb": "{n} applications",
+    "mot": {
+      "africarise": "Garder vivantes nos langues, nos mémoires et nos familles.",
+      "opafrica": "Voyager, commercer, donner son temps et son savoir.",
+      "novagouv": "S’informer juste, proposer, saluer ce qui marche.",
+      "mindshiftlab": "Apprendre et transmettre, du direct à l’université.",
+      "africanphonie": "Innover et entreprendre, ensemble et partout.",
+      "africamood": "Voir, écouter et raconter l’Afrique."
+    }
   },
   "categorie": {
     "applications": "Applications",

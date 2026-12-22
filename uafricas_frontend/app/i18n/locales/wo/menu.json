@@ -149,7 +149,17 @@
     "meta_description": "Ñaar-fukki aplikaasiyoŋ ak benn yu AfricanS, ñu séddale leen ci juróom-benni xeet.",
     "voir_tout": "Gis lépp",
     "commencer_titre": "Xamuloo fan ngay tàmbalee?",
-    "commencer_texte": "Joxe xalaat, may benn waxtu ci sa xam-xam, jàngale lakk: tànnal sa anam bokk."
+    "commencer_texte": "Joxe xalaat, may benn waxtu ci sa xam-xam, jàngale lakk: tànnal sa anam bokk.",
+    "aller": "Dem ci benn njaboot",
+    "nb": "{n} appli",
+    "mot": {
+      "africarise": "Wattu sunuy làkk, sunuy fàttaliku ak sunuy njaboot ñu dund.",
+      "opafrica": "Tukki, njaay, jox sa jot ak sa xam-xam.",
+      "novagouv": "Xam dëgg gi, jox xalaat, sant li dox.",
+      "mindshiftlab": "Jàng ak jottali, dale ci direct ba ci daara ju mag ji.",
+      "africanphonie": "Sos ak liggéey sa bopp, ànd te fépp.",
+      "africamood": "Gis, déglu te nettali Afrig."
+    }
   },
   "categorie": {
     "applications": "Aplikaasiyoŋ",

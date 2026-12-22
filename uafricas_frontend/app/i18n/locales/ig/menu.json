@@ -149,7 +149,17 @@
     "meta_description": "Ngwa iri abụọ na otu nke AfricanS, ahaziri n'ụdị isii.",
     "voir_tout": "Hụ ha niile",
     "commencer_titre": "Ị maghị ebe ị ga-amalite?",
-    "commencer_texte": "Tụọ echiche, nye otu awa ihe ọmụma, kuziere asụsụ: họrọ ụzọ ị ga-esi sonye."
+    "commencer_texte": "Tụọ echiche, nye otu awa ihe ọmụma, kuziere asụsụ: họrọ ụzọ ị ga-esi sonye.",
+    "aller": "Gaa n’otu ezinụlọ",
+    "nb": "Ngwa {n}",
+    "mot": {
+      "africarise": "Idobe asụsụ anyị, ncheta anyị na ezinụlọ anyị ndụ.",
+      "opafrica": "Ime njem, ime ahịa, inye oge gị na amamihe gị.",
+      "novagouv": "Ịma eziokwu, ịtụ aro, ito ihe na-arụ ọrụ.",
+      "mindshiftlab": "Ịmụ na ịnyefe, site na ihe na-aga n’ihu ruo mahadum.",
+      "africanphonie": "Imepụta ihe ọhụrụ na ịmalite azụmahịa, ọnụ na ebe niile.",
+      "africamood": "Ịhụ, ịnụ na ịkọ akụkọ Afrịka."
+    }
   },
   "categorie": {
     "applications": "Ngwa",

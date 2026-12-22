@@ -273,3 +273,13 @@
   60% { transform: rotate(-10deg) scale(0.92); opacity: 1; }
   100% { transform: rotate(-10deg) scale(1); opacity: 1; }
 }
+
+/* Pictogrammes dessinés du fil v2 (components/fil/Icone.vue) : ici et non dans le composant,
+   sans quoi une page qui ne charge pas sa feuille les rend en noir. */
+.fil-icone .t { fill: var(--color-af-chocolat); }
+.fil-icone :is(.o, .c) { fill: #E8D9C2; }
+.fil-icone :is(.v, .i, .n) { fill: var(--color-af-encre); }
+.fil-icone [class^='l'] { fill: none; stroke: var(--color-af-encre); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fil-icone :is(.lo, .lv) { stroke: var(--color-af-encre); }
+.fil-icone .lc { stroke: var(--color-af-surface); }
+.fil-icone .lt { stroke: var(--color-af-chocolat); }

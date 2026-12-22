@@ -1,11 +1,44 @@
 <script setup lang="ts">
 import { MODULES_AFRICANS } from '~/utils/navigation-modules'
 
-/** Porte d'entrée vers toutes les applications (cahier des charges du menu, §7). */
+/**
+ * Porte d'entrée vers toutes les applications, comme la page « Agir » de la
+ * maquette du fil v2 : une carte par famille, filet de couleur en tête, disque
+ * dessiné, applications en tuiles teintées. Sans titre visible ni devise
+ * (demande du 22/12) : le titre reste pour les lecteurs d'écran.
+ */
 definePageMeta({ layout: false })
 
 const { t } = useI18n()
 const { ouvrirEngager } = useEngager()
+
+/** Teintes et dessins des familles, repris de la maquette (FAMILLES_AGIR). */
+const FAMILLES: Record<string, { clair: string, fonce: string, icone: string }> = {
+  africarise: { clair: '#F3E1D3', fonce: '#A74916', icone: 'nid' },
+  opafrica: { clair: '#F8EBCB', fonce: '#8A6200', icone: 'decouvrir' },
+  novagouv: { clair: '#DDEBDA', fonce: '#187A18', icone: 'loupe' },
+  mindshiftlab: { clair: '#DFE0EE', fonce: '#2B2D6E', icone: 'academie' },
+  africanphonie: { clair: '#FBE3D5', fonce: '#B5481F', icone: 'atelier' },
+  africamood: { clair: '#EAD3BF', fonce: '#6B4226', icone: 'micro' },
+}
+
+/** Dessin de chaque application, celui de la maquette. */
+const ICONES_APPS: Record<string, string> = {
+  afrolang: 'langues', codimoi: 'bulles', rootstree: 'transmettre', africonnect: 'salut', afroculture: 'accueil',
+  afripulse: 'decouvrir', afrozmarket: 'nid', sabbafrica: 'cercle', diapertise: 'mentor',
+  factcheck: 'loupe', ideaforces: 'apprendre', goodways: 'alliances',
+  africalive: 'rencontrer', humantech: 'parler', librafrica: 'livre', muniversa: 'academie',
+  africans_international: 'atelier', dix_projets: 'apprendre',
+  vidafrica: 'veiller', tele: 'decouvrir', radio: 'micro',
+}
+
+const famille = (id: string) => FAMILLES[id] ?? FAMILLES.africarise!
+const teinte = (id: string) => ({ '--clair': famille(id).clair, '--fonce': famille(id).fonce })
+
+function aller(id: string) {
+  const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  document.getElementById(`fa-${id}`)?.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth', block: 'start' })
+}
 
 useHead({
   title: () => `${t('menu.agir.titre')} : AfricanS`,
@@ -15,47 +48,54 @@ useHead({
 
 <template>
   <NuxtLayout name="africans" pleine-largeur>
-    <header>
-      <h1 class="text-[28px]/[1.2] sm:text-[36px]/[1.2]">{{ t('menu.agir.titre') }}</h1>
-      <p class="mt-2 text-[15px]/[1.5] text-af-corps sm:text-[17px]/[1.5]">{{ t('menu.agir.slogan') }}</p>
-    </header>
+    <h1 class="sr-only">{{ t('menu.agir.titre') }}</h1>
 
-    <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-      <section
-        v-for="categorie in MODULES_AFRICANS"
-        :key="categorie.id"
-        class="flex flex-col rounded-lg border border-af-bordure bg-af-surface p-3 sm:p-5"
-        :aria-labelledby="`agir-${categorie.id}`"
+    <nav class="flex flex-wrap gap-2" :aria-label="t('menu.agir.aller')">
+      <button
+        v-for="c in MODULES_AFRICANS"
+        :key="c.id"
+        type="button"
+        class="inline-flex min-h-10 items-center gap-2 rounded-full border border-af-bordure bg-af-surface pe-3.5 ps-1 text-[14px] font-semibold text-af-encre transition-colors duration-150 ease-out hover:border-[var(--fonce)]"
+        :style="teinte(c.id)"
+        @click="aller(c.id)"
       >
-        <header class="flex items-center gap-3 px-2">
-          <AfricansIconeMenu :nom="categorie.icone" class="size-6 text-af-chocolat" />
-          <div class="min-w-0">
-            <p class="text-[12px]/[1.4] text-af-atone">{{ categorie.module }}</p>
-            <h2 :id="`agir-${categorie.id}`" class="text-[18px]/[1.25] sm:text-[20px]/[1.25]">{{ t(`${categorie.cle}.label`) }}</h2>
+        <span class="grid size-[30px] place-items-center rounded-full bg-[var(--clair)]"><FilIcone :nom="famille(c.id).icone" class="size-5" /></span>
+        {{ t(`${c.cle}.label`) }}
+      </button>
+    </nav>
+
+    <div class="mt-6 grid gap-[18px] md:grid-cols-2 xl:grid-cols-3">
+      <article
+        v-for="c in MODULES_AFRICANS"
+        :id="`fa-${c.id}`"
+        :key="c.id"
+        class="flex min-w-0 scroll-mt-20 flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface"
+        :style="teinte(c.id)"
+        :aria-labelledby="`agir-${c.id}`"
+      >
+        <header class="flex items-start gap-3.5 border-t-4 border-[var(--fonce)] px-5 pb-4 pt-5">
+          <span class="grid size-14 shrink-0 place-items-center rounded-full bg-[var(--clair)]"><FilIcone :nom="famille(c.id).icone" class="size-[38px]" /></span>
+          <div class="min-w-0 flex-1">
+            <p class="mt-0.5 text-[12px] font-bold uppercase tracking-[.08em] text-[var(--fonce)]">{{ c.module }}</p>
+            <h2 :id="`agir-${c.id}`" class="mb-1 mt-0.5 text-[22px]/[1.2] text-af-encre sm:text-[24px]/[1.2]">{{ t(`${c.cle}.label`) }}</h2>
+            <p class="text-[14px]/[1.4] text-af-atone">{{ t(`menu.agir.mot.${c.id}`) }}</p>
           </div>
+          <span class="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--clair)] text-[13px] font-bold tabular-nums text-[var(--fonce)]" :aria-label="t('menu.agir.nb', { n: c.items.length })">{{ c.items.length }}</span>
         </header>
 
-        <ul class="mt-3 flex flex-col gap-0.5">
-          <li v-for="app in categorie.items" :key="app.id">
-            <NuxtLink :to="app.to" class="flex gap-3 rounded p-2 hover:bg-af-chocolat/[0.07]">
-              <AfricansIconeMenu :nom="app.icone" class="mt-0.5 size-5 text-af-atone" />
-              <span class="min-w-0">
-                <span class="block text-[14px]/[1.4] font-semibold">{{ t(`${app.cle}.label`) }}</span>
-                <span class="block text-[13px]/[1.4] text-af-atone">{{ t(`${app.cle}.description`) }}</span>
+        <ul class="grid gap-0.5 px-2.5 pb-3.5">
+          <li v-for="app in c.items" :key="app.id">
+            <NuxtLink :to="app.to" class="group flex items-start gap-3 rounded-lg px-3 py-2.5 transition-colors duration-150 ease-out hover:bg-af-fond focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fonce)]">
+              <span class="grid size-[42px] shrink-0 place-items-center rounded-lg bg-[var(--clair)]"><FilIcone :nom="ICONES_APPS[app.id] ?? famille(c.id).icone" class="size-[30px]" /></span>
+              <span class="grid min-w-0 flex-1 gap-0.5">
+                <span class="text-[16px]/[1.3] font-bold text-af-encre">{{ t(`${app.cle}.label`) }}</span>
+                <span class="text-[13px]/[1.4] text-af-corps">{{ t(`${app.cle}.description`) }}</span>
               </span>
+              <AfricansIconeMenu nom="arrow-right" class="mt-1 size-[18px] shrink-0 text-[var(--fonce)] opacity-0 transition-opacity duration-150 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 rtl:-scale-x-100" />
             </NuxtLink>
           </li>
         </ul>
-
-        <NuxtLink
-          :to="categorie.to"
-          class="mt-auto inline-flex items-center gap-1.5 px-2 pt-3 text-[14px]/[1.4] font-semibold text-af-chocolat hover:underline"
-          :aria-label="t('menu.panneau.voir_tout', { categorie: t(`${categorie.cle}.label`) })"
-        >
-          {{ t('menu.agir.voir_tout') }}
-          <AfricansIconeMenu nom="arrow-right" class="size-4 rtl:-scale-x-100" />
-        </NuxtLink>
-      </section>
+      </article>
     </div>
 
     <!-- Note, partie 4 : « Agir » mène aussi à « S'engager ». -->

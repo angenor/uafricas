@@ -12,12 +12,3 @@ import { ICONES_FIL } from '~/utils/iconesFil'
 defineProps<{ nom: string }>()
 </script>
 
-<style>
-.fil-icone .t { fill: var(--color-af-chocolat); }
-.fil-icone :is(.o, .c) { fill: #E8D9C2; }
-.fil-icone :is(.v, .i, .n) { fill: var(--color-af-encre); }
-.fil-icone [class^='l'] { fill: none; stroke: var(--color-af-encre); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.fil-icone :is(.lo, .lv) { stroke: var(--color-af-encre); }
-.fil-icone .lc { stroke: var(--color-af-surface); }
-.fil-icone .lt { stroke: var(--color-af-chocolat); }
-</style>

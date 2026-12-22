@@ -149,7 +149,17 @@
     "meta_description": "Ba-application ntuku mibale na moko ya AfricanS, na biteni motoba.",
     "voir_tout": "Tala nyonso",
     "commencer_titre": "Oyebi te wapi ya kobanda?",
-    "commencer_texte": "Pesa likanisi, pesa ngonga moko ya boyebi, teya monoko: pona lolenge na yo ya kosangana."
+    "commencer_texte": "Pesa likanisi, pesa ngonga moko ya boyebi, teya monoko: pona lolenge na yo ya kosangana.",
+    "aller": "Kende na libota moko",
+    "nb": "Ba application {n}",
+    "mot": {
+      "africarise": "Kobatela minoko, makanisi mpe mabota na biso na bomoi.",
+      "opafrica": "Kosala mobembo, mombongo, kopesa ntango mpe boyebi na yo.",
+      "novagouv": "Koyeba solo, kopesa makanisi, kokumisa oyo ezali kotambola.",
+      "mindshiftlab": "Koyekola mpe koleisa, banda na live tii na iniversite.",
+      "africanphonie": "Kobimisa makambo ya sika mpe kosala mombongo, elongo mpe bisika nyonso.",
+      "africamood": "Komona, koyoka mpe kolobela Afrika."
+    }
   },
   "categorie": {
     "applications": "Ba-application",
