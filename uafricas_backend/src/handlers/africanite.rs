@@ -540,6 +540,7 @@ pub async fn repondre(
         created_at,
         lu_at: None,
         africanite: Some(RappelAfricanite { defi }),
+        reactions: Vec::new(),
     };
     let evt = evt_message(conv, &message);
     sse.publier(auteur, &evt);

@@ -36,6 +36,13 @@ export interface MessageAPI {
   lu_at: string | null
   /** Réponse à un statut d'Africanité (fil v2, étape 4) : rappel du défi. */
   africanite?: { defi: string | null }
+  /** Réactions des deux membres (fil v2, étape 8) : un animal par membre. */
+  reactions?: ReactionMessageAPI[]
+}
+
+export interface ReactionMessageAPI {
+  membre_id: string
+  animal: string
 }
 
 interface ApiResponse<T> {
@@ -46,7 +53,7 @@ interface ApiResponse<T> {
 
 // Évènements SSE (discriminés par `type`)
 export interface EvenementSse {
-  type: 'message' | 'message_supprime' | 'non_lus' | 'demande_recue' | 'demande_acceptee'
+  type: 'message' | 'message_supprime' | 'non_lus' | 'demande_recue' | 'demande_acceptee' | 'reaction'
   conversation_id?: string
   message?: MessageAPI
   message_id?: string
@@ -54,6 +61,8 @@ export interface EvenementSse {
   demande_id?: string
   demandeur?: MembreLightAPI
   utilisateur?: MembreLightAPI
+  membre_id?: string
+  animal?: string | null
 }
 
 export const useMessagerie = () => {
@@ -213,6 +222,34 @@ export const useMessagerie = () => {
     }
   }
 
+/** Pose (ou retire, `null`) la réaction d'un membre sur un message de la liste ouverte. */
+  const poserReaction = (messageId: string, membreId: string, animal: string | null) => {
+    messages.value = messages.value.map((m) => {
+      if (m.id !== messageId) return m
+      const autres = (m.reactions ?? []).filter(r => r.membre_id !== membreId)
+      return { ...m, reactions: animal ? [...autres, { membre_id: membreId, animal }] : autres }
+    })
+  }
+
+  /** PUT /api/messagerie/messages/{id}/reaction : l'autre la reçoit par le flux, sans recharger. */
+  const reagirMessage = async (messageId: string, animal: string | null): Promise<boolean> => {
+    const moi = userStore.user?.id
+    if (!moi) return false
+    const avant = messages.value.find(m => m.id === messageId)?.reactions?.find(r => r.membre_id === moi)?.animal ?? null
+    poserReaction(messageId, moi, animal)
+    try {
+      await $fetch<ApiResponse<unknown>>(`${apiBase}/api/messagerie/messages/${messageId}/reaction`, {
+        method: 'PUT', headers: authHeaders(), body: { animal },
+      })
+      return true
+    }
+    catch (e) {
+      console.error('Erreur reagirMessage:', e)
+      poserReaction(messageId, moi, avant)
+      return false
+    }
+  }
+
   const marquerMessageSupprime = (messageId: string) => {
     messages.value = messages.value.map(m =>
       m.id === messageId ? { ...m, contenu: null, supprime: true } : m,
@@ -256,6 +293,10 @@ export const useMessagerie = () => {
         recalculerNonLus()
         break
       }
+      case 'reaction': {
+        if (evt.message_id && evt.membre_id) poserReaction(evt.message_id, evt.membre_id, evt.animal ?? null)
+        break
+      }
       case 'message_supprime': {
         if (evt.message_id) marquerMessageSupprime(evt.message_id)
         break
@@ -280,6 +321,7 @@ export const useMessagerie = () => {
   }
 
   return {
+    reagirMessage,
     conversations,
     nonLusTotal,
     conversationOuverte,

@@ -11,7 +11,8 @@ use crate::errors::ApiErreur;
 use crate::jwt;
 use crate::models::amitie::paire_canonique;
 use crate::models::messagerie::{
-    evt_message, evt_message_supprime, evt_non_lus, ConversationRow, MessageResponse, MessageRow,
+    evt_message, evt_message_supprime, evt_non_lus, evt_reaction, ConversationRow, MessageResponse, MessageRow,
+    ReactionMessage,
 };
 use crate::services::audit;
 use crate::services::messagerie_sse::{flux_sse, RegistreSse};
@@ -256,7 +257,24 @@ pub async fn lister_messages(
     .await?;
 
     // Réordonner du plus ancien au plus récent dans la page renvoyée.
-    let messages: Vec<MessageResponse> = rows.iter().rev().map(|r| r.to_response()).collect();
+    let mut messages: Vec<MessageResponse> = rows.iter().rev().map(|r| r.to_response()).collect();
+
+    // Réactions de la page, en une requête. « J'aime pas » : à son auteur seul.
+    let ids: Vec<Uuid> = messages.iter().map(|m| m.id).collect();
+    let reactions = sqlx::query_as::<_, ReactionMessage>(
+        "SELECT message_id, membre_id, animal FROM social.message_reaction
+          WHERE message_id = ANY($1) AND (animal <> 'pasaime' OR membre_id = $2)
+          ORDER BY created_at",
+    )
+    .bind(&ids)
+    .bind(moi)
+    .fetch_all(pool.get_ref())
+    .await?;
+    for r in reactions {
+        if let Some(m) = messages.iter_mut().find(|m| m.id == r.message_id) {
+            m.reactions.push(r);
+        }
+    }
 
     Ok(HttpResponse::Ok().json(ApiResponse {
         success: true,
@@ -333,6 +351,7 @@ pub async fn envoyer_message(
         created_at,
         lu_at: None,
         africanite: None,
+        reactions: Vec::new(),
     };
 
     // Push temps réel au destinataire et aux autres connexions de l'expéditeur.
@@ -485,6 +504,78 @@ pub async fn compteur_non_lus(
     Ok(HttpResponse::Ok().json(ApiResponse {
         success: true,
         data: Some(serde_json::json!({ "total": total })),
+        error: None,
+    }))
+}
+
+#[derive(Debug, Deserialize)]
+pub struct ReactionBody {
+    /// Un des douze animaux ; absent ou nul = retirer sa réaction.
+    pub animal: Option<String>,
+}
+
+/// PUT /api/messagerie/messages/{id}/reaction : réagir à un message de sa
+/// conversation (fil v2, étape 8). Diffusé aux deux membres par le flux SSE,
+/// sans recharger ; « J'aime pas » n'est jamais envoyé à l'autre.
+pub async fn reagir_message(
+    pool: web::Data<PgPool>,
+    sse: web::Data<RegistreSse>,
+    req: HttpRequest,
+    chemin: web::Path<Uuid>,
+    body: web::Json<ReactionBody>,
+) -> Result<HttpResponse, ApiErreur> {
+    let moi = utilisateur_courant(&req)?;
+    let message_id = chemin.into_inner();
+
+    let row = sqlx::query_as::<_, MessageProprietaireRow>(
+        "SELECT m.expediteur_id, m.conversation_id, c.utilisateur_a_id, c.utilisateur_b_id
+         FROM social.message m
+         JOIN social.conversation c ON c.id = m.conversation_id
+         WHERE m.id = $1 AND m.deleted_at IS NULL",
+    )
+    .bind(message_id)
+    .fetch_optional(pool.get_ref())
+    .await?
+    .filter(|r| r.utilisateur_a_id == moi || r.utilisateur_b_id == moi)
+    // Hors de sa conversation, le message n'existe pas.
+    .ok_or_else(|| ApiErreur::NonTrouve("Message introuvable".to_string()))?;
+    let autre = if row.utilisateur_a_id == moi { row.utilisateur_b_id } else { row.utilisateur_a_id };
+    if blocage_existe(pool.get_ref(), moi, autre).await? {
+        return Err(ApiErreur::AccesInterdit("Conversation indisponible".to_string()));
+    }
+
+    let animal = body.animal.as_deref().map(str::trim).filter(|a| !a.is_empty());
+    match animal {
+        Some(a) => {
+            if !crate::services::reaction::animal_connu(a) {
+                return Err(ApiErreur::Validation("Animal inconnu".to_string()));
+            }
+            sqlx::query(
+                "INSERT INTO social.message_reaction (message_id, membre_id, animal) VALUES ($1, $2, $3)
+                 ON CONFLICT (message_id, membre_id) DO UPDATE SET animal = EXCLUDED.animal, created_at = NOW()",
+            )
+            .bind(message_id)
+            .bind(moi)
+            .bind(a)
+            .execute(pool.get_ref())
+            .await?;
+        }
+        None => {
+            sqlx::query("DELETE FROM social.message_reaction WHERE message_id = $1 AND membre_id = $2")
+                .bind(message_id)
+                .bind(moi)
+                .execute(pool.get_ref())
+                .await?;
+        }
+    }
+
+    sse.publier(moi, &evt_reaction(row.conversation_id, message_id, moi, animal));
+    let pour_autre = animal.filter(|a| *a != crate::services::reaction::SECRET);
+    sse.publier(autre, &evt_reaction(row.conversation_id, message_id, moi, pour_autre));
+
+    Ok(HttpResponse::Ok().json(ApiResponse {
+        success: true,
+        data: Some(serde_json::json!({ "animal": animal })),
         error: None,
     }))
 }
