@@ -622,5 +622,36 @@
       "annuler": "A ti fagilé ìfigagbága.",
       "autre_jour": "A ti dábàá ọjọ́ tuntun."
     }
+  },
+  "partie": {
+    "jeux": {
+      "langue": "Èdè Áfíríkà",
+      "cuisine": "Ní ilé ìdáná",
+      "mystere": "Orílẹ̀-èdè àṣírí"
+    },
+    "surtitre": "Ṣé eré kan?",
+    "autre_question": "Ìbéèrè míràn",
+    "vide": "Kò sí ìbéèrè báyìí. Gbìyànjú eré tó kàn.",
+    "credit_carte": "Máàpù: svg-maps, CC BY 4.0",
+    "bravo": "Ó tọ̀nà!",
+    "il_fallait": "Ìdáhùn ni: {liste}.",
+    "aussi": "A tún gbà: {liste}.",
+    "cuisine_question": "{plat}: fọwọ́ kan àwọn èròjà pàtàkì mẹ́ta",
+    "plat_pret": "{plat} ti ṣe tán",
+    "il_manque": "Nǹkan kan kù",
+    "choisis_sur": "{n} nínú 3",
+    "credit_photos": "Àwọn fọ́tò: {noms}",
+    "intrus_origine": "{nom} kò sí nínú rẹ̀: {origine}.",
+    "intrus": "{nom} kò sí nínú rẹ̀.",
+    "mystere_intro": "Orílẹ̀-èdè kan farapamọ́. Yan ọ̀kan lórí máàpù, a ó sọ bí ó ti jìnnà tó àti ìhà rẹ̀.",
+    "se_connecter": "Wọlé láti ṣeré",
+    "mystere_essai": "{nom}: ó jìnnà ní {km} km, {direction}. Ìgbìyànjú {n} ló kù.",
+    "mystere_trouve": "A rí i: {nom}.",
+    "mystere_c_etait": "{nom} ni.",
+    "erreur": "Eré náà kò lè fèsì. Tún gbìyànjú.",
+    "valider": "Jẹ́rìí",
+    "jeu_suivant": "Eré tó kàn",
+    "moins": "Dín eré yìí kù",
+    "tous_les_jeux": "Gbogbo eré"
   }
 }

@@ -622,5 +622,36 @@
       "annuler": "Duel elongolami.",
       "autre_jour": "Mokolo ya sika epesami."
     }
+  },
+  "partie": {
+    "jeux": {
+      "langue": "Lokota ya Afrika",
+      "cuisine": "Na kuku",
+      "mystere": "Mboka ya sekele"
+    },
+    "surtitre": "Lisano moko?",
+    "autre_question": "Motuna mosusu",
+    "vide": "Motuna ezali te sikoyo. Meka lisano oyo elandi.",
+    "credit_carte": "Karte: svg-maps, CC BY 4.0",
+    "bravo": "Malamu!",
+    "il_fallait": "Eyano ezalaki: {liste}.",
+    "aussi": "Endimami mpe: {liste}.",
+    "cuisine_question": "{plat}: simba biloko misato ya ntina",
+    "plat_pret": "{plat} esili kolamba",
+    "il_manque": "Eloko moko ezangi",
+    "choisis_sur": "{n} na 3",
+    "credit_photos": "Bafoto: {noms}",
+    "intrus_origine": "{nom} ezali kati te: {origine}.",
+    "intrus": "{nom} ezali kati te.",
+    "mystere_intro": "Mboka moko ebombami. Pona moko na karte, tokoyebisa yo mosika mpe nzela na yango.",
+    "se_connecter": "Kota mpo na kosakana",
+    "mystere_essai": "{nom}: ezali mosika {km} km, {direction}. Bomeki {n} etikali.",
+    "mystere_trouve": "Ezwami: {nom}.",
+    "mystere_c_etait": "Ezalaki {nom}.",
+    "erreur": "Lisano ekoki koyanola te. Meka lisusu.",
+    "valider": "Ndimisa",
+    "jeu_suivant": "Lisano oyo elandi",
+    "moins": "Moke ya lisano oyo",
+    "tous_les_jeux": "Masano nyonso"
   }
 }

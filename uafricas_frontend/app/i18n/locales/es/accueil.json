@@ -622,5 +622,36 @@
       "annuler": "Duelo cancelado.",
       "autre_jour": "Nuevo día propuesto."
     }
+  },
+  "partie": {
+    "jeux": {
+      "langue": "Lengua de África",
+      "cuisine": "En la cocina",
+      "mystere": "País misterioso"
+    },
+    "surtitre": "¿Una partida?",
+    "autre_question": "Otra pregunta",
+    "vide": "No hay pregunta por ahora. Prueba el juego siguiente.",
+    "credit_carte": "Mapa: svg-maps, CC BY 4.0",
+    "bravo": "¡Correcto!",
+    "il_fallait": "Había que marcar: {liste}.",
+    "aussi": "También se aceptaba: {liste}.",
+    "cuisine_question": "{plat}: toca sus tres ingredientes clave",
+    "plat_pret": "{plat} está listo",
+    "il_manque": "Falta algo",
+    "choisis_sur": "{n} de 3",
+    "credit_photos": "Fotos: {noms}",
+    "intrus_origine": "{nom} no lleva: {origine}.",
+    "intrus": "{nom} no va en él.",
+    "mystere_intro": "Hay un país escondido. Elige uno en el mapa y te diremos a qué distancia y en qué dirección está.",
+    "se_connecter": "Inicia sesión para jugar",
+    "mystere_essai": "{nom}: está a {km} km, {direction}. Quedan {n} intentos.",
+    "mystere_trouve": "Encontrado: {nom}.",
+    "mystere_c_etait": "Era {nom}.",
+    "erreur": "El juego no pudo responder. Inténtalo de nuevo.",
+    "valider": "Validar",
+    "jeu_suivant": "Juego siguiente",
+    "moins": "Menos de este juego",
+    "tous_les_jeux": "Todos los juegos"
   }
 }

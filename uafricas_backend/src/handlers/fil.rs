@@ -848,6 +848,15 @@ async fn collecter(
         f.ajout = Some(Ajout::Jeu);
         ajouts.jeux.push(f);
     }
+    // Les parties jouées DANS la carte (fil v2, étape 6) : une par jeu, jamais
+    // deux fois le même, intercalées une carte sur deux en tête des jeux. La
+    // carte charge sa question une fois montée : rien de répondu n'est gardé.
+    for (rang, jeu) in ["langue", "cuisine", "mystere"].into_iter().enumerate() {
+        let d = json!({ "type": "partie", "jeu": jeu });
+        let mut f = p.fiche("jeu", &format!("partie-{jeu}"), "jeu", "activites", d, Some(Utc::now()), None, false, &[]);
+        f.ajout = Some(Ajout::Jeu);
+        ajouts.jeux.insert((rang * 2).min(ajouts.jeux.len()), f);
+    }
     for d in tableau(contenus, "contenus") {
         let (sorte, appli) = match texte(&d, &["genre"]) {
             Some("plat") => ("plat", "afripulse"),

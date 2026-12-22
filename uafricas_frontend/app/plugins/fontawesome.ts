@@ -297,6 +297,7 @@ import {
   faHeart as farHeart,
   faFolderOpen as farFolderOpen,
   faStar as farStar,
+  faCircleCheck as farCircleCheck,
 } from '@fortawesome/free-regular-svg-icons'
 import {
   faFacebook,
@@ -561,7 +562,7 @@ library.add(
   farCalendar,
   farClock,
   farHeart,
-  farFolderOpen, farStar,
+  farFolderOpen, farStar, farCircleCheck,
   faFacebook,
   faGoogle,
   faTwitter,

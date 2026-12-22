@@ -622,5 +622,36 @@
       "annuler": "Duel annulé.",
       "autre_jour": "Nouveau jour proposé."
     }
+  },
+  "partie": {
+    "jeux": {
+      "langue": "Langue d’Afrique",
+      "cuisine": "En cuisine",
+      "mystere": "Pays mystère"
+    },
+    "surtitre": "Une partie ?",
+    "autre_question": "Une autre question",
+    "vide": "Pas de question à jouer ici pour l’instant. Essayez le jeu suivant.",
+    "credit_carte": "Carte : svg-maps, CC BY 4.0",
+    "bravo": "Juste !",
+    "il_fallait": "Il fallait : {liste}.",
+    "aussi": "Accepté aussi : {liste}.",
+    "cuisine_question": "{plat} : touchez ses trois ingrédients clés",
+    "plat_pret": "{plat} est prêt",
+    "il_manque": "Il manque quelque chose",
+    "choisis_sur": "{n} sur 3",
+    "credit_photos": "Photos : {noms}",
+    "intrus_origine": "{nom} n’y est pas : {origine}.",
+    "intrus": "{nom} n’y est pas.",
+    "mystere_intro": "Un pays est caché. Désignez-en un sur la carte, on vous dit s’il est loin et dans quelle direction.",
+    "se_connecter": "Se connecter pour jouer",
+    "mystere_essai": "{nom} : il est à {km} km, {direction}. Encore {n} essais.",
+    "mystere_trouve": "Trouvé : {nom}.",
+    "mystere_c_etait": "C’était {nom}.",
+    "erreur": "Le jeu n’a pas pu répondre. Réessayez.",
+    "valider": "Valider",
+    "jeu_suivant": "Jeu suivant",
+    "moins": "Moins de ce jeu",
+    "tous_les_jeux": "Tous les jeux"
   }
 }

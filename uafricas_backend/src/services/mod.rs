@@ -1,4 +1,5 @@
 pub mod africanite;
+pub mod evenement_rappels;
 pub mod afrolang_rate_limit;
 pub mod appels;
 pub mod audit;
@@ -46,6 +47,7 @@ pub mod rate_limit_ressources;
 pub mod youtube_url;
 pub mod coffre;
 pub mod fil;
+pub mod fil_jeux;
 pub mod reaction;
 pub mod publication;
 pub mod publication_video;

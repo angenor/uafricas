@@ -622,5 +622,36 @@
       "annuler": "An soke fafatawa.",
       "autre_jour": "An ba da sabuwar rana."
     }
+  },
+  "partie": {
+    "jeux": {
+      "langue": "Harshen Afirka",
+      "cuisine": "A kicin",
+      "mystere": "Ƙasar asiri"
+    },
+    "surtitre": "Wasa ɗaya?",
+    "autre_question": "Wata tambaya",
+    "vide": "Babu tambaya a yanzu. Gwada wasan gaba.",
+    "credit_carte": "Taswira: svg-maps, CC BY 4.0",
+    "bravo": "Daidai!",
+    "il_fallait": "Amsar ita ce: {liste}.",
+    "aussi": "An kuma karɓa: {liste}.",
+    "cuisine_question": "{plat}: taɓa muhimman kayan haɗi uku",
+    "plat_pret": "{plat} ya kammala",
+    "il_manque": "Akwai abin da ya rage",
+    "choisis_sur": "{n} cikin 3",
+    "credit_photos": "Hotuna: {noms}",
+    "intrus_origine": "{nom} ba ya ciki: {origine}.",
+    "intrus": "{nom} ba ya ciki.",
+    "mystere_intro": "An ɓoye wata ƙasa. Zaɓi ɗaya a taswira, za mu faɗi nisanta da inda take.",
+    "se_connecter": "Shiga don yin wasa",
+    "mystere_essai": "{nom}: tana da nisan km {km}, {direction}. Saura ƙoƙari {n}.",
+    "mystere_trouve": "An samu: {nom}.",
+    "mystere_c_etait": "{nom} ce.",
+    "erreur": "Wasan bai iya amsawa ba. Sake gwadawa.",
+    "valider": "Tabbatar",
+    "jeu_suivant": "Wasa na gaba",
+    "moins": "Rage wannan wasan",
+    "tous_les_jeux": "Duk wasanni"
   }
 }

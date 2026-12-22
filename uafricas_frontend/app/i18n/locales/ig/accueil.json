@@ -622,5 +622,36 @@
       "annuler": "Akagbuola duel.",
       "autre_jour": "Atụla aro ụbọchị ọhụrụ."
     }
+  },
+  "partie": {
+    "jeux": {
+      "langue": "Asụsụ Afrịka",
+      "cuisine": "Na kichin",
+      "mystere": "Obodo nzuzo"
+    },
+    "surtitre": "Otu egwuregwu?",
+    "autre_question": "Ajụjụ ọzọ",
+    "vide": "Enweghị ajụjụ ugbu a. Nwalee egwuregwu na-esote.",
+    "credit_carte": "Map: svg-maps, CC BY 4.0",
+    "bravo": "Ọ dị mma!",
+    "il_fallait": "Azịza ya bụ: {liste}.",
+    "aussi": "A nabatakwara: {liste}.",
+    "cuisine_question": "{plat}: metụ ihe atọ dị mkpa e ji esi ya",
+    "plat_pret": "{plat} adịla njikere",
+    "il_manque": "Ihe fọdụrụ",
+    "choisis_sur": "{n} n’ime 3",
+    "credit_photos": "Foto: {noms}",
+    "intrus_origine": "{nom} anọghị n’ime ya: {origine}.",
+    "intrus": "{nom} anọghị n’ime ya.",
+    "mystere_intro": "E zoro otu obodo. Họrọ otu na map, anyị ga-agwa gị ka ọ dị anya na ụzọ ya.",
+    "se_connecter": "Banye ka ị gwuo egwu",
+    "mystere_essai": "{nom}: ọ dị {km} km, {direction}. Ọnwụnwa {n} fọdụrụ.",
+    "mystere_trouve": "Achọtara ya: {nom}.",
+    "mystere_c_etait": "Ọ bụ {nom}.",
+    "erreur": "Egwuregwu ahụ enweghị ike ịza. Nwaa ọzọ.",
+    "valider": "Kwado",
+    "jeu_suivant": "Egwuregwu na-esote",
+    "moins": "Belata egwuregwu a",
+    "tous_les_jeux": "Egwuregwu niile"
   }
 }

@@ -622,5 +622,36 @@
       "annuler": "Duel cancelled.",
       "autre_jour": "New day suggested."
     }
+  },
+  "partie": {
+    "jeux": {
+      "langue": "Language of Africa",
+      "cuisine": "In the kitchen",
+      "mystere": "Mystery country"
+    },
+    "surtitre": "Fancy a game?",
+    "autre_question": "Another question",
+    "vide": "No question to play here for now. Try the next game.",
+    "credit_carte": "Map: svg-maps, CC BY 4.0",
+    "bravo": "Correct!",
+    "il_fallait": "The answer was: {liste}.",
+    "aussi": "Also accepted: {liste}.",
+    "cuisine_question": "{plat}: tap its three key ingredients",
+    "plat_pret": "{plat} is ready",
+    "il_manque": "Something is missing",
+    "choisis_sur": "{n} of 3",
+    "credit_photos": "Photos: {noms}",
+    "intrus_origine": "{nom} isn’t in it: {origine}.",
+    "intrus": "{nom} isn’t in it.",
+    "mystere_intro": "A country is hidden. Pick one on the map and we’ll tell you how far it is and in which direction.",
+    "se_connecter": "Log in to play",
+    "mystere_essai": "{nom}: it is {km} km away, {direction}. {n} tries left.",
+    "mystere_trouve": "Found: {nom}.",
+    "mystere_c_etait": "It was {nom}.",
+    "erreur": "The game couldn’t answer. Try again.",
+    "valider": "Check",
+    "jeu_suivant": "Next game",
+    "moins": "Less of this game",
+    "tous_les_jeux": "All games"
   }
 }

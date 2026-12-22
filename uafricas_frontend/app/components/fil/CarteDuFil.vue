@@ -13,7 +13,8 @@
 
     <!-- Cartes de jeu (feature 016) ; l'ancre sert au retour de connexion. -->
     <div v-else-if="carte.genre === 'jeu'" :id="`carte-jeu-${d.id}`">
-      <JeuFilCarteBatailleFil v-if="d.type === 'bataille'" :carte="d" />
+      <FilCarteJeuPartie v-if="d.type === 'partie'" :carte="d" />
+      <JeuFilCarteBatailleFil v-else-if="d.type === 'bataille'" :carte="d" />
       <JeuFilCarteVraiOuFakeFil v-else-if="d.type === 'vrai_ou_fake'" :carte="d" />
       <JeuFilCarteMatchTournoiFil v-else-if="d.type === 'match_tournoi'" :carte="d" />
       <JeuFilCarteJouteFil v-else-if="d.type === 'joute'" :carte="d" />

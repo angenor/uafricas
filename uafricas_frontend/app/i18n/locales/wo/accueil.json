@@ -622,5 +622,36 @@
       "annuler": "Duwel bi neenal nañu ko.",
       "autre_jour": "Bés bu bees digle nañu ko."
     }
+  },
+  "partie": {
+    "jeux": {
+      "langue": "Làkku Afrig",
+      "cuisine": "Ci waañ wi",
+      "mystere": "Réew mu nëbbu"
+    },
+    "surtitre": "Benn po?",
+    "autre_question": "Beneen laaj",
+    "vide": "Amul laaj fii léegi. Jéemal po bi ci topp.",
+    "credit_carte": "Kart: svg-maps, CC BY 4.0",
+    "bravo": "Dëgg la!",
+    "il_fallait": "Tontu bi: {liste}.",
+    "aussi": "Nangu nañu itam: {liste}.",
+    "cuisine_question": "{plat}: laal ñatti ndefar yu am solo yi",
+    "plat_pret": "{plat} pare na",
+    "il_manque": "Am na lu ñàkk",
+    "choisis_sur": "{n} ci 3",
+    "credit_photos": "Nataal yi: {noms}",
+    "intrus_origine": "{nom} bokku ci: {origine}.",
+    "intrus": "{nom} bokku ci.",
+    "mystere_intro": "Am na réew mu nëbbu. Tànnal benn ci kart bi, dinañu la wax ni mu sore ak fan la jëm.",
+    "se_connecter": "Duggal ngir fo",
+    "mystere_essai": "{nom}: mi ngi sore {km} km, {direction}. {n} jéem a des.",
+    "mystere_trouve": "Gis nga ko: {nom}.",
+    "mystere_c_etait": "{nom} la woon.",
+    "erreur": "Po bi mënul a tontu. Jéemaat.",
+    "valider": "Dëggal",
+    "jeu_suivant": "Po bi ci topp",
+    "moins": "Wàññi po bii",
+    "tous_les_jeux": "Po yépp"
   }
 }

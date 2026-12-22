@@ -622,5 +622,36 @@
       "annuler": "Umbango ukhanseliwe.",
       "autre_jour": "Usuku olusha luphakanyisiwe."
     }
+  },
+  "partie": {
+    "jeux": {
+      "langue": "Ulimi lwase-Afrika",
+      "cuisine": "Ekhishini",
+      "mystere": "Izwe eliyimfihlo"
+    },
+    "surtitre": "Umdlalo?",
+    "autre_question": "Omunye umbuzo",
+    "vide": "Akukho mbuzo okwamanje. Zama umdlalo olandelayo.",
+    "credit_carte": "Imephu: svg-maps, CC BY 4.0",
+    "bravo": "Kulungile!",
+    "il_fallait": "Bekufanele: {liste}.",
+    "aussi": "Kwamukelwe futhi: {liste}.",
+    "cuisine_question": "{plat}: thinta izithako zayo ezintathu ezibalulekile",
+    "plat_pret": "{plat} sesilungile",
+    "il_manque": "Kukhona okushodayo",
+    "choisis_sur": "{n} kwezi-3",
+    "credit_photos": "Izithombe: {noms}",
+    "intrus_origine": "{nom} akukho kuso: {origine}.",
+    "intrus": "{nom} akukho kuso.",
+    "mystere_intro": "Kukhona izwe elifihliwe. Khetha elilodwa emephini, sizokutshela ibanga nendawo.",
+    "se_connecter": "Ngena ukuze udlale",
+    "mystere_essai": "{nom}: likude ngo-{km} km, {direction}. Kusele imizamo engu-{n}.",
+    "mystere_trouve": "Litholakele: {nom}.",
+    "mystere_c_etait": "Bekuyi-{nom}.",
+    "erreur": "Umdlalo awukwazanga ukuphendula. Zama futhi.",
+    "valider": "Qinisekisa",
+    "jeu_suivant": "Umdlalo olandelayo",
+    "moins": "Okuncane kwalo mdlalo",
+    "tous_les_jeux": "Yonke imidlalo"
   }
 }

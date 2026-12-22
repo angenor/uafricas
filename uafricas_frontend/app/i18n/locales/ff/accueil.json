@@ -622,5 +622,36 @@
       "annuler": "Duwel haaytinaama.",
       "autre_jour": "Ñalnde hesere tellinaama."
     }
+  },
+  "partie": {
+    "jeux": {
+      "langue": "Ɗemngal Afrik",
+      "cuisine": "E defirde",
+      "mystere": "Leydi suuɗiindi"
+    },
+    "surtitre": "Fijo gooto?",
+    "autre_question": "Naamnal goɗngal",
+    "vide": "Alaa naamnal jooni. Etu fijo garoowo oo.",
+    "credit_carte": "Karte: svg-maps, CC BY 4.0",
+    "bravo": "Ina feewi!",
+    "il_fallait": "Jaabawol ngol: {liste}.",
+    "aussi": "Jaɓaama kadi: {liste}.",
+    "cuisine_question": "{plat}: meemu ɓette mum tati teeŋtuɗe",
+    "plat_pret": "{plat} gasii",
+    "il_manque": "Huunde ina ŋakki",
+    "choisis_sur": "{n} e 3",
+    "credit_photos": "Natale: {noms}",
+    "intrus_origine": "{nom} alaa e mum: {origine}.",
+    "intrus": "{nom} alaa e mum.",
+    "mystere_intro": "Leydi wootiri suuɗaama. Suɓo wootiri e karte nde, min mbiyete no woɗɗiri e toɗɗaade.",
+    "se_connecter": "Naat ngam fijde",
+    "mystere_essai": "{nom}: ina woɗɗi {km} km, {direction}. Etaaɗe {n} heddii.",
+    "mystere_trouve": "Yiytaama: {nom}.",
+    "mystere_c_etait": "Ko {nom}.",
+    "erreur": "Fijo oo waawaa jaabaade. Etu kadi.",
+    "valider": "Teeŋtin",
+    "jeu_suivant": "Fijo garoowo",
+    "moins": "Ustu fijo ngoo",
+    "tous_les_jeux": "Fijooji fof"
   }
 }

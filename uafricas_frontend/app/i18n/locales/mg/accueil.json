@@ -622,5 +622,36 @@
       "annuler": "Nofoanana ny ady tokana.",
       "autre_jour": "Nisy andro vaovao naroso."
     }
+  },
+  "partie": {
+    "jeux": {
+      "langue": "Fitenin’i Afrika",
+      "cuisine": "Ao an-dakozia",
+      "mystere": "Firenena miafina"
+    },
+    "surtitre": "Hilalao?",
+    "autre_question": "Fanontaniana hafa",
+    "vide": "Tsy misy fanontaniana aloha. Andramo ny lalao manaraka.",
+    "credit_carte": "Sarintany: svg-maps, CC BY 4.0",
+    "bravo": "Marina!",
+    "il_fallait": "Ny valiny dia: {liste}.",
+    "aussi": "Ekena koa: {liste}.",
+    "cuisine_question": "{plat}: tsindrio ireo akora fototra telo",
+    "plat_pret": "Vonona ny {plat}",
+    "il_manque": "Misy tsy ampy",
+    "choisis_sur": "{n} amin’ny 3",
+    "credit_photos": "Sary: {noms}",
+    "intrus_origine": "Tsy ao anatiny ny {nom}: {origine}.",
+    "intrus": "Tsy ao anatiny ny {nom}.",
+    "mystere_intro": "Misy firenena miafina. Fidio iray eo amin’ny sarintany, holazainay ny halaviran’ny sy ny lalany.",
+    "se_connecter": "Midira raha hilalao",
+    "mystere_essai": "{nom}: {km} km no halaviran’ny, {direction}. Andrana {n} sisa.",
+    "mystere_trouve": "Hita: {nom}.",
+    "mystere_c_etait": "{nom} izany.",
+    "erreur": "Tsy nahavaly ny lalao. Andramo indray.",
+    "valider": "Hamarino",
+    "jeu_suivant": "Lalao manaraka",
+    "moins": "Ahenao ity lalao ity",
+    "tous_les_jeux": "Lalao rehetra"
   }
 }

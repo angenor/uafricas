@@ -622,5 +622,36 @@
       "annuler": "ግጥሚያው ተሰርዟል።",
       "autre_jour": "አዲስ ቀን ቀርቧል።"
     }
+  },
+  "partie": {
+    "jeux": {
+      "langue": "የአፍሪካ ቋንቋ",
+      "cuisine": "በኩሽና",
+      "mystere": "ሚስጥራዊ ሀገር"
+    },
+    "surtitre": "አንድ ጨዋታ?",
+    "autre_question": "ሌላ ጥያቄ",
+    "vide": "ለጊዜው ጥያቄ የለም። ቀጣዩን ጨዋታ ይሞክሩ።",
+    "credit_carte": "ካርታ፦ svg-maps፣ CC BY 4.0",
+    "bravo": "ትክክል!",
+    "il_fallait": "መልሱ፦ {liste}።",
+    "aussi": "ተቀባይነት ያለው ደግሞ፦ {liste}።",
+    "cuisine_question": "{plat}፦ ሦስቱን ዋና ግብዓቶች ይንኩ",
+    "plat_pret": "{plat} ተዘጋጅቷል",
+    "il_manque": "የጎደለ ነገር አለ",
+    "choisis_sur": "{n} ከ3",
+    "credit_photos": "ፎቶዎች፦ {noms}",
+    "intrus_origine": "{nom} አይገባበትም፦ {origine}።",
+    "intrus": "{nom} አይገባበትም።",
+    "mystere_intro": "አንድ ሀገር ተደብቋል። በካርታው ላይ ይምረጡ፣ ርቀቱንና አቅጣጫውን እንነግርዎታለን።",
+    "se_connecter": "ለመጫወት ይግቡ",
+    "mystere_essai": "{nom}፦ በ{km} ኪ.ሜ. ርቀት፣ {direction}። {n} ሙከራ ቀርቷል።",
+    "mystere_trouve": "ተገኘ፦ {nom}።",
+    "mystere_c_etait": "{nom} ነበር።",
+    "erreur": "ጨዋታው መልስ መስጠት አልቻለም። እንደገና ይሞክሩ።",
+    "valider": "አረጋግጥ",
+    "jeu_suivant": "ቀጣይ ጨዋታ",
+    "moins": "ከዚህ ጨዋታ ያነሰ",
+    "tous_les_jeux": "ሁሉም ጨዋታዎች"
   }
 }

@@ -622,5 +622,36 @@
       "annuler": "تم إلغاء المبارزة.",
       "autre_jour": "تم اقتراح يوم جديد."
     }
+  },
+  "partie": {
+    "jeux": {
+      "langue": "لغة من أفريقيا",
+      "cuisine": "في المطبخ",
+      "mystere": "البلد الغامض"
+    },
+    "surtitre": "جولة لعب؟",
+    "autre_question": "سؤال آخر",
+    "vide": "لا يوجد سؤال حاليًا. جرّب اللعبة التالية.",
+    "credit_carte": "الخريطة: svg-maps، CC BY 4.0",
+    "bravo": "صحيح!",
+    "il_fallait": "الإجابة: {liste}.",
+    "aussi": "مقبول أيضًا: {liste}.",
+    "cuisine_question": "{plat}: اختر مكوّناته الأساسية الثلاثة",
+    "plat_pret": "{plat} جاهز",
+    "il_manque": "ينقص شيء ما",
+    "choisis_sur": "{n} من 3",
+    "credit_photos": "الصور: {noms}",
+    "intrus_origine": "{nom} ليس منه: {origine}.",
+    "intrus": "{nom} ليس منه.",
+    "mystere_intro": "هناك بلد مخفي. اختر بلدًا على الخريطة وسنخبرك ببعده واتجاهه.",
+    "se_connecter": "سجّل الدخول للّعب",
+    "mystere_essai": "{nom}: يبعد {km} كم، {direction}. تبقّى {n} محاولات.",
+    "mystere_trouve": "وجدته: {nom}.",
+    "mystere_c_etait": "كان {nom}.",
+    "erreur": "تعذّر على اللعبة الرد. حاول مجددًا.",
+    "valider": "تحقّق",
+    "jeu_suivant": "اللعبة التالية",
+    "moins": "أقل من هذه اللعبة",
+    "tous_les_jeux": "كل الألعاب"
   }
 }
