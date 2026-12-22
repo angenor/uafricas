@@ -49,7 +49,7 @@ interface SourceRecherche {
   endpoint?: string
   /** Paramètres fixes ajoutés à la requête. */
   parametres?: Record<string, string>
-  extraireResultats?: (data: any) => ResultatRecherche[]
+  extraireResultats?: (data: any, terme: string) => ResultatRecherche[]
   chercherLocal?: (terme: string) => ResultatRecherche[]
 }
 
@@ -100,7 +100,45 @@ export const applicationNommee = (terme: string, t: (cle: string) => string): st
     ?? entrees.find(e => e.autresNoms.some(n => normaliserRecherche(n) === q)))?.lien ?? null
 }
 
+/**
+ * Titre d'une carte du fil (`GET /api/fil`), pour la rubrique « Dans le fil ».
+ * Une carte sans titre lisible (jeu, carte ajoutée) n'y paraît pas.
+ */
+const titreCarteFil = (c: any): string => {
+  const d = c.donnee ?? {}
+  switch (c.genre) {
+    case 'codimoi': return couper(d.contenu || '')
+    case 'territoire_partage': return d.fiche?.nom || ''
+    case 'element_partage': return d.element?.titre || ''
+    case 'profil_partage': return `${d.profil?.prenom || ''} ${d.profil?.nom || ''}`.trim()
+    case 'contribution_partage': return d.contribution?.titre || ''
+    case 'video_partage': return d.video?.titre || ''
+    case 'media_partage': return d.media?.titre || ''
+    case 'avis_recherche': return `${d.prenom_recherche || ''} ${d.nom_recherche || ''}`.trim()
+    case 'expert': return `${d.prenom || ''} ${d.nom || ''}`.trim()
+    case 'mot': return d.signification || ''
+    case 'decouvrir': return d.titre || ''
+    default: return d.titre || ''
+  }
+}
+
 const definirSources = (t: (cle: string) => string): SourceRecherche[] => [
+  {
+    // « Dans le fil » (décision 9) : choisir une carte filtre le fil sur ces mots.
+    cle: 'fil',
+    icone: 'fa-solid fa-newspaper',
+    endpoint: '/api/fil',
+    extraireResultats: (data: any, terme: string) =>
+      (data.cartes || [])
+        .map((c: any) => ({ c, titre: titreCarteFil(c) }))
+        .filter((x: { titre: string }) => x.titre)
+        .map(({ c, titre }: { c: any, titre: string }) => resultat('fil', 'fa-solid fa-newspaper', {
+          id: c.cle,
+          titre,
+          sousTexte: c.application ? t(`menu.apps.${c.application}.label`) : '',
+          lien: `/?q=${encodeURIComponent(terme.trim())}`,
+        })),
+  },
   {
     cle: 'applications',
     icone: 'fa-solid fa-layer-group',
@@ -355,7 +393,7 @@ export const useRecherche = () => {
       })
       const reponse = await $fetch<ApiResponse<any>>(`${apiBase}${source.endpoint}?${params}`, { timeout: 6000 })
       if (!reponse.success || !reponse.data) return null
-      const resultats = classer(source.extraireResultats!(reponse.data), terme)
+      const resultats = classer(source.extraireResultats!(reponse.data, terme), terme)
       return { resultats, total: Number(reponse.data.total) || resultats.length }
     }
     catch {
@@ -384,7 +422,8 @@ export const useRecherche = () => {
     // Un groupe dont le meilleur titre commence par le terme passe devant ;
     // à pertinence égale, l'ordre des sources (fixe) est gardé.
     // Les applications restent en tête : leur nom est une destination.
-    const rangDe = (g: { cle: string, meilleurRang: number }) => (g.cle === 'applications' ? -1 : g.meilleurRang)
+    // « Dans le fil » vient d'abord (inventaire § 1.1), puis les applications.
+    const rangDe = (g: { cle: string, meilleurRang: number }) => (g.cle === 'fil' ? -2 : g.cle === 'applications' ? -1 : g.meilleurRang)
     groupes.sort((a, b) => rangDe(a) - rangDe(b))
     return {
       groupes: groupes.map(({ meilleurRang: _m, ...g }) => g),

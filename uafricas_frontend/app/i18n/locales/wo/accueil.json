@@ -162,5 +162,126 @@
   "a_propos": {
     "titre": "Ci mbirum AfricanS",
     "partenaires_vide": "Seen mbootaay dafa jàppale Afrig ak doomam yi nekk bitim réew? Digleleen ànd ci liggéey: kuréel gi dina leen tontu."
+  },
+  "envies": {
+    "aria": "Tànn xibaar yi ci sama bëgg-bëgg",
+    "aria_pastilles": "Tànnal sa bëgg-bëgg",
+    "titre": "Sama bëgg-bëgg",
+    "consigne": "Tànnal li nga bëgg a gis ci xibaar yi.",
+    "nb_cartes": "{n} kart | {n} kart | {n} kart",
+    "tout": {
+      "nom": "Yépp",
+      "aide": "xibaar yi yépp",
+      "phrase": "Melo yépp yu kontinaa bi, jublu ci yokkute"
+    },
+    "voir": {
+      "nom": "Gis",
+      "aide": "nataal, bérab, togg, liggéeyu loxo",
+      "phrase": "Ay bérab, ay ñam ak ay liggéeyu loxo yu ñuy xool"
+    },
+    "savoir": {
+      "nom": "Xam",
+      "aide": "xam-xam, léebu, siiwal",
+      "phrase": "Léebu, dëgg ak waxi mag"
+    },
+    "ecouter": {
+      "nom": "Déglu",
+      "aide": "kàddu, léeb, baat",
+      "phrase": "Ay kàddu, ay léeb, ay baat ci saa si"
+    },
+    "relier": {
+      "nom": "Gisaat",
+      "aide": "xarit, cosaan",
+      "phrase": "Ay nit, ay ndaje, ay cosaan"
+    },
+    "agir": {
+      "nom": "Bokk",
+      "aide": "xalaat, ndimbal",
+      "phrase": "Ay xalaat yu ñuy jàppale, ay ndimbal"
+    },
+    "jouer": {
+      "nom": "Fo",
+      "aide": "po, joŋante, jéemantu",
+      "phrase": "Ay po, ay joŋante ak ay jéemantu ci diggante xarit yi"
+    }
+  },
+  "raisons": {
+    "court": {
+      "ici": "Ci sa wet",
+      "region": "Ci sa diwaan",
+      "pays": "Réew mi nga topp",
+      "langue": "Làkk wi nga topp",
+      "ami": "{nom} moo ko séddoo",
+      "ailleurs": "Beneen xàll"
+    },
+    "phrase": {
+      "recent": "Ndax dafa bees.",
+      "ici": "Ndax mi ngi ci sa wet: {valeur}.",
+      "region": "Ndax mi ngi ci sa diwaan: {valeur}.",
+      "pays": "Ndax yaa ngi topp réew mii: {valeur}.",
+      "langue": "Ndax yaa ngi topp làkku {valeur}.",
+      "direct": "Ndax mi ngi dox ci saa si.",
+      "finit": "Ndax dafay jeex ci kanam tuuti.",
+      "ami": "{valeur} séddoo na la ko.",
+      "ailleurs": "Kart bu jóge feneen, ngir soppi xàll."
+    },
+    "regions": {
+      "nord": "Bëj-gànnaaru Afrig",
+      "ouest": "Sowwu Afrig",
+      "centre": "Digg Afrig",
+      "est": "Penku Afrig",
+      "australe": "Bëj-saalumu Afrig"
+    }
+  },
+  "filtrer": {
+    "titre": "Tànn ci xibaar yi",
+    "tout": "Xibaar yi yépp",
+    "jeux": "Po yi",
+    "voir_autres": "Gis {n} aplikaasioŋ yu des yi | Gis beneen aplikaasioŋ bi | Gis {n} aplikaasioŋ yu des yi"
+  },
+  "tri": {
+    "seulement": "{nom} rekk",
+    "revenir": "Dellu ci yépp",
+    "mots": "Amul kart ngir « {mots} » | {n} kart ngir « {mots} » | {n} kart ngir « {mots} »",
+    "envie": "Sa xibaar yi ñu tànn ci {envie} · {n} kart | Sa xibaar yi ñu tànn ci {envie} · {n} kart | Sa xibaar yi ñu tànn ci {envie} · {n} kart"
+  },
+  "fin": {
+    "vide_titre": "Amagul dara ci xibaar yi",
+    "vide_texte": "Kart bu jëkk bi mën na doon bu yow.",
+    "vide_choix": "Amagul dara ci tànn bii",
+    "vide_choix_texte": "Dellul ci xibaar yi yépp, walla nga siiwal kart bu jëkk bi.",
+    "publier": "Siiwal",
+    "tout_revoir": "Gisaat yépp",
+    "tout_vu": "Gis nga yépp",
+    "tout_vu_choix": "Loolu rekk la am ci tànn bii",
+    "revenez": "Dellusil ëllëg, walla nga joxe sa wàll.",
+    "partager": "Séddoo",
+    "lien_copie": "Lëkkalekaay bi duppees na.",
+    "partenaire": "Ab mbootaay, ab yoon, ab xam-xam?",
+    "partenaire_lien": "Am sa palaas fii",
+    "voir_suite": "Gis li ci topp"
+  },
+  "cartes": {
+    "application": {
+      "aria": "Aplikaasioŋ {nom}",
+      "sur": "Aplikaasioŋu AfricanS · {famille}",
+      "ouvrir": "Ubbi {nom}"
+    },
+    "bienvenue": {
+      "sur": "Afrikeen ak doomi Afrig World",
+      "titre": "Dalal ak jàmm ci sa kër",
+      "texte": "Juróom-benn mbooloom saafara, ngir yokkute gu yàgg.",
+      "action": "Gis saafara yi"
+    },
+    "evenement": {
+      "titre": "Xew-xew",
+      "voir": "Gis xew-xew bi"
+    },
+    "mot": {
+      "aria": "Benn baat: {sens}",
+      "titre": "Benn baat, ay làkk yu bare",
+      "sur": "Baatukaayu AfroLang",
+      "voir": "Gis ko ci baatukaay bi"
+    }
   }
 }

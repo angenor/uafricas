@@ -162,5 +162,126 @@
   "a_propos": {
     "titre": "About AfricanS",
     "partenaires_vide": "Does your organisation support Africa and its diaspora? Propose a partnership: the team will reply."
+  },
+  "envies": {
+    "aria": "Sort the feed by what I feel like",
+    "aria_pastilles": "Choose what you feel like",
+    "titre": "What I feel like",
+    "consigne": "Choose what you want to see in the feed.",
+    "nb_cartes": "{n} card | {n} card | {n} cards",
+    "tout": {
+      "nom": "Everything",
+      "aide": "the whole feed",
+      "phrase": "All the colours of the continent, turned towards development"
+    },
+    "voir": {
+      "nom": "Look",
+      "aide": "photos, places, recipes, crafts",
+      "phrase": "Places, dishes and crafts to look at"
+    },
+    "savoir": {
+      "nom": "Learn",
+      "aide": "science, proverbs, writings",
+      "phrase": "Proverbs, truths and elders' words"
+    },
+    "ecouter": {
+      "nom": "Listen",
+      "aide": "words, tales, voices",
+      "phrase": "Words, tales and live voices"
+    },
+    "relier": {
+      "nom": "Reconnect",
+      "aide": "friends, roots",
+      "phrase": "People, encounters, roots"
+    },
+    "agir": {
+      "nom": "Contribute",
+      "aide": "ideas, helping hands",
+      "phrase": "Ideas to support, helping hands"
+    },
+    "jouer": {
+      "nom": "Play",
+      "aide": "games, duels, challenges",
+      "phrase": "Games, duels and challenges between friends"
+    }
+  },
+  "raisons": {
+    "court": {
+      "ici": "Near you",
+      "region": "In your region",
+      "pays": "Country you follow",
+      "langue": "Language you follow",
+      "ami": "Shared by {nom}",
+      "ailleurs": "New horizon"
+    },
+    "phrase": {
+      "recent": "Because it's recent.",
+      "ici": "Because it's near you: {valeur}.",
+      "region": "Because it's in your region: {valeur}.",
+      "pays": "Because you follow this country: {valeur}.",
+      "langue": "Because you follow {valeur}.",
+      "direct": "Because it's live.",
+      "finit": "Because it ends soon.",
+      "ami": "{valeur} shared it with you.",
+      "ailleurs": "A card from elsewhere, for a change of horizon."
+    },
+    "regions": {
+      "nord": "North Africa",
+      "ouest": "West Africa",
+      "centre": "Central Africa",
+      "est": "East Africa",
+      "australe": "Southern Africa"
+    }
+  },
+  "filtrer": {
+    "titre": "Filter the feed",
+    "tout": "The whole feed",
+    "jeux": "Games",
+    "voir_autres": "See the {n} other apps | See the other app | See the {n} other apps"
+  },
+  "tri": {
+    "seulement": "Only {nom}",
+    "revenir": "Back to everything",
+    "mots": "No card for “{mots}” | {n} card for “{mots}” | {n} cards for “{mots}”",
+    "envie": "Your feed is sorted on {envie} · {n} card | Your feed is sorted on {envie} · {n} card | Your feed is sorted on {envie} · {n} cards"
+  },
+  "fin": {
+    "vide_titre": "Nothing in the feed yet",
+    "vide_texte": "The first card could be yours.",
+    "vide_choix": "Nothing for this choice yet",
+    "vide_choix_texte": "Go back to the whole feed, or post the first card.",
+    "publier": "Post",
+    "tout_revoir": "See everything again",
+    "tout_vu": "You're all caught up",
+    "tout_vu_choix": "That's all for this choice",
+    "revenez": "Come back tomorrow, or give something in return.",
+    "partager": "Share",
+    "lien_copie": "Link copied.",
+    "partenaire": "An organisation, a cause, a skill?",
+    "partenaire_lien": "Get your place here",
+    "voir_suite": "See more"
+  },
+  "cartes": {
+    "application": {
+      "aria": "{nom} app",
+      "sur": "An AfricanS app · {famille}",
+      "ouvrir": "Open {nom}"
+    },
+    "bienvenue": {
+      "sur": "Africans and Afro-descendants World",
+      "titre": "Welcome home",
+      "texte": "Six families of solutions, for development that lasts.",
+      "action": "Discover the solutions"
+    },
+    "evenement": {
+      "titre": "Event",
+      "voir": "See the event"
+    },
+    "mot": {
+      "aria": "A word: {sens}",
+      "titre": "One word, several languages",
+      "sur": "AfroLang lexicon",
+      "voir": "See in the lexicon"
+    }
   }
 }

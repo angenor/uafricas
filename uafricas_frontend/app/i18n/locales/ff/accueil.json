@@ -162,5 +162,126 @@
   "a_propos": {
     "titre": "Baɗte AfricanS",
     "partenaires_vide": "Goomu mon ana walla Afirik e ɓiɓɓe mum wonɓe caggal leydi? Ɗaɓɓee kawtal gollal: goomu amen jaabotoo on."
+  },
+  "envies": {
+    "aria": "Suɓu kabaruuji ɗii e ko njiɗmi",
+    "aria_pastilles": "Suɓee ko njiɗɗon",
+    "titre": "Ko njiɗmi",
+    "consigne": "Suɓee ko njiɗɗon yiyde e kabaruuji ɗii.",
+    "nb_cartes": "karte {n} | karte {n} | karteeji {n}",
+    "tout": {
+      "nom": "Fof",
+      "aide": "kabaruuji ɗii fof",
+      "phrase": "Nooneeji Afirik fof, ɗi ndonngi e ɓamtaare"
+    },
+    "voir": {
+      "nom": "Yiy",
+      "aide": "natte, nokkuuji, ñamri, golle juuɗe",
+      "phrase": "Nokkuuji, ñamri e golle juuɗe ngam ndaarde"
+    },
+    "savoir": {
+      "nom": "Andu",
+      "aide": "ganndal, tindi, bayyinaaje",
+      "phrase": "Tindi, goonga e konguɗi mawɓe"
+    },
+    "ecouter": {
+      "nom": "Heɗo",
+      "aide": "konguɗi, taali, sawtuuji",
+      "phrase": "Konguɗi, taali e sawtuuji jooni jooni"
+    },
+    "relier": {
+      "nom": "Hawru",
+      "aide": "sehilaaɓe, ɗaɗi",
+      "phrase": "Yimɓe, kawrite, ɗaɗi"
+    },
+    "agir": {
+      "nom": "Wallu",
+      "aide": "miijooji, ballal",
+      "phrase": "Miijooji ngam wallude, ballal"
+    },
+    "jouer": {
+      "nom": "Fij",
+      "aide": "fijooji, ndarndoyɗe, jarribuuji",
+      "phrase": "Fijooji, ndarndoyɗe e jarribuuji hakkunde sehilaaɓe"
+    }
+  },
+  "raisons": {
+    "court": {
+      "ici": "Ɓadii mon",
+      "region": "E diiwaan mon",
+      "pays": "Leydi njokkuɗon",
+      "langue": "Ɗemngal njokkuɗon",
+      "ami": "{nom} senndii",
+      "ailleurs": "Nokku goɗɗo"
+    },
+    "phrase": {
+      "recent": "Sabu ko kesum.",
+      "ici": "Sabu ina ɓadii mon: {valeur}.",
+      "region": "Sabu ina e diiwaan mon: {valeur}.",
+      "pays": "Sabu on njokkii ndee leydi: {valeur}.",
+      "langue": "Sabu on njokkii ɗemngal {valeur}.",
+      "direct": "Sabu ina yaha jooni.",
+      "finit": "Sabu ina ɓadii gasde.",
+      "ami": "{valeur} senndanii on ɗum.",
+      "ailleurs": "Karte iwnde nokku goɗɗo, ngam waylude ndaarngal."
+    },
+    "regions": {
+      "nord": "Afirik Rewo",
+      "ouest": "Afirik Hirnaange",
+      "centre": "Afirik Hakkundeere",
+      "est": "Afirik Fuɗnaange",
+      "australe": "Afirik Worgo"
+    }
+  },
+  "filtrer": {
+    "titre": "Suɓu e kabaruuji ɗii",
+    "tout": "Kabaruuji ɗii fof",
+    "jeux": "Fijooji",
+    "voir_autres": "Yiy aplikaasiiji {n} goɗɗi | Yiy aplikaasiyo goɗɗo | Yiy aplikaasiiji {n} goɗɗi"
+  },
+  "tri": {
+    "seulement": "{nom} tan",
+    "revenir": "Rutto e fof",
+    "mots": "Alaa karte ngam « {mots} » | karte {n} ngam « {mots} » | karteeji {n} ngam « {mots} »",
+    "envie": "Kabaruuji mon ɗii suɓaama e {envie} · karte {n} | Kabaruuji mon ɗii suɓaama e {envie} · karte {n} | Kabaruuji mon ɗii suɓaama e {envie} · karteeji {n}"
+  },
+  "fin": {
+    "vide_titre": "Alaa hay huunde e kabaruuji ɗii tawo",
+    "vide_texte": "Karte adannde ndee ina waawi wonde mon.",
+    "vide_choix": "Alaa hay huunde ngam ndee suɓannde tawo",
+    "vide_choix_texte": "Ruttee e kabaruuji ɗii fof, walla bayyinee karte adannde.",
+    "publier": "Bayyin",
+    "tout_revoir": "Yiyto fof",
+    "tout_vu": "On njiyii fof",
+    "tout_vu_choix": "Ɗum ko fof ngam ndee suɓannde",
+    "revenez": "Ruttee jaango, walla okkee kadi.",
+    "partager": "Senndu",
+    "lien_copie": "Jokkol nattaama.",
+    "partenaire": "Fedde, sabaabu, ganndal golle?",
+    "partenaire_lien": "Heɓee nokku mon ɗoo",
+    "voir_suite": "Yiy ko jokki"
+  },
+  "cartes": {
+    "application": {
+      "aria": "Aplikaasiyo {nom}",
+      "sur": "Aplikaasiyo AfricanS · {famille}",
+      "ouvrir": "Uddit {nom}"
+    },
+    "bienvenue": {
+      "sur": "Yimɓe Afirik e ɓiɓɓe Afirik World",
+      "titre": "Bismillaah e galle mon",
+      "texte": "Lenyi jeegom ñawndudi, ngam ɓamtaare duumiinde.",
+      "action": "Yiy ñawndudi ɗii"
+    },
+    "evenement": {
+      "titre": "Kewu",
+      "voir": "Yiy kewu oo"
+    },
+    "mot": {
+      "aria": "Konngol: {sens}",
+      "titre": "Konngol gootol, ɗemɗe keewɗe",
+      "sur": "Deftere konguɗi AfroLang",
+      "voir": "Yiy e deftere konguɗi"
+    }
   }
 }

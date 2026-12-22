@@ -62,7 +62,7 @@ interface ApiFactcheckDetail {
   a_signale: boolean
 }
 
-interface ApiContribution {
+export interface ApiContribution {
   id: string
   type: 'factcheck' | 'goodhabits' | 'ideaforces'
   statut: string
@@ -199,7 +199,7 @@ function cleCategorie(
 }
 
 /** Mapper une contribution API vers l'interface frontend ContributionCitoyenne */
-function mapperContribution(
+export function mapperContribution(
   api: ApiContribution,
   apiBase: string,
   traduire?: (cle: string) => string,

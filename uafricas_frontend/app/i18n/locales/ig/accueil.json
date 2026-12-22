@@ -162,5 +162,126 @@
   "a_propos": {
     "titre": "Maka AfricanS",
     "partenaires_vide": "Nzukọ gị ọ na-akwado Afrịka na ụmụ ya bi ná mba ọzọ? Tụọ aro mmekọ: ndị otu anyị ga-aza gị."
+  },
+  "envies": {
+    "aria": "Hazie akụkọ ndị ọhụrụ dịka ihe m chọrọ si dị",
+    "aria_pastilles": "Họrọ ihe ị chọrọ",
+    "titre": "Ihe m chọrọ",
+    "consigne": "Họrọ ihe ị chọrọ ịhụ n'akụkọ ndị ọhụrụ.",
+    "nb_cartes": "{n} kaadị | {n} kaadị | {n} kaadị",
+    "tout": {
+      "nom": "Ha niile",
+      "aide": "akụkọ niile",
+      "phrase": "Agba niile nke kọntinent a, chere ihu na mmepe"
+    },
+    "voir": {
+      "nom": "Lee",
+      "aide": "foto, ebe, usoro nri, ọrụ aka",
+      "phrase": "Ebe, nri na ọrụ aka ị ga-ele"
+    },
+    "savoir": {
+      "nom": "Mụta",
+      "aide": "sayensị, ilu, mbipụta",
+      "phrase": "Ilu, eziokwu na okwu ndị okenye"
+    },
+    "ecouter": {
+      "nom": "Gee ntị",
+      "aide": "okwu, akụkọ ifo, olu",
+      "phrase": "Okwu, akụkọ ifo na olu ozugbo"
+    },
+    "relier": {
+      "nom": "Zukọọ",
+      "aide": "ndị enyi, mgbọrọgwụ",
+      "phrase": "Ndị mmadụ, nzukọ, mgbọrọgwụ"
+    },
+    "agir": {
+      "nom": "Nye aka",
+      "aide": "echiche, enyemaka",
+      "phrase": "Echiche ị ga-akwado, enyemaka"
+    },
+    "jouer": {
+      "nom": "Gwuo egwu",
+      "aide": "egwuregwu, asọmpi, ihe ịma aka",
+      "phrase": "Egwuregwu, asọmpi na ihe ịma aka n'etiti ndị enyi"
+    }
+  },
+  "raisons": {
+    "court": {
+      "ici": "Nso gị",
+      "region": "Na mpaghara gị",
+      "pays": "Mba ị na-eso",
+      "langue": "Asụsụ ị na-eso",
+      "ami": "{nom} kesara ya",
+      "ailleurs": "Mbara ọzọ"
+    },
+    "phrase": {
+      "recent": "N'ihi na ọ bụ ihe ọhụrụ.",
+      "ici": "N'ihi na ọ dị nso gị: {valeur}.",
+      "region": "N'ihi na ọ dị na mpaghara gị: {valeur}.",
+      "pays": "N'ihi na ị na-eso mba a: {valeur}.",
+      "langue": "N'ihi na ị na-eso asụsụ {valeur}.",
+      "direct": "N'ihi na ọ na-aga ozugbo.",
+      "finit": "N'ihi na ọ ga-agwụ n'oge na-adịghị anya.",
+      "ami": "{valeur} kesaara gị ya.",
+      "ailleurs": "Kaadị sitere n'ebe ọzọ, iji gbanwee mbara."
+    },
+    "regions": {
+      "nord": "Ugwu Afrịka",
+      "ouest": "Ọdịda Anyanwụ Afrịka",
+      "centre": "Etiti Afrịka",
+      "est": "Ọwụwa Anyanwụ Afrịka",
+      "australe": "Ndịda Afrịka"
+    }
+  },
+  "filtrer": {
+    "titre": "Họcha akụkọ ndị ọhụrụ",
+    "tout": "Akụkọ niile",
+    "jeux": "Egwuregwu",
+    "voir_autres": "Hụ ngwa {n} ndị ọzọ | Hụ ngwa nke ọzọ | Hụ ngwa {n} ndị ọzọ"
+  },
+  "tri": {
+    "seulement": "Naanị {nom}",
+    "revenir": "Laghachi na ha niile",
+    "mots": "Enweghị kaadị maka « {mots} » | {n} kaadị maka « {mots} » | {n} kaadị maka « {mots} »",
+    "envie": "A hazirila akụkọ gị na {envie} · {n} kaadị | A hazirila akụkọ gị na {envie} · {n} kaadị | A hazirila akụkọ gị na {envie} · {n} kaadị"
+  },
+  "fin": {
+    "vide_titre": "Ọ dịbeghị ihe n'akụkọ ndị ọhụrụ ugbu a",
+    "vide_texte": "Kaadị mbụ nwere ike ịbụ nke gị.",
+    "vide_choix": "Ọ dịbeghị ihe maka nhọrọ a ugbu a",
+    "vide_choix_texte": "Laghachi n'akụkọ niile, ma ọ bụ bipụta kaadị mbụ.",
+    "publier": "Bipụta",
+    "tout_revoir": "Lee ha niile ọzọ",
+    "tout_vu": "Ị hụla ha niile",
+    "tout_vu_choix": "Nke ahụ bụ ha niile maka nhọrọ a",
+    "revenez": "Lọghachi echi, ma ọ bụ nye nke gị.",
+    "partager": "Kesaa",
+    "lien_copie": "E detuola njikọ ahụ.",
+    "partenaire": "Otu nzukọ, otu ebumnuche, otu nka?",
+    "partenaire_lien": "Nweta ọnọdụ gị ebe a",
+    "voir_suite": "Hụkwuo"
+  },
+  "cartes": {
+    "application": {
+      "aria": "Ngwa {nom}",
+      "sur": "Otu ngwa AfricanS · {famille}",
+      "ouvrir": "Mepee {nom}"
+    },
+    "bienvenue": {
+      "sur": "Ndị Afrịka na ndị sitere n'Afrịka World",
+      "titre": "Nnọọ n'ụlọ gị",
+      "texte": "Ezinụlọ ngwọta isii, maka mmepe na-adịgide.",
+      "action": "Chọpụta ngwọta ndị ahụ"
+    },
+    "evenement": {
+      "titre": "Ihe omume",
+      "voir": "Hụ ihe omume ahụ"
+    },
+    "mot": {
+      "aria": "Otu okwu: {sens}",
+      "titre": "Otu okwu, ọtụtụ asụsụ",
+      "sur": "Ọkọwa okwu AfroLang",
+      "voir": "Hụ ya n'ọkọwa okwu"
+    }
   }
 }

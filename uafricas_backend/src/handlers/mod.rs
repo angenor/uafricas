@@ -76,6 +76,7 @@ pub mod media_support;
 pub mod zlecaf;
 pub mod zlecaf_referent;
 pub mod partenaires;
+pub mod fil;
 pub mod fil_contenus;
 pub mod coffre;
 pub mod contact;

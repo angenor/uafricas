@@ -162,5 +162,126 @@
   "a_propos": {
     "titre": "À propos d'AfricanS",
     "partenaires_vide": "Votre organisation soutient l'Afrique et sa diaspora ? Proposez un partenariat : l'équipe vous répond."
+  },
+  "envies": {
+    "aria": "Trier le fil selon mon envie",
+    "aria_pastilles": "Choisir une envie",
+    "titre": "Mes envies",
+    "consigne": "Choisissez ce que vous voulez voir dans le fil.",
+    "nb_cartes": "{n} carte | {n} carte | {n} cartes",
+    "tout": {
+      "nom": "Tout",
+      "aide": "tout le fil",
+      "phrase": "Toutes les couleurs du continent tournées vers le développement"
+    },
+    "voir": {
+      "nom": "Voir",
+      "aide": "photos, lieux, recettes, gestes",
+      "phrase": "Des lieux, des plats, des gestes à regarder"
+    },
+    "savoir": {
+      "nom": "Savoir",
+      "aide": "sciences, proverbes, publications",
+      "phrase": "Proverbes, vérités et paroles d'aînés"
+    },
+    "ecouter": {
+      "nom": "Écouter",
+      "aide": "mots, contes, voix",
+      "phrase": "Des mots, des contes, des voix en direct"
+    },
+    "relier": {
+      "nom": "Se retrouver",
+      "aide": "amis, racines",
+      "phrase": "Des gens, des rencontres, des racines"
+    },
+    "agir": {
+      "nom": "Contribuer",
+      "aide": "idées, coups de main",
+      "phrase": "Des idées à soutenir, des coups de main"
+    },
+    "jouer": {
+      "nom": "Jouer",
+      "aide": "jeux, duels, défis",
+      "phrase": "Des jeux, des duels, des défis entre amis"
+    }
+  },
+  "raisons": {
+    "court": {
+      "ici": "Près de chez vous",
+      "region": "Dans votre région",
+      "pays": "Pays suivi",
+      "langue": "Langue suivie",
+      "ami": "Partagé par {nom}",
+      "ailleurs": "Autre horizon"
+    },
+    "phrase": {
+      "recent": "Parce que c'est récent.",
+      "ici": "Parce que c'est près de chez vous : {valeur}.",
+      "region": "Parce que c'est dans votre région : {valeur}.",
+      "pays": "Parce que vous suivez ce pays : {valeur}.",
+      "langue": "Parce que vous suivez le {valeur}.",
+      "direct": "Parce que c'est en direct.",
+      "finit": "Parce que cela se termine bientôt.",
+      "ami": "{valeur} l'a partagé avec vous.",
+      "ailleurs": "Une carte venue d'ailleurs, pour changer d'horizon."
+    },
+    "regions": {
+      "nord": "Afrique du Nord",
+      "ouest": "Afrique de l'Ouest",
+      "centre": "Afrique centrale",
+      "est": "Afrique de l'Est",
+      "australe": "Afrique australe"
+    }
+  },
+  "filtrer": {
+    "titre": "Filtrer le fil",
+    "tout": "Tout le fil",
+    "jeux": "Jeux",
+    "voir_autres": "Voir les {n} autres applications | Voir l’autre application | Voir les {n} autres applications"
+  },
+  "tri": {
+    "seulement": "Seulement {nom}",
+    "revenir": "Revenir à tout",
+    "mots": "Aucune carte pour « {mots} » | {n} carte pour « {mots} » | {n} cartes pour « {mots} »",
+    "envie": "Votre fil est trié sur {envie} · {n} carte | Votre fil est trié sur {envie} · {n} carte | Votre fil est trié sur {envie} · {n} cartes"
+  },
+  "fin": {
+    "vide_titre": "Rien dans le fil pour l'instant",
+    "vide_texte": "La première carte peut être la vôtre.",
+    "vide_choix": "Rien pour ce choix pour l'instant",
+    "vide_choix_texte": "Revenez à tout le fil, ou publiez la première carte.",
+    "publier": "Publier",
+    "tout_revoir": "Tout revoir",
+    "tout_vu": "Vous avez tout vu",
+    "tout_vu_choix": "C'est tout pour ce choix",
+    "revenez": "Revenez demain, ou donnez à votre tour.",
+    "partager": "Partager",
+    "lien_copie": "Lien copié.",
+    "partenaire": "Une organisation, une cause, un savoir-faire ?",
+    "partenaire_lien": "Ayez votre place ici",
+    "voir_suite": "Voir la suite"
+  },
+  "cartes": {
+    "application": {
+      "aria": "Application {nom}",
+      "sur": "Une application AfricanS · {famille}",
+      "ouvrir": "Ouvrir {nom}"
+    },
+    "bienvenue": {
+      "sur": "Africains et Afrodescendants World",
+      "titre": "Bienvenue chez vous",
+      "texte": "Six familles de solutions, pour un développement qui dure.",
+      "action": "Découvrir les solutions"
+    },
+    "evenement": {
+      "titre": "Événement",
+      "voir": "Voir l'événement"
+    },
+    "mot": {
+      "aria": "Un mot : {sens}",
+      "titre": "Un mot, plusieurs langues",
+      "sur": "Lexique d'AfroLang",
+      "voir": "Voir dans le lexique"
+    }
   }
 }

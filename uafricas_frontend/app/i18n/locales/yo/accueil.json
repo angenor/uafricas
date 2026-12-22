@@ -162,5 +162,126 @@
   "a_propos": {
     "titre": "Nípa AfricanS",
     "partenaires_vide": "Ṣé àjọ yín ń ṣàtìlẹ́yìn fún Áfíríkà àti àwọn ọmọ rẹ̀ ní òkèèrè? Ẹ dábàá àjọṣepọ̀: ẹgbẹ́ wa yóò dá yín lóhùn."
+  },
+  "envies": {
+    "aria": "Ṣètò ìròyìn tuntun gẹ́gẹ́ bí ohun tí mo fẹ́",
+    "aria_pastilles": "Ẹ yan ohun tí ẹ fẹ́",
+    "titre": "Ohun tí mo fẹ́",
+    "consigne": "Ẹ yan ohun tí ẹ fẹ́ rí nínú ìròyìn tuntun.",
+    "nb_cartes": "Káàdì {n} | Káàdì {n} | Káàdì {n}",
+    "tout": {
+      "nom": "Gbogbo",
+      "aide": "gbogbo ìròyìn tuntun",
+      "phrase": "Gbogbo àwọ̀ ilẹ̀ Áfíríkà tí ó dojú kọ ìdàgbàsókè"
+    },
+    "voir": {
+      "nom": "Wò",
+      "aide": "fọ́tò, ibi, ìlànà oúnjẹ, iṣẹ́ ọwọ́",
+      "phrase": "Àwọn ibi, oúnjẹ àti iṣẹ́ ọwọ́ láti wò"
+    },
+    "savoir": {
+      "nom": "Mọ̀",
+      "aide": "sáyẹ́ǹsì, òwe, àtẹ̀jáde",
+      "phrase": "Òwe, òtítọ́ àti ọ̀rọ̀ àwọn àgbà"
+    },
+    "ecouter": {
+      "nom": "Gbọ́",
+      "aide": "ọ̀rọ̀, ìtàn, ohùn",
+      "phrase": "Ọ̀rọ̀, ìtàn àti ohùn ní tààràtà"
+    },
+    "relier": {
+      "nom": "Pàdé ara",
+      "aide": "ọ̀rẹ́, gbòǹgbò",
+      "phrase": "Ènìyàn, ìpàdé àti gbòǹgbò"
+    },
+    "agir": {
+      "nom": "Kópa",
+      "aide": "èrò, ìrànlọ́wọ́",
+      "phrase": "Èrò láti ṣàtìlẹ́yìn, ìrànlọ́wọ́"
+    },
+    "jouer": {
+      "nom": "Ṣeré",
+      "aide": "eré, ìdíje, ìpèníjà",
+      "phrase": "Eré, ìdíje àti ìpèníjà láàrin ọ̀rẹ́"
+    }
+  },
+  "raisons": {
+    "court": {
+      "ici": "Nítòsí yín",
+      "region": "Ní agbègbè yín",
+      "pays": "Orílẹ̀-èdè tí ẹ ń tẹ̀lé",
+      "langue": "Èdè tí ẹ ń tẹ̀lé",
+      "ami": "{nom} ló pín in",
+      "ailleurs": "Ìwòye mìíràn"
+    },
+    "phrase": {
+      "recent": "Nítorí pé ó jẹ́ tuntun.",
+      "ici": "Nítorí pé ó wà nítòsí yín: {valeur}.",
+      "region": "Nítorí pé ó wà ní agbègbè yín: {valeur}.",
+      "pays": "Nítorí pé ẹ ń tẹ̀lé orílẹ̀-èdè yìí: {valeur}.",
+      "langue": "Nítorí pé ẹ ń tẹ̀lé èdè {valeur}.",
+      "direct": "Nítorí pé ó ń lọ ní tààràtà.",
+      "finit": "Nítorí pé yóò parí láìpẹ́.",
+      "ami": "{valeur} ti pín in pẹ̀lú yín.",
+      "ailleurs": "Káàdì láti ibòmíràn, láti rí ìwòye tuntun."
+    },
+    "regions": {
+      "nord": "Àríwá Áfíríkà",
+      "ouest": "Ìwọ̀-oòrùn Áfíríkà",
+      "centre": "Àárín Áfíríkà",
+      "est": "Ìlà-oòrùn Áfíríkà",
+      "australe": "Gúúsù Áfíríkà"
+    }
+  },
+  "filtrer": {
+    "titre": "Ṣe àṣẹ́ ìròyìn tuntun",
+    "tout": "Gbogbo ìròyìn tuntun",
+    "jeux": "Àwọn eré",
+    "voir_autres": "Wo àwọn áàpù {n} yòókù | Wo áàpù kejì | Wo àwọn áàpù {n} yòókù"
+  },
+  "tri": {
+    "seulement": "{nom} nìkan",
+    "revenir": "Padà sí gbogbo",
+    "mots": "Kò sí káàdì fún « {mots} » | Káàdì {n} fún « {mots} » | Káàdì {n} fún « {mots} »",
+    "envie": "A ṣètò ìròyìn yín lórí {envie} · káàdì {n} | A ṣètò ìròyìn yín lórí {envie} · káàdì {n} | A ṣètò ìròyìn yín lórí {envie} · káàdì {n}"
+  },
+  "fin": {
+    "vide_titre": "Kò sí nǹkan nínú ìròyìn tuntun báyìí",
+    "vide_texte": "Káàdì àkọ́kọ́ lè jẹ́ tiyín.",
+    "vide_choix": "Kò sí nǹkan fún àṣàyàn yìí báyìí",
+    "vide_choix_texte": "Ẹ padà sí gbogbo ìròyìn tuntun, tàbí kí ẹ tẹ káàdì àkọ́kọ́ jáde.",
+    "publier": "Tẹ̀ jáde",
+    "tout_revoir": "Tún gbogbo rẹ̀ wò",
+    "tout_vu": "Ẹ ti rí gbogbo rẹ̀",
+    "tout_vu_choix": "Ìyẹn ni gbogbo rẹ̀ fún àṣàyàn yìí",
+    "revenez": "Ẹ padà wá lọ́la, tàbí kí ẹ̀yin náà fi nǹkan sílẹ̀.",
+    "partager": "Pín",
+    "lien_copie": "A ti ṣe ẹ̀dà lìǹkì náà.",
+    "partenaire": "Àjọ kan, ìdí kan, ọgbọ́n iṣẹ́ kan?",
+    "partenaire_lien": "Ẹ ní àyè yín níbí",
+    "voir_suite": "Wo èyí tó kù"
+  },
+  "cartes": {
+    "application": {
+      "aria": "Áàpù {nom}",
+      "sur": "Áàpù AfricanS kan · {famille}",
+      "ouvrir": "Ṣí {nom}"
+    },
+    "bienvenue": {
+      "sur": "Àwọn ọmọ Áfíríkà àti àwọn ìran Áfíríkà World",
+      "titre": "Ẹ káàbọ̀ sílé",
+      "texte": "Ìdílé ojútùú mẹ́fà, fún ìdàgbàsókè tí ó tọ́jọ́.",
+      "action": "Ṣàwárí àwọn ojútùú"
+    },
+    "evenement": {
+      "titre": "Ìṣẹ̀lẹ̀",
+      "voir": "Wo ìṣẹ̀lẹ̀ náà"
+    },
+    "mot": {
+      "aria": "Ọ̀rọ̀ kan: {sens}",
+      "titre": "Ọ̀rọ̀ kan, èdè púpọ̀",
+      "sur": "Atúmọ̀ ọ̀rọ̀ AfroLang",
+      "voir": "Wò ó nínú atúmọ̀ ọ̀rọ̀"
+    }
   }
 }

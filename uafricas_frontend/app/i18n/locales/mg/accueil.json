@@ -162,5 +162,126 @@
   "a_propos": {
     "titre": "Mombamomba ny AfricanS",
     "partenaires_vide": "Manohana an'i Afrika sy ny diasporany ve ny fikambananareo? Manolora fiaraha-miombon'antoka: hamaly anareo ny ekipa."
+  },
+  "envies": {
+    "aria": "Alaharo araka izay tiako ny vaovao",
+    "aria_pastilles": "Misafidiana izay tianao",
+    "titre": "Izay tiako",
+    "consigne": "Safidio izay tianao hojerena ao amin'ny vaovao.",
+    "nb_cartes": "Karatra {n} | Karatra {n} | Karatra {n}",
+    "tout": {
+      "nom": "Rehetra",
+      "aide": "ny vaovao rehetra",
+      "phrase": "Ny lokon'ny kaontinanta rehetra mitodika amin'ny fampandrosoana"
+    },
+    "voir": {
+      "nom": "Jereo",
+      "aide": "sary, toerana, fomba fahandro, asa tanana",
+      "phrase": "Toerana, sakafo ary asa tanana hojerena"
+    },
+    "savoir": {
+      "nom": "Fantaro",
+      "aide": "siansa, ohabolana, famoahana",
+      "phrase": "Ohabolana, fahamarinana ary tenin'ny zokiolona"
+    },
+    "ecouter": {
+      "nom": "Henoy",
+      "aide": "teny, angano, feo",
+      "phrase": "Teny, angano ary feo mivantana"
+    },
+    "relier": {
+      "nom": "Mihaona",
+      "aide": "namana, fiaviana",
+      "phrase": "Olona, fihaonana ary fiaviana"
+    },
+    "agir": {
+      "nom": "Mandray anjara",
+      "aide": "hevitra, fanampiana",
+      "phrase": "Hevitra tohanana, fanampiana"
+    },
+    "jouer": {
+      "nom": "Milalao",
+      "aide": "lalao, fifanandrinana, fanamby",
+      "phrase": "Lalao, fifanandrinana ary fanamby eo amin'ny namana"
+    }
+  },
+  "raisons": {
+    "court": {
+      "ici": "Akaikinao",
+      "region": "Ao amin'ny faritra misy anao",
+      "pays": "Firenena arahinao",
+      "langue": "Fiteny arahinao",
+      "ami": "Nozarain'i {nom}",
+      "ailleurs": "Faravodilanitra hafa"
+    },
+    "phrase": {
+      "recent": "Satria vao haingana.",
+      "ici": "Satria akaikinao: {valeur}.",
+      "region": "Satria ao amin'ny faritra misy anao: {valeur}.",
+      "pays": "Satria manaraka ity firenena ity ianao: {valeur}.",
+      "langue": "Satria manaraka ny teny {valeur} ianao.",
+      "direct": "Satria mivantana.",
+      "finit": "Satria efa ho tapitra tsy ho ela.",
+      "ami": "Nozarain'i {valeur} taminao.",
+      "ailleurs": "Karatra avy any an-kafa, hanovana faravodilanitra."
+    },
+    "regions": {
+      "nord": "Afrika Avaratra",
+      "ouest": "Afrika Andrefana",
+      "centre": "Afrika Afovoany",
+      "est": "Afrika Atsinanana",
+      "australe": "Afrika Atsimo"
+    }
+  },
+  "filtrer": {
+    "titre": "Sivano ny vaovao",
+    "tout": "Ny vaovao rehetra",
+    "jeux": "Lalao",
+    "voir_autres": "Jereo ireo rindranasa {n} hafa | Jereo ilay rindranasa iray hafa | Jereo ireo rindranasa {n} hafa"
+  },
+  "tri": {
+    "seulement": "{nom} ihany",
+    "revenir": "Hiverina amin'ny rehetra",
+    "mots": "Tsy misy karatra ho an'ny « {mots} » | Karatra {n} ho an'ny « {mots} » | Karatra {n} ho an'ny « {mots} »",
+    "envie": "Voalahatra araka ny {envie} ny vaovaonao · karatra {n} | Voalahatra araka ny {envie} ny vaovaonao · karatra {n} | Voalahatra araka ny {envie} ny vaovaonao · karatra {n}"
+  },
+  "fin": {
+    "vide_titre": "Mbola tsy misy na inona na inona ao amin'ny vaovao",
+    "vide_texte": "Mety ho anao ny karatra voalohany.",
+    "vide_choix": "Mbola tsy misy ho an'ity safidy ity",
+    "vide_choix_texte": "Miverena amin'ny vaovao rehetra, na avoahy ny karatra voalohany.",
+    "publier": "Hamoaka",
+    "tout_revoir": "Hijery indray ny rehetra",
+    "tout_vu": "Hitanao daholo",
+    "tout_vu_choix": "Izay ihany ho an'ity safidy ity",
+    "revenez": "Miverena rahampitso, na manomeza koa ianao.",
+    "partager": "Hizara",
+    "lien_copie": "Voadika ny rohy.",
+    "partenaire": "Fikambanana, antony iray, fahaiza-manao?",
+    "partenaire_lien": "Mahazoa toerana eto",
+    "voir_suite": "Hijery ny tohiny"
+  },
+  "cartes": {
+    "application": {
+      "aria": "Rindranasa {nom}",
+      "sur": "Rindranasa AfricanS · {famille}",
+      "ouvrir": "Sokafy {nom}"
+    },
+    "bienvenue": {
+      "sur": "Afrikanina sy taranaka afrikanina World",
+      "titre": "Tongasoa eto an-tranonao",
+      "texte": "Fianakaviana vahaolana enina, ho an'ny fampandrosoana maharitra.",
+      "action": "Hijery ireo vahaolana"
+    },
+    "evenement": {
+      "titre": "Hetsika",
+      "voir": "Hijery ny hetsika"
+    },
+    "mot": {
+      "aria": "Teny iray: {sens}",
+      "titre": "Teny iray, fiteny maro",
+      "sur": "Rakibolana AfroLang",
+      "voir": "Hijery ao amin'ny rakibolana"
+    }
   }
 }

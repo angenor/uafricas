@@ -162,5 +162,126 @@
   "a_propos": {
     "titre": "Mayelana ne-AfricanS",
     "partenaires_vide": "Ingabe inhlangano yakho isekela i-Afrika nabantu bayo abaphesheya? Phakamisa ukubambisana: ithimba lizokuphendula."
+  },
+  "envies": {
+    "aria": "Hlela okuphakelayo ngokwalokho engikuthandayo",
+    "aria_pastilles": "Khetha okuthandayo",
+    "titre": "Engikuthandayo",
+    "consigne": "Khetha lokho ofuna ukukubona kokuphakelayo.",
+    "nb_cartes": "amakhadi angu-{n} | ikhadi elingu-{n} | amakhadi angu-{n}",
+    "tout": {
+      "nom": "Konke",
+      "aide": "konke okuphakelayo",
+      "phrase": "Yonke imibala yezwekazi, ibheke entuthukweni"
+    },
+    "voir": {
+      "nom": "Bheka",
+      "aide": "izithombe, izindawo, izindlela zokupheka, imisebenzi yezandla",
+      "phrase": "Izindawo, ukudla nemisebenzi yezandla yokubuka"
+    },
+    "savoir": {
+      "nom": "Funda",
+      "aide": "isayensi, izaga, okushicilelwe",
+      "phrase": "Izaga, amaqiniso namazwi abadala"
+    },
+    "ecouter": {
+      "nom": "Lalela",
+      "aide": "amagama, izinganekwane, amazwi",
+      "phrase": "Amagama, izinganekwane namazwi abukhoma"
+    },
+    "relier": {
+      "nom": "Hlangana",
+      "aide": "abangane, izimpande",
+      "phrase": "Abantu, imihlangano, izimpande"
+    },
+    "agir": {
+      "nom": "Nikela",
+      "aide": "imibono, ukusiza",
+      "phrase": "Imibono yokusekelwa, izandla ezisizayo"
+    },
+    "jouer": {
+      "nom": "Dlala",
+      "aide": "imidlalo, ukuncintisana, izinselelo",
+      "phrase": "Imidlalo, ukuncintisana nezinselelo phakathi kwabangane"
+    }
+  },
+  "raisons": {
+    "court": {
+      "ici": "Eduze kwakho",
+      "region": "Esifundeni sakho",
+      "pays": "Izwe olilandelayo",
+      "langue": "Ulimi olulandelayo",
+      "ami": "Kwabelwe ngu-{nom}",
+      "ailleurs": "Omunye umkhathizwe"
+    },
+    "phrase": {
+      "recent": "Ngoba kusha.",
+      "ici": "Ngoba kuseduze kwakho: {valeur}.",
+      "region": "Ngoba kusesifundeni sakho: {valeur}.",
+      "pays": "Ngoba ulandela leli zwe: {valeur}.",
+      "langue": "Ngoba ulandela ulimi: {valeur}.",
+      "direct": "Ngoba kubukhoma.",
+      "finit": "Ngoba kuzophela maduze.",
+      "ami": "U-{valeur} wakwabelana nawe.",
+      "ailleurs": "Ikhadi elivela kwenye indawo, ukuze ushintshe umkhathizwe."
+    },
+    "regions": {
+      "nord": "Afrika eseNyakatho",
+      "ouest": "Afrika eseNtshonalanga",
+      "centre": "Afrika eMaphakathi",
+      "est": "Afrika eseMpumalanga",
+      "australe": "Afrika eseNingizimu"
+    }
+  },
+  "filtrer": {
+    "titre": "Hlunga okuphakelayo",
+    "tout": "Konke okuphakelayo",
+    "jeux": "Imidlalo",
+    "voir_autres": "Bona ezinye izinhlelo zokusebenza ezingu-{n} | Bona olunye uhlelo lokusebenza | Bona ezinye izinhlelo zokusebenza ezingu-{n}"
+  },
+  "tri": {
+    "seulement": "{nom} kuphela",
+    "revenir": "Buyela kukho konke",
+    "mots": "Alikho ikhadi ngokuthi “{mots}” | Ikhadi elingu-{n} ngokuthi “{mots}” | Amakhadi angu-{n} ngokuthi “{mots}”",
+    "envie": "Okuphakelayo kwakho kuhlelwe ngokuthi {envie} · ikhadi elingu-{n} | Okuphakelayo kwakho kuhlelwe ngokuthi {envie} · ikhadi elingu-{n} | Okuphakelayo kwakho kuhlelwe ngokuthi {envie} · amakhadi angu-{n}"
+  },
+  "fin": {
+    "vide_titre": "Akukho lutho kokuphakelayo okwamanje",
+    "vide_texte": "Ikhadi lokuqala lingaba ngelakho.",
+    "vide_choix": "Akukho lutho kulokhu kukhetha okwamanje",
+    "vide_choix_texte": "Buyela kukho konke okuphakelayo, noma ushicilele ikhadi lokuqala.",
+    "publier": "Shicilela",
+    "tout_revoir": "Buka konke futhi",
+    "tout_vu": "Usubone konke",
+    "tout_vu_choix": "Yilokho kuphela kulokhu kukhetha",
+    "revenez": "Buya kusasa, noma nawe unikele.",
+    "partager": "Yabelana",
+    "lien_copie": "Isixhumanisi sikopishiwe.",
+    "partenaire": "Inhlangano, inhloso, ikhono?",
+    "partenaire_lien": "Thola indawo yakho lapha",
+    "voir_suite": "Bona okwengeziwe"
+  },
+  "cartes": {
+    "application": {
+      "aria": "Uhlelo lokusebenza {nom}",
+      "sur": "Uhlelo lokusebenza lwe-AfricanS · {famille}",
+      "ouvrir": "Vula {nom}"
+    },
+    "bienvenue": {
+      "sur": "Abantu base-Afrika nabokudabuka e-Afrika World",
+      "titre": "Wamukelekile ekhaya",
+      "texte": "Imindeni eyisithupha yezixazululo, yentuthuko esimeme.",
+      "action": "Thola izixazululo"
+    },
+    "evenement": {
+      "titre": "Umcimbi",
+      "voir": "Buka umcimbi"
+    },
+    "mot": {
+      "aria": "Igama: {sens}",
+      "titre": "Igama elilodwa, izilimi eziningi",
+      "sur": "Isichazamazwi se-AfroLang",
+      "voir": "Buka esichazamazwini"
+    }
   }
 }

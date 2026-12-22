@@ -162,5 +162,126 @@
   "a_propos": {
     "titre": "Acerca de AfricanS",
     "partenaires_vide": "¿Tu organización apoya a África y su diáspora? Propón una colaboración: el equipo te responderá."
+  },
+  "envies": {
+    "aria": "Ordenar el muro según lo que me apetece",
+    "aria_pastilles": "Elegir lo que me apetece",
+    "titre": "Lo que me apetece",
+    "consigne": "Elige lo que quieres ver en el muro.",
+    "nb_cartes": "{n} tarjetas | {n} tarjeta | {n} tarjetas",
+    "tout": {
+      "nom": "Todo",
+      "aide": "todo el muro",
+      "phrase": "Todos los colores del continente, orientados al desarrollo"
+    },
+    "voir": {
+      "nom": "Mirar",
+      "aide": "fotos, lugares, recetas, oficios",
+      "phrase": "Lugares, platos y oficios para mirar"
+    },
+    "savoir": {
+      "nom": "Saber",
+      "aide": "ciencias, proverbios, publicaciones",
+      "phrase": "Proverbios, verdades y palabras de los mayores"
+    },
+    "ecouter": {
+      "nom": "Escuchar",
+      "aide": "palabras, cuentos, voces",
+      "phrase": "Palabras, cuentos y voces en directo"
+    },
+    "relier": {
+      "nom": "Reencontrarse",
+      "aide": "amigos, raíces",
+      "phrase": "Personas, encuentros, raíces"
+    },
+    "agir": {
+      "nom": "Contribuir",
+      "aide": "ideas, ayudas",
+      "phrase": "Ideas que apoyar, manos que ayudan"
+    },
+    "jouer": {
+      "nom": "Jugar",
+      "aide": "juegos, duelos, retos",
+      "phrase": "Juegos, duelos y retos entre amigos"
+    }
+  },
+  "raisons": {
+    "court": {
+      "ici": "Cerca de ti",
+      "region": "En tu región",
+      "pays": "País que sigues",
+      "langue": "Idioma que sigues",
+      "ami": "Compartido por {nom}",
+      "ailleurs": "Otro horizonte"
+    },
+    "phrase": {
+      "recent": "Porque es reciente.",
+      "ici": "Porque está cerca de ti: {valeur}.",
+      "region": "Porque está en tu región: {valeur}.",
+      "pays": "Porque sigues este país: {valeur}.",
+      "langue": "Porque sigues el {valeur}.",
+      "direct": "Porque es en directo.",
+      "finit": "Porque termina pronto.",
+      "ami": "{valeur} lo compartió contigo.",
+      "ailleurs": "Una tarjeta venida de otro lugar, para cambiar de horizonte."
+    },
+    "regions": {
+      "nord": "África del Norte",
+      "ouest": "África Occidental",
+      "centre": "África Central",
+      "est": "África Oriental",
+      "australe": "África Austral"
+    }
+  },
+  "filtrer": {
+    "titre": "Filtrar el muro",
+    "tout": "Todo el muro",
+    "jeux": "Juegos",
+    "voir_autres": "Ver las otras {n} aplicaciones | Ver la otra aplicación | Ver las otras {n} aplicaciones"
+  },
+  "tri": {
+    "seulement": "Solo {nom}",
+    "revenir": "Volver a todo",
+    "mots": "Ninguna tarjeta para «{mots}» | {n} tarjeta para «{mots}» | {n} tarjetas para «{mots}»",
+    "envie": "Tu muro está ordenado por {envie} · {n} tarjetas | Tu muro está ordenado por {envie} · {n} tarjeta | Tu muro está ordenado por {envie} · {n} tarjetas"
+  },
+  "fin": {
+    "vide_titre": "Nada en el muro por ahora",
+    "vide_texte": "La primera tarjeta puede ser la tuya.",
+    "vide_choix": "Nada para esta elección por ahora",
+    "vide_choix_texte": "Vuelve a todo el muro o publica la primera tarjeta.",
+    "publier": "Publicar",
+    "tout_revoir": "Verlo todo de nuevo",
+    "tout_vu": "Lo has visto todo",
+    "tout_vu_choix": "Eso es todo para esta elección",
+    "revenez": "Vuelve mañana, o aporta tú también.",
+    "partager": "Compartir",
+    "lien_copie": "Enlace copiado.",
+    "partenaire": "¿Una organización, una causa, un saber hacer?",
+    "partenaire_lien": "Ten tu lugar aquí",
+    "voir_suite": "Ver más"
+  },
+  "cartes": {
+    "application": {
+      "aria": "Aplicación {nom}",
+      "sur": "Una aplicación AfricanS · {famille}",
+      "ouvrir": "Abrir {nom}"
+    },
+    "bienvenue": {
+      "sur": "Africanos y Afrodescendientes World",
+      "titre": "Estás en tu casa",
+      "texte": "Seis familias de soluciones, para un desarrollo que perdure.",
+      "action": "Descubrir las soluciones"
+    },
+    "evenement": {
+      "titre": "Evento",
+      "voir": "Ver el evento"
+    },
+    "mot": {
+      "aria": "Una palabra: {sens}",
+      "titre": "Una palabra, varios idiomas",
+      "sur": "Léxico de AfroLang",
+      "voir": "Ver en el léxico"
+    }
   }
 }

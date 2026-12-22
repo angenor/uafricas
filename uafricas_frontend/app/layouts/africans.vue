@@ -18,7 +18,15 @@
       <slot name="fil-ariane" />
 
       <div class="af-grille py-4 sm:py-8" :class="{ 'af-grille--filtres': $slots.filtres, 'af-grille--pleine': pleineLargeur }">
-        <AfricansNavLaterale class="af-zone-nav" />
+        <!-- `sous-nav` : un bloc propre à la page sous le menu (« Mes envies »
+             du fil), à partir de 1024 px seulement, quand le menu est une
+             vraie colonne. La page le reprend elle-même sous cette largeur. -->
+        <div class="af-zone-nav">
+          <AfricansNavLaterale />
+          <div v-if="$slots['sous-nav']" class="mt-6 hidden border-t border-af-bordure pt-5 lg:block">
+            <slot name="sous-nav" />
+          </div>
+        </div>
         <!-- Filtres et recherche : une zone à part du rail. Le rail s'empile
              SOUS le contenu en dessous de 1280 px — des filtres qui y vivraient
              se retrouveraient après toute la liste qu'ils filtrent. Ici ils

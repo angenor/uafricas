@@ -162,5 +162,126 @@
   "a_propos": {
     "titre": "Mpo na AfricanS",
     "partenaires_vide": "Lisanga na bino ezali kosunga Afrika mpe bana na yango na mikili mosusu? Bósɛnga kosala elongo: ekipi ekoyanola bino."
+  },
+  "envies": {
+    "aria": "Kobongisa makambo ya sika engebene na mposa na ngai",
+    "aria_pastilles": "Bopona mposa",
+    "titre": "Bamposa na ngai",
+    "consigne": "Bopona oyo bolingi komona na makambo ya sika.",
+    "nb_cartes": "Kalati {n} | Kalati {n} | Bakalati {n}",
+    "tout": {
+      "nom": "Nyonso",
+      "aide": "makambo nyonso ya sika",
+      "phrase": "Langi nyonso ya mokili ya Afrika etaleli bokoli"
+    },
+    "voir": {
+      "nom": "Kotala",
+      "aide": "bafoto, bisika, ndenge ya kolamba, misala ya maboko",
+      "phrase": "Bisika, bilei mpe misala ya maboko ya kotala"
+    },
+    "savoir": {
+      "nom": "Koyeba",
+      "aide": "siansi, masese, mapanzi",
+      "phrase": "Masese, makambo ya solo mpe maloba ya bankulutu"
+    },
+    "ecouter": {
+      "nom": "Koyoka",
+      "aide": "maloba, masapo, mingongo",
+      "phrase": "Maloba, masapo mpe mingongo ya sikoyo"
+    },
+    "relier": {
+      "nom": "Kokutana",
+      "aide": "baninga, misisa",
+      "phrase": "Bato, makita, misisa"
+    },
+    "agir": {
+      "nom": "Kosalisa",
+      "aide": "makanisi, lisalisi",
+      "phrase": "Makanisi ya kosunga, lisalisi"
+    },
+    "jouer": {
+      "nom": "Kosakana",
+      "aide": "masano, bobundani, mimekano",
+      "phrase": "Masano, bobundani mpe mimekano kati na baninga"
+    }
+  },
+  "raisons": {
+    "court": {
+      "ici": "Pene na bino",
+      "region": "Na etuka na bino",
+      "pays": "Ekolo oyo bolandaka",
+      "langue": "Lokota oyo bolandaka",
+      "ami": "Ekabolami na {nom}",
+      "ailleurs": "Esika mosusu"
+    },
+    "phrase": {
+      "recent": "Pamba te ezali ya sika.",
+      "ici": "Pamba te ezali pene na bino: {valeur}.",
+      "region": "Pamba te ezali na etuka na bino: {valeur}.",
+      "pays": "Pamba te bolandaka ekolo oyo: {valeur}.",
+      "langue": "Pamba te bolandaka lokota {valeur}.",
+      "direct": "Pamba te ezali koleka sikoyo.",
+      "finit": "Pamba te ekosila mosika te.",
+      "ami": "{valeur} akaboli yango na bino.",
+      "ailleurs": "Kalati euti esika mosusu, mpo na komona makambo ya sika."
+    },
+    "regions": {
+      "nord": "Afrika ya Nordi",
+      "ouest": "Afrika ya Wɛsti",
+      "centre": "Afrika ya Katikati",
+      "est": "Afrika ya Ɛsti",
+      "australe": "Afrika ya Sudi"
+    }
+  },
+  "filtrer": {
+    "titre": "Kopona na makambo ya sika",
+    "tout": "Makambo nyonso ya sika",
+    "jeux": "Masano",
+    "voir_autres": "Kotala ba applications {n} mosusu | Kotala application mosusu | Kotala ba applications {n} mosusu"
+  },
+  "tri": {
+    "seulement": "{nom} kaka",
+    "revenir": "Kozonga na nyonso",
+    "mots": "Kalati moko te mpo na « {mots} » | Kalati {n} mpo na « {mots} » | Bakalati {n} mpo na « {mots} »",
+    "envie": "Makambo na bino ya sika ebongisami na {envie} · kalati {n} | Makambo na bino ya sika ebongisami na {envie} · kalati {n} | Makambo na bino ya sika ebongisami na {envie} · bakalati {n}"
+  },
+  "fin": {
+    "vide_titre": "Eloko te naino na makambo ya sika",
+    "vide_texte": "Kalati ya liboso ekoki kozala ya bino.",
+    "vide_choix": "Eloko te naino mpo na liponi oyo",
+    "vide_choix_texte": "Bozonga na makambo nyonso ya sika, to bopanza kalati ya liboso.",
+    "publier": "Kopanza",
+    "tout_revoir": "Kotala nyonso lisusu",
+    "tout_vu": "Bomoni nyonso",
+    "tout_vu_choix": "Ezali nyonso mpo na liponi oyo",
+    "revenez": "Bozonga lobi, to bopesa mpe na bino.",
+    "partager": "Kokabola",
+    "lien_copie": "Lien ekopiami.",
+    "partenaire": "Lisanga, ntina moko, mayele ya mosala?",
+    "partenaire_lien": "Bozwa esika na bino awa",
+    "voir_suite": "Kotala oyo elandi"
+  },
+  "cartes": {
+    "application": {
+      "aria": "Application {nom}",
+      "sur": "Application ya AfricanS · {famille}",
+      "ouvrir": "Kofungola {nom}"
+    },
+    "bienvenue": {
+      "sur": "Baafrika mpe Bana ya Afrika World",
+      "titre": "Boyei malamu epai na bino",
+      "texte": "Mabota motoba ya biyano, mpo na bokoli oyo ewumelaka.",
+      "action": "Koyeba biyano"
+    },
+    "evenement": {
+      "titre": "Likita",
+      "voir": "Kotala likita"
+    },
+    "mot": {
+      "aria": "Liloba moko: {sens}",
+      "titre": "Liloba moko, nkota ebele",
+      "sur": "Buku ya maloba ya AfroLang",
+      "voir": "Kotala na buku ya maloba"
+    }
   }
 }

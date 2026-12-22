@@ -319,6 +319,9 @@
 \ir schemas/79_afrolang_rencontres.sql
 \ir schemas/80_afrolang_salles_langues.sql
 
+-- Le fil d'actualité composé par le serveur : cadences des cartes ajoutées.
+\ir schemas/81_fil_reglage.sql
+
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- FIN DU SCHÉMA
