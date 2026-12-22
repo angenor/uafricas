@@ -41,7 +41,12 @@ function remplacer(source, cible) {
   cpSync(source, cible, { recursive: true })
 }
 remplacer(join(sortie, 'components/afrolang'), composants)
+// Le logo du site (validé le 21/12/2026) reste celui du site : la maquette livre
+// peut-être encore l'ancien. On le garde avant de vider le dossier, puis on le remet.
+const logoSite = join(racine, 'public/afrolang/images/logo-africans.png')
+const logoGarde = existsSync(logoSite) ? readFileSync(logoSite) : null
 remplacer(join(sortie, 'public/afrolang'), join(racine, 'public/afrolang'))
+if (logoGarde) writeFileSync(logoSite, logoGarde)
 cpSync(sons, join(racine, 'public/afrolang/sons'), { recursive: true })
 
 /** Remplace une fois, ou échoue : un raccord qui ne s'applique plus doit se voir. */

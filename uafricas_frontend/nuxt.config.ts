@@ -120,11 +120,11 @@ export default defineNuxtConfig({
         { property: 'og:image', content: 'https://www.africans-world.org/images/og-africans.png' },
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },
-        { property: 'og:image:alt', content: 'Logo AfricanS : United Africa for Sustainable Development' },
+        { property: 'og:image:alt', content: 'Logo AfricanS : Africans and Afrodescendants' },
         { name: 'twitter:card', content: 'summary_large_image' },
       ],
       link: [
-        // Favicon AfricanS (emblème du logo), générée depuis public/logos/logo_uafracas.png.
+        // Favicon AfricanS (emblème du logo), générée depuis public/logos/logo-africans.svg.
         { rel: 'icon', href: '/favicon.ico' },
         { rel: 'icon', type: 'image/png', href: '/icons/app/favicon-96x96.png', sizes: '96x96' },
         { rel: 'apple-touch-icon', href: '/icons/app/apple-touch-icon.png', sizes: '180x180' },

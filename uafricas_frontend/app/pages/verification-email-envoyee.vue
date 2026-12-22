@@ -26,7 +26,7 @@
             >
               <img
                 class="h-14 mx-auto filter"
-                src="/logos/logo_uafracas.png"
+                src="/logos/logo-africans.png"
                 alt="AfricanS"
               />
             </NuxtLink>
