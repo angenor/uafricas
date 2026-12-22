@@ -297,5 +297,64 @@
       "demande_retrait": "Bosenga moko ya kolongola etali moko ya mayebisi na bino ya boluki.",
       "defaut": "Likambo ya sika na mayebisi na bino ya boluki."
     }
+  },
+  "guide": {
+    "titre": "Africans IA",
+    "sous": "Ezongisaka biyano na makambo ya bato nyonso",
+    "garde": "Batangaka te bansango na yo, sanduku ya libota, to makambo na yo ya sekele.",
+    "entree": "Mposa, ekolo, engumba…",
+    "envoyer": "Tinda",
+    "bonjour": "Mbote! Olingi kosala nini? Pona mposa, to koma ekolo, engumba.",
+    "ou": "Na ekolo nini?",
+    "quelle_envie": "Olingi kosala nini?",
+    "partout": "Bisika nyonso na Afrika",
+    "trouve": "Tala oyo namoni:",
+    "ailleurs": "Nazali naino na eloko te mpo na mposa oyo na ekolo oyo. Tala oyo namoni bisika mosusu:",
+    "rien": "Namoni eloko te sikoyo. Meka mposa mosusu.",
+    "echec": "Nakoki koluka sikoyo te. Meka lisusu mwa moke.",
+    "hasard": "Na mbalakaka, lelo:",
+    "commencer": "Tala esika ya kobanda:",
+    "source": "Engebene makambo ya bato nyonso ya {applis}.",
+    "autre_pays": "Ekolo mosusu",
+    "autre_envie": "Mposa mosusu",
+    "surprise": "Kamwisa ngai",
+    "recommencer": "Kobanda lisusu",
+    "discussions": "Masolo",
+    "pas_compris": "Nasosoli te. Pona mposa:",
+    "refus": "Natangaka kaka makambo ya bato nyonso: te bansango na yo, sanduku to mot de passe na yo. Pona mposa:",
+    "pense": "Africans IA ezali koluka…",
+    "ouvrir": "Fungola Africans IA",
+    "themes": {
+      "tourisme": "Kotala bisika",
+      "langue": "Koyekola monoko",
+      "cuisine": "Kolamba bilei",
+      "expert": "Koluka moyebi",
+      "jeu": "Kosakana",
+      "marche": "Koteka to kosomba",
+      "evenement": "Kolanda likambo",
+      "regarder": "Kotala to koyoka",
+      "formation": "Koyekola mosala",
+      "racines": "Koluka misisa na yo",
+      "lire": "Kotanga mpe koyeba",
+      "initiative": "Kosunga likambo"
+    },
+    "fixes": {
+      "jeu": {
+        "titre": "Kozinga Afrika",
+        "detail": "Mikili 55, etape na etape"
+      },
+      "racines": {
+        "titre": "Banda nzete ya libota na yo",
+        "detail": "Koluka bato na yo, nkola na nkola"
+      },
+      "formation": {
+        "titre": "Mateya oyo epesaka mikanda",
+        "detail": "Na internet, ndenge olingi"
+      },
+      "regarder": {
+        "titre": "Africans Télé",
+        "detail": "Bashene mpe mbiso ya mokili"
+      }
+    }
   }
 }

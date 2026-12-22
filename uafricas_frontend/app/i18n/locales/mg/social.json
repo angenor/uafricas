@@ -297,5 +297,64 @@
       "demande_retrait": "Misy fangatahana fanesorana mikendry ny iray amin'ireo filazana fikarohanao.",
       "defaut": "Hetsika vaovao momba ny filazana fikarohanao."
     }
+  },
+  "guide": {
+    "titre": "Africans IA",
+    "sous": "Mamaly avy amin’ny votoaty ho an’ny daholobe",
+    "garde": "Tsy vakiana ny hafatrao, na ny vata fianakavianao, na ny momba anao manokana.",
+    "entree": "Faniriana, firenena, tanàna…",
+    "envoyer": "Alefa",
+    "bonjour": "Manao ahoana! Inona no tianao hatao? Misafidiana faniriana, na soraty firenena, tanàna.",
+    "ou": "Any amin’ny firenena inona?",
+    "quelle_envie": "Inona no tianao hatao?",
+    "partout": "Manerana an’i Afrika",
+    "trouve": "Ireto no hitako:",
+    "ailleurs": "Mbola tsy misy votoaty ho an’ny daholobe ho an’io faniriana io eto amin’ity firenena ity. Ireto no hitako any an-kafa:",
+    "rien": "Tsy nahita na inona na inona aho aloha. Andramo faniriana hafa.",
+    "echec": "Tsy afaka mikaroka aho izao. Andramo indray afaka kelikely.",
+    "hasard": "Kisendrasendra, androany:",
+    "commencer": "Ireto no hanombohana:",
+    "source": "Araka ny votoaty ho an’ny daholobe ao amin’ny {applis}.",
+    "autre_pays": "Firenena hafa",
+    "autre_envie": "Faniriana hafa",
+    "surprise": "Gaga aho",
+    "recommencer": "Hanomboka indray",
+    "discussions": "Resaka",
+    "pas_compris": "Tsy azoko. Misafidiana faniriana:",
+    "refus": "Ny votoaty ho an’ny daholobe ihany no vakiako: tsy ny hafatrao, na ny vatanao, na ny tenimiafinao. Misafidiana faniriana:",
+    "pense": "Mikaroka ny Africans IA…",
+    "ouvrir": "Sokafy ny Africans IA",
+    "themes": {
+      "tourisme": "Mitsangatsangana",
+      "langue": "Hianatra fiteny",
+      "cuisine": "Mahandro sakafo",
+      "expert": "Hitady manam-pahaizana",
+      "jeu": "Milalao",
+      "marche": "Mivarotra na mividy",
+      "evenement": "Manaraka hetsika",
+      "regarder": "Mijery na mihaino",
+      "formation": "Hiofana",
+      "racines": "Mahita ny fakany",
+      "lire": "Mamaky sy mahita",
+      "initiative": "Manohana hetsika"
+    },
+    "fixes": {
+      "jeu": {
+        "titre": "Ny Fitsidihana an’i Afrika",
+        "detail": "Firenena 55, dingana tsirairay"
+      },
+      "racines": {
+        "titre": "Atombohy ny hazo fianakavianao",
+        "detail": "Hitady ny havanao, taranaka mifandimby"
+      },
+      "formation": {
+        "titre": "Fiofanana misy taratasy fanamarinana",
+        "detail": "An-tserasera, araka ny fahafahanao"
+      },
+      "regarder": {
+        "titre": "Africans Télé",
+        "detail": "Fantsona sy fandaharana avy amin’ny kaontinanta"
+      }
+    }
   }
 }

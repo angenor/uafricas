@@ -297,5 +297,64 @@
       "demande_retrait": "A removal request targets one of your search notices.",
       "defaut": "New activity on your search notices."
     }
+  },
+  "guide": {
+    "titre": "Africans IA",
+    "sous": "Answers from public content",
+    "garde": "Neither your messages, nor your family vault, nor your personal data are read.",
+    "entree": "A wish, a country, a city…",
+    "envoyer": "Send",
+    "bonjour": "Hello! What would you like to do? Pick a wish, or type a country, a city.",
+    "ou": "In which country?",
+    "quelle_envie": "What would you like to do?",
+    "partout": "All over Africa",
+    "trouve": "Here is what I found:",
+    "ailleurs": "I have no public content for this wish in this country yet. Here is what I found elsewhere:",
+    "rien": "I found nothing for now. Try another wish.",
+    "echec": "I can’t search right now. Try again in a moment.",
+    "hasard": "At random, today:",
+    "commencer": "Here is where to start:",
+    "source": "From the public content of {applis}.",
+    "autre_pays": "Another country",
+    "autre_envie": "Another wish",
+    "surprise": "Surprise me",
+    "recommencer": "Start again",
+    "discussions": "Chats",
+    "pas_compris": "I didn’t understand. Pick a wish:",
+    "refus": "I only read public content: not your messages, your vault or your passwords. Pick a wish:",
+    "pense": "Africans IA is searching…",
+    "ouvrir": "Open Africans IA",
+    "themes": {
+      "tourisme": "Go sightseeing",
+      "langue": "Learn a language",
+      "cuisine": "Cook a dish",
+      "expert": "Find an expert",
+      "jeu": "Play",
+      "marche": "Sell or buy",
+      "evenement": "Follow an event",
+      "regarder": "Watch or listen",
+      "formation": "Get trained",
+      "racines": "Find your roots",
+      "lire": "Read and discover",
+      "initiative": "Support an initiative"
+    },
+    "fixes": {
+      "jeu": {
+        "titre": "The Tour of Africa",
+        "detail": "55 countries, step by step"
+      },
+      "racines": {
+        "titre": "Start your family tree",
+        "detail": "Find your people, generation after generation"
+      },
+      "formation": {
+        "titre": "Certified courses",
+        "detail": "Online, at your own pace"
+      },
+      "regarder": {
+        "titre": "Africans TV",
+        "detail": "Channels and shows from the continent"
+      }
+    }
   }
 }

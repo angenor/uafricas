@@ -297,5 +297,64 @@
       "demande_retrait": "Arịrịọ mwepụ metụtara otu n'ime mkpọsa nchọ gị.",
       "defaut": "Ihe ọhụrụ mere na mkpọsa nchọ gị."
     }
+  },
+  "guide": {
+    "titre": "Africans IA",
+    "sous": "Ọ na-aza site n’ihe ọha",
+    "garde": "A naghị agụ ozi gị, igbe ezinụlọ gị, ma ọ bụ data nkeonwe gị.",
+    "entree": "Ọchịchọ, obodo, obodo mepere emepe…",
+    "envoyer": "Zipu",
+    "bonjour": "Ndewo! Gịnị ka ị chọrọ ime? Họrọ ọchịchọ, ma ọ bụ dee obodo, obodo mepere emepe.",
+    "ou": "N’obodo ole?",
+    "quelle_envie": "Gịnị ka ị chọrọ ime?",
+    "partout": "N’Afrịka niile",
+    "trouve": "Nke a bụ ihe m chọtara:",
+    "ailleurs": "Enweghị m ihe ọha maka ọchịchọ a n’obodo a ugbu a. Nke a bụ ihe m chọtara n’ebe ọzọ:",
+    "rien": "Achọtaghị m ihe ọ bụla ugbu a. Nwaa ọchịchọ ọzọ.",
+    "echec": "Enweghị m ike ịchọ ugbu a. Nwaa ọzọ n’oge na-adịghị anya.",
+    "hasard": "N’enweghị atụmatụ, taa:",
+    "commencer": "Lee ebe ị ga-amalite:",
+    "source": "Site n’ihe ọha nke {applis}.",
+    "autre_pays": "Obodo ọzọ",
+    "autre_envie": "Ọchịchọ ọzọ",
+    "surprise": "Mee m ka o juo m anya",
+    "recommencer": "Malite ọzọ",
+    "discussions": "Mkparịta ụka",
+    "pas_compris": "Aghọtaghị m. Họrọ ọchịchọ:",
+    "refus": "Ana m agụ naanị ihe ọha: ọ bụghị ozi gị, igbe gị ma ọ bụ okwuntughe gị. Họrọ ọchịchọ:",
+    "pense": "Africans IA na-achọ…",
+    "ouvrir": "Mepee Africans IA",
+    "themes": {
+      "tourisme": "Njem nleta",
+      "langue": "Mụta asụsụ",
+      "cuisine": "Sie nri",
+      "expert": "Chọta ọkachamara",
+      "jeu": "Igwu egwu",
+      "marche": "Ree ma ọ bụ zụta",
+      "evenement": "Soro mmemme",
+      "regarder": "Lelee ma ọ bụ gee ntị",
+      "formation": "Nweta ọzụzụ",
+      "racines": "Chọta mgbọrọgwụ gị",
+      "lire": "Gụọ ma chọpụta",
+      "initiative": "Kwado atụmatụ"
+    },
+    "fixes": {
+      "jeu": {
+        "titre": "Njem gburugburu Afrịka",
+        "detail": "Obodo 55, nzọụkwụ n’otu n’otu"
+      },
+      "racines": {
+        "titre": "Malite osisi ezinụlọ gị",
+        "detail": "Chọta ndị nke gị, ọgbọ na ọgbọ"
+      },
+      "formation": {
+        "titre": "Ọzụzụ nwere asambodo",
+        "detail": "N’ịntanetị, n’ọsọ gị"
+      },
+      "regarder": {
+        "titre": "Africans TV",
+        "detail": "Ọwa na mmemme sitere na kọntinent"
+      }
+    }
   }
 }

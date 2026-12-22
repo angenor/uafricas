@@ -297,5 +297,64 @@
       "demande_retrait": "Um pedido de remoção visa um dos seus avisos de procura.",
       "defaut": "Nova atividade nos seus avisos de procura."
     }
+  },
+  "guide": {
+    "titre": "Africans IA",
+    "sous": "Responde a partir dos conteúdos públicos",
+    "garde": "Nem as suas mensagens, nem o seu cofre familiar, nem os seus dados pessoais são lidos.",
+    "entree": "Um desejo, um país, uma cidade…",
+    "envoyer": "Enviar",
+    "bonjour": "Olá! O que deseja fazer? Escolha um desejo, ou escreva um país, uma cidade.",
+    "ou": "Em que país?",
+    "quelle_envie": "O que deseja fazer?",
+    "partout": "Em toda a África",
+    "trouve": "Eis o que encontro:",
+    "ailleurs": "Ainda não tenho conteúdo público para este desejo neste país. Eis o que encontro noutros lugares:",
+    "rien": "Não encontrei nada por agora. Experimente outro desejo.",
+    "echec": "Não consigo pesquisar agora. Tente de novo daqui a pouco.",
+    "hasard": "Ao acaso, hoje:",
+    "commencer": "Eis onde começar:",
+    "source": "Segundo os conteúdos públicos de {applis}.",
+    "autre_pays": "Outro país",
+    "autre_envie": "Outro desejo",
+    "surprise": "Surpreenda-me",
+    "recommencer": "Recomeçar",
+    "discussions": "Conversas",
+    "pas_compris": "Não percebi. Escolha um desejo:",
+    "refus": "Só leio conteúdos públicos: nem as suas mensagens, nem o seu cofre, nem as suas palavras-passe. Escolha um desejo:",
+    "pense": "A Africans IA está a procurar…",
+    "ouvrir": "Abrir a Africans IA",
+    "themes": {
+      "tourisme": "Fazer turismo",
+      "langue": "Aprender uma língua",
+      "cuisine": "Cozinhar um prato",
+      "expert": "Encontrar um especialista",
+      "jeu": "Jogar",
+      "marche": "Vender ou comprar",
+      "evenement": "Acompanhar um evento",
+      "regarder": "Ver ou ouvir",
+      "formation": "Formar-se",
+      "racines": "Reencontrar as raízes",
+      "lire": "Ler e descobrir",
+      "initiative": "Apoiar uma iniciativa"
+    },
+    "fixes": {
+      "jeu": {
+        "titre": "A Volta a África",
+        "detail": "55 países, etapa a etapa"
+      },
+      "racines": {
+        "titre": "Começar a sua árvore",
+        "detail": "Encontre os seus, geração após geração"
+      },
+      "formation": {
+        "titre": "Formações certificadas",
+        "detail": "Em linha, ao seu ritmo"
+      },
+      "regarder": {
+        "titre": "Africans TV",
+        "detail": "Canais e programas do continente"
+      }
+    }
   }
 }

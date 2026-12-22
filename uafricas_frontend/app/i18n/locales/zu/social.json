@@ -297,5 +297,64 @@
       "demande_retrait": "Isicelo sokususa sihlose esinye sezaziso zakho zokusesha.",
       "defaut": "Umsebenzi omusha ezazisweni zakho zokusesha."
     }
+  },
+  "guide": {
+    "titre": "Africans IA",
+    "sous": "Iphendula ngokuqukethwe komphakathi",
+    "garde": "Imilayezo yakho, isikhwama somndeni noma imininingwane yakho akufundwa.",
+    "entree": "Isifiso, izwe, idolobha…",
+    "envoyer": "Thumela",
+    "bonjour": "Sawubona! Ufuna ukwenzani? Khetha isifiso, noma ubhale izwe, idolobha.",
+    "ou": "Kuliphi izwe?",
+    "quelle_envie": "Ufuna ukwenzani?",
+    "partout": "Yonke i-Afrika",
+    "trouve": "Nakhu engikutholile:",
+    "ailleurs": "Angikabi nakho okuqukethwe komphakathi kulesi sifiso kuleli zwe. Nakhu engikutholile kwenye indawo:",
+    "rien": "Angitholanga lutho okwamanje. Zama esinye isifiso.",
+    "echec": "Angikwazi ukusesha manje. Zama futhi ngemuva kwesikhashana.",
+    "hasard": "Ngokungahleliwe, namuhla:",
+    "commencer": "Nansi indawo yokuqala:",
+    "source": "Ngokuqukethwe komphakathi kwe-{applis}.",
+    "autre_pays": "Elinye izwe",
+    "autre_envie": "Esinye isifiso",
+    "surprise": "Ngimangaze",
+    "recommencer": "Qala kabusha",
+    "discussions": "Izingxoxo",
+    "pas_compris": "Angiqondanga. Khetha isifiso:",
+    "refus": "Ngifunda okuqukethwe komphakathi kuphela: hhayi imilayezo yakho, isikhwama noma amaphasiwedi. Khetha isifiso:",
+    "pense": "I-Africans IA iyasesha…",
+    "ouvrir": "Vula i-Africans IA",
+    "themes": {
+      "tourisme": "Ukuvakashela",
+      "langue": "Ukufunda ulimi",
+      "cuisine": "Ukupheka isidlo",
+      "expert": "Thola uchwepheshe",
+      "jeu": "Ukudlala",
+      "marche": "Ukuthengisa noma ukuthenga",
+      "evenement": "Landela umcimbi",
+      "regarder": "Bukela noma lalela",
+      "formation": "Ukuqeqeshwa",
+      "racines": "Thola izimpande zakho",
+      "lire": "Funda futhi uthole",
+      "initiative": "Sekela umzamo"
+    },
+    "fixes": {
+      "jeu": {
+        "titre": "Uhambo lwe-Afrika",
+        "detail": "Amazwe angu-55, isinyathelo ngesinyathelo"
+      },
+      "racines": {
+        "titre": "Qala isihlahla sakho",
+        "detail": "Thola abakini, isizukulwane ngesizukulwane"
+      },
+      "formation": {
+        "titre": "Izifundo ezinesitifiketi",
+        "detail": "Ku-inthanethi, ngejubane lakho"
+      },
+      "regarder": {
+        "titre": "I-Africans TV",
+        "detail": "Iziteshi nezinhlelo zezwekazi"
+      }
+    }
   }
 }

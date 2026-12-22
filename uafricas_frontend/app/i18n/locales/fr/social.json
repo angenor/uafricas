@@ -297,5 +297,64 @@
       "demande_retrait": "Une demande de retrait vise un de vos avis de recherche.",
       "defaut": "Nouvelle activité sur vos avis de recherche."
     }
+  },
+  "guide": {
+    "titre": "Africans IA",
+    "sous": "Répond à partir des contenus publics",
+    "garde": "Ni vos messages, ni votre coffre familial, ni vos données personnelles ne sont lus.",
+    "entree": "Une envie, un pays, une ville…",
+    "envoyer": "Envoyer",
+    "bonjour": "Bonjour ! Que souhaitez-vous faire ? Choisissez une envie, ou écrivez un pays, une ville.",
+    "ou": "Dans quel pays ?",
+    "quelle_envie": "Que souhaitez-vous faire ?",
+    "partout": "Partout en Afrique",
+    "trouve": "Voici ce que je trouve :",
+    "ailleurs": "Je n’ai pas encore de contenu public pour cette envie dans ce pays. Voici ce que je trouve ailleurs :",
+    "rien": "Je n’ai rien trouvé pour l’instant. Essayez une autre envie.",
+    "echec": "Je n’arrive pas à chercher pour l’instant. Réessayez dans un moment.",
+    "hasard": "Au hasard, aujourd’hui :",
+    "commencer": "Voici où commencer :",
+    "source": "D’après les contenus publics de {applis}.",
+    "autre_pays": "Un autre pays",
+    "autre_envie": "Une autre envie",
+    "surprise": "Surprenez-moi",
+    "recommencer": "Recommencer",
+    "discussions": "Discussions",
+    "pas_compris": "Je n’ai pas compris. Choisissez une envie :",
+    "refus": "Je ne lis que les contenus publics : ni vos messages, ni votre coffre, ni vos mots de passe. Choisissez une envie :",
+    "pense": "Africans IA cherche…",
+    "ouvrir": "Ouvrir Africans IA",
+    "themes": {
+      "tourisme": "Faire du tourisme",
+      "langue": "Apprendre une langue",
+      "cuisine": "Cuisiner un plat",
+      "expert": "Trouver un expert",
+      "jeu": "Jouer",
+      "marche": "Vendre ou acheter",
+      "evenement": "Suivre un événement",
+      "regarder": "Regarder ou écouter",
+      "formation": "Se former",
+      "racines": "Retrouver ses racines",
+      "lire": "Lire et découvrir",
+      "initiative": "Soutenir une initiative"
+    },
+    "fixes": {
+      "jeu": {
+        "titre": "Le Tour d’Afrique",
+        "detail": "55 pays, étape par étape"
+      },
+      "racines": {
+        "titre": "Commencer votre arbre",
+        "detail": "Retrouvez les vôtres, génération après génération"
+      },
+      "formation": {
+        "titre": "Formations certifiantes",
+        "detail": "En ligne, à votre rythme"
+      },
+      "regarder": {
+        "titre": "Africans Télé",
+        "detail": "Chaînes et émissions du continent"
+      }
+    }
   }
 }

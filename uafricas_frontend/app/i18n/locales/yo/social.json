@@ -297,5 +297,64 @@
       "demande_retrait": "Ìbéèrè ìyọkúrò kan kan ọ̀kan lára àwọn ìkéde ìwákiri yín.",
       "defaut": "Ìgbòkègbodò tuntun lórí àwọn ìkéde ìwákiri yín."
     }
+  },
+  "guide": {
+    "titre": "Africans IA",
+    "sous": "Ó ń dáhùn láti inú àkóónú gbogbo ènìyàn",
+    "garde": "A kò ka àwọn ìfiránṣẹ́ yín, àpótí ẹbí yín, tàbí ìwífún àdáni yín.",
+    "entree": "Ìfẹ́, orílẹ̀-èdè, ìlú…",
+    "envoyer": "Fi ránṣẹ́",
+    "bonjour": "Ẹ n lẹ́ o! Kí ni ẹ fẹ́ ṣe? Ẹ yan ìfẹ́ kan, tàbí kí ẹ kọ orílẹ̀-èdè, ìlú.",
+    "ou": "Ní orílẹ̀-èdè wo?",
+    "quelle_envie": "Kí ni ẹ fẹ́ ṣe?",
+    "partout": "Ní gbogbo Áfíríkà",
+    "trouve": "Èyí ni ohun tí mo rí:",
+    "ailleurs": "Kò tíì sí àkóónú gbogbo ènìyàn fún ìfẹ́ yìí ní orílẹ̀-èdè yìí. Èyí ni ohun tí mo rí níbòmíràn:",
+    "rien": "Mi ò rí nǹkan kan fún báyìí. Ẹ gbìyànjú ìfẹ́ mìíràn.",
+    "echec": "Mi ò lè wá báyìí. Ẹ tún gbìyànjú láìpẹ́.",
+    "hasard": "Láìròtẹ́lẹ̀, lónìí:",
+    "commencer": "Ibí ni ẹ ti lè bẹ̀rẹ̀:",
+    "source": "Láti inú àkóónú gbogbo ènìyàn ti {applis}.",
+    "autre_pays": "Orílẹ̀-èdè mìíràn",
+    "autre_envie": "Ìfẹ́ mìíràn",
+    "surprise": "Ẹ yà mí lẹ́nu",
+    "recommencer": "Bẹ̀rẹ̀ lẹ́ẹ̀kan sí i",
+    "discussions": "Ìjíròrò",
+    "pas_compris": "Kò yé mi. Ẹ yan ìfẹ́ kan:",
+    "refus": "Àkóónú gbogbo ènìyàn nìkan ni mo ń kà: kì í ṣe ìfiránṣẹ́ yín, àpótí yín tàbí ọ̀rọ̀ aṣínà yín. Ẹ yan ìfẹ́ kan:",
+    "pense": "Africans IA ń wá…",
+    "ouvrir": "Ṣí Africans IA",
+    "themes": {
+      "tourisme": "Ìrìn àjò afẹ́",
+      "langue": "Kọ́ èdè kan",
+      "cuisine": "Se oúnjẹ kan",
+      "expert": "Rí amòye kan",
+      "jeu": "Ṣeré",
+      "marche": "Tà tàbí rà",
+      "evenement": "Tẹ̀lé ayẹyẹ kan",
+      "regarder": "Wò tàbí gbọ́",
+      "formation": "Gba ẹ̀kọ́",
+      "racines": "Rí orírun yín",
+      "lire": "Kà kí o sì ṣàwárí",
+      "initiative": "Ṣàtìlẹ́yìn fún ìgbésẹ̀ kan"
+    },
+    "fixes": {
+      "jeu": {
+        "titre": "Ìrìnkiri Áfíríkà",
+        "detail": "Orílẹ̀-èdè 55, ní ìpele-ìpele"
+      },
+      "racines": {
+        "titre": "Bẹ̀rẹ̀ igi ìdílé yín",
+        "detail": "Ẹ rí àwọn ènìyàn yín, ìran dé ìran"
+      },
+      "formation": {
+        "titre": "Ẹ̀kọ́ tí ó ní ìwé-ẹ̀rí",
+        "detail": "Lórí ayélujára, bí ó ṣe wù yín"
+      },
+      "regarder": {
+        "titre": "Tẹlifíṣọ̀n Africans",
+        "detail": "Àwọn ìkànnì àti ètò ilẹ̀ Áfíríkà"
+      }
+    }
   }
 }

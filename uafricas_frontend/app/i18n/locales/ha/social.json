@@ -297,5 +297,64 @@
       "demande_retrait": "Wata buƙatar cirewa ta shafi ɗaya daga cikin sanarwar neman ku.",
       "defaut": "Sabon aiki a kan sanarwar neman ku."
     }
+  },
+  "guide": {
+    "titre": "Africans IA",
+    "sous": "Yana amsa daga abubuwan jama’a",
+    "garde": "Ba a karanta saƙonninku, ko ma’ajiyar iyalinku, ko bayananku na sirri ba.",
+    "entree": "Buri, ƙasa, birni…",
+    "envoyer": "Aika",
+    "bonjour": "Sannu! Me kuke son yi? Zaɓi buri, ko rubuta ƙasa, birni.",
+    "ou": "A wace ƙasa?",
+    "quelle_envie": "Me kuke son yi?",
+    "partout": "Ko’ina a Afirka",
+    "trouve": "Ga abin da na samu:",
+    "ailleurs": "Ba ni da abin jama’a game da wannan buri a wannan ƙasa tukuna. Ga abin da na samu a wasu wurare:",
+    "rien": "Ban samu komai ba yanzu. Gwada wani buri.",
+    "echec": "Ba zan iya bincike yanzu ba. Sake gwadawa nan gaba kaɗan.",
+    "hasard": "Ba zato, yau:",
+    "commencer": "Ga inda za a fara:",
+    "source": "Daga abubuwan jama’a na {applis}.",
+    "autre_pays": "Wata ƙasa",
+    "autre_envie": "Wani buri",
+    "surprise": "Ba ni mamaki",
+    "recommencer": "Sake farawa",
+    "discussions": "Hirarraki",
+    "pas_compris": "Ban gane ba. Zaɓi buri:",
+    "refus": "Ina karanta abubuwan jama’a kawai: ba saƙonninku ba, ba ma’ajiyarku ba, ba kalmomin sirrinku ba. Zaɓi buri:",
+    "pense": "Africans IA na bincike…",
+    "ouvrir": "Buɗe Africans IA",
+    "themes": {
+      "tourisme": "Yawon buɗe ido",
+      "langue": "Koyon harshe",
+      "cuisine": "Dafa abinci",
+      "expert": "Nemo ƙwararre",
+      "jeu": "Yin wasa",
+      "marche": "Sayarwa ko saye",
+      "evenement": "Bin wani taro",
+      "regarder": "Kallo ko saurare",
+      "formation": "Samun horo",
+      "racines": "Gano tushenku",
+      "lire": "Karanta ka gano",
+      "initiative": "Tallafa wa wani shiri"
+    },
+    "fixes": {
+      "jeu": {
+        "titre": "Zagayen Afirka",
+        "detail": "Ƙasashe 55, mataki-mataki"
+      },
+      "racines": {
+        "titre": "Fara bishiyar iyalinku",
+        "detail": "Gano naku, tsara bayan tsara"
+      },
+      "formation": {
+        "titre": "Horon da ake ba da takardar shaida",
+        "detail": "A kan layi, yadda kuke so"
+      },
+      "regarder": {
+        "titre": "Talabijin Africans",
+        "detail": "Tashoshi da shirye-shiryen nahiyar"
+      }
+    }
   }
 }

@@ -297,5 +297,64 @@
       "demande_retrait": "Ɗaɓɓitannde ittugol ina faalaa kabaaru yiylo mon gooto.",
       "defaut": "Golle kesɗe e kabaruuji yiylo mon."
     }
+  },
+  "guide": {
+    "titre": "Africans IA",
+    "sous": "Ɗum jaabotoo e ko yimɓe fof njiyata",
+    "garde": "Ɓe njanntaa mesaasji maa, ngalu besngu maa, walla humpitooji maa keeriiɗi.",
+    "entree": "Yiɗde, leydi, wuro…",
+    "envoyer": "Neldu",
+    "bonjour": "Jam waali! Ko njiɗ-ɗaa waɗde? Suɓo yiɗde, walla winndu leydi, wuro.",
+    "ou": "E leydi ndeye?",
+    "quelle_envie": "Ko njiɗ-ɗaa waɗde?",
+    "partout": "Nokku kala e Afrik",
+    "trouve": "Ko nji mi heɓi ko:",
+    "ailleurs": "Mi alaa tawo ko yimɓe fof njiyata e ndee yiɗde e ndee leydi. Ko nji mi heɓi e nokku goo ko:",
+    "rien": "Mi heɓaani hay huunde jooni. Etoo yiɗde goo.",
+    "echec": "Mi waawaa yiylaade jooni. Etoo kadi seeɗa.",
+    "hasard": "E kaawral, hannde:",
+    "commencer": "Ɗoo ngam fuɗɗaade:",
+    "source": "E ko yimɓe fof njiyata e {applis}.",
+    "autre_pays": "Leydi goo",
+    "autre_envie": "Yiɗde goo",
+    "surprise": "Haaw am",
+    "recommencer": "Fuɗɗito",
+    "discussions": "Kaawate",
+    "pas_compris": "Mi faamaani. Suɓo yiɗde:",
+    "refus": "Mi janngata tan ko yimɓe fof njiyata: wonaa mesaasji maa, ngalu maa walla finndeeji maa. Suɓo yiɗde:",
+    "pense": "Africans IA no yiyloo…",
+    "ouvrir": "Uddit Africans IA",
+    "themes": {
+      "tourisme": "Yiilaade",
+      "langue": "Janngude ɗemngal",
+      "cuisine": "Defde ñaamdu",
+      "expert": "Yiytude ganndo",
+      "jeu": "Fijde",
+      "marche": "Yeeyde walla soodde",
+      "evenement": "Rewde huunde ŋarnde",
+      "regarder": "Ndaarde walla heddaade",
+      "formation": "Jannginaade",
+      "racines": "Yiytude ɗaɗi maa",
+      "lire": "Janngude e yiytude",
+      "initiative": "Wallude golle"
+    },
+    "fixes": {
+      "jeu": {
+        "titre": "Taariinde Afrik",
+        "detail": "Leyɗe 55, taabal e taabal"
+      },
+      "racines": {
+        "titre": "Fuɗɗo lekki besngu maa",
+        "detail": "Yiytu yimɓe maa, sahre e sahre"
+      },
+      "formation": {
+        "titre": "Jannginaaji keɓɗi seedantaagal",
+        "detail": "E enternet, no njiɗ-ɗaa"
+      },
+      "regarder": {
+        "titre": "Africans Télé",
+        "detail": "Kanalji e ndaarorɗe kontinaa oo"
+      }
+    }
   }
 }

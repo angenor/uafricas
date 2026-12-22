@@ -297,5 +297,64 @@
       "demande_retrait": "Am na ñaan dindi buy jëm ci benn ci say yéeneb seet.",
       "defaut": "Jëf ju bees ci say yéeneb seet."
     }
+  },
+  "guide": {
+    "titre": "Africans IA",
+    "sous": "Dafay tontu ci li ñépp mën a gis",
+    "garde": "Duñu jàng say bataaxal, sa sanduku njaboot, walla sa xibaar yu sutura.",
+    "entree": "Bëgg-bëgg, réew, dëkk…",
+    "envoyer": "Yónne",
+    "bonjour": "Salaam! Lan nga bëgg def? Tànnal benn bëgg-bëgg, walla bindal réew, dëkk.",
+    "ou": "Ci ban réew?",
+    "quelle_envie": "Lan nga bëgg def?",
+    "partout": "Fépp ci Afrig",
+    "trouve": "Lii laa gis:",
+    "ailleurs": "Amaguma dara ci bëgg-bëgg bii ci réew mii. Lii laa gis ci yeneen bërëb:",
+    "rien": "Gisuma dara léegi. Jéemal beneen bëgg-bëgg.",
+    "echec": "Mënumaa seet léegi. Jéemaatal ci kanam tuuti.",
+    "hasard": "Ci jaaxal, tey:",
+    "commencer": "Fii nga mën a tàmbalee:",
+    "source": "Ci li ñépp mën a gis ci {applis}.",
+    "autre_pays": "Beneen réew",
+    "autre_envie": "Beneen bëgg-bëgg",
+    "surprise": "Waaral ma",
+    "recommencer": "Tàmbaleeti",
+    "discussions": "Waxtaan",
+    "pas_compris": "Xamuma. Tànnal benn bëgg-bëgg:",
+    "refus": "Li ñépp mën a gis rekk laay jàng: du say bataaxal, du sa sanduku, du say baatu jàll. Tànnal benn bëgg-bëgg:",
+    "pense": "Africans IA mungiy seet…",
+    "ouvrir": "Ubbi Africans IA",
+    "themes": {
+      "tourisme": "Wër-wëri",
+      "langue": "Jàng benn làkk",
+      "cuisine": "Togg benn ñam",
+      "expert": "Gis benn boroom xam-xam",
+      "jeu": "Fo",
+      "marche": "Jaay walla jënd",
+      "evenement": "Topp benn xew",
+      "regarder": "Xool walla déglu",
+      "formation": "Tàggatu",
+      "racines": "Gis say cosaan",
+      "lire": "Jàng te gis",
+      "initiative": "Jàppale benn mbir"
+    },
+    "fixes": {
+      "jeu": {
+        "titre": "Wër Afrig",
+        "detail": "55 réew, tappe ak tappe"
+      },
+      "racines": {
+        "titre": "Tàmbaleel sa garabu njaboot",
+        "detail": "Gis sa ñoñ, maas ak maas"
+      },
+      "formation": {
+        "titre": "Njàng yu am kayitu seede",
+        "detail": "Ci internet, ni nga ko bëggee"
+      },
+      "regarder": {
+        "titre": "Africans Télé",
+        "detail": "Chaîne ak émission yu kontinã bi"
+      }
+    }
   }
 }

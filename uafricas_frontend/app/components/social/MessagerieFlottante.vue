@@ -35,7 +35,9 @@ const { aUnContenu: lectureMediaActive } = useLecteurMedia()
 
 const ouvert = ref(false)
 const mode = ref<'liste' | 'rail'>('liste')
-const vue = ref<'discussion' | 'membres' | 'rendezvous'>('discussion')
+const vue = ref<'discussion' | 'membres' | 'rendezvous' | 'ia'>('discussion')
+/** Ouvre « Africans IA » à la place de la discussion. */
+const ouvrirIA = () => { vue.value = 'ia'; amiSelectionne.value = null }
 const amiSelectionne = ref<MembreLightAPI | null>(null)
 const recherche = ref('')
 const resultats = ref<ResultatRechercheAPI[]>([])
@@ -211,7 +213,7 @@ const libelleEnLigne = computed(() => t('social.messagerie.amis_en_ligne', { n: 
           <span v-if="nonLusTotal > 0" class="absolute -end-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full border-2 border-af-surface bg-af-chocolat-fonce px-1 text-[11px] font-bold tabular-nums">{{ compteNonLus }}</span>
         </span>
         <span class="min-w-0 flex-1">
-          <span class="af-titre block text-[18px]/[1.2] text-af-encre">{{ t('social.messagerie.titre') }}</span>
+          <span class="block font-af-titre text-[18px]/[1.2] text-af-encre">{{ t('social.messagerie.titre') }}</span>
           <span class="block text-[13px]/[1.3] font-semibold text-af-vert">{{ libelleEnLigne }}</span>
         </span>
         <span v-if="enLigne.length" class="flex shrink-0 -space-x-1.5 rtl:space-x-reverse" aria-hidden="true">
@@ -237,7 +239,7 @@ const libelleEnLigne = computed(() => t('social.messagerie.amis_en_ligne', { n: 
             <span v-if="nonLusTotal > 0" class="absolute -end-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full border-2 border-af-surface bg-af-chocolat-fonce px-1 text-[11px] font-bold text-af-surface tabular-nums">{{ compteNonLus }}</span>
           </span>
           <span class="min-w-0 flex-1">
-            <span class="af-titre block text-[18px]/[1.2] text-af-encre">{{ t('social.messagerie.titre') }}</span>
+            <span class="block font-af-titre text-[18px]/[1.2] text-af-encre">{{ t('social.messagerie.titre') }}</span>
             <span class="block text-[13px]/[1.3] font-semibold text-af-vert">{{ libelleEnLigne }}</span>
           </span>
           <button
@@ -283,6 +285,17 @@ const libelleEnLigne = computed(() => t('social.messagerie.amis_en_ligne', { n: 
               <font-awesome-icon icon="fa-solid fa-magnifying-glass" />
             </button>
             <button
+              type="button"
+              class="grid size-10 shrink-0 place-items-center rounded-full border-2 bg-af-surface"
+              :class="vue === 'ia' ? 'border-af-chocolat' : 'border-[#2B2D6E]'"
+              :aria-label="t('social.guide.ouvrir')"
+              :title="t('social.guide.titre')"
+              :aria-current="vue === 'ia' ? 'true' : undefined"
+              @click="ouvrirIA"
+            >
+              <img src="/icons/app/favicon-96x96.png" alt="" class="size-7" width="28" height="28">
+            </button>
+            <button
               v-for="l in lignes"
               :key="l.ami.id"
               type="button"
@@ -320,6 +333,21 @@ const libelleEnLigne = computed(() => t('social.messagerie.amis_en_ligne', { n: 
               <p v-if="chargee && !lignes.length" class="px-3 py-6 text-center text-[13px]/[1.4] text-af-atone">
                 {{ t('social.messagerie.aucun_ami') }}
               </p>
+              <!-- « Africans IA » en premier (maquette, annexe § 7.3). -->
+              <button
+                type="button"
+                class="mx-1.5 mb-1.5 flex w-[calc(100%-12px)] items-center gap-2.5 rounded-lg bg-[#2B2D6E] px-2.5 py-2 text-start text-af-surface hover:bg-af-encre"
+                :class="vue === 'ia' && 'outline-2 outline-offset-1 outline-af-chocolat'"
+                :aria-current="vue === 'ia' ? 'true' : undefined"
+                @click="ouvrirIA"
+              >
+                <span class="grid size-9 shrink-0 place-items-center rounded-full bg-af-surface"><img src="/icons/app/favicon-96x96.png" alt="" class="size-7" width="28" height="28"></span>
+                <span class="min-w-0 flex-1">
+                  <b class="block font-af-titre text-[15px]/[1.15] font-normal">{{ t('social.guide.titre') }}</b>
+                  <small class="block truncate text-[11.5px] opacity-85">{{ t('social.guide.entree') }}</small>
+                </span>
+                <span aria-hidden="true" class="rtl:-scale-x-100">→</span>
+              </button>
               <ul>
                 <li v-for="l in lignesFiltrees" :key="l.ami.id">
                   <button
@@ -390,6 +418,7 @@ const libelleEnLigne = computed(() => t('social.messagerie.amis_en_ligne', { n: 
               :iso2="ligneChoisie?.iso2 ?? null"
               @retour="retourListe"
             />
+            <SocialGuideIA v-else-if="vue === 'ia'" @discussions="vue = 'discussion'" />
             <div v-else-if="vue === 'membres'" class="flex h-full flex-col">
               <button type="button" class="flex shrink-0 items-center gap-2 border-b border-af-bordure px-3 py-2 text-[13px] font-semibold text-af-corps hover:text-af-chocolat min-[761px]:hidden" @click="retourListe">
                 <font-awesome-icon icon="fa-solid fa-chevron-left" class="rtl:-scale-x-100" />{{ t('social.messagerie.revenir_liste') }}

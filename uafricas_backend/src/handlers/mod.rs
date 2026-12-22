@@ -83,6 +83,7 @@ pub mod aujourdhui;
 pub mod reactions;
 pub mod publications;
 pub mod fil_contenus;
+pub mod guide;
 pub mod coffre;
 pub mod contact;
 pub mod africalive_videos;
