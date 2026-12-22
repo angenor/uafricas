@@ -130,7 +130,17 @@
     "actif_hier": "Azalaki awa lobi",
     "actif_le": "Azalaki awa na {date}",
     "appel_vocal": "Kobenga na mongongo {prenom}",
-    "appel_video": "Kobenga na video {prenom}"
+    "appel_video": "Kobenga na video {prenom}",
+    "amis_en_ligne_titre": "Baninga na internet",
+    "voir_profil": "Tala profil ya {nom}",
+    "aujourdhui": "Lelo",
+    "hier": "Lobi",
+    "reponses_rapides": "Biyano ya noki",
+    "rapides": {
+      "a": "Na esengo!",
+      "b": "Tobenga?",
+      "c": "Nakotala yango."
+    }
   },
   "salle": {
     "preparation": "Ezali kobongisa ndako…",
@@ -356,5 +366,16 @@
         "detail": "Bashene mpe mbiso ya mokili"
       }
     }
+  },
+  "profil_fenetre": {
+    "discussion": "Lisolo",
+    "fermer": "Kanga profil",
+    "ecrire": "Koma",
+    "a_propos": "Na ntina",
+    "vit_a": "Afandi na {lieu}",
+    "membre_depuis": "Mosangani banda {date}",
+    "complet": "Tala profil mobimba",
+    "signaler": "Kosakola",
+    "merci": "Matondo. Ekipe ekotala profil oyo."
   }
 }

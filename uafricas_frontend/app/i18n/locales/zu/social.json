@@ -130,7 +130,17 @@
     "actif_hier": "Ubesebenza izolo",
     "actif_le": "Ubesebenza ngo-{date}",
     "appel_vocal": "Ikholi yezwi no-{prenom}",
-    "appel_video": "Ikholi yevidiyo no-{prenom}"
+    "appel_video": "Ikholi yevidiyo no-{prenom}",
+    "amis_en_ligne_titre": "Abangane abaku-inthanethi",
+    "voir_profil": "Buka iphrofayela ka-{nom}",
+    "aujourdhui": "Namuhla",
+    "hier": "Izolo",
+    "reponses_rapides": "Izimpendulo ezisheshayo",
+    "rapides": {
+      "a": "Ngenjabulo!",
+      "b": "Sizoshayelana?",
+      "c": "Ngizokubheka."
+    }
   },
   "salle": {
     "preparation": "Kulungiswa igumbi…",
@@ -356,5 +366,16 @@
         "detail": "Iziteshi nezinhlelo zezwekazi"
       }
     }
+  },
+  "profil_fenetre": {
+    "discussion": "Ingxoxo",
+    "fermer": "Vala iphrofayela",
+    "ecrire": "Bhala",
+    "a_propos": "Mayelana",
+    "vit_a": "Uhlala e-{lieu}",
+    "membre_depuis": "Ilungu kusukela ngo-{date}",
+    "complet": "Bona iphrofayela ephelele",
+    "signaler": "Bika",
+    "merci": "Siyabonga. Ithimba lizobheka le phrofayela."
   }
 }

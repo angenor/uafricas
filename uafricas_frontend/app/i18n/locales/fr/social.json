@@ -130,7 +130,17 @@
     "actif_hier": "Actif hier",
     "actif_le": "Actif le {date}",
     "appel_vocal": "Appel vocal avec {prenom}",
-    "appel_video": "Appel vidéo avec {prenom}"
+    "appel_video": "Appel vidéo avec {prenom}",
+    "amis_en_ligne_titre": "Amis en ligne",
+    "voir_profil": "Voir le profil de {nom}",
+    "aujourdhui": "Aujourd’hui",
+    "hier": "Hier",
+    "reponses_rapides": "Réponses rapides",
+    "rapides": {
+      "a": "Avec plaisir !",
+      "b": "On s’appelle ?",
+      "c": "Je regarde ça."
+    }
   },
   "salle": {
     "preparation": "Préparation de la salle…",
@@ -356,5 +366,16 @@
         "detail": "Chaînes et émissions du continent"
       }
     }
+  },
+  "profil_fenetre": {
+    "discussion": "Discussion",
+    "fermer": "Fermer le profil",
+    "ecrire": "Écrire",
+    "a_propos": "À propos",
+    "vit_a": "Vit à {lieu}",
+    "membre_depuis": "Membre depuis {date}",
+    "complet": "Voir le profil complet",
+    "signaler": "Signaler",
+    "merci": "Merci. L’équipe regardera ce profil."
   }
 }

@@ -130,7 +130,17 @@
     "actif_hier": "نشط أمس",
     "actif_le": "نشط في {date}",
     "appel_vocal": "مكالمة صوتية مع {prenom}",
-    "appel_video": "مكالمة فيديو مع {prenom}"
+    "appel_video": "مكالمة فيديو مع {prenom}",
+    "amis_en_ligne_titre": "أصدقاء متصلون",
+    "voir_profil": "عرض ملف {nom}",
+    "aujourdhui": "اليوم",
+    "hier": "أمس",
+    "reponses_rapides": "ردود سريعة",
+    "rapides": {
+      "a": "بكل سرور!",
+      "b": "هل نتصل؟",
+      "c": "سأنظر في ذلك."
+    }
   },
   "salle": {
     "preparation": "جارٍ تجهيز الغرفة…",
@@ -356,5 +366,16 @@
         "detail": "قنوات وبرامج القارة"
       }
     }
+  },
+  "profil_fenetre": {
+    "discussion": "المحادثة",
+    "fermer": "إغلاق الملف",
+    "ecrire": "كتابة",
+    "a_propos": "نبذة",
+    "vit_a": "يعيش في {lieu}",
+    "membre_depuis": "عضو منذ {date}",
+    "complet": "عرض الملف الكامل",
+    "signaler": "إبلاغ",
+    "merci": "شكرًا. سيراجع الفريق هذا الملف."
   }
 }

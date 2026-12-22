@@ -5,10 +5,14 @@
   <section v-if="variante === 'colonne'" :aria-label="t('accueil.envies.aria')">
     <!-- Un symbole de filtre à la place du titre et de la consigne (demande du 22/12) ;
          les mots restent pour les lecteurs d'écran et au survol. -->
-    <h2 class="mb-2 ms-3 flex items-center text-af-chocolat" :title="t('accueil.envies.consigne')">
-      <AfricansIconeMenu nom="filter" class="size-[22px]" />
-      <span class="sr-only">{{ t('accueil.envies.titre') }} : {{ t('accueil.envies.consigne') }}</span>
-    </h2>
+    <p role="heading" aria-level="2" class="mb-2 ms-3 flex items-center gap-2" :title="t('accueil.envies.consigne')">
+      <!-- Le curseur de réglage se lit mieux que l'entonnoir seul : on règle SON fil. -->
+      <span class="grid size-8 place-items-center rounded-full bg-af-sable text-af-chocolat">
+        <AfricansIconeMenu nom="adjustments-horizontal" class="size-[18px]" />
+      </span>
+      <span class="text-[12px] font-bold tracking-[.08em] text-af-chocolat uppercase">{{ t('accueil.envies.filtrer') }}</span>
+      <span class="sr-only">: {{ t('accueil.envies.consigne') }}</span>
+    </p>
     <ul class="flex flex-col gap-0.5">
       <li v-for="e in ENVIES_FIL" :key="e.id">
         <button

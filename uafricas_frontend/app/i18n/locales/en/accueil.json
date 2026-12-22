@@ -203,7 +203,8 @@
       "nom": "Play",
       "aide": "games, duels, challenges",
       "phrase": "Games, duels and challenges between friends"
-    }
+    },
+    "filtrer": "Filter my feed"
   },
   "raisons": {
     "court": {

@@ -130,7 +130,17 @@
     "actif_hier": "Yana aiki jiya",
     "actif_le": "Yana aiki a {date}",
     "appel_vocal": "Kiran murya da {prenom}",
-    "appel_video": "Kiran bidiyo da {prenom}"
+    "appel_video": "Kiran bidiyo da {prenom}",
+    "amis_en_ligne_titre": "Abokai a kan layi",
+    "voir_profil": "Duba bayanin {nom}",
+    "aujourdhui": "Yau",
+    "hier": "Jiya",
+    "reponses_rapides": "Amsoshi masu sauri",
+    "rapides": {
+      "a": "Da farin ciki!",
+      "b": "Mu kira juna?",
+      "c": "Zan duba."
+    }
   },
   "salle": {
     "preparation": "Ana shirya ɗakin…",
@@ -356,5 +366,16 @@
         "detail": "Tashoshi da shirye-shiryen nahiyar"
       }
     }
+  },
+  "profil_fenetre": {
+    "discussion": "Tattaunawa",
+    "fermer": "Rufe bayanin",
+    "ecrire": "Rubuta",
+    "a_propos": "Game da",
+    "vit_a": "Yana zaune a {lieu}",
+    "membre_depuis": "Memba tun {date}",
+    "complet": "Duba cikakken bayani",
+    "signaler": "Kai rahoto",
+    "merci": "Na gode. Ƙungiyar za ta duba wannan bayani."
   }
 }

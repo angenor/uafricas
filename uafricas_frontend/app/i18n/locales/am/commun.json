@@ -126,8 +126,7 @@
     "choisir": "ቋንቋ ይምረጡ",
     "langue_actuelle": "ቋንቋ: {langue}",
     "liste": "የሚገኙ ቋንቋዎች",
-    "titre": "የገጹ ቋንቋ",
-    "internationales": "ዓለም አቀፍ ቋንቋዎች",
-    "africaines": "የአፍሪካ ቋንቋዎች"
+    "africaines": "የአፍሪካ ቋንቋዎች",
+    "langues": "ቋንቋዎች"
   }
 }

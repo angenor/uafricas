@@ -130,7 +130,17 @@
     "actif_hier": "Mungi nekkoon fii démb",
     "actif_le": "Mungi nekkoon fii ci {date}",
     "appel_vocal": "Woote ak {prenom}",
-    "appel_video": "Woote ak nataal ak {prenom}"
+    "appel_video": "Woote ak nataal ak {prenom}",
+    "amis_en_ligne_titre": "Xarit yi nekk ci réseau",
+    "voir_profil": "Xool profil bu {nom}",
+    "aujourdhui": "Tey",
+    "hier": "Démb",
+    "reponses_rapides": "Tontu yu gaaw",
+    "rapides": {
+      "a": "Ak mbégte!",
+      "b": "Ñu woote?",
+      "c": "Dinaa ko xool."
+    }
   },
   "salle": {
     "preparation": "Ñu ngi waajal néeg bi…",
@@ -356,5 +366,16 @@
         "detail": "Chaîne ak émission yu kontinã bi"
       }
     }
+  },
+  "profil_fenetre": {
+    "discussion": "Waxtaan",
+    "fermer": "Tëj profil bi",
+    "ecrire": "Bind",
+    "a_propos": "Ci mbiram",
+    "vit_a": "Dëkk na {lieu}",
+    "membre_depuis": "Bokk na ca {date}",
+    "complet": "Xool profil bu mat",
+    "signaler": "Yëgal",
+    "merci": "Jërëjëf. Ekip bi dina xool profil bii."
   }
 }

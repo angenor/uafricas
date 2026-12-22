@@ -203,7 +203,8 @@
       "nom": "Jogar",
       "aide": "jogos, duelos, desafios",
       "phrase": "Jogos, duelos e desafios entre amigos"
-    }
+    },
+    "filtrer": "Filtrar o meu feed"
   },
   "raisons": {
     "court": {

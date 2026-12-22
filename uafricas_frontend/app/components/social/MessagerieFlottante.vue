@@ -27,7 +27,7 @@ const {
   amisPresence, listerAmisPresence, rechercherMessages,
 } = useMessagerie()
 const { nbAttenteMoi, compterAttenteMoi } = useRendezVous()
-const { appelEntrant, appelActif, accepterAppel, refuserAppel } = useAppels()
+const { appelEntrant, appelActif, accepterAppel, refuserAppel, appeler } = useAppels()
 const { invitation: invitationDuel } = useDuels()
 const { t } = useI18n()
 const { formaterDate, formaterHeure } = useFormatLocale()
@@ -140,12 +140,22 @@ watch(demandeOuverture, async (ami) => {
 async function ouvrir() {
   ouvert.value = true
   await charger()
-  // Sur ordinateur, la discussion la plus récente s'ouvre à côté de la liste.
-  if (!amiSelectionne.value && window.matchMedia('(min-width: 761px)').matches) {
-    const premiere = lignes.value.find(l => l.conversation?.dernier_message)
-    if (premiere) amiSelectionne.value = premiere.ami
-  }
+  choisirParDefaut()
 }
+
+/**
+ * Sur ordinateur, la fenêtre n'est jamais vide (maquette : une discussion est
+ * toujours ouverte à côté de la liste) : la plus récente, sinon le premier
+ * ami, sinon « Africans IA ».
+ */
+function choisirParDefaut() {
+  if (amiSelectionne.value || vue.value !== 'discussion') return
+  if (!window.matchMedia('(min-width: 761px)').matches) return
+  const premiere = lignes.value.find(l => l.conversation?.dernier_message) ?? lignes.value[0]
+  if (premiere) amiSelectionne.value = premiere.ami
+  else if (chargee.value) vue.value = 'ia'
+}
+watch(lignes, () => { if (ouvert.value) choisirParDefaut() })
 function reduire() {
   ouvert.value = false
 }
@@ -333,6 +343,23 @@ const libelleEnLigne = computed(() => t('social.messagerie.amis_en_ligne', { n: 
               <p v-if="chargee && !lignes.length" class="px-3 py-6 text-center text-[13px]/[1.4] text-af-atone">
                 {{ t('social.messagerie.aucun_ami') }}
               </p>
+              <!-- Amis en ligne (maquette : visages et prénoms, un clic ouvre la discussion). -->
+              <div v-if="enLigne.length && !recherche" class="flex gap-1 overflow-x-auto px-2 pb-2" role="group" :aria-label="t('social.messagerie.amis_en_ligne_titre')">
+                <button
+                  v-for="a in enLigne"
+                  :key="a.id"
+                  type="button"
+                  class="grid w-12 shrink-0 justify-items-center gap-0.5 rounded py-1 hover:bg-af-fond"
+                  :title="t('social.messagerie.ecrire_a', { prenom: a.prenom })"
+                  @click="choisir(lignes.find(l => l.ami.id === a.id) ?? { ami: a, conversation: null, enLigne: true, vuAt: null, iso2: a.iso2, nonLus: 0 })"
+                >
+                  <span class="relative">
+                    <AfricansAvatar :nom="`${a.prenom} ${a.nom}`" :src="urlMedia(a.photoUrl)" :taille="38" />
+                    <i class="absolute end-0 bottom-0 size-2.5 rounded-full bg-af-vert ring-2 ring-af-surface" aria-hidden="true" />
+                  </span>
+                  <small class="w-full truncate text-center text-[11px] text-af-corps">{{ a.prenom }}</small>
+                </button>
+              </div>
               <!-- « Africans IA » en premier (maquette, annexe § 7.3). -->
               <button
                 type="button"
@@ -349,7 +376,7 @@ const libelleEnLigne = computed(() => t('social.messagerie.amis_en_ligne', { n: 
                 <span aria-hidden="true" class="rtl:-scale-x-100">→</span>
               </button>
               <ul>
-                <li v-for="l in lignesFiltrees" :key="l.ami.id">
+                <li v-for="l in lignesFiltrees" :key="l.ami.id" class="group relative">
                   <button
                     type="button"
                     class="flex w-full items-center gap-2.5 px-3 py-2 text-start hover:bg-af-fond"
@@ -374,6 +401,14 @@ const libelleEnLigne = computed(() => t('social.messagerie.amis_en_ligne', { n: 
                     </span>
                     <span v-if="l.nonLus" class="grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-af-chocolat px-1 text-[11px] font-bold text-af-surface tabular-nums">{{ l.nonLus > 9 ? '9+' : l.nonLus }}</span>
                   </button>
+                  <span class="absolute end-1.5 top-1/2 hidden -translate-y-1/2 gap-0.5 rounded-full bg-af-surface p-0.5 shadow-sm group-hover:flex group-focus-within:flex">
+                    <button type="button" class="grid size-7 place-items-center rounded-full text-af-encre hover:bg-af-fond hover:text-af-chocolat" :aria-label="t('social.messagerie.appel_vocal', { prenom: l.ami.prenom })" :title="t('social.messagerie.appel_vocal', { prenom: l.ami.prenom })" @click="appeler(l.ami.id, false)">
+                      <svg viewBox="0 0 24 24" class="size-4 fill-none stroke-current" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h3l1.5 4-2 1.5a10 10 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 4.5 6a2 2 0 0 1 2-2z" /></svg>
+                    </button>
+                    <button type="button" class="grid size-7 place-items-center rounded-full text-af-encre hover:bg-af-fond hover:text-af-chocolat" :aria-label="t('social.messagerie.appel_video', { prenom: l.ami.prenom })" :title="t('social.messagerie.appel_video', { prenom: l.ami.prenom })" @click="appeler(l.ami.id, true)">
+                      <svg viewBox="0 0 24 24" class="size-4 fill-none stroke-current" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6.5" width="12" height="11" rx="2" /><path d="M15.5 10.5l5-3v9l-5-3" /></svg>
+                    </button>
+                  </span>
                 </li>
               </ul>
 

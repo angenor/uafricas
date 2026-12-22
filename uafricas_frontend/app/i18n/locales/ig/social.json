@@ -130,7 +130,17 @@
     "actif_hier": "Nọ ebe a ụnyaahụ",
     "actif_le": "Nọ ebe a na {date}",
     "appel_vocal": "Oku olu na {prenom}",
-    "appel_video": "Oku vidiyo na {prenom}"
+    "appel_video": "Oku vidiyo na {prenom}",
+    "amis_en_ligne_titre": "Ndị enyi nọ n’ịntanetị",
+    "voir_profil": "Lee profaịlụ {nom}",
+    "aujourdhui": "Taa",
+    "hier": "Ụnyaahụ",
+    "reponses_rapides": "Nzaghachi ngwa ngwa",
+    "rapides": {
+      "a": "Ọ dị m mma!",
+      "b": "Ka anyị kpọọ?",
+      "c": "Aga m lee ya."
+    }
   },
   "salle": {
     "preparation": "Ọ na-akwado ọnụ ụlọ…",
@@ -356,5 +366,16 @@
         "detail": "Ọwa na mmemme sitere na kọntinent"
       }
     }
+  },
+  "profil_fenetre": {
+    "discussion": "Mkparịta ụka",
+    "fermer": "Mechie profaịlụ",
+    "ecrire": "Dee",
+    "a_propos": "Maka",
+    "vit_a": "Bi na {lieu}",
+    "membre_depuis": "Onye otu kemgbe {date}",
+    "complet": "Lee profaịlụ zuru ezu",
+    "signaler": "Kọọ",
+    "merci": "Daalụ. Otu ga-elele profaịlụ a."
   }
 }

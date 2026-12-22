@@ -130,7 +130,17 @@
     "actif_hier": "ትላንት ንቁ",
     "actif_le": "በ{date} ንቁ",
     "appel_vocal": "ከ{prenom} ጋር የድምፅ ጥሪ",
-    "appel_video": "ከ{prenom} ጋር የቪዲዮ ጥሪ"
+    "appel_video": "ከ{prenom} ጋር የቪዲዮ ጥሪ",
+    "amis_en_ligne_titre": "በመስመር ላይ ያሉ ጓደኞች",
+    "voir_profil": "የ{nom} መገለጫ ይመልከቱ",
+    "aujourdhui": "ዛሬ",
+    "hier": "ትናንት",
+    "reponses_rapides": "ፈጣን ምላሾች",
+    "rapides": {
+      "a": "በደስታ!",
+      "b": "እንደዋወል?",
+      "c": "አየዋለሁ።"
+    }
   },
   "salle": {
     "preparation": "ክፍሉን በማዘጋጀት ላይ…",
@@ -356,5 +366,16 @@
         "detail": "የአህጉሪቱ ቻናሎችና ፕሮግራሞች"
       }
     }
+  },
+  "profil_fenetre": {
+    "discussion": "ውይይት",
+    "fermer": "መገለጫውን ዝጋ",
+    "ecrire": "ጻፍ",
+    "a_propos": "ስለ",
+    "vit_a": "በ{lieu} ይኖራል",
+    "membre_depuis": "ከ{date} ጀምሮ አባል",
+    "complet": "ሙሉ መገለጫ ይመልከቱ",
+    "signaler": "ሪፖርት አድርግ",
+    "merci": "እናመሰግናለን። ቡድኑ ይህን መገለጫ ይመለከታል።"
   }
 }

@@ -203,7 +203,8 @@
       "nom": "Jouer",
       "aide": "jeux, duels, défis",
       "phrase": "Des jeux, des duels, des défis entre amis"
-    }
+    },
+    "filtrer": "Filtrer mon fil"
   },
   "raisons": {
     "court": {

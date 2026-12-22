@@ -130,7 +130,17 @@
     "actif_hier": "Golliima haŋki",
     "actif_le": "Golliima ñalnde {date}",
     "appel_vocal": "Noddaango haala e {prenom}",
-    "appel_video": "Noddaango widewo e {prenom}"
+    "appel_video": "Noddaango widewo e {prenom}",
+    "amis_en_ligne_titre": "Sehilaaɓe e ceŋol",
+    "voir_profil": "Yiy profil {nom}",
+    "aujourdhui": "Hannde",
+    "hier": "Haŋki",
+    "reponses_rapides": "Jaabawuuje yaawɗe",
+    "rapides": {
+      "a": "E weltaare!",
+      "b": "Ñoddindiren?",
+      "c": "Mi yiyay ɗum."
+    }
   },
   "salle": {
     "preparation": "Ina moƴƴina suudu ndu…",
@@ -356,5 +366,16 @@
         "detail": "Kanalji e ndaarorɗe kontinaa oo"
       }
     }
+  },
+  "profil_fenetre": {
+    "discussion": "Haaldannde",
+    "fermer": "Uddu profil",
+    "ecrire": "Winndu",
+    "a_propos": "Baɗte",
+    "vit_a": "Hoɗi ka {lieu}",
+    "membre_depuis": "Tergal gila {date}",
+    "complet": "Yiy profil timmuka",
+    "signaler": "Habru",
+    "merci": "A jaaraama. Fedde ndee yiyay profil ngol."
   }
 }

@@ -130,7 +130,17 @@
     "actif_hier": "Activo ayer",
     "actif_le": "Activo el {date}",
     "appel_vocal": "Llamada de voz con {prenom}",
-    "appel_video": "Videollamada con {prenom}"
+    "appel_video": "Videollamada con {prenom}",
+    "amis_en_ligne_titre": "Amistades en línea",
+    "voir_profil": "Ver el perfil de {nom}",
+    "aujourdhui": "Hoy",
+    "hier": "Ayer",
+    "reponses_rapides": "Respuestas rápidas",
+    "rapides": {
+      "a": "¡Con gusto!",
+      "b": "¿Nos llamamos?",
+      "c": "Lo miro."
+    }
   },
   "salle": {
     "preparation": "Preparando la sala…",
@@ -356,5 +366,16 @@
         "detail": "Canales y programas del continente"
       }
     }
+  },
+  "profil_fenetre": {
+    "discussion": "Conversación",
+    "fermer": "Cerrar el perfil",
+    "ecrire": "Escribir",
+    "a_propos": "Acerca de",
+    "vit_a": "Vive en {lieu}",
+    "membre_depuis": "Miembro desde {date}",
+    "complet": "Ver el perfil completo",
+    "signaler": "Denunciar",
+    "merci": "Gracias. El equipo revisará este perfil."
   }
 }

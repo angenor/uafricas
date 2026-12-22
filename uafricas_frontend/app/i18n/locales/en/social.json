@@ -130,7 +130,17 @@
     "actif_hier": "Active yesterday",
     "actif_le": "Active on {date}",
     "appel_vocal": "Voice call with {prenom}",
-    "appel_video": "Video call with {prenom}"
+    "appel_video": "Video call with {prenom}",
+    "amis_en_ligne_titre": "Friends online",
+    "voir_profil": "View {nom}’s profile",
+    "aujourdhui": "Today",
+    "hier": "Yesterday",
+    "reponses_rapides": "Quick replies",
+    "rapides": {
+      "a": "With pleasure!",
+      "b": "Shall we call?",
+      "c": "I’ll look at it."
+    }
   },
   "salle": {
     "preparation": "Preparing the room…",
@@ -356,5 +366,16 @@
         "detail": "Channels and shows from the continent"
       }
     }
+  },
+  "profil_fenetre": {
+    "discussion": "Conversation",
+    "fermer": "Close the profile",
+    "ecrire": "Write",
+    "a_propos": "About",
+    "vit_a": "Lives in {lieu}",
+    "membre_depuis": "Member since {date}",
+    "complet": "See the full profile",
+    "signaler": "Report",
+    "merci": "Thank you. The team will look at this profile."
   }
 }

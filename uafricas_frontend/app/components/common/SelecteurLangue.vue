@@ -36,7 +36,7 @@
       v-show="ouvert"
       class="absolute end-0 z-50 mt-2 w-72 overflow-hidden rounded-lg border border-af-bordure bg-af-surface shadow-md"
     >
-      <p class="border-b border-af-bordure px-4 pb-2.5 pt-3 font-af-titre text-[16px] text-af-encre">{{ t('commun.langue.titre') }}</p>
+      <p class="border-b border-af-bordure px-4 pb-2.5 pt-3 font-af-titre text-[16px] text-af-encre">{{ t('commun.langue.langues') }}</p>
       <ul
         :id="idListe"
         ref="liste"
@@ -51,9 +51,6 @@
           <!-- Un intertitre avant la première langue d'Afrique. -->
           <li v-if="i === premiereAfricaine" role="presentation" class="px-2.5 pb-1 pt-2.5 text-[11px] font-bold uppercase tracking-[.08em] text-af-atone">
             {{ t('commun.langue.africaines') }}
-          </li>
-          <li v-else-if="i === 0" role="presentation" class="px-2.5 pb-1 pt-1 text-[11px] font-bold uppercase tracking-[.08em] text-af-atone">
-            {{ t('commun.langue.internationales') }}
           </li>
           <li
             :id="idOption(i)"

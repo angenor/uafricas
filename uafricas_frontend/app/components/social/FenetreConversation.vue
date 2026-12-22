@@ -113,10 +113,40 @@ onMounted(async () => {
 onBeforeUnmount(() => fermerConversation())
 
 watch(() => messages.value.length, defilerEnBas)
+
+// ── La fiche de l'ami, ouverte dans la fenêtre (maquette : clic sur l'en-tête) ──
+const profilOuvert = ref(false)
+
+// ── Séparateurs de jour : « Aujourd'hui », « Hier », puis la date ──
+const jourDe = (iso: string) => new Date(iso).toDateString()
+const jourChange = (i: number) => i === 0 || jourDe(messages.value[i]!.created_at) !== jourDe(messages.value[i - 1]!.created_at)
+const libelleJour = (iso: string) => {
+  const d = new Date(iso)
+  const n = new Date()
+  if (d.toDateString() === n.toDateString()) return t('social.messagerie.aujourdhui')
+  const hier = new Date(n)
+  hier.setDate(n.getDate() - 1)
+  if (d.toDateString() === hier.toDateString()) return t('social.messagerie.hier')
+  return formaterDateCourte(iso)
+}
+
+// ── Réponses rapides : seulement quand le dernier mot est celui de l'ami ──
+const rapides = computed(() => {
+  const d = messages.value[messages.value.length - 1]
+  if (!d || d.expediteur_id === moi.value || d.supprime || props.verrouillee) return []
+  return ['a', 'b', 'c'].map(k => t(`social.messagerie.rapides.${k}`))
+})
+const direRapide = async (texte: string) => {
+  if (envoiEnCours.value) return
+  envoiEnCours.value = true
+  await envoyerMessage(props.ami.id, texte)
+  envoiEnCours.value = false
+  defilerEnBas()
+}
 </script>
 
 <template>
-  <div class="flex flex-col h-full">
+  <div class="relative flex h-full flex-col">
     <!-- En-tête (maquette § 7.3) : visage, nom, présence et heure locale ;
          appel vocal et vidéo. Le retour n'existe que sur téléphone. -->
     <header class="flex min-h-14 shrink-0 items-center gap-0.5 border-b border-af-bordure ps-2 pe-1.5">
@@ -128,7 +158,7 @@ watch(() => messages.value.length, defilerEnBas)
       >
         <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current rtl:-scale-x-100" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
       </button>
-      <NuxtLink :to="`/profil/${ami.id}`" class="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-1.5 py-1 hover:bg-af-fond">
+      <button type="button" class="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-1.5 py-1 text-start hover:bg-af-fond" :title="t('social.messagerie.voir_profil', { nom: `${ami.prenom} ${ami.nom}` })" :aria-label="t('social.messagerie.voir_profil', { nom: `${ami.prenom} ${ami.nom}` })" @click="profilOuvert = true">
         <span class="relative shrink-0">
           <AfricansAvatar :nom="`${ami.prenom} ${ami.nom}`" :src="urlMedia(ami.photoUrl)" :taille="34" />
           <i v-if="enLigne" class="absolute -end-0.5 -bottom-0.5 size-2.5 rounded-full bg-af-vert ring-2 ring-af-surface" aria-hidden="true" />
@@ -139,7 +169,7 @@ watch(() => messages.value.length, defilerEnBas)
             <span :class="enLigne && 'font-semibold text-af-vert'">{{ statut }}</span><template v-if="heureLa"><template v-if="statut"> · </template>{{ heureLa }}</template>
           </small>
         </span>
-      </NuxtLink>
+      </button>
       <button type="button" class="grid size-10 place-items-center rounded-full text-af-encre hover:bg-af-fond" :aria-label="t('social.messagerie.appel_vocal', { prenom: ami.prenom })" :title="t('social.messagerie.appel_vocal', { prenom: ami.prenom })" @click="appeler(ami.id, false)">
         <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
       </button>
@@ -169,9 +199,9 @@ watch(() => messages.value.length, defilerEnBas)
           {{ t('social.messagerie.aucun_message_bonjour', { prenom: ami.prenom }) }}
         </p>
 
+        <template v-for="(m, i) in messages" :key="m.id">
+        <p v-if="jourChange(i)" class="py-1 text-center text-[11.5px] font-semibold text-af-atone">{{ libelleJour(m.created_at) }}</p>
         <div
-          v-for="m in messages"
-          :key="m.id"
           class="flex group"
           :class="m.expediteur_id === moi ? 'justify-end' : 'justify-start'"
         >
@@ -274,7 +304,21 @@ watch(() => messages.value.length, defilerEnBas)
             </div>
           </div>
         </div>
+        </template>
       </template>
+    </div>
+
+    <!-- Réponses rapides (maquette) -->
+    <div v-if="rapides.length" class="flex shrink-0 gap-1.5 overflow-x-auto px-2.5 pt-2" role="group" :aria-label="t('social.messagerie.reponses_rapides')">
+      <button
+        v-for="r in rapides"
+        :key="r"
+        type="button"
+        class="min-h-8 shrink-0 rounded-full border border-af-chocolat/40 bg-af-surface px-3 text-[13px] font-semibold text-af-chocolat transition-colors duration-150 ease-out hover:bg-af-sable"
+        @click="direRapide(r)"
+      >
+        {{ r }}
+      </button>
     </div>
 
     <!-- Saisie -->
@@ -307,5 +351,13 @@ watch(() => messages.value.length, defilerEnBas)
         </button>
       </form>
     </footer>
+
+    <SocialProfilFenetre
+      v-if="profilOuvert"
+      :ami="ami"
+      :en-ligne="enLigne"
+      @fermer="profilOuvert = false"
+      @appeler="(v) => { profilOuvert = false; appeler(ami.id, v) }"
+    />
   </div>
 </template>

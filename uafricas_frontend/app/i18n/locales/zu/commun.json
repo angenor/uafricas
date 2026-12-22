@@ -126,8 +126,7 @@
     "choisir": "Khetha ulimi",
     "langue_actuelle": "Ulimi: {langue}",
     "liste": "Izilimi ezitholakalayo",
-    "titre": "Ulimi lwesayithi",
-    "internationales": "Izilimi zamazwe ngamazwe",
-    "africaines": "Izilimi zase-Afrika"
+    "africaines": "Izilimi zase-Afrika",
+    "langues": "Izilimi"
   }
 }

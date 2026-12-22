@@ -130,7 +130,17 @@
     "actif_hier": "Nihetsika omaly",
     "actif_le": "Nihetsika ny {date}",
     "appel_vocal": "Antso feo miaraka amin’i {prenom}",
-    "appel_video": "Antso video miaraka amin’i {prenom}"
+    "appel_video": "Antso video miaraka amin’i {prenom}",
+    "amis_en_ligne_titre": "Namana an-tserasera",
+    "voir_profil": "Hijery ny mombamomba an’i {nom}",
+    "aujourdhui": "Androany",
+    "hier": "Omaly",
+    "reponses_rapides": "Valiny haingana",
+    "rapides": {
+      "a": "Amim-pifaliana!",
+      "b": "Hifampiantso ve isika?",
+      "c": "Hojereko izany."
+    }
   },
   "salle": {
     "preparation": "Eo am-panomanana ny efitrano…",
@@ -356,5 +366,16 @@
         "detail": "Fantsona sy fandaharana avy amin’ny kaontinanta"
       }
     }
+  },
+  "profil_fenetre": {
+    "discussion": "Resaka",
+    "fermer": "Hidio ny mombamomba",
+    "ecrire": "Manorata",
+    "a_propos": "Momba",
+    "vit_a": "Mipetraka any {lieu}",
+    "membre_depuis": "Mpikambana nanomboka {date}",
+    "complet": "Hijery ny mombamomba feno",
+    "signaler": "Hitaraina",
+    "merci": "Misaotra. Hojeren’ny ekipa ity mombamomba ity."
   }
 }

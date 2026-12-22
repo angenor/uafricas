@@ -130,7 +130,17 @@
     "actif_hier": "Ó ṣiṣẹ́ lánàá",
     "actif_le": "Ó ṣiṣẹ́ ní {date}",
     "appel_vocal": "Ìpè ohùn pẹ̀lú {prenom}",
-    "appel_video": "Ìpè fídíò pẹ̀lú {prenom}"
+    "appel_video": "Ìpè fídíò pẹ̀lú {prenom}",
+    "amis_en_ligne_titre": "Àwọn ọ̀rẹ́ tó wà lórí ayélujára",
+    "voir_profil": "Wo àkọsílẹ̀ {nom}",
+    "aujourdhui": "Lónìí",
+    "hier": "Àná",
+    "reponses_rapides": "Ìdáhùn kíákíá",
+    "rapides": {
+      "a": "Pẹ̀lú ìdùnnú!",
+      "b": "Ṣé a pe ara wa?",
+      "c": "Màá wò ó."
+    }
   },
   "salle": {
     "preparation": "Ń pèsè yàrá sílẹ̀…",
@@ -356,5 +366,16 @@
         "detail": "Àwọn ìkànnì àti ètò ilẹ̀ Áfíríkà"
       }
     }
+  },
+  "profil_fenetre": {
+    "discussion": "Ìjíròrò",
+    "fermer": "Pa àkọsílẹ̀ dé",
+    "ecrire": "Kọ̀wé",
+    "a_propos": "Nípa",
+    "vit_a": "Ń gbé ní {lieu}",
+    "membre_depuis": "Ọmọ ẹgbẹ́ láti {date}",
+    "complet": "Wo àkọsílẹ̀ kíkún",
+    "signaler": "Jábọ̀",
+    "merci": "Ẹ ṣé. Ẹgbẹ́ yóò wo àkọsílẹ̀ yìí."
   }
 }

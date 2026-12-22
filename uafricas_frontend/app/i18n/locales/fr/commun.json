@@ -126,8 +126,7 @@
     "choisir": "Choisir la langue",
     "langue_actuelle": "Langue : {langue}",
     "liste": "Langues disponibles",
-    "titre": "Langue du site",
-    "internationales": "Langues internationales",
-    "africaines": "Langues d’Afrique"
+    "africaines": "Langues d’Afrique",
+    "langues": "Langues"
   }
 }
