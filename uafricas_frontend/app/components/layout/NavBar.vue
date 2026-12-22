@@ -3,7 +3,7 @@
     <!-- Mobile : Logo + hamburger -->
     <div class="flex items-center justify-between xl:hidden px-4 h-16">
       <NuxtLink to="/">
-        <img class="h-14 sm:h-16" src="/logos/logo_uafracas.png" alt="AfricanS Logo" />
+        <img class="h-14 sm:h-16" src="/logos/logo-africans.png" alt="AfricanS Logo" />
       </NuxtLink>
 
       <div class="flex items-center gap-1">
@@ -28,7 +28,7 @@
     <!-- Desktop : Logo à gauche + Navigation + Auth -->
     <nav class="mx-auto hidden h-af-barre max-w-af-conteneur items-center gap-6 px-6 xl:flex">
       <NuxtLink to="/" class="shrink-0">
-        <img class="h-[59px] w-auto" src="/logos/logo_uafracas.png" alt="AfricanS" />
+        <img class="h-[59px] w-auto" src="/logos/logo-africans.png" alt="AfricanS" />
       </NuxtLink>
 
       <!-- Menus alignés à GAUCHE, à la suite du logo : la maquette ne les

@@ -21,7 +21,7 @@
            superposer. Le logo est dimensionné pour ne jamais l'atteindre. -->
       <div class="flex min-w-0 flex-1 items-center overflow-hidden">
         <NuxtLink to="/" class="shrink-0">
-          <img src="/logos/logo_uafracas.png" alt="AfricanS" class="h-10 w-auto md:h-[59px]" />
+          <img src="/logos/logo-africans.png" alt="AfricanS" class="h-10 w-auto md:h-[59px]" />
         </NuxtLink>
       </div>
 

@@ -22,7 +22,7 @@
           <!-- Le logo ramène à l'accueil : c'est la seule sortie de ces pages,
                qui n'ont ni navigation ni pied. -->
           <NuxtLink to="/" class="transition hover:opacity-80">
-            <img src="/logos/logo_uafracas.png" alt="AfricanS" class="h-14 w-auto" />
+            <img src="/logos/logo-africans.png" alt="AfricanS" class="h-14 w-auto" />
           </NuxtLink>
           <h1 class="text-[20px]/[1.4] font-bold text-af-encre">{{ titre }}</h1>
           <p v-if="sousTitre" class="text-[14px]/[1.4] text-af-atone">{{ sousTitre }}</p>

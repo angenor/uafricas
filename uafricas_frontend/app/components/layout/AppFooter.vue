@@ -6,7 +6,7 @@
         <!-- Logo -->
         <div class="flex flex-col items-center md:items-start">
           <NuxtLink to="/">
-            <img class="h-24 sm:h-28 lg:h-32" src="/logos/logo_uafracas.png" :alt="t('coquille.pied.logo_alt')" />
+            <img class="h-24 sm:h-28 lg:h-32" src="/logos/logo-africans-signature.svg" :alt="t('coquille.pied.logo_alt')" />
           </NuxtLink>
           <p class="mt-3 text-sm text-af-atone text-center md:text-start max-w-xs">
             {{ t('coquille.pied.slogan') }}
