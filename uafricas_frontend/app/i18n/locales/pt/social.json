@@ -106,7 +106,9 @@
     "aucune_conversation_aide": "Faça amigos para começar a conversar.",
     "conversation_verrouillee": "Conversa bloqueada",
     "aucun_message_demarrer": "Nenhuma mensagem, inicie a conversa",
-    "aucune_conversation_pour": "Nenhuma conversa corresponde a « {terme} »."
+    "aucune_conversation_pour": "Nenhuma conversa corresponde a « {terme} ».",
+    "reponse_statut": "Resposta à tua Africanité",
+    "reponse_statut_defi": "Resposta ao teu desafio «{defi}»"
   },
   "salle": {
     "preparation": "A preparar a sala…",

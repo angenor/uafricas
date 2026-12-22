@@ -106,7 +106,9 @@
     "aucune_conversation_aide": "Zenzele abangane ukuze uqale ukuxoxa.",
     "conversation_verrouillee": "Ingxoxo ikhiyiwe",
     "aucun_message_demarrer": "Awukho umlayezo, qala ingxoxo",
-    "aucune_conversation_pour": "Ayikho ingxoxo ehambisana no-« {terme} »."
+    "aucune_conversation_pour": "Ayikho ingxoxo ehambisana no-« {terme} ».",
+    "reponse_statut": "Impendulo ku-Africanité yakho",
+    "reponse_statut_defi": "Impendulo enseleleni yakho ye-«{defi}»"
   },
   "salle": {
     "preparation": "Kulungiswa igumbi…",

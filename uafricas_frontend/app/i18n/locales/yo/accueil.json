@@ -481,5 +481,146 @@
       "prive": "Rírú àṣírí ẹni",
       "autre": "Òmíràn"
     }
+  },
+  "africanite": {
+    "titre": "Africanité mi",
+    "sous_titre": "Àwọn ọ̀rẹ́ rẹ ń rí i fún wákàtí 24",
+    "question": "Kí lo fẹ́ pín?",
+    "rangee": "Africanité: ipò àwọn ọ̀rẹ́ rẹ",
+    "voir_les_miens": "Wo ipò mi",
+    "ajouter": "Ṣàfikún Africanité",
+    "nouveau": "nǹkan tuntun",
+    "defi_releve": "ti gba ìpèníjà ọjọ́ òní",
+    "moment": {
+      "surtitre": "Fọ́tò mi, fídíò mi",
+      "titre": "Pín àkókò kan",
+      "texte": "Ibì kan, ojú kan, ìṣẹ́jú kan láti ibí tàbí láti ibòmíràn.",
+      "photo": "Fọ́tò",
+      "video": "Fídíò · 30 s",
+      "bouton": "Fọ́tò tàbí fídíò"
+    },
+    "defi": {
+      "du_jour": "Ìpèníjà ọjọ́ òní",
+      "encore": "ó ku wákàtí {n} | ó ku wákàtí {n}",
+      "amis": "ọ̀rẹ́ {n} ti gbà á | ọ̀rẹ́ {n} ti gbà á",
+      "relever": "Gba ìpèníjà náà",
+      "relever_encore": "Tún gbà á"
+    },
+    "defis_quoi": "Kí ni ìpèníjà mẹ́rin náà?",
+    "autre_defi": "Tàbí ìpèníjà mìíràn",
+    "plutot_duel": "Kàkà bẹ́ẹ̀, bẹ̀rẹ̀ ìfigagbága «{defi}» pẹ̀lú ọ̀rẹ́ kan",
+    "defis": {
+      "mode": {
+        "titre": "Aṣọ Áfíríkà",
+        "sens": "A ń wọ aṣọ ẹlẹ́wà láti Áfíríkà tàbí ti àwọn ọmọ Áfíríkà ní òkèèrè.",
+        "aide": "Aṣọ, agbádá, ohun ọ̀ṣọ́, fìlà: fi ohun tí o wọ̀ hàn."
+      },
+      "nappy": {
+        "titre": "Nappy style",
+        "sens": "Irun àdánidá ti Áfíríkà, tí a fi ìgbéraga ṣe.",
+        "aide": "Afro, irun dídì, irun kíkó, locks, gèlè: fi irun àdánidá rẹ hàn."
+      },
+      "village": {
+        "titre": "Ní abúlé",
+        "sens": "A ń ṣèbẹ̀wò sí abúlé wa, ibi tí àwọn èèyàn wa ti wá.",
+        "aide": "Àgbàlá, oko, gbàgede, kànga: fi ara rẹ hàn níbẹ̀."
+      },
+      "ancetre": {
+        "titre": "Gbòǹgbò",
+        "sens": "A ń kọ́ láti ọ̀dọ̀ àwọn àgbà wa: a pàdé wọn, wọ́n sì ń sọ ìtàn wọn fún wa.",
+        "aide": "Ìwọ pẹ̀lú ìyá àgbà, bàbá àgbà, àgbàlagbà kan. Sọ ohun tí ó kọ́ ọ fún wa."
+      }
+    },
+    "defi_choisi": "Ìpèníjà «{defi}»",
+    "duel_photo": "Fọ́tò rẹ fún ìfigagbága «{defi}»",
+    "secondes": "{n} s",
+    "changer": "Yí padà",
+    "video_longue": "Fídíò rẹ gùn tó {duree}: àwọn ọ̀rẹ́ rẹ yóò rí ìṣẹ́jú-àáyá 30 àkọ́kọ́.",
+    "legende": "Àkọlé",
+    "legende_placeholder": "Ọjà Kumasi ní òwúrọ̀ yìí",
+    "vus_24h": "Àwọn ọ̀rẹ́ rẹ ń rí i fún wákàtí 24.",
+    "erreurs": {
+      "trop_lourde": "Fídíò yìí ti tóbi jù: 100 MB ní púpọ̀ jùlọ.",
+      "illisible": "Fídíò yìí kò ṣeé wò lórí aṣàwákiri yìí. Gbìyànjú fáìlì MP4.",
+      "envoi": "Fífiránṣẹ́ kò yọrí sí rere. Tún gbìyànjú."
+    },
+    "toasts": {
+      "defi": "O ti gba ìpèníjà «{defi}». Àwọn ọ̀rẹ́ rẹ yóò rí i fún wákàtí 24.",
+      "en_ligne": "Africanité rẹ wà lórí ayélujára fún wákàtí 24.",
+      "preparation": "À ń pèsè fídíò rẹ: àwọn ọ̀rẹ́ rẹ yóò rí i láìpẹ́.",
+      "retire": "A ti yọ ipò náà kúrò."
+    },
+    "preparation": "À ń pèsè fídíò rẹ. Àwọn ọ̀rẹ́ rẹ yóò rí i ní kété tí ó bá ti ṣetán.",
+    "en_pause": "Ó dúró",
+    "son_activer": "Tan ohùn",
+    "son_couper": "Pa ohùn",
+    "vu_par": "Ọ̀rẹ́ {n} ti rí i | Ọ̀rẹ́ {n} ti rí i",
+    "retirer": "Yọ ipò yìí kúrò",
+    "retirer_oui": "Bẹ́ẹ̀ni, yọ ọ́",
+    "repondre_a": "Dá {nom} lóhùn…",
+    "envoyer": "Fi ránṣẹ́",
+    "reponse_envoyee": "A ti fi èsì ránṣẹ́ sí {nom} ní ìfiránṣẹ́ àdáni.",
+    "reponse_de": "Èsì {nom}"
+  },
+  "duel": {
+    "titre": "Bẹ̀rẹ̀ ìfigagbága",
+    "sous_titre": "Ẹnì kan sí ẹnì kan, àwọn ọ̀rẹ́ rẹ ń dìbò",
+    "quel_defi": "Lórí ìpèníjà wo?",
+    "avec_qui": "Pẹ̀lú ta ni?",
+    "tous": "Gbogbo wọn",
+    "aucun_ami": "Kọ́kọ́ ṣàfikún àwọn ọ̀rẹ́ láti bẹ̀rẹ̀ ìfigagbága.",
+    "quel_jour": "Ọjọ́ wo lo dábàá?",
+    "des_accepte": "Ní kété tí ó bá gbà",
+    "des_accepte_aide": "Wákàtí 24 láti fi fọ́tò yín sí i",
+    "jour_precis": "Ọjọ́ kan pàtó",
+    "jour_precis_aide": "Títí di ọjọ́ 30 ṣáájú",
+    "date": "Ọjọ́",
+    "heure": "Àkókò",
+    "note_tous": "Ọ̀rẹ́ àkọ́kọ́ tí ó bá gba ọjọ́ yìí ni yóò bá ọ ṣeré.",
+    "note_ami": "Ọ̀rẹ́ rẹ yóò gba ọjọ́ yìí tàbí dábàá òmíràn: ìfigagbága náà yóò bẹ̀rẹ̀ nígbà tí ẹ bá fohùn ṣọ̀kan.",
+    "mot": "Ọ̀rọ̀ kan (àṣàyàn)",
+    "mot_placeholder": "Fi ohun tí o ní hàn mí!",
+    "choisir_ami": "Yan ọ̀rẹ́ kan.",
+    "resume_ami": "Ìfigagbága pẹ̀lú {nom} lórí «{defi}», {quand}.",
+    "resume_tous": "Ìfigagbága «{defi}» ṣí sílẹ̀ fún àwọn ọ̀rẹ́ rẹ, {quand}.",
+    "regle": "Ẹnì kọ̀ọ̀kan fi fọ́tò rẹ̀ sí i, àwọn ọ̀rẹ́ rẹ ń dìbò fún wákàtí 24.",
+    "lancer": "Bẹ̀rẹ̀ ìfigagbága náà",
+    "lancer_avec_ami": "Bẹ̀rẹ̀ ìfigagbága pẹ̀lú ọ̀rẹ́ kan",
+    "envoye_ami": "A ti fi ìfigagbága ránṣẹ́ sí {nom}.",
+    "envoye_tous": "A ti fi ìfigagbága ránṣẹ́ sí àwọn ọ̀rẹ́ rẹ.",
+    "erreur": "A kò lè fi ìfigagbága náà pamọ́.",
+    "vos_duels": "Àwọn ìfigagbága rẹ",
+    "tout_voir": "Wo gbogbo rẹ̀ ({n})",
+    "moins": "Díẹ̀",
+    "avec": "Ìfigagbága pẹ̀lú {nom}",
+    "ouvert_amis": "Ìfigagbága tí ó ṣí sílẹ̀ fún àwọn ọ̀rẹ́ rẹ",
+    "accepte": "Mo gbà",
+    "d_accord": "Ó dáa",
+    "autre_jour": "Ọjọ́ mìíràn",
+    "decliner": "Kọ̀ ọ́",
+    "proposer": "Dábàá",
+    "annuler": "Fagilé ìfigagbága náà",
+    "poster": "Fi fọ́tò mi sí i",
+    "photo_attendue": "À ń retí fọ́tò",
+    "a_voter": "Ìfigagbága àwọn ọ̀rẹ́ rẹ: {a} lòdì sí {b}, «{defi}»",
+    "votez": "Dìbò fún èsì tí ó dára jù.",
+    "voix_comptee": "A ti ka ìbò rẹ.",
+    "etats": {
+      "attente": "À ń retí èsì rẹ̀",
+      "recu": "Ó pè ọ́ sí ìfigagbága",
+      "contre_ami": "Ó dábàá ọjọ́ mìíràn",
+      "contre_moi": "O dábàá ọjọ́ mìíràn",
+      "fixe": "A ti fi ọjọ́ ìfigagbága lélẹ̀",
+      "en_cours": "Ó ń lọ lọ́wọ́: àwọn ọ̀rẹ́ rẹ ń dìbò",
+      "a_toi": "Ó ti bẹ̀rẹ̀: fi fọ́tò rẹ sí i",
+      "gagne": "{nom} borí, ìbò {a} sí {b}",
+      "egalite": "Ọ̀gbọ̀ọ̀gba, ìbò {n} ní ẹ̀gbẹ́ kọ̀ọ̀kan"
+    },
+    "toasts": {
+      "accepter": "A ti gba ìfigagbága.",
+      "refuser": "A ti kọ ìfigagbága.",
+      "annuler": "A ti fagilé ìfigagbága.",
+      "autre_jour": "A ti dábàá ọjọ́ tuntun."
+    }
   }
 }

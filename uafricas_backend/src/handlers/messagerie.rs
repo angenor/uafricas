@@ -38,7 +38,7 @@ fn utilisateur_courant(req: &HttpRequest) -> Result<Uuid, ApiErreur> {
         .ok_or_else(|| ApiErreur::NonAutorise("Authentification requise".to_string()))
 }
 
-async fn blocage_existe(pool: &PgPool, a: Uuid, b: Uuid) -> Result<bool, ApiErreur> {
+pub(crate) async fn blocage_existe(pool: &PgPool, a: Uuid, b: Uuid) -> Result<bool, ApiErreur> {
     let existe: bool = sqlx::query_scalar(
         "SELECT EXISTS(
             SELECT 1 FROM social.blocage
@@ -79,7 +79,7 @@ async fn trouver_conversation(pool: &PgPool, a: Uuid, b: Uuid) -> Result<Option<
     Ok(id)
 }
 
-async fn obtenir_ou_creer_conversation(pool: &PgPool, a: Uuid, b: Uuid) -> Result<Uuid, ApiErreur> {
+pub(crate) async fn obtenir_ou_creer_conversation(pool: &PgPool, a: Uuid, b: Uuid) -> Result<Uuid, ApiErreur> {
     let (min, max) = paire_canonique(a, b);
     let id: Uuid = sqlx::query_scalar(
         "INSERT INTO social.conversation (utilisateur_a_id, utilisateur_b_id)
@@ -241,10 +241,12 @@ pub async fn lister_messages(
 
     // Page la plus récente (ou plus ancienne que `avant`), triée du plus récent au plus ancien.
     let rows = sqlx::query_as::<_, MessageRow>(
-        "SELECT id, expediteur_id, contenu, created_at, lu_at, deleted_at
-         FROM social.message
-         WHERE conversation_id = $1 AND ($2::timestamptz IS NULL OR created_at < $2)
-         ORDER BY created_at DESC
+        "SELECT m.id, m.expediteur_id, m.contenu, m.created_at, m.lu_at, m.deleted_at,
+                m.africanite_id, af.defi AS africanite_defi
+         FROM social.message m
+         LEFT JOIN social.africanite af ON af.id = m.africanite_id
+         WHERE m.conversation_id = $1 AND ($2::timestamptz IS NULL OR m.created_at < $2)
+         ORDER BY m.created_at DESC
          LIMIT $3",
     )
     .bind(conv_id)
@@ -330,6 +332,7 @@ pub async fn envoyer_message(
         supprime: false,
         created_at,
         lu_at: None,
+        africanite: None,
     };
 
     // Push temps réel au destinataire et aux autres connexions de l'expéditeur.

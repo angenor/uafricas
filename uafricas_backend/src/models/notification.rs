@@ -69,6 +69,16 @@ pub mod fil {
     pub const VIDEO_ILLISIBLE: &str = "fil.video_illisible";
 }
 
+/// Africanité : statuts de 24 h et duels de défi (fil v2, étape 4).
+pub mod africanite {
+    pub const REACTION: &str = "africanite.reaction";
+    pub const VIDEO_ILLISIBLE: &str = "africanite.video_illisible";
+    pub const DUEL_RECU: &str = "africanite.duel_recu";
+    pub const DUEL_ACCEPTE: &str = "africanite.duel_accepte";
+    pub const DUEL_AUTRE_JOUR: &str = "africanite.duel_autre_jour";
+    pub const DUEL_REFUSE: &str = "africanite.duel_refuse";
+}
+
 pub mod identite {
     pub const VALIDEE: &str = "identite.validee";
     pub const REFUSEE: &str = "identite.refusee";

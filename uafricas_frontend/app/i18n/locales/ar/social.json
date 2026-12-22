@@ -106,7 +106,9 @@
     "aucune_conversation_aide": "كوّن صداقات لبدء الدردشة.",
     "conversation_verrouillee": "محادثة مقفلة",
     "aucun_message_demarrer": "لا توجد رسائل، ابدأ المحادثة",
-    "aucune_conversation_pour": "لا توجد محادثة تطابق « {terme} »."
+    "aucune_conversation_pour": "لا توجد محادثة تطابق « {terme} ».",
+    "reponse_statut": "رد على Africanité الخاصة بك",
+    "reponse_statut_defi": "رد على تحديك «{defi}»"
   },
   "salle": {
     "preparation": "جارٍ تجهيز الغرفة…",

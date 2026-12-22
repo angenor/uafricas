@@ -481,5 +481,146 @@
       "prive": "Kobebisa bomoi ya moto ya kobombama",
       "autre": "Mosusu"
     }
+  },
+  "africanite": {
+    "titre": "Africanité na ngai",
+    "sous_titre": "Baninga na yo bamonaka yango ngonga 24",
+    "question": "Olingi kokabola nini?",
+    "rangee": "Africanité: ba statut ya baninga na yo",
+    "voir_les_miens": "Tala ba statut na ngai",
+    "ajouter": "Bakisa Africanité",
+    "nouveau": "likambo ya sika",
+    "defi_releve": "andimi mokakatano ya lelo",
+    "moment": {
+      "surtitre": "Foto na ngai, video na ngai",
+      "titre": "Kabola ntango moko",
+      "texte": "Esika moko, elongi moko, ntango moko ya awa to ya esika mosusu.",
+      "photo": "Foto",
+      "video": "Video · 30 s",
+      "bouton": "Foto to video"
+    },
+    "defi": {
+      "du_jour": "Mokakatano ya lelo",
+      "encore": "etikali ngonga {n} | etikali ngonga {n}",
+      "amis": "moninga {n} andimi yango | baninga {n} bandimi yango",
+      "relever": "Ndima mokakatano",
+      "relever_encore": "Ndima lisusu"
+    },
+    "defis_quoi": "Mikakatano 4 ezali nini?",
+    "autre_defi": "To mokakatano mosusu",
+    "plutot_duel": "To banda duel «{defi}» na moninga",
+    "defis": {
+      "mode": {
+        "titre": "Mode afro",
+        "sens": "Tolataka elamba kitoko ya Afrika to ya bato ya libota ya Afrika.",
+        "aide": "Liputa, boubou, eloko ya kitoko, enkoti: lakisa oyo olati."
+      },
+      "nappy": {
+        "titre": "Nappy style",
+        "sens": "Ndenge ya kobongisa suki ya bozalisi ya Afrika, na lolendo.",
+        "aide": "Afro, kokanga suki, ba tresses, locks, kitambala: lakisa suki na yo ya bozalisi."
+      },
+      "village": {
+        "titre": "Na mboka",
+        "sens": "Tokendaka kotala ba mboka na biso, esika bato na biso bauti.",
+        "aide": "Lopango, elanga, esika ya likita, libulu ya mai: lakisa yo moko kuna."
+      },
+      "ancetre": {
+        "titre": "Misisa",
+        "sens": "Toyekolaka epai ya bankulutu na biso: tokutanaka na bango, bakabolaka na biso lisolo na bango.",
+        "aide": "Yo na nkoko mwasi, nkoko mobali, to mokolo moko. Yebisa biso oyo ateyaki yo."
+      }
+    },
+    "defi_choisi": "Mokakatano «{defi}»",
+    "duel_photo": "Foto na yo mpo na duel «{defi}»",
+    "secondes": "{n} s",
+    "changer": "Bongola",
+    "video_longue": "Video na yo ezali na molai ya {duree}: baninga na yo bakomona basekonde 30 ya liboso.",
+    "legende": "Ndimbola",
+    "legende_placeholder": "Zando ya Kumasi na ntongo ya lelo",
+    "vus_24h": "Baninga na yo bamonaka yango ngonga 24.",
+    "erreurs": {
+      "trop_lourde": "Video oyo ezali monene mingi: esengeli koleka 100 Mo te.",
+      "illisible": "Video oyo ekoki kotambola na navigateur oyo te. Meka fisyé MP4.",
+      "envoi": "Kotinda elongi te. Meka lisusu."
+    },
+    "toasts": {
+      "defi": "Mokakatano «{defi}» endimami. Baninga na yo bakomona yango ngonga 24.",
+      "en_ligne": "Africanité na yo ezali na internet ngonga 24.",
+      "preparation": "Video na yo ezali kobongisama: baninga na yo bakomona yango mosika te.",
+      "retire": "Statut elongolami."
+    },
+    "preparation": "Video na yo ezali kobongisama. Baninga na yo bakomona yango soki esili kobongama.",
+    "en_pause": "Etelemi",
+    "son_activer": "Fungola mongongo",
+    "son_couper": "Kanga mongongo",
+    "vu_par": "Moninga {n} amoni yango | Baninga {n} bamoni yango",
+    "retirer": "Longola statut oyo",
+    "retirer_oui": "Iyo, longola",
+    "repondre_a": "Zongisela {nom} eyano…",
+    "envoyer": "Tinda",
+    "reponse_envoyee": "Eyano etindami epai ya {nom} na nsango ya sekele.",
+    "reponse_de": "Eyano ya {nom}"
+  },
+  "duel": {
+    "titre": "Banda duel",
+    "sous_titre": "Moko na moko, baninga na yo baponaka",
+    "quel_defi": "Na mokakatano nini?",
+    "avec_qui": "Elongo na nani?",
+    "tous": "Bato nyonso",
+    "aucun_ami": "Bakisa naino baninga mpo na kobanda duel.",
+    "quel_jour": "Mokolo nini olingi kopesa?",
+    "des_accepte": "Kaka soki andimi",
+    "des_accepte_aide": "Ngonga 24 mpo na kotia bafoto na bino",
+    "jour_precis": "Mokolo moko ya sikisiki",
+    "jour_precis_aide": "Kino mikolo 30 liboso",
+    "date": "Mokolo",
+    "heure": "Ngonga",
+    "note_tous": "Moninga ya liboso oyo akondima mokolo oyo akosakana na yo.",
+    "note_ami": "Moninga na yo andimi mokolo oyo to apesi mosusu: duel ebandi soki boyokani.",
+    "mot": "Liloba moko (soki olingi)",
+    "mot_placeholder": "Lakisa ngai oyo ozali na yango!",
+    "choisir_ami": "Pona moninga.",
+    "resume_ami": "Duel na {nom} na «{defi}», {quand}.",
+    "resume_tous": "Duel «{defi}» efungwami mpo na baninga na yo, {quand}.",
+    "regle": "Moto na moto atii foto na ye, baninga na yo baponaka ngonga 24.",
+    "lancer": "Banda duel yango",
+    "lancer_avec_ami": "Banda duel na moninga",
+    "envoye_ami": "Duel etindami epai ya {nom}.",
+    "envoye_tous": "Duel etindami epai ya baninga na yo.",
+    "erreur": "Duel ekoki kobombama te.",
+    "vos_duels": "Ba duel na yo",
+    "tout_voir": "Tala nyonso ({n})",
+    "moins": "Moke",
+    "avec": "Duel na {nom}",
+    "ouvert_amis": "Duel efungwami mpo na baninga na yo",
+    "accepte": "Nandimi",
+    "d_accord": "Malamu",
+    "autre_jour": "Mokolo mosusu",
+    "decliner": "Boya",
+    "proposer": "Pesa likanisi",
+    "annuler": "Longola duel",
+    "poster": "Tia foto na ngai",
+    "photo_attendue": "Foto ezelami",
+    "a_voter": "Duel ya baninga na yo: {a} na {b}, «{defi}»",
+    "votez": "Pona eyano ya kitoko koleka.",
+    "voix_comptee": "Mongongo na yo etangami.",
+    "etats": {
+      "attente": "Tozali kozela eyano na ye",
+      "recu": "Abengi yo na duel",
+      "contre_ami": "Apesi mokolo mosusu",
+      "contre_moi": "Opesaki mokolo mosusu",
+      "fixe": "Duel ebongisami",
+      "en_cours": "Ezali kosalema: baninga na yo bazali kopona",
+      "a_toi": "Ebandi: tia foto na yo",
+      "gagne": "{nom} alongi, mingongo {a} na {b}",
+      "egalite": "Bokokani, mingongo {n} na moko na moko"
+    },
+    "toasts": {
+      "accepter": "Duel endimami.",
+      "refuser": "Duel eboyami.",
+      "annuler": "Duel elongolami.",
+      "autre_jour": "Mokolo ya sika epesami."
+    }
   }
 }

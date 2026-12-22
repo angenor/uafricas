@@ -106,7 +106,9 @@
     "aucune_conversation_aide": "Mitadiava namana mba hanombohana resaka.",
     "conversation_verrouillee": "Resaka voagadra",
     "aucun_message_demarrer": "Tsy misy hafatra, atombohy ny resaka",
-    "aucune_conversation_pour": "Tsy misy resaka mifanaraka amin'ny «{terme}»."
+    "aucune_conversation_pour": "Tsy misy resaka mifanaraka amin'ny «{terme}».",
+    "reponse_statut": "Valiny amin’ny Africanité-nao",
+    "reponse_statut_defi": "Valiny amin’ny fanambanao «{defi}»"
   },
   "salle": {
     "preparation": "Eo am-panomanana ny efitrano…",

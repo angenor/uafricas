@@ -1137,9 +1137,18 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     // seul handler obligerait à deviner le type de corps.
                     .route("/texte", web::post().to(africanite::creer_africanite_texte))
                     .route("/media", web::post().to(africanite::creer_africanite_media))
+                    // Fil v2, étape 4 (migration 84) : défi, duels, fichiers signés.
+                    .route("/defi", web::get().to(africanite::defi))
+                    .route("/medias/{id}/{nom}", web::get().to(africanite::media))
+                    .route("/duels", web::get().to(africanite::lister_duels))
+                    .route("/duels", web::post().to(africanite::lancer_duel))
+                    .route("/duels/{id}", web::put().to(africanite::decider_duel))
+                    .route("/duels/{id}/vote", web::post().to(africanite::voter_duel))
                     // Après les chemins littéraux : « /texte » serait sinon
                     // capté par « /{id}/vue » et parserait « texte » en UUID.
-                    .route("/{id}/vue", web::post().to(africanite::marquer_vue)),
+                    .route("/{id}/vue", web::post().to(africanite::marquer_vue))
+                    .route("/{id}/reponse", web::post().to(africanite::repondre))
+                    .route("/{id}", web::delete().to(africanite::retirer)),
             )
             // Routes annuaire des membres (profils publics)
             .service(

@@ -481,5 +481,146 @@
       "prive": "Imebi nzuzo onye",
       "autre": "Ihe ọzọ"
     }
+  },
+  "africanite": {
+    "titre": "Africanité m",
+    "sous_titre": "Ndị enyi gị na-ahụ ya ruo awa 24",
+    "question": "Gịnị ka ị chọrọ ịkekọrịta?",
+    "rangee": "Africanité: ọnọdụ ndị enyi gị",
+    "voir_les_miens": "Hụ ọnọdụ m",
+    "ajouter": "Tinye Africanité",
+    "nouveau": "ihe ọhụrụ",
+    "defi_releve": "nabatara ịma aka nke taa",
+    "moment": {
+      "surtitre": "Foto m, vidiyo m",
+      "titre": "Kekọrịta oge",
+      "texte": "Ebe, ihu, oge sitere ebe a ma ọ bụ ebe ọzọ.",
+      "photo": "Foto",
+      "video": "Vidiyo · 30 s",
+      "bouton": "Foto ma ọ bụ vidiyo"
+    },
+    "defi": {
+      "du_jour": "Ịma aka nke taa",
+      "encore": "fọdụrụ awa {n} | fọdụrụ awa {n}",
+      "amis": "enyi {n} nabatara ya | ndị enyi {n} nabatara ya",
+      "relever": "Nabata ịma aka",
+      "relever_encore": "Nabata ọzọ"
+    },
+    "defis_quoi": "Gịnị bụ ịma aka 4 ndị a?",
+    "autre_defi": "Ma ọ bụ ịma aka ọzọ",
+    "plutot_duel": "Kama, malite duel «{defi}» na enyi",
+    "defis": {
+      "mode": {
+        "titre": "Ejiji afro",
+        "sens": "Anyị na-eyi uwe mara mma sitere n’Afrịka ma ọ bụ nke ụmụ Afrịka nọ ná mba ọzọ.",
+        "aide": "Akwa, boubou, ihe ịchọ mma, okpu: gosi ihe ị yi."
+      },
+      "nappy": {
+        "titre": "Nappy style",
+        "sens": "Isi ntutu Afrịka nke okike, a na-eji mpako eme.",
+        "aide": "Afro, ịkpa isi, ntutu a kpara akpa, locks, ịchafụ: gosi ntutu gị nke okike."
+      },
+      "village": {
+        "titre": "N’obodo",
+        "sens": "Anyị na-eleta obodo anyị, ebe ndị nke anyị si.",
+        "aide": "Ogige, ubi, ama, olulu mmiri: gosi onwe gị n’ebe ahụ."
+      },
+      "ancetre": {
+        "titre": "Mgbọrọgwụ",
+        "sens": "Anyị na-amụta n’aka ndị okenye anyị: anyị na-ezute ha, ha na-akọrọ anyị akụkọ ha.",
+        "aide": "Gị na nne nne, nna nna, ma ọ bụ okenye. Gwa anyị ihe o kuziri gị."
+      }
+    },
+    "defi_choisi": "Ịma aka «{defi}»",
+    "duel_photo": "Foto gị maka duel «{defi}»",
+    "secondes": "{n} s",
+    "changer": "Gbanwee",
+    "video_longue": "Vidiyo gị dị ogologo {duree}: ndị enyi gị ga-ahụ sekọnd 30 mbụ.",
+    "legende": "Nkọwa",
+    "legende_placeholder": "Ahịa Kumasi n’ụtụtụ a",
+    "vus_24h": "Ndị enyi gị na-ahụ ya ruo awa 24.",
+    "erreurs": {
+      "trop_lourde": "Vidiyo a dị oke ibu: 100 MB kacha.",
+      "illisible": "Vidiyo a anaghị egwu na ihe nchọgharị a. Nwalee faịlụ MP4.",
+      "envoi": "Iziga emeghị nke ọma. Nwaa ọzọ."
+    },
+    "toasts": {
+      "defi": "I nabatala ịma aka «{defi}». Ndị enyi gị ga-ahụ ya ruo awa 24.",
+      "en_ligne": "Africanité gị dị n’ịntanetị ruo awa 24.",
+      "preparation": "A na-akwado vidiyo gị: ndị enyi gị ga-ahụ ya n’oge na-adịghị anya.",
+      "retire": "Ewepụla ọnọdụ."
+    },
+    "preparation": "A na-akwado vidiyo gị. Ndị enyi gị ga-ahụ ya ozugbo ọ dị njikere.",
+    "en_pause": "Kwụsịrị nwa oge",
+    "son_activer": "Gbanye ụda",
+    "son_couper": "Gbanyụọ ụda",
+    "vu_par": "Enyi {n} hụrụ ya | Ndị enyi {n} hụrụ ya",
+    "retirer": "Wepụ ọnọdụ a",
+    "retirer_oui": "Ee, wepụ",
+    "repondre_a": "Zaa {nom}…",
+    "envoyer": "Ziga",
+    "reponse_envoyee": "E zigara {nom} azịza na ozi nzuzo.",
+    "reponse_de": "Azịza {nom}"
+  },
+  "duel": {
+    "titre": "Malite duel",
+    "sous_titre": "Otu megide otu, ndị enyi gị na-atụ vootu",
+    "quel_defi": "Na ịma aka ole?",
+    "avec_qui": "Ya na onye?",
+    "tous": "Mmadụ niile",
+    "aucun_ami": "Buru ụzọ tinye ndị enyi iji malite duel.",
+    "quel_jour": "Ụbọchị ole ka ị na-atụ aro?",
+    "des_accepte": "Ozugbo ọ nabatara",
+    "des_accepte_aide": "Awa 24 iji bulite foto unu",
+    "jour_precis": "Ụbọchị a kapịrị ọnụ",
+    "jour_precis_aide": "Ruo ụbọchị 30 tupu oge",
+    "date": "Ụbọchị",
+    "heure": "Oge",
+    "note_tous": "Enyi mbụ nabatara ụbọchị a ga-eso gị egwu.",
+    "note_ami": "Enyi gị na-anabata ụbọchị a ma ọ bụ tụọ aro ọzọ: duel na-amalite mgbe unu kwekọrịtara.",
+    "mot": "Okwu (nhọrọ)",
+    "mot_placeholder": "Gosi m ihe ị nwere!",
+    "choisir_ami": "Họrọ enyi.",
+    "resume_ami": "Duel na {nom} na «{defi}», {quand}.",
+    "resume_tous": "Duel «{defi}» meghere ndị enyi gị, {quand}.",
+    "regle": "Onye ọ bụla na-ebulite foto ya, ndị enyi gị na-atụ vootu ruo awa 24.",
+    "lancer": "Malite duel ahụ",
+    "lancer_avec_ami": "Malite duel na enyi",
+    "envoye_ami": "E zigara {nom} duel.",
+    "envoye_tous": "E zigara ndị enyi gị duel.",
+    "erreur": "Enweghị ike idebe duel ahụ.",
+    "vos_duels": "Duel gị",
+    "tout_voir": "Hụ ha niile ({n})",
+    "moins": "Obere",
+    "avec": "Duel na {nom}",
+    "ouvert_amis": "Duel meghere ndị enyi gị",
+    "accepte": "Anabatara m",
+    "d_accord": "Ọ dị mma",
+    "autre_jour": "Ụbọchị ọzọ",
+    "decliner": "Jụ",
+    "proposer": "Tụọ aro",
+    "annuler": "Kagbuo duel ahụ",
+    "poster": "Bulite foto m",
+    "photo_attendue": "A na-atụ anya foto",
+    "a_voter": "Duel ndị enyi gị: {a} megide {b}, «{defi}»",
+    "votez": "Tụọ vootu maka azịza kacha mma.",
+    "voix_comptee": "A gụọla vootu gị.",
+    "etats": {
+      "attente": "Na-eche azịza ya",
+      "recu": "Ọ na-akpọ gị n’duel",
+      "contre_ami": "Ọ na-atụ aro ụbọchị ọzọ",
+      "contre_moi": "Ị tụrụ aro ụbọchị ọzọ",
+      "fixe": "Edoziela duel",
+      "en_cours": "Na-aga n’ihu: ndị enyi gị na-atụ vootu",
+      "a_toi": "Ọ malitela: bulite foto gị",
+      "gagne": "{nom} meriri, vootu {a} megide {b}",
+      "egalite": "Ha nhata, vootu {n} n’otu n’otu"
+    },
+    "toasts": {
+      "accepter": "Anabatala duel.",
+      "refuser": "Ajụla duel.",
+      "annuler": "Akagbuola duel.",
+      "autre_jour": "Atụla aro ụbọchị ọhụrụ."
+    }
   }
 }

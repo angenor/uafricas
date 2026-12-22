@@ -126,6 +126,9 @@ async fn main() -> std::io::Result<()> {
     // Vidéos d'Africalive dont la conversion a été coupée par un arrêt.
     tokio::spawn(services::videos_africalive::reprendre(pool.clone(), upload_dir.clone()));
     tokio::spawn(services::publication_video::reprendre(pool.clone()));
+    // Africanité (migration 84) : vidéos à reprendre, purge des fichiers échus.
+    tokio::spawn(services::africanite::reprendre(pool.clone()));
+    services::africanite::demarrer_purge(pool.clone(), upload_dir.clone());
 
     log::info!(
         "Serveur en ecoute sur http://{}:{}",

@@ -1,3 +1,4 @@
+pub mod africanite;
 pub mod afrolang_rate_limit;
 pub mod appels;
 pub mod audit;

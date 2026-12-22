@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { CodiMoiPostAPI, CommentaireAPI } from '~/composables/useCodiMoi'
 import type { AvisPublicResume } from '~/composables/useRetrouvAmis'
-import type { AuteurAfricanitesAPI } from '~/composables/useAfricanite'
+import type { AuteurAfricanitesAPI, DuelAPI } from '~/composables/useAfricanite'
+import type { DefiAfricanite } from '~/utils/defisAfricanite'
 import type { BrouillonCodimoi } from '~/components/codi-moi/PublierModale.vue'
 import type { CarteFil, ChoixFil } from '~/composables/useFil'
 import type { Publication } from '~/composables/usePublications'
@@ -145,6 +146,11 @@ watch(choix, () => charger(), { deep: true })
 const { listerAfricanites, marquerVue } = useAfricanite()
 const africanites = ref<AuteurAfricanitesAPI[]>([])
 const composeurAfricaniteOuvert = ref(false)
+const defiDemande = ref<DefiAfricanite | null>(null)
+const duelPhoto = ref<DuelAPI | null>(null)
+const duelOuvert = ref(false)
+const defiDuel = ref<DefiAfricanite | null>(null)
+const encartDefi = ref<{ recharger: () => void } | null>(null)
 const visionneuseOuverte = ref(false)
 const auteurVise = ref<string | null>(null)
 
@@ -153,9 +159,33 @@ const chargerAfricanites = async () => {
 }
 
 /** Publier exige un compte : `POST /africanites` répondrait 401 après la saisie. */
-const ouvrirAfricanite = () => {
+const ouvrirAfricanite = (defi: DefiAfricanite | null = null, duel: DuelAPI | null = null) => {
   if (!userStore.isAuthenticated) return redirigerVersConnexion()
+  defiDemande.value = defi
+  duelPhoto.value = duel
   composeurAfricaniteOuvert.value = true
+}
+
+/** « Lancer un duel avec un ami », depuis la fenêtre ou l'encart du défi. */
+const ouvrirDuel = (defi: DefiAfricanite | null) => {
+  if (!userStore.isAuthenticated) return redirigerVersConnexion()
+  composeurAfricaniteOuvert.value = false
+  defiDuel.value = defi
+  duelOuvert.value = true
+}
+
+const apresAfricanite = async (message: string) => {
+  notifier(message)
+  await chargerAfricanites()
+  encartDefi.value?.recharger()
+}
+
+/** Le défi du jour (rangée sur téléphone) : la fenêtre s'ouvre sur ses deux tuiles. */
+const ouvrirDefiDuJour = () => ouvrirAfricanite()
+
+const retirerStatut = (id: string) => {
+  for (const g of africanites.value) g.africanites = g.africanites.filter(a => a.id !== id)
+  africanites.value = africanites.value.filter(g => g.africanites.length)
 }
 
 const ouvrirVisionneuse = (auteurId: string) => {
@@ -374,7 +404,7 @@ onMounted(async () => {
 
     <div class="flex flex-col gap-6">
       <!-- Toujours rendue, même pour un visiteur : le cercle « + » est une entrée en soi. -->
-      <AfricansRangeeAfricanites :groupes="africanites" @publier="ouvrirAfricanite" @ouvrir="ouvrirVisionneuse" />
+      <AfricansRangeeAfricanites :groupes="africanites" @publier="ouvrirAfricanite()" @defi="ouvrirDefiDuJour" @ouvrir="ouvrirVisionneuse" />
 
       <FilPublier @ecrire="ouvrirPublication" @proverbe="ouvrirComposeur()" />
 
@@ -478,6 +508,14 @@ onMounted(async () => {
     </div>
 
     <template #rail>
+      <FilEncartDefi
+        v-if="userStore.isAuthenticated"
+        ref="encartDefi"
+        @relever="(d: DefiAfricanite) => ouvrirAfricanite(d)"
+        @photo="(d: DuelAPI) => ouvrirAfricanite(null, d)"
+        @duel="ouvrirDuel"
+        @message="notifier"
+      />
       <FilFiltrerLeFil
         :model-value="choix.application"
         :par-application="parApplication"
@@ -485,7 +523,14 @@ onMounted(async () => {
       />
     </template>
 
-    <AfricansComposeurAfricanite v-model="composeurAfricaniteOuvert" @publiee="chargerAfricanites" />
+    <AfricansComposeurAfricanite
+      v-model="composeurAfricaniteOuvert"
+      :defi-demande="defiDemande"
+      :duel="duelPhoto"
+      @publiee="apresAfricanite"
+      @duel="ouvrirDuel"
+    />
+    <FilFenetreDuel v-model="duelOuvert" :defi="defiDuel" @lance="(m: string) => { notifier(m); encartDefi?.recharger() }" />
     <FilFenetrePublier v-model="publicationOuverte" :fichiers="fichiersDepart" @publiee="apresPublication" />
 
     <AfricansVisionneuseAfricanite
@@ -493,6 +538,8 @@ onMounted(async () => {
       :groupes="africanites"
       :auteur-initial="auteurVise"
       @vue="surVue"
+      @retire="retirerStatut"
+      @message="notifier"
     />
 
     <CodiMoiPublierModale

@@ -106,7 +106,9 @@
     "aucune_conversation_aide": "Heɓee sehilaaɓe ngam fuɗɗaade kaawral.",
     "conversation_verrouillee": "Kaawral uddaama",
     "aucun_message_demarrer": "Alaa mesaaj, fuɗɗee kaawral",
-    "aucune_conversation_pour": "Alaa kaawral haanungal e « {terme} »."
+    "aucune_conversation_pour": "Alaa kaawral haanungal e « {terme} ».",
+    "reponse_statut": "Jaabawol e Africanité maa",
+    "reponse_statut_defi": "Jaabawol e eetannde maa «{defi}»"
   },
   "salle": {
     "preparation": "Ina moƴƴina suudu ndu…",

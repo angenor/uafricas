@@ -1,25 +1,28 @@
 //! Africanité : publications éphémères du fil d'actualité.
 //!
-//! Spec : `specs/012-africanite-ephemere/spec.md`
+//! Spec : `specs/012-africanite-ephemere/spec.md`, puis fil v2, étape 4
+//! (migration 84 : défis, vidéo de 30 s, réactions, réponse privée, duels).
 //!
 //! Trois règles gouvernent tout ce fichier :
 //!
-//! 1. **L'échéance se constate à la lecture.** Aucune tâche de fond ne fait
-//!    expirer quoi que ce soit ; chaque requête porte `expire_at > NOW()`.
-//! 2. **Le public est le cercle d'ami(e)s**, recalculé à chaque lecture depuis
-//!    `social.amitie` : une rupture coupe l'accès sans traitement différé.
+//! 1. **L'échéance se constate à la lecture** (`expire_at > NOW()`). Seuls les
+//!    fichiers sont effacés par une tournée (`services::africanite::purger`).
+//! 2. **Le public est le cercle d'ami(e)s, sans blocage**, recalculé à chaque
+//!    lecture (`services::africanite::VISIBLE`).
 //! 3. **Une vue est unique par lecteur**, garantie par la clé primaire
-//!    composite de `social.africanite_vue`, pas par un contrôle applicatif.
+//!    composite de `social.africanite_vue`.
 
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
 use uuid::Uuid;
 
+use crate::services::reaction::Resume;
+
 /// Colonnes de `social.africanite`, dans l'ordre du `FromRow`.
 pub const AFRICANITE_COLONNES: &str =
     "a.id, a.auteur_id, a.forme, a.media_url, a.texte, a.couleur_fond, \
-     a.legende, a.expire_at, a.created_at";
+     a.legende, a.expire_at, a.created_at, a.defi, a.fichier, a.vignette, a.duree_s, a.traitement, a.duel_id";
 
 /// Ligne brute de `social.africanite`, enrichie de l'auteur et de l'état de vue.
 #[derive(Debug, FromRow)]
@@ -33,6 +36,12 @@ pub struct AfricaniteRow {
     pub legende: Option<String>,
     pub expire_at: DateTime<Utc>,
     pub created_at: DateTime<Utc>,
+    pub defi: Option<String>,
+    pub fichier: Option<String>,
+    pub vignette: Option<String>,
+    pub duree_s: Option<i16>,
+    pub traitement: String,
+    pub duel_id: Option<Uuid>,
     // Jointures
     pub auteur_nom: String,
     pub auteur_prenom: String,
@@ -48,10 +57,18 @@ pub struct AfricaniteRow {
 pub struct AfricaniteResponse {
     pub id: Uuid,
     pub forme: String,
+    /// Adresse du fichier : signée pour CE lecteur (coffre) ou ancienne adresse.
     pub media_url: Option<String>,
+    /// Image de la vidéo, pour la rangée.
+    pub vignette_url: Option<String>,
     pub texte: Option<String>,
     pub couleur_fond: Option<String>,
     pub legende: Option<String>,
+    pub defi: Option<String>,
+    pub duree_s: Option<i16>,
+    /// `true` tant que la vidéo est en conversion (visible de l'auteur seul).
+    pub en_preparation: bool,
+    pub duel_id: Option<Uuid>,
     pub expire_at: DateTime<Utc>,
     pub created_at: DateTime<Utc>,
     pub vue: bool,
@@ -59,6 +76,8 @@ pub struct AfricaniteResponse {
     /// une africanité qui n'est pas la sienne (FR-020).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub nombre_vues: Option<i64>,
+    /// Les douze animaux (« J'aime pas » jamais compté pour un autre).
+    pub reactions: Resume,
 }
 
 /// Les africanités d'un auteur, regroupées : c'est l'unité de la rangée.
@@ -72,13 +91,12 @@ pub struct AuteurAfricanitesResponse {
     pub est_moi: bool,
     /// `true` tant qu'il reste une africanité non vue : c'est l'état de l'anneau.
     pub a_du_nouveau: bool,
+    /// A relevé le défi du jour (l'étoile de la rangée).
+    pub defi_du_jour: bool,
     pub africanites: Vec<AfricaniteResponse>,
 }
 
-/// Corps de `POST /api/africanites` pour la forme `texte`.
-///
-/// Les formes `image` et `video` passent par multipart, pas par ce corps :
-/// un fichier ne se transporte pas en JSON.
+/// Corps de `POST /api/africanites/texte` (forme ancienne, gardée).
 #[derive(Debug, Deserialize)]
 pub struct CreerAfricaniteTexteBody {
     pub texte: String,
@@ -87,30 +105,8 @@ pub struct CreerAfricaniteTexteBody {
 }
 
 /// Durée de vie d'une africanité, en heures.
-///
-/// 24 h : la convention du format, et un repère que les membres connaissent
-/// sans qu'on ait à le leur expliquer.
 pub const DUREE_VIE_HEURES: i64 = 24;
 
-/// Longueur maximale du texte, alignée sur le CHECK SQL. Répétée ici pour que
-/// le refus arrive avant l'aller-retour base, jamais à sa place.
+/// Longueur maximale du texte, alignée sur le CHECK SQL.
 pub const TEXTE_MAX: usize = 280;
 pub const LEGENDE_MAX: usize = 200;
-
-/// Convertit une ligne en réponse. `est_auteur` décide si le décompte de vues
-/// est sérialisé : la décision se prend ici, une seule fois, plutôt que dans
-/// chaque handler.
-pub fn construire_africanite_response(row: &AfricaniteRow, est_auteur: bool) -> AfricaniteResponse {
-    AfricaniteResponse {
-        id: row.id,
-        forme: row.forme.clone(),
-        media_url: row.media_url.clone(),
-        texte: row.texte.clone(),
-        couleur_fond: row.couleur_fond.clone(),
-        legende: row.legende.clone(),
-        expire_at: row.expire_at,
-        created_at: row.created_at,
-        vue: row.vue,
-        nombre_vues: if est_auteur { Some(row.nombre_vues) } else { None },
-    }
-}

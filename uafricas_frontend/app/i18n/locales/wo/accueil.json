@@ -481,5 +481,146 @@
       "prive": "Dugg ci sutura nit",
       "autre": "Leneen"
     }
+  },
+  "africanite": {
+    "titre": "Sama Africanité",
+    "sous_titre": "Say xarit dinañu ko gis diirub 24 waxtu",
+    "question": "Lan nga bëgg séddoo?",
+    "rangee": "Africanité: statut yu say xarit",
+    "voir_les_miens": "Xool samay statut",
+    "ajouter": "Yokk benn Africanité",
+    "nouveau": "lu bees",
+    "defi_releve": "jël na defiu tey",
+    "moment": {
+      "surtitre": "Sama nataal, sama widewo",
+      "titre": "Séddoo benn jamono",
+      "texte": "Benn béréb, benn kanam, benn saa fii walla feneen.",
+      "photo": "Nataal",
+      "video": "Widewo · 30 s",
+      "bouton": "Nataal walla widewo"
+    },
+    "defi": {
+      "du_jour": "Defiu tey",
+      "encore": "des na {n} waxtu | des na {n} waxtu",
+      "amis": "{n} xarit jël na ko | {n} xarit jël nañu ko",
+      "relever": "Jël defi bi",
+      "relever_encore": "Jëlaat ko"
+    },
+    "defis_quoi": "4 defi yi, lan lañu?",
+    "autre_defi": "Walla beneen defi",
+    "plutot_duel": "Walla nga tàmbali benn duwel «{defi}» ak benn xarit",
+    "defis": {
+      "mode": {
+        "titre": "Moodu afro",
+        "sens": "Danuy sol yére yu rafet yu Afrig walla yu askan yi soqikoo Afrig.",
+        "aide": "Sér, mbubb, takk-takk, mbaxana: wone li nga sol."
+      },
+      "nappy": {
+        "titre": "Nappy style",
+        "sens": "Létt yu cosaan yu Afrig, nu koy yor ak ngor.",
+        "aide": "Afro, létt, mees, locks, musóor: wone sa kawar bu cosaan."
+      },
+      "village": {
+        "titre": "Ci dëkk bi",
+        "sens": "Danuy seetsi sunuy dëkk, fa sunu bokk soqikoo.",
+        "aide": "Ëtt bi, tool bi, pénc mi, teen bi: wone sa bopp fa."
+      },
+      "ancetre": {
+        "titre": "Cosaan",
+        "sens": "Danuy jàng ci sunuy mag: danuy daje ak ñoom, ñu wax nu seen jaar-jaar.",
+        "aide": "Yow ak benn maam ju jigéen, benn maam ju góor, walla benn mag. Wax nu li mu la jàngal."
+      }
+    },
+    "defi_choisi": "Defi «{defi}»",
+    "duel_photo": "Sa nataal ngir duwel «{defi}»",
+    "secondes": "{n} s",
+    "changer": "Soppi",
+    "video_longue": "Sa widewo yàgg na {duree}: say xarit dinañu gis 30 segond yu jëkk yi.",
+    "legende": "Leeral",
+    "legende_placeholder": "Marse Kumasi suba si",
+    "vus_24h": "Say xarit dinañu ko gis diirub 24 waxtu.",
+    "erreurs": {
+      "trop_lourde": "Widewo bii dafa diis lool: 100 Mo la warul a weesu.",
+      "illisible": "Widewo bii manul dox ci navigateur bii. Jéemal ab fichier MP4.",
+      "envoi": "Yónnee gi antuwul. Jéemaatal."
+    },
+    "toasts": {
+      "defi": "Jël nga defi «{defi}». Say xarit dinañu ko gis diirub 24 waxtu.",
+      "en_ligne": "Sa Africanité mi ngi ci internet diirub 24 waxtu.",
+      "preparation": "Sa widewo mi ngi waajal: say xarit dinañu ko gis léegi.",
+      "retire": "Statut bi far nañu ko."
+    },
+    "preparation": "Sa widewo mi ngi waajal. Say xarit dinañu ko gis bu pare.",
+    "en_pause": "Taxaw na",
+    "son_activer": "Taal baat bi",
+    "son_couper": "Fey baat bi",
+    "vu_par": "{n} xarit gis na ko | {n} xarit gis nañu ko",
+    "retirer": "Far statut bii",
+    "retirer_oui": "Waaw, far ko",
+    "repondre_a": "Tontu {nom}…",
+    "envoyer": "Yónnee",
+    "reponse_envoyee": "Tontu bi yónnee nañu ko {nom} ci bataaxal bu kumpa.",
+    "reponse_de": "Tontub {nom}"
+  },
+  "duel": {
+    "titre": "Tàmbali benn duwel",
+    "sous_titre": "Kenn ak kenn, say xarit ñooy tànn",
+    "quel_defi": "Ci ban defi?",
+    "avec_qui": "Ak kan?",
+    "tous": "Ñépp",
+    "aucun_ami": "Yokkal ay xarit balaa ngay tàmbali duwel.",
+    "quel_jour": "Ban bés nga koy digle?",
+    "des_accepte": "Bu nangoo rekk",
+    "des_accepte_aide": "24 waxtu ngir yeb seeni nataal",
+    "jour_precis": "Benn bés bu leer",
+    "jour_precis_aide": "Ba 30 fan balaa",
+    "date": "Bés",
+    "heure": "Waxtu",
+    "note_tous": "Xarit bu jëkk bu nangu bés bii moo lay fo.",
+    "note_ami": "Sa xarit day nangu bés bii walla mu digle beneen: duwel bi day tàmbali bu ngeen déggoo.",
+    "mot": "Benn kàddu (du lu war)",
+    "mot_placeholder": "Wone ma li nga am!",
+    "choisir_ami": "Tànnal benn xarit.",
+    "resume_ami": "Duwel ak {nom} ci «{defi}», {quand}.",
+    "resume_tous": "Duwel «{defi}» bu ubbeeku ci say xarit, {quand}.",
+    "regle": "Ku nekk yeb sa nataal, say xarit tànn diirub 24 waxtu.",
+    "lancer": "Tàmbali duwel bi",
+    "lancer_avec_ami": "Tàmbali benn duwel ak benn xarit",
+    "envoye_ami": "Duwel bi yónnee nañu ko {nom}.",
+    "envoye_tous": "Duwel bi yónnee nañu ko say xarit.",
+    "erreur": "Duwel bi mënuñu ko denc.",
+    "vos_duels": "Say duwel",
+    "tout_voir": "Xool lépp ({n})",
+    "moins": "Gën a tuuti",
+    "avec": "Duwel ak {nom}",
+    "ouvert_amis": "Duwel bu ubbeeku ci say xarit",
+    "accepte": "Nangu naa",
+    "d_accord": "Waaw",
+    "autre_jour": "Beneen bés",
+    "decliner": "Bañ",
+    "proposer": "Digle",
+    "annuler": "Neenal duwel bi",
+    "poster": "Yeb sama nataal",
+    "photo_attendue": "Nataal bi ñu ngi ko xaar",
+    "a_voter": "Duwelu say xarit: {a} ak {b}, «{defi}»",
+    "votez": "Tànnal tontu bi gën a rafet.",
+    "voix_comptee": "Sa baat lim nañu ko.",
+    "etats": {
+      "attente": "Ñu ngi xaar tontoom",
+      "recu": "Mi ngi la woo ci duwel",
+      "contre_ami": "Mi ngi digle beneen bés",
+      "contre_moi": "Digle nga beneen bés",
+      "fixe": "Duwel bi tëral nañu ko",
+      "en_cours": "Mi ngi dox: say xarit ñu ngi tànn",
+      "a_toi": "Tàmbali na: yebal sa nataal",
+      "gagne": "{nom} moo daan, {a} baat ak {b}",
+      "egalite": "Yam nañu, {n} baat ku nekk"
+    },
+    "toasts": {
+      "accepter": "Duwel bi nangu nañu ko.",
+      "refuser": "Duwel bi bañ nañu ko.",
+      "annuler": "Duwel bi neenal nañu ko.",
+      "autre_jour": "Bés bu bees digle nañu ko."
+    }
   }
 }

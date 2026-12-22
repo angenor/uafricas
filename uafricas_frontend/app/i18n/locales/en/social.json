@@ -106,7 +106,9 @@
     "aucune_conversation_aide": "Make some friends to start chatting.",
     "conversation_verrouillee": "Conversation locked",
     "aucun_message_demarrer": "No messages yet, start the conversation",
-    "aucune_conversation_pour": "No conversation matches “{terme}”."
+    "aucune_conversation_pour": "No conversation matches “{terme}”.",
+    "reponse_statut": "Reply to your Africanité",
+    "reponse_statut_defi": "Reply to your “{defi}” challenge"
   },
   "salle": {
     "preparation": "Preparing the room…",

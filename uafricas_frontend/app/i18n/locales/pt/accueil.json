@@ -481,5 +481,146 @@
       "prive": "Violação da vida privada",
       "autre": "Outro"
     }
+  },
+  "africanite": {
+    "titre": "A minha Africanité",
+    "sous_titre": "Os teus amigos veem-na durante 24 h",
+    "question": "O que queres partilhar?",
+    "rangee": "Africanité: os estados dos teus amigos",
+    "voir_les_miens": "Ver os meus estados",
+    "ajouter": "Adicionar uma Africanité",
+    "nouveau": "novidades",
+    "defi_releve": "aceitou o desafio do dia",
+    "moment": {
+      "surtitre": "A minha foto, o meu vídeo",
+      "titre": "Partilhar um momento",
+      "texte": "Um lugar, um rosto, um instante daqui ou de outro lado.",
+      "photo": "Foto",
+      "video": "Vídeo · 30 s",
+      "bouton": "Foto ou vídeo"
+    },
+    "defi": {
+      "du_jour": "Desafio do dia",
+      "encore": "falta {n} h | faltam {n} h",
+      "amis": "{n} amigo aceitou-o | {n} amigos aceitaram-no",
+      "relever": "Aceitar o desafio",
+      "relever_encore": "Aceitar outra vez"
+    },
+    "defis_quoi": "O que são os 4 desafios?",
+    "autre_defi": "Ou outro desafio",
+    "plutot_duel": "Em vez disso, lançar um duelo «{defi}» com um amigo",
+    "defis": {
+      "mode": {
+        "titre": "Moda afro",
+        "sens": "Vestimos uma bela peça de roupa de África ou dos povos afrodescendentes.",
+        "aide": "Um pano, um bubu, uma joia, um chapéu: mostra o que vestes."
+      },
+      "nappy": {
+        "titre": "Nappy style",
+        "sens": "Os penteados naturais africanos, usados com orgulho.",
+        "aide": "Afro, tranças, rastas, carrapitos, lenço: mostra o teu cabelo natural."
+      },
+      "village": {
+        "titre": "Na aldeia",
+        "sens": "Visitamos as nossas aldeias, de onde vêm os nossos.",
+        "aide": "O quintal, o campo, a praça, o poço: mostra-te lá."
+      },
+      "ancetre": {
+        "titre": "Raízes",
+        "sens": "Aprendemos com os mais velhos: encontramo-los e eles partilham connosco a sua história.",
+        "aide": "Tu com uma avó, um avô, um ancião. Conta-nos o que te ensinou."
+      }
+    },
+    "defi_choisi": "Desafio «{defi}»",
+    "duel_photo": "A tua foto para o duelo «{defi}»",
+    "secondes": "{n} s",
+    "changer": "Mudar",
+    "video_longue": "O teu vídeo dura {duree}: os teus amigos verão os primeiros 30 segundos.",
+    "legende": "Legenda",
+    "legende_placeholder": "O mercado de Kumasi esta manhã",
+    "vus_24h": "Os teus amigos veem-no durante 24 h.",
+    "erreurs": {
+      "trop_lourde": "Este vídeo é demasiado pesado: 100 MB no máximo.",
+      "illisible": "Este vídeo não é reproduzido neste navegador. Experimenta um ficheiro MP4.",
+      "envoi": "O envio falhou. Tenta novamente."
+    },
+    "toasts": {
+      "defi": "Desafio «{defi}» aceite. Os teus amigos vão vê-lo durante 24 h.",
+      "en_ligne": "A tua Africanité está online durante 24 h.",
+      "preparation": "O teu vídeo está a ser preparado: os teus amigos vão vê-lo daqui a pouco.",
+      "retire": "Estado retirado."
+    },
+    "preparation": "O teu vídeo está a ser preparado. Os teus amigos vão vê-lo assim que estiver pronto.",
+    "en_pause": "Em pausa",
+    "son_activer": "Ativar o som",
+    "son_couper": "Desativar o som",
+    "vu_par": "Visto por {n} amigo | Visto por {n} amigos",
+    "retirer": "Retirar este estado",
+    "retirer_oui": "Sim, retirar",
+    "repondre_a": "Responder a {nom}…",
+    "envoyer": "Enviar",
+    "reponse_envoyee": "Resposta enviada a {nom} em mensagem privada.",
+    "reponse_de": "Resposta de {nom}"
+  },
+  "duel": {
+    "titre": "Lançar um duelo",
+    "sous_titre": "Um contra um, os teus amigos votam",
+    "quel_defi": "Sobre que desafio?",
+    "avec_qui": "Com quem?",
+    "tous": "Todos",
+    "aucun_ami": "Adiciona primeiro amigos para lançar um duelo.",
+    "quel_jour": "Que dia propões?",
+    "des_accepte": "Assim que aceitar",
+    "des_accepte_aide": "24 h para publicarem as vossas fotos",
+    "jour_precis": "Um dia preciso",
+    "jour_precis_aide": "Até 30 dias de antecedência",
+    "date": "Data",
+    "heure": "Hora",
+    "note_tous": "O primeiro amigo que aceitar esse dia joga contigo.",
+    "note_ami": "O teu amigo aceita esse dia ou propõe outro: o duelo começa quando estiverem de acordo.",
+    "mot": "Uma palavra (opcional)",
+    "mot_placeholder": "Mostra-me o que vales!",
+    "choisir_ami": "Escolhe um amigo.",
+    "resume_ami": "Duelo com {nom} sobre «{defi}», {quand}.",
+    "resume_tous": "Duelo «{defi}» aberto aos teus amigos, {quand}.",
+    "regle": "Cada um publica a sua foto, os teus amigos votam durante 24 h.",
+    "lancer": "Lançar o duelo",
+    "lancer_avec_ami": "Lançar um duelo com um amigo",
+    "envoye_ami": "Duelo enviado a {nom}.",
+    "envoye_tous": "Duelo enviado aos teus amigos.",
+    "erreur": "Não foi possível registar o duelo.",
+    "vos_duels": "Os teus duelos",
+    "tout_voir": "Ver tudo ({n})",
+    "moins": "Menos",
+    "avec": "Duelo com {nom}",
+    "ouvert_amis": "Duelo aberto aos teus amigos",
+    "accepte": "Aceito",
+    "d_accord": "De acordo",
+    "autre_jour": "Outro dia",
+    "decliner": "Recusar",
+    "proposer": "Propor",
+    "annuler": "Cancelar o duelo",
+    "poster": "Publicar a minha foto",
+    "photo_attendue": "Foto em falta",
+    "a_voter": "Duelo dos teus amigos: {a} contra {b}, «{defi}»",
+    "votez": "Vota na resposta mais bonita.",
+    "voix_comptee": "O teu voto foi contado.",
+    "etats": {
+      "attente": "À espera da resposta",
+      "recu": "Desafia-te para um duelo",
+      "contre_ami": "Propõe outro dia",
+      "contre_moi": "Propuseste outro dia",
+      "fixe": "Duelo marcado",
+      "en_cours": "Em curso: os teus amigos votam",
+      "a_toi": "Começou: publica a tua foto",
+      "gagne": "{nom} ganha, {a} votos contra {b}",
+      "egalite": "Empate, {n} votos para cada um"
+    },
+    "toasts": {
+      "accepter": "Duelo aceite.",
+      "refuser": "Duelo recusado.",
+      "annuler": "Duelo cancelado.",
+      "autre_jour": "Novo dia proposto."
+    }
   }
 }

@@ -481,5 +481,146 @@
       "prive": "Ukwephulwa kobumfihlo",
       "autre": "Okunye"
     }
+  },
+  "africanite": {
+    "titre": "I-Africanité yami",
+    "sous_titre": "Abangane bakho bayibona amahora angama-24",
+    "question": "Ufuna ukwabelana ngani?",
+    "rangee": "Africanité: izimo zabangane bakho",
+    "voir_les_miens": "Bona izimo zami",
+    "ajouter": "Engeza i-Africanité",
+    "nouveau": "okusha",
+    "defi_releve": "wamukele inselelo yanamuhla",
+    "moment": {
+      "surtitre": "Isithombe sami, ividiyo yami",
+      "titre": "Yabelana ngomzuzu",
+      "texte": "Indawo, ubuso, umzuzu walapha noma wakwenye indawo.",
+      "photo": "Isithombe",
+      "video": "Ividiyo · 30 s",
+      "bouton": "Isithombe noma ividiyo"
+    },
+    "defi": {
+      "du_jour": "Inselelo yanamuhla",
+      "encore": "kusele ihora elingu-{n} | kusele amahora angu-{n}",
+      "amis": "umngane ongu-{n} uyamukele | abangane abangu-{n} bayamukele",
+      "relever": "Yamukela inselelo",
+      "relever_encore": "Yamukela futhi"
+    },
+    "defis_quoi": "Ziyini izinselelo ezi-4?",
+    "autre_defi": "Noma enye inselelo",
+    "plutot_duel": "Kunalokho qala umbango we-«{defi}» nomngane",
+    "defis": {
+      "mode": {
+        "titre": "Imfashini ye-Afro",
+        "sens": "Sigqoka izingubo ezinhle zase-Afrika noma zabantu bohlanga lwase-Afrika.",
+        "aide": "Indwangu, i-boubou, ubucwebe, isigqoko: khombisa okugqokile."
+      },
+      "nappy": {
+        "titre": "Nappy style",
+        "sens": "Izitayela zezinwele zemvelo zase-Afrika, ezigqokwa ngokuziqhenya.",
+        "aide": "I-afro, ukuluka, izinwele ezilukiwe, ama-dreadlocks, iduku: khombisa izinwele zakho zemvelo."
+      },
+      "village": {
+        "titre": "Emakhaya",
+        "sens": "Sivakashela imizi yethu, lapho abantu bakithi bevela khona.",
+        "aide": "Igceke, insimu, inkundla, umthombo: zikhombise ukhona lapho."
+      },
+      "ancetre": {
+        "titre": "Izimpande",
+        "sens": "Sifunda kubadala bethu: siyahlangana nabo, basitshele indaba yabo.",
+        "aide": "Wena nogogo, nomkhulu, nomuntu omdala. Sitshele ukuthi wakufundisani."
+      }
+    },
+    "defi_choisi": "Inselelo ye-«{defi}»",
+    "duel_photo": "Isithombe sakho sombango we-«{defi}»",
+    "secondes": "{n} s",
+    "changer": "Shintsha",
+    "video_longue": "Ividiyo yakho ithatha u-{duree}: abangane bakho bazobona imizuzwana yokuqala engama-30.",
+    "legende": "Incazelo",
+    "legende_placeholder": "Imakethe yaseKumasi namhlanje ekuseni",
+    "vus_24h": "Abangane bakho bakubona amahora angama-24.",
+    "erreurs": {
+      "trop_lourde": "Le vidiyo inkulu kakhulu: ubukhulu obuphezulu yi-100 MB.",
+      "illisible": "Le vidiyo ayidlali kulesi siphequluli. Zama ifayela le-MP4.",
+      "envoi": "Ukuthumela akuphumelelanga. Zama futhi."
+    },
+    "toasts": {
+      "defi": "Inselelo ye-«{defi}» yamukelwe. Abangane bakho bazoyibona amahora angama-24.",
+      "en_ligne": "I-Africanité yakho ise-inthanethi amahora angama-24.",
+      "preparation": "Ividiyo yakho iyalungiswa: abangane bakho bazoyibona maduzane.",
+      "retire": "Isimo sisusiwe."
+    },
+    "preparation": "Ividiyo yakho iyalungiswa. Abangane bakho bazoyibona uma isilungile.",
+    "en_pause": "Imisiwe",
+    "son_activer": "Vula umsindo",
+    "son_couper": "Thulisa umsindo",
+    "vu_par": "Ibonwe ngumngane ongu-{n} | Ibonwe ngabangane abangu-{n}",
+    "retirer": "Susa lesi simo",
+    "retirer_oui": "Yebo, susa",
+    "repondre_a": "Phendula u-{nom}…",
+    "envoyer": "Thumela",
+    "reponse_envoyee": "Impendulo ithunyelwe ku-{nom} njengomlayezo oyimfihlo.",
+    "reponse_de": "Impendulo ka-{nom}"
+  },
+  "duel": {
+    "titre": "Qala umbango",
+    "sous_titre": "Oyedwa nomunye, abangane bakho bayavota",
+    "quel_defi": "Kuyiphi inselelo?",
+    "avec_qui": "Nobani?",
+    "tous": "Bonke",
+    "aucun_ami": "Qala ngokwengeza abangane ukuze uqale umbango.",
+    "quel_jour": "Uphakamisa luphi usuku?",
+    "des_accepte": "Lapho nje esamukela",
+    "des_accepte_aide": "Amahora angama-24 okuthumela izithombe zenu",
+    "jour_precis": "Usuku oluthile",
+    "jour_precis_aide": "Kuze kube yizinsuku ezingama-30 ngaphambili",
+    "date": "Usuku",
+    "heure": "Isikhathi",
+    "note_tous": "Umngane wokuqala owamukela lolu suku udlala nawe.",
+    "note_ami": "Umngane wakho wamukela lolu suku noma aphakamise olunye: umbango uqala uma nivumelana.",
+    "mot": "Igama (akuphoqelekile)",
+    "mot_placeholder": "Ngikhombise ukuthi unani!",
+    "choisir_ami": "Khetha umngane.",
+    "resume_ami": "Umbango no-{nom} nge-«{defi}», {quand}.",
+    "resume_tous": "Umbango we-«{defi}» uvulelwe abangane bakho, {quand}.",
+    "regle": "Ngamunye uthumela isithombe sakhe, abangane bakho bavota amahora angama-24.",
+    "lancer": "Qala umbango",
+    "lancer_avec_ami": "Qala umbango nomngane",
+    "envoye_ami": "Umbango uthunyelwe ku-{nom}.",
+    "envoye_tous": "Umbango uthunyelwe kubangane bakho.",
+    "erreur": "Umbango awukwazanga ukulondolozwa.",
+    "vos_duels": "Imibango yakho",
+    "tout_voir": "Bona konke ({n})",
+    "moins": "Okuncane",
+    "avec": "Umbango no-{nom}",
+    "ouvert_amis": "Umbango uvulelwe abangane bakho",
+    "accepte": "Ngiyavuma",
+    "d_accord": "Kulungile",
+    "autre_jour": "Olunye usuku",
+    "decliner": "Yenqaba",
+    "proposer": "Phakamisa",
+    "annuler": "Khansela umbango",
+    "poster": "Thumela isithombe sami",
+    "photo_attendue": "Isithombe silindelwe",
+    "a_voter": "Umbango wabangane bakho: {a} ebhekene no-{b}, «{defi}»",
+    "votez": "Votela impendulo enhle kakhulu.",
+    "voix_comptee": "Ivoti lakho libaliwe.",
+    "etats": {
+      "attente": "Kulindelwe impendulo yakhe",
+      "recu": "Ukuphonsela inselelo yombango",
+      "contre_ami": "Uphakamisa olunye usuku",
+      "contre_moi": "Uphakamise olunye usuku",
+      "fixe": "Umbango uhleliwe",
+      "en_cours": "Uyaqhubeka: abangane bakho bayavota",
+      "a_toi": "Sekuqalile: thumela isithombe sakho",
+      "gagne": "U-{nom} uyawina, amavoti angu-{a} kwangu-{b}",
+      "egalite": "Kulingene, amavoti angu-{n} ngamunye"
+    },
+    "toasts": {
+      "accepter": "Umbango wamukelwe.",
+      "refuser": "Umbango wenqatshiwe.",
+      "annuler": "Umbango ukhanseliwe.",
+      "autre_jour": "Usuku olusha luphakanyisiwe."
+    }
   }
 }

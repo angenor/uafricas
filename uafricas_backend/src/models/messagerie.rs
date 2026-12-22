@@ -32,6 +32,9 @@ pub struct MessageRow {
     pub created_at: DateTime<Utc>,
     pub lu_at: Option<DateTime<Utc>>,
     pub deleted_at: Option<DateTime<Utc>>,
+    /// Réponse à un statut d’Africanité (migration 84).
+    pub africanite_id: Option<Uuid>,
+    pub africanite_defi: Option<String>,
 }
 
 impl MessageRow {
@@ -45,6 +48,7 @@ impl MessageRow {
             supprime,
             created_at: self.created_at,
             lu_at: self.lu_at,
+            africanite: self.africanite_id.map(|_| RappelAfricanite { defi: self.africanite_defi.clone() }),
         }
     }
 }
@@ -157,6 +161,15 @@ pub struct MessageResponse {
     pub supprime: bool,
     pub created_at: DateTime<Utc>,
     pub lu_at: Option<DateTime<Utc>>,
+    /// Rappel du statut d’Africanité auquel ce message répond.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub africanite: Option<RappelAfricanite>,
+}
+
+/// Ce que le message rappelle du statut (le statut lui-même disparaît en 24 h).
+#[derive(Debug, Clone, Serialize)]
+pub struct RappelAfricanite {
+    pub defi: Option<String>,
 }
 
 // ────────────────────────────────────────────────────────────────

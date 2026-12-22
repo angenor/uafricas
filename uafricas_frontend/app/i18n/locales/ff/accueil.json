@@ -481,5 +481,146 @@
       "prive": "Naatde e sirruuji neɗɗo",
       "autre": "Goɗɗum"
     }
+  },
+  "africanite": {
+    "titre": "Africanité am",
+    "sous_titre": "Sehilaaɓe maa njiyan ɗum waktuuji 24",
+    "question": "Hol ko njiɗ-ɗaa sendude?",
+    "rangee": "Africanité: ngonkaaji sehilaaɓe maa",
+    "voir_les_miens": "Yiy ngonkaaji am",
+    "ajouter": "Ɓeydu Africanité",
+    "nouveau": "ko hesɗi",
+    "defi_releve": "jaɓii eetannde hannde",
+    "moment": {
+      "surtitre": "Natal am, widewo am",
+      "titre": "Sendu saa’i",
+      "texte": "Nokku, yeeso, saa’i ɗoo walla nokku goɗɗo.",
+      "photo": "Natal",
+      "video": "Widewo · 30 s",
+      "bouton": "Natal walla widewo"
+    },
+    "defi": {
+      "du_jour": "Eetannde hannde",
+      "encore": "heddii waktu {n} | heddii waktuuji {n}",
+      "amis": "sehil {n} jaɓii ɗum | sehilaaɓe {n} jaɓii ɗum",
+      "relever": "Jaɓu eetannde",
+      "relever_encore": "Jaɓu kadi"
+    },
+    "defis_quoi": "Eetanɗe 4 ɗee, ko ɗume?",
+    "autre_defi": "Walla eetannde goo",
+    "plutot_duel": "Walla fuɗɗo duwel «{defi}» e sehil maa",
+    "defis": {
+      "mode": {
+        "titre": "Moodu afro",
+        "sens": "Min ɓorna comci jooɗɗi Afrik walla ɗi yimɓe iwdi Afrik.",
+        "aide": "Leppi, mbubb, kaŋŋe, hufo: hollu ko ɓorn-ɗaa."
+      },
+      "nappy": {
+        "titre": "Nappy style",
+        "sens": "Ɗakke sukundu Afrik tabitiiɗo, ɓornaaɗe e mawnintaare.",
+        "aide": "Afro, ɗakke, sukundu ɗakkaaɗo, locks, mussoor: hollu sukundu maa tabitiiɗo."
+      },
+      "village": {
+        "titre": "To wuro",
+        "sens": "Min njillotoo ngurooji amen, ɗi yimɓe amen ummii.",
+        "aide": "Galle, ngesa, dingiral, bunndu: hollu hoore maa toon."
+      },
+      "ancetre": {
+        "titre": "Ɗaɗɗi",
+        "sens": "Min ekkitoo e mawɓe amen: min kawrata e maɓɓe, ɓe kaala min taariya maɓɓe.",
+        "aide": "Aan e taaniraaɗo debbo, taaniraaɗo gorko, walla mawɗo. Wiy min ko o ekkini ma."
+      }
+    },
+    "defi_choisi": "Eetannde «{defi}»",
+    "duel_photo": "Natal maa ngam duwel «{defi}»",
+    "secondes": "{n} s",
+    "changer": "Waylu",
+    "video_longue": "Widewo maa ina juuta {duree}: sehilaaɓe maa njiyan sekonde 30 adiiɗe.",
+    "legende": "Firo",
+    "legende_placeholder": "Luumo Kumasi subaka hannde",
+    "vus_24h": "Sehilaaɓe maa njiyan ɗum waktuuji 24.",
+    "erreurs": {
+      "trop_lourde": "Widewo ngo ina teddi no feewi: hoto ɓur 100 Mo.",
+      "illisible": "Widewo ngo waawaa doggude e ndee navigateur. Etu fiise MP4.",
+      "envoi": "Neldugol ngol waawaama. Etu kadi."
+    },
+    "toasts": {
+      "defi": "Eetannde «{defi}» jaɓaama. Sehilaaɓe maa njiyan ɗum waktuuji 24.",
+      "en_ligne": "Africanité maa ina e enternet waktuuji 24.",
+      "preparation": "Widewo maa ina moƴƴinee: sehilaaɓe maa njiyan ngo ɗoo e seeɗa.",
+      "retire": "Ngonka ittaama."
+    },
+    "preparation": "Widewo maa ina moƴƴinee. Sehilaaɓe maa njiyan ngo nde ngo heɓii.",
+    "en_pause": "Darii",
+    "son_activer": "Huɓɓu hito",
+    "son_couper": "Ñif hito",
+    "vu_par": "Sehil {n} yii ɗum | Sehilaaɓe {n} njii ɗum",
+    "retirer": "Ittu ngonka ngo",
+    "retirer_oui": "Eey, ittu",
+    "repondre_a": "Jaabo {nom}…",
+    "envoyer": "Neldu",
+    "reponse_envoyee": "Jaabawol neldaama {nom} e mesaas suuɗaaɗo.",
+    "reponse_de": "Jaabawol {nom}"
+  },
+  "duel": {
+    "titre": "Fuɗɗo duwel",
+    "sous_titre": "Gooto e gooto, sehilaaɓe maa ina cuɓa",
+    "quel_defi": "E eetannde hondunde?",
+    "avec_qui": "E moy?",
+    "tous": "Fof",
+    "aucun_ami": "Ɓeydu sehilaaɓe adan ngam fuɗɗaade duwel.",
+    "quel_jour": "Ñalnde hondunde njiɗ-ɗaa?",
+    "des_accepte": "Nde o jaɓi tan",
+    "des_accepte_aide": "Waktuuji 24 ngam waɗde nate mon",
+    "jour_precis": "Ñalnde tabitinaande",
+    "jour_precis_aide": "Haa ñalɗi 30 adan",
+    "date": "Ñalnde",
+    "heure": "Waktu",
+    "note_tous": "Sehil adiiɗo jaɓa ñalnde nde fijay e maa.",
+    "note_ami": "Sehil maa jaɓan ñalnde nde walla o tellina goo: duwel ngel fuɗɗoto nde kawrii-ɗon.",
+    "mot": "Konngol (wonaa doole)",
+    "mot_placeholder": "Hollam ko mbaaw-ɗaa!",
+    "choisir_ami": "Suɓo sehil.",
+    "resume_ami": "Duwel e {nom} e «{defi}», {quand}.",
+    "resume_tous": "Duwel «{defi}» udditiingel sehilaaɓe maa, {quand}.",
+    "regle": "Kala gooto waɗa natal mum, sehilaaɓe maa ina cuɓa waktuuji 24.",
+    "lancer": "Fuɗɗo duwel ngel",
+    "lancer_avec_ami": "Fuɗɗo duwel e sehil",
+    "envoye_ami": "Duwel neldaama {nom}.",
+    "envoye_tous": "Duwel neldaama sehilaaɓe maa.",
+    "erreur": "Duwel ngel waawaa danndeede.",
+    "vos_duels": "Duwelji maa",
+    "tout_voir": "Yiy fof ({n})",
+    "moins": "Ustu",
+    "avec": "Duwel e {nom}",
+    "ouvert_amis": "Duwel udditiingel sehilaaɓe maa",
+    "accepte": "Mi jaɓii",
+    "d_accord": "Moƴƴi",
+    "autre_jour": "Ñalnde goo",
+    "decliner": "Salo",
+    "proposer": "Tellin",
+    "annuler": "Haaytin duwel ngel",
+    "poster": "Waɗ natal am",
+    "photo_attendue": "Natal ina habee",
+    "a_voter": "Duwel sehilaaɓe maa: {a} e {b}, «{defi}»",
+    "votez": "Suɓo jaabawol ɓurngol moƴƴude.",
+    "voix_comptee": "Hito maa limaama.",
+    "etats": {
+      "attente": "Ina habee jaabawol makko",
+      "recu": "Ina noddu ma e duwel",
+      "contre_ami": "Ina tellina ñalnde goo",
+      "contre_moi": "A tellinii ñalnde goo",
+      "fixe": "Duwel tabitinaama",
+      "en_cours": "Ina yaha: sehilaaɓe maa ina cuɓa",
+      "a_toi": "Fuɗɗii: waɗ natal maa",
+      "gagne": "{nom} foolii, hitooji {a} e {b}",
+      "egalite": "Fotii, hitooji {n} kala gooto"
+    },
+    "toasts": {
+      "accepter": "Duwel jaɓaama.",
+      "refuser": "Duwel salaama.",
+      "annuler": "Duwel haaytinaama.",
+      "autre_jour": "Ñalnde hesere tellinaama."
+    }
   }
 }

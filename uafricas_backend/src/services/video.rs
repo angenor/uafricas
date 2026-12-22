@@ -189,11 +189,26 @@ pub async fn controler_duree(source: PathBuf, max_ms: i64) -> Result<i32, ApiErr
 /// minutes en 1080p pèsent trop pour une connexion mobile. Rend le nom commun
 /// du `.mp4` et du `.jpg`, posés à côté de la source, effacée dans tous les cas.
 pub async fn convertir(source: PathBuf) -> Result<String, ApiErreur> {
+    convertir_coupe(source, None).await
+}
+
+/// Comme `convertir`, en ne gardant que les `max_s` premières secondes
+/// (statuts d'Africanité : 30 s, décision n° 5).
+pub async fn convertir_coupe(source: PathBuf, max_s: Option<u32>) -> Result<String, ApiErreur> {
     tokio::task::spawn_blocking(move || {
+        let coupe = max_s.map(|s| s.to_string());
         let nom = uuid::Uuid::new_v4().to_string();
         let fichier = source.with_file_name(format!("{nom}.mp4"));
         let vignette = source.with_file_name(format!("{nom}.jpg"));
-        let res = lancer(&["-i".as_ref(), source.as_os_str(),
+        // La coupe se pose AVANT l'entrée : ffmpeg ne lit pas au-delà.
+        let mut tete: Vec<&std::ffi::OsStr> = Vec::new();
+        if let Some(c) = coupe.as_deref() {
+            tete.push("-t".as_ref());
+            tete.push(c.as_ref());
+        }
+        tete.push("-i".as_ref());
+        tete.push(source.as_os_str());
+        let res = lancer(&[tete.as_slice(), &[
             "-map".as_ref(), "0:v:0".as_ref(), "-map".as_ref(), "0:a:0?".as_ref(),
             "-vf".as_ref(),
             "scale='if(gte(iw,ih),trunc(min(1280,iw)/2)*2,-2)':'if(gte(iw,ih),-2,trunc(min(1280,ih)/2)*2)',format=yuv420p".as_ref(),
@@ -202,7 +217,7 @@ pub async fn convertir(source: PathBuf) -> Result<String, ApiErreur> {
             "-crf".as_ref(), "26".as_ref(), "-threads".as_ref(), "2".as_ref(),
             "-c:a".as_ref(), "aac".as_ref(), "-b:a".as_ref(), "96k".as_ref(), "-ac".as_ref(), "2".as_ref(),
             "-map_metadata".as_ref(), "-1".as_ref(), "-map_chapters".as_ref(), "-1".as_ref(),
-            "-movflags".as_ref(), "+faststart".as_ref(), fichier.as_os_str()])
+            "-movflags".as_ref(), "+faststart".as_ref(), fichier.as_os_str()]].concat())
             .and_then(|_| {
                 // L'image à une seconde ; la première si la vidéo est plus courte.
                 let apercu = |t: &str| lancer(&["-ss".as_ref(), t.as_ref(), "-i".as_ref(), fichier.as_os_str(),

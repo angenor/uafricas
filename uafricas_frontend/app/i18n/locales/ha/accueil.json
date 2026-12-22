@@ -481,5 +481,146 @@
       "prive": "Keta sirrin mutum",
       "autre": "Wani dabam"
     }
+  },
+  "africanite": {
+    "titre": "Africanité ɗina",
+    "sous_titre": "Abokanka suna ganinsa na awa 24",
+    "question": "Me kake so ka raba?",
+    "rangee": "Africanité: matsayin abokanka",
+    "voir_les_miens": "Duba matsayina",
+    "ajouter": "Ƙara Africanité",
+    "nouveau": "sabon abu",
+    "defi_releve": "ya karɓi ƙalubalen yau",
+    "moment": {
+      "surtitre": "Hotona, bidiyona",
+      "titre": "Raba wani lokaci",
+      "texte": "Wuri, fuska, lokaci daga nan ko daga wani wuri.",
+      "photo": "Hoto",
+      "video": "Bidiyo · 30 s",
+      "bouton": "Hoto ko bidiyo"
+    },
+    "defi": {
+      "du_jour": "Ƙalubalen yau",
+      "encore": "saura awa {n} | saura awa {n}",
+      "amis": "aboki {n} ya karɓa | abokai {n} sun karɓa",
+      "relever": "Karɓi ƙalubale",
+      "relever_encore": "Sake karɓa"
+    },
+    "defis_quoi": "Menene ƙalubale guda 4?",
+    "autre_defi": "Ko wani ƙalubale",
+    "plutot_duel": "Ko ka fara fafatawar «{defi}» da aboki",
+    "defis": {
+      "mode": {
+        "titre": "Kayan Afirka",
+        "sens": "Muna saka kyawawan tufafin Afirka ko na zuriyar Afirka.",
+        "aide": "Zane, babbar riga, kayan ado, hula: nuna abin da kake sawa."
+      },
+      "nappy": {
+        "titre": "Nappy style",
+        "sens": "Gyaran gashin Afirka na asali, da alfahari.",
+        "aide": "Afro, kitso, tukku, lokis, ɗankwali: nuna gashinka na asali."
+      },
+      "village": {
+        "titre": "A ƙauye",
+        "sens": "Muna ziyartar ƙauyukanmu, inda namu suka fito.",
+        "aide": "Tsakar gida, gona, dandali, rijiya: nuna kanka a can."
+      },
+      "ancetre": {
+        "titre": "Tushe",
+        "sens": "Muna koyo daga dattawanmu: muna haɗuwa da su, suna ba mu labarinsu.",
+        "aide": "Kai tare da kaka mace, kaka namiji, dattijo. Gaya mana abin da ya koya maka."
+      }
+    },
+    "defi_choisi": "Ƙalubalen «{defi}»",
+    "duel_photo": "Hotonka don fafatawar «{defi}»",
+    "secondes": "{n} s",
+    "changer": "Canza",
+    "video_longue": "Bidiyonka yana da tsawon {duree}: abokanka za su ga daƙiƙa 30 na farko.",
+    "legende": "Taken hoto",
+    "legende_placeholder": "Kasuwar Kumasi da safiyar nan",
+    "vus_24h": "Abokanka suna ganinsa na awa 24.",
+    "erreurs": {
+      "trop_lourde": "Wannan bidiyo ya yi nauyi sosai: MB 100 a mafi yawa.",
+      "illisible": "Ba a iya kunna wannan bidiyo a wannan burauza ba. Gwada fayil MP4.",
+      "envoi": "Aikawa bai yi nasara ba. Sake gwadawa."
+    },
+    "toasts": {
+      "defi": "An karɓi ƙalubalen «{defi}». Abokanka za su gani na awa 24.",
+      "en_ligne": "Africanité ɗinka yana kan layi na awa 24.",
+      "preparation": "Ana shirya bidiyonka: abokanka za su gani nan ba da daɗewa ba.",
+      "retire": "An cire matsayi."
+    },
+    "preparation": "Ana shirya bidiyonka. Abokanka za su gani da zarar ya shirya.",
+    "en_pause": "An dakata",
+    "son_activer": "Kunna sauti",
+    "son_couper": "Kashe sauti",
+    "vu_par": "Aboki {n} ya gani | Abokai {n} sun gani",
+    "retirer": "Cire wannan matsayi",
+    "retirer_oui": "Ee, cire",
+    "repondre_a": "Amsa wa {nom}…",
+    "envoyer": "Aika",
+    "reponse_envoyee": "An aika amsa ga {nom} a saƙon sirri.",
+    "reponse_de": "Amsar {nom}"
+  },
+  "duel": {
+    "titre": "Fara fafatawa",
+    "sous_titre": "Ɗaya da ɗaya, abokanka suna jefa ƙuri’a",
+    "quel_defi": "A kan wane ƙalubale?",
+    "avec_qui": "Da wa?",
+    "tous": "Duka",
+    "aucun_ami": "Ka fara ƙara abokai don fara fafatawa.",
+    "quel_jour": "Wace rana kake ba da shawara?",
+    "des_accepte": "Da zarar ya karɓa",
+    "des_accepte_aide": "Awa 24 don saka hotunanku",
+    "jour_precis": "Takamaiman rana",
+    "jour_precis_aide": "Har zuwa kwanaki 30 kafin lokaci",
+    "date": "Kwanan wata",
+    "heure": "Lokaci",
+    "note_tous": "Aboki na farko da ya karɓi wannan rana zai yi wasa da kai.",
+    "note_ami": "Abokinka zai karɓi wannan rana ko ya ba da wata: fafatawar tana farawa idan kun yarda.",
+    "mot": "Wata kalma (na zaɓi)",
+    "mot_placeholder": "Nuna min abin da kake da shi!",
+    "choisir_ami": "Zaɓi aboki.",
+    "resume_ami": "Fafatawa da {nom} a kan «{defi}», {quand}.",
+    "resume_tous": "Fafatawar «{defi}» a buɗe ga abokanka, {quand}.",
+    "regle": "Kowa yana saka hotonsa, abokanka suna jefa ƙuri’a na awa 24.",
+    "lancer": "Fara fafatawar",
+    "lancer_avec_ami": "Fara fafatawa da aboki",
+    "envoye_ami": "An aika fafatawa ga {nom}.",
+    "envoye_tous": "An aika fafatawa ga abokanka.",
+    "erreur": "Ba a iya ajiye fafatawar ba.",
+    "vos_duels": "Fafatawoyinka",
+    "tout_voir": "Duba duka ({n})",
+    "moins": "Ƙasa",
+    "avec": "Fafatawa da {nom}",
+    "ouvert_amis": "Fafatawa a buɗe ga abokanka",
+    "accepte": "Na karɓa",
+    "d_accord": "To",
+    "autre_jour": "Wata rana",
+    "decliner": "Ƙi",
+    "proposer": "Ba da shawara",
+    "annuler": "Soke fafatawar",
+    "poster": "Saka hotona",
+    "photo_attendue": "Ana jiran hoto",
+    "a_voter": "Fafatawar abokanka: {a} da {b}, «{defi}»",
+    "votez": "Jefa ƙuri’a ga amsa mafi kyau.",
+    "voix_comptee": "An ƙidaya ƙuri’arka.",
+    "etats": {
+      "attente": "Ana jiran amsarsa",
+      "recu": "Yana ƙalubalantarka zuwa fafatawa",
+      "contre_ami": "Yana ba da wata rana",
+      "contre_moi": "Ka ba da wata rana",
+      "fixe": "An tsayar da fafatawa",
+      "en_cours": "Ana ci gaba: abokanka suna jefa ƙuri’a",
+      "a_toi": "An fara: saka hotonka",
+      "gagne": "{nom} ya yi nasara, ƙuri’a {a} da {b}",
+      "egalite": "Kunnen doki, ƙuri’a {n} kowanne"
+    },
+    "toasts": {
+      "accepter": "An karɓi fafatawa.",
+      "refuser": "An ƙi fafatawa.",
+      "annuler": "An soke fafatawa.",
+      "autre_jour": "An ba da sabuwar rana."
+    }
   }
 }

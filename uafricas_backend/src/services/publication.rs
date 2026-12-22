@@ -304,8 +304,32 @@ static CLE: LazyLock<hmac::Key> = LazyLock::new(|| {
     hmac::Key::new(hmac::HMAC_SHA256, format!("fil-medias:{secret}").as_bytes())
 });
 
-fn message(publication: Uuid, nom: &str, lecteur: Uuid, exp: i64) -> String {
-    format!("{publication}|{nom}|{lecteur}|{exp}")
+fn message(espace: &str, objet: Uuid, nom: &str, lecteur: Uuid, exp: i64) -> String {
+    // L'espace sépare les fichiers du fil de ceux d'Africanité : une signature
+    // de l'un ne vaut jamais pour l'autre.
+    if espace == "fil" {
+        format!("{objet}|{nom}|{lecteur}|{exp}")
+    } else {
+        format!("{espace}|{objet}|{nom}|{lecteur}|{exp}")
+    }
+}
+
+/// Paramètres signés d'une adresse de fichier (`l=&exp=&sig=`) pour ce lecteur.
+pub fn signature_pour(espace: &str, objet: Uuid, nom: &str, lecteur: Uuid) -> String {
+    let exp = Utc::now().timestamp() + SIGNATURE_DUREE_S;
+    let sig = hex(hmac::sign(&CLE, message(espace, objet, nom, lecteur, exp).as_bytes()).as_ref());
+    format!("l={lecteur}&exp={exp}&sig={sig}")
+}
+
+/// La signature est-elle juste, non échue, et de cet espace ?
+pub fn signature_valide(espace: &str, objet: Uuid, nom: &str, lecteur: Uuid, exp: i64, sig: &str) -> bool {
+    if exp < Utc::now().timestamp() || sig.len() != 64 || !sig.is_ascii() {
+        return false;
+    }
+    let Some(octets) = (0..32).map(|i| u8::from_str_radix(&sig[2 * i..2 * i + 2], 16).ok()).collect::<Option<Vec<u8>>>() else {
+        return false;
+    };
+    hmac::verify(&CLE, message(espace, objet, nom, lecteur, exp).as_bytes(), &octets).is_ok()
 }
 
 fn hex(o: &[u8]) -> String {
@@ -320,23 +344,13 @@ pub fn adresse(publication: Uuid, nom: &str, public: bool, lecteur: Option<Uuid>
     let base = format!("/api/fil/medias/{publication}/{nom}");
     match (public, lecteur) {
         (true, _) | (false, None) => base,
-        (false, Some(l)) => {
-            let exp = Utc::now().timestamp() + SIGNATURE_DUREE_S;
-            let sig = hex(hmac::sign(&CLE, message(publication, nom, l, exp).as_bytes()).as_ref());
-            format!("{base}?l={l}&exp={exp}&sig={sig}")
-        }
+        (false, Some(l)) => format!("{base}?{}", signature_pour("fil", publication, nom, l)),
     }
 }
 
-/// La signature est-elle juste et non échue ? Rend le lecteur qu'elle porte.
+/// La signature est-elle juste et non échue ?
 pub fn verifier_signature(publication: Uuid, nom: &str, lecteur: Uuid, exp: i64, sig: &str) -> bool {
-    if exp < Utc::now().timestamp() || sig.len() != 64 {
-        return false;
-    }
-    let Some(octets) = (0..32).map(|i| u8::from_str_radix(&sig[2 * i..2 * i + 2], 16).ok()).collect::<Option<Vec<u8>>>() else {
-        return false;
-    };
-    hmac::verify(&CLE, message(publication, nom, lecteur, exp).as_bytes(), &octets).is_ok()
+    signature_valide("fil", publication, nom, lecteur, exp, sig)
 }
 
 /// Un nom de fichier à nous : UUID et extension connue, rien d'autre.

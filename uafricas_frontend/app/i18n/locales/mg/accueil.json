@@ -481,5 +481,146 @@
       "prive": "Fanitsakitsahana ny fiainana manokana",
       "autre": "Hafa"
     }
+  },
+  "africanite": {
+    "titre": "Ny Africanité-ko",
+    "sous_titre": "Hitan’ny namanao mandritra ny 24 ora",
+    "question": "Inona no tianao hozaraina?",
+    "rangee": "Africanité: ny satan’ny namanao",
+    "voir_les_miens": "Hijery ny satako",
+    "ajouter": "Hanampy Africanité",
+    "nouveau": "zava-baovao",
+    "defi_releve": "nandray ny fanamby androany",
+    "moment": {
+      "surtitre": "Ny sariko, ny horonantsariko",
+      "titre": "Hizara fotoana iray",
+      "texte": "Toerana iray, endrika iray, fotoana iray avy aty na avy any an-kafa.",
+      "photo": "Sary",
+      "video": "Horonantsary · 30 s",
+      "bouton": "Sary na horonantsary"
+    },
+    "defi": {
+      "du_jour": "Fanamby androany",
+      "encore": "ora {n} sisa | ora {n} sisa",
+      "amis": "namana {n} no nandray azy | namana {n} no nandray azy",
+      "relever": "Handray ny fanamby",
+      "relever_encore": "Handray indray"
+    },
+    "defis_quoi": "Inona ireo fanamby 4 ireo?",
+    "autre_defi": "Na fanamby hafa",
+    "plutot_duel": "Aleo manomboka ady tokana «{defi}» amin’ny namana iray",
+    "defis": {
+      "mode": {
+        "titre": "Lamaody afro",
+        "sens": "Manao akanjo tsara tarehy avy any Afrika na avy amin’ny vahoaka taranaka afrikana isika.",
+        "aide": "Lamba, boubou, firavaka, satroka: asehoy izay anaovanao."
+      },
+      "nappy": {
+        "titre": "Nappy style",
+        "sens": "Ny endriky ny volo voajanahary afrikana, entina amim-pireharehana.",
+        "aide": "Afro, randrana, tranga, locks, saron-doha: asehoy ny volonao voajanahary."
+      },
+      "village": {
+        "titre": "Any ambanivohitra",
+        "sens": "Mitsidika ny tanànantsika isika, ireo niavian’ny havantsika.",
+        "aide": "Ny tokotany, ny saha, ny kianja, ny fantsakana: asehoy ny tenanao any."
+      },
+      "ancetre": {
+        "titre": "Fototra",
+        "sens": "Mianatra amin’ny zokiolona isika: mihaona aminy isika, mizara ny tantarany amintsika izy.",
+        "aide": "Ianao miaraka amin’ny bebe, dadabe, zokiolona iray. Lazao aminay izay nampianariny anao."
+      }
+    },
+    "defi_choisi": "Fanamby «{defi}»",
+    "duel_photo": "Ny sarinao ho an’ny ady tokana «{defi}»",
+    "secondes": "{n} s",
+    "changer": "Hanova",
+    "video_longue": "Maharitra {duree} ny horonantsarinao: ny segondra 30 voalohany no ho hitan’ny namanao.",
+    "legende": "Fanazavana",
+    "legende_placeholder": "Ny tsenan’i Kumasi androany maraina",
+    "vus_24h": "Hitan’ny namanao mandritra ny 24 ora.",
+    "erreurs": {
+      "trop_lourde": "Mavesatra loatra ity horonantsary ity: 100 Mo farafahabetsany.",
+      "illisible": "Tsy mandeha amin’ity mpitety ity ity horonantsary ity. Andramo rakitra MP4.",
+      "envoi": "Tsy tontosa ny fandefasana. Andramo indray."
+    },
+    "toasts": {
+      "defi": "Noraisina ny fanamby «{defi}». Ho hitan’ny namanao mandritra ny 24 ora.",
+      "en_ligne": "An-tserasera mandritra ny 24 ora ny Africanité-nao.",
+      "preparation": "Am-panomanana ny horonantsarinao: ho hitan’ny namanao vetivety.",
+      "retire": "Voaesotra ny sata."
+    },
+    "preparation": "Am-panomanana ny horonantsarinao. Ho hitan’ny namanao raha vao vonona izy.",
+    "en_pause": "Miato",
+    "son_activer": "Alefa ny feo",
+    "son_couper": "Vonoy ny feo",
+    "vu_par": "Hitan’ny namana {n} | Hitan’ny namana {n}",
+    "retirer": "Esory ity sata ity",
+    "retirer_oui": "Eny, esory",
+    "repondre_a": "Hamaly an’i {nom}…",
+    "envoyer": "Alefaso",
+    "reponse_envoyee": "Nalefa tany amin’i {nom} tamin’ny hafatra manokana ny valiny.",
+    "reponse_de": "Valin’i {nom}"
+  },
+  "duel": {
+    "titre": "Hanomboka ady tokana",
+    "sous_titre": "Iray mifanandrina amin’ny iray, ny namanao no mifidy",
+    "quel_defi": "Amin’ny fanamby inona?",
+    "avec_qui": "Miaraka amin’iza?",
+    "tous": "Izy rehetra",
+    "aucun_ami": "Manampia namana aloha vao manomboka ady tokana.",
+    "quel_jour": "Andro inona no aroso?",
+    "des_accepte": "Raha vao manaiky izy",
+    "des_accepte_aide": "24 ora handefasana ny sarinareo",
+    "jour_precis": "Andro voafaritra",
+    "jour_precis_aide": "Hatramin’ny 30 andro mialoha",
+    "date": "Daty",
+    "heure": "Ora",
+    "note_tous": "Ny namana voalohany manaiky io andro io no hiara-milalao aminao.",
+    "note_ami": "Manaiky io andro io ny namanao na manolotra andro hafa: manomboka ny ady tokana rehefa mifanaraka ianareo.",
+    "mot": "Teny iray (tsy voatery)",
+    "mot_placeholder": "Asehoy ahy izay anananao!",
+    "choisir_ami": "Misafidiana namana.",
+    "resume_ami": "Ady tokana miaraka amin’i {nom} momba ny «{defi}», {quand}.",
+    "resume_tous": "Ady tokana «{defi}» misokatra ho an’ny namanao, {quand}.",
+    "regle": "Samy mandefa ny sariny, mifidy mandritra ny 24 ora ny namanao.",
+    "lancer": "Hanomboka ny ady tokana",
+    "lancer_avec_ami": "Hanomboka ady tokana amin’ny namana",
+    "envoye_ami": "Nalefa tany amin’i {nom} ny ady tokana.",
+    "envoye_tous": "Nalefa tany amin’ny namanao ny ady tokana.",
+    "erreur": "Tsy voatahiry ny ady tokana.",
+    "vos_duels": "Ny ady tokanao",
+    "tout_voir": "Hijery ny rehetra ({n})",
+    "moins": "Kely kokoa",
+    "avec": "Ady tokana miaraka amin’i {nom}",
+    "ouvert_amis": "Ady tokana misokatra ho an’ny namanao",
+    "accepte": "Manaiky aho",
+    "d_accord": "Eny ary",
+    "autre_jour": "Andro hafa",
+    "decliner": "Handà",
+    "proposer": "Hanolotra",
+    "annuler": "Hanafoana ny ady tokana",
+    "poster": "Handefa ny sariko",
+    "photo_attendue": "Andrasana ny sary",
+    "a_voter": "Ady tokan’ny namanao: {a} sy {b}, «{defi}»",
+    "votez": "Fidio ny valiny tsara indrindra.",
+    "voix_comptee": "Voaisa ny safidinao.",
+    "etats": {
+      "attente": "Miandry ny valiny",
+      "recu": "Manasa anao hiady tokana izy",
+      "contre_ami": "Manolotra andro hafa izy",
+      "contre_moi": "Nanolotra andro hafa ianao",
+      "fixe": "Voafaritra ny ady tokana",
+      "en_cours": "Mandeha: mifidy ny namanao",
+      "a_toi": "Efa nanomboka: alefaso ny sarinao",
+      "gagne": "Mandresy i {nom}, vato {a} manohitra {b}",
+      "egalite": "Mitovy, vato {n} avy"
+    },
+    "toasts": {
+      "accepter": "Voaray ny ady tokana.",
+      "refuser": "Nolavina ny ady tokana.",
+      "annuler": "Nofoanana ny ady tokana.",
+      "autre_jour": "Nisy andro vaovao naroso."
+    }
   }
 }

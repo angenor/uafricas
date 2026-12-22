@@ -34,6 +34,8 @@ export interface MessageAPI {
   supprime: boolean
   created_at: string
   lu_at: string | null
+  /** Réponse à un statut d'Africanité (fil v2, étape 4) : rappel du défi. */
+  africanite?: { defi: string | null }
 }
 
 interface ApiResponse<T> {

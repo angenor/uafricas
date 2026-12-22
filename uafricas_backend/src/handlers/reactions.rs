@@ -17,7 +17,8 @@ use uuid::Uuid;
 use crate::errors::ApiErreur;
 use crate::handlers::media_detention::exiger_utilisateur_id;
 use crate::handlers::media_social::extraire_utilisateur_id;
-use crate::services::{engagement, publication, reaction};
+use crate::models::notification;
+use crate::services::{africanite, engagement, publication, reaction};
 use crate::ApiResponse;
 
 /// Résumés lus d'un coup, au plus.
@@ -47,7 +48,15 @@ async fn cible(pool: &PgPool, type_objet: &str, objet_id: Uuid) -> Result<(&'sta
 /// Une publication libre ne se réagit que si on peut la lire (étape 3) :
 /// sinon, 200 ou 404 révélerait qu'elle existe.
 async fn lisible(pool: &PgPool, t: &str, objet_id: Uuid, moi: Option<Uuid>) -> Result<bool, ApiErreur> {
-    Ok(t != "publication" || publication::visible(pool, objet_id, moi).await?)
+    Ok(match t {
+        "publication" => publication::visible(pool, objet_id, moi).await?,
+        // Un statut d'Africanité : amis seulement, jamais un visiteur.
+        "africanite" => match moi {
+            Some(m) => africanite::visible(pool, objet_id, m).await?,
+            None => false,
+        },
+        _ => true,
+    })
 }
 
 async fn resume_de(pool: &PgPool, t: &str, objet_id: Uuid, moi: Uuid) -> Result<reaction::Resume, ApiErreur> {
@@ -76,6 +85,13 @@ pub async fn reagir(
         return Err(ApiErreur::Validation("Cet animal n'est pas proposé pour ce contenu".into()));
     }
 
+    let avant: Option<String> =
+        sqlx::query_scalar("SELECT animal FROM social.reaction WHERE type_objet = $1 AND objet_id = $2 AND membre_id = $3")
+            .bind(t)
+            .bind(objet_id)
+            .bind(moi)
+            .fetch_optional(pool.get_ref())
+            .await?;
     sqlx::query(
         "INSERT INTO social.reaction (type_objet, objet_id, membre_id, animal)
          VALUES ($1, $2, $3, $4)
@@ -88,6 +104,12 @@ pub async fn reagir(
     .bind(animal)
     .execute(pool.get_ref())
     .await?;
+
+    // Un statut : l'ami reçoit la réaction dans sa cloche (« X envoyé à Y »).
+    // Jamais « J'aime pas », qui ne quitte pas son auteur.
+    if t == "africanite" && animal != reaction::SECRET && avant.as_deref() != Some(animal) {
+        notifier_reaction_statut(pool.get_ref(), objet_id, moi, animal).await;
+    }
 
     // Décision n° 2 : les sept positifs créditent l'auteur, une fois par membre
     // et par contenu (clé d'idempotence de `crediter_jaime`, partagée avec les
@@ -200,4 +222,42 @@ pub async fn proposer_animal(
         .execute(pool.get_ref())
         .await?;
     Ok(ok(serde_json::json!({})))
+}
+
+/// Libellé français d'un animal, pour la cloche (les textes de la cloche sont
+/// rédigés par le serveur, comme ailleurs sur le site).
+fn libelle_animal(animal: &str) -> &'static str {
+    match animal {
+        "jaime" => "J'aime",
+        "jadore" => "J'adore",
+        "fierte" => "Fierté",
+        "rire" => "Je ris",
+        "emerveille" => "Émerveillé",
+        "tendresse" => "Tendresse",
+        "bravo" => "Bravo !",
+        "bizarre" => "Bizarre",
+        "triste" => "Triste",
+        "force" => "On tient bon",
+        "recueil" => "Je me recueille",
+        _ => "une réaction",
+    }
+}
+
+async fn notifier_reaction_statut(pool: &PgPool, statut: Uuid, moi: Uuid, animal: &str) {
+    let ligne: Option<(Uuid, Option<String>, Option<String>)> = sqlx::query_as(
+        "SELECT a.auteur_id, u.prenom, u.nom FROM social.africanite a, iam.utilisateur u WHERE a.id = $1 AND u.id = $2",
+    )
+    .bind(statut)
+    .bind(moi)
+    .fetch_optional(pool)
+    .await
+    .ok()
+    .flatten();
+    let Some((auteur, prenom, nom)) = ligne else { return };
+    if auteur == moi {
+        return;
+    }
+    let qui = format!("{} {}", prenom.unwrap_or_default(), nom.unwrap_or_default()).trim().to_string();
+    let message = format!("{qui} a réagi à votre Africanité : {}.", libelle_animal(animal));
+    notification::creer_notification(pool, auteur, notification::africanite::REACTION, &message, Some("/")).await;
 }

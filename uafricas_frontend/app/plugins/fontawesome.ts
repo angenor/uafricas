@@ -287,6 +287,7 @@ import {
   faSkull,
   faTimeline,
   faUserGroup,
+  faPeopleArrows,
   faUserLock,
   faUserPen,
 } from '@fortawesome/free-solid-svg-icons'
@@ -343,6 +344,7 @@ library.add(
   faSkull,
   faTimeline,
   faUserGroup,
+  faPeopleArrows,
   faUserLock,
   faUserPen,
   faStopwatch,

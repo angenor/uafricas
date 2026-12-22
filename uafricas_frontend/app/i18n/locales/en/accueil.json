@@ -481,5 +481,146 @@
       "prive": "Privacy violation",
       "autre": "Other"
     }
+  },
+  "africanite": {
+    "titre": "My Africanité",
+    "sous_titre": "Your friends see it for 24 hours",
+    "question": "What would you like to share?",
+    "rangee": "Africanité: your friends’ statuses",
+    "voir_les_miens": "See my statuses",
+    "ajouter": "Add an Africanité",
+    "nouveau": "something new",
+    "defi_releve": "took up today’s challenge",
+    "moment": {
+      "surtitre": "My photo, my video",
+      "titre": "Share a moment",
+      "texte": "A place, a face, a moment from here or elsewhere.",
+      "photo": "Photo",
+      "video": "Video · 30 s",
+      "bouton": "Photo or video"
+    },
+    "defi": {
+      "du_jour": "Today’s challenge",
+      "encore": "{n} h left | {n} h left",
+      "amis": "{n} friend took it up | {n} friends took it up",
+      "relever": "Take up the challenge",
+      "relever_encore": "Take it up again"
+    },
+    "defis_quoi": "What are the 4 challenges?",
+    "autre_defi": "Or another challenge",
+    "plutot_duel": "Rather start a “{defi}” duel with a friend",
+    "defis": {
+      "mode": {
+        "titre": "Afro fashion",
+        "sens": "Wearing beautiful clothing from Africa or from people of African descent.",
+        "aide": "A wrap, a boubou, a jewel, a hat: show what you wear."
+      },
+      "nappy": {
+        "titre": "Nappy style",
+        "sens": "Natural African hairstyles, worn with pride.",
+        "aide": "Afro, braids, cornrows, locs, headwrap: show your natural hair."
+      },
+      "village": {
+        "titre": "Back home",
+        "sens": "Visiting our villages, where our families come from.",
+        "aide": "The yard, the field, the square, the well: show yourself there."
+      },
+      "ancetre": {
+        "titre": "Roots",
+        "sens": "Learning from our elders: we meet them, they share their story.",
+        "aide": "You with a grandmother, a grandfather, an elder. Tell us what they taught you."
+      }
+    },
+    "defi_choisi": "“{defi}” challenge",
+    "duel_photo": "Your photo for the “{defi}” duel",
+    "secondes": "{n} s",
+    "changer": "Change",
+    "video_longue": "Your video lasts {duree}: your friends will see the first 30 seconds.",
+    "legende": "Caption",
+    "legende_placeholder": "Kumasi market this morning",
+    "vus_24h": "Your friends see it for 24 hours.",
+    "erreurs": {
+      "trop_lourde": "This video is too large: 100 MB at most.",
+      "illisible": "This video can’t be played in this browser. Try an MP4 file.",
+      "envoi": "The upload failed. Please try again."
+    },
+    "toasts": {
+      "defi": "“{defi}” challenge taken up. Your friends will see it for 24 hours.",
+      "en_ligne": "Your Africanité is online for 24 hours.",
+      "preparation": "Your video is being prepared: your friends will see it shortly.",
+      "retire": "Status removed."
+    },
+    "preparation": "Your video is being prepared. Your friends will see it as soon as it’s ready.",
+    "en_pause": "Paused",
+    "son_activer": "Turn sound on",
+    "son_couper": "Mute",
+    "vu_par": "Seen by {n} friend | Seen by {n} friends",
+    "retirer": "Remove this status",
+    "retirer_oui": "Yes, remove",
+    "repondre_a": "Reply to {nom}…",
+    "envoyer": "Send",
+    "reponse_envoyee": "Reply sent to {nom} as a private message.",
+    "reponse_de": "Answer by {nom}"
+  },
+  "duel": {
+    "titre": "Start a duel",
+    "sous_titre": "One against one, your friends vote",
+    "quel_defi": "Which challenge?",
+    "avec_qui": "With whom?",
+    "tous": "Everyone",
+    "aucun_ami": "Add friends first to start a duel.",
+    "quel_jour": "Which day do you suggest?",
+    "des_accepte": "As soon as they accept",
+    "des_accepte_aide": "24 hours to post your photos",
+    "jour_precis": "A specific day",
+    "jour_precis_aide": "Up to 30 days ahead",
+    "date": "Date",
+    "heure": "Time",
+    "note_tous": "The first friend who accepts this day plays with you.",
+    "note_ami": "Your friend accepts this day or suggests another: the duel starts when you both agree.",
+    "mot": "A word (optional)",
+    "mot_placeholder": "Show me what you’ve got!",
+    "choisir_ami": "Choose a friend.",
+    "resume_ami": "Duel with {nom} on “{defi}”, {quand}.",
+    "resume_tous": "“{defi}” duel open to your friends, {quand}.",
+    "regle": "Each of you posts a photo, your friends vote for 24 hours.",
+    "lancer": "Start the duel",
+    "lancer_avec_ami": "Start a duel with a friend",
+    "envoye_ami": "Duel sent to {nom}.",
+    "envoye_tous": "Duel sent to your friends.",
+    "erreur": "The duel could not be saved.",
+    "vos_duels": "Your duels",
+    "tout_voir": "See all ({n})",
+    "moins": "Less",
+    "avec": "Duel with {nom}",
+    "ouvert_amis": "Duel open to your friends",
+    "accepte": "I accept",
+    "d_accord": "Agreed",
+    "autre_jour": "Another day",
+    "decliner": "Decline",
+    "proposer": "Suggest",
+    "annuler": "Cancel the duel",
+    "poster": "Post my photo",
+    "photo_attendue": "Photo expected",
+    "a_voter": "Your friends’ duel: {a} against {b}, “{defi}”",
+    "votez": "Vote for the best answer.",
+    "voix_comptee": "Your vote is counted.",
+    "etats": {
+      "attente": "Waiting for their answer",
+      "recu": "They challenge you to a duel",
+      "contre_ami": "They suggest another day",
+      "contre_moi": "You suggested another day",
+      "fixe": "Duel set",
+      "en_cours": "Under way: your friends are voting",
+      "a_toi": "It’s on: post your photo",
+      "gagne": "{nom} wins, {a} votes to {b}",
+      "egalite": "Tie, {n} votes each"
+    },
+    "toasts": {
+      "accepter": "Duel accepted.",
+      "refuser": "Duel declined.",
+      "annuler": "Duel cancelled.",
+      "autre_jour": "New day suggested."
+    }
   }
 }

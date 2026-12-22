@@ -481,5 +481,146 @@
       "prive": "Atteinte à la vie privée",
       "autre": "Autre"
     }
+  },
+  "africanite": {
+    "titre": "Mon Africanité",
+    "sous_titre": "Vos amis la voient pendant 24 h",
+    "question": "Que voulez-vous partager ?",
+    "rangee": "Africanité : les statuts de vos amis",
+    "voir_les_miens": "Voir mes statuts",
+    "ajouter": "Ajouter une Africanité",
+    "nouveau": "du nouveau",
+    "defi_releve": "a relevé le défi du jour",
+    "moment": {
+      "surtitre": "Ma photo, ma vidéo",
+      "titre": "Partager un moment",
+      "texte": "Un lieu, un visage, un instant d’ici ou d’ailleurs.",
+      "photo": "Photo",
+      "video": "Vidéo · 30 s",
+      "bouton": "Photo ou vidéo"
+    },
+    "defi": {
+      "du_jour": "Défi du jour",
+      "encore": "encore {n} h | encore {n} h",
+      "amis": "{n} ami l’a relevé | {n} amis l’ont relevé",
+      "relever": "Relever le défi",
+      "relever_encore": "Relever encore"
+    },
+    "defis_quoi": "Les 4 défis, c’est quoi ?",
+    "autre_defi": "Ou un autre défi",
+    "plutot_duel": "Plutôt lancer un duel « {defi} » avec un ami",
+    "defis": {
+      "mode": {
+        "titre": "Mode afro",
+        "sens": "On se pare d’un bel habit d’Afrique ou des populations afrodescendantes.",
+        "aide": "Un pagne, un boubou, un bijou, un chapeau : montre ce que tu portes."
+      },
+      "nappy": {
+        "titre": "Nappy style",
+        "sens": "Les coiffures naturelles africaines, portées avec fierté.",
+        "aide": "Afro, tresses, nattes, locks, foulard : montre tes cheveux au naturel."
+      },
+      "village": {
+        "titre": "Au village",
+        "sens": "On visite nos villages, ceux d’où viennent les nôtres.",
+        "aide": "La cour, le champ, la place, le puits : montre-toi là-bas."
+      },
+      "ancetre": {
+        "titre": "Racines",
+        "sens": "On apprend de nos aînés : on les rencontre, ils nous partagent leur histoire.",
+        "aide": "Toi avec une grand-mère, un grand-père, un ancien. Dis-nous ce qu’il t’a appris."
+      }
+    },
+    "defi_choisi": "Défi « {defi} »",
+    "duel_photo": "Votre photo pour le duel « {defi} »",
+    "secondes": "{n} s",
+    "changer": "Changer",
+    "video_longue": "Votre vidéo dure {duree} : vos amis en verront les 30 premières secondes.",
+    "legende": "Légende",
+    "legende_placeholder": "Le marché de Kumasi ce matin",
+    "vus_24h": "Vos amis le voient pendant 24 h.",
+    "erreurs": {
+      "trop_lourde": "Cette vidéo est trop lourde : 100 Mo au plus.",
+      "illisible": "Cette vidéo ne se lit pas dans ce navigateur. Essayez un fichier MP4.",
+      "envoi": "L’envoi n’a pas abouti. Réessayez."
+    },
+    "toasts": {
+      "defi": "Défi « {defi} » relevé. Vos amis le verront pendant 24 h.",
+      "en_ligne": "Votre Africanité est en ligne pour 24 h.",
+      "preparation": "Votre vidéo se prépare : vos amis la verront dans un instant.",
+      "retire": "Statut retiré."
+    },
+    "preparation": "Votre vidéo se prépare. Vos amis la verront dès qu’elle sera prête.",
+    "en_pause": "En pause",
+    "son_activer": "Activer le son",
+    "son_couper": "Couper le son",
+    "vu_par": "Vu par {n} ami | Vu par {n} amis",
+    "retirer": "Retirer ce statut",
+    "retirer_oui": "Oui, retirer",
+    "repondre_a": "Répondre à {nom}…",
+    "envoyer": "Envoyer",
+    "reponse_envoyee": "Réponse envoyée à {nom} en message privé.",
+    "reponse_de": "Réponse de {nom}"
+  },
+  "duel": {
+    "titre": "Lancer un duel",
+    "sous_titre": "Un contre un, vos amis votent",
+    "quel_defi": "Sur quel défi ?",
+    "avec_qui": "Avec qui ?",
+    "tous": "Tous",
+    "aucun_ami": "Ajoutez d’abord des amis pour lancer un duel.",
+    "quel_jour": "Quel jour proposez-vous ?",
+    "des_accepte": "Dès qu’il accepte",
+    "des_accepte_aide": "24 h pour poster vos photos",
+    "jour_precis": "Un jour précis",
+    "jour_precis_aide": "Jusqu’à 30 jours à l’avance",
+    "date": "Date",
+    "heure": "Heure",
+    "note_tous": "Le premier ami qui accepte ce jour joue avec vous.",
+    "note_ami": "Votre ami accepte ce jour ou en propose un autre : le duel commence quand vous êtes d’accord.",
+    "mot": "Un mot (facultatif)",
+    "mot_placeholder": "Montre-moi ce que tu as !",
+    "choisir_ami": "Choisissez un ami.",
+    "resume_ami": "Duel avec {nom} sur « {defi} », {quand}.",
+    "resume_tous": "Duel « {defi} » ouvert à vos amis, {quand}.",
+    "regle": "Chacun poste sa photo, vos amis votent pendant 24 h.",
+    "lancer": "Lancer le duel",
+    "lancer_avec_ami": "Lancer un duel avec un ami",
+    "envoye_ami": "Duel envoyé à {nom}.",
+    "envoye_tous": "Duel envoyé à vos amis.",
+    "erreur": "Le duel n’a pas pu être enregistré.",
+    "vos_duels": "Vos duels",
+    "tout_voir": "Tout voir ({n})",
+    "moins": "Moins",
+    "avec": "Duel avec {nom}",
+    "ouvert_amis": "Duel ouvert à vos amis",
+    "accepte": "J’accepte",
+    "d_accord": "D’accord",
+    "autre_jour": "Autre jour",
+    "decliner": "Décliner",
+    "proposer": "Proposer",
+    "annuler": "Annuler le duel",
+    "poster": "Poster ma photo",
+    "photo_attendue": "Photo attendue",
+    "a_voter": "Duel de vos amis : {a} contre {b}, « {defi} »",
+    "votez": "Votez pour la plus belle réponse.",
+    "voix_comptee": "Votre voix est comptée.",
+    "etats": {
+      "attente": "En attente de sa réponse",
+      "recu": "Il vous lance un duel",
+      "contre_ami": "Il propose un autre jour",
+      "contre_moi": "Vous avez proposé un autre jour",
+      "fixe": "Duel fixé",
+      "en_cours": "En cours : vos amis votent",
+      "a_toi": "C’est parti : postez votre photo",
+      "gagne": "{nom} gagne, {a} voix contre {b}",
+      "egalite": "Égalité, {n} voix partout"
+    },
+    "toasts": {
+      "accepter": "Duel accepté.",
+      "refuser": "Duel décliné.",
+      "annuler": "Duel annulé.",
+      "autre_jour": "Nouveau jour proposé."
+    }
   }
 }

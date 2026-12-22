@@ -124,7 +124,12 @@ watch(() => messages.value.length, defilerEnBas)
               <span v-if="m.supprime" class="italic opacity-70">
                 <font-awesome-icon icon="fa-solid fa-ban" class="me-1 text-[11px]" />{{ t('social.messagerie.message_supprime') }}
               </span>
-              <span v-else>{{ m.contenu }}</span>
+              <template v-else>
+                <span v-if="m.africanite" class="mb-1 block border-s-2 border-current ps-2 text-[12px] opacity-80">
+                  {{ m.africanite.defi ? t('social.messagerie.reponse_statut_defi', { defi: t(`accueil.africanite.defis.${m.africanite.defi}.titre`) }) : t('social.messagerie.reponse_statut') }}
+                </span>
+                <span>{{ m.contenu }}</span>
+              </template>
               <span
                 class="block text-[10px] mt-0.5 text-end"
                 :class="m.expediteur_id === moi ? 'text-white/70' : 'text-af-atone'"
