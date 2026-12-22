@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { MODULES_AFRICANS } from '~/utils/navigation-modules'
+import { allureFamille as famille } from '~/utils/famillesAfricans'
 
 /**
  * Porte d'entrée vers toutes les applications, comme la page « Agir » de la
@@ -12,16 +13,6 @@ definePageMeta({ layout: false })
 const { t } = useI18n()
 const { ouvrirEngager } = useEngager()
 
-/** Teintes et dessins des familles, repris de la maquette (FAMILLES_AGIR). */
-const FAMILLES: Record<string, { clair: string, fonce: string, icone: string }> = {
-  africarise: { clair: '#F3E1D3', fonce: '#A74916', icone: 'nid' },
-  opafrica: { clair: '#F8EBCB', fonce: '#8A6200', icone: 'decouvrir' },
-  novagouv: { clair: '#DDEBDA', fonce: '#187A18', icone: 'loupe' },
-  mindshiftlab: { clair: '#DFE0EE', fonce: '#2B2D6E', icone: 'academie' },
-  africanphonie: { clair: '#FBE3D5', fonce: '#B5481F', icone: 'atelier' },
-  africamood: { clair: '#EAD3BF', fonce: '#6B4226', icone: 'micro' },
-}
-
 /** Dessin de chaque application, celui de la maquette. */
 const ICONES_APPS: Record<string, string> = {
   afrolang: 'langues', codimoi: 'bulles', rootstree: 'transmettre', africonnect: 'salut', afroculture: 'accueil',
@@ -32,7 +23,6 @@ const ICONES_APPS: Record<string, string> = {
   vidafrica: 'veiller', tele: 'decouvrir', radio: 'micro',
 }
 
-const famille = (id: string) => FAMILLES[id] ?? FAMILLES.africarise!
 const teinte = (id: string) => ({ '--clair': famille(id).clair, '--fonce': famille(id).fonce })
 
 function aller(id: string) {
