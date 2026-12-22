@@ -1,6 +1,10 @@
 // ════════════════════════════════════════════════════════════════════════════
-// Composable : Notifications
+// Composable : Notifications (la cloche, fil v2, étape 10)
 // ════════════════════════════════════════════════════════════════════════════
+//
+// Le serveur réunit les trois magasins (générique, demandes d'amitié,
+// Africonnect) dans `GET /api/notifications/cloche` : filtres, « Plus tard »,
+// réglages et compteur y sont calculés, jamais ici.
 
 import { ref } from 'vue'
 import { useUserStore } from '~/stores/user'
@@ -8,47 +12,50 @@ import type { FusionDoublonDto } from '~/mocks/notifications'
 
 interface ApiResponse<T> { success: boolean; data: T | null; error: string | null }
 
-/**
- * Forme commune servie à la cloche. `source` dit à quel endpoint renvoyer le
- * marquage « lu » : la plateforme tient DEUX magasins de notifications, dont
- * les routes et les verbes diffèrent.
- */
-export interface NotificationUnifiee {
+export type SourceNotification = 'arbre' | 'amitie' | 'africonnect'
+export type FamilleNotification = 'jeu' | 'amis' | 'applications'
+export type FiltreCloche = 'tout' | 'non_lues' | FamilleNotification
+
+export interface NotificationCloche {
   id: string
-  type_: string
-  message: string
-  /**
-   * Clé i18n du message quand il est composé côté front (Africonnect). Les
-   * consommateurs affichent `message_cle ? t(message_cle) : message` ; le
-   * `message` français reste servi en repli. Pas de `t()` ici : ce composable
-   * est aussi appelé depuis un plugin, hors de tout `setup`.
-   */
-  message_cle?: string
+  source: SourceNotification
+  type: string
+  famille: FamilleNotification
+  message: string | null
   lien_action: string | null
   lu: boolean
-  created_at: string
-  source: 'arbre' | 'africonnect'
+  quand: string
+  acteur?: { id: string, prenom: string, nom: string, photo_url: string | null }
+  demande_id?: string
+  demande_en_attente: boolean
 }
 
-/**
- * Les notifications d'Africonnect ne portent NI message NI lien : la table
- * `retrouve_amis.notification_retrouve` ne stocke qu'un type et l'identifiant
- * de la correspondance. La phrase et la destination sont donc composées ici.
- */
-const LIBELLES_AFRICONNECT: Record<string, string> = {
-  nouvelle_correspondance: 'Une correspondance a été trouvée pour un de vos avis de recherche.',
-  reponse_publique: 'Quelqu\'un a répondu à votre avis de recherche.',
-  acceptation_contact: 'Votre demande de contact a été acceptée.',
-  coordonnees_partagees: 'Des coordonnées viennent de vous être partagées.',
-  correspondance_archivee: 'Une correspondance a été archivée.',
-  avis_suspendu: 'Un de vos avis de recherche a été suspendu.',
-  demande_retrait: 'Une demande de retrait vise un de vos avis de recherche.',
+export interface ReglagesNotifications {
+  jeu: boolean
+  amis: boolean
+  applications: boolean
+  courriel: boolean
 }
 
-/** Clés i18n des mêmes phrases (module `social`), traduites à l'affichage. */
-const CLES_AFRICONNECT: Record<string, string> = Object.fromEntries(
-  Object.keys(LIBELLES_AFRICONNECT).map(type => [type, `social.notifications.africonnect.${type}`]),
-)
+/** Phrases d'Africonnect, composées à l'affichage (la table ne stocke qu'un type). */
+const TYPES_AFRICONNECT = [
+  'nouvelle_correspondance', 'reponse_publique', 'acceptation_contact', 'coordonnees_partagees',
+  'correspondance_archivee', 'avis_suspendu', 'demande_retrait',
+]
+
+/** Clé i18n de la phrase d'une notification sans message stocké. */
+export const cleMessageCloche = (n: NotificationCloche): string | null => {
+  if (n.message) return null
+  if (n.source === 'amitie') return n.type === 'demande_acceptee' ? 'social.amis.notif_demande_acceptee' : 'social.amis.notif_demande_recue'
+  if (n.source === 'africonnect') {
+    return TYPES_AFRICONNECT.includes(n.type) ? `social.notifications.africonnect.${n.type}` : 'social.notifications.africonnect.defaut'
+  }
+  return null
+}
+
+/** Où mène une notification. */
+export const lienCloche = (n: NotificationCloche): string | null =>
+  n.lien_action ?? (n.source === 'amitie' ? '/mon-compte/amis' : null)
 
 const nbNonLues = ref(0)
 
@@ -57,98 +64,66 @@ export const useNotifications = () => {
   const apiBase = config.public.apiBaseUrl as string
   const userStore = useUserStore()
   const enTete = () => ({ Authorization: `Bearer ${userStore.accessToken}` })
+  // Tout POST porte un corps : Nginx de production répond 400 à un POST vide.
+  const poster = <T>(route: string) =>
+    $fetch<ApiResponse<T>>(`${apiBase}${route}`, { method: 'POST', headers: enTete(), body: {} })
 
-  /**
-   * Le compteur additionne les DEUX magasins. La cloche n'en lisait qu'un :
-   * une réponse à un avis de recherche créait bien sa notification en base,
-   * mais rien dans l'interface ne la montrait jamais.
-   */
   const compteurNonLues = async () => {
-    const [arbre, africonnect] = await Promise.allSettled([
-      $fetch<ApiResponse<{ non_lues: number }>>(`${apiBase}/api/notifications/compteur`, { headers: enTete() }),
-      $fetch<ApiResponse<{ notifications_non_lues: number }>>(`${apiBase}/api/retrouve-amis/tableau-de-bord`, { headers: enTete() }),
-    ])
-    let total = 0
-    if (arbre.status === 'fulfilled' && arbre.value.data) total += arbre.value.data.non_lues
-    if (africonnect.status === 'fulfilled' && africonnect.value.data) {
-      total += africonnect.value.data.notifications_non_lues ?? 0
+    try {
+      const r = await $fetch<ApiResponse<{ non_lues: number }>>(`${apiBase}/api/notifications/cloche/compteur`, { headers: enTete() })
+      nbNonLues.value = r.data?.non_lues ?? 0
     }
-    nbNonLues.value = total
-    return total
+    catch {
+      // Compte absent ou jeton expiré : la cloche garde son dernier chiffre.
+    }
+    return nbNonLues.value
   }
 
-  /**
-   * Les deux listes sont fusionnées puis triées par date : l'utilisateur n'a
-   * pas à savoir de quel module vient une notification pour la trouver.
-   * `allSettled` : qu'un magasin tombe ne doit pas vider l'autre.
-   */
-  const listerNotifications = async (page = 1, type?: string): Promise<ApiResponse<NotificationUnifiee[]>> => {
-    const [arbre, africonnect] = await Promise.allSettled([
-      $fetch<ApiResponse<any[]>>(`${apiBase}/api/notifications`, { headers: enTete(), query: { page, type } }),
-      $fetch<ApiResponse<{ notifications: any[] }>>(`${apiBase}/api/retrouve-amis/notifications`, { headers: enTete(), query: { page, par_page: 20 } }),
-    ])
-
-    const items: NotificationUnifiee[] = []
-
-    if (arbre.status === 'fulfilled' && arbre.value.data) {
-      for (const n of arbre.value.data) {
-        // Le serveur sérialise ce champ `type` (`#[serde(rename = "type")]`),
-        // `type` étant un mot réservé côté Rust comme ici. L'étaler tel quel
-        // laissait les items de ce magasin SANS `type_`, alors que ceux
-        // d'Africonnect n'ont que celui-là : chaque consommateur en lisait un
-        // et se retrouvait aveugle sur la moitié de la liste, sans erreur.
-        items.push({ ...n, type_: n.type, source: 'arbre' })
-      }
-    }
-
-    if (africonnect.status === 'fulfilled' && africonnect.value.data?.notifications) {
-      for (const n of africonnect.value.data.notifications) {
-        items.push({
-          id: n.id,
-          type_: n.type_notif,
-          message: LIBELLES_AFRICONNECT[n.type_notif] ?? 'Nouvelle activité sur vos avis de recherche.',
-          message_cle: CLES_AFRICONNECT[n.type_notif] ?? 'social.notifications.africonnect.defaut',
-          // Sans correspondance rattachée, on renvoie vers la liste : un lien
-          // vers un détail inexistant vaut moins qu'un lien vers l'ensemble.
-          lien_action: n.correspondance_id
-            ? `/retrouve-amis/correspondances/${n.correspondance_id}`
-            : '/retrouve-amis/correspondances',
-          lu: n.lu,
-          created_at: n.created_at,
-          source: 'africonnect',
-        })
-      }
-    }
-
-    items.sort((a, b) => +new Date(b.created_at) - +new Date(a.created_at))
-    return { success: true, data: items, error: null }
+  const listerCloche = async (filtre: FiltreCloche = 'tout', page = 1) => {
+    const r = await $fetch<ApiResponse<{ notifications: NotificationCloche[], non_lues: number, suite: boolean }>>(
+      `${apiBase}/api/notifications/cloche`,
+      { headers: enTete(), query: { filtre, page } },
+    )
+    if (r.data) nbNonLues.value = r.data.non_lues
+    return r.data ?? { notifications: [], non_lues: 0, suite: false }
   }
 
-  /**
-   * Le verbe ET la route diffèrent d'un magasin à l'autre. Trois conventions
-   * cohabitent côté serveur, et il ne faut pas les confondre :
-   *   - arbre / générique : POST  `/api/notifications/{id}/lire`
-   *   - africonnect       : PATCH `/api/retrouve-amis/notifications/{id}/lire`
-   *   - amitié            : PATCH `/api/amities/notifications/{id}/lu`
-   * C'est la troisième qui dit `/lu` ; la deuxième dit `/lire` comme la
-   * première. Viser `/lu` sur `retrouve-amis` donnait un 404 silencieux.
-   */
-  const marquerLue = async (id: string, source: 'arbre' | 'africonnect' = 'arbre') => {
-    const r = source === 'africonnect'
-      ? await $fetch<ApiResponse<any>>(`${apiBase}/api/retrouve-amis/notifications/${id}/lire`, { method: 'PATCH', headers: enTete() })
-      : await $fetch<ApiResponse<any>>(`${apiBase}/api/notifications/${id}/lire`, { method: 'POST', headers: enTete() })
-    if (r.success) nbNonLues.value = Math.max(0, nbNonLues.value - 1)
-    return r
+  const marquerLue = async (n: NotificationCloche) => {
+    if (n.lu) return
+    await poster(`/api/notifications/cloche/${n.source}/${n.id}/lire`)
+    n.lu = true
+    nbNonLues.value = Math.max(0, nbNonLues.value - 1)
+  }
+
+  /** « Plus tard » : la notification revient dans 24 h, non lue. */
+  const plusTard = async (n: NotificationCloche) => {
+    await poster(`/api/notifications/cloche/${n.source}/${n.id}/plus-tard`)
+    if (!n.lu) nbNonLues.value = Math.max(0, nbNonLues.value - 1)
   }
 
   const toutMarquerLu = async () => {
-    const [a, b] = await Promise.allSettled([
-      $fetch<ApiResponse<any>>(`${apiBase}/api/notifications/tout-lire`, { method: 'POST', headers: enTete() }),
-      $fetch<ApiResponse<any>>(`${apiBase}/api/retrouve-amis/notifications/tout-lire`, { method: 'PATCH', headers: enTete() }),
-    ])
+    await poster('/api/notifications/cloche/tout-lire')
     nbNonLues.value = 0
-    return { success: a.status === 'fulfilled' || b.status === 'fulfilled', data: null, error: null }
   }
+
+  /** « Accepter » sur place : une demande d'amitié ou un duel proposé. */
+  const accepter = async (n: NotificationCloche) => {
+    if (n.source === 'amitie' && n.demande_id) {
+      await poster(`/api/amities/demandes/${n.demande_id}/accepter`)
+    }
+    else {
+      const duel = n.lien_action?.match(/^\/activites\/duels\/([0-9a-f-]{36})$/)?.[1]
+      if (!duel) throw new Error('rien à accepter')
+      await poster(`/api/jeu/duels/${duel}/accepter`)
+    }
+    await marquerLue(n)
+  }
+
+  const lireReglages = async () =>
+    (await $fetch<ApiResponse<ReglagesNotifications>>(`${apiBase}/api/notifications/reglages`, { headers: enTete() })).data
+
+  const enregistrerReglages = async (r: ReglagesNotifications) =>
+    (await $fetch<ApiResponse<ReglagesNotifications>>(`${apiBase}/api/notifications/reglages`, { method: 'PUT', headers: enTete(), body: r })).data
 
   const detecterDoublons = async () =>
     $fetch<ApiResponse<any>>(`${apiBase}/api/arbre/doublons`, { headers: enTete() })
@@ -160,7 +135,8 @@ export const useNotifications = () => {
     $fetch<ApiResponse<any>>(`${apiBase}/api/arbre/doublons/fusionner`, { method: 'POST', headers: enTete(), body: dto })
 
   return {
-    nbNonLues, compteurNonLues, listerNotifications, marquerLue, toutMarquerLu,
+    nbNonLues, compteurNonLues, listerCloche, marquerLue, plusTard, toutMarquerLu, accepter,
+    lireReglages, enregistrerReglages,
     detecterDoublons, ignorerDoublon, fusionnerDoublons,
   }
 }

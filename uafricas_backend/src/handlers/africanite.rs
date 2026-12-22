@@ -804,9 +804,10 @@ pub async fn lancer_duel(pool: web::Data<PgPool>, req: HttpRequest, corps: web::
     .await?;
     if let Some(ami) = corps.ami_id {
         let nom = nom_de(pool, moi).await;
-        notification::creer_notification(
+        notification::creer_notification_de(
             pool,
             ami,
+            moi,
             notification::africanite::DUEL_RECU,
             &format!("{nom} vous lance un duel d'Africanité."),
             Some("/?duel=1"),

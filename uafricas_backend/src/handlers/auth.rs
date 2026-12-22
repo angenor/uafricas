@@ -4,7 +4,6 @@ use chrono::{Duration, Utc};
 use futures_util::StreamExt;
 use serde::{Deserialize, Serialize};
 use sqlx::PgPool;
-use std::io::Write;
 use uuid::Uuid;
 
 use crate::config::{JwtConfig, SmtpConfig};

@@ -25,8 +25,8 @@ fn extraire_utilisateur_id(req: &HttpRequest) -> Result<Uuid, ApiErreur> {
 // GET /api/notifications/compteur
 pub async fn compteur_notifications(req: HttpRequest, pool: web::Data<PgPool>) -> Result<HttpResponse, ApiErreur> {
     let uid = extraire_utilisateur_id(&req)?;
-    let (nb,): (i64,) = sqlx::query_as("SELECT COUNT(*) FROM arbre_genealogique.notifications WHERE destinataire_id = $1 AND lu = FALSE")
-        .bind(uid).fetch_one(pool.get_ref()).await?;
+    // Même compte que la cloche : trois magasins, réglages et « Plus tard » compris.
+    let nb = crate::handlers::cloche::compter(pool.get_ref(), uid).await?;
     Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(json!({"non_lues": nb})), error: None }))
 }
 

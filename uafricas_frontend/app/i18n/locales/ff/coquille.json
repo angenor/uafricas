@@ -367,5 +367,43 @@
   },
   "editeur": {
     "placeholder": "Fuɗɗee winndude ko nder mon..."
+  },
+  "cloche": {
+    "titre": "Tintine",
+    "aria_nouvelles": "Tintine, {n} kesal | Tintine, {n} keseeji",
+    "nouvelles": "{n} kesal | {n} keseeji",
+    "tout_lu": "Maantin fof jangaama",
+    "regler": "Teeltu tintine",
+    "prevenir": "Tintin am e",
+    "reglage_jeu": "Fijirde: hare, ligue, hoɗɗaare",
+    "reglage_amis": "Sobbe am: ɗaɓɓi, jaabtooje, inndireeje",
+    "reglage_applications": "Jaaɓnirgal: maandeeji, winndannde",
+    "courriel": "Heɓde kadi iimeel",
+    "courriel_aide": "Ngam fijirde: battane ligue, jokkondiral, hoɗɗaaje.",
+    "enregistre": "Teeltuuji ndii danndaama.",
+    "filtres_aria": "Suɓo tintine",
+    "filtre": {
+      "tout": "Fof",
+      "non_lues": "Jangaaka",
+      "jeu": "Fijirde",
+      "amis": "Sobbe",
+      "applications": "Jaaɓnirɗe"
+    },
+    "groupe": {
+      "aujourdhui": "Hannde",
+      "semaine": "Ndee yontere",
+      "plus_tot": "Ko adii"
+    },
+    "accepter": "Jaɓ",
+    "plus_tard": "Ɓooyde seeɗa",
+    "voir_ligue": "Yiy ligue",
+    "fait_ami": "Jooni on sobbe.",
+    "fait_duel": "Hare jaɓaama: ko an woni.",
+    "fait_plus_tard": "Siftinde e nder waktuuji 24.",
+    "echec": "Waawaa jooni. Fuɗɗito.",
+    "aucune": "Alaa ko kesum.",
+    "aucune_filtre": "Alaa hay huunde e ndee suɓannde.",
+    "plus_anciennes": "Ɓuri booyde",
+    "voir_toutes": "Yiy tintine fof"
   }
 }

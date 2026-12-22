@@ -367,5 +367,43 @@
   },
   "editeur": {
     "placeholder": "ይዘትዎን መጻፍ ይጀምሩ..."
+  },
+  "cloche": {
+    "titre": "ማሳወቂያዎች",
+    "aria_nouvelles": "ማሳወቂያዎች፣ {n} አዲስ | ማሳወቂያዎች፣ {n} አዲስ",
+    "nouvelles": "{n} አዲስ | {n} አዲስ",
+    "tout_lu": "ሁሉንም እንደተነበበ ምልክት አድርግ",
+    "regler": "ማሳወቂያዎችን አስተካክል",
+    "prevenir": "ስለዚህ አሳውቀኝ",
+    "reglage_jeu": "ጨዋታ፦ ፍልሚያዎች፣ ሊጎች፣ ውድድሮች",
+    "reglage_amis": "ጓደኞቼ፦ ጥያቄዎች፣ ምላሾች፣ መጠቀሶች",
+    "reglage_applications": "መተግበሪያዎች፦ ባጆች፣ ልጥፎች",
+    "courriel": "ኢሜይልም ይላክልኝ",
+    "courriel_aide": "ለጨዋታ፦ የሊግ ውጤቶች፣ ተከታታይ ቀናት፣ ውድድሮች።",
+    "enregistre": "ቅንብሮች ተቀምጠዋል።",
+    "filtres_aria": "ማሳወቂያዎችን አጣራ",
+    "filtre": {
+      "tout": "ሁሉም",
+      "non_lues": "ያልተነበቡ",
+      "jeu": "ጨዋታ",
+      "amis": "ጓደኞች",
+      "applications": "መተግበሪያዎች"
+    },
+    "groupe": {
+      "aujourdhui": "ዛሬ",
+      "semaine": "በዚህ ሳምንት",
+      "plus_tot": "ቀደም ብሎ"
+    },
+    "accepter": "ተቀበል",
+    "plus_tard": "በኋላ",
+    "voir_ligue": "ሊጉን ተመልከት",
+    "fait_ami": "አሁን ጓደኛሞች ናችሁ።",
+    "fait_duel": "ፍልሚያው ተቀብሏል፦ የእርስዎ ተራ ነው።",
+    "fait_plus_tard": "በ24 ሰዓት ውስጥ ማስታወሻ።",
+    "echec": "አሁን አይቻልም። እንደገና ይሞክሩ።",
+    "aucune": "አዲስ ነገር የለም።",
+    "aucune_filtre": "በዚህ ማጣሪያ ውስጥ ምንም የለም።",
+    "plus_anciennes": "የቆዩ",
+    "voir_toutes": "ሁሉንም ማሳወቂያዎች ተመልከት"
   }
 }

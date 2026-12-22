@@ -367,5 +367,43 @@
   },
   "editeur": {
     "placeholder": "Ẹ bẹ̀rẹ̀ sí í kọ àkóónú yín..."
+  },
+  "cloche": {
+    "titre": "Àwọn ìfitónilétí",
+    "aria_nouvelles": "Ìfitónilétí, {n} tuntun | Ìfitónilétí, {n} tuntun",
+    "nouvelles": "{n} tuntun | {n} tuntun",
+    "tout_lu": "Sàmì gbogbo rẹ̀ bí a ti kà á",
+    "regler": "Ṣàtúnṣe ìfitónilétí",
+    "prevenir": "Sọ fún mi nípa",
+    "reglage_jeu": "Eré: ìdíje méjì, líìgì, ìdíje",
+    "reglage_amis": "Àwọn ọ̀rẹ́ mi: ìbéèrè, ìfèsì, ìdárúkọ",
+    "reglage_applications": "Àwọn ohun èlò: àmì ẹ̀yẹ, àtẹ̀jáde",
+    "courriel": "Gba ímeèlì pẹ̀lú",
+    "courriel_aide": "Fún eré: èsì líìgì, ọjọ́ tí ó tẹ̀léra, ìdíje.",
+    "enregistre": "A ti fi ètò pamọ́.",
+    "filtres_aria": "Ṣe àlẹ̀mọ́ ìfitónilétí",
+    "filtre": {
+      "tout": "Gbogbo",
+      "non_lues": "Tí a kò tíì kà",
+      "jeu": "Eré",
+      "amis": "Ọ̀rẹ́",
+      "applications": "Àwọn ohun èlò"
+    },
+    "groupe": {
+      "aujourdhui": "Lónìí",
+      "semaine": "Ọ̀sẹ̀ yìí",
+      "plus_tot": "Ṣáájú"
+    },
+    "accepter": "Gbà",
+    "plus_tard": "Nígbà míì",
+    "voir_ligue": "Wo líìgì",
+    "fait_ami": "Ẹ ti di ọ̀rẹ́ báyìí.",
+    "fait_duel": "A ti gba ìdíje: ìwọ ni.",
+    "fait_plus_tard": "Ìrántí ní wákàtí 24.",
+    "echec": "Kò ṣeé ṣe báyìí. Gbìyànjú lẹ́ẹ̀kan sí i.",
+    "aucune": "Kò sí nǹkan tuntun.",
+    "aucune_filtre": "Kò sí nǹkan nínú àlẹ̀mọ́ yìí.",
+    "plus_anciennes": "Àtijọ́",
+    "voir_toutes": "Wo gbogbo ìfitónilétí"
   }
 }

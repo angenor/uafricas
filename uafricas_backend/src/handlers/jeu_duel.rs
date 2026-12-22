@@ -390,9 +390,10 @@ async fn creer_duel(
 
     let module_libelle = libelle_module(pool, module).await;
     let qui = prenom(pool, moi).await;
-    notification::creer_notification(
+    notification::creer_notification_de(
         pool,
         adversaire,
+        moi,
         notification::jeu::DUEL_PROPOSE,
         &if mode == "direct" {
             format!("{qui} vous défie en direct sur {module_libelle}")

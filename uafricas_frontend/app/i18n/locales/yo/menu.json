@@ -11,7 +11,9 @@
     "ranger_aria": "Ká òpó àkójọ jọ",
     "rouvrir_aria": "Tún òpó àkójọ ṣí",
     "fermer_panneau": "Pa dé",
-    "autres_applications": "Àwọn áàpù mìíràn : {categorie}"
+    "autres_applications": "Àwọn áàpù mìíràn : {categorie}",
+    "engager": "Kópa",
+    "se_divertir": "Ṣeré"
   },
   "explorer": {
     "titre": "Ṣàwárí",
@@ -143,7 +145,9 @@
     "titre": "Gbé ìgbésẹ̀",
     "slogan": "Áfíríkà, Orílẹ̀-èdè kan fún ìdàgbàsókè alágbero",
     "meta_description": "Àwọn áàpù mọ́kànlélógún ti AfricanS, tí a tò sí ẹ̀ka mẹ́fà.",
-    "voir_tout": "Wo gbogbo rẹ̀"
+    "voir_tout": "Wo gbogbo rẹ̀",
+    "commencer_titre": "Ẹ kò mọ ibi tí ẹ ó ti bẹ̀rẹ̀?",
+    "commencer_texte": "Dá èrò kan, fi wákàtí ìmọ̀ kan sílẹ̀, kọ́ èdè kan: yan ọ̀nà tí ẹ ó gbà kópa."
   },
   "categorie": {
     "applications": "Àwọn áàpù",
@@ -162,5 +166,54 @@
     "p8": "Ibùdó ìrìn-àjò afẹ́ Áfíríkà",
     "p9": "Ìwà àti àwọn ìṣe rere",
     "p10": "Àwọn èdè ìbílẹ̀ Áfíríkà"
+  },
+  "engager": {
+    "titre": "Kópa",
+    "chapeau": "Ṣe nǹkan gidi fún ìdàgbàsókè ilẹ̀ Áfíríkà. Yan ibi tí ẹ ó ti bẹ̀rẹ̀.",
+    "organisation": "Ṣé ẹ ń ṣojú àjọ kan?",
+    "organisation_aide": "Darapọ̀ mọ́ nẹ́tíwọ́ọ̀kì àwọn alábàáṣiṣẹ́pọ̀ wa.",
+    "partenaire": "Di alábàáṣiṣẹ́pọ̀",
+    "facons": {
+      "expertise": {
+        "titre": "Mú ìmọ̀ ìjìnlẹ̀ mi wá",
+        "texte": "Pín ìmọ̀ yín pẹ̀lú ilẹ̀ Áfíríkà: ìlera, òfin, ìṣúná, iṣẹ́ àgbẹ̀…",
+        "geste": "Di amòye"
+      },
+      "financer": {
+        "titre": "Ṣe ìnáwó iṣẹ́ àkànṣe",
+        "texte": "Ṣe àtìlẹ́yìn fún àwọn ìgbésẹ̀ tó dára, nílé tàbí nítòsí yín.",
+        "geste": "Ṣe ìnáwó"
+      },
+      "innovation": {
+        "titre": "Pín ohun àtinúdá",
+        "texte": "Jẹ́ kí a mọ èrò tuntun, àdáṣe tàbí ọgbọ́n iṣẹ́ kan.",
+        "geste": "Pín"
+      },
+      "idee": {
+        "titre": "Dá èrò kan",
+        "texte": "Fún ìlú tàbí orílẹ̀-èdè yín. Àwọn míì á mú un dára pẹ̀lú yín.",
+        "geste": "Dábàá"
+      },
+      "initiative": {
+        "titre": "Darapọ̀ mọ́ ìgbésẹ̀ kan",
+        "texte": "Ilé iṣẹ́, ilé ẹ̀kọ́ tàbí ẹgbẹ́ àjùmọ̀ṣe kan nítòsí yín ń wá ọwọ́.",
+        "geste": "Wo àwọn ìgbésẹ̀"
+      },
+      "langue": {
+        "titre": "Kọ́ èdè kan",
+        "texte": "Darí ìpàdé kan, gba ọ̀rọ̀ kan sílẹ̀, fọwọ́ sí ti àwọn míì.",
+        "geste": "Kọ́ni"
+      },
+      "mission": {
+        "titre": "Lọ fún iṣẹ́ àkànṣe",
+        "texte": "Ìdúró ọ̀sẹ̀ díẹ̀ láti kọ́ni, tọ́jú tàbí kọ́lé.",
+        "geste": "Wo àwọn iṣẹ́"
+      },
+      "pratique": {
+        "titre": "Kí ìṣe rere kan",
+        "texte": "Jẹ́ kí a mọ ohun tó ń ṣiṣẹ́, kí àwọn míì lè gbà á.",
+        "geste": "Kí"
+      }
+    }
   }
 }

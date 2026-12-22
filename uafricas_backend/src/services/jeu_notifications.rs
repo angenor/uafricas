@@ -280,7 +280,13 @@ async fn publier(pool: &PgPool, smtp: &SmtpConfig, n: &Notification<'_>) -> Resu
     .fetch_optional(pool)
     .await?
     .and_then(|(email, prenom, jeton): (Option<String>, Option<String>, Uuid)| email.map(|e| (e, prenom, jeton)));
-    let emails_jeu: bool = sqlx::query_scalar("SELECT emails_jeu FROM jeu.preference_notification WHERE utilisateur_id = $1")
+    // « Recevoir aussi un e-mail » de la cloche (non coché par défaut) ET le
+    // réglage propre au jeu : les deux doivent laisser passer.
+    let emails_jeu: bool = sqlx::query_scalar(
+        "SELECT p.emails_jeu AND COALESCE((SELECT r.courriel AND r.jeu FROM social.reglage_notification r
+                                            WHERE r.membre_id = p.utilisateur_id), FALSE)
+           FROM jeu.preference_notification p WHERE p.utilisateur_id = $1",
+    )
         .bind(n.utilisateur_id)
         .fetch_one(pool)
         .await?;

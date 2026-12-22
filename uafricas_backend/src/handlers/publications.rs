@@ -430,8 +430,8 @@ async fn publications_du_jour<'e>(exec: impl sqlx::PgExecutor<'e>, moi: Uuid) ->
 /// Prévient les amis identifiés qui peuvent lire la publication (jamais ceux
 /// qui ne la verraient pas : la notification la révélerait).
 pub async fn notifier_mentions(pool: &PgPool, id: Uuid) {
-    let lignes: Vec<(Uuid, Option<String>)> = sqlx::query_as(
-        "SELECT m.membre_id, u.prenom FROM social.mention m
+    let lignes: Vec<(Uuid, Option<String>, Uuid)> = sqlx::query_as(
+        "SELECT m.membre_id, u.prenom, p.auteur_id FROM social.mention m
            JOIN social.publication p ON p.id = m.publication_id
            JOIN iam.utilisateur u ON u.id = p.auteur_id
           WHERE m.publication_id = $1 AND m.membre_id IS NOT NULL",
@@ -440,12 +440,13 @@ pub async fn notifier_mentions(pool: &PgPool, id: Uuid) {
     .fetch_all(pool)
     .await
     .unwrap_or_default();
-    for (membre, prenom) in lignes {
+    for (membre, prenom, auteur) in lignes {
         if regle::visible(pool, id, Some(membre)).await.unwrap_or(false) {
             let qui = prenom.unwrap_or_else(|| "Un ami".into());
-            notification::creer_notification(
+            notification::creer_notification_de(
                 pool,
                 membre,
+                auteur,
                 notification::fil::MENTION,
                 &format!("{qui} vous a identifié dans une publication."),
                 Some("/"),

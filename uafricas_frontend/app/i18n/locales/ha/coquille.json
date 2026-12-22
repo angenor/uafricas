@@ -367,5 +367,43 @@
   },
   "editeur": {
     "placeholder": "Fara rubuta abin da kuke son wallafawa..."
+  },
+  "cloche": {
+    "titre": "Sanarwa",
+    "aria_nouvelles": "Sanarwa, {n} sabuwa | Sanarwa, {n} sababbi",
+    "nouvelles": "{n} sabuwa | {n} sababbi",
+    "tout_lu": "Yi alama an karanta duka",
+    "regler": "Saita sanarwa",
+    "prevenir": "Sanar da ni game da",
+    "reglage_jeu": "Wasa: fafatawa, gasar lig, gasa",
+    "reglage_amis": "Abokaina: buƙatu, martani, ambato",
+    "reglage_applications": "Manhajoji: lambobin yabo, wallafe-wallafe",
+    "courriel": "Karɓi imel ma",
+    "courriel_aide": "Don wasa: sakamakon lig, jerin kwanaki, gasa.",
+    "enregistre": "An adana saituna.",
+    "filtres_aria": "Tace sanarwa",
+    "filtre": {
+      "tout": "Duka",
+      "non_lues": "Ba a karanta ba",
+      "jeu": "Wasa",
+      "amis": "Abokai",
+      "applications": "Manhajoji"
+    },
+    "groupe": {
+      "aujourdhui": "Yau",
+      "semaine": "Wannan makon",
+      "plus_tot": "A baya"
+    },
+    "accepter": "Karɓa",
+    "plus_tard": "Anjima",
+    "voir_ligue": "Duba lig",
+    "fait_ami": "Yanzu ku abokai ne.",
+    "fait_duel": "An karɓi fafatawa: lokacinka ne.",
+    "fait_plus_tard": "Tunatarwa cikin awa 24.",
+    "echec": "Ba zai yiwu ba yanzu. Sake gwadawa.",
+    "aucune": "Babu sabon abu.",
+    "aucune_filtre": "Babu komai a wannan tacewa.",
+    "plus_anciennes": "Na baya",
+    "voir_toutes": "Duba duk sanarwa"
   }
 }

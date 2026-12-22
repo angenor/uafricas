@@ -48,7 +48,7 @@
             <span v-if="d.mot" class="text-af-corps italic">« {{ d.mot }} »</span>
 
             <span v-if="d.a_repondre && autreJour !== d.id" class="mt-1 flex flex-wrap gap-1.5">
-              <button type="button" class="min-h-8 rounded bg-af-chocolat px-3 font-semibold text-af-surface" @click="decider(d, 'accepter')">
+              <button type="button" class="min-h-8 rounded border border-af-encre px-3 font-semibold text-af-encre hover:border-af-chocolat hover:text-af-chocolat" @click="decider(d, 'accepter')">
                 {{ d.propose_par === d.lanceur.id ? t('accueil.duel.accepte') : t('accueil.duel.d_accord') }}
               </button>
               <button type="button" class="min-h-8 rounded border border-af-chocolat px-3 font-semibold text-af-chocolat" @click="autreJour = d.id">{{ t('accueil.duel.autre_jour') }}</button>
@@ -59,9 +59,9 @@
               <select v-model="heureAutre" class="min-h-8 rounded border border-af-bordure bg-af-surface px-1.5" :aria-label="t('accueil.duel.heure')">
                 <option v-for="h in HEURES" :key="h" :value="h">{{ h }} h</option>
               </select>
-              <button type="submit" class="min-h-8 rounded bg-af-chocolat px-3 font-semibold text-af-surface">{{ t('accueil.duel.proposer') }}</button>
+              <button type="submit" class="min-h-8 rounded border border-af-encre px-3 font-semibold text-af-encre hover:border-af-chocolat hover:text-af-chocolat">{{ t('accueil.duel.proposer') }}</button>
             </form>
-            <button v-if="d.peut_poster" type="button" class="mt-1 min-h-8 self-start rounded bg-af-chocolat px-3 font-semibold text-af-surface" @click="$emit('photo', d)">{{ t('accueil.duel.poster') }}</button>
+            <button v-if="d.peut_poster" type="button" class="mt-1 min-h-8 self-start rounded border border-af-encre px-3 font-semibold text-af-encre hover:border-af-chocolat hover:text-af-chocolat" @click="$emit('photo', d)">{{ t('accueil.duel.poster') }}</button>
             <button v-if="d.mon_role === 'lanceur' && d.etat === 'attente'" type="button" class="mt-1 self-start text-af-atone hover:underline" @click="decider(d, 'annuler')">{{ t('accueil.duel.annuler') }}</button>
           </div>
         </li>

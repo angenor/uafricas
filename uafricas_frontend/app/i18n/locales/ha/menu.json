@@ -11,7 +11,9 @@
     "ranger_aria": "Naɗe ginshiƙin menu",
     "rouvrir_aria": "Sake buɗe ginshiƙin menu",
     "fermer_panneau": "Rufe",
-    "autres_applications": "Sauran manhajoji: {categorie}"
+    "autres_applications": "Sauran manhajoji: {categorie}",
+    "engager": "Shiga",
+    "se_divertir": "Nishaɗi"
   },
   "explorer": {
     "titre": "Bincika",
@@ -143,7 +145,9 @@
     "titre": "Ɗauki mataki",
     "slogan": "Afirka, Al'umma ɗaya don ci gaba mai ɗorewa",
     "meta_description": "Manhajoji ashirin da ɗaya na AfricanS, an jera su cikin rukunoni shida.",
-    "voir_tout": "Duba duka"
+    "voir_tout": "Duba duka",
+    "commencer_titre": "Ba ku san ta ina za ku fara ba?",
+    "commencer_texte": "Ba da shawara, ba da awa ɗaya na ilimi, isar da harshe: zaɓi hanyarka ta shiga."
   },
   "categorie": {
     "applications": "Manhajoji",
@@ -162,5 +166,54 @@
     "p8": "Cibiyar yawon buɗe ido ta Afirka",
     "p9": "Ɗabi'u da kyawawan halaye",
     "p10": "Harsunan gida na Afirka"
+  },
+  "engager": {
+    "titre": "Shiga",
+    "chapeau": "Ɗauki mataki na zahiri don ci gaban nahiyar. Zaɓi inda za ka fara.",
+    "organisation": "Kana wakiltar ƙungiya?",
+    "organisation_aide": "Shiga cibiyar abokan hulɗarmu.",
+    "partenaire": "Zama abokin hulɗa",
+    "facons": {
+      "expertise": {
+        "titre": "Kawo ƙwarewata",
+        "texte": "Raba ƙwarewarka da nahiyar: lafiya, shari’a, kuɗi, noma…",
+        "geste": "Zama ƙwararre"
+      },
+      "financer": {
+        "titre": "Ɗauki nauyin aiki",
+        "texte": "Tallafa wa shirye-shirye masu kyau, a gida ko kusa da kai.",
+        "geste": "Ɗauki nauyi"
+      },
+      "innovation": {
+        "titre": "Raba sabuwar ƙirƙira",
+        "texte": "Sanar da sabuwar dabara, ƙirƙira ko fasaha.",
+        "geste": "Raba"
+      },
+      "idee": {
+        "titre": "Ba da shawara",
+        "texte": "Don garinka ko ƙasarka. Wasu suna inganta ta tare da kai.",
+        "geste": "Ba da shawara"
+      },
+      "initiative": {
+        "titre": "Shiga wani shiri",
+        "texte": "Wani bita, makaranta ko ƙungiyar haɗin kai kusa da kai na neman hannu.",
+        "geste": "Duba shirye-shirye"
+      },
+      "langue": {
+        "titre": "Isar da harshe",
+        "texte": "Jagorantar taro, naɗar kalma, tabbatar da na wasu.",
+        "geste": "Isar"
+      },
+      "mission": {
+        "titre": "Tafi aiki",
+        "texte": "Zama na ’yan makonni don horarwa, kula ko gini.",
+        "geste": "Duba ayyuka"
+      },
+      "pratique": {
+        "titre": "Yaba kyakkyawar al’ada",
+        "texte": "Sanar da abin da ke aiki, don wasu su ɗauka.",
+        "geste": "Yaba"
+      }
+    }
   }
 }

@@ -259,5 +259,5 @@ async fn notifier_reaction_statut(pool: &PgPool, statut: Uuid, moi: Uuid, animal
     }
     let qui = format!("{} {}", prenom.unwrap_or_default(), nom.unwrap_or_default()).trim().to_string();
     let message = format!("{qui} a réagi à votre Africanité : {}.", libelle_animal(animal));
-    notification::creer_notification(pool, auteur, notification::africanite::REACTION, &message, Some("/")).await;
+    notification::creer_notification_de(pool, auteur, moi, notification::africanite::REACTION, &message, Some("/")).await;
 }

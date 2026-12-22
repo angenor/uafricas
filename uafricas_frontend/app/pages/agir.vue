@@ -5,6 +5,7 @@ import { MODULES_AFRICANS } from '~/utils/navigation-modules'
 definePageMeta({ layout: false })
 
 const { t } = useI18n()
+const { ouvrirEngager } = useEngager()
 
 useHead({
   title: () => `${t('menu.agir.titre')} : AfricanS`,
@@ -56,5 +57,16 @@ useHead({
         </NuxtLink>
       </section>
     </div>
+
+    <!-- Note, partie 4 : « Agir » mène aussi à « S'engager ». -->
+    <footer class="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-af-bordure bg-af-surface p-5">
+      <div class="min-w-0">
+        <h2 class="text-[20px]/[1.25]">{{ t('menu.agir.commencer_titre') }}</h2>
+        <p class="mt-1 text-[14px]/[1.5] text-af-corps">{{ t('menu.agir.commencer_texte') }}</p>
+      </div>
+      <button type="button" class="rounded bg-af-chocolat px-5 py-2.5 text-[15px] font-semibold text-af-surface hover:bg-af-encre" aria-haspopup="dialog" @click="ouvrirEngager">
+        {{ t('menu.nav.engager') }}
+      </button>
+    </footer>
   </NuxtLayout>
 </template>

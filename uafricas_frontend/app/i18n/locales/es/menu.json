@@ -11,7 +11,9 @@
     "ranger_aria": "Plegar la columna del menú",
     "rouvrir_aria": "Volver a abrir la columna del menú",
     "fermer_panneau": "Cerrar",
-    "autres_applications": "Otras aplicaciones: {categorie}"
+    "autres_applications": "Otras aplicaciones: {categorie}",
+    "engager": "Comprometerse",
+    "se_divertir": "Divertirse"
   },
   "explorer": {
     "titre": "Explorar",
@@ -143,7 +145,9 @@
     "titre": "Actuar",
     "slogan": "África, una Nación para el desarrollo sostenible",
     "meta_description": "Las veintiuna aplicaciones de AfricanS, ordenadas en seis categorías.",
-    "voir_tout": "Ver todo"
+    "voir_tout": "Ver todo",
+    "commencer_titre": "¿No sabe por dónde empezar?",
+    "commencer_texte": "Proponer una idea, ofrecer una hora de saber, transmitir una lengua: elija su forma de comprometerse."
   },
   "categorie": {
     "applications": "Aplicaciones",
@@ -162,5 +166,54 @@
     "p8": "Polo turístico africano",
     "p9": "Valores y buenas prácticas",
     "p10": "Lenguas locales de África"
+  },
+  "engager": {
+    "titre": "Comprometerse",
+    "chapeau": "Actúe concretamente por el desarrollo del continente. Elija por dónde empezar.",
+    "organisation": "¿Representa a una organización?",
+    "organisation_aide": "Únase a nuestra red de socios.",
+    "partenaire": "Hacerse socio",
+    "facons": {
+      "expertise": {
+        "titre": "Aportar mi experiencia",
+        "texte": "Comparta sus competencias con el continente: salud, derecho, finanzas, agricultura…",
+        "geste": "Hacerse experto"
+      },
+      "financer": {
+        "titre": "Financiar un proyecto",
+        "texte": "Apoye iniciativas prometedoras, en el país o cerca de usted.",
+        "geste": "Financiar"
+      },
+      "innovation": {
+        "titre": "Compartir una innovación",
+        "texte": "Dé a conocer una idea novedosa, un invento, un saber hacer.",
+        "geste": "Compartir"
+      },
+      "idee": {
+        "titre": "Proponer una idea",
+        "texte": "Para su ciudad o su país. Los demás la mejoran con usted.",
+        "geste": "Proponer"
+      },
+      "initiative": {
+        "titre": "Unirse a una iniciativa",
+        "texte": "Un taller, una escuela, una cooperativa cerca de usted busca manos.",
+        "geste": "Ver las iniciativas"
+      },
+      "langue": {
+        "titre": "Transmitir una lengua",
+        "texte": "Guiar un encuentro, grabar una palabra, validar las de los demás.",
+        "geste": "Transmitir"
+      },
+      "mission": {
+        "titre": "Partir en misión",
+        "texte": "Una estancia de unas semanas para formar, cuidar o construir.",
+        "geste": "Ver las misiones"
+      },
+      "pratique": {
+        "titre": "Destacar una buena práctica",
+        "texte": "Dar a conocer lo que funciona, para que otros lo retomen.",
+        "geste": "Destacar"
+      }
+    }
   }
 }

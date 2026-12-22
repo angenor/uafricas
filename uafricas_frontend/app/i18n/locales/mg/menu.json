@@ -11,7 +11,9 @@
     "ranger_aria": "Hanakona ny tsanganan'ny menio",
     "rouvrir_aria": "Hanokatra indray ny tsanganan'ny menio",
     "fermer_panneau": "Hanidy",
-    "autres_applications": "Aplikasiona hafa: {categorie}"
+    "autres_applications": "Aplikasiona hafa: {categorie}",
+    "engager": "Mandray anjara",
+    "se_divertir": "Hiala voly"
   },
   "explorer": {
     "titre": "Hitety",
@@ -143,7 +145,9 @@
     "titre": "Hihetsika",
     "slogan": "Afrika, Firenena iray ho an'ny fampandrosoana maharitra",
     "meta_description": "Ny aplikasiona iraika amby roapolo an'ny AfricanS, voazara ho sokajy enina.",
-    "voir_tout": "Jereo daholo"
+    "voir_tout": "Jereo daholo",
+    "commencer_titre": "Tsy fantatrao izay hanombohana?",
+    "commencer_texte": "Manolora hevitra, manome ora iray fahalalana, mampita fiteny: safidio ny fomba handraisanao anjara."
   },
   "categorie": {
     "applications": "Aplikasiona",
@@ -162,5 +166,54 @@
     "p8": "Ivon'ny fizahan-tany afrikanina",
     "p9": "Soatoavina sy fomba fanao tsara",
     "p10": "Fiteny eo an-toerana any Afrika"
+  },
+  "engager": {
+    "titre": "Mandray anjara",
+    "chapeau": "Manaova zavatra mivaingana ho an’ny fampandrosoana ny kaontinanta. Safidio izay hanombohana.",
+    "organisation": "Misolo tena fikambanana ve ianao?",
+    "organisation_aide": "Midira ao amin’ny tamba-jotran’ny mpiara-miasa aminay.",
+    "partenaire": "Lasa mpiara-miasa",
+    "facons": {
+      "expertise": {
+        "titre": "Mitondra ny fahaizako",
+        "texte": "Zarao amin’ny kaontinanta ny fahaizanao: fahasalamana, lalàna, vola, fambolena…",
+        "geste": "Lasa manam-pahaizana"
+      },
+      "financer": {
+        "titre": "Mamatsy vola tetikasa",
+        "texte": "Tohano ireo hetsika mampanantena, any an-tanindrazana na eo akaikinao.",
+        "geste": "Mamatsy vola"
+      },
+      "innovation": {
+        "titre": "Mizara fanavaozana",
+        "texte": "Ampahafantaro hevitra vaovao, famoronana na fahaiza-manao.",
+        "geste": "Mizara"
+      },
+      "idee": {
+        "titre": "Manolotra hevitra",
+        "texte": "Ho an’ny tanànanao na ny fireneanao. Ny hafa manatsara izany miaraka aminao.",
+        "geste": "Manolotra"
+      },
+      "initiative": {
+        "titre": "Midira amin’ny hetsika",
+        "texte": "Atrikasa, sekoly na kaoperativa eo akaikinao mila tanana.",
+        "geste": "Jereo ireo hetsika"
+      },
+      "langue": {
+        "titre": "Mampita fiteny",
+        "texte": "Mitarika fihaonana, mandrakitra teny iray, manamarina ny an’ny hafa.",
+        "geste": "Mampita"
+      },
+      "mission": {
+        "titre": "Handeha hanao iraka",
+        "texte": "Fijanonana herinandro vitsivitsy hampiofanana, hikarakarana na hanorina.",
+        "geste": "Jereo ireo iraka"
+      },
+      "pratique": {
+        "titre": "Miarahaba fomba tsara",
+        "texte": "Ampahafantaro izay mandeha, mba hakan’ny hafa.",
+        "geste": "Miarahaba"
+      }
+    }
   }
 }

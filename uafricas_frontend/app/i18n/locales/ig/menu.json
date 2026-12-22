@@ -11,7 +11,9 @@
     "ranger_aria": "Kpuchie kọlụm menu",
     "rouvrir_aria": "Meghee kọlụm menu ọzọ",
     "fermer_panneau": "Mechie",
-    "autres_applications": "Ngwa ndị ọzọ: {categorie}"
+    "autres_applications": "Ngwa ndị ọzọ: {categorie}",
+    "engager": "Sonye",
+    "se_divertir": "Nwee obi ụtọ"
   },
   "explorer": {
     "titre": "Nyochaa",
@@ -143,7 +145,9 @@
     "titre": "Mee ihe",
     "slogan": "Afrịka, otu Mba maka mmepe na-adigide",
     "meta_description": "Ngwa iri abụọ na otu nke AfricanS, ahaziri n'ụdị isii.",
-    "voir_tout": "Hụ ha niile"
+    "voir_tout": "Hụ ha niile",
+    "commencer_titre": "Ị maghị ebe ị ga-amalite?",
+    "commencer_texte": "Tụọ echiche, nye otu awa ihe ọmụma, kuziere asụsụ: họrọ ụzọ ị ga-esi sonye."
   },
   "categorie": {
     "applications": "Ngwa",
@@ -162,5 +166,54 @@
     "p8": "Etiti njem nleta Afrịka",
     "p9": "Ụkpụrụ na omume ọma",
     "p10": "Asụsụ obodo Afrịka"
+  },
+  "engager": {
+    "titre": "Sonye",
+    "chapeau": "Mee ihe n’ezie maka mmepe kọntinent ahụ. Họrọ ebe ị ga-amalite.",
+    "organisation": "Ị na-anọchite anya otu nzukọ?",
+    "organisation_aide": "Sonye na netwọk ndị mmekọ anyị.",
+    "partenaire": "Bụrụ onye mmekọ",
+    "facons": {
+      "expertise": {
+        "titre": "Weta nka m",
+        "texte": "Kesaa nka gị na kọntinent: ahụike, iwu, ego, ọrụ ugbo…",
+        "geste": "Bụrụ ọkachamara"
+      },
+      "financer": {
+        "titre": "Kwado ọrụ",
+        "texte": "Kwado atụmatụ ndị dị mma, n’ụlọ ma ọ bụ n’akụkụ gị.",
+        "geste": "Kwado"
+      },
+      "innovation": {
+        "titre": "Kesaa ihe ọhụrụ",
+        "texte": "Mee ka a mara echiche ọhụrụ, mepụta ma ọ bụ nka.",
+        "geste": "Kesaa"
+      },
+      "idee": {
+        "titre": "Tụọ echiche",
+        "texte": "Maka obodo gị ma ọ bụ mba gị. Ndị ọzọ na-eme ya ka mma gị na ha.",
+        "geste": "Tụọ aro"
+      },
+      "initiative": {
+        "titre": "Sonye na atụmatụ",
+        "texte": "Ụlọ ọrụ, ụlọ akwụkwọ ma ọ bụ otu na-arụkọ ọrụ n’akụkụ gị chọrọ aka.",
+        "geste": "Hụ atụmatụ"
+      },
+      "langue": {
+        "titre": "Kuziere asụsụ",
+        "texte": "Duzie nzukọ, dekọọ okwu, kwado nke ndị ọzọ.",
+        "geste": "Kuzie"
+      },
+      "mission": {
+        "titre": "Gaa ozi",
+        "texte": "Ọnọdụ izu ole na ole iji zụọ, lekọta ma ọ bụ wuo.",
+        "geste": "Hụ ozi"
+      },
+      "pratique": {
+        "titre": "Too omume ọma",
+        "texte": "Mee ka a mara ihe na-arụ ọrụ, ka ndị ọzọ were ya.",
+        "geste": "Too"
+      }
+    }
   }
 }

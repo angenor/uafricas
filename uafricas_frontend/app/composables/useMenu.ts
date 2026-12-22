@@ -27,3 +27,10 @@ export const useMenu = () => {
 
   return { situation, agirOuvert, synchroniserAgir }
 }
+
+/** La fenêtre « S'engager » : une seule, ouverte depuis le menu, la page Agir
+ *  ou une carte du fil. Tant qu'elle est ouverte, son entrée est la choisie. */
+export const useEngager = () => {
+  const engagerOuvert = useState('menu-engager-ouvert', () => false)
+  return { engagerOuvert, ouvrirEngager: () => { engagerOuvert.value = true } }
+}

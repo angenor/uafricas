@@ -328,6 +328,7 @@
 \ir schemas/86_social_aujourdhui.sql
 \ir schemas/87_social_message_reaction.sql
 \ir schemas/88_iam_couverture_profil.sql
+\ir schemas/89_notifications_reglages.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

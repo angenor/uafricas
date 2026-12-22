@@ -179,6 +179,29 @@ pub struct IgnorerDoublonDto {
     pub personne_b_id: Uuid,
 }
 
+/// Comme `creer_notification`, avec le membre à l'origine : la cloche montre
+/// son visage (fil v2, étape 10).
+pub async fn creer_notification_de(
+    pool: &PgPool,
+    destinataire_id: Uuid,
+    acteur_id: Uuid,
+    type_notif: &str,
+    message: &str,
+    lien_action: Option<&str>,
+) {
+    let _ = sqlx::query(
+        "INSERT INTO arbre_genealogique.notifications (destinataire_id, type, message, lien_action, acteur_id)
+         VALUES ($1, $2, $3, $4, $5)",
+    )
+    .bind(destinataire_id)
+    .bind(type_notif)
+    .bind(message)
+    .bind(lien_action)
+    .bind(acteur_id)
+    .execute(pool)
+    .await;
+}
+
 /// Crée une notification de façon non-bloquante (fire-and-forget)
 pub async fn creer_notification(
     pool: &PgPool,
