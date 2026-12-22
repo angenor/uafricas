@@ -125,6 +125,9 @@
   "langue": {
     "choisir": "Yan èdè",
     "langue_actuelle": "Èdè : {langue}",
-    "liste": "Àwọn èdè tó wà"
+    "liste": "Àwọn èdè tó wà",
+    "titre": "Èdè ojú-òpó",
+    "internationales": "Àwọn èdè àgbáyé",
+    "africaines": "Àwọn èdè Áfíríkà"
   }
 }

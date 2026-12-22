@@ -125,6 +125,9 @@
   "langue": {
     "choisir": "Zaɓi harshe",
     "langue_actuelle": "Harshe: {langue}",
-    "liste": "Harsunan da ake da su"
+    "liste": "Harsunan da ake da su",
+    "titre": "Harshen shafin",
+    "internationales": "Harsunan duniya",
+    "africaines": "Harsunan Afirka"
   }
 }

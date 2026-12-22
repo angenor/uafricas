@@ -125,6 +125,9 @@
   "langue": {
     "choisir": "اختيار اللغة",
     "langue_actuelle": "اللغة: {langue}",
-    "liste": "اللغات المتاحة"
+    "liste": "اللغات المتاحة",
+    "titre": "لغة الموقع",
+    "internationales": "اللغات الدولية",
+    "africaines": "لغات أفريقيا"
   }
 }

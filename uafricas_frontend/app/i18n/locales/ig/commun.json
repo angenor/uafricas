@@ -125,6 +125,9 @@
   "langue": {
     "choisir": "Họrọ asụsụ",
     "langue_actuelle": "Asụsụ: {langue}",
-    "liste": "Asụsụ dịnụ"
+    "liste": "Asụsụ dịnụ",
+    "titre": "Asụsụ saịtị",
+    "internationales": "Asụsụ mba ụwa",
+    "africaines": "Asụsụ Afrịka"
   }
 }

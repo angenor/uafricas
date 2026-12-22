@@ -32,42 +32,52 @@
       />
     </button>
 
-    <ul
+    <div
       v-show="ouvert"
-      :id="idListe"
-      ref="liste"
-      role="listbox"
-      tabindex="-1"
-      :aria-label="t('commun.langue.liste')"
-      :aria-activedescendant="ouvert ? idOption(indexActif) : undefined"
-      class="absolute right-0 z-50 mt-2 max-h-80 min-w-44 overflow-y-auto rounded-lg border border-af-bordure bg-af-surface py-1.5 shadow-md focus:outline-none"
-      @keydown="surToucheListe"
+      class="absolute end-0 z-50 mt-2 w-72 overflow-hidden rounded-lg border border-af-bordure bg-af-surface shadow-md"
     >
-      <li
-        v-for="(langue, i) in langues"
-        :id="idOption(i)"
-        :key="langue.code"
-        role="option"
-        :aria-selected="langue.code === languePreferee"
-        :lang="langue.code"
-        :dir="langue.direction"
-        class="flex cursor-pointer items-center gap-3 px-4 py-2 text-[14px]/[1.4] transition"
-        :class="[
-          i === indexActif ? 'bg-af-fond' : '',
-          langue.code === languePreferee ? 'font-bold text-af-chocolat' : 'text-af-corps',
-        ]"
-        @click="choisir(langue.code)"
-        @mousemove="indexActif = i"
+      <p class="border-b border-af-bordure px-4 pb-2.5 pt-3 font-af-titre text-[16px] text-af-encre">{{ t('commun.langue.titre') }}</p>
+      <ul
+        :id="idListe"
+        ref="liste"
+        role="listbox"
+        tabindex="-1"
+        :aria-label="t('commun.langue.liste')"
+        :aria-activedescendant="ouvert ? idOption(indexActif) : undefined"
+        class="max-h-[min(60vh,420px)] overflow-y-auto p-1.5 [scrollbar-width:thin] focus:outline-none"
+        @keydown="surToucheListe"
       >
-        <span class="flex-1">{{ langue.libelle_natif }}</span>
-        <font-awesome-icon
-          v-if="langue.code === languePreferee"
-          icon="fa-solid fa-check"
-          class="text-xs"
-          aria-hidden="true"
-        />
-      </li>
-    </ul>
+        <template v-for="(langue, i) in langues" :key="langue.code">
+          <!-- Un intertitre avant la première langue d'Afrique. -->
+          <li v-if="i === premiereAfricaine" role="presentation" class="px-2.5 pb-1 pt-2.5 text-[11px] font-bold uppercase tracking-[.08em] text-af-atone">
+            {{ t('commun.langue.africaines') }}
+          </li>
+          <li v-else-if="i === 0" role="presentation" class="px-2.5 pb-1 pt-1 text-[11px] font-bold uppercase tracking-[.08em] text-af-atone">
+            {{ t('commun.langue.internationales') }}
+          </li>
+          <li
+            :id="idOption(i)"
+            role="option"
+            :aria-selected="langue.code === languePreferee"
+            class="flex cursor-pointer items-center gap-3 rounded px-2.5 py-2 transition-colors duration-150 ease-out"
+            :class="langue.code === languePreferee ? 'bg-af-sable' : i === indexActif ? 'bg-af-fond' : ''"
+            @click="choisir(langue.code)"
+            @mousemove="indexActif = i"
+          >
+            <span
+              class="grid h-7 w-9 shrink-0 place-items-center rounded text-[11px] font-bold uppercase tracking-wide"
+              :class="langue.code === languePreferee ? 'bg-af-chocolat text-af-surface' : 'bg-af-fond text-af-corps'"
+              aria-hidden="true"
+            >{{ langue.code.split('-')[0] }}</span>
+            <span class="grid min-w-0 flex-1 text-start">
+              <span :lang="langue.code" :dir="langue.direction" class="max-w-full justify-self-start truncate text-[15px]/[1.3] font-semibold" :class="langue.code === languePreferee ? 'text-af-chocolat' : 'text-af-encre'">{{ langue.libelle_natif }}</span>
+              <small v-if="nomTraduit(langue)" class="truncate text-[12px]/[1.3] text-af-atone">{{ nomTraduit(langue) }}</small>
+            </span>
+            <AfricansIconeMenu v-if="langue.code === languePreferee" nom="check" class="size-[18px] shrink-0 text-af-chocolat" />
+          </li>
+        </template>
+      </ul>
+    </div>
   </div>
 </template>
 
@@ -91,6 +101,22 @@ const idOption = (i: number) => `${idListe}-${i}`
 const courante = computed(() => langues.value.find(l => l.code === languePreferee.value))
 const libelleCourant = computed(() => courante.value?.libelle_natif ?? languePreferee.value)
 const codeCourt = computed(() => languePreferee.value.split('-')[0])
+
+/** Langues internationales en tête ; la première autre ouvre « Langues d'Afrique ». */
+const INTERNATIONALES = new Set(['en', 'fr', 'es', 'pt', 'ar'])
+const premiereAfricaine = computed(() => {
+  const i = langues.value.findIndex(l => !INTERNATIONALES.has(l.code.split('-')[0]!))
+  return i > 0 ? i : -1
+})
+/** Nom de la langue dans la langue de la page, quand il diffère du nom natif. */
+const { localeIntl } = useFormatLocale()
+const nomTraduit = (l: { code: string, libelle_natif: string }) => {
+  try {
+    const nom = new Intl.DisplayNames([localeIntl.value], { type: 'language' }).of(l.code)
+    return nom && nom.toLowerCase() !== l.libelle_natif.toLowerCase() && nom.toLowerCase() !== l.code.toLowerCase() ? nom : ''
+  }
+  catch { return '' }
+}
 
 async function ouvrir() {
   indexActif.value = Math.max(0, langues.value.findIndex(l => l.code === languePreferee.value))

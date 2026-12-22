@@ -125,6 +125,9 @@
   "langue": {
     "choisir": "Suɓo ɗemngal",
     "langue_actuelle": "Ɗemngal : {langue}",
-    "liste": "Ɗemɗe goodɗe"
+    "liste": "Ɗemɗe goodɗe",
+    "titre": "Ɗemngal lowre",
+    "internationales": "Ɗemɗe winndere",
+    "africaines": "Ɗemɗe Afrik"
   }
 }
