@@ -283,5 +283,42 @@
       "sur": "Léxico do AfroLang",
       "voir": "Ver no léxico"
     }
+  },
+  "animaux": {
+    "noms": {
+      "jaime": "Gosto",
+      "jadore": "Adoro",
+      "fierte": "Orgulho",
+      "rire": "A rir",
+      "emerveille": "Maravilhado",
+      "tendresse": "Ternura",
+      "bravo": "Bravo!",
+      "bizarre": "Estranho!",
+      "triste": "Triste",
+      "pasaime": "Não gosto",
+      "force": "Força",
+      "recueil": "Em memória"
+    },
+    "nombre": "{nb} reação | {nb} reações",
+    "reagir": "Reagir",
+    "tous": "Todos os sentimentos",
+    "ronde": "O seu sentimento",
+    "nouveau": "novo",
+    "nouveaux": "Novos",
+    "choisie": "A sua reação: {animal}",
+    "retiree": "Reação retirada",
+    "erreur": "Não funcionou. Tente novamente dentro de momentos.",
+    "proposer": {
+      "ouvrir": "Propor um animal",
+      "titre": "Propor um animal",
+      "intro": "Hoje há {nb} animais. Que sentimento falta?",
+      "sentiment": "O sentimento",
+      "sentiment_exemple": "Ex.: Tenho orgulho em ti, Coragem…",
+      "animal": "O animal que melhor o diria",
+      "animal_exemple": "Ex.: o pangolim, o calau…",
+      "envoyer": "Propor",
+      "merci": "Obrigado. A equipa vai analisar a sua ideia.",
+      "limite": "No máximo cinco propostas por dia. Volte amanhã."
+    }
   }
 }

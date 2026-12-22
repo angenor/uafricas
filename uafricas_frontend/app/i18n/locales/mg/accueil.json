@@ -283,5 +283,42 @@
       "sur": "Rakibolana AfroLang",
       "voir": "Hijery ao amin'ny rakibolana"
     }
+  },
+  "animaux": {
+    "noms": {
+      "jaime": "Tiako",
+      "jadore": "Tiako indrindra",
+      "fierte": "Rehareha",
+      "rire": "Mihomehy",
+      "emerveille": "Gaga",
+      "tendresse": "Halemem-po",
+      "bravo": "Mahay!",
+      "bizarre": "Hafahafa!",
+      "triste": "Malahelo",
+      "pasaime": "Tsy tiako",
+      "force": "Mahereza",
+      "recueil": "Fahatsiarovana"
+    },
+    "nombre": "{nb} fanehoana | {nb} fanehoana",
+    "reagir": "Hamaly",
+    "tous": "Ny fihetseham-po rehetra",
+    "ronde": "Ny fihetseham-ponao",
+    "nouveau": "vaovao",
+    "nouveaux": "Vaovao",
+    "choisie": "Ny fanehoanao: {animal}",
+    "retiree": "Nesorina ny fanehoana",
+    "erreur": "Tsy nandeha izany. Andramo indray afaka kelikely.",
+    "proposer": {
+      "ouvrir": "Hanolotra biby",
+      "titre": "Hanolotra biby",
+      "intro": "Biby {nb} no misy ankehitriny. Inona no fihetseham-po tsy ampy?",
+      "sentiment": "Ny fihetseham-po",
+      "sentiment_exemple": "Ohatra: Reharehako ianao, Mahereza…",
+      "animal": "Ny biby afaka maneho izany tsara indrindra",
+      "animal_exemple": "Ohatra: pangolin, kalao…",
+      "envoyer": "Atolory",
+      "merci": "Misaotra. Handinika ny hevitrao ny ekipa.",
+      "limite": "Tolo-kevitra dimy isan’andro farafahabetsany. Miverena rahampitso."
+    }
   }
 }

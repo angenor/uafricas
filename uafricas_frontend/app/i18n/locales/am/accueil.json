@@ -283,5 +283,42 @@
       "sur": "የAfroLang መዝገበ ቃላት",
       "voir": "በመዝገበ ቃላቱ ይመልከቱ"
     }
+  },
+  "animaux": {
+    "noms": {
+      "jaime": "ወደድኩት",
+      "jadore": "በጣም ወደድኩት",
+      "fierte": "ኩራት",
+      "rire": "ሳቅ",
+      "emerveille": "ተደነቅሁ",
+      "tendresse": "ርኅራኄ",
+      "bravo": "ጎበዝ!",
+      "bizarre": "እንግዳ ነገር!",
+      "triste": "አዘንኩ",
+      "pasaime": "አልወደድኩትም",
+      "force": "በርቱ",
+      "recueil": "ነፍስ ይማር"
+    },
+    "nombre": "{nb} ምላሽ | {nb} ምላሾች",
+    "reagir": "ምላሽ ይስጡ",
+    "tous": "ሁሉም ስሜቶች",
+    "ronde": "የእርስዎ ስሜት",
+    "nouveau": "አዲስ",
+    "nouveaux": "አዳዲስ",
+    "choisie": "የእርስዎ ምላሽ፦ {animal}",
+    "retiree": "ምላሹ ተወግዷል",
+    "erreur": "አልሰራም። ከትንሽ ቆይታ በኋላ እንደገና ይሞክሩ።",
+    "proposer": {
+      "ouvrir": "እንስሳ ይጠቁሙ",
+      "titre": "እንስሳ ይጠቁሙ",
+      "intro": "ዛሬ {nb} እንስሳት አሉ። የትኛው ስሜት ይጎድላል?",
+      "sentiment": "ስሜቱ",
+      "sentiment_exemple": "ለምሳሌ፦ በአንተ እኮራለሁ፣ በርታ…",
+      "animal": "ስሜቱን በተሻለ የሚገልጸው እንስሳ",
+      "animal_exemple": "ለምሳሌ፦ ፓንጎሊን፣ ሆርንቢል…",
+      "envoyer": "ይጠቁሙ",
+      "merci": "እናመሰግናለን። ቡድኑ ሐሳብዎን ይመለከተዋል።",
+      "limite": "በቀን ቢበዛ አምስት ጥቆማዎች። ነገ ይመለሱ።"
+    }
   }
 }

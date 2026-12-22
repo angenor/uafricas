@@ -39,11 +39,17 @@
         </span>
       </div>
     </NuxtLink>
+    <footer v-if="reactionsFil" class="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-af-bordure px-4 py-3">
+      <FilReactionsCarte />
+    </footer>
   </article>
 </template>
 
 <script setup lang="ts">
 import { useLibellesEvenement } from '~/composables/useEvenements'
+import { CLE_REACTIONS_FIL } from '~/utils/reactionsFil'
+
+const reactionsFil = inject(CLE_REACTIONS_FIL, null)
 
 const props = defineProps<{
   evenement: {

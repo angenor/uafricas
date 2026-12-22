@@ -28,10 +28,15 @@
       {{ t('accueil.cartes.mot.voir') }}
       <font-awesome-icon icon="fa-solid fa-arrow-right" class="size-3 rtl:-scale-x-100" aria-hidden="true" />
     </NuxtLink>
+    <footer v-if="reactionsFil" class="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-af-bordure px-4 py-3">
+      <FilReactionsCarte />
+    </footer>
   </article>
 </template>
 
 <script setup lang="ts">
+import { CLE_REACTIONS_FIL } from '~/utils/reactionsFil'
+
 defineProps<{
   mot: {
     signification: string
@@ -39,4 +44,5 @@ defineProps<{
   }
 }>()
 const { t } = useI18n()
+const reactionsFil = inject(CLE_REACTIONS_FIL, null)
 </script>

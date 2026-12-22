@@ -32,6 +32,7 @@ use crate::services::fil::{
     self as regle, Ajout, Ajouts, Choix, Element, Fiche, Lecteur, Partenaire, Raison, Reglage, Sensible,
 };
 use crate::services::jeu_fil;
+use crate::services::reaction;
 use crate::ApiResponse;
 
 /// Nombre d'éléments demandés à chaque source, comme la page le faisait.
@@ -162,7 +163,8 @@ pub async fn fil(
     };
     let (id, c) = instantane;
     let fin = (offset + limite).min(c.cartes.len());
-    let cartes = c.cartes.get(offset..fin).map(<[Value]>::to_vec).unwrap_or_default();
+    let mut cartes = c.cartes.get(offset..fin).map(<[Value]>::to_vec).unwrap_or_default();
+    joindre_reactions(pool.get_ref(), &mut cartes, lecteur).await;
     let suivant = (fin < c.cartes.len()).then(|| format!("{id}.{fin}"));
 
     Ok(HttpResponse::Ok().json(ApiResponse {
@@ -280,10 +282,14 @@ fn sortie(e: Element, noms_langues: &HashMap<String, String>) -> Value {
     match e {
         Element::Publication(r) => json!({
             "cle": r.fiche.cle, "genre": r.fiche.genre, "sorte": r.fiche.sorte,
-            "application": r.fiche.application, "raison": raison(&r.raison), "donnee": r.fiche.donnee,
+            "application": r.fiche.application, "raison": raison(&r.raison),
+            "cible": cible_sortie(&r.fiche), "sobre": sobre_sortie(&r.fiche), "donnee": r.fiche.donnee,
         }),
         Element::Jeu(f) => json!({ "cle": f.cle, "genre": "jeu", "sorte": "jeu", "application": f.application, "donnee": f.donnee }),
-        Element::Decouvrir(f) => json!({ "cle": f.cle, "genre": "decouvrir", "sorte": f.sorte, "application": f.application, "donnee": f.donnee }),
+        Element::Decouvrir(f) => json!({
+            "cle": f.cle, "genre": "decouvrir", "sorte": f.sorte, "application": f.application,
+            "cible": cible_sortie(&f), "sobre": sobre_sortie(&f), "donnee": f.donnee,
+        }),
         Element::Partenaire { annonce, voisin } => json!({
             "cle": annonce.cle, "genre": "partenaire", "sorte": "partenaire", "donnee": annonce.donnee, "voisin": voisin,
         }),
@@ -291,6 +297,45 @@ fn sortie(e: Element, noms_langues: &HashMap<String, String>) -> Value {
         Element::Bienvenue => json!({ "cle": "bienvenue", "genre": "bienvenue", "sorte": "bienvenue" }),
         Element::Profil => json!({ "cle": "profil", "genre": "profil", "sorte": "profil" }),
         Element::Engager => json!({ "cle": "engager", "genre": "engager", "sorte": "engager" }),
+    }
+}
+
+fn cible_sortie(f: &Fiche) -> Value {
+    f.cible.map_or(Value::Null, |(t, id)| json!({ "type": t, "id": id }))
+}
+
+/// Ronde sobre : la sensibilité de la carte, sinon celle de son type.
+fn sobre_sortie(f: &Fiche) -> Value {
+    let sobre = match f.sensible {
+        Some(Sensible::Memoire) => Some(reaction::Sobre::Memoire),
+        Some(Sensible::Personne) => Some(reaction::Sobre::Personne),
+        None => f.cible.and_then(|(t, _)| reaction::sobre_du_type(t)),
+    };
+    sobre.map_or(Value::Null, |s| Value::from(s.cle()))
+}
+
+/// Ajoute à chaque carte d'une page le résumé de ses réactions, lu à l'instant :
+/// la composition gardée ne fige jamais les réactions, et « la mienne » n'est
+/// servie qu'au lecteur lui-même.
+async fn joindre_reactions(pool: &PgPool, cartes: &mut [Value], lecteur: Option<Uuid>) {
+    let cible = |c: &Value| -> Option<(String, Uuid)> {
+        let x = c.get("cible")?;
+        Some((x.get("type")?.as_str()?.to_string(), uuid(x, &["id"])?))
+    };
+    let cibles: Vec<(String, Uuid)> = cartes.iter().filter_map(cible).collect();
+    let resumes = match reaction::resumes(pool, &cibles, lecteur).await {
+        Ok(r) => r,
+        Err(e) => {
+            log::error!("Fil : réactions illisibles : {e}");
+            return;
+        }
+    };
+    for c in cartes.iter_mut() {
+        if let Some(r) = cible(c).and_then(|k| resumes.get(&k)) {
+            if let Some(o) = c.as_object_mut() {
+                o.insert("reactions".into(), serde_json::to_value(r).unwrap_or(Value::Null));
+            }
+        }
     }
 }
 
@@ -477,9 +522,46 @@ impl Patron<'_> {
             sensible: None,
             partage_par_ami,
             ajout: None,
+            cible: cible_de(genre, id, &donnee),
             texte: texte_cherche(&donnee),
             donnee,
         }
+    }
+}
+
+/// Le contenu que montre une carte, pour les réactions. Un partage vise le
+/// contenu partagé : ses réactions s'additionnent d'un partage à l'autre.
+/// Un type que `services/reaction.rs` ne connaît pas ne donne rien.
+fn cible_de(genre: &str, id: &str, d: &Value) -> Option<(&'static str, Uuid)> {
+    let connu = |chemin: &[&str]| texte(d, chemin).and_then(reaction::type_connu);
+    let propre = || Uuid::parse_str(id).ok();
+    match genre {
+        "codimoi" => Some(("codimoi", propre()?)),
+        "gouvernance" => Some((connu(&["type"])?, propre()?)),
+        "territoire_partage" => Some(("fiche_pays", uuid(d, &["fiche", "id"])?)),
+        "element_partage" => Some((connu(&["element", "type_objet"])?, uuid(d, &["element", "objet_id"])?)),
+        "profil_partage" => Some(("profil", uuid(d, &["profil", "id"])?)),
+        "contribution_partage" => Some((connu(&["contribution", "type_contribution"])?, uuid(d, &["contribution", "id"])?)),
+        "video_partage" => Some(("video", uuid(d, &["video", "id"])?)),
+        "media_partage" => Some((connu(&["media", "type_media"])?, uuid(d, &["media", "media_id"])?)),
+        "afrolang_direct" => Some(("salle_afrolang", propre()?)),
+        "avis_recherche" => Some(("avis_recherche", propre()?)),
+        "annonce" => Some(("annonce", propre()?)),
+        "sabbatique" => Some(("programme_sabbatique", propre()?)),
+        "expert" => Some(("profil", propre()?)),
+        "evenement" => Some(("evenement", propre()?)),
+        // Une carte par sens : on réagit au premier mot validé.
+        "mot" => Some(("mot_lexique", d.get("mots")?.get(0).and_then(|m| uuid(m, &["id"]))?)),
+        "decouvrir" => {
+            let t = match texte(d, &["genre"]) {
+                Some("plat") => "recette_culinaire",
+                Some("personnalite") => "personnalite_connue",
+                Some("decouverte") => "decouverte",
+                _ => "site_touristique",
+            };
+            Some((t, uuid(d, &["id"])?))
+        }
+        _ => None,
     }
 }
 

@@ -58,7 +58,10 @@
          porte réellement : le « je n'aime pas », le compteur de vues et le
          cadeau. Les taire les supprimerait du produit. -->
     <template #actions>
+      <!-- Dans le fil, « J'aime pas » est un des douze animaux, jamais compté
+           à la vue des autres : le compteur de Codimoi n'y paraît pas. -->
       <button
+        v-if="!reactionsFil"
         type="button"
         class="flex items-center gap-2 transition hover:text-af-chocolat"
         :class="post.user_reaction === 'dislike' && 'text-af-live'"
@@ -89,6 +92,7 @@ import {
   type CodiMoiPostAPI,
   type CategoriePost,
 } from '~/composables/useCodiMoi'
+import { CLE_REACTIONS_FIL } from '~/utils/reactionsFil'
 
 /**
  * Publication Codimoi sur la carte de la refonte. Le mapping se fait ici et
@@ -96,6 +100,7 @@ import {
  * qui occupe l'emplacement média.
  */
 const props = defineProps<{ post: CodiMoiPostAPI }>()
+const reactionsFil = inject(CLE_REACTIONS_FIL, null)
 
 defineEmits<{ jaime: [], 'jaime-pas': [], commenter: [], partager: [] }>()
 

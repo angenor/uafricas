@@ -283,5 +283,42 @@
       "sur": "Baatukaayu AfroLang",
       "voir": "Gis ko ci baatukaay bi"
     }
+  },
+  "animaux": {
+    "noms": {
+      "jaime": "Bëgg naa ko",
+      "jadore": "Bëgg naa ko lool",
+      "fierte": "Jom",
+      "rire": "Ree",
+      "emerveille": "Yéemu naa",
+      "tendresse": "Mbëggeel",
+      "bravo": "Bravo!",
+      "bizarre": "Bizarre!",
+      "triste": "Naqar",
+      "pasaime": "Bëggu ma ko",
+      "force": "Muñal",
+      "recueil": "Yërmande"
+    },
+    "nombre": "{nb} tontu | {nb} tontu",
+    "reagir": "Tontu",
+    "tous": "Yëg yépp",
+    "ronde": "Sa yëg",
+    "nouveau": "bees",
+    "nouveaux": "Yu bees",
+    "choisie": "Sa tontu: {animal}",
+    "retiree": "Tontu bi far nañu ko",
+    "erreur": "Liggéeyul. Jéemaatal ci kanam tuuti.",
+    "proposer": {
+      "ouvrir": "Digle ab mala",
+      "titre": "Digle ab mala",
+      "intro": "Tey, am na {nb} mala. Ban yëg mo des?",
+      "sentiment": "Yëg wi",
+      "sentiment_exemple": "Misaal: Dama la bëgg, Muñal…",
+      "animal": "Mala mi gën koo wax",
+      "animal_exemple": "Misaal: pangolin, calao…",
+      "envoyer": "Digle",
+      "merci": "Jërëjëf. Ekip bi dina xool sa xalaat.",
+      "limite": "Juróom digle ci bés bu nekk rekk. Ñëwaatal ëllëg."
+    }
   }
 }

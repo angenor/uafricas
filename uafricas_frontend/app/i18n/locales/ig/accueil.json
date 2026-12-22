@@ -283,5 +283,42 @@
       "sur": "Ọkọwa okwu AfroLang",
       "voir": "Hụ ya n'ọkọwa okwu"
     }
+  },
+  "animaux": {
+    "noms": {
+      "jaime": "Ọ masịrị m",
+      "jadore": "Ahụrụ m n’anya",
+      "fierte": "Ńganga",
+      "rire": "Ọchị",
+      "emerveille": "Ịtụnanya",
+      "tendresse": "Ịhụnanya",
+      "bravo": "Ị mere nke ọma!",
+      "bizarre": "Ọ dị iche!",
+      "triste": "Mwute",
+      "pasaime": "Ọ masịghị m",
+      "force": "Jisie ike",
+      "recueil": "Ncheta"
+    },
+    "nombre": "{nb} mmeghachi | {nb} mmeghachi",
+    "reagir": "Meghachi",
+    "tous": "Mmetụta niile",
+    "ronde": "Mmetụta gị",
+    "nouveau": "ọhụrụ",
+    "nouveaux": "Ọhụrụ",
+    "choisie": "Mmeghachi gị: {animal}",
+    "retiree": "Ewepụla mmeghachi",
+    "erreur": "Ọ rụghị ọrụ. Nwaa ọzọ n’oge na-adịghị anya.",
+    "proposer": {
+      "ouvrir": "Tụọ aro anụmanụ",
+      "titre": "Tụọ aro anụmanụ",
+      "intro": "Anụmanụ {nb} dị taa. Kedu mmetụta na-efu?",
+      "sentiment": "Mmetụta ahụ",
+      "sentiment_exemple": "Ọmụmaatụ: Obi dị m ụtọ maka gị, Jisie ike…",
+      "animal": "Anụmanụ ga-akọwa ya nke ọma",
+      "animal_exemple": "Ọmụmaatụ: pangolin, hornbill…",
+      "envoyer": "Tụọ aro",
+      "merci": "Daalụ. Ndị otu anyị ga-elele echiche gị.",
+      "limite": "Aro ise kwa ụbọchị ka kachasị. Bịaghachi echi."
+    }
   }
 }

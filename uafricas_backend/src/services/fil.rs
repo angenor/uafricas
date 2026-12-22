@@ -112,6 +112,9 @@ pub struct Fiche {
     /// Prénom de l'ami qui l'a partagée, quand c'est un ami du lecteur.
     pub partage_par_ami: Option<String>,
     pub ajout: Option<Ajout>,
+    /// Le contenu que montre la carte, pour les réactions : `(type, id)` de
+    /// `services/reaction.rs`. Un partage vise le contenu partagé.
+    pub cible: Option<(&'static str, Uuid)>,
     /// Texte cherché par « Dans le fil », déjà normalisé (`normaliser`).
     pub texte: String,
     /// La donnée que la carte du site attend, telle que sa route la sert.
@@ -599,6 +602,7 @@ mod tests {
             direct: false,
             sensible: None,
             partage_par_ami: None,
+            cible: None,
             ajout: None,
             texte: String::new(),
             donnee: Value::Null,

@@ -47,6 +47,7 @@
 <script setup lang="ts">
 import { formaterDuree } from '~/mocks/vidafrica'
 import type { CarteFil } from '~/composables/useFil'
+import { CLE_REACTIONS_FIL, RESUME_VIDE } from '~/utils/reactionsFil'
 
 const props = defineProps<{ carte: CarteFil }>()
 const emit = defineEmits<{
@@ -61,6 +62,16 @@ const config = useRuntimeConfig()
 const apiBase = config.public.apiBaseUrl as string
 
 const d = computed(() => props.carte.donnee)
+
+// Les douze animaux (étape 2) : chaque carte qui montre un contenu donne à
+// ses réactions la cible et le résumé, que la carte du module affiche par
+// `FilReactionsCarte`. Hors du fil, rien n'est fourni et les cartes des
+// modules gardent leurs gestes d'origine.
+if (props.carte.cible) {
+  const resume = ref(props.carte.reactions ?? RESUME_VIDE)
+  watch(() => props.carte.reactions, (r) => { if (r) resume.value = r })
+  provide(CLE_REACTIONS_FIL, { cible: props.carte.cible, sobre: props.carte.sobre ?? null, resume })
+}
 
 const resoudreUrl = (url: string | null | undefined): string | null =>
   !url ? null : url.startsWith('http') ? url : `${apiBase}${url}`

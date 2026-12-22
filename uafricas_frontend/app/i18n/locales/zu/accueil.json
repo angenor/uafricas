@@ -283,5 +283,42 @@
       "sur": "Isichazamazwi se-AfroLang",
       "voir": "Buka esichazamazwini"
     }
+  },
+  "animaux": {
+    "noms": {
+      "jaime": "Ngiyathanda",
+      "jadore": "Ngithanda kakhulu",
+      "fierte": "Ukuziqhenya",
+      "rire": "Ngiyahleka",
+      "emerveille": "Ngimangele",
+      "tendresse": "Ububele",
+      "bravo": "Halala!",
+      "bizarre": "Kuyinqaba!",
+      "triste": "Ngidabukile",
+      "pasaime": "Angithandi",
+      "force": "Qinani",
+      "recueil": "Lala ngoxolo"
+    },
+    "nombre": "{nb} impendulo | {nb} izimpendulo",
+    "reagir": "Phendula",
+    "tous": "Yonke imizwa",
+    "ronde": "Umuzwa wakho",
+    "nouveau": "okusha",
+    "nouveaux": "Okusha",
+    "choisie": "Impendulo yakho: {animal}",
+    "retiree": "Impendulo isusiwe",
+    "erreur": "Akusebenzanga. Zama futhi emzuzwini omncane.",
+    "proposer": {
+      "ouvrir": "Phakamisa isilwane",
+      "titre": "Phakamisa isilwane",
+      "intro": "Namuhla kunezilwane ezingu-{nb}. Yimuphi umuzwa ongekho?",
+      "sentiment": "Umuzwa",
+      "sentiment_exemple": "Isib.: Ngiyaziqhenya ngawe, Qina…",
+      "animal": "Isilwane esingawuveza kangcono",
+      "animal_exemple": "Isib.: i-pangolin, insingizi…",
+      "envoyer": "Phakamisa",
+      "merci": "Siyabonga. Ithimba lizobheka umbono wakho.",
+      "limite": "Iziphakamiso ezinhlanu ngosuku kuphela. Buya kusasa."
+    }
   }
 }

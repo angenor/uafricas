@@ -283,5 +283,42 @@
       "sur": "AfroLang lexicon",
       "voir": "See in the lexicon"
     }
+  },
+  "animaux": {
+    "noms": {
+      "jaime": "Like",
+      "jadore": "Love",
+      "fierte": "Proud",
+      "rire": "Haha",
+      "emerveille": "Amazed",
+      "tendresse": "Tenderness",
+      "bravo": "Well done!",
+      "bizarre": "Weird!",
+      "triste": "Sad",
+      "pasaime": "Dislike",
+      "force": "Stay strong",
+      "recueil": "In remembrance"
+    },
+    "nombre": "{nb} reaction | {nb} reactions",
+    "reagir": "React",
+    "tous": "All feelings",
+    "ronde": "Your feeling",
+    "nouveau": "new",
+    "nouveaux": "New",
+    "choisie": "Your reaction: {animal}",
+    "retiree": "Reaction removed",
+    "erreur": "That did not work. Try again in a moment.",
+    "proposer": {
+      "ouvrir": "Suggest an animal",
+      "titre": "Suggest an animal",
+      "intro": "There are {nb} animals today. Which feeling is missing?",
+      "sentiment": "The feeling",
+      "sentiment_exemple": "E.g. I am proud of you, Hang in there…",
+      "animal": "The animal that would say it best",
+      "animal_exemple": "E.g. the pangolin, the hornbill…",
+      "envoyer": "Suggest",
+      "merci": "Thank you. The team will look at your idea.",
+      "limite": "Five suggestions a day at most. Come back tomorrow."
+    }
   }
 }

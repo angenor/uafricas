@@ -5,6 +5,9 @@
  * publication d'un membre) et toujours reliée à sa page.
  */
 import type { ContenuFil } from '~/composables/useFilContenus'
+import { CLE_REACTIONS_FIL } from '~/utils/reactionsFil'
+
+const reactionsFil = inject(CLE_REACTIONS_FIL, null)
 
 const props = defineProps<{ contenu: ContenuFil }>()
 
@@ -55,5 +58,8 @@ const creditPhoto = computed(() => {
         </span>
       </div>
     </NuxtLink>
+    <footer v-if="reactionsFil" class="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-af-bordure px-4 py-3">
+      <FilReactionsCarte />
+    </footer>
   </article>
 </template>

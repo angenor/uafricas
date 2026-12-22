@@ -283,5 +283,42 @@
       "sur": "Lexique d'AfroLang",
       "voir": "Voir dans le lexique"
     }
+  },
+  "animaux": {
+    "noms": {
+      "jaime": "J’aime",
+      "jadore": "J’adore",
+      "fierte": "Fierté",
+      "rire": "Je ris",
+      "emerveille": "Émerveillé",
+      "tendresse": "Tendresse",
+      "bravo": "Bravo !",
+      "bizarre": "Bizarre !",
+      "triste": "Triste",
+      "pasaime": "J’aime pas",
+      "force": "On tient bon",
+      "recueil": "Je me recueille"
+    },
+    "nombre": "{nb} réaction | {nb} réactions",
+    "reagir": "Réagir",
+    "tous": "Tous les sentiments",
+    "ronde": "Votre sentiment",
+    "nouveau": "nouveau",
+    "nouveaux": "Nouveaux",
+    "choisie": "Votre réaction : {animal}",
+    "retiree": "Réaction retirée",
+    "erreur": "Cela n’a pas fonctionné. Réessayez dans un instant.",
+    "proposer": {
+      "ouvrir": "Proposer un animal",
+      "titre": "Proposer un animal",
+      "intro": "Il y a aujourd’hui {nb} animaux. Quel sentiment manque ?",
+      "sentiment": "Le sentiment",
+      "sentiment_exemple": "Ex. : Je suis fier de toi, Bon courage…",
+      "animal": "L’animal qui le dirait le mieux",
+      "animal_exemple": "Ex. : le pangolin, le calao…",
+      "envoyer": "Proposer",
+      "merci": "Merci. L’équipe étudie votre idée.",
+      "limite": "Cinq propositions par jour au plus. Revenez demain."
+    }
   }
 }

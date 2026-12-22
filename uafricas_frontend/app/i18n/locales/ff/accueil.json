@@ -283,5 +283,42 @@
       "sur": "Deftere konguɗi AfroLang",
       "voir": "Yiy e deftere konguɗi"
     }
+  },
+  "animaux": {
+    "noms": {
+      "jaime": "Mi yiɗi",
+      "jadore": "Mi yiɗi masin",
+      "fierte": "Teddungal",
+      "rire": "Jalde",
+      "emerveille": "Haawnaare",
+      "tendresse": "Yurmeende",
+      "bravo": "A moƴƴini!",
+      "bizarre": "Ko feere!",
+      "triste": "Sunaare",
+      "pasaime": "Mi yiɗaa",
+      "force": "Muñee",
+      "recueil": "Siftorde"
+    },
+    "nombre": "{nb} jaabawol | {nb} jaabawol",
+    "reagir": "Jaabo",
+    "tous": "Jaabawol fof",
+    "ronde": "Ko ɓernde maa wiyi",
+    "nouveau": "keso",
+    "nouveaux": "Kesi",
+    "choisie": "Jaabawol maa: {animal}",
+    "retiree": "Jaabawol ittaama",
+    "erreur": "Ɗum golliraani. Fuɗɗito seeɗa so ɓenni.",
+    "proposer": {
+      "ouvrir": "Hollu kullel",
+      "titre": "Hollu kullel",
+      "intro": "Hannde kulle {nb} ngoni ɗoo. Hol ko ɓernde wiyata ko woodaani?",
+      "sentiment": "Ko ɓernde wiyi",
+      "sentiment_exemple": "Misal: Mi weltii e maa, Muñee…",
+      "animal": "Kullel ɓurngel hollirde ɗum",
+      "animal_exemple": "Misal: pangolin, calao…",
+      "envoyer": "Neldu",
+      "merci": "A jaaraama. Fedde ndee ƴeewat miijo maa.",
+      "limite": "Miijooji jowi e ñalawma tan. Ruttito janngo."
+    }
   }
 }

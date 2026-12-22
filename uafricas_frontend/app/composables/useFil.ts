@@ -1,6 +1,7 @@
 import { mapperContribution, type ApiContribution } from '~/composables/useGouvernance'
 import { prefixerFichiers } from '~/composables/usePartenariat'
 import type { EnvieFil, RaisonFil } from '~/utils/filEnvies'
+import type { CibleReaction, ResumeReactions, Sobre } from '~/utils/reactionsFil'
 
 /**
  * Le fil d'actualité composé par le serveur (`GET /api/fil`, fil v2 étape 1).
@@ -32,6 +33,12 @@ export interface CarteFil {
   sorte: string
   application?: string
   raison?: RaisonCarteFil
+  /** Contenu que montre la carte, pour les réactions (un partage vise le contenu partagé). */
+  cible?: CibleReaction | null
+  /** Ronde sobre : lieu de mémoire ou avis de recherche. */
+  sobre?: Sobre | null
+  /** Réactions lues à l'instant ; `mien` n'est servi qu'au lecteur. */
+  reactions?: ResumeReactions
   donnee?: any
   /** Pays de la carte voisine, pour l'annonce d'un partenaire. */
   voisin?: string | null

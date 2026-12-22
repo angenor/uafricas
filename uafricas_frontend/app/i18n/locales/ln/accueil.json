@@ -283,5 +283,42 @@
       "sur": "Buku ya maloba ya AfroLang",
       "voir": "Kotala na buku ya maloba"
     }
+  },
+  "animaux": {
+    "noms": {
+      "jaime": "Nalingi",
+      "jadore": "Nalingi mingi",
+      "fierte": "Lolendo",
+      "rire": "Koseka",
+      "emerveille": "Kokamwa",
+      "tendresse": "Bolingo",
+      "bravo": "Osali malamu!",
+      "bizarre": "Bizarre!",
+      "triste": "Mawa",
+      "pasaime": "Nalingi te",
+      "force": "Kanga motema",
+      "recueil": "Bokundoli"
+    },
+    "nombre": "{nb} eyano | {nb} biyano",
+    "reagir": "Pesa eyano",
+    "tous": "Mayoki nyonso",
+    "ronde": "Mayoki na yo",
+    "nouveau": "ya sika",
+    "nouveaux": "Ya sika",
+    "choisie": "Eyano na yo: {animal}",
+    "retiree": "Eyano elongolami",
+    "erreur": "Esalaki te. Meká lisusu mwa moke.",
+    "proposer": {
+      "ouvrir": "Pesa likanisi ya nyama",
+      "titre": "Pesa likanisi ya nyama",
+      "intro": "Lelo nyama {nb} ezali. Mayoki nini ezangi?",
+      "sentiment": "Mayoki",
+      "sentiment_exemple": "Ndakisa: Nazali na lolendo mpo na yo, Kanga motema…",
+      "animal": "Nyama oyo ekoki kolakisa yango malamu",
+      "animal_exemple": "Ndakisa: nkaka, calao…",
+      "envoyer": "Tinda",
+      "merci": "Matondi. Ekipe ekotala likanisi na yo.",
+      "limite": "Makanisi mitano na mokolo, koleka te. Zonga lobi."
+    }
   }
 }

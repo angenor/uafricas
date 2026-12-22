@@ -283,5 +283,42 @@
       "sur": "Atúmọ̀ ọ̀rọ̀ AfroLang",
       "voir": "Wò ó nínú atúmọ̀ ọ̀rọ̀"
     }
+  },
+  "animaux": {
+    "noms": {
+      "jaime": "Mo fẹ́ràn",
+      "jadore": "Mo nífẹ̀ẹ́",
+      "fierte": "Ìyangàn",
+      "rire": "Ẹ̀rín",
+      "emerveille": "Ìyàlẹ́nu",
+      "tendresse": "Ìkẹ́",
+      "bravo": "Kú iṣẹ́!",
+      "bizarre": "Àjèjì!",
+      "triste": "Ìbànújẹ́",
+      "pasaime": "Kò wù mí",
+      "force": "Ṣe ọkàn le",
+      "recueil": "Ìrántí"
+    },
+    "nombre": "{nb} ìfèsì | {nb} ìfèsì",
+    "reagir": "Fèsì",
+    "tous": "Gbogbo ìmọ̀lára",
+    "ronde": "Ìmọ̀lára rẹ",
+    "nouveau": "tuntun",
+    "nouveaux": "Tuntun",
+    "choisie": "Ìfèsì rẹ: {animal}",
+    "retiree": "A ti yọ ìfèsì kúrò",
+    "erreur": "Kò ṣiṣẹ́. Gbìyànjú lẹ́ẹ̀kan sí i láìpẹ́.",
+    "proposer": {
+      "ouvrir": "Dábàá ẹranko kan",
+      "titre": "Dábàá ẹranko kan",
+      "intro": "Ẹranko {nb} ló wà lónìí. Ìmọ̀lára wo ló kù?",
+      "sentiment": "Ìmọ̀lára náà",
+      "sentiment_exemple": "Àpẹẹrẹ: Mo yangàn rẹ, Kú àmúmọ́ra…",
+      "animal": "Ẹranko tí yóò sọ ọ́ dáadáa jù",
+      "animal_exemple": "Àpẹẹrẹ: akika, àgbìgbò…",
+      "envoyer": "Dábàá",
+      "merci": "A dúpẹ́. Ẹgbẹ́ wa yóò wo èrò rẹ.",
+      "limite": "Àbá márùn-ún lójúmọ́ ní pọ̀jù. Padà wá lọ́la."
+    }
   }
 }

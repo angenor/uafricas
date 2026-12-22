@@ -283,5 +283,42 @@
       "sur": "Ƙamus na AfroLang",
       "voir": "Duba a ƙamus"
     }
+  },
+  "animaux": {
+    "noms": {
+      "jaime": "Na so",
+      "jadore": "Ina ƙauna",
+      "fierte": "Alfahari",
+      "rire": "Dariya",
+      "emerveille": "Mamaki",
+      "tendresse": "Tausayi",
+      "bravo": "Madalla!",
+      "bizarre": "Baƙon abu!",
+      "triste": "Baƙin ciki",
+      "pasaime": "Ban so ba",
+      "force": "A jure",
+      "recueil": "Ta’aziyya"
+    },
+    "nombre": "{nb} martani | {nb} martani",
+    "reagir": "Mayar da martani",
+    "tous": "Dukkan ji",
+    "ronde": "Yadda kake ji",
+    "nouveau": "sabo",
+    "nouveaux": "Sababbi",
+    "choisie": "Martaninka: {animal}",
+    "retiree": "An cire martani",
+    "erreur": "Bai yi aiki ba. Sake gwadawa nan da ɗan lokaci.",
+    "proposer": {
+      "ouvrir": "Ba da shawarar dabba",
+      "titre": "Ba da shawarar dabba",
+      "intro": "Yau akwai dabbobi {nb}. Wane ji ne ya rage?",
+      "sentiment": "Jin",
+      "sentiment_exemple": "Misali: Ina alfahari da kai, Allah ya ba da sa’a…",
+      "animal": "Dabbar da za ta fi bayyana shi",
+      "animal_exemple": "Misali: pangolin, burtu…",
+      "envoyer": "Aika",
+      "merci": "Na gode. Ƙungiyar za ta duba ra’ayinka.",
+      "limite": "Shawarwari biyar a rana ne iyaka. Dawo gobe."
+    }
   }
 }

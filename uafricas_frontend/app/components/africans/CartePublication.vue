@@ -58,13 +58,17 @@
       :likes="likes"
       :commentaires="commentaires"
       :partages="partages"
-      :actions="actions"
+      :actions="reactionsFil ? actionsSansJaime : actions"
       :quand="quand"
       :jaime="jaime"
       @jaime="$emit('jaime')"
       @commenter="$emit('commenter')"
       @partager="$emit('partager')"
     >
+      <!-- Dans le fil, les douze animaux remplacent le « j'aime » (étape 2). -->
+      <template v-if="reactionsFil" #debut>
+        <FilReactionsCarte />
+      </template>
       <slot name="actions" />
     </AfricansBarreInteractions>
   </article>
@@ -78,6 +82,7 @@
  * `media` qui prend le pas sur le rendu par défaut.
  */
 import type { ActionInteraction } from './BarreInteractions.vue'
+import { CLE_REACTIONS_FIL } from '~/utils/reactionsFil'
 
 export interface AuteurPublication {
   nom: string
@@ -91,7 +96,7 @@ export interface AuteurPublication {
   id?: string
 }
 
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   /** Absent = publication sans auteur identifié ; l'en-tête n'est pas rendu. */
   auteur?: AuteurPublication
   titre?: string
@@ -110,4 +115,8 @@ withDefaults(defineProps<{
 }>(), { likes: 0, commentaires: 0, jaime: false })
 
 defineEmits<{ jaime: [], commenter: [], partager: [] }>()
+
+const reactionsFil = inject(CLE_REACTIONS_FIL, null)
+const actionsSansJaime = computed(() =>
+  (props.actions ?? ['jaime', 'commenter', 'partager']).filter(a => a !== 'jaime'))
 </script>
