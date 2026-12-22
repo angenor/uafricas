@@ -20,7 +20,8 @@ pub const LIEN_MES_VIDEOS: &str = "/evenements/videos?onglet=moi";
 const MOTIF_ILLISIBLE: &str =
     "La vidéo n'a pas pu être lue. Filmez en MP4 ou MOV, puis envoyez-la de nouveau.";
 
-static UNE_A_LA_FOIS: LazyLock<Semaphore> = LazyLock::new(|| Semaphore::new(1));
+/// Partagé avec les vidéos du fil : une conversion à la fois sur tout le serveur.
+pub static UNE_A_LA_FOIS: LazyLock<Semaphore> = LazyLock::new(|| Semaphore::new(1));
 
 /// Efface un fichier de la vidéothèque à partir de son URL ou de son nom.
 pub fn effacer(upload_dir: &str, url: Option<&str>) {

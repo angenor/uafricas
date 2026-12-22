@@ -292,5 +292,43 @@
     "filtres": "ማጣሪያዎች",
     "annee": "ዓመት",
     "zone": "ቀጠና"
+  },
+  "suivi": {
+    "question": "ከርቀት እንዴት ይከታተሉት?",
+    "choix": {
+      "africalive": "በቀጥታ በAfricalive",
+      "page": "ገጽ ወይም ማኅበራዊ ሚዲያ",
+      "sur_place": "በቦታው ብቻ"
+    },
+    "lien": "የገጹ፣ የቀጥታ ስርጭቱ ወይም የቪዲዮ ጥሪው አገናኝ",
+    "a_distance": "ከርቀት ይከታተሉ",
+    "sans_lien": "አገናኝ ከሌለ የተገኙት ብቻ ያዩታል።",
+    "ajouter_lien": "አገናኝ ያክሉ",
+    "ajouter": "ያክሉ",
+    "annuler": "ይቅር",
+    "me_prevenir": "አስታውሰኝ",
+    "serez_prevenu": "ይታወስዎታል",
+    "par_email": "በኢሜይልም",
+    "dans_min": "በ{n} ደቂቃ ውስጥ",
+    "dans_h": "በ{n} ሰዓት ውስጥ",
+    "rejoindre_direct": "ቀጥታውን ይቀላቀሉ",
+    "fini": "አልቋል",
+    "revoir": "በድጋሚ ይመልከቱ",
+    "sur_place": "በቦታው",
+    "voir_page": "ገጹን ይመልከቱ",
+    "suivre_sur": "በ{nom} ይከተሉ",
+    "rejoindre_sur": "በ{nom} ይቀላቀሉ",
+    "erreurs": {
+      "choisir": "ዝግጅቱ ከርቀት እንዴት እንደሚከታተል ይንገሩን።",
+      "lien": "አገናኙ በhttps:// መጀመርና አድራሻ ማመልከት አለበት።",
+      "rappel": "ማስታወሻው ሊቀመጥ አልቻለም።",
+      "enregistrer": "አገናኙ ሊቀመጥ አልቻለም።"
+    }
+  },
+  "desabonnement": {
+    "titre": "የዝግጅት ማስታወሻ",
+    "fait": "ስለ «{titre}» ከእንግዲህ ኢሜይል አይደርስዎትም። ማስታወሻው በጣቢያው ማሳወቂያዎች ውስጥ ይቆያል።",
+    "erreur": "ይህ የምዝገባ ማቋረጫ አገናኝ ትክክል አይደለም።",
+    "retour": "ዝግጅቶችን ይመልከቱ"
   }
 }

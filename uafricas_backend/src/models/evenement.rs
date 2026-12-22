@@ -13,7 +13,7 @@ pub const EVENEMENT_COLONNES: &str =
      e.lien_en_ligne, e.langue, e.nombre_places,
      e.type_organisateur::text AS type_organisateur,
      e.contact_nom, e.contact_email, e.contact_telephone, e.contact_site_web,
-     e.enregistrement_url,
+     e.enregistrement_url, e.suivi,
      e.etat, e.cree_par, e.created_at, e.updated_at";
 
 /// Representation d'un evenement en base de donnees
@@ -40,6 +40,8 @@ pub struct EvenementRow {
     pub contact_telephone: Option<String>,
     pub contact_site_web: Option<String>,
     pub enregistrement_url: Option<String>,
+    /// Comment le suivre à distance (migration 85) : africalive, page, sur_place ; NULL = sans réponse.
+    pub suivi: Option<String>,
     pub etat: String,
     pub cree_par: Uuid,
     pub created_at: DateTime<Utc>,
@@ -78,6 +80,9 @@ pub struct EvenementResponse {
     pub statut: String,
     pub nombre_places: Option<i32>,
     pub nombre_inscrits: i64,
+    pub suivi: Option<String>,
+    pub lien_en_ligne: Option<String>,
+    pub enregistrement_url: Option<String>,
     pub user: OrganisateurResponse,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
@@ -114,6 +119,7 @@ pub struct EvenementDetailResponse {
     pub contact_site_web: Option<String>,
     /// Lien d'enregistrement video (rediffusion YouTube), affiche quand l'evenement est termine.
     pub enregistrement_url: Option<String>,
+    pub suivi: Option<String>,
     pub user: OrganisateurResponse,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
@@ -240,7 +246,15 @@ pub fn calculer_statut(etat: &str, debut: &DateTime<Utc>, fin: Option<&DateTime<
 }
 
 /// Generer un slug URL-safe a partir du titre
+/// Le slug est UNIQUE en base : deux événements de même titre (« Repas de
+/// quartier ») échouaient au second. Un suffixe aléatoire court les sépare.
 pub fn generer_slug(titre: &str) -> String {
+    let base = generer_slug_base(titre);
+    let suffixe = &Uuid::new_v4().simple().to_string()[..6];
+    if base.is_empty() { suffixe.to_string() } else { format!("{base}-{suffixe}") }
+}
+
+fn generer_slug_base(titre: &str) -> String {
     titre
         .to_lowercase()
         .replace(['é', 'è', 'ê', 'ë'], "e")

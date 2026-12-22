@@ -106,7 +106,9 @@
     "aucune_conversation_aide": "Bozwa baninga mpo na kobanda kosolola.",
     "conversation_verrouillee": "Lisolo ekangami",
     "aucun_message_demarrer": "Nsango moko te, bobanda lisolo",
-    "aucune_conversation_pour": "Lisolo moko te ekokani na « {terme} »."
+    "aucune_conversation_pour": "Lisolo moko te ekokani na « {terme} ».",
+    "reponse_statut": "Eyano na Africanité na yo",
+    "reponse_statut_defi": "Eyano na mokakatano na yo «{defi}»"
   },
   "salle": {
     "preparation": "Ezali kobongisa ndako…",

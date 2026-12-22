@@ -106,7 +106,9 @@
     "aucune_conversation_aide": "መወያየት ለመጀመር ጓደኞችን ያፍሩ።",
     "conversation_verrouillee": "ውይይቱ ተቆልፏል",
     "aucun_message_demarrer": "ምንም መልዕክት የለም፣ ውይይቱን ይጀምሩ",
-    "aucune_conversation_pour": "ከ«{terme}» ጋር የሚዛመድ ውይይት የለም።"
+    "aucune_conversation_pour": "ከ«{terme}» ጋር የሚዛመድ ውይይት የለም።",
+    "reponse_statut": "ለአንተ Africanité መልስ",
+    "reponse_statut_defi": "ለ«{defi}» ፈተናህ መልስ"
   },
   "salle": {
     "preparation": "ክፍሉን በማዘጋጀት ላይ…",

@@ -96,5 +96,18 @@
     "niveau_1": "Debanyere aha site na email",
     "niveau_2": "Enyela nọmba ekwentị",
     "niveau_3": "Akwadola njirimara"
+  },
+  "recadrer": {
+    "aide": "Dọkpụ foto ahụ ka ịtọọ ya, mee ya ka ọ buo ibu site na slider.",
+    "zone": "Foto a ga-egbutu: dọkpụ ya, ma ọ bụ jiri akụ keyboard bugharịa ya",
+    "zoom": "Mee ka ọ buo ibu",
+    "annuler": "Kagbuo",
+    "valider": "Chekwaa",
+    "erreur": "Enweghị ike ichekwa foto ahụ. Nwaa ọzọ.",
+    "changer_couverture": "Gbanwee mkpuchi",
+    "ajouter_couverture": "Tinye mkpuchi",
+    "changer_photo": "Gbanwee foto",
+    "titre_couverture": "Mkpuchi gị",
+    "titre_photo": "Foto gị"
   }
 }

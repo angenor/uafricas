@@ -292,5 +292,43 @@
     "filtres": "Filtros",
     "annee": "Ano",
     "zone": "Zona"
+  },
+  "suivi": {
+    "question": "Como acompanhá-lo à distância?",
+    "choix": {
+      "africalive": "Em direto no Africalive",
+      "page": "Uma página ou rede social",
+      "sur_place": "Apenas presencial"
+    },
+    "lien": "Ligação da página, do direto ou da videochamada",
+    "a_distance": "Acompanhar à distância",
+    "sans_lien": "Sem ligação, só os presentes o verão.",
+    "ajouter_lien": "Adicionar uma ligação",
+    "ajouter": "Adicionar",
+    "annuler": "Cancelar",
+    "me_prevenir": "Avisar-me",
+    "serez_prevenu": "Será avisado",
+    "par_email": "Também por e-mail",
+    "dans_min": "dentro de {n} min",
+    "dans_h": "dentro de {n} h",
+    "rejoindre_direct": "Entrar no direto",
+    "fini": "Terminou",
+    "revoir": "Rever",
+    "sur_place": "Presencial",
+    "voir_page": "Ver a página",
+    "suivre_sur": "Seguir no {nom}",
+    "rejoindre_sur": "Entrar no {nom}",
+    "erreurs": {
+      "choisir": "Indique como acompanhar o evento à distância.",
+      "lien": "A ligação deve começar por https:// e indicar um endereço.",
+      "rappel": "Não foi possível guardar o aviso.",
+      "enregistrer": "Não foi possível guardar a ligação."
+    }
+  },
+  "desabonnement": {
+    "titre": "Aviso de evento",
+    "fait": "Deixará de receber e-mails sobre «{titre}». O aviso continua nas notificações do site.",
+    "erreur": "Esta ligação de cancelamento não é válida.",
+    "retour": "Ver os eventos"
   }
 }

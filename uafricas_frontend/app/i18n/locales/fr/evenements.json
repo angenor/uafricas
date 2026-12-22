@@ -292,5 +292,43 @@
     "filtres": "Filtres",
     "annee": "Année",
     "zone": "Zone"
+  },
+  "suivi": {
+    "question": "Comment le suivre à distance ?",
+    "choix": {
+      "africalive": "En direct sur Africalive",
+      "page": "Une page ou un réseau social",
+      "sur_place": "Sur place seulement"
+    },
+    "lien": "Le lien de la page, du direct ou de la visio",
+    "a_distance": "Suivre à distance",
+    "sans_lien": "Sans lien, seuls les présents le verront.",
+    "ajouter_lien": "Ajouter un lien",
+    "ajouter": "Ajouter",
+    "annuler": "Annuler",
+    "me_prevenir": "Me prévenir",
+    "serez_prevenu": "Vous serez prévenu",
+    "par_email": "Aussi par e-mail",
+    "dans_min": "dans {n} min",
+    "dans_h": "dans {n} h",
+    "rejoindre_direct": "Rejoindre le direct",
+    "fini": "C’est fini",
+    "revoir": "Revoir",
+    "sur_place": "Sur place",
+    "voir_page": "Voir la page",
+    "suivre_sur": "Suivre sur {nom}",
+    "rejoindre_sur": "Rejoindre sur {nom}",
+    "erreurs": {
+      "choisir": "Dites comment suivre l’événement à distance.",
+      "lien": "Le lien doit commencer par https:// et désigner une adresse.",
+      "rappel": "Le rappel n’a pas pu être enregistré.",
+      "enregistrer": "Le lien n’a pas pu être enregistré."
+    }
+  },
+  "desabonnement": {
+    "titre": "Rappel d’événement",
+    "fait": "Vous ne recevrez plus d’e-mail pour « {titre} ». Le rappel reste dans la cloche du site.",
+    "erreur": "Ce lien de désabonnement n’est pas valable.",
+    "retour": "Voir les événements"
   }
 }

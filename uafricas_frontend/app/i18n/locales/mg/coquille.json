@@ -13,6 +13,7 @@
     "fermer": "hanidy",
     "capitale": "Renivohitra:",
     "categories": {
+      "fil": "Ao amin'ny vaovao",
       "applications": "Rindranasa",
       "evenements": "Hetsika",
       "marche": "Tsena afrikanina",
@@ -366,5 +367,43 @@
   },
   "editeur": {
     "placeholder": "Manomboka manoratra ny votoatinao…"
+  },
+  "cloche": {
+    "titre": "Fampandrenesana",
+    "aria_nouvelles": "Fampandrenesana, {n} vaovao | Fampandrenesana, {n} vaovao",
+    "nouvelles": "{n} vaovao | {n} vaovao",
+    "tout_lu": "Mariho ho voavaky daholo",
+    "regler": "Hikirakira ny fampandrenesana",
+    "prevenir": "Ampahafantaro ahy momba",
+    "reglage_jeu": "Lalao: fifanandrinana, ligy, fifaninanana",
+    "reglage_amis": "Ny namako: fangatahana, fihetseham-po, fanononana",
+    "reglage_applications": "Ireo rindranasa: mari-pamantarana, famoahana",
+    "courriel": "Mahazo mailaka koa",
+    "courriel_aide": "Ho an’ny lalao: valin’ny ligy, andian’andro, fifaninanana.",
+    "enregistre": "Voatahiry ny fikirakirana.",
+    "filtres_aria": "Sivano ny fampandrenesana",
+    "filtre": {
+      "tout": "Rehetra",
+      "non_lues": "Tsy voavaky",
+      "jeu": "Lalao",
+      "amis": "Namana",
+      "applications": "Rindranasa"
+    },
+    "groupe": {
+      "aujourdhui": "Androany",
+      "semaine": "Tamin’ity herinandro ity",
+      "plus_tot": "Teo aloha"
+    },
+    "accepter": "Ekeo",
+    "plus_tard": "Any aoriana",
+    "voir_ligue": "Jereo ny ligy",
+    "fait_ami": "Mpinamana ianareo izao.",
+    "fait_duel": "Voaray ny fifanandrinana: anjaranao.",
+    "fait_plus_tard": "Fampahatsiahivana afaka 24 ora.",
+    "echec": "Tsy azo atao izao. Andramo indray.",
+    "aucune": "Tsy misy vaovao.",
+    "aucune_filtre": "Tsy misy na inona na inona ato.",
+    "plus_anciennes": "Taloha kokoa",
+    "voir_toutes": "Jereo ny fampandrenesana rehetra"
   }
 }

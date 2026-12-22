@@ -514,7 +514,7 @@ async fn resoudre_pays_joue(
 
 /// Résout les codes ISO2 d'une réponse « pays_multiples », bornés aux pays
 /// d'Afrique et sans doublon. `None` si la réponse n'est pas de ce type.
-async fn resoudre_pays_coches(
+pub(crate) async fn resoudre_pays_coches(
     conn: &mut PgConnection,
     reponse: &ReponseJoueur,
 ) -> Result<Option<Vec<Uuid>>, ApiErreur> {

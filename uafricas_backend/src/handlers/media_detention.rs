@@ -776,6 +776,8 @@ pub async fn contacter_support(
         supprime: false,
         created_at,
         lu_at: None,
+        africanite: None,
+        reactions: Vec::new(),
     };
 
     let evt = evt_message(conv_id, &message);

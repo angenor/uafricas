@@ -319,6 +319,17 @@
 \ir schemas/79_afrolang_rencontres.sql
 \ir schemas/80_afrolang_salles_langues.sql
 
+-- Le fil d'actualité composé par le serveur : cadences des cartes ajoutées.
+\ir schemas/81_fil_reglage.sql
+\ir schemas/82_social_reaction.sql
+\ir schemas/83_social_publication.sql
+\ir schemas/84_social_africanite_defis.sql
+\ir schemas/85_evenement_suivi_rappels.sql
+\ir schemas/86_social_aujourdhui.sql
+\ir schemas/87_social_message_reaction.sql
+\ir schemas/88_iam_couverture_profil.sql
+\ir schemas/89_notifications_reglages.sql
+
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- FIN DU SCHÉMA

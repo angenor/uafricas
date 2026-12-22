@@ -106,7 +106,9 @@
     "aucune_conversation_aide": "Ku yi abokai don fara hira.",
     "conversation_verrouillee": "An kulle tattaunawa",
     "aucun_message_demarrer": "Babu saƙo, ku fara tattaunawa",
-    "aucune_conversation_pour": "Babu tattaunawar da ta dace da \"{terme}\"."
+    "aucune_conversation_pour": "Babu tattaunawar da ta dace da \"{terme}\".",
+    "reponse_statut": "Amsa ga Africanité ɗinka",
+    "reponse_statut_defi": "Amsa ga ƙalubalenka «{defi}»"
   },
   "salle": {
     "preparation": "Ana shirya ɗakin…",

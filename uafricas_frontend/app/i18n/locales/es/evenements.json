@@ -292,5 +292,43 @@
     "filtres": "Filtros",
     "annee": "Año",
     "zone": "Zona"
+  },
+  "suivi": {
+    "question": "¿Cómo seguirlo a distancia?",
+    "choix": {
+      "africalive": "En directo en Africalive",
+      "page": "Una página o red social",
+      "sur_place": "Solo presencial"
+    },
+    "lien": "Enlace de la página, del directo o de la videollamada",
+    "a_distance": "Seguir a distancia",
+    "sans_lien": "Sin enlace, solo lo verán los presentes.",
+    "ajouter_lien": "Añadir un enlace",
+    "ajouter": "Añadir",
+    "annuler": "Cancelar",
+    "me_prevenir": "Avisarme",
+    "serez_prevenu": "Se te avisará",
+    "par_email": "También por correo",
+    "dans_min": "en {n} min",
+    "dans_h": "en {n} h",
+    "rejoindre_direct": "Unirse al directo",
+    "fini": "Ha terminado",
+    "revoir": "Volver a ver",
+    "sur_place": "Presencial",
+    "voir_page": "Ver la página",
+    "suivre_sur": "Seguir en {nom}",
+    "rejoindre_sur": "Unirse en {nom}",
+    "erreurs": {
+      "choisir": "Indica cómo seguir el evento a distancia.",
+      "lien": "El enlace debe empezar por https:// y apuntar a una dirección.",
+      "rappel": "No se pudo guardar el aviso.",
+      "enregistrer": "No se pudo guardar el enlace."
+    }
+  },
+  "desabonnement": {
+    "titre": "Aviso de evento",
+    "fait": "Ya no recibirás correos para «{titre}». El aviso sigue en las notificaciones del sitio.",
+    "erreur": "Este enlace de baja no es válido.",
+    "retour": "Ver los eventos"
   }
 }

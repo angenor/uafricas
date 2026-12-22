@@ -405,6 +405,7 @@ export const useEvenements = () => {
       contact_telephone?: string
       contact_site_web?: string
       enregistrement_url?: string
+      suivi?: string
     },
     couvertureFile: File | null,
   ): Promise<EvenementDetailAPI | null> => {
@@ -430,6 +431,7 @@ export const useEvenements = () => {
       if (formData.contact_telephone) data.append('contact_telephone', formData.contact_telephone)
       if (formData.contact_site_web) data.append('contact_site_web', formData.contact_site_web)
       if (formData.enregistrement_url) data.append('enregistrement_url', formData.enregistrement_url)
+      if (formData.suivi) data.append('suivi', formData.suivi)
       if (couvertureFile) {
         data.append('couverture', couvertureFile)
       }

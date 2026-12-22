@@ -162,5 +162,544 @@
   "a_propos": {
     "titre": "Game da AfricanS",
     "partenaires_vide": "Ƙungiyarku tana goyon bayan Afirka da 'yan Afirka mazauna waje? Ku gabatar da haɗin gwiwa: tawagar za ta ba ku amsa."
+  },
+  "envies": {
+    "aria": "Tsara jerin labarai bisa abin da nake so",
+    "aria_pastilles": "Zaɓi sha'awa",
+    "titre": "Abubuwan da nake so",
+    "consigne": "Zaɓi abin da kuke son gani a jerin labarai.",
+    "nb_cartes": "kati {n} | kati {n} | katuna {n}",
+    "tout": {
+      "nom": "Duka",
+      "aide": "dukan jerin labarai",
+      "phrase": "Dukan launukan nahiyar, sun karkata ga ci gaba"
+    },
+    "voir": {
+      "nom": "Kalla",
+      "aide": "hotuna, wurare, girke-girke, sana'o'i",
+      "phrase": "Wurare, abinci da sana'o'i don kallo"
+    },
+    "savoir": {
+      "nom": "Koyo",
+      "aide": "kimiyya, karin magana, wallafe-wallafe",
+      "phrase": "Karin magana, gaskiya da kalaman dattawa"
+    },
+    "ecouter": {
+      "nom": "Saurara",
+      "aide": "kalmomi, tatsuniyoyi, muryoyi",
+      "phrase": "Kalmomi, tatsuniyoyi da muryoyi kai tsaye"
+    },
+    "relier": {
+      "nom": "Haɗuwa",
+      "aide": "abokai, asali",
+      "phrase": "Mutane, haɗuwa, asali"
+    },
+    "agir": {
+      "nom": "Ba da gudummawa",
+      "aide": "ra'ayoyi, taimako",
+      "phrase": "Ra'ayoyin da za a goyi baya, taimakon hannu"
+    },
+    "jouer": {
+      "nom": "Wasa",
+      "aide": "wasanni, gasa, ƙalubale",
+      "phrase": "Wasanni, gasa da ƙalubale tsakanin abokai"
+    }
+  },
+  "raisons": {
+    "court": {
+      "ici": "Kusa da ku",
+      "region": "A yankinku",
+      "pays": "Ƙasar da kuke bi",
+      "langue": "Harshen da kuke bi",
+      "ami": "{nom} ya raba",
+      "ailleurs": "Wani wuri dabam"
+    },
+    "phrase": {
+      "recent": "Saboda sabo ne.",
+      "ici": "Saboda yana kusa da ku: {valeur}.",
+      "region": "Saboda yana yankinku: {valeur}.",
+      "pays": "Saboda kuna bin wannan ƙasa: {valeur}.",
+      "langue": "Saboda kuna bin {valeur}.",
+      "direct": "Saboda kai tsaye ne.",
+      "finit": "Saboda zai ƙare nan ba da daɗewa ba.",
+      "ami": "{valeur} ya raba shi da ku.",
+      "ailleurs": "Kati daga wani wuri, don sauya yanayi."
+    },
+    "regions": {
+      "nord": "Arewacin Afirka",
+      "ouest": "Yammacin Afirka",
+      "centre": "Tsakiyar Afirka",
+      "est": "Gabashin Afirka",
+      "australe": "Kudancin Afirka"
+    }
+  },
+  "filtrer": {
+    "titre": "Tace jerin labarai",
+    "tout": "Dukan jerin labarai",
+    "jeux": "Wasanni",
+    "voir_autres": "Duba sauran manhajoji {n} | Duba ɗayan manhajar | Duba sauran manhajoji {n}"
+  },
+  "tri": {
+    "seulement": "{nom} kawai",
+    "revenir": "Koma ga duka",
+    "mots": "Babu kati don “{mots}” | Kati {n} don “{mots}” | Katuna {n} don “{mots}”",
+    "envie": "An tsara jerin labaranku bisa {envie} · kati {n} | An tsara jerin labaranku bisa {envie} · kati {n} | An tsara jerin labaranku bisa {envie} · katuna {n}"
+  },
+  "fin": {
+    "vide_titre": "Babu komai a jerin labarai a yanzu",
+    "vide_texte": "Kati na farko zai iya zama naku.",
+    "vide_choix": "Babu komai don wannan zaɓi a yanzu",
+    "vide_choix_texte": "Ku koma ga dukan jerin labarai, ko ku wallafa kati na farko.",
+    "publier": "Wallafa",
+    "tout_revoir": "Sake duba duka",
+    "tout_vu": "Kun ga komai",
+    "tout_vu_choix": "Wannan ke nan don wannan zaɓi",
+    "revenez": "Ku dawo gobe, ko ku ma ku bayar.",
+    "partager": "Raba",
+    "lien_copie": "An kwafi mahaɗi.",
+    "partenaire": "Ƙungiya, manufa, ƙwarewa?",
+    "partenaire_lien": "Ku sami wurinku a nan",
+    "voir_suite": "Duba ƙari"
+  },
+  "cartes": {
+    "application": {
+      "aria": "Manhajar {nom}",
+      "sur": "Manhajar AfricanS · {famille}",
+      "ouvrir": "Buɗe {nom}"
+    },
+    "bienvenue": {
+      "sur": "Afirkawa da Zuriyar Afirka World",
+      "titre": "Barka da zuwa gida",
+      "texte": "Iyalai shida na mafita, don ci gaba mai ɗorewa.",
+      "action": "Gano mafita"
+    },
+    "evenement": {
+      "titre": "Taro",
+      "voir": "Duba taron"
+    },
+    "mot": {
+      "aria": "Kalma: {sens}",
+      "titre": "Kalma ɗaya, harsuna da yawa",
+      "sur": "Ƙamus na AfroLang",
+      "voir": "Duba a ƙamus"
+    }
+  },
+  "animaux": {
+    "noms": {
+      "jaime": "Na so",
+      "jadore": "Ina ƙauna",
+      "fierte": "Alfahari",
+      "rire": "Dariya",
+      "emerveille": "Mamaki",
+      "tendresse": "Tausayi",
+      "bravo": "Madalla!",
+      "bizarre": "Baƙon abu!",
+      "triste": "Baƙin ciki",
+      "pasaime": "Ban so ba",
+      "force": "A jure",
+      "recueil": "Ta’aziyya"
+    },
+    "nombre": "{nb} martani | {nb} martani",
+    "reagir": "Mayar da martani",
+    "tous": "Dukkan ji",
+    "ronde": "Yadda kake ji",
+    "nouveau": "sabo",
+    "nouveaux": "Sababbi",
+    "choisie": "Martaninka: {animal}",
+    "retiree": "An cire martani",
+    "erreur": "Bai yi aiki ba. Sake gwadawa nan da ɗan lokaci.",
+    "proposer": {
+      "ouvrir": "Ba da shawarar dabba",
+      "titre": "Ba da shawarar dabba",
+      "intro": "Yau akwai dabbobi {nb}. Wane ji ne ya rage?",
+      "sentiment": "Jin",
+      "sentiment_exemple": "Misali: Ina alfahari da kai, Allah ya ba da sa’a…",
+      "animal": "Dabbar da za ta fi bayyana shi",
+      "animal_exemple": "Misali: pangolin, burtu…",
+      "envoyer": "Aika",
+      "merci": "Na gode. Ƙungiyar za ta duba ra’ayinka.",
+      "limite": "Shawarwari biyar a rana ne iyaka. Dawo gobe."
+    }
+  },
+  "publier": {
+    "case": "Me kuke so ku raba?",
+    "titre": "Me kuke so ku raba?",
+    "actions_label": "Wallafa a jerin labarai ko aika zuwa wata manhaja",
+    "photo": "Hoto",
+    "photo_detail": "ko bidiyo",
+    "plus": "Ƙari",
+    "moins": "Rage",
+    "envois": {
+      "lieu": "Wuri",
+      "annonce": "Sayarwa ko saye",
+      "proverbe": "Faɗi karin magana",
+      "evenement": "Sanar da wani taro",
+      "recette": "Raba girke-girke",
+      "mot": "Koyar da wata kalma",
+      "idee": "Ba da shawara",
+      "verite": "Gyara wani kuskuren tunani",
+      "pratique": "Yaba kyakkyawan aiki",
+      "initiative": "Nuna wani shiri",
+      "video": "Wallafa gajeren bidiyo"
+    },
+    "vous": "Ku",
+    "vous_humeur": "Ku, {humeur}",
+    "sur_le_fil": "Ana wallafawa a jerin labarai",
+    "message": "Saƙonku",
+    "placeholder": "Hoto, bidiyo, mahaɗin YouTube ko TikTok, wani abin tunawa… {'@'} don ambaton wani, # don kalmar maɓalli",
+    "reste": "Saura harafi {n} | Saura haruffa {n}",
+    "photo_video": "Hoto, bidiyo",
+    "humeur": "Yanayin rai",
+    "lieu": "Wuri",
+    "lien": "Mahaɗi",
+    "publier": "Wallafa",
+    "garder": "Ajiye wa kaina",
+    "retirer_photo": "Cire hoto na {n}",
+    "retirer_video": "Cire bidiyon",
+    "retirer_apercu": "Cire samfoti na bidiyon",
+    "decrire_photo": "Ku bayyana hoton saboda waɗanda ba sa iya ganinsa",
+    "decrire_photo_label": "Bayyana hoto na {n}",
+    "votre_video": "Bidiyonku",
+    "humeur_groupe": "Yanayin ranku",
+    "tous_animaux": "Dukan dabbobi",
+    "pays": "Ƙasa",
+    "choisir_pays": "Zaɓi ƙasa",
+    "lien_label": "Mahaɗin bidiyo",
+    "lien_coller": "Liƙa mahaɗin bidiyo",
+    "lien_ajouter": "Ƙara",
+    "parue": "An wallafa.",
+    "relecture": "Na gode. Ƙungiyar tana duba wallafe-wallafenku na farko: wannan zai bayyana daga baya.",
+    "conversion": "Ana shirya bidiyonku: zai bayyana nan da ’yan mintuna.",
+    "erreurs": {
+      "envoi": "Aikawa bai yi nasara ba. Ku sake gwadawa.",
+      "trop_lourd": "Wannan fayil ya yi nauyi da yawa.",
+      "une_video": "Bidiyo ɗaya kawai, ko hotuna har huɗu.",
+      "quatre": "Hotuna huɗu a mafi yawa.",
+      "format_photo": "Hoto na JPEG, PNG ko WebP, don Allah.",
+      "photo_lourde": "Hoton ya yi nauyi: MB 15 a mafi yawa.",
+      "video_lourde": "Wannan bidiyon ya wuce MB 200.",
+      "video_longue": "Bidiyon ya yi tsawo: minti 3 a mafi yawa. Ku gajarta shi kafin ku aika.",
+      "lien_inconnu": "Wannan mahaɗin ba bidiyo ba ne da muka iya kunnawa.",
+      "lien_https": "Liƙa mahaɗin da ya fara da https://",
+      "choisir": "Zaɓi aƙalla mutum ɗaya."
+    }
+  },
+  "audience": {
+    "visible_par": "Wanda zai gani",
+    "qui": "Waɗanda za su gani: {qui}",
+    "public": "Kowa",
+    "amis": "Abokaina",
+    "moi": "Ni kaɗai",
+    "choisir": "Zaɓa",
+    "cercles": "Da’irorina",
+    "nouveau": "Sabo",
+    "personnes": "Mutum ɗaya ko fiye",
+    "c_est_bon": "Shi ke nan",
+    "aucun_ami": "Ba ku da abokai a AfricanS tukuna: Kowa, Abokaina da Ni kaɗai suna nan.",
+    "cercle": {
+      "nom": "Sunan da’ira",
+      "exemple": "Iyali, ƙungiyar mawaƙa, unguwa…",
+      "qui": "Su wa ke cikin wannan da’ira?",
+      "creer": "Ƙirƙiri da’irar",
+      "enregistrer": "Ajiye",
+      "annuler": "Soke",
+      "supprimer": "Share",
+      "modifier": "Gyara da’irar {nom}",
+      "nom_requis": "Ku ba wannan da’ira suna.",
+      "personne_requise": "Zaɓi aƙalla mutum ɗaya.",
+      "prive": "Ku kaɗai kuke ganin sunan da’ira."
+    }
+  },
+  "mentions": {
+    "aide_at": "Ambaci aboki ko wata manhaja",
+    "aide_diese": "Ƙara kalmar maɓalli",
+    "amis": "Abokai",
+    "applications": "Manhajoji",
+    "mots": {
+      "africans": "Dandalin",
+      "teranga": "Karɓar baƙi",
+      "ubuntu": "Ina nan saboda muna nan",
+      "panafricanisme": "Haɗin kan ’yan Afirka",
+      "union_africaine": "Tarayyar Afirka",
+      "agenda_2063": "Afirka da muke so",
+      "zlecaf": "Kasuwar bai ɗaya ta Afirka",
+      "diaspora": "’Yan Afirka na ƙasashen waje",
+      "racines": "Asali da iyalai",
+      "langues_africaines": "Magana, gadarwa",
+      "patrimoine": "Wurare da ilimi",
+      "made_in_africa": "An ƙera a Afirka",
+      "developpement": "Ciyar da nahiyar gaba",
+      "education": "Koyo da koyarwa",
+      "sante": "Warkarwa, kariya",
+      "agriculture": "Ƙasa da masu nomanta",
+      "entrepreneuriat": "Ƙirƙira, sayarwa, ɗaukar aiki",
+      "jeunesse": "Zuriyar da ke tafe",
+      "femmes": "Mata masu riƙe komai",
+      "climat": "Ƙasashe, ruwaye, yanayi",
+      "innovation": "Ƙirƙira a gida",
+      "solidarite": "Taimakon juna",
+      "paix": "Zaman tare",
+      "numerique": "Afirka a intanet"
+    },
+    "creer": "Ƙirƙiri #{mot}",
+    "nouveau": "Sabuwar kalmar maɓalli"
+  },
+  "lecteur": {
+    "titre": "Bidiyon {reseau}",
+    "lire": "Kunna bidiyon {reseau}",
+    "voir_sur": "Kalli bidiyon a {reseau}",
+    "se_regarde": "Ana kallo a {reseau}",
+    "ouvrir": "Buɗe a {reseau}",
+    "aucune_donnee": "Babu abin da ake lodawa daga {reseau} kafin ku danna Kunna."
+  },
+  "carte_publication": {
+    "humeur": "· {humeur}",
+    "video": "Bidiyon wallafar",
+    "video_preparation": "Ana shirya bidiyon: zai bayyana nan da ’yan mintuna.",
+    "etats": {
+      "relecture": "Ana dubawa",
+      "refusee": "Ba a karɓa ba",
+      "suspendue": "An dakatar"
+    },
+    "pour": {
+      "amis": "Abokaina",
+      "moi": "Ni kaɗai",
+      "choix": "Mutanen da aka zaɓa"
+    },
+    "options": "Zaɓuɓɓukan wallafar",
+    "retirer": "Cire",
+    "retirer_confirmer": "A cire wannan wallafa? Za ta ɓace daga jerin labarai.",
+    "retiree": "An cire wallafar.",
+    "signaler": "Kai rahoto",
+    "signalee": "Na gode. Ƙungiyar za ta duba wannan wallafa cikin awa 48.",
+    "signalement_titre": "Kai rahoton wannan wallafa",
+    "motifs": {
+      "haine": "Kalaman ƙiyayya ko wulaƙanci",
+      "faux": "Labarin ƙarya",
+      "spam": "Tallan da ba a so ko zamba",
+      "choquant": "Abin tayar da hankali ko tashin hankali",
+      "prive": "Keta sirrin mutum",
+      "autre": "Wani dabam"
+    }
+  },
+  "africanite": {
+    "titre": "Africanité ɗina",
+    "sous_titre": "Abokanka suna ganinsa na awa 24",
+    "question": "Me kake so ka raba?",
+    "rangee": "Africanité: matsayin abokanka",
+    "voir_les_miens": "Duba matsayina",
+    "ajouter": "Ƙara Africanité",
+    "nouveau": "sabon abu",
+    "defi_releve": "ya karɓi ƙalubalen yau",
+    "moment": {
+      "surtitre": "Hotona, bidiyona",
+      "titre": "Raba wani lokaci",
+      "texte": "Wuri, fuska, lokaci daga nan ko daga wani wuri.",
+      "photo": "Hoto",
+      "video": "Bidiyo · 30 s",
+      "bouton": "Hoto ko bidiyo"
+    },
+    "defi": {
+      "du_jour": "Ƙalubalen yau",
+      "encore": "saura awa {n} | saura awa {n}",
+      "amis": "aboki {n} ya karɓa | abokai {n} sun karɓa",
+      "relever": "Karɓi ƙalubale",
+      "relever_encore": "Sake karɓa"
+    },
+    "defis_quoi": "Menene ƙalubale guda 4?",
+    "autre_defi": "Ko wani ƙalubale",
+    "plutot_duel": "Ko ka fara fafatawar «{defi}» da aboki",
+    "defis": {
+      "mode": {
+        "titre": "Kayan Afirka",
+        "sens": "Muna saka kyawawan tufafin Afirka ko na zuriyar Afirka.",
+        "aide": "Zane, babbar riga, kayan ado, hula: nuna abin da kake sawa."
+      },
+      "nappy": {
+        "titre": "Nappy style",
+        "sens": "Gyaran gashin Afirka na asali, da alfahari.",
+        "aide": "Afro, kitso, tukku, lokis, ɗankwali: nuna gashinka na asali."
+      },
+      "village": {
+        "titre": "A ƙauye",
+        "sens": "Muna ziyartar ƙauyukanmu, inda namu suka fito.",
+        "aide": "Tsakar gida, gona, dandali, rijiya: nuna kanka a can."
+      },
+      "ancetre": {
+        "titre": "Tushe",
+        "sens": "Muna koyo daga dattawanmu: muna haɗuwa da su, suna ba mu labarinsu.",
+        "aide": "Kai tare da kaka mace, kaka namiji, dattijo. Gaya mana abin da ya koya maka."
+      }
+    },
+    "defi_choisi": "Ƙalubalen «{defi}»",
+    "duel_photo": "Hotonka don fafatawar «{defi}»",
+    "secondes": "{n} s",
+    "changer": "Canza",
+    "video_longue": "Bidiyonka yana da tsawon {duree}: abokanka za su ga daƙiƙa 30 na farko.",
+    "legende": "Taken hoto",
+    "legende_placeholder": "Kasuwar Kumasi da safiyar nan",
+    "vus_24h": "Abokanka suna ganinsa na awa 24.",
+    "erreurs": {
+      "trop_lourde": "Wannan bidiyo ya yi nauyi sosai: MB 100 a mafi yawa.",
+      "illisible": "Ba a iya kunna wannan bidiyo a wannan burauza ba. Gwada fayil MP4.",
+      "envoi": "Aikawa bai yi nasara ba. Sake gwadawa."
+    },
+    "toasts": {
+      "defi": "An karɓi ƙalubalen «{defi}». Abokanka za su gani na awa 24.",
+      "en_ligne": "Africanité ɗinka yana kan layi na awa 24.",
+      "preparation": "Ana shirya bidiyonka: abokanka za su gani nan ba da daɗewa ba.",
+      "retire": "An cire matsayi."
+    },
+    "preparation": "Ana shirya bidiyonka. Abokanka za su gani da zarar ya shirya.",
+    "en_pause": "An dakata",
+    "son_activer": "Kunna sauti",
+    "son_couper": "Kashe sauti",
+    "vu_par": "Aboki {n} ya gani | Abokai {n} sun gani",
+    "retirer": "Cire wannan matsayi",
+    "retirer_oui": "Ee, cire",
+    "repondre_a": "Amsa wa {nom}…",
+    "envoyer": "Aika",
+    "reponse_envoyee": "An aika amsa ga {nom} a saƙon sirri.",
+    "reponse_de": "Amsar {nom}"
+  },
+  "duel": {
+    "titre": "Fara fafatawa",
+    "sous_titre": "Ɗaya da ɗaya, abokanka suna jefa ƙuri’a",
+    "quel_defi": "A kan wane ƙalubale?",
+    "avec_qui": "Da wa?",
+    "tous": "Duka",
+    "aucun_ami": "Ka fara ƙara abokai don fara fafatawa.",
+    "quel_jour": "Wace rana kake ba da shawara?",
+    "des_accepte": "Da zarar ya karɓa",
+    "des_accepte_aide": "Awa 24 don saka hotunanku",
+    "jour_precis": "Takamaiman rana",
+    "jour_precis_aide": "Har zuwa kwanaki 30 kafin lokaci",
+    "date": "Kwanan wata",
+    "heure": "Lokaci",
+    "note_tous": "Aboki na farko da ya karɓi wannan rana zai yi wasa da kai.",
+    "note_ami": "Abokinka zai karɓi wannan rana ko ya ba da wata: fafatawar tana farawa idan kun yarda.",
+    "mot": "Wata kalma (na zaɓi)",
+    "mot_placeholder": "Nuna min abin da kake da shi!",
+    "choisir_ami": "Zaɓi aboki.",
+    "resume_ami": "Fafatawa da {nom} a kan «{defi}», {quand}.",
+    "resume_tous": "Fafatawar «{defi}» a buɗe ga abokanka, {quand}.",
+    "regle": "Kowa yana saka hotonsa, abokanka suna jefa ƙuri’a na awa 24.",
+    "lancer": "Fara fafatawar",
+    "lancer_avec_ami": "Fara fafatawa da aboki",
+    "envoye_ami": "An aika fafatawa ga {nom}.",
+    "envoye_tous": "An aika fafatawa ga abokanka.",
+    "erreur": "Ba a iya ajiye fafatawar ba.",
+    "vos_duels": "Fafatawoyinka",
+    "tout_voir": "Duba duka ({n})",
+    "moins": "Ƙasa",
+    "avec": "Fafatawa da {nom}",
+    "ouvert_amis": "Fafatawa a buɗe ga abokanka",
+    "accepte": "Na karɓa",
+    "d_accord": "To",
+    "autre_jour": "Wata rana",
+    "decliner": "Ƙi",
+    "proposer": "Ba da shawara",
+    "annuler": "Soke fafatawar",
+    "poster": "Saka hotona",
+    "photo_attendue": "Ana jiran hoto",
+    "a_voter": "Fafatawar abokanka: {a} da {b}, «{defi}»",
+    "votez": "Jefa ƙuri’a ga amsa mafi kyau.",
+    "voix_comptee": "An ƙidaya ƙuri’arka.",
+    "etats": {
+      "attente": "Ana jiran amsarsa",
+      "recu": "Yana ƙalubalantarka zuwa fafatawa",
+      "contre_ami": "Yana ba da wata rana",
+      "contre_moi": "Ka ba da wata rana",
+      "fixe": "An tsayar da fafatawa",
+      "en_cours": "Ana ci gaba: abokanka suna jefa ƙuri’a",
+      "a_toi": "An fara: saka hotonka",
+      "gagne": "{nom} ya yi nasara, ƙuri’a {a} da {b}",
+      "egalite": "Kunnen doki, ƙuri’a {n} kowanne"
+    },
+    "toasts": {
+      "accepter": "An karɓi fafatawa.",
+      "refuser": "An ƙi fafatawa.",
+      "annuler": "An soke fafatawa.",
+      "autre_jour": "An ba da sabuwar rana."
+    }
+  },
+  "partie": {
+    "jeux": {
+      "langue": "Harshen Afirka",
+      "cuisine": "A kicin",
+      "mystere": "Ƙasar asiri"
+    },
+    "surtitre": "Wasa ɗaya?",
+    "autre_question": "Wata tambaya",
+    "vide": "Babu tambaya a yanzu. Gwada wasan gaba.",
+    "credit_carte": "Taswira: svg-maps, CC BY 4.0",
+    "bravo": "Daidai!",
+    "il_fallait": "Amsar ita ce: {liste}.",
+    "aussi": "An kuma karɓa: {liste}.",
+    "cuisine_question": "{plat}: taɓa muhimman kayan haɗi uku",
+    "plat_pret": "{plat} ya kammala",
+    "il_manque": "Akwai abin da ya rage",
+    "choisis_sur": "{n} cikin 3",
+    "credit_photos": "Hotuna: {noms}",
+    "intrus_origine": "{nom} ba ya ciki: {origine}.",
+    "intrus": "{nom} ba ya ciki.",
+    "mystere_intro": "An ɓoye wata ƙasa. Zaɓi ɗaya a taswira, za mu faɗi nisanta da inda take.",
+    "se_connecter": "Shiga don yin wasa",
+    "mystere_essai": "{nom}: tana da nisan km {km}, {direction}. Saura ƙoƙari {n}.",
+    "mystere_trouve": "An samu: {nom}.",
+    "mystere_c_etait": "{nom} ce.",
+    "erreur": "Wasan bai iya amsawa ba. Sake gwadawa.",
+    "valider": "Tabbatar",
+    "jeu_suivant": "Wasa na gaba",
+    "moins": "Rage wannan wasan",
+    "tous_les_jeux": "Duk wasanni"
+  },
+  "aujourdhui": {
+    "titre": "Yau gare ka",
+    "regler": "Saituna",
+    "pays": "Ƙasar da kake zaune",
+    "choisir_pays": "Zaɓi ƙasa",
+    "fermer": "Rufe",
+    "en_direct": "Kai tsaye",
+    "rejoindre": "Shiga",
+    "mot_du_jour": "Kalmar yau",
+    "lexique": "Ƙamus",
+    "proverbe_africain": "Karin maganar Afirka",
+    "garder": "Ajiye",
+    "garde": "An ajiye",
+    "partager_le_votre": "Raba naka",
+    "vrai": "Gaskiya",
+    "faux": "Ƙarya",
+    "pourquoi": "Me ya sa?",
+    "soutenir": "Goyi baya",
+    "demandes": "Kana da buƙatar abota | Kana da buƙatun abota {n}",
+    "retrouver_texte": "Nemo waɗanda ka rasa labarinsu.",
+    "repondre": "Amsa",
+    "retrouver": "Nemo abokai",
+    "options": "Zaɓuɓɓukan «{encart}»",
+    "epingler": "Liƙa: yana dawowa kowace rana",
+    "desepingler": "Cire liƙa",
+    "masquer": "Ɓoye na yau",
+    "demain": "Zai dawo gobe da wasu katuna.",
+    "erreur": "Shafin bai iya amsawa ba. Sake gwadawa.",
+    "epingle_ok": "An liƙa: yana dawowa kowace rana.",
+    "desepingle_ok": "Ba a liƙa ba yanzu.",
+    "masque_ok": "An ɓoye na yau.",
+    "pays_ok": "An ajiye ƙasa.",
+    "encarts": {
+      "defi": "Ƙalubalen yau",
+      "direct": "Kai tsaye",
+      "mot": "Kalmar yau",
+      "proverbe": "Karin maganar yau",
+      "vrai_ou_faux": "Gaskiya ko ƙarya",
+      "idee": "Ra’ayi",
+      "recette": "Girki",
+      "amis": "Abokai"
+    },
+    "modes": {
+      "chaque_jour": "Kowace rana",
+      "selon_jour": "Gwargwadon rana",
+      "retire": "An cire"
+    }
   }
 }

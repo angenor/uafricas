@@ -162,5 +162,544 @@
   "a_propos": {
     "titre": "Mpo na AfricanS",
     "partenaires_vide": "Lisanga na bino ezali kosunga Afrika mpe bana na yango na mikili mosusu? Bósɛnga kosala elongo: ekipi ekoyanola bino."
+  },
+  "envies": {
+    "aria": "Kobongisa makambo ya sika engebene na mposa na ngai",
+    "aria_pastilles": "Bopona mposa",
+    "titre": "Bamposa na ngai",
+    "consigne": "Bopona oyo bolingi komona na makambo ya sika.",
+    "nb_cartes": "Kalati {n} | Kalati {n} | Bakalati {n}",
+    "tout": {
+      "nom": "Nyonso",
+      "aide": "makambo nyonso ya sika",
+      "phrase": "Langi nyonso ya mokili ya Afrika etaleli bokoli"
+    },
+    "voir": {
+      "nom": "Kotala",
+      "aide": "bafoto, bisika, ndenge ya kolamba, misala ya maboko",
+      "phrase": "Bisika, bilei mpe misala ya maboko ya kotala"
+    },
+    "savoir": {
+      "nom": "Koyeba",
+      "aide": "siansi, masese, mapanzi",
+      "phrase": "Masese, makambo ya solo mpe maloba ya bankulutu"
+    },
+    "ecouter": {
+      "nom": "Koyoka",
+      "aide": "maloba, masapo, mingongo",
+      "phrase": "Maloba, masapo mpe mingongo ya sikoyo"
+    },
+    "relier": {
+      "nom": "Kokutana",
+      "aide": "baninga, misisa",
+      "phrase": "Bato, makita, misisa"
+    },
+    "agir": {
+      "nom": "Kosalisa",
+      "aide": "makanisi, lisalisi",
+      "phrase": "Makanisi ya kosunga, lisalisi"
+    },
+    "jouer": {
+      "nom": "Kosakana",
+      "aide": "masano, bobundani, mimekano",
+      "phrase": "Masano, bobundani mpe mimekano kati na baninga"
+    }
+  },
+  "raisons": {
+    "court": {
+      "ici": "Pene na bino",
+      "region": "Na etuka na bino",
+      "pays": "Ekolo oyo bolandaka",
+      "langue": "Lokota oyo bolandaka",
+      "ami": "Ekabolami na {nom}",
+      "ailleurs": "Esika mosusu"
+    },
+    "phrase": {
+      "recent": "Pamba te ezali ya sika.",
+      "ici": "Pamba te ezali pene na bino: {valeur}.",
+      "region": "Pamba te ezali na etuka na bino: {valeur}.",
+      "pays": "Pamba te bolandaka ekolo oyo: {valeur}.",
+      "langue": "Pamba te bolandaka lokota {valeur}.",
+      "direct": "Pamba te ezali koleka sikoyo.",
+      "finit": "Pamba te ekosila mosika te.",
+      "ami": "{valeur} akaboli yango na bino.",
+      "ailleurs": "Kalati euti esika mosusu, mpo na komona makambo ya sika."
+    },
+    "regions": {
+      "nord": "Afrika ya Nordi",
+      "ouest": "Afrika ya Wɛsti",
+      "centre": "Afrika ya Katikati",
+      "est": "Afrika ya Ɛsti",
+      "australe": "Afrika ya Sudi"
+    }
+  },
+  "filtrer": {
+    "titre": "Kopona na makambo ya sika",
+    "tout": "Makambo nyonso ya sika",
+    "jeux": "Masano",
+    "voir_autres": "Kotala ba applications {n} mosusu | Kotala application mosusu | Kotala ba applications {n} mosusu"
+  },
+  "tri": {
+    "seulement": "{nom} kaka",
+    "revenir": "Kozonga na nyonso",
+    "mots": "Kalati moko te mpo na « {mots} » | Kalati {n} mpo na « {mots} » | Bakalati {n} mpo na « {mots} »",
+    "envie": "Makambo na bino ya sika ebongisami na {envie} · kalati {n} | Makambo na bino ya sika ebongisami na {envie} · kalati {n} | Makambo na bino ya sika ebongisami na {envie} · bakalati {n}"
+  },
+  "fin": {
+    "vide_titre": "Eloko te naino na makambo ya sika",
+    "vide_texte": "Kalati ya liboso ekoki kozala ya bino.",
+    "vide_choix": "Eloko te naino mpo na liponi oyo",
+    "vide_choix_texte": "Bozonga na makambo nyonso ya sika, to bopanza kalati ya liboso.",
+    "publier": "Kopanza",
+    "tout_revoir": "Kotala nyonso lisusu",
+    "tout_vu": "Bomoni nyonso",
+    "tout_vu_choix": "Ezali nyonso mpo na liponi oyo",
+    "revenez": "Bozonga lobi, to bopesa mpe na bino.",
+    "partager": "Kokabola",
+    "lien_copie": "Lien ekopiami.",
+    "partenaire": "Lisanga, ntina moko, mayele ya mosala?",
+    "partenaire_lien": "Bozwa esika na bino awa",
+    "voir_suite": "Kotala oyo elandi"
+  },
+  "cartes": {
+    "application": {
+      "aria": "Application {nom}",
+      "sur": "Application ya AfricanS · {famille}",
+      "ouvrir": "Kofungola {nom}"
+    },
+    "bienvenue": {
+      "sur": "Baafrika mpe Bana ya Afrika World",
+      "titre": "Boyei malamu epai na bino",
+      "texte": "Mabota motoba ya biyano, mpo na bokoli oyo ewumelaka.",
+      "action": "Koyeba biyano"
+    },
+    "evenement": {
+      "titre": "Likita",
+      "voir": "Kotala likita"
+    },
+    "mot": {
+      "aria": "Liloba moko: {sens}",
+      "titre": "Liloba moko, nkota ebele",
+      "sur": "Buku ya maloba ya AfroLang",
+      "voir": "Kotala na buku ya maloba"
+    }
+  },
+  "animaux": {
+    "noms": {
+      "jaime": "Nalingi",
+      "jadore": "Nalingi mingi",
+      "fierte": "Lolendo",
+      "rire": "Koseka",
+      "emerveille": "Kokamwa",
+      "tendresse": "Bolingo",
+      "bravo": "Osali malamu!",
+      "bizarre": "Bizarre!",
+      "triste": "Mawa",
+      "pasaime": "Nalingi te",
+      "force": "Kanga motema",
+      "recueil": "Bokundoli"
+    },
+    "nombre": "{nb} eyano | {nb} biyano",
+    "reagir": "Pesa eyano",
+    "tous": "Mayoki nyonso",
+    "ronde": "Mayoki na yo",
+    "nouveau": "ya sika",
+    "nouveaux": "Ya sika",
+    "choisie": "Eyano na yo: {animal}",
+    "retiree": "Eyano elongolami",
+    "erreur": "Esalaki te. Meká lisusu mwa moke.",
+    "proposer": {
+      "ouvrir": "Pesa likanisi ya nyama",
+      "titre": "Pesa likanisi ya nyama",
+      "intro": "Lelo nyama {nb} ezali. Mayoki nini ezangi?",
+      "sentiment": "Mayoki",
+      "sentiment_exemple": "Ndakisa: Nazali na lolendo mpo na yo, Kanga motema…",
+      "animal": "Nyama oyo ekoki kolakisa yango malamu",
+      "animal_exemple": "Ndakisa: nkaka, calao…",
+      "envoyer": "Tinda",
+      "merci": "Matondi. Ekipe ekotala likanisi na yo.",
+      "limite": "Makanisi mitano na mokolo, koleka te. Zonga lobi."
+    }
+  },
+  "publier": {
+    "case": "Olingi kokabola nini?",
+    "titre": "Olingi kokabola nini?",
+    "actions_label": "Kopanza na makambo ya sika to kopesa na application moko",
+    "photo": "Foto",
+    "photo_detail": "to video",
+    "plus": "Mingi",
+    "moins": "Moke",
+    "envois": {
+      "lieu": "Esika",
+      "annonce": "Koteka to kosomba",
+      "proverbe": "Koloba lisese",
+      "evenement": "Koyebisa likambo moko",
+      "recette": "Kokabola ndenge ya kolamba",
+      "mot": "Koteya liloba moko",
+      "idee": "Kopesa likanisi",
+      "verite": "Kobongisa likanisi ya lokuta",
+      "pratique": "Kokumisa likambo ya malamu",
+      "initiative": "Kolakisa mosala moko",
+      "video": "Kopanza video ya mokuse"
+    },
+    "vous": "Yo",
+    "vous_humeur": "Yo, {humeur}",
+    "sur_le_fil": "Ozali kopanza na makambo ya sika",
+    "message": "Nsango na yo",
+    "placeholder": "Foto, video, lien ya YouTube to TikTok, likambo ya kokanisa… {'@'} mpo na kotánga moto, # mpo na liloba ya ntina",
+    "reste": "Elembo {n} etikali | Bilembo {n} etikali",
+    "photo_video": "Foto, video",
+    "humeur": "Ndenge ya motema",
+    "lieu": "Esika",
+    "lien": "Lien",
+    "publier": "Kopanza",
+    "garder": "Kobombela ngai moko",
+    "retirer_photo": "Kolongola foto {n}",
+    "retirer_video": "Kolongola video",
+    "retirer_apercu": "Kolongola emoniseli ya video",
+    "decrire_photo": "Limbolá foto mpo na baye bakoki komona yango te",
+    "decrire_photo_label": "Kolimbola foto {n}",
+    "votre_video": "Video na yo",
+    "humeur_groupe": "Ndenge ya motema na yo",
+    "tous_animaux": "Banyama nyonso",
+    "pays": "Mboka",
+    "choisir_pays": "Kopona mboka",
+    "lien_label": "Lien ya video",
+    "lien_coller": "Kangisá lien ya video",
+    "lien_ajouter": "Kobakisa",
+    "parue": "Epanzami.",
+    "relecture": "Matondi. Ekipe etalaka mapanzi na yo ya liboso: oyo ekobima na nsima.",
+    "conversion": "Video na yo ezali kobongisama: ekobima na miniti moke.",
+    "erreurs": {
+      "envoi": "Kotinda elongi te. Meka lisusu.",
+      "trop_lourd": "Fisye oyo ezali monene mingi.",
+      "une_video": "Video moko kaka, to kino bafoto minei.",
+      "quatre": "Bafoto minei koleka te.",
+      "format_photo": "Foto JPEG, PNG to WebP, palado.",
+      "photo_lourde": "Foto ezali monene mingi: 15 Mo koleka te.",
+      "video_lourde": "Video oyo eleki 200 Mo.",
+      "video_longue": "Video ezali molai mingi: miniti 3 koleka te. Kómisa yango mokuse liboso ya kotinda.",
+      "lien_inconnu": "Lien oyo ezali video oyo tokoki kobeta te.",
+      "lien_https": "Kangisá lien oyo ebandi na https://",
+      "choisir": "Pona ata moto moko."
+    }
+  },
+  "audience": {
+    "visible_par": "Bakomona yango",
+    "qui": "Bakomona yango: {qui}",
+    "public": "Bato nyonso",
+    "amis": "Baninga na ngai",
+    "moi": "Ngai moko",
+    "choisir": "Kopona",
+    "cercles": "Masanga na ngai",
+    "nouveau": "Ya sika",
+    "personnes": "Moto moko to bato mingi",
+    "c_est_bon": "Esili",
+    "aucun_ami": "Ozali naino na baninga te na AfricanS: Bato nyonso, Baninga na ngai mpe Ngai moko ezali kaka.",
+    "cercle": {
+      "nom": "Nkombo ya lisanga",
+      "exemple": "Libota, kolasi ya bayembi, quartier…",
+      "qui": "Nani azali na lisanga oyo?",
+      "creer": "Kosala lisanga",
+      "enregistrer": "Kobomba",
+      "annuler": "Kotika",
+      "supprimer": "Kolongola",
+      "modifier": "Kobongola lisanga {nom}",
+      "nom_requis": "Pesá lisanga oyo nkombo.",
+      "personne_requise": "Pona ata moto moko.",
+      "prive": "Yo moko nde omonaka nkombo ya lisanga."
+    }
+  },
+  "mentions": {
+    "aide_at": "Kotánga moninga to application",
+    "aide_diese": "Kobakisa liloba ya ntina",
+    "amis": "Baninga",
+    "applications": "Ba-application",
+    "mots": {
+      "africans": "Esika ya lisanga",
+      "teranga": "Koyamba bapaya",
+      "ubuntu": "Nazali mpo tozali",
+      "panafricanisme": "Bomoko ya Baafrika",
+      "union_africaine": "Lisanga ya Afrika",
+      "agenda_2063": "Afrika oyo tolingi",
+      "zlecaf": "Zando ya bomoko ya Afrika",
+      "diaspora": "Baafrika ya mikili mosusu",
+      "racines": "Bankoko mpe mabota",
+      "langues_africaines": "Koloba, koleka yango",
+      "patrimoine": "Bisika mpe boyebi",
+      "made_in_africa": "Esalemi na Afrika",
+      "developpement": "Kotambwisa kontina liboso",
+      "education": "Koyekola mpe koteya",
+      "sante": "Kosalisa, kobatela",
+      "agriculture": "Mabele mpe baye bazali kolona",
+      "entrepreneuriat": "Kokela, koteka, kopesa mosala",
+      "jeunesse": "Libota oyo ezali koya",
+      "femmes": "Basi oyo basimbaka nyonso",
+      "climat": "Mabele, mai, bilanga",
+      "innovation": "Kokela epai na biso",
+      "solidarite": "Kosalisana",
+      "paix": "Kofanda elongo",
+      "numerique": "Afrika na internet"
+    },
+    "creer": "Kosala #{mot}",
+    "nouveau": "Liloba ya ntina ya sika"
+  },
+  "lecteur": {
+    "titre": "Video ya {reseau}",
+    "lire": "Kobeta video ya {reseau}",
+    "voir_sur": "Kotala video na {reseau}",
+    "se_regarde": "Etalamaka na {reseau}",
+    "ouvrir": "Kofungola na {reseau}",
+    "aucune_donnee": "Eloko moko te ekoyaka na {reseau} liboso ofina Kobeta."
+  },
+  "carte_publication": {
+    "humeur": "· {humeur}",
+    "video": "Video ya bopanzi",
+    "video_preparation": "Video ezali kobongisama: ekobima na miniti moke.",
+    "etats": {
+      "relecture": "Ezali kotalelama",
+      "refusee": "Endimami te",
+      "suspendue": "Etelemisami"
+    },
+    "pour": {
+      "amis": "Baninga na ngai",
+      "moi": "Ngai moko",
+      "choix": "Bato baponami"
+    },
+    "options": "Maponi ya bopanzi",
+    "retirer": "Kolongola",
+    "retirer_confirmer": "Kolongola bopanzi oyo? Ekolimwa na makambo ya sika.",
+    "retiree": "Bopanzi elongolami.",
+    "signaler": "Koyebisa",
+    "signalee": "Matondi. Ekipe ekotala bopanzi oyo na kati ya bangonga 48.",
+    "signalement_titre": "Koyebisa bopanzi oyo",
+    "motifs": {
+      "haine": "Maloba ya koyina to ya kofinga",
+      "faux": "Nsango ya lokuta",
+      "spam": "Piblisite oyo olingi te to bokosi",
+      "choquant": "Makambo ya kobangisa to ya mobulu",
+      "prive": "Kobebisa bomoi ya moto ya kobombama",
+      "autre": "Mosusu"
+    }
+  },
+  "africanite": {
+    "titre": "Africanité na ngai",
+    "sous_titre": "Baninga na yo bamonaka yango ngonga 24",
+    "question": "Olingi kokabola nini?",
+    "rangee": "Africanité: ba statut ya baninga na yo",
+    "voir_les_miens": "Tala ba statut na ngai",
+    "ajouter": "Bakisa Africanité",
+    "nouveau": "likambo ya sika",
+    "defi_releve": "andimi mokakatano ya lelo",
+    "moment": {
+      "surtitre": "Foto na ngai, video na ngai",
+      "titre": "Kabola ntango moko",
+      "texte": "Esika moko, elongi moko, ntango moko ya awa to ya esika mosusu.",
+      "photo": "Foto",
+      "video": "Video · 30 s",
+      "bouton": "Foto to video"
+    },
+    "defi": {
+      "du_jour": "Mokakatano ya lelo",
+      "encore": "etikali ngonga {n} | etikali ngonga {n}",
+      "amis": "moninga {n} andimi yango | baninga {n} bandimi yango",
+      "relever": "Ndima mokakatano",
+      "relever_encore": "Ndima lisusu"
+    },
+    "defis_quoi": "Mikakatano 4 ezali nini?",
+    "autre_defi": "To mokakatano mosusu",
+    "plutot_duel": "To banda duel «{defi}» na moninga",
+    "defis": {
+      "mode": {
+        "titre": "Mode afro",
+        "sens": "Tolataka elamba kitoko ya Afrika to ya bato ya libota ya Afrika.",
+        "aide": "Liputa, boubou, eloko ya kitoko, enkoti: lakisa oyo olati."
+      },
+      "nappy": {
+        "titre": "Nappy style",
+        "sens": "Ndenge ya kobongisa suki ya bozalisi ya Afrika, na lolendo.",
+        "aide": "Afro, kokanga suki, ba tresses, locks, kitambala: lakisa suki na yo ya bozalisi."
+      },
+      "village": {
+        "titre": "Na mboka",
+        "sens": "Tokendaka kotala ba mboka na biso, esika bato na biso bauti.",
+        "aide": "Lopango, elanga, esika ya likita, libulu ya mai: lakisa yo moko kuna."
+      },
+      "ancetre": {
+        "titre": "Misisa",
+        "sens": "Toyekolaka epai ya bankulutu na biso: tokutanaka na bango, bakabolaka na biso lisolo na bango.",
+        "aide": "Yo na nkoko mwasi, nkoko mobali, to mokolo moko. Yebisa biso oyo ateyaki yo."
+      }
+    },
+    "defi_choisi": "Mokakatano «{defi}»",
+    "duel_photo": "Foto na yo mpo na duel «{defi}»",
+    "secondes": "{n} s",
+    "changer": "Bongola",
+    "video_longue": "Video na yo ezali na molai ya {duree}: baninga na yo bakomona basekonde 30 ya liboso.",
+    "legende": "Ndimbola",
+    "legende_placeholder": "Zando ya Kumasi na ntongo ya lelo",
+    "vus_24h": "Baninga na yo bamonaka yango ngonga 24.",
+    "erreurs": {
+      "trop_lourde": "Video oyo ezali monene mingi: esengeli koleka 100 Mo te.",
+      "illisible": "Video oyo ekoki kotambola na navigateur oyo te. Meka fisyé MP4.",
+      "envoi": "Kotinda elongi te. Meka lisusu."
+    },
+    "toasts": {
+      "defi": "Mokakatano «{defi}» endimami. Baninga na yo bakomona yango ngonga 24.",
+      "en_ligne": "Africanité na yo ezali na internet ngonga 24.",
+      "preparation": "Video na yo ezali kobongisama: baninga na yo bakomona yango mosika te.",
+      "retire": "Statut elongolami."
+    },
+    "preparation": "Video na yo ezali kobongisama. Baninga na yo bakomona yango soki esili kobongama.",
+    "en_pause": "Etelemi",
+    "son_activer": "Fungola mongongo",
+    "son_couper": "Kanga mongongo",
+    "vu_par": "Moninga {n} amoni yango | Baninga {n} bamoni yango",
+    "retirer": "Longola statut oyo",
+    "retirer_oui": "Iyo, longola",
+    "repondre_a": "Zongisela {nom} eyano…",
+    "envoyer": "Tinda",
+    "reponse_envoyee": "Eyano etindami epai ya {nom} na nsango ya sekele.",
+    "reponse_de": "Eyano ya {nom}"
+  },
+  "duel": {
+    "titre": "Banda duel",
+    "sous_titre": "Moko na moko, baninga na yo baponaka",
+    "quel_defi": "Na mokakatano nini?",
+    "avec_qui": "Elongo na nani?",
+    "tous": "Bato nyonso",
+    "aucun_ami": "Bakisa naino baninga mpo na kobanda duel.",
+    "quel_jour": "Mokolo nini olingi kopesa?",
+    "des_accepte": "Kaka soki andimi",
+    "des_accepte_aide": "Ngonga 24 mpo na kotia bafoto na bino",
+    "jour_precis": "Mokolo moko ya sikisiki",
+    "jour_precis_aide": "Kino mikolo 30 liboso",
+    "date": "Mokolo",
+    "heure": "Ngonga",
+    "note_tous": "Moninga ya liboso oyo akondima mokolo oyo akosakana na yo.",
+    "note_ami": "Moninga na yo andimi mokolo oyo to apesi mosusu: duel ebandi soki boyokani.",
+    "mot": "Liloba moko (soki olingi)",
+    "mot_placeholder": "Lakisa ngai oyo ozali na yango!",
+    "choisir_ami": "Pona moninga.",
+    "resume_ami": "Duel na {nom} na «{defi}», {quand}.",
+    "resume_tous": "Duel «{defi}» efungwami mpo na baninga na yo, {quand}.",
+    "regle": "Moto na moto atii foto na ye, baninga na yo baponaka ngonga 24.",
+    "lancer": "Banda duel yango",
+    "lancer_avec_ami": "Banda duel na moninga",
+    "envoye_ami": "Duel etindami epai ya {nom}.",
+    "envoye_tous": "Duel etindami epai ya baninga na yo.",
+    "erreur": "Duel ekoki kobombama te.",
+    "vos_duels": "Ba duel na yo",
+    "tout_voir": "Tala nyonso ({n})",
+    "moins": "Moke",
+    "avec": "Duel na {nom}",
+    "ouvert_amis": "Duel efungwami mpo na baninga na yo",
+    "accepte": "Nandimi",
+    "d_accord": "Malamu",
+    "autre_jour": "Mokolo mosusu",
+    "decliner": "Boya",
+    "proposer": "Pesa likanisi",
+    "annuler": "Longola duel",
+    "poster": "Tia foto na ngai",
+    "photo_attendue": "Foto ezelami",
+    "a_voter": "Duel ya baninga na yo: {a} na {b}, «{defi}»",
+    "votez": "Pona eyano ya kitoko koleka.",
+    "voix_comptee": "Mongongo na yo etangami.",
+    "etats": {
+      "attente": "Tozali kozela eyano na ye",
+      "recu": "Abengi yo na duel",
+      "contre_ami": "Apesi mokolo mosusu",
+      "contre_moi": "Opesaki mokolo mosusu",
+      "fixe": "Duel ebongisami",
+      "en_cours": "Ezali kosalema: baninga na yo bazali kopona",
+      "a_toi": "Ebandi: tia foto na yo",
+      "gagne": "{nom} alongi, mingongo {a} na {b}",
+      "egalite": "Bokokani, mingongo {n} na moko na moko"
+    },
+    "toasts": {
+      "accepter": "Duel endimami.",
+      "refuser": "Duel eboyami.",
+      "annuler": "Duel elongolami.",
+      "autre_jour": "Mokolo ya sika epesami."
+    }
+  },
+  "partie": {
+    "jeux": {
+      "langue": "Lokota ya Afrika",
+      "cuisine": "Na kuku",
+      "mystere": "Mboka ya sekele"
+    },
+    "surtitre": "Lisano moko?",
+    "autre_question": "Motuna mosusu",
+    "vide": "Motuna ezali te sikoyo. Meka lisano oyo elandi.",
+    "credit_carte": "Karte: svg-maps, CC BY 4.0",
+    "bravo": "Malamu!",
+    "il_fallait": "Eyano ezalaki: {liste}.",
+    "aussi": "Endimami mpe: {liste}.",
+    "cuisine_question": "{plat}: simba biloko misato ya ntina",
+    "plat_pret": "{plat} esili kolamba",
+    "il_manque": "Eloko moko ezangi",
+    "choisis_sur": "{n} na 3",
+    "credit_photos": "Bafoto: {noms}",
+    "intrus_origine": "{nom} ezali kati te: {origine}.",
+    "intrus": "{nom} ezali kati te.",
+    "mystere_intro": "Mboka moko ebombami. Pona moko na karte, tokoyebisa yo mosika mpe nzela na yango.",
+    "se_connecter": "Kota mpo na kosakana",
+    "mystere_essai": "{nom}: ezali mosika {km} km, {direction}. Bomeki {n} etikali.",
+    "mystere_trouve": "Ezwami: {nom}.",
+    "mystere_c_etait": "Ezalaki {nom}.",
+    "erreur": "Lisano ekoki koyanola te. Meka lisusu.",
+    "valider": "Ndimisa",
+    "jeu_suivant": "Lisano oyo elandi",
+    "moins": "Moke ya lisano oyo",
+    "tous_les_jeux": "Masano nyonso"
+  },
+  "aujourdhui": {
+    "titre": "Lelo mpo na yo",
+    "regler": "Bobongisi",
+    "pays": "Mboka oyo ofandi",
+    "choisir_pays": "Pona mboka",
+    "fermer": "Kanga",
+    "en_direct": "Na mbala moko",
+    "rejoindre": "Kota",
+    "mot_du_jour": "Liloba ya mokolo",
+    "lexique": "Bokebisi ya maloba",
+    "proverbe_africain": "Lisese ya Afrika",
+    "garder": "Bomba",
+    "garde": "Ebombami",
+    "partager_le_votre": "Kabola oyo ya yo",
+    "vrai": "Solo",
+    "faux": "Lokuta",
+    "pourquoi": "Mpo na nini?",
+    "soutenir": "Sunga",
+    "demandes": "Ozali na bosenga moko ya boninga | Ozali na bisenga {n} ya boninga",
+    "retrouver_texte": "Luka baye obungisaki.",
+    "repondre": "Yanola",
+    "retrouver": "Luka baninga",
+    "options": "Maponi ya «{encart}»",
+    "epingler": "Kangisa: ezongaka mokolo nyonso",
+    "desepingler": "Longola bokangisi",
+    "masquer": "Bomba mpo na lelo",
+    "demain": "Ekozonga lobi na bakarte mosusu.",
+    "erreur": "Etuluku ekoki koyanola te. Meka lisusu.",
+    "epingle_ok": "Ekangisami: ezongaka mokolo nyonso.",
+    "desepingle_ok": "Ekangisami lisusu te.",
+    "masque_ok": "Ebombami mpo na lelo.",
+    "pays_ok": "Mboka ebombami.",
+    "encarts": {
+      "defi": "Mokakatano ya mokolo",
+      "direct": "Na mbala moko",
+      "mot": "Liloba ya mokolo",
+      "proverbe": "Lisese ya mokolo",
+      "vrai_ou_faux": "Solo to lokuta",
+      "idee": "Likanisi",
+      "recette": "Bolambi",
+      "amis": "Baninga"
+    },
+    "modes": {
+      "chaque_jour": "Mokolo nyonso",
+      "selon_jour": "Engebene mokolo",
+      "retire": "Elongolami"
+    }
   }
 }

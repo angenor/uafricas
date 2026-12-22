@@ -219,6 +219,8 @@ function ouvrirModalPublication() {
   if (!userStore.isAuthenticated) return redirigerVersConnexion()
   modalOuvert.value = true
 }
+// Venu du fil (« Plus ») avec `?proposer=1` : le formulaire s'ouvre d'emblée.
+useOuvrirDepuisAdresse(ouvrirModalPublication)
 
 // ─── Chargement ───────────────────────────────────────────────────────────
 

@@ -162,5 +162,544 @@
   "a_propos": {
     "titre": "Maka AfricanS",
     "partenaires_vide": "Nzukọ gị ọ na-akwado Afrịka na ụmụ ya bi ná mba ọzọ? Tụọ aro mmekọ: ndị otu anyị ga-aza gị."
+  },
+  "envies": {
+    "aria": "Hazie akụkọ ndị ọhụrụ dịka ihe m chọrọ si dị",
+    "aria_pastilles": "Họrọ ihe ị chọrọ",
+    "titre": "Ihe m chọrọ",
+    "consigne": "Họrọ ihe ị chọrọ ịhụ n'akụkọ ndị ọhụrụ.",
+    "nb_cartes": "{n} kaadị | {n} kaadị | {n} kaadị",
+    "tout": {
+      "nom": "Ha niile",
+      "aide": "akụkọ niile",
+      "phrase": "Agba niile nke kọntinent a, chere ihu na mmepe"
+    },
+    "voir": {
+      "nom": "Lee",
+      "aide": "foto, ebe, usoro nri, ọrụ aka",
+      "phrase": "Ebe, nri na ọrụ aka ị ga-ele"
+    },
+    "savoir": {
+      "nom": "Mụta",
+      "aide": "sayensị, ilu, mbipụta",
+      "phrase": "Ilu, eziokwu na okwu ndị okenye"
+    },
+    "ecouter": {
+      "nom": "Gee ntị",
+      "aide": "okwu, akụkọ ifo, olu",
+      "phrase": "Okwu, akụkọ ifo na olu ozugbo"
+    },
+    "relier": {
+      "nom": "Zukọọ",
+      "aide": "ndị enyi, mgbọrọgwụ",
+      "phrase": "Ndị mmadụ, nzukọ, mgbọrọgwụ"
+    },
+    "agir": {
+      "nom": "Nye aka",
+      "aide": "echiche, enyemaka",
+      "phrase": "Echiche ị ga-akwado, enyemaka"
+    },
+    "jouer": {
+      "nom": "Gwuo egwu",
+      "aide": "egwuregwu, asọmpi, ihe ịma aka",
+      "phrase": "Egwuregwu, asọmpi na ihe ịma aka n'etiti ndị enyi"
+    }
+  },
+  "raisons": {
+    "court": {
+      "ici": "Nso gị",
+      "region": "Na mpaghara gị",
+      "pays": "Mba ị na-eso",
+      "langue": "Asụsụ ị na-eso",
+      "ami": "{nom} kesara ya",
+      "ailleurs": "Mbara ọzọ"
+    },
+    "phrase": {
+      "recent": "N'ihi na ọ bụ ihe ọhụrụ.",
+      "ici": "N'ihi na ọ dị nso gị: {valeur}.",
+      "region": "N'ihi na ọ dị na mpaghara gị: {valeur}.",
+      "pays": "N'ihi na ị na-eso mba a: {valeur}.",
+      "langue": "N'ihi na ị na-eso asụsụ {valeur}.",
+      "direct": "N'ihi na ọ na-aga ozugbo.",
+      "finit": "N'ihi na ọ ga-agwụ n'oge na-adịghị anya.",
+      "ami": "{valeur} kesaara gị ya.",
+      "ailleurs": "Kaadị sitere n'ebe ọzọ, iji gbanwee mbara."
+    },
+    "regions": {
+      "nord": "Ugwu Afrịka",
+      "ouest": "Ọdịda Anyanwụ Afrịka",
+      "centre": "Etiti Afrịka",
+      "est": "Ọwụwa Anyanwụ Afrịka",
+      "australe": "Ndịda Afrịka"
+    }
+  },
+  "filtrer": {
+    "titre": "Họcha akụkọ ndị ọhụrụ",
+    "tout": "Akụkọ niile",
+    "jeux": "Egwuregwu",
+    "voir_autres": "Hụ ngwa {n} ndị ọzọ | Hụ ngwa nke ọzọ | Hụ ngwa {n} ndị ọzọ"
+  },
+  "tri": {
+    "seulement": "Naanị {nom}",
+    "revenir": "Laghachi na ha niile",
+    "mots": "Enweghị kaadị maka « {mots} » | {n} kaadị maka « {mots} » | {n} kaadị maka « {mots} »",
+    "envie": "A hazirila akụkọ gị na {envie} · {n} kaadị | A hazirila akụkọ gị na {envie} · {n} kaadị | A hazirila akụkọ gị na {envie} · {n} kaadị"
+  },
+  "fin": {
+    "vide_titre": "Ọ dịbeghị ihe n'akụkọ ndị ọhụrụ ugbu a",
+    "vide_texte": "Kaadị mbụ nwere ike ịbụ nke gị.",
+    "vide_choix": "Ọ dịbeghị ihe maka nhọrọ a ugbu a",
+    "vide_choix_texte": "Laghachi n'akụkọ niile, ma ọ bụ bipụta kaadị mbụ.",
+    "publier": "Bipụta",
+    "tout_revoir": "Lee ha niile ọzọ",
+    "tout_vu": "Ị hụla ha niile",
+    "tout_vu_choix": "Nke ahụ bụ ha niile maka nhọrọ a",
+    "revenez": "Lọghachi echi, ma ọ bụ nye nke gị.",
+    "partager": "Kesaa",
+    "lien_copie": "E detuola njikọ ahụ.",
+    "partenaire": "Otu nzukọ, otu ebumnuche, otu nka?",
+    "partenaire_lien": "Nweta ọnọdụ gị ebe a",
+    "voir_suite": "Hụkwuo"
+  },
+  "cartes": {
+    "application": {
+      "aria": "Ngwa {nom}",
+      "sur": "Otu ngwa AfricanS · {famille}",
+      "ouvrir": "Mepee {nom}"
+    },
+    "bienvenue": {
+      "sur": "Ndị Afrịka na ndị sitere n'Afrịka World",
+      "titre": "Nnọọ n'ụlọ gị",
+      "texte": "Ezinụlọ ngwọta isii, maka mmepe na-adịgide.",
+      "action": "Chọpụta ngwọta ndị ahụ"
+    },
+    "evenement": {
+      "titre": "Ihe omume",
+      "voir": "Hụ ihe omume ahụ"
+    },
+    "mot": {
+      "aria": "Otu okwu: {sens}",
+      "titre": "Otu okwu, ọtụtụ asụsụ",
+      "sur": "Ọkọwa okwu AfroLang",
+      "voir": "Hụ ya n'ọkọwa okwu"
+    }
+  },
+  "animaux": {
+    "noms": {
+      "jaime": "Ọ masịrị m",
+      "jadore": "Ahụrụ m n’anya",
+      "fierte": "Ńganga",
+      "rire": "Ọchị",
+      "emerveille": "Ịtụnanya",
+      "tendresse": "Ịhụnanya",
+      "bravo": "Ị mere nke ọma!",
+      "bizarre": "Ọ dị iche!",
+      "triste": "Mwute",
+      "pasaime": "Ọ masịghị m",
+      "force": "Jisie ike",
+      "recueil": "Ncheta"
+    },
+    "nombre": "{nb} mmeghachi | {nb} mmeghachi",
+    "reagir": "Meghachi",
+    "tous": "Mmetụta niile",
+    "ronde": "Mmetụta gị",
+    "nouveau": "ọhụrụ",
+    "nouveaux": "Ọhụrụ",
+    "choisie": "Mmeghachi gị: {animal}",
+    "retiree": "Ewepụla mmeghachi",
+    "erreur": "Ọ rụghị ọrụ. Nwaa ọzọ n’oge na-adịghị anya.",
+    "proposer": {
+      "ouvrir": "Tụọ aro anụmanụ",
+      "titre": "Tụọ aro anụmanụ",
+      "intro": "Anụmanụ {nb} dị taa. Kedu mmetụta na-efu?",
+      "sentiment": "Mmetụta ahụ",
+      "sentiment_exemple": "Ọmụmaatụ: Obi dị m ụtọ maka gị, Jisie ike…",
+      "animal": "Anụmanụ ga-akọwa ya nke ọma",
+      "animal_exemple": "Ọmụmaatụ: pangolin, hornbill…",
+      "envoyer": "Tụọ aro",
+      "merci": "Daalụ. Ndị otu anyị ga-elele echiche gị.",
+      "limite": "Aro ise kwa ụbọchị ka kachasị. Bịaghachi echi."
+    }
+  },
+  "publier": {
+    "case": "Gịnị ka ị chọrọ ịkesa?",
+    "titre": "Gịnị ka ị chọrọ ịkesa?",
+    "actions_label": "Bipụta n'akụkọ ndị ọhụrụ ma ọ bụ nye ya otu ngwa",
+    "photo": "Foto",
+    "photo_detail": "ma ọ bụ vidiyo",
+    "plus": "Ọzọ",
+    "moins": "Obere",
+    "envois": {
+      "lieu": "Ebe",
+      "annonce": "Ree ma ọ bụ zụta",
+      "proverbe": "Kwuo ilu",
+      "evenement": "Kwupụta mmemme",
+      "recette": "Kesaa usoro nri",
+      "mot": "Kuziere mmadụ okwu",
+      "idee": "Tụpụta echiche",
+      "verite": "Mezie echiche na-ezighị ezi",
+      "pratique": "Too omume ọma",
+      "initiative": "Gosi otu atụmatụ",
+      "video": "Bipụta vidiyo dị mkpụmkpụ"
+    },
+    "vous": "Gị",
+    "vous_humeur": "Gị, {humeur}",
+    "sur_le_fil": "Ị na-ebipụta n'akụkọ ndị ọhụrụ",
+    "message": "Ozi gị",
+    "placeholder": "Foto, vidiyo, njikọ YouTube ma ọ bụ TikTok, ihe ncheta… {'@'} iji kpọọ mmadụ aha, # maka okwu isi",
+    "reste": "Mkpụrụedemede {n} fọdụrụ | Mkpụrụedemede {n} fọdụrụ",
+    "photo_video": "Foto, vidiyo",
+    "humeur": "Ọnọdụ obi",
+    "lieu": "Ebe",
+    "lien": "Njikọ",
+    "publier": "Bipụta",
+    "garder": "Debere m ya",
+    "retirer_photo": "Wepụ foto {n}",
+    "retirer_video": "Wepụ vidiyo ahụ",
+    "retirer_apercu": "Wepụ nlele mbụ nke vidiyo ahụ",
+    "decrire_photo": "Kọwaa foto ahụ maka ndị na-enweghị ike ịhụ ya",
+    "decrire_photo_label": "Kọwaa foto {n}",
+    "votre_video": "Vidiyo gị",
+    "humeur_groupe": "Ọnọdụ obi gị",
+    "tous_animaux": "Anụmanụ niile",
+    "pays": "Obodo",
+    "choisir_pays": "Họrọ obodo",
+    "lien_label": "Njikọ vidiyo",
+    "lien_coller": "Mado njikọ vidiyo",
+    "lien_ajouter": "Tinye",
+    "parue": "E bipụtala ya.",
+    "relecture": "Daalụ. Ndị otu anyị na-enyocha mbipụta mbụ gị: nke a ga-apụta mgbe nke ahụ gasịrị.",
+    "conversion": "A na-akwado vidiyo gị: ọ ga-apụta n'ime nkeji ole na ole.",
+    "erreurs": {
+      "envoi": "Iziga emezighị. Nwaa ọzọ.",
+      "trop_lourd": "Faịlụ a buru ibu nke ukwuu.",
+      "une_video": "Naanị otu vidiyo, ma ọ bụ ruo foto anọ.",
+      "quatre": "Foto anọ ka kachasị.",
+      "format_photo": "Biko, foto JPEG, PNG ma ọ bụ WebP.",
+      "photo_lourde": "Foto ahụ buru ibu nke ukwuu: 15 MB ka kachasị.",
+      "video_lourde": "Vidiyo a karịrị 200 MB.",
+      "video_longue": "Vidiyo ahụ toro ogologo nke ukwuu: nkeji 3 ka kachasị. Mee ka ọ dị mkpụmkpụ tupu i ziga ya.",
+      "lien_inconnu": "Njikọ a abụghị vidiyo anyị nwere ike ịkpọ.",
+      "lien_https": "Mado njikọ na-amalite na https://",
+      "choisir": "Họrọ opekata mpe otu onye."
+    }
+  },
+  "audience": {
+    "visible_par": "Ndị ga-ahụ ya",
+    "qui": "Ndị ga-ahụ ya: {qui}",
+    "public": "Onye ọ bụla",
+    "amis": "Ndị enyi m",
+    "moi": "Naanị m",
+    "choisir": "Họrọ",
+    "cercles": "Okirikiri m",
+    "nouveau": "Ọhụrụ",
+    "personnes": "Otu onye ma ọ bụ karịa",
+    "c_est_bon": "Ọ dị mma",
+    "aucun_ami": "I nwebeghị ndị enyi na AfricanS: Onye ọ bụla, Ndị enyi m na Naanị m ka dị.",
+    "cercle": {
+      "nom": "Aha okirikiri",
+      "exemple": "Ezinụlọ, ndị ukwe, obodo nta…",
+      "qui": "Ònye nọ n'okirikiri a?",
+      "creer": "Mepụta okirikiri ahụ",
+      "enregistrer": "Chekwaa",
+      "annuler": "Kagbuo",
+      "supprimer": "Hichapụ",
+      "modifier": "Dezie okirikiri {nom}",
+      "nom_requis": "Nye okirikiri a aha.",
+      "personne_requise": "Họrọ opekata mpe otu onye.",
+      "prive": "Naanị gị na-ahụ aha okirikiri."
+    }
+  },
+  "mentions": {
+    "aide_at": "Kpọọ enyi ma ọ bụ ngwa aha",
+    "aide_diese": "Tinye okwu isi",
+    "amis": "Ndị enyi",
+    "applications": "Ngwa",
+    "mots": {
+      "africans": "Ikpo okwu",
+      "teranga": "Ịnabata ọbịa",
+      "ubuntu": "Adị m n'ihi na anyị dị",
+      "panafricanisme": "Ịdị n'otu nke ndị Afrịka",
+      "union_africaine": "Njikọ Afrịka",
+      "agenda_2063": "Afrịka anyị chọrọ",
+      "zlecaf": "Ahịa jikọrọ ọnụ nke Afrịka",
+      "diaspora": "Ndị Afrịka bi n'ofesi",
+      "racines": "Mmalite na ezinụlọ",
+      "langues_africaines": "Ikwu okwu, inyefe",
+      "patrimoine": "Ebe na amamihe",
+      "made_in_africa": "E mere n'Afrịka",
+      "developpement": "Ịkwalite kọntinent ahụ",
+      "education": "Ịmụ na ịkụzi",
+      "sante": "Ịgwọ, igbochi",
+      "agriculture": "Ala na ndị na-arụ ya",
+      "entrepreneuriat": "Imepụta, ire, inye ọrụ",
+      "jeunesse": "Ọgbọ na-abịa",
+      "femmes": "Ụmụ nwanyị na-ejide ihe niile",
+      "climat": "Ala, mmiri, oge",
+      "innovation": "Imepụta n'ụlọ",
+      "solidarite": "Inyere ibe aka",
+      "paix": "Ibikọ ọnụ",
+      "numerique": "Afrịka n'ịntanetị"
+    },
+    "creer": "Mepụta #{mot}",
+    "nouveau": "Okwu isi ọhụrụ"
+  },
+  "lecteur": {
+    "titre": "Vidiyo {reseau}",
+    "lire": "Kpọọ vidiyo {reseau} ahụ",
+    "voir_sur": "Lee vidiyo ahụ na {reseau}",
+    "se_regarde": "A na-ele ya na {reseau}",
+    "ouvrir": "Mepee na {reseau}",
+    "aucune_donnee": "Ọ dịghị ihe a na-ebu site na {reseau} tupu ị pịa Kpọọ."
+  },
+  "carte_publication": {
+    "humeur": "· {humeur}",
+    "video": "Vidiyo nke mbipụta ahụ",
+    "video_preparation": "A na-akwado vidiyo ahụ: ọ ga-apụta n'ime nkeji ole na ole.",
+    "etats": {
+      "relecture": "A na-enyocha ya",
+      "refusee": "Anabataghị ya",
+      "suspendue": "Akwụsịrị ya"
+    },
+    "pour": {
+      "amis": "Ndị enyi m",
+      "moi": "Naanị m",
+      "choix": "Ndị a họọrọ"
+    },
+    "options": "Nhọrọ mbipụta ahụ",
+    "retirer": "Wepụ",
+    "retirer_confirmer": "Wepụ mbipụta a? Ọ ga-apụ n'akụkọ ndị ọhụrụ.",
+    "retiree": "E wepụla mbipụta ahụ.",
+    "signaler": "Kọọ",
+    "signalee": "Daalụ. Ndị otu anyị ga-elele mbipụta a n'ime awa 48.",
+    "signalement_titre": "Kọọ mbipụta a",
+    "motifs": {
+      "haine": "Okwu ịkpọasị ma ọ bụ mweda n'ala",
+      "faux": "Ozi ụgha",
+      "spam": "Mgbasa ozi a na-achọghị ma ọ bụ aghụghọ",
+      "choquant": "Ihe na-awụ akpata oyi ma ọ bụ nke ime ihe ike",
+      "prive": "Imebi nzuzo onye",
+      "autre": "Ihe ọzọ"
+    }
+  },
+  "africanite": {
+    "titre": "Africanité m",
+    "sous_titre": "Ndị enyi gị na-ahụ ya ruo awa 24",
+    "question": "Gịnị ka ị chọrọ ịkekọrịta?",
+    "rangee": "Africanité: ọnọdụ ndị enyi gị",
+    "voir_les_miens": "Hụ ọnọdụ m",
+    "ajouter": "Tinye Africanité",
+    "nouveau": "ihe ọhụrụ",
+    "defi_releve": "nabatara ịma aka nke taa",
+    "moment": {
+      "surtitre": "Foto m, vidiyo m",
+      "titre": "Kekọrịta oge",
+      "texte": "Ebe, ihu, oge sitere ebe a ma ọ bụ ebe ọzọ.",
+      "photo": "Foto",
+      "video": "Vidiyo · 30 s",
+      "bouton": "Foto ma ọ bụ vidiyo"
+    },
+    "defi": {
+      "du_jour": "Ịma aka nke taa",
+      "encore": "fọdụrụ awa {n} | fọdụrụ awa {n}",
+      "amis": "enyi {n} nabatara ya | ndị enyi {n} nabatara ya",
+      "relever": "Nabata ịma aka",
+      "relever_encore": "Nabata ọzọ"
+    },
+    "defis_quoi": "Gịnị bụ ịma aka 4 ndị a?",
+    "autre_defi": "Ma ọ bụ ịma aka ọzọ",
+    "plutot_duel": "Kama, malite duel «{defi}» na enyi",
+    "defis": {
+      "mode": {
+        "titre": "Ejiji afro",
+        "sens": "Anyị na-eyi uwe mara mma sitere n’Afrịka ma ọ bụ nke ụmụ Afrịka nọ ná mba ọzọ.",
+        "aide": "Akwa, boubou, ihe ịchọ mma, okpu: gosi ihe ị yi."
+      },
+      "nappy": {
+        "titre": "Nappy style",
+        "sens": "Isi ntutu Afrịka nke okike, a na-eji mpako eme.",
+        "aide": "Afro, ịkpa isi, ntutu a kpara akpa, locks, ịchafụ: gosi ntutu gị nke okike."
+      },
+      "village": {
+        "titre": "N’obodo",
+        "sens": "Anyị na-eleta obodo anyị, ebe ndị nke anyị si.",
+        "aide": "Ogige, ubi, ama, olulu mmiri: gosi onwe gị n’ebe ahụ."
+      },
+      "ancetre": {
+        "titre": "Mgbọrọgwụ",
+        "sens": "Anyị na-amụta n’aka ndị okenye anyị: anyị na-ezute ha, ha na-akọrọ anyị akụkọ ha.",
+        "aide": "Gị na nne nne, nna nna, ma ọ bụ okenye. Gwa anyị ihe o kuziri gị."
+      }
+    },
+    "defi_choisi": "Ịma aka «{defi}»",
+    "duel_photo": "Foto gị maka duel «{defi}»",
+    "secondes": "{n} s",
+    "changer": "Gbanwee",
+    "video_longue": "Vidiyo gị dị ogologo {duree}: ndị enyi gị ga-ahụ sekọnd 30 mbụ.",
+    "legende": "Nkọwa",
+    "legende_placeholder": "Ahịa Kumasi n’ụtụtụ a",
+    "vus_24h": "Ndị enyi gị na-ahụ ya ruo awa 24.",
+    "erreurs": {
+      "trop_lourde": "Vidiyo a dị oke ibu: 100 MB kacha.",
+      "illisible": "Vidiyo a anaghị egwu na ihe nchọgharị a. Nwalee faịlụ MP4.",
+      "envoi": "Iziga emeghị nke ọma. Nwaa ọzọ."
+    },
+    "toasts": {
+      "defi": "I nabatala ịma aka «{defi}». Ndị enyi gị ga-ahụ ya ruo awa 24.",
+      "en_ligne": "Africanité gị dị n’ịntanetị ruo awa 24.",
+      "preparation": "A na-akwado vidiyo gị: ndị enyi gị ga-ahụ ya n’oge na-adịghị anya.",
+      "retire": "Ewepụla ọnọdụ."
+    },
+    "preparation": "A na-akwado vidiyo gị. Ndị enyi gị ga-ahụ ya ozugbo ọ dị njikere.",
+    "en_pause": "Kwụsịrị nwa oge",
+    "son_activer": "Gbanye ụda",
+    "son_couper": "Gbanyụọ ụda",
+    "vu_par": "Enyi {n} hụrụ ya | Ndị enyi {n} hụrụ ya",
+    "retirer": "Wepụ ọnọdụ a",
+    "retirer_oui": "Ee, wepụ",
+    "repondre_a": "Zaa {nom}…",
+    "envoyer": "Ziga",
+    "reponse_envoyee": "E zigara {nom} azịza na ozi nzuzo.",
+    "reponse_de": "Azịza {nom}"
+  },
+  "duel": {
+    "titre": "Malite duel",
+    "sous_titre": "Otu megide otu, ndị enyi gị na-atụ vootu",
+    "quel_defi": "Na ịma aka ole?",
+    "avec_qui": "Ya na onye?",
+    "tous": "Mmadụ niile",
+    "aucun_ami": "Buru ụzọ tinye ndị enyi iji malite duel.",
+    "quel_jour": "Ụbọchị ole ka ị na-atụ aro?",
+    "des_accepte": "Ozugbo ọ nabatara",
+    "des_accepte_aide": "Awa 24 iji bulite foto unu",
+    "jour_precis": "Ụbọchị a kapịrị ọnụ",
+    "jour_precis_aide": "Ruo ụbọchị 30 tupu oge",
+    "date": "Ụbọchị",
+    "heure": "Oge",
+    "note_tous": "Enyi mbụ nabatara ụbọchị a ga-eso gị egwu.",
+    "note_ami": "Enyi gị na-anabata ụbọchị a ma ọ bụ tụọ aro ọzọ: duel na-amalite mgbe unu kwekọrịtara.",
+    "mot": "Okwu (nhọrọ)",
+    "mot_placeholder": "Gosi m ihe ị nwere!",
+    "choisir_ami": "Họrọ enyi.",
+    "resume_ami": "Duel na {nom} na «{defi}», {quand}.",
+    "resume_tous": "Duel «{defi}» meghere ndị enyi gị, {quand}.",
+    "regle": "Onye ọ bụla na-ebulite foto ya, ndị enyi gị na-atụ vootu ruo awa 24.",
+    "lancer": "Malite duel ahụ",
+    "lancer_avec_ami": "Malite duel na enyi",
+    "envoye_ami": "E zigara {nom} duel.",
+    "envoye_tous": "E zigara ndị enyi gị duel.",
+    "erreur": "Enweghị ike idebe duel ahụ.",
+    "vos_duels": "Duel gị",
+    "tout_voir": "Hụ ha niile ({n})",
+    "moins": "Obere",
+    "avec": "Duel na {nom}",
+    "ouvert_amis": "Duel meghere ndị enyi gị",
+    "accepte": "Anabatara m",
+    "d_accord": "Ọ dị mma",
+    "autre_jour": "Ụbọchị ọzọ",
+    "decliner": "Jụ",
+    "proposer": "Tụọ aro",
+    "annuler": "Kagbuo duel ahụ",
+    "poster": "Bulite foto m",
+    "photo_attendue": "A na-atụ anya foto",
+    "a_voter": "Duel ndị enyi gị: {a} megide {b}, «{defi}»",
+    "votez": "Tụọ vootu maka azịza kacha mma.",
+    "voix_comptee": "A gụọla vootu gị.",
+    "etats": {
+      "attente": "Na-eche azịza ya",
+      "recu": "Ọ na-akpọ gị n’duel",
+      "contre_ami": "Ọ na-atụ aro ụbọchị ọzọ",
+      "contre_moi": "Ị tụrụ aro ụbọchị ọzọ",
+      "fixe": "Edoziela duel",
+      "en_cours": "Na-aga n’ihu: ndị enyi gị na-atụ vootu",
+      "a_toi": "Ọ malitela: bulite foto gị",
+      "gagne": "{nom} meriri, vootu {a} megide {b}",
+      "egalite": "Ha nhata, vootu {n} n’otu n’otu"
+    },
+    "toasts": {
+      "accepter": "Anabatala duel.",
+      "refuser": "Ajụla duel.",
+      "annuler": "Akagbuola duel.",
+      "autre_jour": "Atụla aro ụbọchị ọhụrụ."
+    }
+  },
+  "partie": {
+    "jeux": {
+      "langue": "Asụsụ Afrịka",
+      "cuisine": "Na kichin",
+      "mystere": "Obodo nzuzo"
+    },
+    "surtitre": "Otu egwuregwu?",
+    "autre_question": "Ajụjụ ọzọ",
+    "vide": "Enweghị ajụjụ ugbu a. Nwalee egwuregwu na-esote.",
+    "credit_carte": "Map: svg-maps, CC BY 4.0",
+    "bravo": "Ọ dị mma!",
+    "il_fallait": "Azịza ya bụ: {liste}.",
+    "aussi": "A nabatakwara: {liste}.",
+    "cuisine_question": "{plat}: metụ ihe atọ dị mkpa e ji esi ya",
+    "plat_pret": "{plat} adịla njikere",
+    "il_manque": "Ihe fọdụrụ",
+    "choisis_sur": "{n} n’ime 3",
+    "credit_photos": "Foto: {noms}",
+    "intrus_origine": "{nom} anọghị n’ime ya: {origine}.",
+    "intrus": "{nom} anọghị n’ime ya.",
+    "mystere_intro": "E zoro otu obodo. Họrọ otu na map, anyị ga-agwa gị ka ọ dị anya na ụzọ ya.",
+    "se_connecter": "Banye ka ị gwuo egwu",
+    "mystere_essai": "{nom}: ọ dị {km} km, {direction}. Ọnwụnwa {n} fọdụrụ.",
+    "mystere_trouve": "Achọtara ya: {nom}.",
+    "mystere_c_etait": "Ọ bụ {nom}.",
+    "erreur": "Egwuregwu ahụ enweghị ike ịza. Nwaa ọzọ.",
+    "valider": "Kwado",
+    "jeu_suivant": "Egwuregwu na-esote",
+    "moins": "Belata egwuregwu a",
+    "tous_les_jeux": "Egwuregwu niile"
+  },
+  "aujourdhui": {
+    "titre": "Taa maka gị",
+    "regler": "Ntọala",
+    "pays": "Obodo ị bi",
+    "choisir_pays": "Họrọ obodo",
+    "fermer": "Mechie",
+    "en_direct": "Ndụ",
+    "rejoindre": "Sonye",
+    "mot_du_jour": "Okwu ụbọchị",
+    "lexique": "Nchịkọta okwu",
+    "proverbe_africain": "Ilu Afrịka",
+    "garder": "Debe",
+    "garde": "Edebere",
+    "partager_le_votre": "Kesaa nke gị",
+    "vrai": "Eziokwu",
+    "faux": "Ụgha",
+    "pourquoi": "Gịnị kpatara?",
+    "soutenir": "Kwado",
+    "demandes": "Ị nwere arịrịọ enyi | Ị nwere arịrịọ enyi {n}",
+    "retrouver_texte": "Chọta ndị ị tụfuru.",
+    "repondre": "Zaa",
+    "retrouver": "Chọta ndị enyi",
+    "options": "Nhọrọ «{encart}»",
+    "epingler": "Kpachie: ọ na-alọta kwa ụbọchị",
+    "desepingler": "Wepụ mkpachi",
+    "masquer": "Zoo maka taa",
+    "demain": "Ọ ga-alọta echi ya na kaadị ndị ọzọ.",
+    "erreur": "Kọlụm ahụ enweghị ike ịza. Nwaa ọzọ.",
+    "epingle_ok": "Ekpachiri: ọ na-alọta kwa ụbọchị.",
+    "desepingle_ok": "Ekpachighị ya ọzọ.",
+    "masque_ok": "Ezoro maka taa.",
+    "pays_ok": "Echekwala obodo.",
+    "encarts": {
+      "defi": "Ịma aka ụbọchị",
+      "direct": "Ndụ",
+      "mot": "Okwu ụbọchị",
+      "proverbe": "Ilu ụbọchị",
+      "vrai_ou_faux": "Eziokwu ma ọ bụ ụgha",
+      "idee": "Echiche",
+      "recette": "Nri",
+      "amis": "Ndị enyi"
+    },
+    "modes": {
+      "chaque_jour": "Kwa ụbọchị",
+      "selon_jour": "Dabere n’ụbọchị",
+      "retire": "Ewepụrụ"
+    }
   }
 }

@@ -292,5 +292,43 @@
     "filtres": "Tànn",
     "annee": "At",
     "zone": "Barab"
+  },
+  "suivi": {
+    "question": "Naka lañu ko man a topp fu sore?",
+    "choix": {
+      "africalive": "Ci direct ci Africalive",
+      "page": "Xët walla réseau social",
+      "sur_place": "Ci bërëb bi rekk"
+    },
+    "lien": "Lëkkaloo xët bi, direct bi walla visio bi",
+    "a_distance": "Topp ko fu sore",
+    "sans_lien": "Bu amul lëkkaloo, ñi fa nekk rekk ñoo koy gis.",
+    "ajouter_lien": "Yokk ab lëkkaloo",
+    "ajouter": "Yokk",
+    "annuler": "Neenal",
+    "me_prevenir": "Fàttaliku ma",
+    "serez_prevenu": "Dinañu la fàttali",
+    "par_email": "Ci e-mail itam",
+    "dans_min": "ci {n} simili",
+    "dans_h": "ci {n} waxtu",
+    "rejoindre_direct": "Bokk ci direct bi",
+    "fini": "Jeex na",
+    "revoir": "Gisaat",
+    "sur_place": "Ci bërëb bi",
+    "voir_page": "Xool xët bi",
+    "suivre_sur": "Topp ko ci {nom}",
+    "rejoindre_sur": "Bokk ci {nom}",
+    "erreurs": {
+      "choisir": "Wax naka lañu man a topp xew-xew bi fu sore.",
+      "lien": "Lëkkaloo bi war na tàmbalee ak https:// te won ab adrees.",
+      "rappel": "Mënuñu denc fàttali bi.",
+      "enregistrer": "Mënuñu denc lëkkaloo bi."
+    }
+  },
+  "desabonnement": {
+    "titre": "Fàttali xew-xew",
+    "fait": "Doo jot e-mail ci «{titre}» ba pare. Fàttali bi ngi des ci yëgle yi ci sit bi.",
+    "erreur": "Lëkkaloo bii baaxul.",
+    "retour": "Xool xew-xew yi"
   }
 }

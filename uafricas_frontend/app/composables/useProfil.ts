@@ -146,15 +146,28 @@ export const useProfil = () => {
     }
   }
 
+/** Envoyer la couverture du profil, déjà recadrée à 960 × 320 (fil v2, étape 9). */
+  const changerCouverture = async (image: Blob): Promise<string> => {
+    const formData = new FormData()
+    formData.append('couverture', image, 'couverture.jpg')
+    const reponse = await $fetch<ApiResponse<{ couverture_url: string }>>(`${apiBase}/api/auth/profil/couverture`, {
+      method: 'POST',
+      headers: authHeaders.value,
+      body: formData,
+    })
+    if (!reponse.success || !reponse.data) throw new Error(reponse.error || t('profil.recadrer.erreur'))
+    return reponse.data.couverture_url
+  }
+
   /** Uploader une photo de profil */
-  const changerPhoto = async (fichier: File) => {
+  const changerPhoto = async (fichier: Blob) => {
     loading.value = true
     error.value = null
     success.value = null
 
     try {
       const formData = new FormData()
-      formData.append('photo', fichier)
+      formData.append('photo', fichier, fichier instanceof File ? fichier.name : 'photo.jpg')
 
       const reponse = await $fetch<ApiResponse<{ photo_url: string }>>(
         `${apiBase}/api/auth/profil/photo`,
@@ -234,6 +247,7 @@ export const useProfil = () => {
     success: readonly(success),
     chargerProfil,
     modifierProfil,
+    changerCouverture,
     changerPhoto,
     changerMotDePasse,
     effacerMessages,

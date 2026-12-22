@@ -17,13 +17,16 @@
         <AfricansIconeMenu nom="layout-sidebar-left-expand" class="size-[18px] rtl:-scale-x-100" />
       </button>
 
-      <NuxtLink to="/" :class="classeIcone(actif === 'fil')" :aria-label="t('coquille.nav.fil')">
+      <NuxtLink to="/" :class="classeIcone(choisi === 'fil')" :aria-label="t('coquille.nav.fil')">
         <AfricansIconeMenu nom="home" class="size-5" />
       </NuxtLink>
-      <button type="button" :class="classeIcone(actif === 'agir' || !!situation.categorie)" :aria-label="t('menu.nav.agir')" @click="rouvrirSurAgir">
+      <button type="button" :class="classeIcone(choisi === 'agir')" :aria-label="t('menu.nav.agir')" @click="rouvrirSurAgir">
         <AfricansIconeMenu nom="hand-finger" class="size-5" />
       </button>
-      <NuxtLink v-for="e in ENTREES" :key="e.id" :to="e.vers" :class="classeIcone(actif === e.id)" :aria-label="t(e.cle)">
+      <button type="button" :class="classeIcone(choisi === 'engager')" :aria-label="t('menu.nav.engager')" aria-haspopup="dialog" @click="ouvrirEngager">
+        <AfricansIconeMenu nom="heart" class="size-5" />
+      </button>
+      <NuxtLink v-for="e in ENTREES" :key="e.id" :to="e.vers" :class="classeIcone(choisi === e.id)" :aria-label="t(e.cle)">
         <AfricansIconeMenu :nom="e.icone" class="size-5" />
       </NuxtLink>
 
@@ -65,8 +68,8 @@
            la zone cliquable occupent toute la largeur de la colonne. -->
       <ul>
         <li>
-          <NuxtLink to="/" class="ps-4 pe-4" :class="classeLigne(actif === 'fil')">
-            <AfricansIconeMenu nom="home" :class="classeGlyphe(actif === 'fil')" />
+          <NuxtLink to="/" class="ps-2 pe-4" :class="classeLigne(choisi === 'fil')" :aria-current="actif === 'fil' ? 'page' : undefined">
+            <span :class="classePastille(choisi === 'fil')"><AfricansIconeMenu nom="home" class="size-[21px]" /></span>
             <span class="min-w-0">{{ t('coquille.nav.fil') }}</span>
           </NuxtLink>
         </li>
@@ -77,11 +80,12 @@
           <div class="relative">
             <NuxtLink
               to="/agir"
-              class="ps-9 pe-11"
-              :class="[classeLigne(actif === 'agir'), agirOuvert && 'font-semibold']"
+              class="ps-6 pe-11"
+              :class="classeLigne(choisi === 'agir')"
+              :aria-current="actif === 'agir' ? 'page' : undefined"
               @click="agirOuvert = true"
             >
-              <AfricansIconeMenu nom="hand-finger" :class="classeGlyphe(actif === 'agir' || agirOuvert)" />
+              <span :class="classePastille(choisi === 'agir')"><AfricansIconeMenu nom="hand-finger" class="size-[21px]" /></span>
               <span class="min-w-0">{{ t('menu.nav.agir') }}</span>
             </NuxtLink>
             <button
@@ -141,9 +145,16 @@
           </div>
         </li>
 
+        <li>
+          <button type="button" class="ps-6 pe-4 text-start" :class="classeLigne(choisi === 'engager')" aria-haspopup="dialog" @click="ouvrirEngager">
+            <span :class="classePastille(choisi === 'engager')"><AfricansIconeMenu nom="heart" class="size-[21px]" /></span>
+            <span class="min-w-0">{{ t('menu.nav.engager') }}</span>
+          </button>
+        </li>
+
         <li v-for="e in ENTREES" :key="e.id">
-          <NuxtLink :to="e.vers" class="ps-9 pe-4" :class="classeLigne(actif === e.id)">
-            <AfricansIconeMenu :nom="e.icone" :class="classeGlyphe(actif === e.id)" />
+          <NuxtLink :to="e.vers" class="ps-6 pe-4" :class="classeLigne(choisi === e.id)" :aria-current="actif === e.id ? 'page' : undefined">
+            <span :class="classePastille(choisi === e.id)"><AfricansIconeMenu :nom="e.icone" class="size-[21px]" /></span>
             <span class="min-w-0">{{ t(e.cle) }}</span>
           </NuxtLink>
         </li>
@@ -167,6 +178,8 @@
       :colonne="colonneRef"
       @fermer="fermerPanneau"
     />
+
+    <AfricansFenetreEngager />
   </nav>
 </template>
 
@@ -178,10 +191,11 @@ import type { NomIconeMenu } from '~/utils/iconesMenu'
 const route = useRoute()
 const { t } = useI18n()
 const { situation, agirOuvert, synchroniserAgir } = useMenu()
+const { engagerOuvert, ouvrirEngager } = useEngager()
 const { nombre: nombreExplorer } = useExplorer()
 
 const ENTREES: Array<{ id: string, cle: string, icone: NomIconeMenu, vers: string }> = [
-  { id: 'jouer', cle: 'menu.nav.jouer', icone: 'device-gamepad-2', vers: '/activites' },
+  { id: 'divertir', cle: 'menu.nav.se_divertir', icone: 'device-gamepad-2', vers: '/activites' },
   { id: 'reseauter', cle: 'menu.nav.reseauter', icone: 'users', vers: '/profil' },
 ]
 
@@ -194,14 +208,33 @@ const actif = computed(() => {
 synchroniserAgir()
 watch(() => route.path, synchroniserAgir)
 
-const classeLigne = (active: boolean) => [
-  'flex w-full items-center gap-3 rounded py-2.5 text-[15px]/[1.4]',
-  active ? 'bg-af-chocolat/15 font-semibold text-af-chocolat' : 'text-af-encre hover:bg-af-chocolat/[0.07]',
+/**
+ * L'entrée CHOISIE, une seule (note, partie 4) : « S'engager » tant que sa
+ * fenêtre est ouverte, sinon « Agir » déplié ou une de ses catégories, sinon la
+ * page ouverte. Seule elle a sa pastille pleine ; au survol et au clavier, les
+ * autres passent au marron.
+ */
+const choisi = computed(() => {
+  if (engagerOuvert.value) return 'engager'
+  if (agirOuvert.value || situation.value.categorie) return 'agir'
+  return actif.value
+})
+
+const classeLigne = (c: boolean) => [
+  'group flex w-full items-center gap-3 rounded py-1.5 text-[15px]/[1.4] text-af-encre outline-none',
+  c && 'font-semibold',
 ]
-const classeGlyphe = (active: boolean) => ['size-[21px]', active ? 'text-af-chocolat' : 'text-af-atone']
-const classeIcone = (active: boolean) => [
-  'grid size-[42px] place-items-center rounded',
-  active ? 'bg-af-chocolat/15 text-af-chocolat' : 'text-af-atone hover:text-af-chocolat',
+const classePastille = (c: boolean) => [
+  'grid size-11 shrink-0 place-items-center rounded-full transition-colors duration-150 ease-out motion-reduce:transition-none',
+  c
+    ? 'bg-af-chocolat text-af-surface'
+    : 'text-af-atone group-hover:bg-af-chocolat group-hover:text-af-surface group-focus-visible:bg-af-chocolat group-focus-visible:text-af-surface',
+]
+const classeIcone = (c: boolean) => [
+  'grid size-11 place-items-center rounded-full transition-colors duration-150 ease-out motion-reduce:transition-none',
+  c
+    ? 'bg-af-chocolat text-af-surface'
+    : 'text-af-atone hover:bg-af-chocolat hover:text-af-surface focus-visible:bg-af-chocolat focus-visible:text-af-surface',
 ]
 
 // ── Panneau d'une catégorie ──

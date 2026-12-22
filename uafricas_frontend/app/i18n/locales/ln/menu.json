@@ -11,7 +11,9 @@
     "ranger_aria": "Kokanga molongo ya menu",
     "rouvrir_aria": "Kofungola lisusu molongo ya menu",
     "fermer_panneau": "Kokanga",
-    "autres_applications": "Ba-application mosusu : {categorie}"
+    "autres_applications": "Ba-application mosusu : {categorie}",
+    "engager": "Kosangana",
+    "se_divertir": "Kosepela"
   },
   "explorer": {
     "titre": "Kotala",
@@ -143,7 +145,9 @@
     "titre": "Kosala",
     "slogan": "Afrika, Ekolo moko mpo na bokoli ya seko",
     "meta_description": "Ba-application ntuku mibale na moko ya AfricanS, na biteni motoba.",
-    "voir_tout": "Tala nyonso"
+    "voir_tout": "Tala nyonso",
+    "commencer_titre": "Oyebi te wapi ya kobanda?",
+    "commencer_texte": "Pesa likanisi, pesa ngonga moko ya boyebi, teya monoko: pona lolenge na yo ya kosangana."
   },
   "categorie": {
     "applications": "Ba-application",
@@ -162,5 +166,54 @@
     "p8": "Esika monene ya botamboli ya Afrika",
     "p9": "Mitindo mpe mimeseno malamu",
     "p10": "Nkota ya mboka ya Afrika"
+  },
+  "engager": {
+    "titre": "Kosangana",
+    "chapeau": "Sala likambo ya solo mpo na bokoli ya mokili. Pona wapi ya kobanda.",
+    "organisation": "Ozali komonisa ebongiseli moko?",
+    "organisation_aide": "Kota na lisangá ya baninga na biso ya mosala.",
+    "partenaire": "Kokoma moninga ya mosala",
+    "facons": {
+      "expertise": {
+        "titre": "Kopesa mayele na ngai",
+        "texte": "Kabolá mayele na yo na mokili: bokolongono, mibeko, mbongo, bilanga…",
+        "geste": "Kokoma moto ya mayele"
+      },
+      "financer": {
+        "titre": "Kofuta mosala",
+        "texte": "Sunga makambo ya elikya, na mboka to pene na yo.",
+        "geste": "Futa"
+      },
+      "innovation": {
+        "titre": "Kabola likambo ya sika",
+        "texte": "Yebisá likanisi ya sika, bosali to mayele.",
+        "geste": "Kabola"
+      },
+      "idee": {
+        "titre": "Pesa likanisi",
+        "texte": "Mpo na engumba to mboka na yo. Basusu bakobongisa yango elongo na yo.",
+        "geste": "Pesa"
+      },
+      "initiative": {
+        "titre": "Kota na likambo moko",
+        "texte": "Esika ya mosala, eteyelo to lisangá pene na yo ezali koluka maboko.",
+        "geste": "Talá makambo"
+      },
+      "langue": {
+        "titre": "Koteya monoko",
+        "texte": "Kokamba likita, kokanga liloba, kondimisa oyo ya basusu.",
+        "geste": "Teya"
+      },
+      "mission": {
+        "titre": "Kokende na misio",
+        "texte": "Kofanda mapɔ́sɔ moke mpo na koteya, kosalisa to kotonga.",
+        "geste": "Talá misio"
+      },
+      "pratique": {
+        "titre": "Kosepela momeseno malamu",
+        "texte": "Yebisá oyo ezali kosala, mpo basusu bázwa yango.",
+        "geste": "Sepela"
+      }
+    }
   }
 }

@@ -96,5 +96,18 @@
     "niveau_1": "Signed up with email",
     "niveau_2": "Phone number provided",
     "niveau_3": "Identity verified"
+  },
+  "recadrer": {
+    "aide": "Drag the image to place it, enlarge it with the slider.",
+    "zone": "Image to crop: drag it, or move it with the arrow keys",
+    "zoom": "Enlarge",
+    "annuler": "Cancel",
+    "valider": "Save",
+    "erreur": "The image couldn’t be saved. Try again.",
+    "changer_couverture": "Change the cover",
+    "ajouter_couverture": "Add a cover",
+    "changer_photo": "Change the photo",
+    "titre_couverture": "Your cover",
+    "titre_photo": "Your photo"
   }
 }

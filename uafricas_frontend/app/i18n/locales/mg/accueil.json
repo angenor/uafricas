@@ -162,5 +162,544 @@
   "a_propos": {
     "titre": "Mombamomba ny AfricanS",
     "partenaires_vide": "Manohana an'i Afrika sy ny diasporany ve ny fikambananareo? Manolora fiaraha-miombon'antoka: hamaly anareo ny ekipa."
+  },
+  "envies": {
+    "aria": "Alaharo araka izay tiako ny vaovao",
+    "aria_pastilles": "Misafidiana izay tianao",
+    "titre": "Izay tiako",
+    "consigne": "Safidio izay tianao hojerena ao amin'ny vaovao.",
+    "nb_cartes": "Karatra {n} | Karatra {n} | Karatra {n}",
+    "tout": {
+      "nom": "Rehetra",
+      "aide": "ny vaovao rehetra",
+      "phrase": "Ny lokon'ny kaontinanta rehetra mitodika amin'ny fampandrosoana"
+    },
+    "voir": {
+      "nom": "Jereo",
+      "aide": "sary, toerana, fomba fahandro, asa tanana",
+      "phrase": "Toerana, sakafo ary asa tanana hojerena"
+    },
+    "savoir": {
+      "nom": "Fantaro",
+      "aide": "siansa, ohabolana, famoahana",
+      "phrase": "Ohabolana, fahamarinana ary tenin'ny zokiolona"
+    },
+    "ecouter": {
+      "nom": "Henoy",
+      "aide": "teny, angano, feo",
+      "phrase": "Teny, angano ary feo mivantana"
+    },
+    "relier": {
+      "nom": "Mihaona",
+      "aide": "namana, fiaviana",
+      "phrase": "Olona, fihaonana ary fiaviana"
+    },
+    "agir": {
+      "nom": "Mandray anjara",
+      "aide": "hevitra, fanampiana",
+      "phrase": "Hevitra tohanana, fanampiana"
+    },
+    "jouer": {
+      "nom": "Milalao",
+      "aide": "lalao, fifanandrinana, fanamby",
+      "phrase": "Lalao, fifanandrinana ary fanamby eo amin'ny namana"
+    }
+  },
+  "raisons": {
+    "court": {
+      "ici": "Akaikinao",
+      "region": "Ao amin'ny faritra misy anao",
+      "pays": "Firenena arahinao",
+      "langue": "Fiteny arahinao",
+      "ami": "Nozarain'i {nom}",
+      "ailleurs": "Faravodilanitra hafa"
+    },
+    "phrase": {
+      "recent": "Satria vao haingana.",
+      "ici": "Satria akaikinao: {valeur}.",
+      "region": "Satria ao amin'ny faritra misy anao: {valeur}.",
+      "pays": "Satria manaraka ity firenena ity ianao: {valeur}.",
+      "langue": "Satria manaraka ny teny {valeur} ianao.",
+      "direct": "Satria mivantana.",
+      "finit": "Satria efa ho tapitra tsy ho ela.",
+      "ami": "Nozarain'i {valeur} taminao.",
+      "ailleurs": "Karatra avy any an-kafa, hanovana faravodilanitra."
+    },
+    "regions": {
+      "nord": "Afrika Avaratra",
+      "ouest": "Afrika Andrefana",
+      "centre": "Afrika Afovoany",
+      "est": "Afrika Atsinanana",
+      "australe": "Afrika Atsimo"
+    }
+  },
+  "filtrer": {
+    "titre": "Sivano ny vaovao",
+    "tout": "Ny vaovao rehetra",
+    "jeux": "Lalao",
+    "voir_autres": "Jereo ireo rindranasa {n} hafa | Jereo ilay rindranasa iray hafa | Jereo ireo rindranasa {n} hafa"
+  },
+  "tri": {
+    "seulement": "{nom} ihany",
+    "revenir": "Hiverina amin'ny rehetra",
+    "mots": "Tsy misy karatra ho an'ny « {mots} » | Karatra {n} ho an'ny « {mots} » | Karatra {n} ho an'ny « {mots} »",
+    "envie": "Voalahatra araka ny {envie} ny vaovaonao · karatra {n} | Voalahatra araka ny {envie} ny vaovaonao · karatra {n} | Voalahatra araka ny {envie} ny vaovaonao · karatra {n}"
+  },
+  "fin": {
+    "vide_titre": "Mbola tsy misy na inona na inona ao amin'ny vaovao",
+    "vide_texte": "Mety ho anao ny karatra voalohany.",
+    "vide_choix": "Mbola tsy misy ho an'ity safidy ity",
+    "vide_choix_texte": "Miverena amin'ny vaovao rehetra, na avoahy ny karatra voalohany.",
+    "publier": "Hamoaka",
+    "tout_revoir": "Hijery indray ny rehetra",
+    "tout_vu": "Hitanao daholo",
+    "tout_vu_choix": "Izay ihany ho an'ity safidy ity",
+    "revenez": "Miverena rahampitso, na manomeza koa ianao.",
+    "partager": "Hizara",
+    "lien_copie": "Voadika ny rohy.",
+    "partenaire": "Fikambanana, antony iray, fahaiza-manao?",
+    "partenaire_lien": "Mahazoa toerana eto",
+    "voir_suite": "Hijery ny tohiny"
+  },
+  "cartes": {
+    "application": {
+      "aria": "Rindranasa {nom}",
+      "sur": "Rindranasa AfricanS · {famille}",
+      "ouvrir": "Sokafy {nom}"
+    },
+    "bienvenue": {
+      "sur": "Afrikanina sy taranaka afrikanina World",
+      "titre": "Tongasoa eto an-tranonao",
+      "texte": "Fianakaviana vahaolana enina, ho an'ny fampandrosoana maharitra.",
+      "action": "Hijery ireo vahaolana"
+    },
+    "evenement": {
+      "titre": "Hetsika",
+      "voir": "Hijery ny hetsika"
+    },
+    "mot": {
+      "aria": "Teny iray: {sens}",
+      "titre": "Teny iray, fiteny maro",
+      "sur": "Rakibolana AfroLang",
+      "voir": "Hijery ao amin'ny rakibolana"
+    }
+  },
+  "animaux": {
+    "noms": {
+      "jaime": "Tiako",
+      "jadore": "Tiako indrindra",
+      "fierte": "Rehareha",
+      "rire": "Mihomehy",
+      "emerveille": "Gaga",
+      "tendresse": "Halemem-po",
+      "bravo": "Mahay!",
+      "bizarre": "Hafahafa!",
+      "triste": "Malahelo",
+      "pasaime": "Tsy tiako",
+      "force": "Mahereza",
+      "recueil": "Fahatsiarovana"
+    },
+    "nombre": "{nb} fanehoana | {nb} fanehoana",
+    "reagir": "Hamaly",
+    "tous": "Ny fihetseham-po rehetra",
+    "ronde": "Ny fihetseham-ponao",
+    "nouveau": "vaovao",
+    "nouveaux": "Vaovao",
+    "choisie": "Ny fanehoanao: {animal}",
+    "retiree": "Nesorina ny fanehoana",
+    "erreur": "Tsy nandeha izany. Andramo indray afaka kelikely.",
+    "proposer": {
+      "ouvrir": "Hanolotra biby",
+      "titre": "Hanolotra biby",
+      "intro": "Biby {nb} no misy ankehitriny. Inona no fihetseham-po tsy ampy?",
+      "sentiment": "Ny fihetseham-po",
+      "sentiment_exemple": "Ohatra: Reharehako ianao, Mahereza…",
+      "animal": "Ny biby afaka maneho izany tsara indrindra",
+      "animal_exemple": "Ohatra: pangolin, kalao…",
+      "envoyer": "Atolory",
+      "merci": "Misaotra. Handinika ny hevitrao ny ekipa.",
+      "limite": "Tolo-kevitra dimy isan’andro farafahabetsany. Miverena rahampitso."
+    }
+  },
+  "publier": {
+    "case": "Inona no tianao hozaraina?",
+    "titre": "Inona no tianao hozaraina?",
+    "actions_label": "Avoahy ao amin'ny vaovao na omeo rindranasa iray",
+    "photo": "Sary",
+    "photo_detail": "na horonan-tsary",
+    "plus": "Fanampiny",
+    "moins": "Kely kokoa",
+    "envois": {
+      "lieu": "Toerana",
+      "annonce": "Hivarotra na hividy",
+      "proverbe": "Hilaza ohabolana",
+      "evenement": "Hanambara hetsika",
+      "recette": "Hizara fomba fahandro",
+      "mot": "Hampianatra teny",
+      "idee": "Hanolotra hevitra",
+      "verite": "Hanitsy hevi-diso",
+      "pratique": "Hidera fihetsika tsara",
+      "initiative": "Haneho hetsika vita",
+      "video": "Hamoaka horonan-tsary fohy"
+    },
+    "vous": "Ianao",
+    "vous_humeur": "Ianao, {humeur}",
+    "sur_le_fil": "Mamoaka ao amin'ny vaovao",
+    "message": "Ny hafatrao",
+    "placeholder": "Sary, horonan-tsary, rohy YouTube na TikTok, fahatsiarovana… {'@'} hanondroana olona, # ho an'ny teny fanalahidy",
+    "reste": "Tavela {n} litera | Tavela {n} litera",
+    "photo_video": "Sary, horonan-tsary",
+    "humeur": "Toe-po",
+    "lieu": "Toerana",
+    "lien": "Rohy",
+    "publier": "Avoahy",
+    "garder": "Tazomiko ho ahy",
+    "retirer_photo": "Esory ny sary {n}",
+    "retirer_video": "Esory ny horonan-tsary",
+    "retirer_apercu": "Esory ny topy mason'ny horonan-tsary",
+    "decrire_photo": "Lazao ny sary ho an'ireo tsy mahita azy",
+    "decrire_photo_label": "Lazao ny sary {n}",
+    "votre_video": "Ny horonan-tsarinao",
+    "humeur_groupe": "Ny toe-ponao",
+    "tous_animaux": "Ny biby rehetra",
+    "pays": "Firenena",
+    "choisir_pays": "Mifidiana firenena",
+    "lien_label": "Rohin'ny horonan-tsary",
+    "lien_coller": "Apetaho ny rohin'ny horonan-tsary",
+    "lien_ajouter": "Ampio",
+    "parue": "Voamoaka.",
+    "relecture": "Misaotra. Ny ekipa no mamaky ny famoahanao voalohany: hiseho aorian'izay ity iray ity.",
+    "conversion": "Am-panomanana ny horonan-tsarinao: hiseho afaka minitra vitsy.",
+    "erreurs": {
+      "envoi": "Tsy tontosa ny fandefasana. Andramo indray.",
+      "trop_lourd": "Mavesatra loatra ity rakitra ity.",
+      "une_video": "Horonan-tsary iray ihany, na sary hatramin'ny efatra.",
+      "quatre": "Sary efatra farafahabetsany.",
+      "format_photo": "Sary JPEG, PNG na WebP, azafady.",
+      "photo_lourde": "Mavesatra loatra ny sary: 15 Mo farafahabetsany.",
+      "video_lourde": "Mihoatra ny 200 Mo ity horonan-tsary ity.",
+      "video_longue": "Lava loatra ny horonan-tsary: 3 minitra farafahabetsany. Fohezo alohan'ny handefasana azy.",
+      "lien_inconnu": "Tsy horonan-tsary azonay alefa ity rohy ity.",
+      "lien_https": "Apetaho rohy manomboka amin'ny https://",
+      "choisir": "Mifidiana olona iray farafahakeliny."
+    }
+  },
+  "audience": {
+    "visible_par": "Hitan'i",
+    "qui": "Ireo hahita: {qui}",
+    "public": "Ho an'ny rehetra",
+    "amis": "Ny namako",
+    "moi": "Izaho irery",
+    "choisir": "Hifidy",
+    "cercles": "Ny faribolako",
+    "nouveau": "Vaovao",
+    "personnes": "Olona iray na maromaro",
+    "c_est_bon": "Vita",
+    "aucun_ami": "Mbola tsy manana namana ao amin'ny AfricanS ianao: mbola azo atao ny Ho an'ny rehetra, Ny namako ary Izaho irery.",
+    "cercle": {
+      "nom": "Anaran'ny faribolana",
+      "exemple": "Fianakaviana, antoko mpihira, fokontany…",
+      "qui": "Iza avy no ao amin'ity faribolana ity?",
+      "creer": "Mamorona ny faribolana",
+      "enregistrer": "Tehirizo",
+      "annuler": "Foano",
+      "supprimer": "Fafao",
+      "modifier": "Ovay ny faribolana {nom}",
+      "nom_requis": "Omeo anarana ity faribolana ity.",
+      "personne_requise": "Mifidiana olona iray farafahakeliny.",
+      "prive": "Ianao irery ihany no mahita ny anaran'ny faribolana."
+    }
+  },
+  "mentions": {
+    "aide_at": "Manondro namana na rindranasa",
+    "aide_diese": "Manampy teny fanalahidy",
+    "amis": "Namana",
+    "applications": "Rindranasa",
+    "mots": {
+      "africans": "Ny sehatra",
+      "teranga": "Ny fandraisam-bahiny",
+      "ubuntu": "Izaho satria isika",
+      "panafricanisme": "Ny firaisan'ny Afrikana",
+      "union_africaine": "Ny Vondrona Afrikana",
+      "agenda_2063": "Ilay Afrika tadiavintsika",
+      "zlecaf": "Ny tsena iraisan'i Afrika",
+      "diaspora": "Ny Afrikana any ivelany",
+      "racines": "Fiaviana sy fianakaviana",
+      "langues_africaines": "Miteny, mampita",
+      "patrimoine": "Toerana sy fahalalana",
+      "made_in_africa": "Vita any Afrika",
+      "developpement": "Mampandroso ny kaontinanta",
+      "education": "Mianatra sy mampianatra",
+      "sante": "Mitsabo, misoroka",
+      "agriculture": "Ny tany sy izay miasa azy",
+      "entrepreneuriat": "Mamorona, mivarotra, mampiasa",
+      "jeunesse": "Ny taranaka ho avy",
+      "femmes": "Ireo vehivavy manohana ny zava-drehetra",
+      "climat": "Tany, rano, vanim-potoana",
+      "innovation": "Mamorona eto amintsika",
+      "solidarite": "Mifanome tanana",
+      "paix": "Miara-miaina",
+      "numerique": "Afrika amin'ny aterineto"
+    },
+    "creer": "Mamorona #{mot}",
+    "nouveau": "Teny fanalahidy vaovao"
+  },
+  "lecteur": {
+    "titre": "Horonan-tsary {reseau}",
+    "lire": "Alefaso ny horonan-tsary {reseau}",
+    "voir_sur": "Jereo ny horonan-tsary ao amin'ny {reseau}",
+    "se_regarde": "Jerena ao amin'ny {reseau}",
+    "ouvrir": "Sokafy ao amin'ny {reseau}",
+    "aucune_donnee": "Tsy misy alaina avy amin'ny {reseau} raha tsy manindry ny Alefaso ianao."
+  },
+  "carte_publication": {
+    "humeur": "· {humeur}",
+    "video": "Horonan-tsarin'ny famoahana",
+    "video_preparation": "Am-panomanana ny horonan-tsary: hiseho afaka minitra vitsy.",
+    "etats": {
+      "relecture": "Am-pamakiana",
+      "refusee": "Tsy noraisina",
+      "suspendue": "Naato"
+    },
+    "pour": {
+      "amis": "Ny namako",
+      "moi": "Izaho irery",
+      "choix": "Olona voafidy"
+    },
+    "options": "Safidin'ny famoahana",
+    "retirer": "Esory",
+    "retirer_confirmer": "Esorina ve ity famoahana ity? Hanjavona ao amin'ny vaovao izy.",
+    "retiree": "Voaesotra ny famoahana.",
+    "signaler": "Tatero",
+    "signalee": "Misaotra. Hojeren'ny ekipa ao anatin'ny 48 ora ity famoahana ity.",
+    "signalement_titre": "Tatero ity famoahana ity",
+    "motifs": {
+      "haine": "Teny fankahalana na manala baraka",
+      "faux": "Vaovao diso",
+      "spam": "Dokam-barotra tsy ilaina na hosoka",
+      "choquant": "Votoaty manaitra na mahery setra",
+      "prive": "Fanitsakitsahana ny fiainana manokana",
+      "autre": "Hafa"
+    }
+  },
+  "africanite": {
+    "titre": "Ny Africanité-ko",
+    "sous_titre": "Hitan’ny namanao mandritra ny 24 ora",
+    "question": "Inona no tianao hozaraina?",
+    "rangee": "Africanité: ny satan’ny namanao",
+    "voir_les_miens": "Hijery ny satako",
+    "ajouter": "Hanampy Africanité",
+    "nouveau": "zava-baovao",
+    "defi_releve": "nandray ny fanamby androany",
+    "moment": {
+      "surtitre": "Ny sariko, ny horonantsariko",
+      "titre": "Hizara fotoana iray",
+      "texte": "Toerana iray, endrika iray, fotoana iray avy aty na avy any an-kafa.",
+      "photo": "Sary",
+      "video": "Horonantsary · 30 s",
+      "bouton": "Sary na horonantsary"
+    },
+    "defi": {
+      "du_jour": "Fanamby androany",
+      "encore": "ora {n} sisa | ora {n} sisa",
+      "amis": "namana {n} no nandray azy | namana {n} no nandray azy",
+      "relever": "Handray ny fanamby",
+      "relever_encore": "Handray indray"
+    },
+    "defis_quoi": "Inona ireo fanamby 4 ireo?",
+    "autre_defi": "Na fanamby hafa",
+    "plutot_duel": "Aleo manomboka ady tokana «{defi}» amin’ny namana iray",
+    "defis": {
+      "mode": {
+        "titre": "Lamaody afro",
+        "sens": "Manao akanjo tsara tarehy avy any Afrika na avy amin’ny vahoaka taranaka afrikana isika.",
+        "aide": "Lamba, boubou, firavaka, satroka: asehoy izay anaovanao."
+      },
+      "nappy": {
+        "titre": "Nappy style",
+        "sens": "Ny endriky ny volo voajanahary afrikana, entina amim-pireharehana.",
+        "aide": "Afro, randrana, tranga, locks, saron-doha: asehoy ny volonao voajanahary."
+      },
+      "village": {
+        "titre": "Any ambanivohitra",
+        "sens": "Mitsidika ny tanànantsika isika, ireo niavian’ny havantsika.",
+        "aide": "Ny tokotany, ny saha, ny kianja, ny fantsakana: asehoy ny tenanao any."
+      },
+      "ancetre": {
+        "titre": "Fototra",
+        "sens": "Mianatra amin’ny zokiolona isika: mihaona aminy isika, mizara ny tantarany amintsika izy.",
+        "aide": "Ianao miaraka amin’ny bebe, dadabe, zokiolona iray. Lazao aminay izay nampianariny anao."
+      }
+    },
+    "defi_choisi": "Fanamby «{defi}»",
+    "duel_photo": "Ny sarinao ho an’ny ady tokana «{defi}»",
+    "secondes": "{n} s",
+    "changer": "Hanova",
+    "video_longue": "Maharitra {duree} ny horonantsarinao: ny segondra 30 voalohany no ho hitan’ny namanao.",
+    "legende": "Fanazavana",
+    "legende_placeholder": "Ny tsenan’i Kumasi androany maraina",
+    "vus_24h": "Hitan’ny namanao mandritra ny 24 ora.",
+    "erreurs": {
+      "trop_lourde": "Mavesatra loatra ity horonantsary ity: 100 Mo farafahabetsany.",
+      "illisible": "Tsy mandeha amin’ity mpitety ity ity horonantsary ity. Andramo rakitra MP4.",
+      "envoi": "Tsy tontosa ny fandefasana. Andramo indray."
+    },
+    "toasts": {
+      "defi": "Noraisina ny fanamby «{defi}». Ho hitan’ny namanao mandritra ny 24 ora.",
+      "en_ligne": "An-tserasera mandritra ny 24 ora ny Africanité-nao.",
+      "preparation": "Am-panomanana ny horonantsarinao: ho hitan’ny namanao vetivety.",
+      "retire": "Voaesotra ny sata."
+    },
+    "preparation": "Am-panomanana ny horonantsarinao. Ho hitan’ny namanao raha vao vonona izy.",
+    "en_pause": "Miato",
+    "son_activer": "Alefa ny feo",
+    "son_couper": "Vonoy ny feo",
+    "vu_par": "Hitan’ny namana {n} | Hitan’ny namana {n}",
+    "retirer": "Esory ity sata ity",
+    "retirer_oui": "Eny, esory",
+    "repondre_a": "Hamaly an’i {nom}…",
+    "envoyer": "Alefaso",
+    "reponse_envoyee": "Nalefa tany amin’i {nom} tamin’ny hafatra manokana ny valiny.",
+    "reponse_de": "Valin’i {nom}"
+  },
+  "duel": {
+    "titre": "Hanomboka ady tokana",
+    "sous_titre": "Iray mifanandrina amin’ny iray, ny namanao no mifidy",
+    "quel_defi": "Amin’ny fanamby inona?",
+    "avec_qui": "Miaraka amin’iza?",
+    "tous": "Izy rehetra",
+    "aucun_ami": "Manampia namana aloha vao manomboka ady tokana.",
+    "quel_jour": "Andro inona no aroso?",
+    "des_accepte": "Raha vao manaiky izy",
+    "des_accepte_aide": "24 ora handefasana ny sarinareo",
+    "jour_precis": "Andro voafaritra",
+    "jour_precis_aide": "Hatramin’ny 30 andro mialoha",
+    "date": "Daty",
+    "heure": "Ora",
+    "note_tous": "Ny namana voalohany manaiky io andro io no hiara-milalao aminao.",
+    "note_ami": "Manaiky io andro io ny namanao na manolotra andro hafa: manomboka ny ady tokana rehefa mifanaraka ianareo.",
+    "mot": "Teny iray (tsy voatery)",
+    "mot_placeholder": "Asehoy ahy izay anananao!",
+    "choisir_ami": "Misafidiana namana.",
+    "resume_ami": "Ady tokana miaraka amin’i {nom} momba ny «{defi}», {quand}.",
+    "resume_tous": "Ady tokana «{defi}» misokatra ho an’ny namanao, {quand}.",
+    "regle": "Samy mandefa ny sariny, mifidy mandritra ny 24 ora ny namanao.",
+    "lancer": "Hanomboka ny ady tokana",
+    "lancer_avec_ami": "Hanomboka ady tokana amin’ny namana",
+    "envoye_ami": "Nalefa tany amin’i {nom} ny ady tokana.",
+    "envoye_tous": "Nalefa tany amin’ny namanao ny ady tokana.",
+    "erreur": "Tsy voatahiry ny ady tokana.",
+    "vos_duels": "Ny ady tokanao",
+    "tout_voir": "Hijery ny rehetra ({n})",
+    "moins": "Kely kokoa",
+    "avec": "Ady tokana miaraka amin’i {nom}",
+    "ouvert_amis": "Ady tokana misokatra ho an’ny namanao",
+    "accepte": "Manaiky aho",
+    "d_accord": "Eny ary",
+    "autre_jour": "Andro hafa",
+    "decliner": "Handà",
+    "proposer": "Hanolotra",
+    "annuler": "Hanafoana ny ady tokana",
+    "poster": "Handefa ny sariko",
+    "photo_attendue": "Andrasana ny sary",
+    "a_voter": "Ady tokan’ny namanao: {a} sy {b}, «{defi}»",
+    "votez": "Fidio ny valiny tsara indrindra.",
+    "voix_comptee": "Voaisa ny safidinao.",
+    "etats": {
+      "attente": "Miandry ny valiny",
+      "recu": "Manasa anao hiady tokana izy",
+      "contre_ami": "Manolotra andro hafa izy",
+      "contre_moi": "Nanolotra andro hafa ianao",
+      "fixe": "Voafaritra ny ady tokana",
+      "en_cours": "Mandeha: mifidy ny namanao",
+      "a_toi": "Efa nanomboka: alefaso ny sarinao",
+      "gagne": "Mandresy i {nom}, vato {a} manohitra {b}",
+      "egalite": "Mitovy, vato {n} avy"
+    },
+    "toasts": {
+      "accepter": "Voaray ny ady tokana.",
+      "refuser": "Nolavina ny ady tokana.",
+      "annuler": "Nofoanana ny ady tokana.",
+      "autre_jour": "Nisy andro vaovao naroso."
+    }
+  },
+  "partie": {
+    "jeux": {
+      "langue": "Fitenin’i Afrika",
+      "cuisine": "Ao an-dakozia",
+      "mystere": "Firenena miafina"
+    },
+    "surtitre": "Hilalao?",
+    "autre_question": "Fanontaniana hafa",
+    "vide": "Tsy misy fanontaniana aloha. Andramo ny lalao manaraka.",
+    "credit_carte": "Sarintany: svg-maps, CC BY 4.0",
+    "bravo": "Marina!",
+    "il_fallait": "Ny valiny dia: {liste}.",
+    "aussi": "Ekena koa: {liste}.",
+    "cuisine_question": "{plat}: tsindrio ireo akora fototra telo",
+    "plat_pret": "Vonona ny {plat}",
+    "il_manque": "Misy tsy ampy",
+    "choisis_sur": "{n} amin’ny 3",
+    "credit_photos": "Sary: {noms}",
+    "intrus_origine": "Tsy ao anatiny ny {nom}: {origine}.",
+    "intrus": "Tsy ao anatiny ny {nom}.",
+    "mystere_intro": "Misy firenena miafina. Fidio iray eo amin’ny sarintany, holazainay ny halaviran’ny sy ny lalany.",
+    "se_connecter": "Midira raha hilalao",
+    "mystere_essai": "{nom}: {km} km no halaviran’ny, {direction}. Andrana {n} sisa.",
+    "mystere_trouve": "Hita: {nom}.",
+    "mystere_c_etait": "{nom} izany.",
+    "erreur": "Tsy nahavaly ny lalao. Andramo indray.",
+    "valider": "Hamarino",
+    "jeu_suivant": "Lalao manaraka",
+    "moins": "Ahenao ity lalao ity",
+    "tous_les_jeux": "Lalao rehetra"
+  },
+  "aujourdhui": {
+    "titre": "Anio ho anao",
+    "regler": "Fandrindrana",
+    "pays": "Ny firenena onenanao",
+    "choisir_pays": "Misafidiana firenena",
+    "fermer": "Hidio",
+    "en_direct": "Mivantana",
+    "rejoindre": "Midira",
+    "mot_du_jour": "Teny androany",
+    "lexique": "Ny rakibolana",
+    "proverbe_africain": "Ohabolana afrikana",
+    "garder": "Tehirizo",
+    "garde": "Voatahiry",
+    "partager_le_votre": "Zarao ny anao",
+    "vrai": "Marina",
+    "faux": "Diso",
+    "pourquoi": "Nahoana?",
+    "soutenir": "Tohano",
+    "demandes": "Manana fangatahana ho namana iray ianao | Manana fangatahana ho namana {n} ianao",
+    "retrouver_texte": "Tadiavo ireo very hevitra taminao.",
+    "repondre": "Valio",
+    "retrouver": "Hitady namana",
+    "options": "Safidin’ny «{encart}»",
+    "epingler": "Apetaho: miverina isan’andro",
+    "desepingler": "Esory ny fametahana",
+    "masquer": "Afeno anio",
+    "demain": "Miverina rahampitso miaraka amin’ny karatra hafa.",
+    "erreur": "Tsy nahavaly ny tsanganana. Andramo indray.",
+    "epingle_ok": "Voapetaka: miverina isan’andro.",
+    "desepingle_ok": "Tsy voapetaka intsony.",
+    "masque_ok": "Nafenina anio.",
+    "pays_ok": "Voatahiry ny firenena.",
+    "encarts": {
+      "defi": "Fanamby androany",
+      "direct": "Mivantana",
+      "mot": "Teny androany",
+      "proverbe": "Ohabolana androany",
+      "vrai_ou_faux": "Marina sa diso",
+      "idee": "Hevitra",
+      "recette": "Fomba fahandro",
+      "amis": "Namana"
+    },
+    "modes": {
+      "chaque_jour": "Isan’andro",
+      "selon_jour": "Arakaraka ny andro",
+      "retire": "Nesorina"
+    }
   }
 }

@@ -1,5 +1,7 @@
 <template>
   <footer class="flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 text-[12px]/[1.4] text-af-corps">
+    <!-- Avant les boutons : les réactions du fil (douze animaux). -->
+    <slot name="debut" />
     <button
       v-if="actions.includes('jaime')"
       type="button"

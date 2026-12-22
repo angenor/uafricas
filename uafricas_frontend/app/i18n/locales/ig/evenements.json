@@ -292,5 +292,43 @@
     "filtres": "Nhọcha",
     "annee": "Afọ",
     "zone": "Mpaghara ụwa"
+  },
+  "suivi": {
+    "question": "Kedu ka a ga-esi soro ya site n’ebe dị anya?",
+    "choix": {
+      "africalive": "Ozugbo na Africalive",
+      "page": "Ibe ma ọ bụ netwọk mmekọrịta",
+      "sur_place": "N’ebe ahụ naanị"
+    },
+    "lien": "Njikọ ibe, mgbasa ozugbo ma ọ bụ oku vidiyo",
+    "a_distance": "Soro site n’ebe dị anya",
+    "sans_lien": "Na-enweghị njikọ, naanị ndị nọ ebe ahụ ga-ahụ ya.",
+    "ajouter_lien": "Tinye njikọ",
+    "ajouter": "Tinye",
+    "annuler": "Kagbuo",
+    "me_prevenir": "Chetara m",
+    "serez_prevenu": "A ga-echetara gị",
+    "par_email": "Site na email kwa",
+    "dans_min": "n’ime nkeji {n}",
+    "dans_h": "n’ime awa {n}",
+    "rejoindre_direct": "Sonye na mgbasa ozugbo",
+    "fini": "Ọ gwụla",
+    "revoir": "Lee ọzọ",
+    "sur_place": "N’ebe ahụ",
+    "voir_page": "Lee ibe ahụ",
+    "suivre_sur": "Soro na {nom}",
+    "rejoindre_sur": "Sonye na {nom}",
+    "erreurs": {
+      "choisir": "Kwuo otu a ga-esi soro mmemme ahụ site n’ebe dị anya.",
+      "lien": "Njikọ ga-amalite na https:// ma gosi adreesị.",
+      "rappel": "Enweghị ike ịchekwa ncheta ahụ.",
+      "enregistrer": "Enweghị ike ịchekwa njikọ ahụ."
+    }
+  },
+  "desabonnement": {
+    "titre": "Ncheta mmemme",
+    "fait": "Ị gaghị enweta email ọzọ maka «{titre}». Ncheta ahụ ka dị na ọkwa saịtị.",
+    "erreur": "Njikọ ịkwụsị ndenye a adịghị mma.",
+    "retour": "Lee mmemme"
   }
 }

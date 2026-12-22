@@ -13,6 +13,7 @@
     "fermer": "vala",
     "capitale": "Inhloko-dolobha:",
     "categories": {
+      "fil": "Kokuphakelayo",
       "applications": "Izinhlelo zokusebenza",
       "evenements": "Imicimbi",
       "marche": "Imakethe yase-Afrika",
@@ -366,5 +367,43 @@
   },
   "editeur": {
     "placeholder": "Qala ukubhala okuqukethwe kwakho..."
+  },
+  "cloche": {
+    "titre": "Izaziso",
+    "aria_nouvelles": "Izaziso, {n} esisha | Izaziso, {n} ezintsha",
+    "nouvelles": "{n} esisha | {n} ezintsha",
+    "tout_lu": "Phawula konke njengokufundiwe",
+    "regler": "Lungisa izaziso",
+    "prevenir": "Ngazise nge",
+    "reglage_jeu": "Umdlalo: ukulwa, amaligi, imincintiswano",
+    "reglage_amis": "Abangane bami: izicelo, ukusabela, ukubalulwa",
+    "reglage_applications": "Izinhlelo: amabheji, okuthunyelwe",
+    "courriel": "Thola ne-imeyili",
+    "courriel_aide": "Okomdlalo: imiphumela yeligi, uchungechunge, imiqhudelwano.",
+    "enregistre": "Izilungiselelo zigciniwe.",
+    "filtres_aria": "Hlunga izaziso",
+    "filtre": {
+      "tout": "Konke",
+      "non_lues": "Ezingafundiwe",
+      "jeu": "Umdlalo",
+      "amis": "Abangane",
+      "applications": "Izinhlelo"
+    },
+    "groupe": {
+      "aujourdhui": "Namuhla",
+      "semaine": "Kuleli sonto",
+      "plus_tot": "Ngaphambili"
+    },
+    "accepter": "Yamukela",
+    "plus_tard": "Kamuva",
+    "voir_ligue": "Bona iligi",
+    "fait_ami": "Manje ningabangane.",
+    "fait_duel": "Ukulwa kwamukelwe: yithuba lakho.",
+    "fait_plus_tard": "Isikhumbuzo emahoreni angu-24.",
+    "echec": "Akunakwenzeka manje. Zama futhi.",
+    "aucune": "Akukho okusha.",
+    "aucune_filtre": "Akukho lutho kulesi sihlungi.",
+    "plus_anciennes": "Ezindala",
+    "voir_toutes": "Bona zonke izaziso"
   }
 }

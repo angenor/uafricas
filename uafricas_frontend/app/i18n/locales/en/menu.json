@@ -11,7 +11,9 @@
     "ranger_aria": "Collapse the menu column",
     "rouvrir_aria": "Reopen the menu column",
     "fermer_panneau": "Close",
-    "autres_applications": "Other apps: {categorie}"
+    "autres_applications": "Other apps: {categorie}",
+    "engager": "Get involved",
+    "se_divertir": "Have fun"
   },
   "explorer": {
     "titre": "Explore",
@@ -143,7 +145,9 @@
     "titre": "Take action",
     "slogan": "Africa, one Nation for sustainable development",
     "meta_description": "The twenty-one AfricanS apps, arranged in six categories.",
-    "voir_tout": "See all"
+    "voir_tout": "See all",
+    "commencer_titre": "Not sure where to start?",
+    "commencer_texte": "Suggest an idea, give an hour of knowledge, pass on a language: choose your way to get involved."
   },
   "categorie": {
     "applications": "Apps",
@@ -162,5 +166,54 @@
     "p8": "African tourism hub",
     "p9": "Values and good practices",
     "p10": "Local languages of Africa"
+  },
+  "engager": {
+    "titre": "Get involved",
+    "chapeau": "Take concrete action for the continent’s development. Choose where to start.",
+    "organisation": "Do you represent an organisation?",
+    "organisation_aide": "Join our partner network.",
+    "partenaire": "Become a partner",
+    "facons": {
+      "expertise": {
+        "titre": "Share my expertise",
+        "texte": "Share your skills with the continent: health, law, finance, farming…",
+        "geste": "Become an expert"
+      },
+      "financer": {
+        "titre": "Fund a project",
+        "texte": "Support promising initiatives, back home or near you.",
+        "geste": "Fund"
+      },
+      "innovation": {
+        "titre": "Share an innovation",
+        "texte": "Make a new idea, an invention or a skill known.",
+        "geste": "Share"
+      },
+      "idee": {
+        "titre": "Suggest an idea",
+        "texte": "For your town or country. Others improve it with you.",
+        "geste": "Suggest"
+      },
+      "initiative": {
+        "titre": "Join an initiative",
+        "texte": "A workshop, a school or a co-op near you needs hands.",
+        "geste": "See initiatives"
+      },
+      "langue": {
+        "titre": "Pass on a language",
+        "texte": "Lead a session, record a word, check other people’s.",
+        "geste": "Pass it on"
+      },
+      "mission": {
+        "titre": "Go on a mission",
+        "texte": "A stay of a few weeks to train, care or build.",
+        "geste": "See missions"
+      },
+      "pratique": {
+        "titre": "Celebrate a good practice",
+        "texte": "Share what works, so others can take it up.",
+        "geste": "Celebrate"
+      }
+    }
   }
 }

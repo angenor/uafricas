@@ -96,5 +96,18 @@
     "niveau_1": "Ubhalise nge-imeyili",
     "niveau_2": "Inombolo yocingo inikeziwe",
     "niveau_3": "Ubunikazi buqinisekisiwe"
+  },
+  "recadrer": {
+    "aide": "Hudula isithombe ukuze usibeke, usikhulise ngesilayida.",
+    "zone": "Isithombe sokusika: sihudule, noma usihambise ngemicibisholo yekhibhodi",
+    "zoom": "Khulisa",
+    "annuler": "Khansela",
+    "valider": "Londoloza",
+    "erreur": "Isithombe asikwazanga ukulondolozwa. Zama futhi.",
+    "changer_couverture": "Shintsha ikhava",
+    "ajouter_couverture": "Engeza ikhava",
+    "changer_photo": "Shintsha isithombe",
+    "titre_couverture": "Ikhava yakho",
+    "titre_photo": "Isithombe sakho"
   }
 }

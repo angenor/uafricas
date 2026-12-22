@@ -112,10 +112,28 @@
           :libelle="t('evenements.modal.adresse')"
           :placeholder="t('evenements.modal.adresse_placeholder')"
         />
+        <!-- « Comment le suivre à distance ? » (fil v2, partie 10) : obligatoire ;
+             le lien n'est demandé que pour une page, un réseau ou une visio. -->
+        <fieldset class="flex flex-col gap-2">
+          <legend class="mb-2 text-[14px]/[1.4] text-af-atone italic">{{ t('evenements.suivi.question') }}</legend>
+          <div class="flex flex-wrap gap-2">
+            <button
+              v-for="s in SUIVIS_EVENEMENT"
+              :key="s"
+              type="button"
+              class="min-h-10 rounded-full border px-4 text-[14px] font-semibold transition-colors duration-150"
+              :class="form.suivi === s ? 'border-af-chocolat bg-af-chocolat/10 text-af-chocolat' : 'border-af-bordure bg-af-surface text-af-encre hover:border-af-chocolat'"
+              :aria-pressed="form.suivi === s"
+              @click="form.suivi = s"
+            >
+              {{ t(`evenements.suivi.choix.${s}`) }}
+            </button>
+          </div>
+        </fieldset>
         <AfricansChamp
           v-if="afficheLien"
           v-model="form.lien_en_ligne"
-          :libelle="t('evenements.modal.lien_connexion')"
+          :libelle="t('evenements.suivi.lien')"
           type="url"
           placeholder="https://…"
         />
@@ -201,6 +219,7 @@
 <script setup lang="ts">
 import { PAYS_AFRICAINS } from '~/composables/useEvenements'
 import { editorJsToHtml, type EditorJsData } from '~/composables/useEditorJs'
+import { SUIVIS_EVENEMENT, lienHttpsValide, type SuiviEvenement } from '~/utils/suiviEvenement'
 
 const props = defineProps<{
   show: boolean
@@ -221,6 +240,7 @@ const emit = defineEmits<{
     date_heure_fin: string
     adresse: string
     lien_en_ligne: string
+    suivi: SuiviEvenement | ''
     nombre_places: number | null
     type_organisateur: 'personnel' | 'organisation'
     contact_nom: string
@@ -251,6 +271,7 @@ const form = reactive({
   date_heure_fin: '',
   adresse: '',
   lien_en_ligne: '',
+  suivi: '' as SuiviEvenement | '',
   nombre_places: null as number | null,
   type_organisateur: 'personnel' as 'personnel' | 'organisation',
   contact_nom: '',
@@ -266,7 +287,7 @@ watch(() => props.show, (ouvert) => {
 
 // L'adresse précise concerne les événements physiques ; le lien, ceux en ligne.
 const afficheAdresse = computed(() => form.type === 'En présentiel' || form.type === 'Hybride')
-const afficheLien = computed(() => form.type === 'En ligne' || form.type === 'Hybride')
+const afficheLien = computed(() => form.suivi === 'page')
 
 const hasDescription = computed(() => {
   return form.descriptionData && form.descriptionData.blocks && form.descriptionData.blocks.length > 0
@@ -316,6 +337,8 @@ const manqueEtape = (i: number): string | null => {
     if (!form.date_heure_debut) return t('evenements.modal.erreurs.date_debut')
     if (!form.date_heure_fin) return t('evenements.modal.erreurs.date_fin')
     if (!dateFinValide.value) return t('evenements.modal.erreurs.fin_apres_debut')
+    if (!form.suivi) return t('evenements.suivi.erreurs.choisir')
+    if (form.suivi === 'page' && !lienHttpsValide(form.lien_en_ligne)) return t('evenements.suivi.erreurs.lien')
   }
   if (i === 2) {
     if (!contactValide.value) return t('evenements.modal.erreurs.nom_organisation')
@@ -399,7 +422,8 @@ const handleSubmit = async () => {
     date_heure_debut: form.date_heure_debut,
     date_heure_fin: form.date_heure_fin,
     adresse: afficheAdresse.value ? form.adresse : '',
-    lien_en_ligne: afficheLien.value ? form.lien_en_ligne : '',
+    lien_en_ligne: afficheLien.value ? form.lien_en_ligne.trim() : '',
+    suivi: form.suivi,
     nombre_places: form.nombre_places,
     type_organisateur: form.type_organisateur,
     contact_nom: form.type_organisateur === 'organisation' ? form.contact_nom : '',
@@ -420,6 +444,7 @@ const handleSubmit = async () => {
   form.date_heure_fin = ''
   form.adresse = ''
   form.lien_en_ligne = ''
+  form.suivi = ''
   form.nombre_places = null
   form.type_organisateur = 'personnel'
   form.contact_nom = ''

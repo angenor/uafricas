@@ -13,6 +13,7 @@
     "fermer": "kokanga",
     "capitale": "Mboka-mokonzi :",
     "categories": {
+      "fil": "Na makambo ya sika",
       "applications": "Ba applications",
       "evenements": "Makita",
       "marche": "Zando ya Afrika",
@@ -366,5 +367,43 @@
   },
   "editeur": {
     "placeholder": "Bobanda kokoma likambo na bino..."
+  },
+  "cloche": {
+    "titre": "Mayebisi",
+    "aria_nouvelles": "Mayebisi, {n} ya sika | Mayebisi, {n} ya sika",
+    "nouvelles": "{n} ya sika | {n} ya sika",
+    "tout_lu": "Tia elembo nyonso etángami",
+    "regler": "Kobongisa mayebisi",
+    "prevenir": "Yebisá ngai mpo na",
+    "reglage_jeu": "Lisano: bitumba, baligi, mabundisi",
+    "reglage_amis": "Baninga na ngai: masɛngi, biyano, kotánga",
+    "reglage_applications": "Bapulogalame: bilembo, mikanda",
+    "courriel": "Kozwa mpe e-mail",
+    "courriel_aide": "Mpo na lisano: mbano ya liga, mikolo elandani, mabundisi.",
+    "enregistre": "Bobongisi ebombami.",
+    "filtres_aria": "Kopona mayebisi",
+    "filtre": {
+      "tout": "Nyonso",
+      "non_lues": "Etángami te",
+      "jeu": "Lisano",
+      "amis": "Baninga",
+      "applications": "Bapulogalame"
+    },
+    "groupe": {
+      "aujourdhui": "Lelo",
+      "semaine": "Pɔ́sɔ ya lelo",
+      "plus_tot": "Liboso"
+    },
+    "accepter": "Ndima",
+    "plus_tard": "Na nsima",
+    "voir_ligue": "Talá liga",
+    "fait_ami": "Bozali sikawa baninga.",
+    "fait_duel": "Etumba endimami: ezali tango na yo.",
+    "fait_plus_tard": "Bokundoli na ngonga 24.",
+    "echec": "Ekoki te sikawa. Meka lisusu.",
+    "aucune": "Eloko ya sika ezali te.",
+    "aucune_filtre": "Eloko moko te na boponi oyo.",
+    "plus_anciennes": "Ya kala",
+    "voir_toutes": "Talá mayebisi nyonso"
   }
 }

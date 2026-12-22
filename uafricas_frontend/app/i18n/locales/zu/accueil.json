@@ -162,5 +162,544 @@
   "a_propos": {
     "titre": "Mayelana ne-AfricanS",
     "partenaires_vide": "Ingabe inhlangano yakho isekela i-Afrika nabantu bayo abaphesheya? Phakamisa ukubambisana: ithimba lizokuphendula."
+  },
+  "envies": {
+    "aria": "Hlela okuphakelayo ngokwalokho engikuthandayo",
+    "aria_pastilles": "Khetha okuthandayo",
+    "titre": "Engikuthandayo",
+    "consigne": "Khetha lokho ofuna ukukubona kokuphakelayo.",
+    "nb_cartes": "amakhadi angu-{n} | ikhadi elingu-{n} | amakhadi angu-{n}",
+    "tout": {
+      "nom": "Konke",
+      "aide": "konke okuphakelayo",
+      "phrase": "Yonke imibala yezwekazi, ibheke entuthukweni"
+    },
+    "voir": {
+      "nom": "Bheka",
+      "aide": "izithombe, izindawo, izindlela zokupheka, imisebenzi yezandla",
+      "phrase": "Izindawo, ukudla nemisebenzi yezandla yokubuka"
+    },
+    "savoir": {
+      "nom": "Funda",
+      "aide": "isayensi, izaga, okushicilelwe",
+      "phrase": "Izaga, amaqiniso namazwi abadala"
+    },
+    "ecouter": {
+      "nom": "Lalela",
+      "aide": "amagama, izinganekwane, amazwi",
+      "phrase": "Amagama, izinganekwane namazwi abukhoma"
+    },
+    "relier": {
+      "nom": "Hlangana",
+      "aide": "abangane, izimpande",
+      "phrase": "Abantu, imihlangano, izimpande"
+    },
+    "agir": {
+      "nom": "Nikela",
+      "aide": "imibono, ukusiza",
+      "phrase": "Imibono yokusekelwa, izandla ezisizayo"
+    },
+    "jouer": {
+      "nom": "Dlala",
+      "aide": "imidlalo, ukuncintisana, izinselelo",
+      "phrase": "Imidlalo, ukuncintisana nezinselelo phakathi kwabangane"
+    }
+  },
+  "raisons": {
+    "court": {
+      "ici": "Eduze kwakho",
+      "region": "Esifundeni sakho",
+      "pays": "Izwe olilandelayo",
+      "langue": "Ulimi olulandelayo",
+      "ami": "Kwabelwe ngu-{nom}",
+      "ailleurs": "Omunye umkhathizwe"
+    },
+    "phrase": {
+      "recent": "Ngoba kusha.",
+      "ici": "Ngoba kuseduze kwakho: {valeur}.",
+      "region": "Ngoba kusesifundeni sakho: {valeur}.",
+      "pays": "Ngoba ulandela leli zwe: {valeur}.",
+      "langue": "Ngoba ulandela ulimi: {valeur}.",
+      "direct": "Ngoba kubukhoma.",
+      "finit": "Ngoba kuzophela maduze.",
+      "ami": "U-{valeur} wakwabelana nawe.",
+      "ailleurs": "Ikhadi elivela kwenye indawo, ukuze ushintshe umkhathizwe."
+    },
+    "regions": {
+      "nord": "Afrika eseNyakatho",
+      "ouest": "Afrika eseNtshonalanga",
+      "centre": "Afrika eMaphakathi",
+      "est": "Afrika eseMpumalanga",
+      "australe": "Afrika eseNingizimu"
+    }
+  },
+  "filtrer": {
+    "titre": "Hlunga okuphakelayo",
+    "tout": "Konke okuphakelayo",
+    "jeux": "Imidlalo",
+    "voir_autres": "Bona ezinye izinhlelo zokusebenza ezingu-{n} | Bona olunye uhlelo lokusebenza | Bona ezinye izinhlelo zokusebenza ezingu-{n}"
+  },
+  "tri": {
+    "seulement": "{nom} kuphela",
+    "revenir": "Buyela kukho konke",
+    "mots": "Alikho ikhadi ngokuthi “{mots}” | Ikhadi elingu-{n} ngokuthi “{mots}” | Amakhadi angu-{n} ngokuthi “{mots}”",
+    "envie": "Okuphakelayo kwakho kuhlelwe ngokuthi {envie} · ikhadi elingu-{n} | Okuphakelayo kwakho kuhlelwe ngokuthi {envie} · ikhadi elingu-{n} | Okuphakelayo kwakho kuhlelwe ngokuthi {envie} · amakhadi angu-{n}"
+  },
+  "fin": {
+    "vide_titre": "Akukho lutho kokuphakelayo okwamanje",
+    "vide_texte": "Ikhadi lokuqala lingaba ngelakho.",
+    "vide_choix": "Akukho lutho kulokhu kukhetha okwamanje",
+    "vide_choix_texte": "Buyela kukho konke okuphakelayo, noma ushicilele ikhadi lokuqala.",
+    "publier": "Shicilela",
+    "tout_revoir": "Buka konke futhi",
+    "tout_vu": "Usubone konke",
+    "tout_vu_choix": "Yilokho kuphela kulokhu kukhetha",
+    "revenez": "Buya kusasa, noma nawe unikele.",
+    "partager": "Yabelana",
+    "lien_copie": "Isixhumanisi sikopishiwe.",
+    "partenaire": "Inhlangano, inhloso, ikhono?",
+    "partenaire_lien": "Thola indawo yakho lapha",
+    "voir_suite": "Bona okwengeziwe"
+  },
+  "cartes": {
+    "application": {
+      "aria": "Uhlelo lokusebenza {nom}",
+      "sur": "Uhlelo lokusebenza lwe-AfricanS · {famille}",
+      "ouvrir": "Vula {nom}"
+    },
+    "bienvenue": {
+      "sur": "Abantu base-Afrika nabokudabuka e-Afrika World",
+      "titre": "Wamukelekile ekhaya",
+      "texte": "Imindeni eyisithupha yezixazululo, yentuthuko esimeme.",
+      "action": "Thola izixazululo"
+    },
+    "evenement": {
+      "titre": "Umcimbi",
+      "voir": "Buka umcimbi"
+    },
+    "mot": {
+      "aria": "Igama: {sens}",
+      "titre": "Igama elilodwa, izilimi eziningi",
+      "sur": "Isichazamazwi se-AfroLang",
+      "voir": "Buka esichazamazwini"
+    }
+  },
+  "animaux": {
+    "noms": {
+      "jaime": "Ngiyathanda",
+      "jadore": "Ngithanda kakhulu",
+      "fierte": "Ukuziqhenya",
+      "rire": "Ngiyahleka",
+      "emerveille": "Ngimangele",
+      "tendresse": "Ububele",
+      "bravo": "Halala!",
+      "bizarre": "Kuyinqaba!",
+      "triste": "Ngidabukile",
+      "pasaime": "Angithandi",
+      "force": "Qinani",
+      "recueil": "Lala ngoxolo"
+    },
+    "nombre": "{nb} impendulo | {nb} izimpendulo",
+    "reagir": "Phendula",
+    "tous": "Yonke imizwa",
+    "ronde": "Umuzwa wakho",
+    "nouveau": "okusha",
+    "nouveaux": "Okusha",
+    "choisie": "Impendulo yakho: {animal}",
+    "retiree": "Impendulo isusiwe",
+    "erreur": "Akusebenzanga. Zama futhi emzuzwini omncane.",
+    "proposer": {
+      "ouvrir": "Phakamisa isilwane",
+      "titre": "Phakamisa isilwane",
+      "intro": "Namuhla kunezilwane ezingu-{nb}. Yimuphi umuzwa ongekho?",
+      "sentiment": "Umuzwa",
+      "sentiment_exemple": "Isib.: Ngiyaziqhenya ngawe, Qina…",
+      "animal": "Isilwane esingawuveza kangcono",
+      "animal_exemple": "Isib.: i-pangolin, insingizi…",
+      "envoyer": "Phakamisa",
+      "merci": "Siyabonga. Ithimba lizobheka umbono wakho.",
+      "limite": "Iziphakamiso ezinhlanu ngosuku kuphela. Buya kusasa."
+    }
+  },
+  "publier": {
+    "case": "Ufuna ukwabelana ngani?",
+    "titre": "Ufuna ukwabelana ngani?",
+    "actions_label": "Shicilela kokuphakelayo noma unikeze uhlelo lokusebenza",
+    "photo": "Isithombe",
+    "photo_detail": "noma ividiyo",
+    "plus": "Okwengeziwe",
+    "moins": "Okuncane",
+    "envois": {
+      "lieu": "Indawo",
+      "annonce": "Thengisa noma thenga",
+      "proverbe": "Yisho isaga",
+      "evenement": "Memezela umcimbi",
+      "recette": "Yabelana ngeresiphi",
+      "mot": "Fundisa igama",
+      "idee": "Phakamisa umqondo",
+      "verite": "Lungisa umqondo ongelona iqiniso",
+      "pratique": "Ncoma isenzo esihle",
+      "initiative": "Bonisa isinyathelo",
+      "video": "Shicilela ividiyo emfushane"
+    },
+    "vous": "Wena",
+    "vous_humeur": "Wena, {humeur}",
+    "sur_le_fil": "Ushicilela kokuphakelayo",
+    "message": "Umlayezo wakho",
+    "placeholder": "Isithombe, ividiyo, isixhumanisi se-YouTube noma se-TikTok, inkumbulo… {'@'} ukuze uthegi umuntu, # okwegama elingukhiye",
+    "reste": "Kusele uhlamvu olu-{n} | Kusele izinhlamvu ezi-{n}",
+    "photo_video": "Isithombe, ividiyo",
+    "humeur": "Isimo somoya",
+    "lieu": "Indawo",
+    "lien": "Isixhumanisi",
+    "publier": "Shicilela",
+    "garder": "Ngigcinele mina",
+    "retirer_photo": "Susa isithombe {n}",
+    "retirer_video": "Susa ividiyo",
+    "retirer_apercu": "Susa ukubuka kuqala kwevidiyo",
+    "decrire_photo": "Chaza isithombe ngenxa yalabo abangakwazi ukusibona",
+    "decrire_photo_label": "Chaza isithombe {n}",
+    "votre_video": "Ividiyo yakho",
+    "humeur_groupe": "Isimo sakho somoya",
+    "tous_animaux": "Zonke izilwane",
+    "pays": "Izwe",
+    "choisir_pays": "Khetha izwe",
+    "lien_label": "Isixhumanisi sevidiyo",
+    "lien_coller": "Namathisela isixhumanisi sevidiyo",
+    "lien_ajouter": "Engeza",
+    "parue": "Kushicilelwe.",
+    "relecture": "Siyabonga. Okuthunyelwe kwakho kokuqala kubuyekezwa yithimba: lokhu kuzovela ngemuva kwalokho.",
+    "conversion": "Ividiyo yakho iyalungiswa: izovela emizuzwini embalwa.",
+    "erreurs": {
+      "envoi": "Ukuthumela akuphumelelanga. Zama futhi.",
+      "trop_lourd": "Leli fayela likhulu kakhulu.",
+      "une_video": "Ividiyo eyodwa kuphela, noma izithombe ezifika kwezine.",
+      "quatre": "Izithombe ezine okuphezulu.",
+      "format_photo": "Isithombe se-JPEG, PNG noma WebP, sicela.",
+      "photo_lourde": "Isithombe sikhulu kakhulu: u-15 MB okuphezulu.",
+      "video_lourde": "Le vidiyo idlula u-200 MB.",
+      "video_longue": "Ividiyo yinde kakhulu: imizuzu emi-3 okuphezulu. Yifinyeze ngaphambi kokuyithumela.",
+      "lien_inconnu": "Lesi sixhumanisi akuyona ividiyo esikwazi ukuyidlala.",
+      "lien_https": "Namathisela isixhumanisi esiqala ngo-https://",
+      "choisir": "Khetha okungenani umuntu oyedwa."
+    }
+  },
+  "audience": {
+    "visible_par": "Kubonwa ngu",
+    "qui": "Abazobona: {qui}",
+    "public": "Umphakathi",
+    "amis": "Abangane bami",
+    "moi": "Mina ngedwa",
+    "choisir": "Khetha",
+    "cercles": "Izindilinga zami",
+    "nouveau": "Okusha",
+    "personnes": "Umuntu oyedwa noma abaningi",
+    "c_est_bon": "Kulungile",
+    "aucun_ami": "Awukabi nabangane ku-AfricanS: Umphakathi, Abangane bami kanye noMina ngedwa kusatholakala.",
+    "cercle": {
+      "nom": "Igama lendilinga",
+      "exemple": "Umndeni, ikwaya, umakhelwane…",
+      "qui": "Ubani okule ndilinga?",
+      "creer": "Dala indilinga",
+      "enregistrer": "Londoloza",
+      "annuler": "Khansela",
+      "supprimer": "Susa",
+      "modifier": "Hlela indilinga ethi {nom}",
+      "nom_requis": "Nikeza le ndilinga igama.",
+      "personne_requise": "Khetha okungenani umuntu oyedwa.",
+      "prive": "Igama lendilinga libonwa nguwe kuphela."
+    }
+  },
+  "mentions": {
+    "aide_at": "Thegi umngane noma uhlelo lokusebenza",
+    "aide_diese": "Engeza igama elingukhiye",
+    "amis": "Abangane",
+    "applications": "Izinhlelo zokusebenza",
+    "mots": {
+      "africans": "Inkundla",
+      "teranga": "Ukungenisa izihambi",
+      "ubuntu": "Umuntu ngumuntu ngabantu",
+      "panafricanisme": "Ubunye bama-Afrika",
+      "union_africaine": "Inyunyana yase-Afrika",
+      "agenda_2063": "I-Afrika esiyifunayo",
+      "zlecaf": "Imakethe ehlanganyelwe yase-Afrika",
+      "diaspora": "Ama-Afrika angaphandle",
+      "racines": "Imvelaphi nemindeni",
+      "langues_africaines": "Ukukhuluma, ukudlulisela",
+      "patrimoine": "Izindawo nolwazi",
+      "made_in_africa": "Kwenziwe e-Afrika",
+      "developpement": "Ukuqhubekisela izwekazi phambili",
+      "education": "Ukufunda nokufundisa",
+      "sante": "Ukwelapha, ukuvikela",
+      "agriculture": "Umhlaba nalabo abawulimayo",
+      "entrepreneuriat": "Ukudala, ukuthengisa, ukuqasha",
+      "jeunesse": "Isizukulwane esizayo",
+      "femmes": "Abesifazane ababambe konke",
+      "climat": "Imihlaba, amanzi, izinkathi",
+      "innovation": "Ukusungula ekhaya",
+      "solidarite": "Ukubambisana",
+      "paix": "Ukuhlala ndawonye",
+      "numerique": "I-Afrika ku-inthanethi"
+    },
+    "creer": "Dala #{mot}",
+    "nouveau": "Igama elingukhiye elisha"
+  },
+  "lecteur": {
+    "titre": "Ividiyo ye-{reseau}",
+    "lire": "Dlala ividiyo ye-{reseau}",
+    "voir_sur": "Buka ividiyo ku-{reseau}",
+    "se_regarde": "Ibukwa ku-{reseau}",
+    "ouvrir": "Vula ku-{reseau}",
+    "aucune_donnee": "Akukho okulayishwayo kusuka ku-{reseau} uze ucindezele u-Dlala."
+  },
+  "carte_publication": {
+    "humeur": "· {humeur}",
+    "video": "Ividiyo yokuthunyelwe",
+    "video_preparation": "Ividiyo iyalungiswa: izovela emizuzwini embalwa.",
+    "etats": {
+      "relecture": "Iyabuyekezwa",
+      "refusee": "Ayamukelwanga",
+      "suspendue": "Imisiwe"
+    },
+    "pour": {
+      "amis": "Abangane bami",
+      "moi": "Mina ngedwa",
+      "choix": "Abantu abakhethiwe"
+    },
+    "options": "Izinketho zokuthunyelwe",
+    "retirer": "Susa",
+    "retirer_confirmer": "Susa lokhu okuthunyelwe? Kuzonyamalala kokuphakelayo.",
+    "retiree": "Okuthunyelwe kususiwe.",
+    "signaler": "Bika",
+    "signalee": "Siyabonga. Ithimba lizobheka lokhu okuthunyelwe kungakapheli amahora angu-48.",
+    "signalement_titre": "Bika lokhu okuthunyelwe",
+    "motifs": {
+      "haine": "Inkulumo yenzondo noma ehlazisayo",
+      "faux": "Ulwazi olungamanga",
+      "spam": "Isikhangiso esingafunwa noma inkohliso",
+      "choquant": "Okuqukethwe okushaqisayo noma okunodlame",
+      "prive": "Ukwephulwa kobumfihlo",
+      "autre": "Okunye"
+    }
+  },
+  "africanite": {
+    "titre": "I-Africanité yami",
+    "sous_titre": "Abangane bakho bayibona amahora angama-24",
+    "question": "Ufuna ukwabelana ngani?",
+    "rangee": "Africanité: izimo zabangane bakho",
+    "voir_les_miens": "Bona izimo zami",
+    "ajouter": "Engeza i-Africanité",
+    "nouveau": "okusha",
+    "defi_releve": "wamukele inselelo yanamuhla",
+    "moment": {
+      "surtitre": "Isithombe sami, ividiyo yami",
+      "titre": "Yabelana ngomzuzu",
+      "texte": "Indawo, ubuso, umzuzu walapha noma wakwenye indawo.",
+      "photo": "Isithombe",
+      "video": "Ividiyo · 30 s",
+      "bouton": "Isithombe noma ividiyo"
+    },
+    "defi": {
+      "du_jour": "Inselelo yanamuhla",
+      "encore": "kusele ihora elingu-{n} | kusele amahora angu-{n}",
+      "amis": "umngane ongu-{n} uyamukele | abangane abangu-{n} bayamukele",
+      "relever": "Yamukela inselelo",
+      "relever_encore": "Yamukela futhi"
+    },
+    "defis_quoi": "Ziyini izinselelo ezi-4?",
+    "autre_defi": "Noma enye inselelo",
+    "plutot_duel": "Kunalokho qala umbango we-«{defi}» nomngane",
+    "defis": {
+      "mode": {
+        "titre": "Imfashini ye-Afro",
+        "sens": "Sigqoka izingubo ezinhle zase-Afrika noma zabantu bohlanga lwase-Afrika.",
+        "aide": "Indwangu, i-boubou, ubucwebe, isigqoko: khombisa okugqokile."
+      },
+      "nappy": {
+        "titre": "Nappy style",
+        "sens": "Izitayela zezinwele zemvelo zase-Afrika, ezigqokwa ngokuziqhenya.",
+        "aide": "I-afro, ukuluka, izinwele ezilukiwe, ama-dreadlocks, iduku: khombisa izinwele zakho zemvelo."
+      },
+      "village": {
+        "titre": "Emakhaya",
+        "sens": "Sivakashela imizi yethu, lapho abantu bakithi bevela khona.",
+        "aide": "Igceke, insimu, inkundla, umthombo: zikhombise ukhona lapho."
+      },
+      "ancetre": {
+        "titre": "Izimpande",
+        "sens": "Sifunda kubadala bethu: siyahlangana nabo, basitshele indaba yabo.",
+        "aide": "Wena nogogo, nomkhulu, nomuntu omdala. Sitshele ukuthi wakufundisani."
+      }
+    },
+    "defi_choisi": "Inselelo ye-«{defi}»",
+    "duel_photo": "Isithombe sakho sombango we-«{defi}»",
+    "secondes": "{n} s",
+    "changer": "Shintsha",
+    "video_longue": "Ividiyo yakho ithatha u-{duree}: abangane bakho bazobona imizuzwana yokuqala engama-30.",
+    "legende": "Incazelo",
+    "legende_placeholder": "Imakethe yaseKumasi namhlanje ekuseni",
+    "vus_24h": "Abangane bakho bakubona amahora angama-24.",
+    "erreurs": {
+      "trop_lourde": "Le vidiyo inkulu kakhulu: ubukhulu obuphezulu yi-100 MB.",
+      "illisible": "Le vidiyo ayidlali kulesi siphequluli. Zama ifayela le-MP4.",
+      "envoi": "Ukuthumela akuphumelelanga. Zama futhi."
+    },
+    "toasts": {
+      "defi": "Inselelo ye-«{defi}» yamukelwe. Abangane bakho bazoyibona amahora angama-24.",
+      "en_ligne": "I-Africanité yakho ise-inthanethi amahora angama-24.",
+      "preparation": "Ividiyo yakho iyalungiswa: abangane bakho bazoyibona maduzane.",
+      "retire": "Isimo sisusiwe."
+    },
+    "preparation": "Ividiyo yakho iyalungiswa. Abangane bakho bazoyibona uma isilungile.",
+    "en_pause": "Imisiwe",
+    "son_activer": "Vula umsindo",
+    "son_couper": "Thulisa umsindo",
+    "vu_par": "Ibonwe ngumngane ongu-{n} | Ibonwe ngabangane abangu-{n}",
+    "retirer": "Susa lesi simo",
+    "retirer_oui": "Yebo, susa",
+    "repondre_a": "Phendula u-{nom}…",
+    "envoyer": "Thumela",
+    "reponse_envoyee": "Impendulo ithunyelwe ku-{nom} njengomlayezo oyimfihlo.",
+    "reponse_de": "Impendulo ka-{nom}"
+  },
+  "duel": {
+    "titre": "Qala umbango",
+    "sous_titre": "Oyedwa nomunye, abangane bakho bayavota",
+    "quel_defi": "Kuyiphi inselelo?",
+    "avec_qui": "Nobani?",
+    "tous": "Bonke",
+    "aucun_ami": "Qala ngokwengeza abangane ukuze uqale umbango.",
+    "quel_jour": "Uphakamisa luphi usuku?",
+    "des_accepte": "Lapho nje esamukela",
+    "des_accepte_aide": "Amahora angama-24 okuthumela izithombe zenu",
+    "jour_precis": "Usuku oluthile",
+    "jour_precis_aide": "Kuze kube yizinsuku ezingama-30 ngaphambili",
+    "date": "Usuku",
+    "heure": "Isikhathi",
+    "note_tous": "Umngane wokuqala owamukela lolu suku udlala nawe.",
+    "note_ami": "Umngane wakho wamukela lolu suku noma aphakamise olunye: umbango uqala uma nivumelana.",
+    "mot": "Igama (akuphoqelekile)",
+    "mot_placeholder": "Ngikhombise ukuthi unani!",
+    "choisir_ami": "Khetha umngane.",
+    "resume_ami": "Umbango no-{nom} nge-«{defi}», {quand}.",
+    "resume_tous": "Umbango we-«{defi}» uvulelwe abangane bakho, {quand}.",
+    "regle": "Ngamunye uthumela isithombe sakhe, abangane bakho bavota amahora angama-24.",
+    "lancer": "Qala umbango",
+    "lancer_avec_ami": "Qala umbango nomngane",
+    "envoye_ami": "Umbango uthunyelwe ku-{nom}.",
+    "envoye_tous": "Umbango uthunyelwe kubangane bakho.",
+    "erreur": "Umbango awukwazanga ukulondolozwa.",
+    "vos_duels": "Imibango yakho",
+    "tout_voir": "Bona konke ({n})",
+    "moins": "Okuncane",
+    "avec": "Umbango no-{nom}",
+    "ouvert_amis": "Umbango uvulelwe abangane bakho",
+    "accepte": "Ngiyavuma",
+    "d_accord": "Kulungile",
+    "autre_jour": "Olunye usuku",
+    "decliner": "Yenqaba",
+    "proposer": "Phakamisa",
+    "annuler": "Khansela umbango",
+    "poster": "Thumela isithombe sami",
+    "photo_attendue": "Isithombe silindelwe",
+    "a_voter": "Umbango wabangane bakho: {a} ebhekene no-{b}, «{defi}»",
+    "votez": "Votela impendulo enhle kakhulu.",
+    "voix_comptee": "Ivoti lakho libaliwe.",
+    "etats": {
+      "attente": "Kulindelwe impendulo yakhe",
+      "recu": "Ukuphonsela inselelo yombango",
+      "contre_ami": "Uphakamisa olunye usuku",
+      "contre_moi": "Uphakamise olunye usuku",
+      "fixe": "Umbango uhleliwe",
+      "en_cours": "Uyaqhubeka: abangane bakho bayavota",
+      "a_toi": "Sekuqalile: thumela isithombe sakho",
+      "gagne": "U-{nom} uyawina, amavoti angu-{a} kwangu-{b}",
+      "egalite": "Kulingene, amavoti angu-{n} ngamunye"
+    },
+    "toasts": {
+      "accepter": "Umbango wamukelwe.",
+      "refuser": "Umbango wenqatshiwe.",
+      "annuler": "Umbango ukhanseliwe.",
+      "autre_jour": "Usuku olusha luphakanyisiwe."
+    }
+  },
+  "partie": {
+    "jeux": {
+      "langue": "Ulimi lwase-Afrika",
+      "cuisine": "Ekhishini",
+      "mystere": "Izwe eliyimfihlo"
+    },
+    "surtitre": "Umdlalo?",
+    "autre_question": "Omunye umbuzo",
+    "vide": "Akukho mbuzo okwamanje. Zama umdlalo olandelayo.",
+    "credit_carte": "Imephu: svg-maps, CC BY 4.0",
+    "bravo": "Kulungile!",
+    "il_fallait": "Bekufanele: {liste}.",
+    "aussi": "Kwamukelwe futhi: {liste}.",
+    "cuisine_question": "{plat}: thinta izithako zayo ezintathu ezibalulekile",
+    "plat_pret": "{plat} sesilungile",
+    "il_manque": "Kukhona okushodayo",
+    "choisis_sur": "{n} kwezi-3",
+    "credit_photos": "Izithombe: {noms}",
+    "intrus_origine": "{nom} akukho kuso: {origine}.",
+    "intrus": "{nom} akukho kuso.",
+    "mystere_intro": "Kukhona izwe elifihliwe. Khetha elilodwa emephini, sizokutshela ibanga nendawo.",
+    "se_connecter": "Ngena ukuze udlale",
+    "mystere_essai": "{nom}: likude ngo-{km} km, {direction}. Kusele imizamo engu-{n}.",
+    "mystere_trouve": "Litholakele: {nom}.",
+    "mystere_c_etait": "Bekuyi-{nom}.",
+    "erreur": "Umdlalo awukwazanga ukuphendula. Zama futhi.",
+    "valider": "Qinisekisa",
+    "jeu_suivant": "Umdlalo olandelayo",
+    "moins": "Okuncane kwalo mdlalo",
+    "tous_les_jeux": "Yonke imidlalo"
+  },
+  "aujourdhui": {
+    "titre": "Namuhla ngawe",
+    "regler": "Hlela",
+    "pays": "Izwe ohlala kulo",
+    "choisir_pays": "Khetha izwe",
+    "fermer": "Vala",
+    "en_direct": "Bukhoma",
+    "rejoindre": "Joyina",
+    "mot_du_jour": "Igama losuku",
+    "lexique": "Isichazamazwi",
+    "proverbe_africain": "Isaga sase-Afrika",
+    "garder": "Gcina",
+    "garde": "Kugciniwe",
+    "partager_le_votre": "Yabelana ngesakho",
+    "vrai": "Kuyiqiniso",
+    "faux": "Akulona iqiniso",
+    "pourquoi": "Kungani?",
+    "soutenir": "Sekela",
+    "demandes": "Unesicelo sobungane | Unezicelo zobungane ezingu-{n}",
+    "retrouver_texte": "Thola labo olahlekelwe yibo.",
+    "repondre": "Phendula",
+    "retrouver": "Thola abangane",
+    "options": "Okukhethwa kukho kwe-«{encart}»",
+    "epingler": "Phina: libuya nsuku zonke",
+    "desepingler": "Susa ukuphina",
+    "masquer": "Fihla namuhla",
+    "demain": "Libuya kusasa namanye amakhadi.",
+    "erreur": "Ikholomu ayikwazanga ukuphendula. Zama futhi.",
+    "epingle_ok": "Liphiniwe: libuya nsuku zonke.",
+    "desepingle_ok": "Alisaphiniwe.",
+    "masque_ok": "Lifihliwe namuhla.",
+    "pays_ok": "Izwe ligciniwe.",
+    "encarts": {
+      "defi": "Inselelo yosuku",
+      "direct": "Bukhoma",
+      "mot": "Igama losuku",
+      "proverbe": "Isaga sosuku",
+      "vrai_ou_faux": "Iqiniso noma amanga",
+      "idee": "Umbono",
+      "recette": "Iresiphi",
+      "amis": "Abangane"
+    },
+    "modes": {
+      "chaque_jour": "Nsuku zonke",
+      "selon_jour": "Ngokosuku",
+      "retire": "Kususiwe"
+    }
   }
 }

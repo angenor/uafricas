@@ -405,6 +405,8 @@ SELECT cle, nombre, plus_ancien FROM (
     FROM governance.factcheck WHERE etat = 'suspendu' AND nombre_signalements > 0
   UNION ALL SELECT 'signalements_retrouve_amis', COUNT(*), MIN(created_at)
     FROM retrouve_amis.signalement WHERE etat::text = 'en_attente'
+  UNION ALL SELECT 'publications_fil', COUNT(*), MIN(created_at)
+    FROM social.publication WHERE etat IN ('relecture', 'suspendue') AND deleted_at IS NULL
 ) f";
 
 /// Permissions dont l'une suffit à ouvrir l'écran d'une file. Une clé inconnue
@@ -428,6 +430,7 @@ fn permissions_de_la_file(cle: &str) -> &'static [(&'static str, &'static str)] 
         "candidatures" => &[("programme", "voir")],
         "factcheck_signales" => &[("gouvernance", "voir")],
         "signalements_retrouve_amis" => &[("retrouve_amis", "voir")],
+        "publications_fil" => &[("publication", "moderer")],
         _ => &[],
     }
 }

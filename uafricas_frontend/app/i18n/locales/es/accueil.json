@@ -162,5 +162,544 @@
   "a_propos": {
     "titre": "Acerca de AfricanS",
     "partenaires_vide": "¿Tu organización apoya a África y su diáspora? Propón una colaboración: el equipo te responderá."
+  },
+  "envies": {
+    "aria": "Ordenar el muro según lo que me apetece",
+    "aria_pastilles": "Elegir lo que me apetece",
+    "titre": "Lo que me apetece",
+    "consigne": "Elige lo que quieres ver en el muro.",
+    "nb_cartes": "{n} tarjetas | {n} tarjeta | {n} tarjetas",
+    "tout": {
+      "nom": "Todo",
+      "aide": "todo el muro",
+      "phrase": "Todos los colores del continente, orientados al desarrollo"
+    },
+    "voir": {
+      "nom": "Mirar",
+      "aide": "fotos, lugares, recetas, oficios",
+      "phrase": "Lugares, platos y oficios para mirar"
+    },
+    "savoir": {
+      "nom": "Saber",
+      "aide": "ciencias, proverbios, publicaciones",
+      "phrase": "Proverbios, verdades y palabras de los mayores"
+    },
+    "ecouter": {
+      "nom": "Escuchar",
+      "aide": "palabras, cuentos, voces",
+      "phrase": "Palabras, cuentos y voces en directo"
+    },
+    "relier": {
+      "nom": "Reencontrarse",
+      "aide": "amigos, raíces",
+      "phrase": "Personas, encuentros, raíces"
+    },
+    "agir": {
+      "nom": "Contribuir",
+      "aide": "ideas, ayudas",
+      "phrase": "Ideas que apoyar, manos que ayudan"
+    },
+    "jouer": {
+      "nom": "Jugar",
+      "aide": "juegos, duelos, retos",
+      "phrase": "Juegos, duelos y retos entre amigos"
+    }
+  },
+  "raisons": {
+    "court": {
+      "ici": "Cerca de ti",
+      "region": "En tu región",
+      "pays": "País que sigues",
+      "langue": "Idioma que sigues",
+      "ami": "Compartido por {nom}",
+      "ailleurs": "Otro horizonte"
+    },
+    "phrase": {
+      "recent": "Porque es reciente.",
+      "ici": "Porque está cerca de ti: {valeur}.",
+      "region": "Porque está en tu región: {valeur}.",
+      "pays": "Porque sigues este país: {valeur}.",
+      "langue": "Porque sigues el {valeur}.",
+      "direct": "Porque es en directo.",
+      "finit": "Porque termina pronto.",
+      "ami": "{valeur} lo compartió contigo.",
+      "ailleurs": "Una tarjeta venida de otro lugar, para cambiar de horizonte."
+    },
+    "regions": {
+      "nord": "África del Norte",
+      "ouest": "África Occidental",
+      "centre": "África Central",
+      "est": "África Oriental",
+      "australe": "África Austral"
+    }
+  },
+  "filtrer": {
+    "titre": "Filtrar el muro",
+    "tout": "Todo el muro",
+    "jeux": "Juegos",
+    "voir_autres": "Ver las otras {n} aplicaciones | Ver la otra aplicación | Ver las otras {n} aplicaciones"
+  },
+  "tri": {
+    "seulement": "Solo {nom}",
+    "revenir": "Volver a todo",
+    "mots": "Ninguna tarjeta para «{mots}» | {n} tarjeta para «{mots}» | {n} tarjetas para «{mots}»",
+    "envie": "Tu muro está ordenado por {envie} · {n} tarjetas | Tu muro está ordenado por {envie} · {n} tarjeta | Tu muro está ordenado por {envie} · {n} tarjetas"
+  },
+  "fin": {
+    "vide_titre": "Nada en el muro por ahora",
+    "vide_texte": "La primera tarjeta puede ser la tuya.",
+    "vide_choix": "Nada para esta elección por ahora",
+    "vide_choix_texte": "Vuelve a todo el muro o publica la primera tarjeta.",
+    "publier": "Publicar",
+    "tout_revoir": "Verlo todo de nuevo",
+    "tout_vu": "Lo has visto todo",
+    "tout_vu_choix": "Eso es todo para esta elección",
+    "revenez": "Vuelve mañana, o aporta tú también.",
+    "partager": "Compartir",
+    "lien_copie": "Enlace copiado.",
+    "partenaire": "¿Una organización, una causa, un saber hacer?",
+    "partenaire_lien": "Ten tu lugar aquí",
+    "voir_suite": "Ver más"
+  },
+  "cartes": {
+    "application": {
+      "aria": "Aplicación {nom}",
+      "sur": "Una aplicación AfricanS · {famille}",
+      "ouvrir": "Abrir {nom}"
+    },
+    "bienvenue": {
+      "sur": "Africanos y Afrodescendientes World",
+      "titre": "Estás en tu casa",
+      "texte": "Seis familias de soluciones, para un desarrollo que perdure.",
+      "action": "Descubrir las soluciones"
+    },
+    "evenement": {
+      "titre": "Evento",
+      "voir": "Ver el evento"
+    },
+    "mot": {
+      "aria": "Una palabra: {sens}",
+      "titre": "Una palabra, varios idiomas",
+      "sur": "Léxico de AfroLang",
+      "voir": "Ver en el léxico"
+    }
+  },
+  "animaux": {
+    "noms": {
+      "jaime": "Me gusta",
+      "jadore": "Me encanta",
+      "fierte": "Orgullo",
+      "rire": "Me río",
+      "emerveille": "Asombrado",
+      "tendresse": "Ternura",
+      "bravo": "¡Bravo!",
+      "bizarre": "¡Qué raro!",
+      "triste": "Triste",
+      "pasaime": "No me gusta",
+      "force": "Ánimo",
+      "recueil": "En memoria"
+    },
+    "nombre": "{nb} reacción | {nb} reacciones",
+    "reagir": "Reaccionar",
+    "tous": "Todos los sentimientos",
+    "ronde": "Tu sentimiento",
+    "nouveau": "nuevo",
+    "nouveaux": "Nuevos",
+    "choisie": "Tu reacción: {animal}",
+    "retiree": "Reacción retirada",
+    "erreur": "No ha funcionado. Inténtalo de nuevo en un momento.",
+    "proposer": {
+      "ouvrir": "Proponer un animal",
+      "titre": "Proponer un animal",
+      "intro": "Hoy hay {nb} animales. ¿Qué sentimiento falta?",
+      "sentiment": "El sentimiento",
+      "sentiment_exemple": "Ej.: Estoy orgulloso de ti, Ánimo…",
+      "animal": "El animal que mejor lo diría",
+      "animal_exemple": "Ej.: el pangolín, el cálao…",
+      "envoyer": "Proponer",
+      "merci": "Gracias. El equipo estudiará tu idea.",
+      "limite": "Cinco propuestas al día como máximo. Vuelve mañana."
+    }
+  },
+  "publier": {
+    "case": "¿Qué quieres compartir?",
+    "titre": "¿Qué quieres compartir?",
+    "actions_label": "Publicar en el muro o enviar a una aplicación",
+    "photo": "Foto",
+    "photo_detail": "o vídeo",
+    "plus": "Más",
+    "moins": "Menos",
+    "envois": {
+      "lieu": "Lugar",
+      "annonce": "Vender o comprar",
+      "proverbe": "Decir un proverbio",
+      "evenement": "Anunciar un evento",
+      "recette": "Compartir una receta",
+      "mot": "Enseñar una palabra",
+      "idee": "Proponer una idea",
+      "verite": "Corregir una idea falsa",
+      "pratique": "Saludar un buen gesto",
+      "initiative": "Mostrar una iniciativa",
+      "video": "Publicar un vídeo corto"
+    },
+    "vous": "Tú",
+    "vous_humeur": "Tú, {humeur}",
+    "sur_le_fil": "Publicas en el muro",
+    "message": "Tu mensaje",
+    "placeholder": "Una foto, un vídeo, un enlace de YouTube o TikTok, un recuerdo… {'@'} para etiquetar, # para una palabra clave",
+    "reste": "Queda {n} carácter | Quedan {n} caracteres",
+    "photo_video": "Foto, vídeo",
+    "humeur": "Ánimo",
+    "lieu": "Lugar",
+    "lien": "Enlace",
+    "publier": "Publicar",
+    "garder": "Guardar para mí",
+    "retirer_photo": "Quitar la foto {n}",
+    "retirer_video": "Quitar el vídeo",
+    "retirer_apercu": "Quitar la vista previa del vídeo",
+    "decrire_photo": "Describe la foto para quienes no pueden verla",
+    "decrire_photo_label": "Describir la foto {n}",
+    "votre_video": "Tu vídeo",
+    "humeur_groupe": "Tu ánimo",
+    "tous_animaux": "Todos los animales",
+    "pays": "País",
+    "choisir_pays": "Elegir un país",
+    "lien_label": "Enlace de un vídeo",
+    "lien_coller": "Pega el enlace de un vídeo",
+    "lien_ajouter": "Añadir",
+    "parue": "Publicado.",
+    "relecture": "Gracias. El equipo revisa tus primeras publicaciones: esta aparecerá después.",
+    "conversion": "Tu vídeo se está preparando: aparecerá en unos minutos.",
+    "erreurs": {
+      "envoi": "No se pudo enviar. Inténtalo de nuevo.",
+      "trop_lourd": "Este archivo es demasiado pesado.",
+      "une_video": "Un solo vídeo, o hasta cuatro fotos.",
+      "quatre": "Cuatro fotos como máximo.",
+      "format_photo": "Una foto JPEG, PNG o WebP, por favor.",
+      "photo_lourde": "Foto demasiado pesada: 15 MB como máximo.",
+      "video_lourde": "Este vídeo supera los 200 MB.",
+      "video_longue": "Vídeo demasiado largo: 3 minutos como máximo. Acórtalo antes de enviarlo.",
+      "lien_inconnu": "Este enlace no es un vídeo que sepamos reproducir.",
+      "lien_https": "Pega un enlace que empiece por https://",
+      "choisir": "Elige al menos una persona."
+    }
+  },
+  "audience": {
+    "visible_par": "Visible para",
+    "qui": "Quién lo verá: {qui}",
+    "public": "Público",
+    "amis": "Mis amigos",
+    "moi": "Solo yo",
+    "choisir": "Elegir",
+    "cercles": "Mis círculos",
+    "nouveau": "Nuevo",
+    "personnes": "Una o varias personas",
+    "c_est_bon": "Listo",
+    "aucun_ami": "Aún no tienes amigos en AfricanS: Público, Mis amigos y Solo yo siguen disponibles.",
+    "cercle": {
+      "nom": "Nombre del círculo",
+      "exemple": "Familia, coro, barrio…",
+      "qui": "¿Quién está en este círculo?",
+      "creer": "Crear el círculo",
+      "enregistrer": "Guardar",
+      "annuler": "Cancelar",
+      "supprimer": "Eliminar",
+      "modifier": "Editar el círculo {nom}",
+      "nom_requis": "Ponle un nombre a este círculo.",
+      "personne_requise": "Elige al menos una persona.",
+      "prive": "Solo tú ves el nombre de un círculo."
+    }
+  },
+  "mentions": {
+    "aide_at": "Etiquetar a un amigo o una aplicación",
+    "aide_diese": "Añadir una palabra clave",
+    "amis": "Amigos",
+    "applications": "Aplicaciones",
+    "mots": {
+      "africans": "La plataforma",
+      "teranga": "La hospitalidad",
+      "ubuntu": "Soy porque somos",
+      "panafricanisme": "La unión de los africanos",
+      "union_africaine": "La Unión Africana",
+      "agenda_2063": "El África que queremos",
+      "zlecaf": "El mercado común africano",
+      "diaspora": "Los africanos de fuera",
+      "racines": "Orígenes y familias",
+      "langues_africaines": "Hablar, transmitir",
+      "patrimoine": "Lugares y saberes",
+      "made_in_africa": "Hecho en África",
+      "developpement": "Hacer avanzar el continente",
+      "education": "Aprender y enseñar",
+      "sante": "Curar, prevenir",
+      "agriculture": "La tierra y quienes la trabajan",
+      "entrepreneuriat": "Crear, vender, emplear",
+      "jeunesse": "La generación que viene",
+      "femmes": "Las que lo sostienen todo",
+      "climat": "Tierras, aguas, estaciones",
+      "innovation": "Inventar en casa",
+      "solidarite": "Echar una mano",
+      "paix": "Vivir juntos",
+      "numerique": "África en línea"
+    },
+    "creer": "Crear #{mot}",
+    "nouveau": "Nueva palabra clave"
+  },
+  "lecteur": {
+    "titre": "Vídeo de {reseau}",
+    "lire": "Reproducir el vídeo de {reseau}",
+    "voir_sur": "Ver el vídeo en {reseau}",
+    "se_regarde": "Se ve en {reseau}",
+    "ouvrir": "Abrir en {reseau}",
+    "aucune_donnee": "No se carga nada de {reseau} hasta que pulses Reproducir."
+  },
+  "carte_publication": {
+    "humeur": "· {humeur}",
+    "video": "Vídeo de la publicación",
+    "video_preparation": "Vídeo en preparación: aparecerá en unos minutos.",
+    "etats": {
+      "relecture": "En revisión",
+      "refusee": "No aceptada",
+      "suspendue": "Suspendida"
+    },
+    "pour": {
+      "amis": "Mis amigos",
+      "moi": "Solo yo",
+      "choix": "Personas elegidas"
+    },
+    "options": "Opciones de la publicación",
+    "retirer": "Quitar",
+    "retirer_confirmer": "¿Quitar esta publicación? Desaparecerá del muro.",
+    "retiree": "Publicación quitada.",
+    "signaler": "Denunciar",
+    "signalee": "Gracias. El equipo revisará esta publicación en un plazo de 48 horas.",
+    "signalement_titre": "Denunciar esta publicación",
+    "motifs": {
+      "haine": "Mensajes de odio o humillantes",
+      "faux": "Información falsa",
+      "spam": "Publicidad no deseada o estafa",
+      "choquant": "Contenido impactante o violento",
+      "prive": "Atentado contra la vida privada",
+      "autre": "Otro"
+    }
+  },
+  "africanite": {
+    "titre": "Mi Africanité",
+    "sous_titre": "Tus amigos la ven durante 24 h",
+    "question": "¿Qué quieres compartir?",
+    "rangee": "Africanité: los estados de tus amigos",
+    "voir_les_miens": "Ver mis estados",
+    "ajouter": "Añadir una Africanité",
+    "nouveau": "algo nuevo",
+    "defi_releve": "aceptó el desafío del día",
+    "moment": {
+      "surtitre": "Mi foto, mi vídeo",
+      "titre": "Compartir un momento",
+      "texte": "Un lugar, un rostro, un instante de aquí o de otra parte.",
+      "photo": "Foto",
+      "video": "Vídeo · 30 s",
+      "bouton": "Foto o vídeo"
+    },
+    "defi": {
+      "du_jour": "Desafío del día",
+      "encore": "queda {n} h | quedan {n} h",
+      "amis": "{n} amigo lo aceptó | {n} amigos lo aceptaron",
+      "relever": "Aceptar el desafío",
+      "relever_encore": "Aceptarlo otra vez"
+    },
+    "defis_quoi": "¿Qué son los 4 desafíos?",
+    "autre_defi": "O otro desafío",
+    "plutot_duel": "Mejor lanzar un duelo «{defi}» con un amigo",
+    "defis": {
+      "mode": {
+        "titre": "Moda afro",
+        "sens": "Nos vestimos con una bella prenda de África o de los pueblos afrodescendientes.",
+        "aide": "Un pagne, un bubú, una joya, un sombrero: muestra lo que llevas."
+      },
+      "nappy": {
+        "titre": "Nappy style",
+        "sens": "Los peinados naturales africanos, llevados con orgullo.",
+        "aide": "Afro, trenzas, cornrows, rastas, pañuelo: muestra tu pelo natural."
+      },
+      "village": {
+        "titre": "En el pueblo",
+        "sens": "Visitamos nuestros pueblos, de donde vienen los nuestros.",
+        "aide": "El patio, el campo, la plaza, el pozo: muéstrate allí."
+      },
+      "ancetre": {
+        "titre": "Raíces",
+        "sens": "Aprendemos de nuestros mayores: los conocemos y nos comparten su historia.",
+        "aide": "Tú con una abuela, un abuelo, un anciano. Cuéntanos lo que te enseñó."
+      }
+    },
+    "defi_choisi": "Desafío «{defi}»",
+    "duel_photo": "Tu foto para el duelo «{defi}»",
+    "secondes": "{n} s",
+    "changer": "Cambiar",
+    "video_longue": "Tu vídeo dura {duree}: tus amigos verán los primeros 30 segundos.",
+    "legende": "Leyenda",
+    "legende_placeholder": "El mercado de Kumasi esta mañana",
+    "vus_24h": "Tus amigos lo ven durante 24 h.",
+    "erreurs": {
+      "trop_lourde": "Este vídeo pesa demasiado: 100 MB como máximo.",
+      "illisible": "Este vídeo no se reproduce en este navegador. Prueba con un archivo MP4.",
+      "envoi": "El envío no se completó. Inténtalo de nuevo."
+    },
+    "toasts": {
+      "defi": "Desafío «{defi}» aceptado. Tus amigos lo verán durante 24 h.",
+      "en_ligne": "Tu Africanité está en línea durante 24 h.",
+      "preparation": "Tu vídeo se está preparando: tus amigos lo verán en un momento.",
+      "retire": "Estado retirado."
+    },
+    "preparation": "Tu vídeo se está preparando. Tus amigos lo verán en cuanto esté listo.",
+    "en_pause": "En pausa",
+    "son_activer": "Activar el sonido",
+    "son_couper": "Silenciar",
+    "vu_par": "Visto por {n} amigo | Visto por {n} amigos",
+    "retirer": "Retirar este estado",
+    "retirer_oui": "Sí, retirar",
+    "repondre_a": "Responder a {nom}…",
+    "envoyer": "Enviar",
+    "reponse_envoyee": "Respuesta enviada a {nom} por mensaje privado.",
+    "reponse_de": "Respuesta de {nom}"
+  },
+  "duel": {
+    "titre": "Lanzar un duelo",
+    "sous_titre": "Uno contra uno, tus amigos votan",
+    "quel_defi": "¿Sobre qué desafío?",
+    "avec_qui": "¿Con quién?",
+    "tous": "Todos",
+    "aucun_ami": "Añade primero amigos para lanzar un duelo.",
+    "quel_jour": "¿Qué día propones?",
+    "des_accepte": "En cuanto acepte",
+    "des_accepte_aide": "24 h para publicar vuestras fotos",
+    "jour_precis": "Un día concreto",
+    "jour_precis_aide": "Hasta 30 días de antelación",
+    "date": "Fecha",
+    "heure": "Hora",
+    "note_tous": "El primer amigo que acepte ese día juega contigo.",
+    "note_ami": "Tu amigo acepta ese día o propone otro: el duelo empieza cuando estéis de acuerdo.",
+    "mot": "Unas palabras (opcional)",
+    "mot_placeholder": "¡Muéstrame lo que tienes!",
+    "choisir_ami": "Elige un amigo.",
+    "resume_ami": "Duelo con {nom} sobre «{defi}», {quand}.",
+    "resume_tous": "Duelo «{defi}» abierto a tus amigos, {quand}.",
+    "regle": "Cada uno publica su foto y tus amigos votan durante 24 h.",
+    "lancer": "Lanzar el duelo",
+    "lancer_avec_ami": "Lanzar un duelo con un amigo",
+    "envoye_ami": "Duelo enviado a {nom}.",
+    "envoye_tous": "Duelo enviado a tus amigos.",
+    "erreur": "No se pudo guardar el duelo.",
+    "vos_duels": "Tus duelos",
+    "tout_voir": "Ver todo ({n})",
+    "moins": "Menos",
+    "avec": "Duelo con {nom}",
+    "ouvert_amis": "Duelo abierto a tus amigos",
+    "accepte": "Acepto",
+    "d_accord": "De acuerdo",
+    "autre_jour": "Otro día",
+    "decliner": "Rechazar",
+    "proposer": "Proponer",
+    "annuler": "Cancelar el duelo",
+    "poster": "Publicar mi foto",
+    "photo_attendue": "Foto pendiente",
+    "a_voter": "Duelo de tus amigos: {a} contra {b}, «{defi}»",
+    "votez": "Vota por la mejor respuesta.",
+    "voix_comptee": "Tu voto se ha contado.",
+    "etats": {
+      "attente": "Esperando su respuesta",
+      "recu": "Te reta a un duelo",
+      "contre_ami": "Propone otro día",
+      "contre_moi": "Propusiste otro día",
+      "fixe": "Duelo fijado",
+      "en_cours": "En curso: tus amigos votan",
+      "a_toi": "¡Empezamos! Publica tu foto",
+      "gagne": "{nom} gana, {a} votos contra {b}",
+      "egalite": "Empate, {n} votos cada uno"
+    },
+    "toasts": {
+      "accepter": "Duelo aceptado.",
+      "refuser": "Duelo rechazado.",
+      "annuler": "Duelo cancelado.",
+      "autre_jour": "Nuevo día propuesto."
+    }
+  },
+  "partie": {
+    "jeux": {
+      "langue": "Lengua de África",
+      "cuisine": "En la cocina",
+      "mystere": "País misterioso"
+    },
+    "surtitre": "¿Una partida?",
+    "autre_question": "Otra pregunta",
+    "vide": "No hay pregunta por ahora. Prueba el juego siguiente.",
+    "credit_carte": "Mapa: svg-maps, CC BY 4.0",
+    "bravo": "¡Correcto!",
+    "il_fallait": "Había que marcar: {liste}.",
+    "aussi": "También se aceptaba: {liste}.",
+    "cuisine_question": "{plat}: toca sus tres ingredientes clave",
+    "plat_pret": "{plat} está listo",
+    "il_manque": "Falta algo",
+    "choisis_sur": "{n} de 3",
+    "credit_photos": "Fotos: {noms}",
+    "intrus_origine": "{nom} no lleva: {origine}.",
+    "intrus": "{nom} no va en él.",
+    "mystere_intro": "Hay un país escondido. Elige uno en el mapa y te diremos a qué distancia y en qué dirección está.",
+    "se_connecter": "Inicia sesión para jugar",
+    "mystere_essai": "{nom}: está a {km} km, {direction}. Quedan {n} intentos.",
+    "mystere_trouve": "Encontrado: {nom}.",
+    "mystere_c_etait": "Era {nom}.",
+    "erreur": "El juego no pudo responder. Inténtalo de nuevo.",
+    "valider": "Validar",
+    "jeu_suivant": "Juego siguiente",
+    "moins": "Menos de este juego",
+    "tous_les_jeux": "Todos los juegos"
+  },
+  "aujourdhui": {
+    "titre": "Hoy para ti",
+    "regler": "Ajustar",
+    "pays": "El país donde vives",
+    "choisir_pays": "Elige un país",
+    "fermer": "Cerrar",
+    "en_direct": "En directo",
+    "rejoindre": "Unirse",
+    "mot_du_jour": "Palabra del día",
+    "lexique": "El léxico",
+    "proverbe_africain": "Proverbio africano",
+    "garder": "Guardar",
+    "garde": "Guardado",
+    "partager_le_votre": "Comparte el tuyo",
+    "vrai": "Verdadero",
+    "faux": "Falso",
+    "pourquoi": "¿Por qué?",
+    "soutenir": "Apoyar",
+    "demandes": "Tienes una solicitud de amistad | Tienes {n} solicitudes de amistad",
+    "retrouver_texte": "Reencuentra a quienes perdiste de vista.",
+    "repondre": "Responder",
+    "retrouver": "Buscar amigos",
+    "options": "Opciones de «{encart}»",
+    "epingler": "Fijar: vuelve cada día",
+    "desepingler": "Dejar de fijar",
+    "masquer": "Ocultar por hoy",
+    "demain": "Vuelve mañana con otros recuadros.",
+    "erreur": "La columna no pudo responder. Inténtalo de nuevo.",
+    "epingle_ok": "Fijado: vuelve cada día.",
+    "desepingle_ok": "Ya no está fijado.",
+    "masque_ok": "Oculto por hoy.",
+    "pays_ok": "País guardado.",
+    "encarts": {
+      "defi": "Reto del día",
+      "direct": "Directo",
+      "mot": "Palabra del día",
+      "proverbe": "Proverbio del día",
+      "vrai_ou_faux": "Verdadero o falso",
+      "idee": "Idea",
+      "recette": "Receta",
+      "amis": "Amigos"
+    },
+    "modes": {
+      "chaque_jour": "Cada día",
+      "selon_jour": "Según el día",
+      "retire": "Retirado"
+    }
   }
 }

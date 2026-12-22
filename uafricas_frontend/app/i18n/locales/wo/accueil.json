@@ -162,5 +162,544 @@
   "a_propos": {
     "titre": "Ci mbirum AfricanS",
     "partenaires_vide": "Seen mbootaay dafa jàppale Afrig ak doomam yi nekk bitim réew? Digleleen ànd ci liggéey: kuréel gi dina leen tontu."
+  },
+  "envies": {
+    "aria": "Tànn xibaar yi ci sama bëgg-bëgg",
+    "aria_pastilles": "Tànnal sa bëgg-bëgg",
+    "titre": "Sama bëgg-bëgg",
+    "consigne": "Tànnal li nga bëgg a gis ci xibaar yi.",
+    "nb_cartes": "{n} kart | {n} kart | {n} kart",
+    "tout": {
+      "nom": "Yépp",
+      "aide": "xibaar yi yépp",
+      "phrase": "Melo yépp yu kontinaa bi, jublu ci yokkute"
+    },
+    "voir": {
+      "nom": "Gis",
+      "aide": "nataal, bérab, togg, liggéeyu loxo",
+      "phrase": "Ay bérab, ay ñam ak ay liggéeyu loxo yu ñuy xool"
+    },
+    "savoir": {
+      "nom": "Xam",
+      "aide": "xam-xam, léebu, siiwal",
+      "phrase": "Léebu, dëgg ak waxi mag"
+    },
+    "ecouter": {
+      "nom": "Déglu",
+      "aide": "kàddu, léeb, baat",
+      "phrase": "Ay kàddu, ay léeb, ay baat ci saa si"
+    },
+    "relier": {
+      "nom": "Gisaat",
+      "aide": "xarit, cosaan",
+      "phrase": "Ay nit, ay ndaje, ay cosaan"
+    },
+    "agir": {
+      "nom": "Bokk",
+      "aide": "xalaat, ndimbal",
+      "phrase": "Ay xalaat yu ñuy jàppale, ay ndimbal"
+    },
+    "jouer": {
+      "nom": "Fo",
+      "aide": "po, joŋante, jéemantu",
+      "phrase": "Ay po, ay joŋante ak ay jéemantu ci diggante xarit yi"
+    }
+  },
+  "raisons": {
+    "court": {
+      "ici": "Ci sa wet",
+      "region": "Ci sa diwaan",
+      "pays": "Réew mi nga topp",
+      "langue": "Làkk wi nga topp",
+      "ami": "{nom} moo ko séddoo",
+      "ailleurs": "Beneen xàll"
+    },
+    "phrase": {
+      "recent": "Ndax dafa bees.",
+      "ici": "Ndax mi ngi ci sa wet: {valeur}.",
+      "region": "Ndax mi ngi ci sa diwaan: {valeur}.",
+      "pays": "Ndax yaa ngi topp réew mii: {valeur}.",
+      "langue": "Ndax yaa ngi topp làkku {valeur}.",
+      "direct": "Ndax mi ngi dox ci saa si.",
+      "finit": "Ndax dafay jeex ci kanam tuuti.",
+      "ami": "{valeur} séddoo na la ko.",
+      "ailleurs": "Kart bu jóge feneen, ngir soppi xàll."
+    },
+    "regions": {
+      "nord": "Bëj-gànnaaru Afrig",
+      "ouest": "Sowwu Afrig",
+      "centre": "Digg Afrig",
+      "est": "Penku Afrig",
+      "australe": "Bëj-saalumu Afrig"
+    }
+  },
+  "filtrer": {
+    "titre": "Tànn ci xibaar yi",
+    "tout": "Xibaar yi yépp",
+    "jeux": "Po yi",
+    "voir_autres": "Gis {n} aplikaasioŋ yu des yi | Gis beneen aplikaasioŋ bi | Gis {n} aplikaasioŋ yu des yi"
+  },
+  "tri": {
+    "seulement": "{nom} rekk",
+    "revenir": "Dellu ci yépp",
+    "mots": "Amul kart ngir « {mots} » | {n} kart ngir « {mots} » | {n} kart ngir « {mots} »",
+    "envie": "Sa xibaar yi ñu tànn ci {envie} · {n} kart | Sa xibaar yi ñu tànn ci {envie} · {n} kart | Sa xibaar yi ñu tànn ci {envie} · {n} kart"
+  },
+  "fin": {
+    "vide_titre": "Amagul dara ci xibaar yi",
+    "vide_texte": "Kart bu jëkk bi mën na doon bu yow.",
+    "vide_choix": "Amagul dara ci tànn bii",
+    "vide_choix_texte": "Dellul ci xibaar yi yépp, walla nga siiwal kart bu jëkk bi.",
+    "publier": "Siiwal",
+    "tout_revoir": "Gisaat yépp",
+    "tout_vu": "Gis nga yépp",
+    "tout_vu_choix": "Loolu rekk la am ci tànn bii",
+    "revenez": "Dellusil ëllëg, walla nga joxe sa wàll.",
+    "partager": "Séddoo",
+    "lien_copie": "Lëkkalekaay bi duppees na.",
+    "partenaire": "Ab mbootaay, ab yoon, ab xam-xam?",
+    "partenaire_lien": "Am sa palaas fii",
+    "voir_suite": "Gis li ci topp"
+  },
+  "cartes": {
+    "application": {
+      "aria": "Aplikaasioŋ {nom}",
+      "sur": "Aplikaasioŋu AfricanS · {famille}",
+      "ouvrir": "Ubbi {nom}"
+    },
+    "bienvenue": {
+      "sur": "Afrikeen ak doomi Afrig World",
+      "titre": "Dalal ak jàmm ci sa kër",
+      "texte": "Juróom-benn mbooloom saafara, ngir yokkute gu yàgg.",
+      "action": "Gis saafara yi"
+    },
+    "evenement": {
+      "titre": "Xew-xew",
+      "voir": "Gis xew-xew bi"
+    },
+    "mot": {
+      "aria": "Benn baat: {sens}",
+      "titre": "Benn baat, ay làkk yu bare",
+      "sur": "Baatukaayu AfroLang",
+      "voir": "Gis ko ci baatukaay bi"
+    }
+  },
+  "animaux": {
+    "noms": {
+      "jaime": "Bëgg naa ko",
+      "jadore": "Bëgg naa ko lool",
+      "fierte": "Jom",
+      "rire": "Ree",
+      "emerveille": "Yéemu naa",
+      "tendresse": "Mbëggeel",
+      "bravo": "Bravo!",
+      "bizarre": "Bizarre!",
+      "triste": "Naqar",
+      "pasaime": "Bëggu ma ko",
+      "force": "Muñal",
+      "recueil": "Yërmande"
+    },
+    "nombre": "{nb} tontu | {nb} tontu",
+    "reagir": "Tontu",
+    "tous": "Yëg yépp",
+    "ronde": "Sa yëg",
+    "nouveau": "bees",
+    "nouveaux": "Yu bees",
+    "choisie": "Sa tontu: {animal}",
+    "retiree": "Tontu bi far nañu ko",
+    "erreur": "Liggéeyul. Jéemaatal ci kanam tuuti.",
+    "proposer": {
+      "ouvrir": "Digle ab mala",
+      "titre": "Digle ab mala",
+      "intro": "Tey, am na {nb} mala. Ban yëg mo des?",
+      "sentiment": "Yëg wi",
+      "sentiment_exemple": "Misaal: Dama la bëgg, Muñal…",
+      "animal": "Mala mi gën koo wax",
+      "animal_exemple": "Misaal: pangolin, calao…",
+      "envoyer": "Digle",
+      "merci": "Jërëjëf. Ekip bi dina xool sa xalaat.",
+      "limite": "Juróom digle ci bés bu nekk rekk. Ñëwaatal ëllëg."
+    }
+  },
+  "publier": {
+    "case": "Lan nga bëgg séddoo?",
+    "titre": "Lan nga bëgg séddoo?",
+    "actions_label": "Siiwal ci xibaar yi walla jox ko benn aplikasiyoŋ",
+    "photo": "Nataal",
+    "photo_detail": "walla wideyo",
+    "plus": "Yeneen",
+    "moins": "Wàññi",
+    "envois": {
+      "lieu": "Bérab",
+      "annonce": "Jaay walla jënd",
+      "proverbe": "Wax benn léeb",
+      "evenement": "Yégle benn xew",
+      "recette": "Séddoo benn ndefar",
+      "mot": "Jàngal benn baat",
+      "idee": "Joxe benn xalaat",
+      "verite": "Jubbanti benn xalaat bu dëng",
+      "pratique": "Gërëm jëf ju baax",
+      "initiative": "Wone benn jéem",
+      "video": "Siiwal wideyo bu gàtt"
+    },
+    "vous": "Yow",
+    "vous_humeur": "Yow, {humeur}",
+    "sur_le_fil": "Ngay siiwal ci xibaar yi",
+    "message": "Sa bataaxal",
+    "placeholder": "Nataal, wideyo, lëkkalekaay YouTube walla TikTok, benn fàttaliku… {'@'} ngir tudd kenn, # ngir baat bu am solo",
+    "reste": "{n} araf moo des | {n} araf ñoo des",
+    "photo_video": "Nataal, wideyo",
+    "humeur": "Naka nga def",
+    "lieu": "Bérab",
+    "lien": "Lëkkalekaay",
+    "publier": "Siiwal",
+    "garder": "Denc ko ngir man",
+    "retirer_photo": "Far nataal {n}",
+    "retirer_video": "Far wideyo bi",
+    "retirer_apercu": "Far wone bu jëkk bu wideyo bi",
+    "decrire_photo": "Melal nataal bi ngir ñi mënul a gis",
+    "decrire_photo_label": "Melal nataal {n}",
+    "votre_video": "Sa wideyo",
+    "humeur_groupe": "Naka nga def",
+    "tous_animaux": "Rab yi yépp",
+    "pays": "Réew",
+    "choisir_pays": "Tànn benn réew",
+    "lien_label": "Lëkkalekaayu wideyo",
+    "lien_coller": "Taqal lëkkalekaayu wideyo",
+    "lien_ajouter": "Yokk",
+    "parue": "Siiwal nañu ko.",
+    "relecture": "Jërëjëf. Ekip bi dafay xool sa siiwal yu jëkk: bii dina feeñ ci ginnaaw.",
+    "conversion": "Sa wideyo mu ngi waajal: dina feeñ ci ay simili.",
+    "erreurs": {
+      "envoi": "Yónnee bi antuwul. Jéemaatal.",
+      "trop_lourd": "Dossier bii dafa diis lool.",
+      "une_video": "Benn wideyo rekk, walla ba ñeenti nataal.",
+      "quatre": "Ñeenti nataal la gën a bari.",
+      "format_photo": "Nataal JPEG, PNG walla WebP, su la neexee.",
+      "photo_lourde": "Nataal bi dafa diis lool: 15 Mo la gën a bari.",
+      "video_lourde": "Wideyo bii dafa ëpp 200 Mo.",
+      "video_longue": "Wideyo bi dafa gudd lool: 3 simili la gën a bari. Gàttal ko balaa ngay yónnee.",
+      "lien_inconnu": "Lëkkalekaay bii du wideyo bu nu mën a doxal.",
+      "lien_https": "Taqal lëkkalekaay bu tàmbalee ak https://",
+      "choisir": "Tànnal benn nit lu mu néew-néew."
+    }
+  },
+  "audience": {
+    "visible_par": "Ñi koy gis",
+    "qui": "Ñi koy gis: {qui}",
+    "public": "Ñépp",
+    "amis": "Samay xarit",
+    "moi": "Man rekk",
+    "choisir": "Tànn",
+    "cercles": "Samay mbooloo",
+    "nouveau": "Bees",
+    "personnes": "Benn nit walla ñu bari",
+    "c_est_bon": "Baax na",
+    "aucun_ami": "Amaguloo xarit ci AfricanS: Ñépp, Samay xarit ak Man rekk ñu ngi fi rekk.",
+    "cercle": {
+      "nom": "Turu mbooloo mi",
+      "exemple": "Njaboot, kooral, gox…",
+      "qui": "Kan moo nekk ci mbooloo mii?",
+      "creer": "Sos mbooloo mi",
+      "enregistrer": "Denc",
+      "annuler": "Neenal",
+      "supprimer": "Far",
+      "modifier": "Soppi mbooloo {nom}",
+      "nom_requis": "Jox mbooloo mii tur.",
+      "personne_requise": "Tànnal benn nit lu mu néew-néew.",
+      "prive": "Yow rekk ay gis turu benn mbooloo."
+    }
+  },
+  "mentions": {
+    "aide_at": "Tudd benn xarit walla benn aplikasiyoŋ",
+    "aide_diese": "Yokk baat bu am solo",
+    "amis": "Xarit yi",
+    "applications": "Aplikasiyoŋ yi",
+    "mots": {
+      "africans": "Platform bi",
+      "teranga": "Teraanga",
+      "ubuntu": "Maa ngi fi ndax nun ñoo ngi fi",
+      "panafricanisme": "Bennoog Afrikeen yi",
+      "union_africaine": "Mbootaayu Afrig",
+      "agenda_2063": "Afrig gi nu bëgg",
+      "zlecaf": "Marse bu bokk bu Afrig",
+      "diaspora": "Afrikeen yi nekk bitim-réew",
+      "racines": "Cosaan ak njaboot",
+      "langues_africaines": "Wax, donnale",
+      "patrimoine": "Bérab ak xam-xam",
+      "made_in_africa": "Defar nañu ko ci Afrig",
+      "developpement": "Jëmale kontinaŋ bi kanam",
+      "education": "Jàng ak jàngale",
+      "sante": "Faj, aar",
+      "agriculture": "Suuf si ak ñiy bey",
+      "entrepreneuriat": "Sos, jaay, jox liggéey",
+      "jeunesse": "Maas mi di ñëw",
+      "femmes": "Jigéen ñi téye lépp",
+      "climat": "Suuf, ndox, jamono",
+      "innovation": "Sos ci sunu biir",
+      "solidarite": "Jàppante",
+      "paix": "Dund ak ñeneen",
+      "numerique": "Afrig ci internet"
+    },
+    "creer": "Sos #{mot}",
+    "nouveau": "Baat bu am solo bu bees"
+  },
+  "lecteur": {
+    "titre": "Wideyo {reseau}",
+    "lire": "Doxal wideyo {reseau} bi",
+    "voir_sur": "Xool wideyo bi ci {reseau}",
+    "se_regarde": "Ñu ngi koy xoole ci {reseau}",
+    "ouvrir": "Ubbi ci {reseau}",
+    "aucune_donnee": "Dara du yebu ci {reseau} balaa ngay bës ci Doxal."
+  },
+  "carte_publication": {
+    "humeur": "· {humeur}",
+    "video": "Wideyo bu siiwal bi",
+    "video_preparation": "Wideyo bi mu ngi waajal: dina feeñ ci ay simili.",
+    "etats": {
+      "relecture": "Ñu ngi koy xool",
+      "refusee": "Nanguwuñu ko",
+      "suspendue": "Taxawal nañu ko"
+    },
+    "pour": {
+      "amis": "Samay xarit",
+      "moi": "Man rekk",
+      "choix": "Nit ñu ñu tànn"
+    },
+    "options": "Tànneefu siiwal bi",
+    "retirer": "Far",
+    "retirer_confirmer": "Far siiwal bii? Dina réer ci xibaar yi.",
+    "retiree": "Siiwal bi far nañu ko.",
+    "signaler": "Yégle",
+    "signalee": "Jërëjëf. Ekip bi dina xool siiwal bii ci biir 48 waxtu.",
+    "signalement_titre": "Yégle siiwal bii",
+    "motifs": {
+      "haine": "Kàddu yu bañ walla yu toroxal",
+      "faux": "Xibaar bu dëng",
+      "spam": "Yéenekaay bu ñu bëggul walla njuuj",
+      "choquant": "Li ëmb lu tiital walla lu soxor",
+      "prive": "Dugg ci sutura nit",
+      "autre": "Leneen"
+    }
+  },
+  "africanite": {
+    "titre": "Sama Africanité",
+    "sous_titre": "Say xarit dinañu ko gis diirub 24 waxtu",
+    "question": "Lan nga bëgg séddoo?",
+    "rangee": "Africanité: statut yu say xarit",
+    "voir_les_miens": "Xool samay statut",
+    "ajouter": "Yokk benn Africanité",
+    "nouveau": "lu bees",
+    "defi_releve": "jël na defiu tey",
+    "moment": {
+      "surtitre": "Sama nataal, sama widewo",
+      "titre": "Séddoo benn jamono",
+      "texte": "Benn béréb, benn kanam, benn saa fii walla feneen.",
+      "photo": "Nataal",
+      "video": "Widewo · 30 s",
+      "bouton": "Nataal walla widewo"
+    },
+    "defi": {
+      "du_jour": "Defiu tey",
+      "encore": "des na {n} waxtu | des na {n} waxtu",
+      "amis": "{n} xarit jël na ko | {n} xarit jël nañu ko",
+      "relever": "Jël defi bi",
+      "relever_encore": "Jëlaat ko"
+    },
+    "defis_quoi": "4 defi yi, lan lañu?",
+    "autre_defi": "Walla beneen defi",
+    "plutot_duel": "Walla nga tàmbali benn duwel «{defi}» ak benn xarit",
+    "defis": {
+      "mode": {
+        "titre": "Moodu afro",
+        "sens": "Danuy sol yére yu rafet yu Afrig walla yu askan yi soqikoo Afrig.",
+        "aide": "Sér, mbubb, takk-takk, mbaxana: wone li nga sol."
+      },
+      "nappy": {
+        "titre": "Nappy style",
+        "sens": "Létt yu cosaan yu Afrig, nu koy yor ak ngor.",
+        "aide": "Afro, létt, mees, locks, musóor: wone sa kawar bu cosaan."
+      },
+      "village": {
+        "titre": "Ci dëkk bi",
+        "sens": "Danuy seetsi sunuy dëkk, fa sunu bokk soqikoo.",
+        "aide": "Ëtt bi, tool bi, pénc mi, teen bi: wone sa bopp fa."
+      },
+      "ancetre": {
+        "titre": "Cosaan",
+        "sens": "Danuy jàng ci sunuy mag: danuy daje ak ñoom, ñu wax nu seen jaar-jaar.",
+        "aide": "Yow ak benn maam ju jigéen, benn maam ju góor, walla benn mag. Wax nu li mu la jàngal."
+      }
+    },
+    "defi_choisi": "Defi «{defi}»",
+    "duel_photo": "Sa nataal ngir duwel «{defi}»",
+    "secondes": "{n} s",
+    "changer": "Soppi",
+    "video_longue": "Sa widewo yàgg na {duree}: say xarit dinañu gis 30 segond yu jëkk yi.",
+    "legende": "Leeral",
+    "legende_placeholder": "Marse Kumasi suba si",
+    "vus_24h": "Say xarit dinañu ko gis diirub 24 waxtu.",
+    "erreurs": {
+      "trop_lourde": "Widewo bii dafa diis lool: 100 Mo la warul a weesu.",
+      "illisible": "Widewo bii manul dox ci navigateur bii. Jéemal ab fichier MP4.",
+      "envoi": "Yónnee gi antuwul. Jéemaatal."
+    },
+    "toasts": {
+      "defi": "Jël nga defi «{defi}». Say xarit dinañu ko gis diirub 24 waxtu.",
+      "en_ligne": "Sa Africanité mi ngi ci internet diirub 24 waxtu.",
+      "preparation": "Sa widewo mi ngi waajal: say xarit dinañu ko gis léegi.",
+      "retire": "Statut bi far nañu ko."
+    },
+    "preparation": "Sa widewo mi ngi waajal. Say xarit dinañu ko gis bu pare.",
+    "en_pause": "Taxaw na",
+    "son_activer": "Taal baat bi",
+    "son_couper": "Fey baat bi",
+    "vu_par": "{n} xarit gis na ko | {n} xarit gis nañu ko",
+    "retirer": "Far statut bii",
+    "retirer_oui": "Waaw, far ko",
+    "repondre_a": "Tontu {nom}…",
+    "envoyer": "Yónnee",
+    "reponse_envoyee": "Tontu bi yónnee nañu ko {nom} ci bataaxal bu kumpa.",
+    "reponse_de": "Tontub {nom}"
+  },
+  "duel": {
+    "titre": "Tàmbali benn duwel",
+    "sous_titre": "Kenn ak kenn, say xarit ñooy tànn",
+    "quel_defi": "Ci ban defi?",
+    "avec_qui": "Ak kan?",
+    "tous": "Ñépp",
+    "aucun_ami": "Yokkal ay xarit balaa ngay tàmbali duwel.",
+    "quel_jour": "Ban bés nga koy digle?",
+    "des_accepte": "Bu nangoo rekk",
+    "des_accepte_aide": "24 waxtu ngir yeb seeni nataal",
+    "jour_precis": "Benn bés bu leer",
+    "jour_precis_aide": "Ba 30 fan balaa",
+    "date": "Bés",
+    "heure": "Waxtu",
+    "note_tous": "Xarit bu jëkk bu nangu bés bii moo lay fo.",
+    "note_ami": "Sa xarit day nangu bés bii walla mu digle beneen: duwel bi day tàmbali bu ngeen déggoo.",
+    "mot": "Benn kàddu (du lu war)",
+    "mot_placeholder": "Wone ma li nga am!",
+    "choisir_ami": "Tànnal benn xarit.",
+    "resume_ami": "Duwel ak {nom} ci «{defi}», {quand}.",
+    "resume_tous": "Duwel «{defi}» bu ubbeeku ci say xarit, {quand}.",
+    "regle": "Ku nekk yeb sa nataal, say xarit tànn diirub 24 waxtu.",
+    "lancer": "Tàmbali duwel bi",
+    "lancer_avec_ami": "Tàmbali benn duwel ak benn xarit",
+    "envoye_ami": "Duwel bi yónnee nañu ko {nom}.",
+    "envoye_tous": "Duwel bi yónnee nañu ko say xarit.",
+    "erreur": "Duwel bi mënuñu ko denc.",
+    "vos_duels": "Say duwel",
+    "tout_voir": "Xool lépp ({n})",
+    "moins": "Gën a tuuti",
+    "avec": "Duwel ak {nom}",
+    "ouvert_amis": "Duwel bu ubbeeku ci say xarit",
+    "accepte": "Nangu naa",
+    "d_accord": "Waaw",
+    "autre_jour": "Beneen bés",
+    "decliner": "Bañ",
+    "proposer": "Digle",
+    "annuler": "Neenal duwel bi",
+    "poster": "Yeb sama nataal",
+    "photo_attendue": "Nataal bi ñu ngi ko xaar",
+    "a_voter": "Duwelu say xarit: {a} ak {b}, «{defi}»",
+    "votez": "Tànnal tontu bi gën a rafet.",
+    "voix_comptee": "Sa baat lim nañu ko.",
+    "etats": {
+      "attente": "Ñu ngi xaar tontoom",
+      "recu": "Mi ngi la woo ci duwel",
+      "contre_ami": "Mi ngi digle beneen bés",
+      "contre_moi": "Digle nga beneen bés",
+      "fixe": "Duwel bi tëral nañu ko",
+      "en_cours": "Mi ngi dox: say xarit ñu ngi tànn",
+      "a_toi": "Tàmbali na: yebal sa nataal",
+      "gagne": "{nom} moo daan, {a} baat ak {b}",
+      "egalite": "Yam nañu, {n} baat ku nekk"
+    },
+    "toasts": {
+      "accepter": "Duwel bi nangu nañu ko.",
+      "refuser": "Duwel bi bañ nañu ko.",
+      "annuler": "Duwel bi neenal nañu ko.",
+      "autre_jour": "Bés bu bees digle nañu ko."
+    }
+  },
+  "partie": {
+    "jeux": {
+      "langue": "Làkku Afrig",
+      "cuisine": "Ci waañ wi",
+      "mystere": "Réew mu nëbbu"
+    },
+    "surtitre": "Benn po?",
+    "autre_question": "Beneen laaj",
+    "vide": "Amul laaj fii léegi. Jéemal po bi ci topp.",
+    "credit_carte": "Kart: svg-maps, CC BY 4.0",
+    "bravo": "Dëgg la!",
+    "il_fallait": "Tontu bi: {liste}.",
+    "aussi": "Nangu nañu itam: {liste}.",
+    "cuisine_question": "{plat}: laal ñatti ndefar yu am solo yi",
+    "plat_pret": "{plat} pare na",
+    "il_manque": "Am na lu ñàkk",
+    "choisis_sur": "{n} ci 3",
+    "credit_photos": "Nataal yi: {noms}",
+    "intrus_origine": "{nom} bokku ci: {origine}.",
+    "intrus": "{nom} bokku ci.",
+    "mystere_intro": "Am na réew mu nëbbu. Tànnal benn ci kart bi, dinañu la wax ni mu sore ak fan la jëm.",
+    "se_connecter": "Duggal ngir fo",
+    "mystere_essai": "{nom}: mi ngi sore {km} km, {direction}. {n} jéem a des.",
+    "mystere_trouve": "Gis nga ko: {nom}.",
+    "mystere_c_etait": "{nom} la woon.",
+    "erreur": "Po bi mënul a tontu. Jéemaat.",
+    "valider": "Dëggal",
+    "jeu_suivant": "Po bi ci topp",
+    "moins": "Wàññi po bii",
+    "tous_les_jeux": "Po yépp"
+  },
+  "aujourdhui": {
+    "titre": "Tey ngir yow",
+    "regler": "Defar",
+    "pays": "Réew mi ngay dëkk",
+    "choisir_pays": "Tànnal benn réew",
+    "fermer": "Tëj",
+    "en_direct": "Ci saa si",
+    "rejoindre": "Bokk",
+    "mot_du_jour": "Baat bu tey",
+    "lexique": "Lekkiku baat yi",
+    "proverbe_africain": "Léebu Afrig",
+    "garder": "Denc",
+    "garde": "Denc nañu ko",
+    "partager_le_votre": "Séddoo sa bos",
+    "vrai": "Dëgg",
+    "faux": "Fen",
+    "pourquoi": "Lu tax?",
+    "soutenir": "Dimbali",
+    "demandes": "Am nga benn ñaan bu xaritoo | Am nga {n} ñaan yu xaritoo",
+    "retrouver_texte": "Gis ñi nga réer.",
+    "repondre": "Tontu",
+    "retrouver": "Wut ay xarit",
+    "options": "Tànneef yu «{encart}»",
+    "epingler": "Taqal: dina dellusi bés bu nekk",
+    "desepingler": "Dindi taqal gi",
+    "masquer": "Nëbb ko tey",
+    "demain": "Dina dellusi ëllëg ak yeneen kart.",
+    "erreur": "Kolon bi mënul a tontu. Jéemaat.",
+    "epingle_ok": "Taqal nañu ko: dina dellusi bés bu nekk.",
+    "desepingle_ok": "Taqatu ko.",
+    "masque_ok": "Nëbb nañu ko tey.",
+    "pays_ok": "Denc nañu réew mi.",
+    "encarts": {
+      "defi": "Kàddu bu tey",
+      "direct": "Ci saa si",
+      "mot": "Baat bu tey",
+      "proverbe": "Léebu bu tey",
+      "vrai_ou_faux": "Dëgg walla fen",
+      "idee": "Xalaat",
+      "recette": "Togg",
+      "amis": "Xarit yi"
+    },
+    "modes": {
+      "chaque_jour": "Bés bu nekk",
+      "selon_jour": "Ci bés bi",
+      "retire": "Dindi nañu ko"
+    }
   }
 }

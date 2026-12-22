@@ -13,6 +13,7 @@
     "fermer": "fechar",
     "capitale": "Capital:",
     "categories": {
+      "fil": "No feed",
       "applications": "Aplicações",
       "evenements": "Eventos",
       "marche": "Mercado Africano",
@@ -366,5 +367,43 @@
   },
   "editeur": {
     "placeholder": "Comece a escrever o seu conteúdo..."
+  },
+  "cloche": {
+    "titre": "Notificações",
+    "aria_nouvelles": "Notificações, {n} nova | Notificações, {n} novas",
+    "nouvelles": "{n} nova | {n} novas",
+    "tout_lu": "Marcar tudo como lido",
+    "regler": "Configurar as notificações",
+    "prevenir": "Avisar-me sobre",
+    "reglage_jeu": "O jogo: duelos, ligas, concursos",
+    "reglage_amis": "Os meus amigos: pedidos, reações, menções",
+    "reglage_applications": "As aplicações: distintivos, publicações",
+    "courriel": "Receber também um e-mail",
+    "courriel_aide": "Para o jogo: resultados da liga, série, torneios.",
+    "enregistre": "Configurações guardadas.",
+    "filtres_aria": "Filtrar as notificações",
+    "filtre": {
+      "tout": "Tudo",
+      "non_lues": "Não lidas",
+      "jeu": "Jogo",
+      "amis": "Amigos",
+      "applications": "Aplicações"
+    },
+    "groupe": {
+      "aujourdhui": "Hoje",
+      "semaine": "Esta semana",
+      "plus_tot": "Antes"
+    },
+    "accepter": "Aceitar",
+    "plus_tard": "Mais tarde",
+    "voir_ligue": "Ver a liga",
+    "fait_ami": "Agora são amigos.",
+    "fait_duel": "Duelo aceite: é a sua vez.",
+    "fait_plus_tard": "Lembrete dentro de 24 h.",
+    "echec": "Não é possível agora. Tente novamente.",
+    "aucune": "Nada de novo.",
+    "aucune_filtre": "Nada neste filtro.",
+    "plus_anciennes": "Mais antigas",
+    "voir_toutes": "Ver todas as notificações"
   }
 }

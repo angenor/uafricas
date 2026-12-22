@@ -106,7 +106,9 @@
     "aucune_conversation_aide": "Defaral ay xarit ngir tàmbali waxtaan.",
     "conversation_verrouillee": "Waxtaan bi tëju na",
     "aucun_message_demarrer": "Amul bataaxal, tàmbalil waxtaan bi",
-    "aucune_conversation_pour": "Amul waxtaan bu dëppoo ak « {terme} »."
+    "aucune_conversation_pour": "Amul waxtaan bu dëppoo ak « {terme} ».",
+    "reponse_statut": "Tontu ci sa Africanité",
+    "reponse_statut_defi": "Tontu ci sa defi «{defi}»"
   },
   "salle": {
     "preparation": "Ñu ngi waajal néeg bi…",

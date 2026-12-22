@@ -108,6 +108,9 @@ async fn construire_response(
         statut: calculer_statut(&row.etat, &row.date_heure_debut, row.date_heure_fin.as_ref()),
         nombre_places: row.nombre_places,
         nombre_inscrits,
+        suivi: row.suivi.clone(),
+        lien_en_ligne: row.lien_en_ligne.clone(),
+        enregistrement_url: row.enregistrement_url.clone(),
         user: OrganisateurResponse {
             uid: organisateur.id,
             nom: organisateur.nom,
@@ -315,6 +318,7 @@ pub async fn obtenir_evenement(
         contact_telephone: row.contact_telephone.clone(),
         contact_site_web: row.contact_site_web.clone(),
         enregistrement_url: row.enregistrement_url.clone(),
+        suivi: row.suivi.clone(),
         user: OrganisateurResponse {
             uid: organisateur.id,
             nom: organisateur.nom,
@@ -359,6 +363,7 @@ pub async fn creer_evenement(
     let mut contact_telephone: Option<String> = None;
     let mut contact_site_web: Option<String> = None;
     let mut enregistrement_url: Option<String> = None;
+    let mut suivi: Option<String> = None;
     let mut image_couverture_url: Option<String> = None;
 
     while let Some(item) = payload.next().await {
@@ -399,6 +404,7 @@ pub async fn creer_evenement(
             "contact_telephone" => contact_telephone = texte_optionnel(lire_champ_texte(&mut field).await?),
             "contact_site_web" => contact_site_web = texte_optionnel(lire_champ_texte(&mut field).await?),
             "enregistrement_url" => enregistrement_url = texte_optionnel(lire_champ_texte(&mut field).await?),
+            "suivi" => suivi = texte_optionnel(lire_champ_texte(&mut field).await?),
             "couverture" | "image" => {
                 let nom_original = content_disposition
                     .as_ref()
@@ -425,6 +431,9 @@ pub async fn creer_evenement(
         .ok_or_else(|| ApiErreur::Validation("Le format est obligatoire".into()))?;
     let date_debut_str = date_heure_debut
         .ok_or_else(|| ApiErreur::Validation("La date de debut est obligatoire".into()))?;
+
+    // « Comment le suivre à distance ? » est obligatoire (fil v2, partie 10).
+    let (suivi, lien_en_ligne) = crate::services::evenement_rappels::valider_suivi(suivi.as_deref(), lien_en_ligne.as_deref())?;
 
     // Parser les dates
     let date_debut = chrono::DateTime::parse_from_rfc3339(&date_debut_str)
@@ -493,11 +502,11 @@ pub async fn creer_evenement(
              date_heure_debut, date_heure_fin, image_couverture_url,
              lien_en_ligne, nombre_places, type_organisateur,
              contact_nom, contact_email, contact_telephone, contact_site_web,
-             enregistrement_url, etat, cree_par)
+             enregistrement_url, etat, cree_par, suivi)
          VALUES ($1, $2, $3, $4, $5::media_content.format_evenement, $6, $7, $8,
                  $9, $10, $11, $12, $13, $14::media_content.type_organisateur,
                  $15, $16, $17, $18,
-                 $19, 'publie', $20)
+                 $19, 'publie', $20, $21)
          RETURNING {}",
         EVENEMENT_COLONNES.replace("e.", "")
     );
@@ -523,6 +532,7 @@ pub async fn creer_evenement(
         .bind(&contact_site_web)
         .bind(&enregistrement_url)
         .bind(utilisateur_id)
+        .bind(&suivi)
         .fetch_one(pool.get_ref())
         .await?;
 
@@ -557,6 +567,7 @@ pub async fn creer_evenement(
         contact_telephone: row.contact_telephone.clone(),
         contact_site_web: row.contact_site_web.clone(),
         enregistrement_url: row.enregistrement_url.clone(),
+        suivi: row.suivi.clone(),
         user: OrganisateurResponse {
             uid: organisateur.id,
             nom: organisateur.nom,
@@ -662,6 +673,7 @@ async fn construire_detail(
         contact_telephone: row.contact_telephone.clone(),
         contact_site_web: row.contact_site_web.clone(),
         enregistrement_url: row.enregistrement_url.clone(),
+        suivi: row.suivi.clone(),
         user: OrganisateurResponse {
             uid: organisateur.id,
             nom: organisateur.nom,
@@ -741,6 +753,15 @@ pub async fn modifier_mon_evenement(
 
     // Verifie l'existence + la propriete.
     let actuel = charger_mon_evenement(pool.get_ref(), id, utilisateur_id).await?;
+
+    // Suivi « page » : le lien reste un lien https (le mode se change par PUT …/suivi).
+    if actuel.suivi.as_deref() == Some("page") {
+        if let Some(l) = body.lien_en_ligne.as_deref() {
+            if !l.trim().starts_with("https://") {
+                return Err(ApiErreur::Validation("Le lien de la page doit commencer par https://".into()));
+            }
+        }
+    }
 
     let nettoyer = |o: &Option<String>| {
         o.as_deref()
@@ -1086,4 +1107,158 @@ async fn sauvegarder_fichier(field: &mut actix_multipart::Field, chemin: &str) -
     }
 
     Ok(())
+}
+
+// ──────────────────────────────────────────────────────────────
+// Fil v2, étape 5 : suivre à distance et « Me prévenir » (migration 85)
+// ──────────────────────────────────────────────────────────────
+
+#[derive(serde::Deserialize)]
+pub struct SuiviRequest {
+    pub suivi: Option<String>,
+    pub lien: Option<String>,
+}
+
+/// PUT /api/evenements/{id}/suivi : seul l'auteur ajoute ou change le lien.
+/// Un autre membre reçoit 404, comme pour un événement qui n'existe pas.
+pub async fn definir_suivi(
+    pool: web::Data<PgPool>,
+    req: HttpRequest,
+    chemin: web::Path<Uuid>,
+    body: web::Json<SuiviRequest>,
+) -> Result<HttpResponse, ApiErreur> {
+    let moi = extraire_utilisateur_id(&req)
+        .ok_or_else(|| ApiErreur::NonAutorise("Authentification requise".to_string()))?;
+    let id = chemin.into_inner();
+    let (suivi, lien) = crate::services::evenement_rappels::valider_suivi(body.suivi.as_deref(), body.lien.as_deref())?;
+    let fait: Option<(Option<String>, Option<String>)> = sqlx::query_as(
+        "UPDATE media_content.evenement
+            SET suivi = $3, lien_en_ligne = COALESCE($4, CASE WHEN $3 = 'page' THEN lien_en_ligne END),
+                updated_at = NOW()
+          WHERE id = $1 AND cree_par = $2 AND deleted_at IS NULL
+        RETURNING suivi, lien_en_ligne",
+    )
+    .bind(id)
+    .bind(moi)
+    .bind(&suivi)
+    .bind(&lien)
+    .fetch_optional(pool.get_ref())
+    .await?;
+    let (suivi, lien) = fait.ok_or_else(|| ApiErreur::NonTrouve("Événement introuvable".into()))?;
+    Ok(HttpResponse::Ok().json(ApiResponse {
+        success: true,
+        data: Some(serde_json::json!({ "suivi": suivi, "lien_en_ligne": lien })),
+        error: None,
+    }))
+}
+
+#[derive(serde::Deserialize, Default)]
+pub struct RappelRequest {
+    #[serde(default)]
+    pub par_email: bool,
+}
+
+/// POST /api/evenements/{id}/rappel : « Me prévenir ». Rejouable : le choix
+/// de l'e-mail se met à jour, un rappel déjà parti ne repart pas.
+pub async fn poser_rappel(
+    pool: web::Data<PgPool>,
+    req: HttpRequest,
+    chemin: web::Path<Uuid>,
+    body: Option<web::Json<RappelRequest>>,
+) -> Result<HttpResponse, ApiErreur> {
+    let moi = extraire_utilisateur_id(&req)
+        .ok_or_else(|| ApiErreur::NonAutorise("Authentification requise".to_string()))?;
+    let id = chemin.into_inner();
+    let par_email = body.map(|b| b.par_email).unwrap_or(false);
+    let debut: Option<chrono::DateTime<chrono::Utc>> = sqlx::query_scalar(
+        "SELECT date_heure_debut FROM media_content.evenement
+          WHERE id = $1 AND deleted_at IS NULL AND etat = 'publie'",
+    )
+    .bind(id)
+    .fetch_optional(pool.get_ref())
+    .await?;
+    let debut = debut.ok_or_else(|| ApiErreur::NonTrouve("Événement introuvable".into()))?;
+    if debut <= chrono::Utc::now() {
+        return Err(ApiErreur::Conflit("L'événement a déjà commencé.".into()));
+    }
+    sqlx::query(
+        "INSERT INTO media_content.evenement_rappel (evenement_id, membre_id, par_email)
+         VALUES ($1, $2, $3)
+         ON CONFLICT (evenement_id, membre_id) DO UPDATE SET par_email = EXCLUDED.par_email",
+    )
+    .bind(id)
+    .bind(moi)
+    .bind(par_email)
+    .execute(pool.get_ref())
+    .await?;
+    Ok(HttpResponse::Ok().json(ApiResponse {
+        success: true,
+        data: Some(serde_json::json!({ "actif": true, "par_email": par_email })),
+        error: None,
+    }))
+}
+
+/// DELETE /api/evenements/{id}/rappel
+pub async fn retirer_rappel(
+    pool: web::Data<PgPool>,
+    req: HttpRequest,
+    chemin: web::Path<Uuid>,
+) -> Result<HttpResponse, ApiErreur> {
+    let moi = extraire_utilisateur_id(&req)
+        .ok_or_else(|| ApiErreur::NonAutorise("Authentification requise".to_string()))?;
+    sqlx::query("DELETE FROM media_content.evenement_rappel WHERE evenement_id = $1 AND membre_id = $2")
+        .bind(chemin.into_inner())
+        .bind(moi)
+        .execute(pool.get_ref())
+        .await?;
+    Ok(HttpResponse::Ok().json(ApiResponse {
+        success: true,
+        data: Some(serde_json::json!({ "actif": false })),
+        error: None,
+    }))
+}
+
+#[derive(serde::Deserialize)]
+pub struct DesabonnementRequest {
+    pub jeton: Uuid,
+}
+
+/// POST /api/evenements/rappels/desabonnement : le lien de l'e-mail, sans
+/// connexion. Le rappel reste dans la cloche ; plus d'e-mail pour lui.
+pub async fn desabonner_rappel(
+    pool: web::Data<PgPool>,
+    body: web::Json<DesabonnementRequest>,
+) -> Result<HttpResponse, ApiErreur> {
+    let titre: Option<String> = sqlx::query_scalar(
+        "UPDATE media_content.evenement_rappel r SET par_email = FALSE
+           FROM media_content.evenement e
+          WHERE r.jeton = $1 AND e.id = r.evenement_id
+        RETURNING e.titre",
+    )
+    .bind(body.jeton)
+    .fetch_optional(pool.get_ref())
+    .await?;
+    let titre = titre.ok_or_else(|| ApiErreur::NonTrouve("Lien de désabonnement inconnu".into()))?;
+    Ok(HttpResponse::Ok().json(ApiResponse {
+        success: true,
+        data: Some(serde_json::json!({ "titre": titre })),
+        error: None,
+    }))
+}
+
+/// Mes rappels parmi ces événements (lus à chaque page du fil, jamais gardés).
+pub async fn mes_rappels(pool: &PgPool, membre: Uuid, ids: &[Uuid]) -> std::collections::HashMap<Uuid, bool> {
+    if ids.is_empty() {
+        return Default::default();
+    }
+    sqlx::query_as::<_, (Uuid, bool)>(
+        "SELECT evenement_id, par_email FROM media_content.evenement_rappel
+          WHERE membre_id = $1 AND evenement_id = ANY($2)",
+    )
+    .bind(membre)
+    .bind(ids)
+    .fetch_all(pool)
+    .await
+    .map(|v| v.into_iter().collect())
+    .unwrap_or_default()
 }

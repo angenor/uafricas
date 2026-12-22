@@ -44,6 +44,7 @@ export const ICONES_MENU = {
   'arrow-right': ['M5 12l14 0', 'M13 18l6 -6', 'M13 6l6 6'],
   'x': ['M18 6l-12 12', 'M6 6l12 12'],
   'info-circle': ['M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0', 'M12 9h.01', 'M11 12h1v4h1'],
+  'heart': ['M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572'],
 } satisfies Record<string, string[]>
 
 export type NomIconeMenu = keyof typeof ICONES_MENU

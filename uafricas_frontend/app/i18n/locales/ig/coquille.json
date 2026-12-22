@@ -13,6 +13,7 @@
     "fermer": "mechie",
     "capitale": "Isi obodo:",
     "categories": {
+      "fil": "N'akụkọ ndị ọhụrụ",
       "applications": "Ngwa",
       "evenements": "Ihe omume",
       "marche": "Ahịa Afrịka",
@@ -366,5 +367,43 @@
   },
   "editeur": {
     "placeholder": "Malite ide ọdịnaya gị…"
+  },
+  "cloche": {
+    "titre": "Ọkwa",
+    "aria_nouvelles": "Ọkwa, {n} ọhụrụ | Ọkwa, {n} ọhụrụ",
+    "nouvelles": "{n} ọhụrụ | {n} ọhụrụ",
+    "tout_lu": "Kaa ha niile dịka agụrụ",
+    "regler": "Hazie ọkwa",
+    "prevenir": "Gwa m maka",
+    "reglage_jeu": "Egwuregwu: asọmpi abụọ, otu, asọmpi",
+    "reglage_amis": "Ndị enyi m: arịrịọ, mmeghachi, nkọwa",
+    "reglage_applications": "Ngwa: baajị, mbipụta",
+    "courriel": "Natakwa email kwa",
+    "courriel_aide": "Maka egwuregwu: nsonaazụ otu, usoro, asọmpi.",
+    "enregistre": "Echekwala ntọala.",
+    "filtres_aria": "Họchaa ọkwa",
+    "filtre": {
+      "tout": "Ha niile",
+      "non_lues": "Agụbeghị",
+      "jeu": "Egwuregwu",
+      "amis": "Ndị enyi",
+      "applications": "Ngwa"
+    },
+    "groupe": {
+      "aujourdhui": "Taa",
+      "semaine": "N’izu a",
+      "plus_tot": "Na mbụ"
+    },
+    "accepter": "Nabata",
+    "plus_tard": "Emesịa",
+    "voir_ligue": "Hụ otu",
+    "fait_ami": "Unu bụ enyi ugbu a.",
+    "fait_duel": "Anabatala asọmpi: ọ bụ oge gị.",
+    "fait_plus_tard": "Ncheta n’ime awa 24.",
+    "echec": "Ọ gaghị ekwe omume ugbu a. Nwaa ọzọ.",
+    "aucune": "Ọ dịghị ihe ọhụrụ.",
+    "aucune_filtre": "Ọ dịghị ihe na nhọcha a.",
+    "plus_anciennes": "Ndị ochie",
+    "voir_toutes": "Hụ ọkwa niile"
   }
 }

@@ -96,5 +96,18 @@
     "niveau_1": "Inscrit avec son e-mail",
     "niveau_2": "Numéro de téléphone renseigné",
     "niveau_3": "Identité validée"
+  },
+  "recadrer": {
+    "aide": "Glissez l’image pour la placer, agrandissez-la avec le curseur.",
+    "zone": "Image à recadrer : glissez-la, ou déplacez-la avec les flèches du clavier",
+    "zoom": "Agrandir",
+    "annuler": "Annuler",
+    "valider": "Enregistrer",
+    "erreur": "L’image n’a pas pu être enregistrée. Réessayez.",
+    "changer_couverture": "Changer la couverture",
+    "ajouter_couverture": "Ajouter une couverture",
+    "changer_photo": "Changer la photo",
+    "titre_couverture": "Votre couverture",
+    "titre_photo": "Votre photo"
   }
 }

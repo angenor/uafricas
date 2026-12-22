@@ -96,5 +96,18 @@
     "niveau_1": "Inscrito com o e-mail",
     "niveau_2": "Número de telefone indicado",
     "niveau_3": "Identidade validada"
+  },
+  "recadrer": {
+    "aide": "Arraste a imagem para a posicionar e amplie-a com o cursor.",
+    "zone": "Imagem a recortar: arraste-a ou mova-a com as setas do teclado",
+    "zoom": "Ampliar",
+    "annuler": "Cancelar",
+    "valider": "Guardar",
+    "erreur": "Não foi possível guardar a imagem. Tente de novo.",
+    "changer_couverture": "Mudar a capa",
+    "ajouter_couverture": "Adicionar uma capa",
+    "changer_photo": "Mudar a foto",
+    "titre_couverture": "A sua capa",
+    "titre_photo": "A sua foto"
   }
 }

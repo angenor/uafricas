@@ -96,5 +96,18 @@
     "niveau_1": "Bindu na ak imeelam",
     "niveau_2": "Joxe na nimero telefonam",
     "niveau_3": "Dëggal nañu ki mu doon"
+  },
+  "recadrer": {
+    "aide": "Xëccal nataal bi ngir teg ko, magalal ko ak kurso bi.",
+    "zone": "Nataal bu ñuy dagg: xëccal ko, walla nga yëngal ko ak fiti klawie bi",
+    "zoom": "Magal",
+    "annuler": "Neenal",
+    "valider": "Denc",
+    "erreur": "Mënuñu woon a denc nataal bi. Jéemaat.",
+    "changer_couverture": "Soppi kuwerteer bi",
+    "ajouter_couverture": "Yokk kuwerteer",
+    "changer_photo": "Soppi nataal bi",
+    "titre_couverture": "Sa kuwerteer",
+    "titre_photo": "Sa nataal"
   }
 }

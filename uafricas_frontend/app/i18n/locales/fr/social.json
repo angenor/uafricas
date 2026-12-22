@@ -106,7 +106,9 @@
     "aucune_conversation_aide": "Faites-vous des ami(e)s pour commencer à discuter.",
     "conversation_verrouillee": "Conversation verrouillée",
     "aucun_message_demarrer": "Aucun message, démarrez la conversation",
-    "aucune_conversation_pour": "Aucune conversation ne correspond à « {terme} »."
+    "aucune_conversation_pour": "Aucune conversation ne correspond à « {terme} ».",
+    "reponse_statut": "Réponse à votre Africanité",
+    "reponse_statut_defi": "Réponse à votre défi « {defi} »"
   },
   "salle": {
     "preparation": "Préparation de la salle…",

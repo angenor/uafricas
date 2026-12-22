@@ -106,7 +106,9 @@
     "aucune_conversation_aide": "Mee ndị enyi iji malite ịkparịta ụka.",
     "conversation_verrouillee": "A kpọchiri mkparịta ụka",
     "aucun_message_demarrer": "Enweghị ozi, malite mkparịta ụka",
-    "aucune_conversation_pour": "Enweghị mkparịta ụka dabara na “{terme}”."
+    "aucune_conversation_pour": "Enweghị mkparịta ụka dabara na “{terme}”.",
+    "reponse_statut": "Azịza na Africanité gị",
+    "reponse_statut_defi": "Azịza na ịma aka gị «{defi}»"
   },
   "salle": {
     "preparation": "Ọ na-akwado ọnụ ụlọ…",

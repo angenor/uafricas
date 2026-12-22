@@ -292,5 +292,43 @@
     "filtres": "Izihlungi",
     "annee": "Unyaka",
     "zone": "Isifunda"
+  },
+  "suivi": {
+    "question": "Ungakulandela kanjani ukude?",
+    "choix": {
+      "africalive": "Bukhoma ku-Africalive",
+      "page": "Ikhasi noma inkundla yezokuxhumana",
+      "sur_place": "Endaweni kuphela"
+    },
+    "lien": "Isixhumanisi sekhasi, sokusakaza bukhoma noma sevidiyo",
+    "a_distance": "Landela ukude",
+    "sans_lien": "Ngaphandle kwesixhumanisi, abakhona kuphela abazokubona.",
+    "ajouter_lien": "Engeza isixhumanisi",
+    "ajouter": "Engeza",
+    "annuler": "Khansela",
+    "me_prevenir": "Ngikhumbuze",
+    "serez_prevenu": "Uzokhunjuzwa",
+    "par_email": "Nange-imeyili",
+    "dans_min": "emizuzwini engu-{n}",
+    "dans_h": "emahoreni angu-{n}",
+    "rejoindre_direct": "Joyina okubukhoma",
+    "fini": "Kuphelile",
+    "revoir": "Buka futhi",
+    "sur_place": "Endaweni",
+    "voir_page": "Bona ikhasi",
+    "suivre_sur": "Landela ku-{nom}",
+    "rejoindre_sur": "Joyina ku-{nom}",
+    "erreurs": {
+      "choisir": "Sho ukuthi umcimbi ungalandelwa kanjani ukude.",
+      "lien": "Isixhumanisi kufanele siqale ngo-https:// futhi sikhombe ikheli.",
+      "rappel": "Isikhumbuzi asikwazanga ukulondolozwa.",
+      "enregistrer": "Isixhumanisi asikwazanga ukulondolozwa."
+    }
+  },
+  "desabonnement": {
+    "titre": "Isikhumbuzi somcimbi",
+    "fait": "Ngeke usathola ama-imeyili mayelana no-«{titre}». Isikhumbuzi sihlala ezaziso zesayithi.",
+    "erreur": "Lesi sixhumanisi sokuzikhipha asisebenzi.",
+    "retour": "Bona imicimbi"
   }
 }

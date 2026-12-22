@@ -96,5 +96,18 @@
     "niveau_1": "Winndiima e iimeel",
     "niveau_2": "Limoore telefoŋ hokkaama",
     "niveau_3": "Innitol goonɗinaama"
+  },
+  "recadrer": {
+    "aide": "Ŋoor natal ngal ngam waɗde ɗum e nokku mum, mawnin ɗum e curseur.",
+    "zone": "Natal ngal taƴetee: ŋoor ɗum, walla dirtin ɗum e fiyɗe clavier",
+    "zoom": "Mawnin",
+    "annuler": "Haaytu",
+    "valider": "Mooftu",
+    "erreur": "Natal ngal waawaa mooftaade. Etu kadi.",
+    "changer_couverture": "Waylu tuddungal",
+    "ajouter_couverture": "Ɓeydu tuddungal",
+    "changer_photo": "Waylu natal",
+    "titre_couverture": "Tuddungal maa",
+    "titre_photo": "Natal maa"
   }
 }

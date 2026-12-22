@@ -1,11 +1,12 @@
 /**
- * Africanité : publications éphémères du fil (spec 012, périmètre P1).
+ * Africanité : les statuts de 24 heures (spec 012, puis fil v2, étape 4).
  *
- * Le serveur renvoie les africanités DÉJÀ GROUPÉES par auteur et déjà
- * ordonnées : le lecteur d'abord, puis ceux qui ont du nouveau. Regrouper ou
- * retrier côté client reproduirait une règle qui vit déjà dans la requête, et
- * les deux finiraient par diverger.
+ * Le serveur renvoie les statuts DÉJÀ GROUPÉS par auteur et ordonnés (moi,
+ * puis ceux qui ont du nouveau). Il décide qui voit quoi (amis sans blocage),
+ * le défi du jour, et signe les adresses des fichiers pour ce lecteur seul.
  */
+import type { ResumeReactions } from '~/utils/reactionsFil'
+import type { DefiAfricanite } from '~/utils/defisAfricanite'
 
 export type FormeAfricanite = 'image' | 'video' | 'texte'
 
@@ -13,16 +14,21 @@ export interface AfricaniteAPI {
   id: string
   forme: FormeAfricanite
   media_url: string | null
+  vignette_url: string | null
   texte: string | null
   couleur_fond: string | null
   legende: string | null
+  defi: DefiAfricanite | null
+  duree_s: number | null
+  /** Vidéo en conversion : visible de l'auteur seul. */
+  en_preparation: boolean
+  duel_id: string | null
   expire_at: string
   created_at: string
-  /** Le lecteur courant l'a-t-il déjà regardée ? */
   vue: boolean
-  /** Absent quand le lecteur n'est pas l'auteur, nul ne voit les lecteurs
-   *  d'une africanité qui n'est pas la sienne. */
+  /** Servi à l'auteur seul. */
   nombre_vues?: number
+  reactions: ResumeReactions
 }
 
 export interface AuteurAfricanitesAPI {
@@ -31,133 +37,162 @@ export interface AuteurAfricanitesAPI {
   prenom: string
   photo_url: string | null
   est_moi: boolean
-  /** Pilote l'anneau de la pastille : il reste quelque chose à voir. */
   a_du_nouveau: boolean
+  /** A relevé le défi du jour : l'étoile de la rangée. */
+  defi_du_jour: boolean
   africanites: AfricaniteAPI[]
 }
 
-interface ApiResponse<T> {
-  success: boolean
-  data: T | null
-  error: string | null
+export interface MembreDuel { id: string, prenom: string | null, nom: string | null, photo_url: string | null }
+
+export interface JoueurDuel extends MembreDuel {
+  photo_url_duel: string | null
+  a_poste: boolean
+  voix: number | null
 }
 
-export const COULEURS_AFRICANITE = [
-  '#A74916', '#1C8C1C', '#1E3A5F', '#6B2C5B', '#2F4F4F', '#800020']
+export interface DuelAPI {
+  id: string
+  defi: DefiAfricanite
+  etat: 'attente' | 'fixe' | 'refuse' | 'annule'
+  phase: 'attente' | 'a_venir' | 'en_cours' | 'termine' | 'clos'
+  mon_role: 'lanceur' | 'adversaire' | 'invite' | 'votant'
+  lanceur: MembreDuel
+  adversaire: MembreDuel | null
+  ouvert_a_tous: boolean
+  quand: string | null
+  propose_par: string
+  mot: string | null
+  debut_at: string | null
+  fin_at: string | null
+  a_repondre: boolean
+  peut_poster: boolean
+  peut_voter: boolean
+  mon_vote: string | null
+  joueurs: JoueurDuel[]
+}
 
-export const TEXTE_MAX_AFRICANITE = 280
+export interface DefiDuJourAPI {
+  defi: DefiAfricanite
+  fin_at: string
+  moi_releve: boolean
+  amis: (MembreDuel & { image_url: string | null })[]
+}
+
+export interface EnvoiAfricanite {
+  fichier: File
+  forme: 'image' | 'video'
+  legende?: string
+  defi?: DefiAfricanite | null
+  duelId?: string | null
+}
+
+/** Poids d'une vidéo, comme le serveur (100 Mo). */
+export const VIDEO_POIDS_MAX_AFRICANITE = 100 * 1024 * 1024
+export const LEGENDE_MAX_AFRICANITE = 90
 
 export function useAfricanite() {
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBaseUrl as string
   const userStore = useUserStore()
+  const { refreshAccessToken } = useAuth()
   const { t } = useI18n()
 
-  const authHeaders = (): Record<string, string> =>
+  const entetes = (): Record<string, string> =>
     userStore.accessToken ? { Authorization: `Bearer ${userStore.accessToken}` } : {}
 
   /** Chemin relatif servi par le backend → URL absolue. */
-  const resoudreMedia = (url: string | null): string | null => {
+  const resoudreMedia = (url: string | null | undefined): string | null => {
     if (!url) return null
     return url.startsWith('http') ? url : `${apiBase}${url}`
   }
 
-  const chargement = ref(false)
-  const erreur = ref<string | null>(null)
+  const appel = async <T>(methode: 'GET' | 'POST' | 'PUT' | 'DELETE', chemin: string, corps?: object): Promise<T> => {
+    const lancer = () => $fetch<{ data: T }>(`${apiBase}/api/africanites${chemin}`, {
+      method: methode,
+      headers: entetes(),
+      // Nginx de production refuse un POST sans corps.
+      body: methode === 'GET' ? undefined : (corps ?? {}),
+    })
+    try {
+      return (await lancer()).data
+    }
+    catch (e) {
+      const statut = (e as { status?: number })?.status ?? (e as { statusCode?: number })?.statusCode
+      if (statut === 401 && await refreshAccessToken()) return (await lancer()).data
+      throw e
+    }
+  }
 
-  /**
-   * Liste les africanités visibles. Renvoie un tableau VIDE et non `null` en
-   * cas d'échec : la rangée doit se rendre quoi qu'il arrive, son cercle « + »
-   * étant une entrée en soi.
-   */
+  /** Le message d'erreur du serveur, sans son préfixe technique. */
+  const messageDe = (e: unknown, repli: string): string => {
+    const brut = (e as { data?: { error?: string } })?.data?.error ?? ''
+    return brut.replace(/^[^:]{1,30}:\s*/, '') || repli
+  }
+
+  /** Vide en cas d'échec : la rangée se rend quoi qu'il arrive. */
   const listerAfricanites = async (): Promise<AuteurAfricanitesAPI[]> => {
     if (!userStore.isAuthenticated) return []
-    chargement.value = true
-    erreur.value = null
     try {
-      const reponse = await $fetch<ApiResponse<AuteurAfricanitesAPI[]>>(
-        `${apiBase}/api/africanites`,
-        { headers: authHeaders() })
-      return reponse.data ?? []
+      return await appel<AuteurAfricanitesAPI[]>('GET', '')
     }
-    catch (e: unknown) {
-      erreur.value = e instanceof Error ? e.message : t('publications.africanite.erreur_reseau')
+    catch (e) {
       console.error('Erreur listerAfricanites:', e)
       return []
     }
-    finally {
-      chargement.value = false
-    }
   }
 
-  /** Publie la forme « texte sur fond coloré », aucun fichier déposé. */
-  const publierTexte = async (
-    texte: string,
-    couleurFond: string,
-    legende?: string): Promise<boolean> => {
-    erreur.value = null
-    try {
-      await $fetch(`${apiBase}/api/africanites/texte`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...authHeaders() },
-        body: { texte, couleur_fond: couleurFond, legende: legende || undefined },
-      })
-      return true
-    }
-    catch (e: any) {
-      erreur.value = e?.data?.error || e?.message || t('publications.africanite.publication_impossible')
-      return false
-    }
+  /**
+   * Publie une photo ou une vidéo. `XMLHttpRequest` pour la progression : une
+   * vidéo de 100 Mo sur un réseau mobile prend du temps.
+   */
+  const publier = async (envoi: EnvoiAfricanite, surProgression: (p: number) => void): Promise<{ en_preparation: boolean }> => {
+    await refreshAccessToken()
+    const corps = new FormData()
+    corps.append('forme', envoi.forme)
+    if (envoi.legende?.trim()) corps.append('legende', envoi.legende.trim())
+    if (envoi.defi) corps.append('defi', envoi.defi)
+    if (envoi.duelId) corps.append('duel_id', envoi.duelId)
+    // Le fichier en dernier : le serveur lit la forme avant le média.
+    corps.append('media', envoi.fichier)
+    return await new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest()
+      xhr.open('POST', `${apiBase}/api/africanites/media`)
+      for (const [cle, valeur] of Object.entries(entetes())) xhr.setRequestHeader(cle, valeur)
+      xhr.upload.onprogress = (e) => { if (e.lengthComputable) surProgression(Math.floor((e.loaded / e.total) * 100)) }
+      xhr.onerror = () => reject(new Error(t('accueil.africanite.erreurs.envoi')))
+      xhr.onload = () => {
+        let r: { data?: { en_preparation: boolean }, error?: string } = {}
+        try { r = JSON.parse(xhr.responseText) }
+        catch { /* réponse du serveur web, sans JSON */ }
+        if (xhr.status >= 200 && xhr.status < 300 && r.data) return resolve(r.data)
+        if (xhr.status === 413) return reject(new Error(t('accueil.africanite.erreurs.trop_lourde')))
+        reject(new Error((r.error ?? '').replace(/^[^:]{1,30}:\s*/, '') || t('accueil.africanite.erreurs.envoi')))
+      }
+      xhr.send(corps)
+    })
   }
 
-  /** Publie une image ou une vidéo courte. Le fichier part en multipart : un
-   *  fichier ne se transporte pas en JSON. */
-  const publierMedia = async (
-    fichier: File,
-    forme: 'image' | 'video',
-    legende?: string): Promise<boolean> => {
-    erreur.value = null
-    const donnees = new FormData()
-    donnees.append('media', fichier)
-    donnees.append('forme', forme)
-    if (legende) donnees.append('legende', legende)
-    try {
-      await $fetch(`${apiBase}/api/africanites/media`, {
-        method: 'POST',
-        // Pas de `Content-Type` : le navigateur doit poser lui-même la
-        // frontière multipart, et l'imposer à la main la casserait.
-        headers: authHeaders(),
-        body: donnees,
-      })
-      return true
-    }
-    catch (e: any) {
-      erreur.value = e?.data?.error || e?.message || t('publications.africanite.publication_impossible')
-      return false
-    }
-  }
-
-  /** Marque comme vue. Best-effort : l'échec ne doit pas interrompre la
-   *  lecture en cours, l'anneau se corrigera au rechargement suivant. */
+  /** Best-effort : l'anneau se corrigera au rechargement suivant. */
   const marquerVue = async (africaniteId: string): Promise<void> => {
-    try {
-      await $fetch(`${apiBase}/api/africanites/${africaniteId}/vue`, {
-        method: 'POST',
-        headers: authHeaders(),
-      })
-    }
-    catch (e: unknown) {
-      console.error('Erreur marquerVue:', e)
-    }
+    try { await appel('POST', `/${africaniteId}/vue`) }
+    catch (e) { console.error('Erreur marquerVue:', e) }
   }
 
   return {
-    chargement,
-    erreur,
     resoudreMedia,
+    messageDe,
     listerAfricanites,
-    publierTexte,
-    publierMedia,
+    publier,
     marquerVue,
+    retirer: (id: string) => appel<object>('DELETE', `/${id}`),
+    repondre: (id: string, texte: string) => appel<{ conversation_id: string }>('POST', `/${id}/reponse`, { texte }),
+    defiDuJour: () => appel<DefiDuJourAPI>('GET', '/defi'),
+    duels: () => appel<{ mes: DuelAPI[], a_voter: DuelAPI[] }>('GET', '/duels'),
+    lancerDuel: (corps: { defi: DefiAfricanite, ami_id: string | null, quand: string | null, mot: string | null }) =>
+      appel<{ id: string }>('POST', '/duels', corps),
+    deciderDuel: (id: string, action: 'accepter' | 'autre_jour' | 'refuser' | 'annuler', quand?: string) =>
+      appel<object>('PUT', `/duels/${id}`, { action, quand: quand ?? null }),
+    voterDuel: (id: string, pour: string) => appel<object>('POST', `/duels/${id}/vote`, { pour }),
   }
 }

@@ -106,7 +106,9 @@
     "aucune_conversation_aide": "Ẹ ní àwọn ọ̀rẹ́ láti bẹ̀rẹ̀ ìjíròrò.",
     "conversation_verrouillee": "A ti ti ìjíròrò pa",
     "aucun_message_demarrer": "Kò sí ìfiránṣẹ́, ẹ bẹ̀rẹ̀ ìjíròrò",
-    "aucune_conversation_pour": "Kò sí ìjíròrò tó bá « {terme} » mu."
+    "aucune_conversation_pour": "Kò sí ìjíròrò tó bá « {terme} » mu.",
+    "reponse_statut": "Èsì sí Africanité rẹ",
+    "reponse_statut_defi": "Èsì sí ìpèníjà rẹ «{defi}»"
   },
   "salle": {
     "preparation": "Ń pèsè yàrá sílẹ̀…",

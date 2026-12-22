@@ -292,5 +292,43 @@
     "filtres": "Matattara",
     "annee": "Shekara",
     "zone": "Shiyya"
+  },
+  "suivi": {
+    "question": "Yaya za a bi shi daga nesa?",
+    "choix": {
+      "africalive": "Kai tsaye a Africalive",
+      "page": "Shafi ko kafar sada zumunta",
+      "sur_place": "A wurin kawai"
+    },
+    "lien": "Hanyar shafin, kai tsaye ko taron bidiyo",
+    "a_distance": "Bi daga nesa",
+    "sans_lien": "Ba tare da hanya ba, waɗanda ke wurin kaɗai za su gani.",
+    "ajouter_lien": "Ƙara hanya",
+    "ajouter": "Ƙara",
+    "annuler": "Soke",
+    "me_prevenir": "Tunatar da ni",
+    "serez_prevenu": "Za a tunatar da kai",
+    "par_email": "Ta imel ma",
+    "dans_min": "cikin minti {n}",
+    "dans_h": "cikin awa {n}",
+    "rejoindre_direct": "Shiga kai tsaye",
+    "fini": "Ya ƙare",
+    "revoir": "Sake kallo",
+    "sur_place": "A wurin",
+    "voir_page": "Duba shafin",
+    "suivre_sur": "Bi a {nom}",
+    "rejoindre_sur": "Shiga ta {nom}",
+    "erreurs": {
+      "choisir": "Faɗi yadda za a bi taron daga nesa.",
+      "lien": "Dole hanyar ta fara da https:// kuma ta nuna adireshi.",
+      "rappel": "Ba a iya ajiye tunatarwar ba.",
+      "enregistrer": "Ba a iya ajiye hanyar ba."
+    }
+  },
+  "desabonnement": {
+    "titre": "Tunatarwar taro",
+    "fait": "Ba za ka ƙara karɓar imel game da «{titre}» ba. Tunatarwar tana nan a sanarwar shafin.",
+    "erreur": "Wannan hanyar dainawa ba ta da inganci.",
+    "retour": "Duba taruka"
   }
 }

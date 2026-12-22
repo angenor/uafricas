@@ -292,5 +292,43 @@
     "filtres": "Suɓorɗe",
     "annee": "Hitaande",
     "zone": "Diiwaan"
+  },
+  "suivi": {
+    "question": "No njokkirten ɗum gila goɗɗungol?",
+    "choix": {
+      "africalive": "Ko e taariindi e Africalive",
+      "page": "Hello walla jokkondiral renndo",
+      "sur_place": "E nokku oo tan"
+    },
+    "lien": "Jokkol hello, taariindi walla wideyoo",
+    "a_distance": "Jokkugol gila goɗɗungol",
+    "sans_lien": "Ko aldaa e jokkol, ɓe ngonɗaa ɗoon tan njiyata ɗum.",
+    "ajouter_lien": "Ɓeydu jokkol",
+    "ajouter": "Ɓeydu",
+    "annuler": "Haaytu",
+    "me_prevenir": "Siftorɗin mi",
+    "serez_prevenu": "A siftorte",
+    "par_email": "E iimeel kadi",
+    "dans_min": "e nder hojomaaji {n}",
+    "dans_h": "e nder waktuuji {n}",
+    "rejoindre_direct": "Naat e taariindi",
+    "fini": "Gasii",
+    "revoir": "Ndaar kadi",
+    "sur_place": "E nokku oo",
+    "voir_page": "Yiy hello oo",
+    "suivre_sur": "Jokku e {nom}",
+    "rejoindre_sur": "Naat e {nom}",
+    "erreurs": {
+      "choisir": "Wiy no huunde nde jokkortee gila goɗɗungol.",
+      "lien": "Jokkol ngol foti fuɗɗoráde e https:// e holliráde ñiiɓirde.",
+      "rappel": "Siftorde nde waawaa danndeede.",
+      "enregistrer": "Jokkol ngol waawaa danndeede."
+    }
+  },
+  "desabonnement": {
+    "titre": "Siftorde huunde",
+    "fait": "A heɓataa iimeel kadi baɗɗo «{titre}». Siftorde nde heddii e kabaruuji lowre ndee.",
+    "erreur": "Jokkol ngol ngol yiyaaka.",
+    "retour": "Yiy huuɓe"
   }
 }

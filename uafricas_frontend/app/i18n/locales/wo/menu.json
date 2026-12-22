@@ -11,7 +11,9 @@
     "ranger_aria": "Lempal kolonu menu bi",
     "rouvrir_aria": "Ubbiwaatal kolonu menu bi",
     "fermer_panneau": "Tëjal",
-    "autres_applications": "Yeneen aplikaasiyoŋ : {categorie}"
+    "autres_applications": "Yeneen aplikaasiyoŋ : {categorie}",
+    "engager": "Bokk ci",
+    "se_divertir": "Fowe"
   },
   "explorer": {
     "titre": "Wërël",
@@ -143,7 +145,9 @@
     "titre": "Jëfal",
     "slogan": "Afrig, benn Nasiyoŋ ngir yokkute bu yàgg",
     "meta_description": "Ñaar-fukki aplikaasiyoŋ ak benn yu AfricanS, ñu séddale leen ci juróom-benni xeet.",
-    "voir_tout": "Gis lépp"
+    "voir_tout": "Gis lépp",
+    "commencer_titre": "Xamuloo fan ngay tàmbalee?",
+    "commencer_texte": "Joxe xalaat, may benn waxtu ci sa xam-xam, jàngale lakk: tànnal sa anam bokk."
   },
   "categorie": {
     "applications": "Aplikaasiyoŋ",
@@ -162,5 +166,54 @@
     "p8": "Bërëbu tuurism bu Afrig",
     "p9": "Jikko yu rafet ak jëf yu baax",
     "p10": "Làkki réewi Afrig"
+  },
+  "engager": {
+    "titre": "Bokk ci",
+    "chapeau": "Def lu am solo ngir yokkuteg kontinaa bi. Tànnal fan ngay tàmbalee.",
+    "organisation": "Ndax yaa ngi teewe benn mbootaay?",
+    "organisation_aide": "Bokkal ci sunu mbooloo ay àndandoo.",
+    "partenaire": "Nekk àndandoo",
+    "facons": {
+      "expertise": {
+        "titre": "Indi sama xam-xam",
+        "texte": "Séddoo sa xam-xam ak kontinaa bi: wér-gi-yaram, yoon, koppar, mbay…",
+        "geste": "Nekk boroom xam-xam"
+      },
+      "financer": {
+        "titre": "Tëral benn mbir",
+        "texte": "Wallal ay jëf yu am solo, ca réew ma walla ci sa wet.",
+        "geste": "Tëral"
+      },
+      "innovation": {
+        "titre": "Séddoo benn sos",
+        "texte": "Xamle benn xalaat bu bees, benn sos walla benn mën-mën.",
+        "geste": "Séddoo"
+      },
+      "idee": {
+        "titre": "Joxe benn xalaat",
+        "texte": "Ngir sa dëkk walla sa réew. Ñeneen ñu koy gënal ak yaw.",
+        "geste": "Joxe"
+      },
+      "initiative": {
+        "titre": "Bokk ci benn jëf",
+        "texte": "Benn atelier, benn daara walla benn mbootaay ci sa wet day wut ay loxo.",
+        "geste": "Xool jëf yi"
+      },
+      "langue": {
+        "titre": "Jàngale benn lakk",
+        "texte": "Jiite benn ndaje, denc benn baat, dëggal yu ñeneen.",
+        "geste": "Jàngale"
+      },
+      "mission": {
+        "titre": "Dem ci benn liggéey",
+        "texte": "Benn dal ci ay ayubés ngir tàggat, faj walla tabax.",
+        "geste": "Xool liggéey yi"
+      },
+      "pratique": {
+        "titre": "Nuyu benn jëf ju baax",
+        "texte": "Xamle li dox, ngir ñeneen ñu ko jël.",
+        "geste": "Nuyu"
+      }
+    }
   }
 }

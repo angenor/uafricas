@@ -13,6 +13,7 @@
     "fermer": "tëj",
     "capitale": "Péey :",
     "categories": {
+      "fil": "Ci xibaar yi",
       "applications": "Aplikaasioŋ yi",
       "evenements": "Xew-xew yi",
       "marche": "Marse Afrig",
@@ -366,5 +367,43 @@
   },
   "editeur": {
     "placeholder": "Tàmbalil a bind sa mbind..."
+  },
+  "cloche": {
+    "titre": "Yëgle",
+    "aria_nouvelles": "Yëgle, {n} bu bees | Yëgle, {n} yu bees",
+    "nouvelles": "{n} bu bees | {n} yu bees",
+    "tout_lu": "Màndargal lépp ni lu ñu jàng",
+    "regler": "Defar yëgle yi",
+    "prevenir": "Yëgal ma ci",
+    "reglage_jeu": "Po: xeex, ligue, joŋante",
+    "reglage_amis": "Samay xarit: laaj, ay tontu, tudd",
+    "reglage_applications": "Jumtukaay yi: màndarga, siiwal",
+    "courriel": "Jot itam benn e-mail",
+    "courriel_aide": "Ngir po bi: ngérte ligue, toftal, joŋante.",
+    "enregistre": "Defar yi dañu leen denc.",
+    "filtres_aria": "Tànn yëgle yi",
+    "filtre": {
+      "tout": "Lépp",
+      "non_lues": "Ñu jàngul",
+      "jeu": "Po",
+      "amis": "Xarit",
+      "applications": "Jumtukaay"
+    },
+    "groupe": {
+      "aujourdhui": "Tey",
+      "semaine": "Ayubés bii",
+      "plus_tot": "Ci kanam"
+    },
+    "accepter": "Nangu",
+    "plus_tard": "Ginnaaw",
+    "voir_ligue": "Xool ligue bi",
+    "fait_ami": "Léegi xarit ngeen.",
+    "fait_duel": "Xeex bi nangu nañ ko: yaa ngi.",
+    "fait_plus_tard": "Fàttali ci 24 waxtu.",
+    "echec": "Mënul nekk léegi. Jéemaatal.",
+    "aucune": "Dara bu bees amul.",
+    "aucune_filtre": "Dara amul ci tànn bii.",
+    "plus_anciennes": "Yu yàgg",
+    "voir_toutes": "Xool yëgle yépp"
   }
 }

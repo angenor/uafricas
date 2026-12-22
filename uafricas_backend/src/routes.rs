@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil_contenus, coffre, i18n, identite, contact};
+use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, fil_jeux, aujourdhui, cloche, reactions, publications, coffre, i18n, identite, contact};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -20,6 +20,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/renvoyer-verification", web::post().to(auth::renvoyer_verification))
                     .route("/profil", web::put().to(auth::modifier_profil))
                     .route("/profil/photo", web::post().to(auth::uploader_photo_profil))
+                    .route("/profil/couverture", web::post().to(auth::uploader_couverture))
                     .route("/changer-mot-de-passe", web::post().to(auth::changer_mot_de_passe))
                     // Profil trouvable (Retrouve Amis)
                     .route("/profil/trouvable", web::patch().to(retrouve_amis::basculer_trouvable))
@@ -603,6 +604,9 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/dashboard/tendances", web::get().to(admin::dashboard::obtenir_tendances))
                     .route("/a-traiter", web::get().to(admin::dashboard::lister_a_traiter))
                     .route("/aujourdhui", web::get().to(admin::dashboard::obtenir_aujourdhui))
+                    // Relecture des publications du fil (migration 83)
+                    .route("/fil/publications", web::get().to(admin::publications_fil::lister))
+                    .route("/fil/publications/{id}/decision", web::put().to(admin::publications_fil::decider))
                     // Audit & Logs
                     .route("/audit", web::get().to(admin::audit::lister_audit))
                     .route("/audit/{id}", web::get().to(admin::audit::obtenir_audit))
@@ -989,8 +993,36 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
             .route("/partenariats/miens", web::get().to(partenaires::mes_partenariats))
             .route("/publicites", web::post().to(partenaires::deposer_publicite))
             .route("/publicites/fil", web::get().to(partenaires::publicites_du_fil))
+            // Le fil composé par le serveur (fil v2, étape 1).
+            .route("/fil", web::get().to(fil::fil))
             // Contenus illustrés à intercaler dans le fil (sites, plats, personnes, Découvertes).
             .route("/fil/contenus", web::get().to(fil_contenus::contenus_du_fil))
+            // Jeux joués dans la carte (fil v2, étape 6) : la question sans sa réponse.
+            .route("/fil/jeux/langue", web::get().to(fil_jeux::question_langue))
+            .route("/fil/jeux/langue/{epreuve_id}", web::post().to(fil_jeux::repondre_langue))
+            .route("/fil/jeux/cuisine", web::get().to(fil_jeux::marche_cuisine))
+            .route("/fil/jeux/cuisine/{slug}", web::post().to(fil_jeux::verifier_panier))
+            // « Aujourd'hui pour vous » (fil v2, étape 7)
+            .route("/fil/aujourdhui", web::get().to(aujourdhui::lire))
+            .route("/moi/encarts/{encart}", web::put().to(aujourdhui::regler))
+            .route("/moi/gardes/{type}/{id}", web::put().to(aujourdhui::garder))
+            .route("/moi/gardes/{type}/{id}", web::delete().to(aujourdhui::ne_plus_garder))
+            // Les douze animaux (fil v2, étape 2, migration 82).
+            .route("/reactions", web::get().to(reactions::resumes))
+            .route("/reactions/{type_objet}/{objet_id}", web::put().to(reactions::reagir))
+            .route("/reactions/{type_objet}/{objet_id}", web::delete().to(reactions::retirer))
+            .route("/animaux/propositions", web::post().to(reactions::proposer_animal))
+            // Publication libre (fil v2, étape 3, migration 83). Littéraux AVANT `{id}`.
+            .route("/fil/publications", web::post().to(publications::publier))
+            .route("/fil/publications/{id}", web::get().to(publications::lire))
+            .route("/fil/publications/{id}", web::delete().to(publications::retirer))
+            .route("/fil/publications/{id}/signaler", web::post().to(publications::signaler))
+            .route("/fil/medias/{id}/{nom}", web::get().to(publications::media))
+            .route("/fil/suggestions", web::get().to(publications::suggestions))
+            .route("/moi/cercles", web::get().to(publications::mes_cercles))
+            .route("/moi/cercles", web::post().to(publications::creer_cercle))
+            .route("/moi/cercles/{id}", web::put().to(publications::modifier_cercle))
+            .route("/moi/cercles/{id}", web::delete().to(publications::supprimer_cercle))
             // Identification des membres (migration 69)
             .route("/identite", web::get().to(identite::mon_identification))
             .route("/identite", web::post().to(identite::deposer))
@@ -1072,12 +1104,17 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("", web::post().to(evenements::creer_evenement))
                     // Gestion par l'organisateur (membre), declare avant /{id}
                     .route("/mes-evenements", web::get().to(evenements::lister_mes_evenements))
+                    // Avant « /{id} » : un segment littéral serait lu comme un identifiant.
+                    .route("/rappels/desabonnement", web::post().to(evenements::desabonner_rappel))
                     .route("/{id}", web::get().to(evenements::obtenir_evenement))
                     .route("/{id}", web::put().to(evenements::modifier_mon_evenement))
                     .route("/{id}", web::delete().to(evenements::supprimer_mon_evenement))
                     .route("/{id}/couverture", web::post().to(evenements::changer_couverture_mon_evenement))
                     .route("/{id}/inscrits", web::get().to(evenements::lister_inscrits_mon_evenement))
                     .route("/{id}/inscription", web::post().to(evenements::inscrire_evenement))
+                    .route("/{id}/suivi", web::put().to(evenements::definir_suivi))
+                    .route("/{id}/rappel", web::post().to(evenements::poser_rappel))
+                    .route("/{id}/rappel", web::delete().to(evenements::retirer_rappel))
                     // Direct en streaming (feature 001-evenements-streaming)
                     .route("/{id}/direct", web::get().to(evenement_streaming::etat_direct))
                     .route("/{id}/direct/rejoindre", web::post().to(evenement_streaming::rejoindre))
@@ -1116,9 +1153,18 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     // seul handler obligerait à deviner le type de corps.
                     .route("/texte", web::post().to(africanite::creer_africanite_texte))
                     .route("/media", web::post().to(africanite::creer_africanite_media))
+                    // Fil v2, étape 4 (migration 84) : défi, duels, fichiers signés.
+                    .route("/defi", web::get().to(africanite::defi))
+                    .route("/medias/{id}/{nom}", web::get().to(africanite::media))
+                    .route("/duels", web::get().to(africanite::lister_duels))
+                    .route("/duels", web::post().to(africanite::lancer_duel))
+                    .route("/duels/{id}", web::put().to(africanite::decider_duel))
+                    .route("/duels/{id}/vote", web::post().to(africanite::voter_duel))
                     // Après les chemins littéraux : « /texte » serait sinon
                     // capté par « /{id}/vue » et parserait « texte » en UUID.
-                    .route("/{id}/vue", web::post().to(africanite::marquer_vue)),
+                    .route("/{id}/vue", web::post().to(africanite::marquer_vue))
+                    .route("/{id}/reponse", web::post().to(africanite::repondre))
+                    .route("/{id}", web::delete().to(africanite::retirer)),
             )
             // Routes annuaire des membres (profils publics)
             .service(
@@ -1169,7 +1215,9 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/conversations/{ami_id}/messages", web::get().to(messagerie::lister_messages))
                     .route("/conversations/{ami_id}/messages", web::post().to(messagerie::envoyer_message))
                     .route("/conversations/{ami_id}/lu", web::post().to(messagerie::marquer_conversation_lue))
-                    .route("/messages/{id}", web::delete().to(messagerie::supprimer_message)),
+                    .route("/messages/{id}", web::delete().to(messagerie::supprimer_message))
+                    // Réagir à un message (fil v2, étape 8)
+                    .route("/messages/{id}/reaction", web::put().to(messagerie::reagir_message)),
             )
             // Routes des rendez-vous en visioconférence (feature 001-rendez-vous-visio)
             .service(
@@ -1494,6 +1542,14 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
             .service(
                 web::scope("/notifications")
                     .route("/compteur", web::get().to(notification::compteur_notifications))
+                    // La cloche (fil v2, étape 10) : les trois magasins réunis.
+                    .route("/cloche", web::get().to(cloche::lister))
+                    .route("/cloche/compteur", web::get().to(cloche::compteur))
+                    .route("/cloche/tout-lire", web::post().to(cloche::tout_lire))
+                    .route("/cloche/{source}/{id}/lire", web::post().to(cloche::lire))
+                    .route("/cloche/{source}/{id}/plus-tard", web::post().to(cloche::plus_tard))
+                    .route("/reglages", web::get().to(cloche::reglages))
+                    .route("/reglages", web::put().to(cloche::modifier_reglages))
                     .route("", web::get().to(notification::lister_notifications))
                     .route("/{id}/lire", web::post().to(notification::marquer_lue))
                     .route("/tout-lire", web::post().to(notification::tout_marquer_lu)),

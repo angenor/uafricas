@@ -13,6 +13,7 @@
     "fermer": "fermer",
     "capitale": "Capitale :",
     "categories": {
+      "fil": "Dans le fil",
       "applications": "Applications",
       "evenements": "Événements",
       "marche": "Marché Africain",
@@ -366,5 +367,43 @@
   },
   "editeur": {
     "placeholder": "Commencez à écrire votre contenu..."
+  },
+  "cloche": {
+    "titre": "Notifications",
+    "aria_nouvelles": "Notifications, {n} nouvelle | Notifications, {n} nouvelles",
+    "nouvelles": "{n} nouvelle | {n} nouvelles",
+    "tout_lu": "Tout marquer lu",
+    "regler": "Régler les notifications",
+    "prevenir": "Me prévenir pour",
+    "reglage_jeu": "Le jeu : duels, ligues, concours",
+    "reglage_amis": "Mes amis : demandes, réactions, mentions",
+    "reglage_applications": "Les applications : badges, publications",
+    "courriel": "Recevoir aussi un e-mail",
+    "courriel_aide": "Pour le jeu : résultats de ligue, série, tournois.",
+    "enregistre": "Réglages enregistrés.",
+    "filtres_aria": "Filtrer les notifications",
+    "filtre": {
+      "tout": "Tout",
+      "non_lues": "Non lues",
+      "jeu": "Jeu",
+      "amis": "Amis",
+      "applications": "Applications"
+    },
+    "groupe": {
+      "aujourdhui": "Aujourd’hui",
+      "semaine": "Cette semaine",
+      "plus_tot": "Plus tôt"
+    },
+    "accepter": "Accepter",
+    "plus_tard": "Plus tard",
+    "voir_ligue": "Voir la ligue",
+    "fait_ami": "Vous êtes maintenant amis.",
+    "fait_duel": "Duel accepté : à vous de jouer.",
+    "fait_plus_tard": "Rappel dans 24 h.",
+    "echec": "Impossible pour le moment. Réessayez.",
+    "aucune": "Rien de nouveau.",
+    "aucune_filtre": "Rien dans ce filtre.",
+    "plus_anciennes": "Plus anciennes",
+    "voir_toutes": "Voir toutes les notifications"
   }
 }

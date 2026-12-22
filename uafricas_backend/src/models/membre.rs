@@ -9,7 +9,7 @@ use uuid::Uuid;
 
 /// Colonnes pour SELECT sur iam.utilisateur u + shared.pays p
 /// Expose uniquement des champs publics (pas d'email, telephone, etc.)
-pub const MEMBRE_COLONNES: &str = "u.id, u.nom, u.prenom, u.slug, u.photo_url,
+pub const MEMBRE_COLONNES: &str = "u.id, u.nom, u.prenom, u.slug, u.photo_url, u.couverture_url,
      u.fonction, u.ville, u.biographie,
      u.created_at AS date_inscription,
      p.nom AS pays_nom,
@@ -40,6 +40,7 @@ pub struct MembreRow {
     pub prenom: String,
     pub slug: Option<String>,
     pub photo_url: Option<String>,
+    pub couverture_url: Option<String>,
     pub fonction: Option<String>,
     pub ville: Option<String>,
     pub biographie: Option<String>,
@@ -65,6 +66,8 @@ pub struct MembreResponse {
     pub slug: Option<String>,
     #[serde(rename = "photoUrl")]
     pub photo_url: Option<String>,
+    #[serde(rename = "couvertureUrl")]
+    pub couverture_url: Option<String>,
     pub fonction: Option<String>,
     pub pays: Option<String>,
     pub ville: Option<String>,
@@ -118,6 +121,7 @@ impl MembreRow {
             prenom: self.prenom.clone(),
             slug: self.slug.clone(),
             photo_url: self.photo_url.clone(),
+            couverture_url: self.couverture_url.clone(),
             fonction: self.fonction.clone(),
             pays: self.pays_nom.clone(),
             ville: self.ville.clone(),

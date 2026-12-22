@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import type { MembreLightAPI } from '~/composables/useAmis'
+import type { MessageAPI } from '~/composables/useMessagerie'
+import { ANIMAUX, type Animal } from '~/utils/reactionsFil'
 import { useUserStore } from '~/stores/user'
 
 const props = defineProps<{
@@ -12,7 +14,33 @@ defineEmits<{ (e: 'retour'): void }>()
 const userStore = useUserStore()
 const { t } = useI18n()
 const { formaterHeure } = useFormatLocale()
-const { conversations, messages, chargementMessages, ouvrirConversation, fermerConversation, envoyerMessage, supprimerMessage } = useMessagerie()
+const { conversations, messages, chargementMessages, ouvrirConversation, fermerConversation, envoyerMessage, supprimerMessage, reagirMessage } = useMessagerie()
+
+// ── Réagir à un message (fil v2, étape 8) ──
+const RAPIDES: Animal[] = ['jaime', 'jadore', 'rire', 'emerveille', 'tendresse', 'bravo']
+const palette = ref<string | null>(null)
+const tousLesAnimaux = ref(false)
+const nomAnimal = (a: string) => t(`accueil.animaux.noms.${a}`)
+const maReaction = (m: MessageAPI) => m.reactions?.find(r => r.membre_id === moi.value)?.animal ?? null
+const basculerPalette = (id: string) => {
+  tousLesAnimaux.value = false
+  palette.value = palette.value === id ? null : id
+}
+const reagir = async (id: string, animal: Animal | null) => {
+  palette.value = null
+  await reagirMessage(id, animal)
+}
+let minuteurAppui: ReturnType<typeof setTimeout> | null = null
+const appuiLong = (m: MessageAPI) => {
+  if (m.supprime) return
+  annulerAppui()
+  minuteurAppui = setTimeout(() => basculerPalette(m.id), 450)
+}
+const annulerAppui = () => {
+  if (minuteurAppui) clearTimeout(minuteurAppui)
+  minuteurAppui = null
+}
+onBeforeUnmount(annulerAppui)
 
 // Contexte annonce : conversation née d'un contact du Marché Africain
 const conversationCourante = computed(() =>
@@ -103,32 +131,102 @@ watch(() => messages.value.length, defilerEnBas)
           class="flex group"
           :class="m.expediteur_id === moi ? 'justify-end' : 'justify-start'"
         >
-          <div class="flex items-end gap-1 max-w-[78%]">
+          <div class="relative flex items-end gap-1 max-w-[78%]" :class="m.expediteur_id === moi ? 'flex-row' : 'flex-row-reverse'">
             <!-- Bouton supprimer (ses propres messages, non supprimés) -->
             <button
               v-if="m.expediteur_id === moi && !m.supprime"
               type="button"
-              class="opacity-0 group-hover:opacity-100 p-1 text-af-atone-2 hover:text-af-faux transition shrink-0"
+              class="opacity-0 group-hover:opacity-100 focus:opacity-100 p-1 text-af-atone-2 hover:text-af-faux transition shrink-0"
               :aria-label="t('social.messagerie.supprimer_message')"
               @click="supprimerMessage(m.id)"
             >
               <font-awesome-icon icon="fa-solid fa-trash" class="text-[11px]" />
             </button>
-
-            <div
-              class="rounded-lg px-3.5 py-2 text-sm break-words"
-              :class="m.expediteur_id === moi
-                ? 'bg-custom-chocolat text-white rounded-ee-sm'
-                : 'bg-af-surface text-af-encre border border-af-bordure rounded-es-sm'"
+            <!-- Réagir : au survol, ou par un appui long sur téléphone -->
+            <button
+              v-if="!m.supprime"
+              type="button"
+              class="opacity-0 group-hover:opacity-100 focus:opacity-100 p-1 text-af-atone-2 hover:text-af-chocolat transition shrink-0"
+              :class="palette === m.id && 'opacity-100'"
+              :aria-label="t('accueil.animaux.reagir')"
+              :aria-expanded="palette === m.id"
+              @click="basculerPalette(m.id)"
             >
-              <span v-if="m.supprime" class="italic opacity-70">
-                <font-awesome-icon icon="fa-solid fa-ban" class="me-1 text-[11px]" />{{ t('social.messagerie.message_supprime') }}
-              </span>
-              <span v-else>{{ m.contenu }}</span>
-              <span
-                class="block text-[10px] mt-0.5 text-end"
-                :class="m.expediteur_id === moi ? 'text-white/70' : 'text-af-atone'"
-              >{{ heure(m.created_at) }}</span>
+              <font-awesome-icon icon="fa-solid fa-face-smile" class="text-[13px]" />
+            </button>
+
+            <div class="flex min-w-0 flex-col" :class="m.expediteur_id === moi ? 'items-end' : 'items-start'">
+              <div
+                class="rounded-lg px-3.5 py-2 text-sm break-words select-text"
+                :class="m.expediteur_id === moi
+                  ? 'bg-custom-chocolat text-white rounded-ee-sm'
+                  : 'bg-af-surface text-af-encre border border-af-bordure rounded-es-sm'"
+                @touchstart.passive="appuiLong(m)"
+                @touchend="annulerAppui"
+                @touchmove.passive="annulerAppui"
+              >
+                <span v-if="m.supprime" class="italic opacity-70">
+                  <font-awesome-icon icon="fa-solid fa-ban" class="me-1 text-[11px]" />{{ t('social.messagerie.message_supprime') }}
+                </span>
+                <template v-else>
+                  <span v-if="m.africanite" class="mb-1 block border-s-2 border-current ps-2 text-[12px] opacity-80">
+                    {{ m.africanite.defi ? t('social.messagerie.reponse_statut_defi', { defi: t(`accueil.africanite.defis.${m.africanite.defi}.titre`) }) : t('social.messagerie.reponse_statut') }}
+                  </span>
+                  <span>{{ m.contenu }}</span>
+                </template>
+                <span
+                  class="block text-[10px] mt-0.5 text-end"
+                  :class="m.expediteur_id === moi ? 'text-white/70' : 'text-af-atone'"
+                >{{ heure(m.created_at) }}</span>
+              </div>
+
+              <!-- Les réactions, sous le message ; la sienne se retire d'un clic. -->
+              <div v-if="m.reactions?.length && !m.supprime" class="-mt-1.5 flex gap-0.5 rounded-full border border-af-bordure bg-af-surface px-1 py-0.5">
+                <component
+                  :is="r.membre_id === moi ? 'button' : 'span'"
+                  v-for="r in m.reactions"
+                  :key="r.membre_id"
+                  :type="r.membre_id === moi ? 'button' : undefined"
+                  class="grid place-items-center"
+                  :title="nomAnimal(r.animal)"
+                  :aria-label="r.membre_id === moi ? t('accueil.animaux.choisie', { animal: nomAnimal(r.animal) }) : nomAnimal(r.animal)"
+                  @click="r.membre_id === moi && reagir(m.id, null)"
+                >
+                  <FilAnimal :nom="r.animal as Animal" :taille="20" />
+                </component>
+              </div>
+            </div>
+
+            <!-- Six animaux, puis « + » pour les douze. -->
+            <div
+              v-if="palette === m.id"
+              role="group"
+              :aria-label="t('accueil.animaux.ronde')"
+              class="absolute bottom-full z-20 mb-1 grid grid-cols-6 gap-0.5 rounded-lg border border-af-bordure bg-af-surface p-1 shadow-md"
+              :class="m.expediteur_id === moi ? 'end-0' : 'start-0'"
+              @keydown.esc="palette = null"
+            >
+              <button
+                v-for="a in (tousLesAnimaux ? ANIMAUX : RAPIDES)"
+                :key="a"
+                type="button"
+                class="grid size-9 place-items-center rounded transition-colors duration-150 hover:bg-af-fond"
+                :class="maReaction(m) === a && 'bg-af-fond'"
+                :aria-pressed="maReaction(m) === a"
+                :aria-label="nomAnimal(a)"
+                :title="nomAnimal(a)"
+                @click="reagir(m.id, maReaction(m) === a ? null : a)"
+              >
+                <FilAnimal :nom="a" :taille="26" />
+              </button>
+              <button
+                v-if="!tousLesAnimaux"
+                type="button"
+                class="col-span-6 mt-0.5 inline-flex min-h-8 items-center justify-center gap-1 rounded text-[12px] font-semibold text-af-chocolat hover:bg-af-fond"
+                @click="tousLesAnimaux = true"
+              >
+                <font-awesome-icon icon="fa-solid fa-plus" class="size-3" aria-hidden="true" />{{ t('accueil.animaux.tous') }}
+              </button>
             </div>
           </div>
         </div>

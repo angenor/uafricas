@@ -114,6 +114,7 @@ async fn main() -> std::io::Result<()> {
     let registre_sse = services::messagerie_sse::RegistreSse::new();
     // Registre des appels directs en cours (éphémère, mono-instance)
     let registre_appels = services::appels::RegistreAppels::new();
+    let registre_fil = handlers::fil::RegistreFil::new();
 
     // Envois du formulaire de contact, comptés par adresse IP (éphémère, mono-instance)
     let limite_contact = handlers::contact::LimiteContact::new();
@@ -121,9 +122,14 @@ async fn main() -> std::io::Result<()> {
     // Notifications du jeu (feature 024) : la seule tournée périodique du jeu,
     // choisie pour pouvoir écrire par e-mail à un membre qui ne revient pas.
     services::jeu_notifications::demarrer(pool.clone(), smtp_config.clone());
+    services::evenement_rappels::demarrer(pool.clone(), smtp_config.clone());
 
     // Vidéos d'Africalive dont la conversion a été coupée par un arrêt.
     tokio::spawn(services::videos_africalive::reprendre(pool.clone(), upload_dir.clone()));
+    tokio::spawn(services::publication_video::reprendre(pool.clone()));
+    // Africanité (migration 84) : vidéos à reprendre, purge des fichiers échus.
+    tokio::spawn(services::africanite::reprendre(pool.clone()));
+    services::africanite::demarrer_purge(pool.clone(), upload_dir.clone());
 
     log::info!(
         "Serveur en ecoute sur http://{}:{}",
@@ -152,6 +158,7 @@ async fn main() -> std::io::Result<()> {
             .app_data(web::Data::new(smtp_config.clone()))
             .app_data(web::Data::new(registre_sse.clone()))
             .app_data(web::Data::new(registre_appels.clone()))
+            .app_data(web::Data::new(registre_fil.clone()))
             .app_data(web::Data::new(limite_contact.clone()))
             .app_data(web::PayloadConfig::new(50 * 1024 * 1024))
             .configure(routes::configurer_routes)

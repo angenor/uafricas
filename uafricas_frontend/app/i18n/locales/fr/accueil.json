@@ -162,5 +162,544 @@
   "a_propos": {
     "titre": "À propos d'AfricanS",
     "partenaires_vide": "Votre organisation soutient l'Afrique et sa diaspora ? Proposez un partenariat : l'équipe vous répond."
+  },
+  "envies": {
+    "aria": "Trier le fil selon mon envie",
+    "aria_pastilles": "Choisir une envie",
+    "titre": "Mes envies",
+    "consigne": "Choisissez ce que vous voulez voir dans le fil.",
+    "nb_cartes": "{n} carte | {n} carte | {n} cartes",
+    "tout": {
+      "nom": "Tout",
+      "aide": "tout le fil",
+      "phrase": "Toutes les couleurs du continent tournées vers le développement"
+    },
+    "voir": {
+      "nom": "Voir",
+      "aide": "photos, lieux, recettes, gestes",
+      "phrase": "Des lieux, des plats, des gestes à regarder"
+    },
+    "savoir": {
+      "nom": "Savoir",
+      "aide": "sciences, proverbes, publications",
+      "phrase": "Proverbes, vérités et paroles d'aînés"
+    },
+    "ecouter": {
+      "nom": "Écouter",
+      "aide": "mots, contes, voix",
+      "phrase": "Des mots, des contes, des voix en direct"
+    },
+    "relier": {
+      "nom": "Se retrouver",
+      "aide": "amis, racines",
+      "phrase": "Des gens, des rencontres, des racines"
+    },
+    "agir": {
+      "nom": "Contribuer",
+      "aide": "idées, coups de main",
+      "phrase": "Des idées à soutenir, des coups de main"
+    },
+    "jouer": {
+      "nom": "Jouer",
+      "aide": "jeux, duels, défis",
+      "phrase": "Des jeux, des duels, des défis entre amis"
+    }
+  },
+  "raisons": {
+    "court": {
+      "ici": "Près de chez vous",
+      "region": "Dans votre région",
+      "pays": "Pays suivi",
+      "langue": "Langue suivie",
+      "ami": "Partagé par {nom}",
+      "ailleurs": "Autre horizon"
+    },
+    "phrase": {
+      "recent": "Parce que c'est récent.",
+      "ici": "Parce que c'est près de chez vous : {valeur}.",
+      "region": "Parce que c'est dans votre région : {valeur}.",
+      "pays": "Parce que vous suivez ce pays : {valeur}.",
+      "langue": "Parce que vous suivez le {valeur}.",
+      "direct": "Parce que c'est en direct.",
+      "finit": "Parce que cela se termine bientôt.",
+      "ami": "{valeur} l'a partagé avec vous.",
+      "ailleurs": "Une carte venue d'ailleurs, pour changer d'horizon."
+    },
+    "regions": {
+      "nord": "Afrique du Nord",
+      "ouest": "Afrique de l'Ouest",
+      "centre": "Afrique centrale",
+      "est": "Afrique de l'Est",
+      "australe": "Afrique australe"
+    }
+  },
+  "filtrer": {
+    "titre": "Filtrer le fil",
+    "tout": "Tout le fil",
+    "jeux": "Jeux",
+    "voir_autres": "Voir les {n} autres applications | Voir l’autre application | Voir les {n} autres applications"
+  },
+  "tri": {
+    "seulement": "Seulement {nom}",
+    "revenir": "Revenir à tout",
+    "mots": "Aucune carte pour « {mots} » | {n} carte pour « {mots} » | {n} cartes pour « {mots} »",
+    "envie": "Votre fil est trié sur {envie} · {n} carte | Votre fil est trié sur {envie} · {n} carte | Votre fil est trié sur {envie} · {n} cartes"
+  },
+  "fin": {
+    "vide_titre": "Rien dans le fil pour l'instant",
+    "vide_texte": "La première carte peut être la vôtre.",
+    "vide_choix": "Rien pour ce choix pour l'instant",
+    "vide_choix_texte": "Revenez à tout le fil, ou publiez la première carte.",
+    "publier": "Publier",
+    "tout_revoir": "Tout revoir",
+    "tout_vu": "Vous avez tout vu",
+    "tout_vu_choix": "C'est tout pour ce choix",
+    "revenez": "Revenez demain, ou donnez à votre tour.",
+    "partager": "Partager",
+    "lien_copie": "Lien copié.",
+    "partenaire": "Une organisation, une cause, un savoir-faire ?",
+    "partenaire_lien": "Ayez votre place ici",
+    "voir_suite": "Voir la suite"
+  },
+  "cartes": {
+    "application": {
+      "aria": "Application {nom}",
+      "sur": "Une application AfricanS · {famille}",
+      "ouvrir": "Ouvrir {nom}"
+    },
+    "bienvenue": {
+      "sur": "Africains et Afrodescendants World",
+      "titre": "Bienvenue chez vous",
+      "texte": "Six familles de solutions, pour un développement qui dure.",
+      "action": "Découvrir les solutions"
+    },
+    "evenement": {
+      "titre": "Événement",
+      "voir": "Voir l'événement"
+    },
+    "mot": {
+      "aria": "Un mot : {sens}",
+      "titre": "Un mot, plusieurs langues",
+      "sur": "Lexique d'AfroLang",
+      "voir": "Voir dans le lexique"
+    }
+  },
+  "animaux": {
+    "noms": {
+      "jaime": "J’aime",
+      "jadore": "J’adore",
+      "fierte": "Fierté",
+      "rire": "Je ris",
+      "emerveille": "Émerveillé",
+      "tendresse": "Tendresse",
+      "bravo": "Bravo !",
+      "bizarre": "Bizarre !",
+      "triste": "Triste",
+      "pasaime": "J’aime pas",
+      "force": "On tient bon",
+      "recueil": "Je me recueille"
+    },
+    "nombre": "{nb} réaction | {nb} réactions",
+    "reagir": "Réagir",
+    "tous": "Tous les sentiments",
+    "ronde": "Votre sentiment",
+    "nouveau": "nouveau",
+    "nouveaux": "Nouveaux",
+    "choisie": "Votre réaction : {animal}",
+    "retiree": "Réaction retirée",
+    "erreur": "Cela n’a pas fonctionné. Réessayez dans un instant.",
+    "proposer": {
+      "ouvrir": "Proposer un animal",
+      "titre": "Proposer un animal",
+      "intro": "Il y a aujourd’hui {nb} animaux. Quel sentiment manque ?",
+      "sentiment": "Le sentiment",
+      "sentiment_exemple": "Ex. : Je suis fier de toi, Bon courage…",
+      "animal": "L’animal qui le dirait le mieux",
+      "animal_exemple": "Ex. : le pangolin, le calao…",
+      "envoyer": "Proposer",
+      "merci": "Merci. L’équipe étudie votre idée.",
+      "limite": "Cinq propositions par jour au plus. Revenez demain."
+    }
+  },
+  "publier": {
+    "case": "Qu’avez-vous à partager ?",
+    "titre": "Qu’avez-vous à partager ?",
+    "actions_label": "Publier sur le fil ou donner à une application",
+    "photo": "Photo",
+    "photo_detail": "ou vidéo",
+    "plus": "Plus",
+    "moins": "Moins",
+    "envois": {
+      "lieu": "Lieu",
+      "annonce": "Vendre ou acheter",
+      "proverbe": "Dire un proverbe",
+      "evenement": "Annoncer un événement",
+      "recette": "Partager une recette",
+      "mot": "Apprendre un mot",
+      "idee": "Proposer une idée",
+      "verite": "Corriger une idée reçue",
+      "pratique": "Saluer un bon geste",
+      "initiative": "Montrer une initiative",
+      "video": "Publier une vidéo courte"
+    },
+    "vous": "Vous",
+    "vous_humeur": "Vous, {humeur}",
+    "sur_le_fil": "Publie sur le fil",
+    "message": "Votre message",
+    "placeholder": "Une photo, une vidéo, un lien YouTube ou TikTok, un souvenir… {'@'} pour identifier, # pour un mot-clé",
+    "reste": "{n} caractère restant | {n} caractères restants",
+    "photo_video": "Photo, vidéo",
+    "humeur": "Humeur",
+    "lieu": "Lieu",
+    "lien": "Lien",
+    "publier": "Publier",
+    "garder": "Garder pour moi",
+    "retirer_photo": "Retirer la photo {n}",
+    "retirer_video": "Retirer la vidéo",
+    "retirer_apercu": "Retirer l’aperçu de la vidéo",
+    "decrire_photo": "Décrivez la photo, pour ceux qui ne la voient pas",
+    "decrire_photo_label": "Décrire la photo {n}",
+    "votre_video": "Votre vidéo",
+    "humeur_groupe": "Votre humeur",
+    "tous_animaux": "Tous les animaux",
+    "pays": "Pays",
+    "choisir_pays": "Choisir un pays",
+    "lien_label": "Lien d’une vidéo",
+    "lien_coller": "Collez le lien d’une vidéo",
+    "lien_ajouter": "Ajouter",
+    "parue": "C’est publié.",
+    "relecture": "Merci. Vos premières publications sont relues par l’équipe : celle-ci paraîtra ensuite.",
+    "conversion": "Votre vidéo se prépare : elle paraîtra dans quelques minutes.",
+    "erreurs": {
+      "envoi": "L’envoi n’a pas abouti. Réessayez.",
+      "trop_lourd": "Ce fichier est trop lourd.",
+      "une_video": "Une vidéo seule, ou jusqu’à quatre photos.",
+      "quatre": "Quatre photos au plus.",
+      "format_photo": "Une photo JPEG, PNG ou WebP, s’il vous plaît.",
+      "photo_lourde": "Photo trop lourde : 15 Mo au plus.",
+      "video_lourde": "Cette vidéo dépasse 200 Mo.",
+      "video_longue": "Vidéo trop longue : 3 minutes au plus. Raccourcissez-la avant de l’envoyer.",
+      "lien_inconnu": "Ce lien n’est pas une vidéo que nous savons lire.",
+      "lien_https": "Collez un lien qui commence par https://",
+      "choisir": "Choisissez au moins une personne."
+    }
+  },
+  "audience": {
+    "visible_par": "Visible par",
+    "qui": "Qui verra : {qui}",
+    "public": "Public",
+    "amis": "Mes amis",
+    "moi": "Moi seul",
+    "choisir": "Choisir",
+    "cercles": "Mes cercles",
+    "nouveau": "Nouveau",
+    "personnes": "Une ou plusieurs personnes",
+    "c_est_bon": "C’est bon",
+    "aucun_ami": "Vous n’avez pas encore d’amis sur AfricanS : Public, Mes amis et Moi seul restent possibles.",
+    "cercle": {
+      "nom": "Nom du cercle",
+      "exemple": "Famille, chorale, quartier…",
+      "qui": "Qui est dans ce cercle ?",
+      "creer": "Créer le cercle",
+      "enregistrer": "Enregistrer",
+      "annuler": "Annuler",
+      "supprimer": "Supprimer",
+      "modifier": "Modifier le cercle {nom}",
+      "nom_requis": "Donnez un nom à ce cercle.",
+      "personne_requise": "Choisissez au moins une personne.",
+      "prive": "Le nom d’un cercle n’est visible que de vous."
+    }
+  },
+  "mentions": {
+    "aide_at": "Identifier un ami ou une application",
+    "aide_diese": "Ajouter un mot-clé",
+    "amis": "Amis",
+    "applications": "Applications",
+    "mots": {
+      "africans": "La plateforme",
+      "teranga": "L’hospitalité",
+      "ubuntu": "Je suis parce que nous sommes",
+      "panafricanisme": "L’union des Africains",
+      "union_africaine": "L’Union africaine",
+      "agenda_2063": "L’Afrique que nous voulons",
+      "zlecaf": "Le marché commun africain",
+      "diaspora": "Les Africains d’ailleurs",
+      "racines": "Origines et familles",
+      "langues_africaines": "Parler, transmettre",
+      "patrimoine": "Lieux et savoirs",
+      "made_in_africa": "Fabriqué en Afrique",
+      "developpement": "Faire avancer le continent",
+      "education": "Apprendre et enseigner",
+      "sante": "Soigner, prévenir",
+      "agriculture": "La terre et ceux qui la travaillent",
+      "entrepreneuriat": "Créer, vendre, employer",
+      "jeunesse": "La génération qui vient",
+      "femmes": "Celles qui font tenir",
+      "climat": "Terres, eaux, saisons",
+      "innovation": "Inventer chez nous",
+      "solidarite": "Se donner la main",
+      "paix": "Vivre ensemble",
+      "numerique": "L’Afrique en ligne"
+    },
+    "creer": "Créer #{mot}",
+    "nouveau": "Nouveau mot-clé"
+  },
+  "lecteur": {
+    "titre": "Vidéo {reseau}",
+    "lire": "Lire la vidéo {reseau}",
+    "voir_sur": "Voir la vidéo sur {reseau}",
+    "se_regarde": "Se regarde sur {reseau}",
+    "ouvrir": "Ouvrir sur {reseau}",
+    "aucune_donnee": "Rien n’est chargé chez {reseau} avant que vous appuyiez sur Lecture."
+  },
+  "carte_publication": {
+    "humeur": "· {humeur}",
+    "video": "Vidéo de la publication",
+    "video_preparation": "Vidéo en préparation : elle paraîtra dans quelques minutes.",
+    "etats": {
+      "relecture": "En relecture",
+      "refusee": "Non retenue",
+      "suspendue": "Suspendue"
+    },
+    "pour": {
+      "amis": "Mes amis",
+      "moi": "Moi seul",
+      "choix": "Personnes choisies"
+    },
+    "options": "Options de la publication",
+    "retirer": "Retirer",
+    "retirer_confirmer": "Retirer cette publication ? Elle disparaîtra du fil.",
+    "retiree": "Publication retirée.",
+    "signaler": "Signaler",
+    "signalee": "Merci. L’équipe regarde cette publication sous 48 heures.",
+    "signalement_titre": "Signaler cette publication",
+    "motifs": {
+      "haine": "Propos haineux ou humiliants",
+      "faux": "Fausse information",
+      "spam": "Publicité non désirée ou arnaque",
+      "choquant": "Contenu choquant ou violent",
+      "prive": "Atteinte à la vie privée",
+      "autre": "Autre"
+    }
+  },
+  "africanite": {
+    "titre": "Mon Africanité",
+    "sous_titre": "Vos amis la voient pendant 24 h",
+    "question": "Que voulez-vous partager ?",
+    "rangee": "Africanité : les statuts de vos amis",
+    "voir_les_miens": "Voir mes statuts",
+    "ajouter": "Ajouter une Africanité",
+    "nouveau": "du nouveau",
+    "defi_releve": "a relevé le défi du jour",
+    "moment": {
+      "surtitre": "Ma photo, ma vidéo",
+      "titre": "Partager un moment",
+      "texte": "Un lieu, un visage, un instant d’ici ou d’ailleurs.",
+      "photo": "Photo",
+      "video": "Vidéo · 30 s",
+      "bouton": "Photo ou vidéo"
+    },
+    "defi": {
+      "du_jour": "Défi du jour",
+      "encore": "encore {n} h | encore {n} h",
+      "amis": "{n} ami l’a relevé | {n} amis l’ont relevé",
+      "relever": "Relever le défi",
+      "relever_encore": "Relever encore"
+    },
+    "defis_quoi": "Les 4 défis, c’est quoi ?",
+    "autre_defi": "Ou un autre défi",
+    "plutot_duel": "Plutôt lancer un duel « {defi} » avec un ami",
+    "defis": {
+      "mode": {
+        "titre": "Mode afro",
+        "sens": "On se pare d’un bel habit d’Afrique ou des populations afrodescendantes.",
+        "aide": "Un pagne, un boubou, un bijou, un chapeau : montre ce que tu portes."
+      },
+      "nappy": {
+        "titre": "Nappy style",
+        "sens": "Les coiffures naturelles africaines, portées avec fierté.",
+        "aide": "Afro, tresses, nattes, locks, foulard : montre tes cheveux au naturel."
+      },
+      "village": {
+        "titre": "Au village",
+        "sens": "On visite nos villages, ceux d’où viennent les nôtres.",
+        "aide": "La cour, le champ, la place, le puits : montre-toi là-bas."
+      },
+      "ancetre": {
+        "titre": "Racines",
+        "sens": "On apprend de nos aînés : on les rencontre, ils nous partagent leur histoire.",
+        "aide": "Toi avec une grand-mère, un grand-père, un ancien. Dis-nous ce qu’il t’a appris."
+      }
+    },
+    "defi_choisi": "Défi « {defi} »",
+    "duel_photo": "Votre photo pour le duel « {defi} »",
+    "secondes": "{n} s",
+    "changer": "Changer",
+    "video_longue": "Votre vidéo dure {duree} : vos amis en verront les 30 premières secondes.",
+    "legende": "Légende",
+    "legende_placeholder": "Le marché de Kumasi ce matin",
+    "vus_24h": "Vos amis le voient pendant 24 h.",
+    "erreurs": {
+      "trop_lourde": "Cette vidéo est trop lourde : 100 Mo au plus.",
+      "illisible": "Cette vidéo ne se lit pas dans ce navigateur. Essayez un fichier MP4.",
+      "envoi": "L’envoi n’a pas abouti. Réessayez."
+    },
+    "toasts": {
+      "defi": "Défi « {defi} » relevé. Vos amis le verront pendant 24 h.",
+      "en_ligne": "Votre Africanité est en ligne pour 24 h.",
+      "preparation": "Votre vidéo se prépare : vos amis la verront dans un instant.",
+      "retire": "Statut retiré."
+    },
+    "preparation": "Votre vidéo se prépare. Vos amis la verront dès qu’elle sera prête.",
+    "en_pause": "En pause",
+    "son_activer": "Activer le son",
+    "son_couper": "Couper le son",
+    "vu_par": "Vu par {n} ami | Vu par {n} amis",
+    "retirer": "Retirer ce statut",
+    "retirer_oui": "Oui, retirer",
+    "repondre_a": "Répondre à {nom}…",
+    "envoyer": "Envoyer",
+    "reponse_envoyee": "Réponse envoyée à {nom} en message privé.",
+    "reponse_de": "Réponse de {nom}"
+  },
+  "duel": {
+    "titre": "Lancer un duel",
+    "sous_titre": "Un contre un, vos amis votent",
+    "quel_defi": "Sur quel défi ?",
+    "avec_qui": "Avec qui ?",
+    "tous": "Tous",
+    "aucun_ami": "Ajoutez d’abord des amis pour lancer un duel.",
+    "quel_jour": "Quel jour proposez-vous ?",
+    "des_accepte": "Dès qu’il accepte",
+    "des_accepte_aide": "24 h pour poster vos photos",
+    "jour_precis": "Un jour précis",
+    "jour_precis_aide": "Jusqu’à 30 jours à l’avance",
+    "date": "Date",
+    "heure": "Heure",
+    "note_tous": "Le premier ami qui accepte ce jour joue avec vous.",
+    "note_ami": "Votre ami accepte ce jour ou en propose un autre : le duel commence quand vous êtes d’accord.",
+    "mot": "Un mot (facultatif)",
+    "mot_placeholder": "Montre-moi ce que tu as !",
+    "choisir_ami": "Choisissez un ami.",
+    "resume_ami": "Duel avec {nom} sur « {defi} », {quand}.",
+    "resume_tous": "Duel « {defi} » ouvert à vos amis, {quand}.",
+    "regle": "Chacun poste sa photo, vos amis votent pendant 24 h.",
+    "lancer": "Lancer le duel",
+    "lancer_avec_ami": "Lancer un duel avec un ami",
+    "envoye_ami": "Duel envoyé à {nom}.",
+    "envoye_tous": "Duel envoyé à vos amis.",
+    "erreur": "Le duel n’a pas pu être enregistré.",
+    "vos_duels": "Vos duels",
+    "tout_voir": "Tout voir ({n})",
+    "moins": "Moins",
+    "avec": "Duel avec {nom}",
+    "ouvert_amis": "Duel ouvert à vos amis",
+    "accepte": "J’accepte",
+    "d_accord": "D’accord",
+    "autre_jour": "Autre jour",
+    "decliner": "Décliner",
+    "proposer": "Proposer",
+    "annuler": "Annuler le duel",
+    "poster": "Poster ma photo",
+    "photo_attendue": "Photo attendue",
+    "a_voter": "Duel de vos amis : {a} contre {b}, « {defi} »",
+    "votez": "Votez pour la plus belle réponse.",
+    "voix_comptee": "Votre voix est comptée.",
+    "etats": {
+      "attente": "En attente de sa réponse",
+      "recu": "Il vous lance un duel",
+      "contre_ami": "Il propose un autre jour",
+      "contre_moi": "Vous avez proposé un autre jour",
+      "fixe": "Duel fixé",
+      "en_cours": "En cours : vos amis votent",
+      "a_toi": "C’est parti : postez votre photo",
+      "gagne": "{nom} gagne, {a} voix contre {b}",
+      "egalite": "Égalité, {n} voix partout"
+    },
+    "toasts": {
+      "accepter": "Duel accepté.",
+      "refuser": "Duel décliné.",
+      "annuler": "Duel annulé.",
+      "autre_jour": "Nouveau jour proposé."
+    }
+  },
+  "partie": {
+    "jeux": {
+      "langue": "Langue d’Afrique",
+      "cuisine": "En cuisine",
+      "mystere": "Pays mystère"
+    },
+    "surtitre": "Une partie ?",
+    "autre_question": "Une autre question",
+    "vide": "Pas de question à jouer ici pour l’instant. Essayez le jeu suivant.",
+    "credit_carte": "Carte : svg-maps, CC BY 4.0",
+    "bravo": "Juste !",
+    "il_fallait": "Il fallait : {liste}.",
+    "aussi": "Accepté aussi : {liste}.",
+    "cuisine_question": "{plat} : touchez ses trois ingrédients clés",
+    "plat_pret": "{plat} est prêt",
+    "il_manque": "Il manque quelque chose",
+    "choisis_sur": "{n} sur 3",
+    "credit_photos": "Photos : {noms}",
+    "intrus_origine": "{nom} n’y est pas : {origine}.",
+    "intrus": "{nom} n’y est pas.",
+    "mystere_intro": "Un pays est caché. Désignez-en un sur la carte, on vous dit s’il est loin et dans quelle direction.",
+    "se_connecter": "Se connecter pour jouer",
+    "mystere_essai": "{nom} : il est à {km} km, {direction}. Encore {n} essais.",
+    "mystere_trouve": "Trouvé : {nom}.",
+    "mystere_c_etait": "C’était {nom}.",
+    "erreur": "Le jeu n’a pas pu répondre. Réessayez.",
+    "valider": "Valider",
+    "jeu_suivant": "Jeu suivant",
+    "moins": "Moins de ce jeu",
+    "tous_les_jeux": "Tous les jeux"
+  },
+  "aujourdhui": {
+    "titre": "Aujourd’hui pour vous",
+    "regler": "Régler",
+    "pays": "Le pays où vous vivez",
+    "choisir_pays": "Choisir un pays",
+    "fermer": "Fermer",
+    "en_direct": "En direct",
+    "rejoindre": "Rejoindre",
+    "mot_du_jour": "Mot du jour",
+    "lexique": "Le lexique",
+    "proverbe_africain": "Proverbe africain",
+    "garder": "Garder",
+    "garde": "Gardé",
+    "partager_le_votre": "Partager le vôtre",
+    "vrai": "Vrai",
+    "faux": "Faux",
+    "pourquoi": "Pourquoi ?",
+    "soutenir": "Soutenir",
+    "demandes": "Vous avez une demande d’amitié | Vous avez {n} demandes d’amitié",
+    "retrouver_texte": "Retrouvez celles et ceux que vous avez perdus de vue.",
+    "repondre": "Répondre",
+    "retrouver": "Retrouver des amis",
+    "options": "Options de l’encart « {encart} »",
+    "epingler": "Épingler : revient chaque jour",
+    "desepingler": "Ne plus épingler",
+    "masquer": "Masquer pour aujourd’hui",
+    "demain": "Revient demain avec d’autres encarts.",
+    "erreur": "La colonne n’a pas pu répondre. Réessayez.",
+    "epingle_ok": "Épinglé : il revient chaque jour.",
+    "desepingle_ok": "N’est plus épinglé.",
+    "masque_ok": "Masqué pour aujourd’hui.",
+    "pays_ok": "Pays enregistré.",
+    "encarts": {
+      "defi": "Défi du jour",
+      "direct": "Direct",
+      "mot": "Mot du jour",
+      "proverbe": "Proverbe du jour",
+      "vrai_ou_faux": "Vrai ou faux",
+      "idee": "Idée",
+      "recette": "Recette",
+      "amis": "Amis"
+    },
+    "modes": {
+      "chaque_jour": "Chaque jour",
+      "selon_jour": "Selon le jour",
+      "retire": "Retiré"
+    }
   }
 }

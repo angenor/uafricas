@@ -13,6 +13,7 @@
     "fermer": "close",
     "capitale": "Capital:",
     "categories": {
+      "fil": "In the feed",
       "applications": "Applications",
       "evenements": "Events",
       "marche": "African Market",
@@ -366,5 +367,43 @@
   },
   "editeur": {
     "placeholder": "Start writing your content..."
+  },
+  "cloche": {
+    "titre": "Notifications",
+    "aria_nouvelles": "Notifications, {n} new | Notifications, {n} new",
+    "nouvelles": "{n} new | {n} new",
+    "tout_lu": "Mark all as read",
+    "regler": "Notification settings",
+    "prevenir": "Notify me about",
+    "reglage_jeu": "Games: duels, leagues, contests",
+    "reglage_amis": "My friends: requests, reactions, mentions",
+    "reglage_applications": "Apps: badges, publications",
+    "courriel": "Also send me an e-mail",
+    "courriel_aide": "For games: league results, streak, tournaments.",
+    "enregistre": "Settings saved.",
+    "filtres_aria": "Filter notifications",
+    "filtre": {
+      "tout": "All",
+      "non_lues": "Unread",
+      "jeu": "Games",
+      "amis": "Friends",
+      "applications": "Apps"
+    },
+    "groupe": {
+      "aujourdhui": "Today",
+      "semaine": "This week",
+      "plus_tot": "Earlier"
+    },
+    "accepter": "Accept",
+    "plus_tard": "Later",
+    "voir_ligue": "See the league",
+    "fait_ami": "You are now friends.",
+    "fait_duel": "Duel accepted: your turn.",
+    "fait_plus_tard": "Reminder in 24 h.",
+    "echec": "Not possible right now. Try again.",
+    "aucune": "Nothing new.",
+    "aucune_filtre": "Nothing in this filter.",
+    "plus_anciennes": "Older",
+    "voir_toutes": "See all notifications"
   }
 }

@@ -32,6 +32,9 @@ pub struct MessageRow {
     pub created_at: DateTime<Utc>,
     pub lu_at: Option<DateTime<Utc>>,
     pub deleted_at: Option<DateTime<Utc>>,
+    /// Réponse à un statut d’Africanité (migration 84).
+    pub africanite_id: Option<Uuid>,
+    pub africanite_defi: Option<String>,
 }
 
 impl MessageRow {
@@ -45,6 +48,8 @@ impl MessageRow {
             supprime,
             created_at: self.created_at,
             lu_at: self.lu_at,
+            africanite: self.africanite_id.map(|_| RappelAfricanite { defi: self.africanite_defi.clone() }),
+            reactions: Vec::new(),
         }
     }
 }
@@ -157,6 +162,25 @@ pub struct MessageResponse {
     pub supprime: bool,
     pub created_at: DateTime<Utc>,
     pub lu_at: Option<DateTime<Utc>>,
+    /// Rappel du statut d’Africanité auquel ce message répond.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub africanite: Option<RappelAfricanite>,
+    /// Réactions des deux membres (migration 87) ; « J'aime pas » de l'autre jamais servi.
+    pub reactions: Vec<ReactionMessage>,
+}
+
+#[derive(Debug, Clone, Serialize, FromRow)]
+pub struct ReactionMessage {
+    #[serde(skip)]
+    pub message_id: Uuid,
+    pub membre_id: Uuid,
+    pub animal: String,
+}
+
+/// Ce que le message rappelle du statut (le statut lui-même disparaît en 24 h).
+#[derive(Debug, Clone, Serialize)]
+pub struct RappelAfricanite {
+    pub defi: Option<String>,
 }
 
 // ────────────────────────────────────────────────────────────────
@@ -169,6 +193,17 @@ pub fn evt_message(conversation_id: Uuid, message: &MessageResponse) -> serde_js
         "type": "message",
         "conversation_id": conversation_id,
         "message": message,
+    })
+}
+
+/// `{ type: "reaction", conversation_id, message_id, membre_id, animal }` : `animal` nul = retirée.
+pub fn evt_reaction(conversation_id: Uuid, message_id: Uuid, membre_id: Uuid, animal: Option<&str>) -> serde_json::Value {
+    serde_json::json!({
+        "type": "reaction",
+        "conversation_id": conversation_id,
+        "message_id": message_id,
+        "membre_id": membre_id,
+        "animal": animal,
     })
 }
 

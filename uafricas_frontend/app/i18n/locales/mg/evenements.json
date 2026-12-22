@@ -292,5 +292,43 @@
     "filtres": "Sivana",
     "annee": "Taona",
     "zone": "Faritra"
+  },
+  "suivi": {
+    "question": "Ahoana no hanarahana azy lavitra?",
+    "choix": {
+      "africalive": "Mivantana amin’ny Africalive",
+      "page": "Pejy na tambajotra sosialy",
+      "sur_place": "Eny an-toerana ihany"
+    },
+    "lien": "Rohin’ny pejy, ny fandefasana mivantana na ny antso video",
+    "a_distance": "Hanaraka lavitra",
+    "sans_lien": "Raha tsy misy rohy, ireo eo an-toerana ihany no hahita azy.",
+    "ajouter_lien": "Hanampy rohy",
+    "ajouter": "Hanampy",
+    "annuler": "Hanafoana",
+    "me_prevenir": "Ampahatsiahivo aho",
+    "serez_prevenu": "Hampahatsiahivina ianao",
+    "par_email": "Amin’ny mailaka koa",
+    "dans_min": "afaka {n} minitra",
+    "dans_h": "afaka {n} ora",
+    "rejoindre_direct": "Hiditra amin’ny mivantana",
+    "fini": "Vita",
+    "revoir": "Hijery indray",
+    "sur_place": "Eny an-toerana",
+    "voir_page": "Hijery ny pejy",
+    "suivre_sur": "Hanaraka amin’ny {nom}",
+    "rejoindre_sur": "Hiditra amin’ny {nom}",
+    "erreurs": {
+      "choisir": "Lazao ny fomba hanarahana ny hetsika lavitra.",
+      "lien": "Tsy maintsy manomboka amin’ny https:// ny rohy ary manondro adiresy.",
+      "rappel": "Tsy voatahiry ny fampahatsiahivana.",
+      "enregistrer": "Tsy voatahiry ny rohy."
+    }
+  },
+  "desabonnement": {
+    "titre": "Fampahatsiahivana hetsika",
+    "fait": "Tsy handray mailaka momba ny «{titre}» intsony ianao. Mijanona ao amin’ny fampandrenesana ny fampahatsiahivana.",
+    "erreur": "Tsy manan-kery ity rohy fialana ity.",
+    "retour": "Hijery ny hetsika"
   }
 }

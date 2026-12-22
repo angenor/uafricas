@@ -1040,6 +1040,8 @@ pub async fn contacter_auteur(
         supprime: false,
         created_at,
         lu_at: None,
+        africanite: None,
+        reactions: Vec::new(),
     };
 
     // Notifie l'auteur (FR-012) + synchronise l'expéditeur via SSE messagerie.
