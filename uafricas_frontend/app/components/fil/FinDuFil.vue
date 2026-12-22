@@ -48,7 +48,7 @@
       <p v-if="copie" class="mt-3 text-[14px] text-af-vert" role="status">{{ t('accueil.fin.lien_copie') }}</p>
       <p class="mt-6 text-[14px]/[1.5] text-af-atone">
         {{ t('accueil.fin.partenaire') }}
-        <NuxtLink to="/devenir-partenaire" class="font-semibold text-af-chocolat underline underline-offset-[3px]">{{ t('accueil.fin.partenaire_lien') }}</NuxtLink>
+        <NuxtLink to="/a-propos/partenaires" class="font-semibold text-af-chocolat underline underline-offset-[3px]">{{ t('accueil.fin.partenaire_lien') }}</NuxtLink>
       </p>
     </template>
   </section>
