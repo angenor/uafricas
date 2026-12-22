@@ -1,6 +1,7 @@
 <template>
   <!-- Fin du fil et fil vide (inventaire § 3.9, « États de fin »). -->
   <section class="rounded-lg border border-af-bordure bg-af-surface px-6 py-8 text-center">
+    <img src="/logos/logo-africans.png" alt="AfricanS" class="mx-auto mb-4 h-14 w-auto" width="140" height="56" loading="lazy">
     <template v-if="vide">
       <h2 class="text-[20px]/[1.3] text-af-encre">{{ filtre ? t('accueil.fin.vide_choix') : t('accueil.fin.vide_titre') }}</h2>
       <p class="mt-2 text-[15px]/[1.5] text-af-corps">{{ filtre ? t('accueil.fin.vide_choix_texte') : t('accueil.fin.vide_texte') }}</p>
