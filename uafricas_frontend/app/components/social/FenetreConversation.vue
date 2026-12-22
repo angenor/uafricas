@@ -3,17 +3,46 @@ import type { MembreLightAPI } from '~/composables/useAmis'
 import type { MessageAPI } from '~/composables/useMessagerie'
 import { ANIMAUX, type Animal } from '~/utils/reactionsFil'
 import { useUserStore } from '~/stores/user'
+import { heureDansPays } from '~/utils/fuseauPays'
 
 const props = defineProps<{
   ami: MembreLightAPI
   verrouillee?: boolean
+  /** Présence (maquette § 7) : en ligne, ou vu pour la dernière fois. */
+  enLigne?: boolean
+  vuAt?: string | null
+  /** Pays de résidence de l'ami : son heure locale dans l'en-tête. */
+  iso2?: string | null
 }>()
 
 defineEmits<{ (e: 'retour'): void }>()
 
 const userStore = useUserStore()
-const { t } = useI18n()
-const { formaterHeure } = useFormatLocale()
+const { t, locale } = useI18n()
+const { formaterHeure, formaterDateCourte } = useFormatLocale()
+const nomTerritoire = useNomTerritoire()
+const { appeler } = useAppels()
+
+// « En ligne · 22:19, Sénégal » ou « Actif il y a 12 min ».
+const maintenant = ref(Date.now())
+let horloge: ReturnType<typeof setInterval> | null = null
+onMounted(() => { horloge = setInterval(() => { maintenant.value = Date.now() }, 30_000) })
+onBeforeUnmount(() => { if (horloge) clearInterval(horloge) })
+
+const statut = computed(() => {
+  if (props.enLigne) return t('social.messagerie.en_ligne')
+  if (!props.vuAt) return ''
+  const minutes = Math.max(1, Math.round((maintenant.value - new Date(props.vuAt).getTime()) / 60_000))
+  if (minutes < 60) return t('social.messagerie.actif_minutes', { n: minutes })
+  if (minutes < 24 * 60) return t('social.messagerie.actif_heures', { n: Math.round(minutes / 60) })
+  if (minutes < 48 * 60) return t('social.messagerie.actif_hier')
+  return t('social.messagerie.actif_le', { date: formaterDateCourte(props.vuAt) })
+})
+const heureLa = computed(() => {
+  void maintenant.value
+  const h = heureDansPays(props.iso2, locale.value)
+  return h ? `${h}, ${nomTerritoire(props.iso2 ?? '', props.iso2)}` : null
+})
 const { conversations, messages, chargementMessages, ouvrirConversation, fermerConversation, envoyerMessage, supprimerMessage, reagirMessage } = useMessagerie()
 
 // ── Réagir à un message (fil v2, étape 8) ──
@@ -88,36 +117,51 @@ watch(() => messages.value.length, defilerEnBas)
 
 <template>
   <div class="flex flex-col h-full">
-    <!-- En-tête -->
-    <header class="flex items-center gap-2 px-3 py-2.5 border-b border-af-bordure shrink-0">
+    <!-- En-tête (maquette § 7.3) : visage, nom, présence et heure locale ;
+         appel vocal et vidéo. Le retour n'existe que sur téléphone. -->
+    <header class="flex min-h-14 shrink-0 items-center gap-0.5 border-b border-af-bordure ps-2 pe-1.5">
       <button
         type="button"
-        class="p-1.5 text-af-atone hover:text-custom-chocolat rounded-lg hover:bg-af-fond transition"
-        :aria-label="t('commun.actions.retour')"
+        class="grid size-10 place-items-center rounded-full text-af-encre hover:bg-af-fond min-[761px]:hidden"
+        :aria-label="t('social.messagerie.revenir_liste')"
         @click="$emit('retour')"
       >
-        <font-awesome-icon icon="fa-solid fa-chevron-left" />
+        <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current rtl:-scale-x-100" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
       </button>
-      <NuxtLink :to="`/profil/${ami.id}`" class="font-semibold text-af-encre text-sm truncate hover:text-custom-chocolat">
-        {{ ami.prenom }} {{ ami.nom }}
+      <NuxtLink :to="`/profil/${ami.id}`" class="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-1.5 py-1 hover:bg-af-fond">
+        <span class="relative shrink-0">
+          <AfricansAvatar :nom="`${ami.prenom} ${ami.nom}`" :src="urlMedia(ami.photoUrl)" :taille="34" />
+          <i v-if="enLigne" class="absolute -end-0.5 -bottom-0.5 size-2.5 rounded-full bg-af-vert ring-2 ring-af-surface" aria-hidden="true" />
+        </span>
+        <span class="grid min-w-0">
+          <b class="truncate text-[15px]/[1.2] font-bold text-af-encre">{{ ami.prenom }} {{ ami.nom }}<AfricansPointIdentification :membre="ami.id" class="ms-1" /></b>
+          <small class="truncate text-[12.5px] text-af-atone">
+            <span :class="enLigne && 'font-semibold text-af-vert'">{{ statut }}</span><template v-if="heureLa"><template v-if="statut"> · </template>{{ heureLa }}</template>
+          </small>
+        </span>
       </NuxtLink>
-      <AfricansPointIdentification :membre="ami.id" />
+      <button type="button" class="grid size-10 place-items-center rounded-full text-af-encre hover:bg-af-fond" :aria-label="t('social.messagerie.appel_vocal', { prenom: ami.prenom })" :title="t('social.messagerie.appel_vocal', { prenom: ami.prenom })" @click="appeler(ami.id, false)">
+        <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
+      </button>
+      <button type="button" class="grid size-10 place-items-center rounded-full text-af-encre hover:bg-af-fond" :aria-label="t('social.messagerie.appel_video', { prenom: ami.prenom })" :title="t('social.messagerie.appel_video', { prenom: ami.prenom })" @click="appeler(ami.id, true)">
+        <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14M3 8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+      </button>
     </header>
 
     <!-- Contexte annonce (Marché Africain) -->
     <NuxtLink
       v-if="conversationCourante?.annonce"
       :to="`/marche-africain/${conversationCourante.annonce.id}`"
-      class="flex items-center gap-2 px-3 py-1.5 bg-custom-chocolat/5 border-b border-custom-chocolat/10 text-xs text-custom-chocolat hover:bg-custom-chocolat/10 transition shrink-0"
+      class="flex shrink-0 items-center gap-2 border-b border-af-bordure bg-af-fond px-3 py-1.5 text-xs text-af-chocolat transition-colors hover:bg-af-sable"
     >
       <font-awesome-icon icon="fa-solid fa-tag" class="w-3 h-3" />
       <span class="truncate">{{ t('social.messagerie.a_propos_de', { titre: conversationCourante.annonce.titre }) }}</span>
     </NuxtLink>
 
     <!-- Fil de messages -->
-    <div ref="filRef" class="flex-1 overflow-y-auto px-3 py-3 space-y-2 bg-af-fond">
+    <div ref="filRef" class="flex-1 space-y-2 overflow-y-auto bg-af-surface px-3 py-3">
       <div v-if="chargementMessages" class="flex justify-center py-8">
-        <font-awesome-icon icon="fa-solid fa-spinner" class="text-xl text-custom-chocolat animate-spin" />
+        <font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin text-xl text-af-chocolat" />
       </div>
 
       <template v-else>
@@ -159,8 +203,8 @@ watch(() => messages.value.length, defilerEnBas)
               <div
                 class="rounded-lg px-3.5 py-2 text-sm break-words select-text"
                 :class="m.expediteur_id === moi
-                  ? 'bg-custom-chocolat text-white rounded-ee-sm'
-                  : 'bg-af-surface text-af-encre border border-af-bordure rounded-es-sm'"
+                  ? 'bg-af-chocolat text-af-surface rounded-ee-sm'
+                  : 'bg-af-sable text-af-encre rounded-es-sm'"
                 @touchstart.passive="appuiLong(m)"
                 @touchend="annulerAppui"
                 @touchmove.passive="annulerAppui"
@@ -176,7 +220,7 @@ watch(() => messages.value.length, defilerEnBas)
                 </template>
                 <span
                   class="block text-[10px] mt-0.5 text-end"
-                  :class="m.expediteur_id === moi ? 'text-white/70' : 'text-af-atone'"
+                  :class="m.expediteur_id === moi ? 'text-af-surface/80' : 'text-af-atone'"
                 >{{ heure(m.created_at) }}</span>
               </div>
 
@@ -245,8 +289,8 @@ watch(() => messages.value.length, defilerEnBas)
             v-model="brouillon"
             rows="1"
             :maxlength="CONTENU_MAX"
-            :placeholder="t('social.messagerie.ecrire_placeholder')"
-            class="w-full resize-none rounded-lg border border-af-bordure px-3 py-2 text-sm bg-af-fond focus:bg-af-surface focus:ring-2 focus:ring-custom-green focus:border-transparent transition max-h-28"
+            :placeholder="t('social.messagerie.ecrire_a', { prenom: ami.prenom })"
+            class="max-h-28 min-h-11 w-full resize-none rounded-lg border border-transparent bg-af-sable px-3.5 py-2.5 text-[15px] text-af-encre transition-colors placeholder:text-af-atone focus:border-af-chocolat focus:bg-af-surface focus:outline-none"
             @keydown.enter.exact.prevent="envoyer"
           />
           <p v-if="brouillon.length > CONTENU_MAX * 0.9" class="text-[10px] text-af-atone text-end mt-0.5">
@@ -256,7 +300,7 @@ watch(() => messages.value.length, defilerEnBas)
         <button
           type="submit"
           :disabled="!peutEnvoyer || envoiEnCours"
-          class="shrink-0 w-9 h-9 flex items-center justify-center rounded-full bg-custom-chocolat text-white hover:shadow-md transition disabled:opacity-40 disabled:cursor-not-allowed"
+          class="flex size-11 shrink-0 items-center justify-center rounded-full bg-af-chocolat text-af-surface transition-colors hover:bg-af-chocolat-fonce disabled:cursor-not-allowed disabled:bg-af-sable disabled:text-af-atone"
           :aria-label="t('commun.actions.envoyer')"
         >
           <font-awesome-icon :icon="envoiEnCours ? 'fa-solid fa-spinner' : 'fa-solid fa-paper-plane'" :class="{ 'animate-spin': envoiEnCours }" />

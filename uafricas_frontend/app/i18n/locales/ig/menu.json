@@ -13,7 +13,9 @@
     "fermer_panneau": "Mechie",
     "autres_applications": "Ngwa ndị ọzọ: {categorie}",
     "engager": "Sonye",
-    "se_divertir": "Nwee obi ụtọ"
+    "se_divertir": "Nwee obi ụtọ",
+    "nouvel_onglet": "taabụ ọhụrụ",
+    "ouvre_onglet": "{page} na-emepe na taabụ ọhụrụ"
   },
   "explorer": {
     "titre": "Nyochaa",

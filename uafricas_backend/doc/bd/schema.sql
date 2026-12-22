@@ -329,6 +329,8 @@
 \ir schemas/87_social_message_reaction.sql
 \ir schemas/88_iam_couverture_profil.sql
 \ir schemas/89_notifications_reglages.sql
+\ir schemas/90_i18n_menu_engager.sql
+\ir schemas/91_i18n_aujourdhui_maquette.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

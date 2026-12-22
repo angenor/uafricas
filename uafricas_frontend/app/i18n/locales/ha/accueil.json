@@ -677,15 +677,15 @@
     "repondre": "Amsa",
     "retrouver": "Nemo abokai",
     "options": "Zaɓuɓɓukan «{encart}»",
-    "epingler": "Liƙa: yana dawowa kowace rana",
-    "desepingler": "Cire liƙa",
-    "masquer": "Ɓoye na yau",
+    "epingler": "Liƙa",
+    "desepingler": "Cire liƙi",
+    "masquer": "Ɓoye yau",
     "demain": "Zai dawo gobe da wasu katuna.",
     "erreur": "Shafin bai iya amsawa ba. Sake gwadawa.",
-    "epingle_ok": "An liƙa: yana dawowa kowace rana.",
-    "desepingle_ok": "Ba a liƙa ba yanzu.",
-    "masque_ok": "An ɓoye na yau.",
-    "pays_ok": "An ajiye ƙasa.",
+    "epingle_ok": "“{encart}” zai kasance nan kowace rana.",
+    "desepingle_ok": "An cire liƙi: zai dawo wasu ranaku.",
+    "masque_ok": "An ɓoye na yau. Wani akwati ya maye gurbinsa.",
+    "pays_ok": "Labarai yanzu suna nuna {pays} da yankinta a gaba.",
     "encarts": {
       "defi": "Ƙalubalen yau",
       "direct": "Kai tsaye",
@@ -700,6 +700,44 @@
       "chaque_jour": "Kowace rana",
       "selon_jour": "Gwargwadon rana",
       "retire": "An cire"
+    },
+    "regler_titre": "Saita labaranka",
+    "vous_vivez_a": "Kana zaune a",
+    "pays_aide": "Ƙasarka da yankinka suna zuwa farko a labarai.",
+    "cette_colonne": "Wannan shafi",
+    "legende_tuile": "Taɓa akwati don nuna shi ko cire shi.",
+    "legende_punaise": "yana riƙe akwatin kowace rana.",
+    "garder_chaque_jour": "Riƙe kowace rana: {encart}",
+    "ne_plus_garder": "Daina riƙewa kowace rana",
+    "garder_titre": "Riƙe kowace rana",
+    "tout_remettre": "Mayar da komai kamar farko",
+    "termine": "An gama",
+    "tuiles": {
+      "defi": "Ƙalubalen rana",
+      "direct": "Kai tsaye",
+      "mot": "Kalmar rana",
+      "proverbe": "Karin maganar rana",
+      "vrai_ou_faux": "Gaskiya ko ƙarya?",
+      "idee": "Ra’ayi don tallafawa",
+      "recette": "Girkin rana",
+      "amis": "Abokanka, yanzu"
+    },
+    "a_verifier": "Don tantancewa",
+    "votre_reponse": "Amsarka",
+    "bien_vu": "Kun gani da kyau!",
+    "eh_non_vrai": "A’a, gaskiya ne.",
+    "eh_non_faux": "A’a, ƙarya ne.",
+    "soutiens": "mai goyon baya | masu goyon baya",
+    "et_chez_vous": "Kuma a wurinku?",
+    "epingler_titre": "Liƙa: nan kowace rana",
+    "fait": {
+      "defi": "ya karɓi ƙalubalen rana",
+      "publication": "ya wallafa a labarai",
+      "proverbe": "ya ƙara karin magana"
+    },
+    "geste": {
+      "voir": "Duba",
+      "lire": "Karanta"
     }
   }
 }

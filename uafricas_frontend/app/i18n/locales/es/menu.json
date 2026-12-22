@@ -13,7 +13,9 @@
     "fermer_panneau": "Cerrar",
     "autres_applications": "Otras aplicaciones: {categorie}",
     "engager": "Comprometerse",
-    "se_divertir": "Divertirse"
+    "se_divertir": "Divertirse",
+    "nouvel_onglet": "pestaña nueva",
+    "ouvre_onglet": "{page} se abre en una pestaña nueva"
   },
   "explorer": {
     "titre": "Explorar",

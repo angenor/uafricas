@@ -13,7 +13,9 @@
     "fermer_panneau": "Tëjal",
     "autres_applications": "Yeneen aplikaasiyoŋ : {categorie}",
     "engager": "Bokk ci",
-    "se_divertir": "Fowe"
+    "se_divertir": "Fowe",
+    "nouvel_onglet": "beneen xët",
+    "ouvre_onglet": "{page} dina ubbiku ci beneen xët"
   },
   "explorer": {
     "titre": "Wërël",

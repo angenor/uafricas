@@ -1,263 +1,417 @@
 <script setup lang="ts">
 import type { MembreLightAPI } from '~/composables/useAmis'
-import { useUserStore } from '~/stores/user'
+import type { AmiPresenceAPI, ConversationAPI, ResultatRechercheAPI } from '~/composables/useMessagerie'
 
 /**
  * `sansDock` : seuls les services restent (appel entrant, salle d'appel,
- * invitation à un duel) ; la barre ancrée n'est pas rendue. Le gabarit de jeu
+ * invitation à un duel) ; la messagerie n'est pas rendue. Le gabarit de jeu
  * s'en sert, le dock recouvrant sa zone d'action en bas d'écran.
  */
 defineProps<{ sansDock?: boolean }>()
 
 /**
- * Messagerie ancrée, sur le modèle de LinkedIn.
+ * Messagerie ancrée (maquette du fil v2, § 7 ; captures 01 et 15).
  *
- * Trois traits la définissent, et c'est ce qui la sépare de la fenêtre
- * flottante qu'elle remplace :
- *   1. elle est ANCRÉE en bas à droite, pas déplaçable ;
- *   2. repliée, elle reste une BARRE visible et non un bouton rond, la
- *      messagerie annonce sa présence sans occuper l'écran ;
- *   3. la liste se cherche.
+ * Ordinateur : une barre en bas à droite, toujours visible (« Messagerie »,
+ * « N amis en ligne », visages, non-lus). Ouverte, UNE fenêtre : la liste des
+ * amis (214 px) ou un rail de visages (58 px), et la discussion à côté.
+ * Téléphone (≤ 760 px) : une bulle brune de 54 px ; liste et discussion en
+ * plein écran.
  *
- * Ce que LinkedIn n'a pas et que la plateforme garde : les rendez-vous vidéo et
- * l'annuaire des membres. Ils passent en icônes d'en-tête plutôt qu'en onglets,
- * à la place qu'occupent chez LinkedIn le stylo « nouveau message » et le menu.
+ * Un ami = une ligne, même s'il a plusieurs conversations (celle d'une annonce
+ * du marché en plus) : on garde la plus récente. La présence vient du serveur
+ * (un flux temps réel ouvert), relue chaque minute.
  */
-const { conversations, nonLusTotal, listerConversations, fermerConversation, demandeOuverture } = useMessagerie()
+const {
+  conversations, nonLusTotal, listerConversations, fermerConversation, demandeOuverture,
+  amisPresence, listerAmisPresence, rechercherMessages,
+} = useMessagerie()
 const { nbAttenteMoi, compterAttenteMoi } = useRendezVous()
-// Appels directs : sonnerie entrante + salle visio (montés globalement, ci-dessous).
 const { appelEntrant, appelActif, accepterAppel, refuserAppel } = useAppels()
-// Invitation à un duel DIRECT (activités ludiques) : même canal, même point de
-// montage que l'appel entrant, puisque ce composant est présent sur toutes les pages.
 const { invitation: invitationDuel } = useDuels()
-const userStore = useUserStore()
 const { t } = useI18n()
-
-// La barre de lecture persistante occupe le bas de l'écran : sans ce décalage,
-// le dock passerait dessous et deviendrait inatteignable.
+const { formaterDate, formaterHeure } = useFormatLocale()
 const { aUnContenu: lectureMediaActive } = useLecteurMedia()
 
 const ouvert = ref(false)
+const mode = ref<'liste' | 'rail'>('liste')
+const vue = ref<'discussion' | 'membres' | 'rendezvous'>('discussion')
 const amiSelectionne = ref<MembreLightAPI | null>(null)
-const verrouilleeSelection = ref(false)
-const chargee = ref(false)
 const recherche = ref('')
+const resultats = ref<ResultatRechercheAPI[]>([])
+const champRecherche = ref<HTMLInputElement | null>(null)
+const chargee = ref(false)
 
-/** Vue du corps quand aucune conversation n'est ouverte. */
-const vue = ref<'discussions' | 'membres' | 'rendezvous'>('discussions')
+const compteNonLus = computed(() => (nonLusTotal.value > 9 ? '9+' : String(nonLusTotal.value)))
+const enLigne = computed(() => amisPresence.value.filter(a => a.en_ligne))
 
-const badge = computed(() => (nonLusTotal.value > 9 ? '9+' : String(nonLusTotal.value)))
-const photoMoi = computed(() => urlMedia(userStore.user?.photo_url))
-const nomMoi = computed(() => userStore.fullName || userStore.displayName || t('social.amis.mon_compte'))
-
-const titreEnTete = computed(() => {
-  if (amiSelectionne.value) return `${amiSelectionne.value.prenom} ${amiSelectionne.value.nom}`
-  if (vue.value === 'membres') return t('social.messagerie.nouveau_message')
-  if (vue.value === 'rendezvous') return t('social.messagerie.rendez_vous')
-  return t('social.messagerie.titre')
+/** Une ligne par personne : ses conversations fusionnées, puis les amis sans conversation. */
+interface Ligne {
+  ami: MembreLightAPI
+  conversation: ConversationAPI | null
+  enLigne: boolean
+  vuAt: string | null
+  iso2: string | null
+  nonLus: number
+}
+const lignes = computed<Ligne[]>(() => {
+  const presence = new Map<string, AmiPresenceAPI>(amisPresence.value.map(a => [a.id, a]))
+  const parAmi = new Map<string, Ligne>()
+  for (const c of conversations.value) {
+    const deja = parAmi.get(c.ami.id)
+    const p = presence.get(c.ami.id)
+    if (!deja) {
+      parAmi.set(c.ami.id, { ami: c.ami, conversation: c, enLigne: p?.en_ligne ?? c.en_ligne ?? false, vuAt: p?.vu_at ?? c.vu_at ?? null, iso2: p?.iso2 ?? c.iso2 ?? null, nonLus: c.non_lus })
+      continue
+    }
+    deja.nonLus += c.non_lus
+    const a = deja.conversation?.dernier_message?.created_at ?? ''
+    const b = c.dernier_message?.created_at ?? ''
+    if (b > a) deja.conversation = c
+  }
+  const avecMessages = [...parAmi.values()].sort((x, y) => (y.conversation?.dernier_message?.created_at ?? '').localeCompare(x.conversation?.dernier_message?.created_at ?? ''))
+  const sans = amisPresence.value
+    .filter(a => !parAmi.has(a.id))
+    .map(a => ({ ami: a, conversation: null, enLigne: a.en_ligne, vuAt: a.vu_at, iso2: a.iso2, nonLus: 0 }))
+  // En tête : ceux qui ont écrit ; puis les amis en ligne, puis les autres.
+  return [...avecMessages.filter(l => l.conversation?.dernier_message), ...avecMessages.filter(l => !l.conversation?.dernier_message), ...sans]
+    .sort((x, y) => Number(!!y.conversation?.dernier_message) - Number(!!x.conversation?.dernier_message) || (x.conversation?.dernier_message || y.conversation?.dernier_message ? 0 : Number(y.enLigne) - Number(x.enLigne)))
 })
 
-const charger = async () => {
-  compterAttenteMoi()
-  if (chargee.value) return
-  await listerConversations()
-  chargee.value = true
+const ligneChoisie = computed(() => lignes.value.find(l => l.ami.id === amiSelectionne.value?.id) ?? null)
+
+/** Recherche : un ami par son nom, ou un message par son texte (serveur). */
+const lignesFiltrees = computed(() => {
+  const q = sansAccents(recherche.value.trim())
+  if (!q) return lignes.value
+  return lignes.value.filter(l => sansAccents(`${l.ami.prenom} ${l.ami.nom}`).includes(q) || sansAccents(l.conversation?.dernier_message?.extrait ?? '').includes(q))
+})
+function sansAccents(s: string) {
+  return s.normalize('NFD').replace(/[\u0300-\u036F]/g, '').toLowerCase()
+}
+let minuteurRecherche: ReturnType<typeof setTimeout> | null = null
+watch(recherche, (q) => {
+  if (minuteurRecherche) clearTimeout(minuteurRecherche)
+  if (q.trim().length < 2) { resultats.value = []; return }
+  minuteurRecherche = setTimeout(async () => { resultats.value = await rechercherMessages(q) }, 250)
+})
+const nomDe = (amiId: string) => {
+  const l = lignes.value.find(x => x.ami.id === amiId)
+  return l ? `${l.ami.prenom} ${l.ami.nom}` : ''
 }
 
-// Ouverture programmatique depuis l'extérieur (ex. /codi-moi → « Envoyer un message »).
+const quand = (iso: string): string => {
+  const d = new Date(iso)
+  const maintenant = new Date()
+  if (d.toDateString() === maintenant.toDateString()) return formaterHeure(d)
+  if (d.getFullYear() === maintenant.getFullYear()) return formaterDate(d, { day: 'numeric', month: 'short' })
+  return formaterDate(d, { month: 'short', year: 'numeric' })
+}
+
+// ── Chargement et présence ──
+async function charger() {
+  compterAttenteMoi()
+  await Promise.all([chargee.value ? Promise.resolve() : listerConversations(), listerAmisPresence()])
+  chargee.value = true
+}
+let minuteurPresence: ReturnType<typeof setInterval> | null = null
+onMounted(() => {
+  listerAmisPresence()
+  listerConversations().then(() => { chargee.value = true })
+  minuteurPresence = setInterval(() => { if (!document.hidden) listerAmisPresence() }, 60_000)
+})
+onBeforeUnmount(() => {
+  if (minuteurPresence) clearInterval(minuteurPresence)
+  if (minuteurRecherche) clearTimeout(minuteurRecherche)
+})
+
+// Ouverture demandée ailleurs (« Écrire » sur un profil, une annonce…).
 watch(demandeOuverture, async (ami) => {
   if (!ami) return
   ouvert.value = true
-  vue.value = 'discussions'
+  vue.value = 'discussion'
   await charger()
-  const conv = conversations.value.find(c => c.ami.id === ami.id)
-  amiSelectionne.value = conv ? conv.ami : ami
-  verrouilleeSelection.value = conv ? conv.verrouillee : false
+  amiSelectionne.value = lignes.value.find(l => l.ami.id === ami.id)?.ami ?? ami
   demandeOuverture.value = null
 })
 
-const basculer = async () => {
-  ouvert.value = !ouvert.value
-  if (ouvert.value) await charger()
+async function ouvrir() {
+  ouvert.value = true
+  await charger()
+  // Sur ordinateur, la discussion la plus récente s'ouvre à côté de la liste.
+  if (!amiSelectionne.value && window.matchMedia('(min-width: 761px)').matches) {
+    const premiere = lignes.value.find(l => l.conversation?.dernier_message)
+    if (premiere) amiSelectionne.value = premiere.ami
+  }
 }
-
-const selectionner = (amiId: string) => {
-  const conv = conversations.value.find(c => c.ami.id === amiId)
-  if (!conv) return
-  amiSelectionne.value = conv.ami
-  verrouilleeSelection.value = conv.verrouillee
+function reduire() {
+  ouvert.value = false
 }
-
-/** Retour à la liste. Remet aussi la vue sur les discussions : revenir d'une
- *  conversation vers l'annuaire n'aurait aucun sens. */
-const retourListe = () => {
+function choisir(l: Ligne) {
+  vue.value = 'discussion'
+  if (amiSelectionne.value?.id !== l.ami.id) fermerConversation()
+  amiSelectionne.value = l.ami
+}
+function retourListe() {
   amiSelectionne.value = null
-  vue.value = 'discussions'
+  vue.value = 'discussion'
   fermerConversation()
 }
+async function chercher() {
+  mode.value = 'liste'
+  await nextTick()
+  champRecherche.value?.focus()
+}
+function nouveauMessage() {
+  vue.value = vue.value === 'membres' ? 'discussion' : 'membres'
+  if (vue.value === 'membres') { amiSelectionne.value = null; fermerConversation() }
+}
+
+const surEchap = (e: KeyboardEvent) => {
+  if (e.key === 'Escape' && ouvert.value && !appelActif.value) reduire()
+}
+onMounted(() => document.addEventListener('keydown', surEchap))
+onBeforeUnmount(() => document.removeEventListener('keydown', surEchap))
+
+const libelleEnLigne = computed(() => t('social.messagerie.amis_en_ligne', { n: enLigne.value.length }, enLigne.value.length))
 </script>
 
 <template>
   <div>
-    <!-- Sonnerie d'appel entrant (au-dessus du dock, priorité visuelle) -->
-    <SocialAppelEntrantPrompt
-      v-if="appelEntrant"
-      :appel="appelEntrant"
-      @accepter="accepterAppel"
-      @refuser="refuserAppel"
-    />
-
-    <!-- Invitation à un duel en direct (activités ludiques) -->
+    <SocialAppelEntrantPrompt v-if="appelEntrant" :appel="appelEntrant" @accepter="accepterAppel" @refuser="refuserAppel" />
     <JeuInvitationDuelPrompt v-if="invitationDuel && !appelEntrant" :invitation="invitationDuel" />
-
-    <!-- Salle visio d'un appel direct en cours (plein écran) -->
     <SocialAppelDirectSalle v-if="appelActif" :salle="appelActif" />
 
-    <!-- Dock ancré. Une seule boîte : repliée elle n'est que son en-tête,
-         dépliée elle grandit vers le haut. C'est ce qui donne l'impression de
-         dépliement plutôt que d'ouverture d'une fenêtre. -->
-    <section
-      v-if="!sansDock"
-      class="fixed right-6 z-50 flex w-[22rem] flex-col overflow-hidden rounded-t-lg border border-b-0 border-af-bordure bg-af-surface font-af shadow-md transition-[height] duration-200"
-      :class="[lectureMediaActive ? 'bottom-24' : 'bottom-0', ouvert ? 'h-[32rem] max-h-[calc(100svh-6rem)]' : 'h-14']"
-      :aria-label="t('social.messagerie.titre')"
-    >
-      <!-- En-tête : replie et déplie, comme la barre de LinkedIn. -->
-      <header class="flex h-14 shrink-0 items-center gap-3 border-b border-af-bordure px-4">
-        <button
-          v-if="amiSelectionne"
-          type="button"
-          class="grid size-8 shrink-0 place-items-center rounded-full text-af-corps transition hover:bg-af-fond"
-          :aria-label="t('social.messagerie.revenir_liste')"
-          @click="retourListe"
-        >
-          <font-awesome-icon icon="fa-solid fa-chevron-left" />
-        </button>
+    <template v-if="!sansDock">
+      <!-- ── Fermée, téléphone : la bulle ── -->
+      <button
+        v-if="!ouvert"
+        type="button"
+        class="fixed end-4 z-[950] grid size-[54px] place-items-center rounded-full bg-af-chocolat text-af-surface shadow-md min-[761px]:hidden"
+        :class="lectureMediaActive ? 'bottom-24' : 'bottom-4'"
+        :aria-label="nonLusTotal > 0 ? t('social.messagerie.ouvrir_non_lus', { n: nonLusTotal }) : t('social.messagerie.ouvrir')"
+        @click="ouvrir"
+      >
+        <font-awesome-icon icon="fa-solid fa-comment-dots" class="text-[22px]" />
+        <span v-if="nonLusTotal > 0" class="absolute -end-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full border-2 border-af-fond bg-af-chocolat-fonce px-1 text-[11px] font-bold tabular-nums">{{ compteNonLus }}</span>
+      </button>
 
-        <button
-          v-else
-          type="button"
-          class="shrink-0"
-          :aria-label="ouvert ? t('social.messagerie.replier_messagerie') : t('social.messagerie.deplier_messagerie')"
-          @click="basculer"
-        >
-          <img
-            v-if="photoMoi"
-            :src="photoMoi"
-            :alt="nomMoi"
-            class="size-8 rounded-full object-cover"
-          />
-          <span v-else class="grid size-8 place-items-center rounded-full bg-af-chocolat/15 text-af-chocolat">
-            <font-awesome-icon icon="fa-solid fa-user" />
+      <!-- ── Fermée, ordinateur : la barre ── -->
+      <button
+        v-if="!ouvert"
+        type="button"
+        class="fixed end-3 z-[950] hidden w-[340px] items-center gap-3 rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-start shadow-md min-[761px]:flex"
+        :class="lectureMediaActive ? 'bottom-24' : 'bottom-3'"
+        :aria-label="t('social.messagerie.ouvrir')"
+        aria-expanded="false"
+        @click="ouvrir"
+      >
+        <span class="relative grid size-10 shrink-0 place-items-center rounded-full bg-af-chocolat text-af-surface">
+          <font-awesome-icon icon="fa-solid fa-comment-dots" class="text-[18px]" />
+          <span v-if="nonLusTotal > 0" class="absolute -end-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full border-2 border-af-surface bg-af-chocolat-fonce px-1 text-[11px] font-bold tabular-nums">{{ compteNonLus }}</span>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="af-titre block text-[18px]/[1.2] text-af-encre">{{ t('social.messagerie.titre') }}</span>
+          <span class="block text-[13px]/[1.3] font-semibold text-af-vert">{{ libelleEnLigne }}</span>
+        </span>
+        <span v-if="enLigne.length" class="flex shrink-0 -space-x-1.5 rtl:space-x-reverse" aria-hidden="true">
+          <span v-for="a in enLigne.slice(0, 3)" :key="a.id" class="rounded-full border-2 border-af-surface">
+            <AfricansAvatar :nom="`${a.prenom} ${a.nom}`" :src="urlMedia(a.photoUrl)" :taille="26" />
           </span>
-        </button>
+          <span v-if="enLigne.length > 3" class="grid size-[30px] place-items-center rounded-full border-2 border-af-surface bg-af-fond text-[11px] font-bold text-af-corps">+{{ enLigne.length - 3 }}</span>
+        </span>
+        <font-awesome-icon icon="fa-solid fa-chevron-up" class="shrink-0 text-af-corps" aria-hidden="true" />
+      </button>
 
-        <button
-          type="button"
-          class="min-w-0 flex-1 text-start"
-          :aria-expanded="ouvert"
-          @click="amiSelectionne ? undefined : basculer()"
-        >
-          <span class="block truncate text-[16px]/[1.4] font-bold text-af-encre">{{ titreEnTete }}</span>
-        </button>
-
-        <!-- Pastille de non-lus : visible surtout replié, c'est là qu'elle sert. -->
-        <span
-          v-if="nonLusTotal > 0 && !ouvert"
-          class="grid size-5 shrink-0 place-items-center rounded-full bg-af-live text-[10px] font-bold text-white"
-        >{{ badge }}</span>
-
-        <template v-if="ouvert && !amiSelectionne">
+      <!-- ── Ouverte : une seule fenêtre ── -->
+      <section
+        v-if="ouvert"
+        class="fixed z-[960] flex flex-col overflow-hidden bg-af-surface max-[760px]:inset-0 min-[761px]:end-3 min-[761px]:h-[min(430px,calc(100svh-140px))] min-[761px]:rounded-lg min-[761px]:border min-[761px]:border-af-bordure min-[761px]:shadow-md"
+        :class="[lectureMediaActive ? 'min-[761px]:bottom-24' : 'min-[761px]:bottom-3', mode === 'liste' ? 'min-[761px]:w-[600px]' : 'min-[761px]:w-[420px]']"
+        :aria-label="t('social.messagerie.titre')"
+        role="dialog"
+      >
+        <header class="flex shrink-0 items-center gap-3 border-b border-af-bordure px-3 py-2">
+          <span class="relative grid size-10 shrink-0 place-items-center rounded-full bg-af-chocolat text-af-surface">
+            <font-awesome-icon icon="fa-solid fa-comment-dots" class="text-[18px]" aria-hidden="true" />
+            <span v-if="nonLusTotal > 0" class="absolute -end-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full border-2 border-af-surface bg-af-chocolat-fonce px-1 text-[11px] font-bold text-af-surface tabular-nums">{{ compteNonLus }}</span>
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="af-titre block text-[18px]/[1.2] text-af-encre">{{ t('social.messagerie.titre') }}</span>
+            <span class="block text-[13px]/[1.3] font-semibold text-af-vert">{{ libelleEnLigne }}</span>
+          </span>
           <button
             type="button"
-            class="relative grid size-8 shrink-0 place-items-center rounded-full text-af-corps transition hover:bg-af-fond"
-            :class="vue === 'rendezvous' && 'text-af-chocolat'"
-            :aria-label="t('social.messagerie.rdv_video')"
-            :title="t('social.messagerie.rdv_video')"
-            @click="vue = vue === 'rendezvous' ? 'discussions' : 'rendezvous'"
+            class="hidden size-9 place-items-center rounded-full text-af-corps hover:bg-af-fond hover:text-af-chocolat min-[761px]:grid"
+            :aria-pressed="mode === 'rail'"
+            :aria-label="mode === 'liste' ? t('social.messagerie.mode_rail') : t('social.messagerie.mode_liste')"
+            :title="mode === 'liste' ? t('social.messagerie.mode_rail') : t('social.messagerie.mode_liste')"
+            @click="mode = mode === 'liste' ? 'rail' : 'liste'"
           >
-            <font-awesome-icon icon="fa-solid fa-video" />
-            <span
-              v-if="nbAttenteMoi > 0"
-              class="absolute -top-0.5 -right-0.5 grid size-4 place-items-center rounded-full bg-af-live text-[9px] font-bold text-white"
-            >{{ nbAttenteMoi > 9 ? '9+' : nbAttenteMoi }}</span>
+            <AfricansIconeMenu :nom="mode === 'liste' ? 'layout-sidebar-left-collapse' : 'layout-sidebar-left-expand'" class="size-5 rtl:-scale-x-100" />
           </button>
-
-          <!-- Équivalent du stylo « nouveau message » de LinkedIn : chez nous,
-               écrire à quelqu'un commence par le trouver dans l'annuaire. -->
           <button
             type="button"
-            class="grid size-8 shrink-0 place-items-center rounded-full text-af-corps transition hover:bg-af-fond"
-            :class="vue === 'membres' && 'text-af-chocolat'"
+            class="grid size-9 place-items-center rounded-full hover:bg-af-fond hover:text-af-chocolat"
+            :class="vue === 'membres' ? 'text-af-chocolat' : 'text-af-corps'"
+            :aria-pressed="vue === 'membres'"
             :aria-label="t('social.messagerie.nouveau_message')"
             :title="t('social.messagerie.nouveau_message')"
-            @click="vue = vue === 'membres' ? 'discussions' : 'membres'"
+            @click="nouveauMessage"
           >
             <font-awesome-icon icon="fa-solid fa-pen-to-square" />
           </button>
-        </template>
+          <button
+            type="button"
+            class="grid size-9 place-items-center rounded-full text-af-corps hover:bg-af-fond hover:text-af-chocolat"
+            :aria-label="t('social.messagerie.reduire')"
+            :title="t('social.messagerie.reduire')"
+            @click="reduire"
+          >
+            <font-awesome-icon icon="fa-solid fa-chevron-down" />
+          </button>
+        </header>
 
-        <button
-          v-if="!amiSelectionne"
-          type="button"
-          class="grid size-8 shrink-0 place-items-center rounded-full text-af-corps transition hover:bg-af-fond"
-          :aria-label="ouvert ? t('social.messagerie.replier') : t('social.messagerie.deplier')"
-          @click="basculer"
-        >
-          <font-awesome-icon
-            icon="fa-solid fa-chevron-up"
-            class="transition-transform"
-            :class="ouvert && 'rotate-180'"
-          />
-        </button>
-      </header>
+        <div class="flex min-h-0 flex-1">
+          <!-- ── Rail de visages (58 px) ── -->
+          <nav
+            v-if="mode === 'rail'"
+            class="flex w-[58px] shrink-0 flex-col items-center gap-2 overflow-y-auto border-e border-af-bordure py-2 max-[760px]:hidden"
+            :aria-label="t('social.messagerie.amis')"
+          >
+            <button type="button" class="grid size-10 shrink-0 place-items-center rounded-full bg-af-fond text-af-corps hover:text-af-chocolat" :aria-label="t('social.messagerie.rechercher')" @click="chercher">
+              <font-awesome-icon icon="fa-solid fa-magnifying-glass" />
+            </button>
+            <button
+              v-for="l in lignes"
+              :key="l.ami.id"
+              type="button"
+              class="relative shrink-0 rounded-full p-0.5"
+              :class="amiSelectionne?.id === l.ami.id ? 'ring-2 ring-af-chocolat' : ''"
+              :aria-label="`${l.ami.prenom} ${l.ami.nom}${l.enLigne ? `, ${t('social.messagerie.en_ligne')}` : ''}${l.nonLus ? `, ${t('social.messagerie.non_lus', { n: l.nonLus })}` : ''}`"
+              :aria-current="amiSelectionne?.id === l.ami.id ? 'true' : undefined"
+              @click="choisir(l)"
+            >
+              <AfricansAvatar :nom="`${l.ami.prenom} ${l.ami.nom}`" :src="urlMedia(l.ami.photoUrl)" :taille="40" />
+              <span v-if="l.enLigne" class="absolute end-0 bottom-0 size-3 rounded-full border-2 border-af-surface bg-af-vert" aria-hidden="true" />
+              <span v-if="l.nonLus" class="absolute -end-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full border-2 border-af-surface bg-af-chocolat px-1 text-[10px] font-bold text-af-surface tabular-nums" aria-hidden="true">{{ l.nonLus > 9 ? '9+' : l.nonLus }}</span>
+            </button>
+          </nav>
 
-      <!-- Corps : rendu uniquement déplié, pour que le repli ne garde pas en vie
-           une conversation et son flux d'événements. -->
-      <template v-if="ouvert">
-        <div v-if="amiSelectionne" class="min-h-0 flex-1">
-          <SocialFenetreConversation
-            :ami="amiSelectionne"
-            :verrouillee="verrouilleeSelection"
-            @retour="retourListe"
-          />
-        </div>
-
-        <SocialAnnuaireMembres v-else-if="vue === 'membres'" class="min-h-0 flex-1" />
-
-        <SocialRendezVousListe v-else-if="vue === 'rendezvous'" class="min-h-0 flex-1" />
-
-        <div v-else class="flex min-h-0 flex-1 flex-col">
-          <div class="shrink-0 border-b border-af-bordure p-3">
-            <label class="relative block">
-              <span class="sr-only">{{ t('social.messagerie.rechercher') }}</span>
-              <font-awesome-icon
-                icon="fa-solid fa-magnifying-glass"
-                class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-af-atone-2"
-              />
+          <!-- ── Liste (214 px ; tout l'écran sur téléphone) ── -->
+          <div
+            v-else
+            class="flex min-h-0 shrink-0 flex-col border-e border-af-bordure max-[760px]:w-full min-[761px]:w-[214px]"
+            :class="(amiSelectionne || vue !== 'discussion') && 'max-[760px]:hidden'"
+          >
+            <label class="relative m-2 block shrink-0">
+              <span class="sr-only">{{ t('social.messagerie.rechercher_ami_message') }}</span>
+              <font-awesome-icon icon="fa-solid fa-magnifying-glass" class="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-[13px] text-af-atone" />
               <input
+                ref="champRecherche"
                 v-model="recherche"
                 type="search"
-                :placeholder="t('social.messagerie.rechercher')"
-                class="h-9 w-full rounded-lg bg-af-fond pe-3 ps-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
-              />
+                :placeholder="t('social.messagerie.rechercher_ami_message')"
+                class="h-9 w-full rounded-lg border border-af-bordure bg-af-fond ps-8 pe-2 text-[13px]/[1.3] text-af-encre placeholder:text-af-atone focus:border-af-chocolat focus:outline-none"
+              >
             </label>
+
+            <div class="min-h-0 flex-1 overflow-y-auto">
+              <p v-if="chargee && !lignes.length" class="px-3 py-6 text-center text-[13px]/[1.4] text-af-atone">
+                {{ t('social.messagerie.aucun_ami') }}
+              </p>
+              <ul>
+                <li v-for="l in lignesFiltrees" :key="l.ami.id">
+                  <button
+                    type="button"
+                    class="flex w-full items-center gap-2.5 px-3 py-2 text-start hover:bg-af-fond"
+                    :class="amiSelectionne?.id === l.ami.id && 'bg-af-sable'"
+                    :aria-current="amiSelectionne?.id === l.ami.id ? 'true' : undefined"
+                    @click="choisir(l)"
+                  >
+                    <span class="relative shrink-0">
+                      <AfricansAvatar :nom="`${l.ami.prenom} ${l.ami.nom}`" :src="urlMedia(l.ami.photoUrl)" :taille="36" />
+                      <span v-if="l.enLigne" class="absolute end-0 bottom-0 size-2.5 rounded-full border-2 border-af-surface bg-af-vert" :aria-label="t('social.messagerie.en_ligne')" />
+                    </span>
+                    <span class="min-w-0 flex-1">
+                      <span class="flex items-baseline justify-between gap-1">
+                        <span class="truncate text-[14px]/[1.3] font-bold text-af-encre">{{ l.ami.prenom }} {{ l.ami.nom }}</span>
+                        <span v-if="l.conversation?.dernier_message" class="shrink-0 text-[11px] text-af-atone">{{ quand(l.conversation.dernier_message.created_at) }}</span>
+                      </span>
+                      <span class="block truncate text-[12px]/[1.35]" :class="l.nonLus ? 'font-bold text-af-encre' : 'text-af-atone'">
+                        <template v-if="l.conversation?.verrouillee">{{ t('social.messagerie.conversation_verrouillee') }}</template>
+                        <template v-else-if="l.conversation?.dernier_message">{{ l.conversation.dernier_message.de_moi ? t('social.messagerie.vous_extrait', { extrait: l.conversation.dernier_message.extrait }) : l.conversation.dernier_message.extrait }}</template>
+                        <template v-else>{{ l.enLigne ? t('social.messagerie.en_ligne') : t('social.messagerie.ecrire_a', { prenom: l.ami.prenom }) }}</template>
+                      </span>
+                    </span>
+                    <span v-if="l.nonLus" class="grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-af-chocolat px-1 text-[11px] font-bold text-af-surface tabular-nums">{{ l.nonLus > 9 ? '9+' : l.nonLus }}</span>
+                  </button>
+                </li>
+              </ul>
+
+              <template v-if="resultats.length">
+                <p class="mt-2 px-3 text-[11px] font-bold tracking-widest text-af-chocolat uppercase">{{ t('social.messagerie.dans_les_messages') }}</p>
+                <ul>
+                  <li v-for="r in resultats" :key="r.message_id">
+                    <button type="button" class="block w-full px-3 py-2 text-start hover:bg-af-fond" @click="choisir(lignes.find(l => l.ami.id === r.ami_id) ?? { ami: { id: r.ami_id, prenom: nomDe(r.ami_id), nom: '' } as MembreLightAPI, conversation: null, enLigne: false, vuAt: null, iso2: null, nonLus: 0 })">
+                      <span class="block truncate text-[13px] font-semibold text-af-encre">{{ nomDe(r.ami_id) }}</span>
+                      <span class="block truncate text-[12px] text-af-atone">{{ r.extrait }}</span>
+                    </button>
+                  </li>
+                </ul>
+              </template>
+              <p v-else-if="recherche.trim().length >= 2 && !lignesFiltrees.length" class="px-3 py-4 text-center text-[12px] text-af-atone">
+                {{ t('social.messagerie.aucune_conversation_pour', { terme: recherche }) }}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              class="flex shrink-0 items-center gap-2 border-t border-af-bordure px-3 py-2 text-[12px] font-semibold hover:text-af-chocolat"
+              :class="vue === 'rendezvous' ? 'text-af-chocolat' : 'text-af-corps'"
+              :aria-pressed="vue === 'rendezvous'"
+              @click="vue = vue === 'rendezvous' ? 'discussion' : 'rendezvous'; if (vue === 'rendezvous') amiSelectionne = null"
+            >
+              <font-awesome-icon icon="fa-solid fa-video" />
+              {{ t('social.messagerie.rendez_vous') }}
+              <span v-if="nbAttenteMoi > 0" class="ms-auto grid h-5 min-w-5 place-items-center rounded-full bg-af-chocolat px-1 text-[11px] text-af-surface tabular-nums">{{ nbAttenteMoi > 9 ? '9+' : nbAttenteMoi }}</span>
+            </button>
           </div>
 
-          <div v-if="!conversations.length" class="flex flex-1 flex-col items-center justify-center px-6 text-center">
-            <font-awesome-icon icon="fa-solid fa-comments" class="text-3xl text-af-atone-2" />
-            <p class="mt-3 text-[14px]/[1.4] font-bold">{{ t('social.messagerie.aucune_conversation') }}</p>
-            <p class="mt-1 text-[12px]/[1.4] text-af-corps">
-              {{ t('social.messagerie.aucune_conversation_aide') }}
-            </p>
-            <AfricansBouton class="mt-4" variante="secondaire" icone="fa-solid fa-users" @click="vue = 'membres'">
-              {{ t('social.amis.parcourir_membres') }}
-            </AfricansBouton>
+          <!-- ── La discussion, l'annuaire ou les rendez-vous ── -->
+          <div class="min-h-0 min-w-0 flex-1" :class="!amiSelectionne && vue === 'discussion' && 'max-[760px]:hidden'">
+            <SocialFenetreConversation
+              v-if="amiSelectionne && vue === 'discussion'"
+              :key="amiSelectionne.id"
+              :ami="amiSelectionne"
+              :verrouillee="ligneChoisie?.conversation?.verrouillee ?? false"
+              :en-ligne="ligneChoisie?.enLigne ?? false"
+              :vu-at="ligneChoisie?.vuAt ?? null"
+              :iso2="ligneChoisie?.iso2 ?? null"
+              @retour="retourListe"
+            />
+            <div v-else-if="vue === 'membres'" class="flex h-full flex-col">
+              <button type="button" class="flex shrink-0 items-center gap-2 border-b border-af-bordure px-3 py-2 text-[13px] font-semibold text-af-corps hover:text-af-chocolat min-[761px]:hidden" @click="retourListe">
+                <font-awesome-icon icon="fa-solid fa-chevron-left" class="rtl:-scale-x-100" />{{ t('social.messagerie.revenir_liste') }}
+              </button>
+              <SocialAnnuaireMembres class="min-h-0 flex-1" />
+            </div>
+            <div v-else-if="vue === 'rendezvous'" class="flex h-full flex-col">
+              <button type="button" class="flex shrink-0 items-center gap-2 border-b border-af-bordure px-3 py-2 text-[13px] font-semibold text-af-corps hover:text-af-chocolat min-[761px]:hidden" @click="retourListe">
+                <font-awesome-icon icon="fa-solid fa-chevron-left" class="rtl:-scale-x-100" />{{ t('social.messagerie.revenir_liste') }}
+              </button>
+              <SocialRendezVousListe class="min-h-0 flex-1" />
+            </div>
+            <div v-else class="grid h-full place-items-center bg-af-fond px-6 text-center">
+              <div>
+                <font-awesome-icon icon="fa-solid fa-comments" class="text-3xl text-af-atone" />
+                <p class="mt-3 text-[14px]/[1.4] font-semibold text-af-encre">{{ t('social.messagerie.choisir_ami') }}</p>
+                <p class="mt-1 text-[12px]/[1.4] text-af-atone">{{ t('social.messagerie.choisir_ami_aide') }}</p>
+              </div>
+            </div>
           </div>
-
-          <SocialListeAmis v-else class="flex-1" :filtre="recherche" @selectionner="selectionner" />
         </div>
-      </template>
-    </section>
+      </section>
+    </template>
   </div>
 </template>

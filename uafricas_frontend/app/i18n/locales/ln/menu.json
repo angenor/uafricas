@@ -13,7 +13,9 @@
     "fermer_panneau": "Kokanga",
     "autres_applications": "Ba-application mosusu : {categorie}",
     "engager": "Kosangana",
-    "se_divertir": "Kosepela"
+    "se_divertir": "Kosepela",
+    "nouvel_onglet": "lokasa ya sika",
+    "ouvre_onglet": "{page} efungwamaka na lokasa ya sika"
   },
   "explorer": {
     "titre": "Kotala",

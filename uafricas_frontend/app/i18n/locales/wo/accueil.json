@@ -677,15 +677,15 @@
     "repondre": "Tontu",
     "retrouver": "Wut ay xarit",
     "options": "Tànneef yu «{encart}»",
-    "epingler": "Taqal: dina dellusi bés bu nekk",
-    "desepingler": "Dindi taqal gi",
-    "masquer": "Nëbb ko tey",
+    "epingler": "Takk",
+    "desepingler": "Fulli",
+    "masquer": "Nëbb tey",
     "demain": "Dina dellusi ëllëg ak yeneen kart.",
     "erreur": "Kolon bi mënul a tontu. Jéemaat.",
-    "epingle_ok": "Taqal nañu ko: dina dellusi bés bu nekk.",
-    "desepingle_ok": "Taqatu ko.",
-    "masque_ok": "Nëbb nañu ko tey.",
-    "pays_ok": "Denc nañu réew mi.",
+    "epingle_ok": "« {encart} » dina des fii bés bu nekk.",
+    "desepingle_ok": "Fulli nañ ko: dina dellusi ci ay bés.",
+    "masque_ok": "Nëbb nañ ko tey. Beneen kaaso dina ko wuutu.",
+    "pays_ok": "Xibaar yi léegi ñu ngi jiital {pays} ak gox bi.",
     "encarts": {
       "defi": "Kàddu bu tey",
       "direct": "Ci saa si",
@@ -700,6 +700,44 @@
       "chaque_jour": "Bés bu nekk",
       "selon_jour": "Ci bés bi",
       "retire": "Dindi nañu ko"
+    },
+    "regler_titre": "Defar sa xibaar",
+    "vous_vivez_a": "Nga dëkk ci",
+    "pays_aide": "Sa réew ak sa gox ñoo jiitu ci xibaar yi.",
+    "cette_colonne": "Tegu bii",
+    "legende_tuile": "Laal benn kaaso ngir wone ko walla dindi ko.",
+    "legende_punaise": "day denc kaaso bi bés bu nekk.",
+    "garder_chaque_jour": "Denc bés bu nekk: {encart}",
+    "ne_plus_garder": "Bul ko denc bés bu nekk",
+    "garder_titre": "Denc bés bu nekk",
+    "tout_remettre": "Delloo lépp ni mu nekkoon",
+    "termine": "Jeex na",
+    "tuiles": {
+      "defi": "Kàddu bés bi",
+      "direct": "Ci direct",
+      "mot": "Baatu bés bi",
+      "proverbe": "Léebu bés bi",
+      "vrai_ou_faux": "Dëgg walla fen?",
+      "idee": "Benn xalaat ngir wallu",
+      "recette": "Toggu bés bi",
+      "amis": "Say xarit, léegi"
+    },
+    "a_verifier": "Ngir seet",
+    "votre_reponse": "Sa tontu",
+    "bien_vu": "Gis nga ko bu baax!",
+    "eh_non_vrai": "Déedéet, dëgg la.",
+    "eh_non_faux": "Déedéet, fen la.",
+    "soutiens": "ndimbal | ndimbal",
+    "et_chez_vous": "Ak ci yeen?",
+    "epingler_titre": "Takk: fii bés bu nekk",
+    "fait": {
+      "defi": "jël na kàddu bés bi",
+      "publication": "siiwal na ci xibaar yi",
+      "proverbe": "yokk na benn léebu"
+    },
+    "geste": {
+      "voir": "Xool",
+      "lire": "Jàng"
     }
   }
 }

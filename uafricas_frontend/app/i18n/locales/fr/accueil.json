@@ -677,15 +677,15 @@
     "repondre": "Répondre",
     "retrouver": "Retrouver des amis",
     "options": "Options de l’encart « {encart} »",
-    "epingler": "Épingler : revient chaque jour",
-    "desepingler": "Ne plus épingler",
-    "masquer": "Masquer pour aujourd’hui",
+    "epingler": "Épingler",
+    "desepingler": "Désépingler",
+    "masquer": "Masquer aujourd’hui",
     "demain": "Revient demain avec d’autres encarts.",
     "erreur": "La colonne n’a pas pu répondre. Réessayez.",
-    "epingle_ok": "Épinglé : il revient chaque jour.",
-    "desepingle_ok": "N’est plus épinglé.",
-    "masque_ok": "Masqué pour aujourd’hui.",
-    "pays_ok": "Pays enregistré.",
+    "epingle_ok": "« {encart} » restera ici chaque jour.",
+    "desepingle_ok": "Désépinglé : il reviendra selon les jours.",
+    "masque_ok": "Masqué pour aujourd’hui. Un autre encart prend sa place.",
+    "pays_ok": "Le fil met maintenant en avant {pays} et sa région.",
     "encarts": {
       "defi": "Défi du jour",
       "direct": "Direct",
@@ -700,6 +700,44 @@
       "chaque_jour": "Chaque jour",
       "selon_jour": "Selon le jour",
       "retire": "Retiré"
+    },
+    "regler_titre": "Régler votre fil",
+    "vous_vivez_a": "Vous vivez à",
+    "pays_aide": "Votre pays et votre région passent en premier dans le fil.",
+    "cette_colonne": "Cette colonne",
+    "legende_tuile": "Touchez une case pour la montrer ou la retirer.",
+    "legende_punaise": "garde la case chaque jour.",
+    "garder_chaque_jour": "Garder chaque jour : {encart}",
+    "ne_plus_garder": "Ne plus garder chaque jour",
+    "garder_titre": "Garder chaque jour",
+    "tout_remettre": "Tout remettre comme au départ",
+    "termine": "Terminé",
+    "tuiles": {
+      "defi": "Défi du jour",
+      "direct": "En direct",
+      "mot": "Le mot du jour",
+      "proverbe": "Le proverbe du jour",
+      "vrai_ou_faux": "Vrai ou faux ?",
+      "idee": "Une idée à soutenir",
+      "recette": "La recette du jour",
+      "amis": "Vos amis, maintenant"
+    },
+    "a_verifier": "À vérifier",
+    "votre_reponse": "Votre réponse",
+    "bien_vu": "Bien vu !",
+    "eh_non_vrai": "Eh non, c’est vrai.",
+    "eh_non_faux": "Eh non, c’est faux.",
+    "soutiens": "soutien | soutiens",
+    "et_chez_vous": "Et chez vous ?",
+    "epingler_titre": "Épingler : chaque jour ici",
+    "fait": {
+      "defi": "a relevé le défi du jour",
+      "publication": "a publié dans le fil",
+      "proverbe": "a ajouté un proverbe"
+    },
+    "geste": {
+      "voir": "Voir",
+      "lire": "Lire"
     }
   }
 }

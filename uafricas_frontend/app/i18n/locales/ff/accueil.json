@@ -677,15 +677,15 @@
     "repondre": "Jaabo",
     "retrouver": "Yiylo yiɓɓe",
     "options": "Suɓaaɗe «{encart}»",
-    "epingler": "Tako: ina rewta ñalnde kala",
-    "desepingler": "Itto takkol",
+    "epingler": "Ñippu",
+    "desepingler": "Ittu ñippol",
     "masquer": "Suuɗ hannde",
     "demain": "Ina rewta jaango e karte goɗɗe.",
     "erreur": "Coñal ngal waawaa jaabaade. Etu kadi.",
-    "epingle_ok": "Takkaama: ina rewta ñalnde kala.",
-    "desepingle_ok": "Takkaaka kadi.",
-    "masque_ok": "Suuɗaama hannde.",
-    "pays_ok": "Leydi mooftaama.",
+    "epingle_ok": "« {encart} » heddoto ɗoo ñalnde kala.",
+    "desepingle_ok": "Ñippol ittaama: ma artu e ñalɗi goɗɗi.",
+    "masque_ok": "Suuɗaama hannde. Kaas goɗɗo nanngat nokku mum.",
+    "pays_ok": "Kabaruuji ina adda jooni {pays} e diiwaan mum.",
     "encarts": {
       "defi": "Ndarnde ñalnde",
       "direct": "E sahaa oo",
@@ -700,6 +700,44 @@
       "chaque_jour": "Ñalnde kala",
       "selon_jour": "No ñalnde nde wayri",
       "retire": "Ittaama"
+    },
+    "regler_titre": "Teeltu kabaruuji maa",
+    "vous_vivez_a": "Aɗa hoɗi to",
+    "pays_aide": "Leydi maa e diiwaan maa adotoo e kabaruuji.",
+    "cette_colonne": "Ndee kolonne",
+    "legende_tuile": "Meemu kaas ngam hollude walla ittude.",
+    "legende_punaise": "ina danndi kaas oo ñalnde kala.",
+    "garder_chaque_jour": "Danndu ñalnde kala: {encart}",
+    "ne_plus_garder": "Taw danndude ñalnde kala",
+    "garder_titre": "Danndu ñalnde kala",
+    "tout_remettre": "Artir fof no adii",
+    "termine": "Gasii",
+    "tuiles": {
+      "defi": "Ndaarnde ñalnde",
+      "direct": "E nder jooni",
+      "mot": "Konngol ñalnde",
+      "proverbe": "Tindol ñalnde",
+      "vrai_ou_faux": "Goonga walla fenaande?",
+      "idee": "Miijo wallitaako",
+      "recette": "Defte ñalnde",
+      "amis": "Sobbe maa, jooni"
+    },
+    "a_verifier": "Ngam ƴeewde",
+    "votre_reponse": "Jaabawol maa",
+    "bien_vu": "A yi ɗum no feewi!",
+    "eh_non_vrai": "Alaa, ko goonga.",
+    "eh_non_faux": "Alaa, ko fenaande.",
+    "soutiens": "wallitiiɗo | wallitiiɓe",
+    "et_chez_vous": "E to mon?",
+    "epingler_titre": "Ñippu: ɗoo ñalnde kala",
+    "fait": {
+      "defi": "jaɓii ndaarnde ñalnde",
+      "publication": "winndii e kabaruuji",
+      "proverbe": "ɓeydii tindol"
+    },
+    "geste": {
+      "voir": "Yiy",
+      "lire": "Jangu"
     }
   }
 }

@@ -3,14 +3,15 @@
        l'écran : elle va de 210 px sur téléphone à plus de 700 px sur bureau. -->
   <section
     id="a-propos"
-    aria-labelledby="titre-a-propos"
-    class="@container scroll-mt-[calc(var(--spacing-af-barre)+1rem)] border-t border-af-encre pt-8"
+    :aria-labelledby="dansFenetre ? undefined : 'titre-a-propos'"
+    class="@container"
+    :class="!dansFenetre && 'scroll-mt-[calc(var(--spacing-af-barre)+1rem)] border-t border-af-encre pt-8'"
   >
-    <h2 id="titre-a-propos" class="text-[22px]/[1.15] text-af-encre @md:text-[28px]/[1.15]">
+    <h2 v-if="!dansFenetre" id="titre-a-propos" class="text-[22px]/[1.15] text-af-encre @md:text-[28px]/[1.15]">
       {{ t('accueil.a_propos.titre') }}
     </h2>
 
-    <div class="mt-4 divide-y divide-af-bordure">
+    <div class="divide-y divide-af-bordure" :class="!dansFenetre && 'mt-4'">
       <div :class="BLOC">
         <h3 :class="TITRE">{{ t('accueil.decouvrir.mission.titre') }}</h3>
         <div class="min-w-0">
@@ -40,7 +41,7 @@
       </div>
 
       <div :class="BLOC">
-        <h3 :class="TITRE">{{ t('accueil.decouvrir.partenaires.titre') }}</h3>
+        <h3 id="a-propos-partenaires" :class="TITRE" class="scroll-mt-4">{{ t('accueil.decouvrir.partenaires.titre') }}</h3>
         <div class="min-w-0">
           <p :class="TEXTE">
             {{ partenaires.length ? t('accueil.decouvrir.partenaires.description') : t('accueil.a_propos.partenaires_vide') }}
@@ -100,9 +101,11 @@
 
 <script setup lang="ts">
 /**
- * « À propos d'AfricanS », au pied du fil d'actualité (ancre `/#a-propos`).
- * La page `/decouvrir` présente la plateforme plus longuement.
+ * « À propos d'AfricanS » : le contenu de la fenêtre du même nom (maquette du
+ * fil v2, § 10.3), ouverte depuis le pied de la colonne de gauche. La page
+ * `/decouvrir` présente la plateforme plus longuement.
  */
+defineProps<{ dansFenetre?: boolean }>()
 import { usePartenariat } from '~/composables/usePartenariat'
 
 const { t } = useI18n()

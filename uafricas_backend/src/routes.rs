@@ -1212,6 +1212,8 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/flux", web::get().to(messagerie::flux))
                     .route("/non-lus", web::get().to(messagerie::compteur_non_lus))
                     .route("/conversations", web::get().to(messagerie::lister_conversations))
+                    .route("/amis", web::get().to(messagerie::amis_presence))
+                    .route("/recherche", web::get().to(messagerie::rechercher_messages))
                     .route("/conversations/{ami_id}/messages", web::get().to(messagerie::lister_messages))
                     .route("/conversations/{ami_id}/messages", web::post().to(messagerie::envoyer_message))
                     .route("/conversations/{ami_id}/lu", web::post().to(messagerie::marquer_conversation_lue))

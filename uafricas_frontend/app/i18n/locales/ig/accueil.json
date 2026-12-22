@@ -677,15 +677,15 @@
     "repondre": "Zaa",
     "retrouver": "Chọta ndị enyi",
     "options": "Nhọrọ «{encart}»",
-    "epingler": "Kpachie: ọ na-alọta kwa ụbọchị",
-    "desepingler": "Wepụ mkpachi",
-    "masquer": "Zoo maka taa",
+    "epingler": "Pịnye",
+    "desepingler": "Wepụ pịnye",
+    "masquer": "Zoo taa",
     "demain": "Ọ ga-alọta echi ya na kaadị ndị ọzọ.",
     "erreur": "Kọlụm ahụ enweghị ike ịza. Nwaa ọzọ.",
-    "epingle_ok": "Ekpachiri: ọ na-alọta kwa ụbọchị.",
-    "desepingle_ok": "Ekpachighị ya ọzọ.",
-    "masque_ok": "Ezoro maka taa.",
-    "pays_ok": "Echekwala obodo.",
+    "epingle_ok": "“{encart}” ga-anọ ebe a kwa ụbọchị.",
+    "desepingle_ok": "Ewepụla ya: ọ ga-alọta dịka ụbọchị si dị.",
+    "masque_ok": "Ezoro ya taa. Igbe ọzọ na-anọchi ya.",
+    "pays_ok": "Ozi na-ebute {pays} na mpaghara ya ụzọ ugbu a.",
     "encarts": {
       "defi": "Ịma aka ụbọchị",
       "direct": "Ndụ",
@@ -700,6 +700,44 @@
       "chaque_jour": "Kwa ụbọchị",
       "selon_jour": "Dabere n’ụbọchị",
       "retire": "Ewepụrụ"
+    },
+    "regler_titre": "Hazie ozi gị",
+    "vous_vivez_a": "Ị bi na",
+    "pays_aide": "Mba gị na mpaghara gị na-ebu ụzọ pụta.",
+    "cette_colonne": "Kọlụm a",
+    "legende_tuile": "Metụ igbe iji gosi ma ọ bụ wepụ ya.",
+    "legende_punaise": "na-edobe igbe kwa ụbọchị.",
+    "garder_chaque_jour": "Dobe kwa ụbọchị: {encart}",
+    "ne_plus_garder": "Kwụsị idobe kwa ụbọchị",
+    "garder_titre": "Dobe kwa ụbọchị",
+    "tout_remettre": "Weghachi ihe niile dịka na mbụ",
+    "termine": "Emechara",
+    "tuiles": {
+      "defi": "Ịma aka ụbọchị",
+      "direct": "Ndụ",
+      "mot": "Okwu ụbọchị",
+      "proverbe": "Ilu ụbọchị",
+      "vrai_ou_faux": "Eziokwu ka ụgha?",
+      "idee": "Echiche ị ga-akwado",
+      "recette": "Usoro nri ụbọchị",
+      "amis": "Ndị enyi gị, ugbu a"
+    },
+    "a_verifier": "Iji nyochaa",
+    "votre_reponse": "Azịza gị",
+    "bien_vu": "Ị hụrụ nke ọma!",
+    "eh_non_vrai": "Mba, ọ bụ eziokwu.",
+    "eh_non_faux": "Mba, ọ bụ ụgha.",
+    "soutiens": "onye nkwado | ndị nkwado",
+    "et_chez_vous": "Ma n’ebe unu nọ?",
+    "epingler_titre": "Pịnye: ebe a kwa ụbọchị",
+    "fait": {
+      "defi": "nabatara ịma aka ụbọchị",
+      "publication": "bipụtara n’ozi",
+      "proverbe": "tinyere ilu"
+    },
+    "geste": {
+      "voir": "Hụ",
+      "lire": "Gụọ"
     }
   }
 }

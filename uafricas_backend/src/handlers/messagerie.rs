@@ -3,13 +3,13 @@
 
 use actix_web::{web, HttpRequest, HttpResponse};
 use chrono::{DateTime, Utc};
-use serde::Deserialize;
-use sqlx::PgPool;
+use serde::{Deserialize, Serialize};
+use sqlx::{FromRow, PgPool};
 use uuid::Uuid;
 
 use crate::errors::ApiErreur;
 use crate::jwt;
-use crate::models::amitie::paire_canonique;
+use crate::models::amitie::{paire_canonique, MembreLight};
 use crate::models::messagerie::{
     evt_message, evt_message_supprime, evt_non_lus, evt_reaction, ConversationRow, MessageResponse, MessageRow,
     ReactionMessage,
@@ -136,12 +136,18 @@ pub async fn flux(
         .map_err(|_| ApiErreur::NonAutorise("Token invalide".to_string()))?;
 
     let rx = sse.abonner(user_id);
+    // La garde vit autant que le flux : sa chute note « vu à » (présence).
+    let garde = sse.garde(user_id);
+    let flux = futures_util::StreamExt::map(flux_sse(rx), move |trame| {
+        let _ = &garde;
+        trame
+    });
 
     Ok(HttpResponse::Ok()
         .insert_header(("Cache-Control", "no-cache"))
         .insert_header(("X-Accel-Buffering", "no"))
         .content_type("text/event-stream")
-        .streaming(flux_sse(rx)))
+        .streaming(flux))
 }
 
 // ════════════════════════════════════════════════════════════════
@@ -151,6 +157,7 @@ pub async fn flux(
 /// GET /api/messagerie/conversations : Liste des conversations (FR-020).
 pub async fn lister_conversations(
     pool: web::Data<PgPool>,
+    sse: web::Data<RegistreSse>,
     req: HttpRequest,
 ) -> Result<HttpResponse, ApiErreur> {
     let moi = utilisateur_courant(&req)?;
@@ -166,6 +173,10 @@ pub async fn lister_conversations(
             (SELECT m.created_at FROM social.message m
                 WHERE m.conversation_id = c.id AND m.deleted_at IS NULL
                 ORDER BY m.created_at DESC LIMIT 1) AS dernier_at,
+            (SELECT m.expediteur_id = $1 FROM social.message m
+                WHERE m.conversation_id = c.id AND m.deleted_at IS NULL
+                ORDER BY m.created_at DESC LIMIT 1) AS dernier_de_moi,
+            p.code_iso2::text AS iso2,
             (SELECT COUNT(*) FROM social.message m
                 WHERE m.conversation_id = c.id AND m.expediteur_id <> $1
                   AND m.lu_at IS NULL AND m.deleted_at IS NULL) AS non_lus,
@@ -191,13 +202,154 @@ pub async fn lister_conversations(
     .fetch_all(pool.get_ref())
     .await?;
 
-    let conversations: Vec<_> = rows.iter().map(|r| r.to_response()).collect();
+    let conversations: Vec<_> = rows
+        .iter()
+        .map(|r| {
+            let mut c = r.to_response();
+            // Présence : jamais servie à travers un blocage.
+            if !r.bloque {
+                let pr = sse.presence(r.ami_id);
+                c.en_ligne = pr.en_ligne;
+                c.vu_at = pr.vu_at;
+            }
+            c
+        })
+        .collect();
 
     Ok(HttpResponse::Ok().json(ApiResponse {
         success: true,
         data: Some(conversations),
         error: None,
     }))
+}
+
+#[derive(Debug, FromRow)]
+struct AmiPresenceRow {
+    id: Uuid,
+    nom: String,
+    prenom: String,
+    slug: Option<String>,
+    photo_url: Option<String>,
+    fonction: Option<String>,
+    pays: Option<String>,
+    iso2: Option<String>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct AmiPresence {
+    #[serde(flatten)]
+    pub ami: MembreLight,
+    pub iso2: Option<String>,
+    pub en_ligne: bool,
+    pub vu_at: Option<DateTime<Utc>>,
+}
+
+/// GET /api/messagerie/amis : mes amis et leur présence (messagerie du fil
+/// v2 : « N amis en ligne », rail des visages). En ligne d'abord, puis par nom.
+/// Les blocages, dans un sens ou l'autre, sont écartés.
+pub async fn amis_presence(
+    pool: web::Data<PgPool>,
+    sse: web::Data<RegistreSse>,
+    req: HttpRequest,
+) -> Result<HttpResponse, ApiErreur> {
+    let moi = utilisateur_courant(&req)?;
+    let rows = sqlx::query_as::<_, AmiPresenceRow>(
+        "SELECT u.id, u.nom, u.prenom, u.slug, u.photo_url, u.fonction,
+                p.nom AS pays, p.code_iso2::text AS iso2
+         FROM social.amitie a
+         JOIN iam.utilisateur u
+           ON u.id = CASE WHEN a.utilisateur_a_id = $1 THEN a.utilisateur_b_id ELSE a.utilisateur_a_id END
+         LEFT JOIN shared.pays p ON p.id = u.pays_residence_id
+         WHERE (a.utilisateur_a_id = $1 OR a.utilisateur_b_id = $1)
+           AND u.deleted_at IS NULL
+           AND NOT EXISTS (SELECT 1 FROM social.blocage b
+                WHERE (b.bloqueur_id = $1 AND b.bloque_id = u.id)
+                   OR (b.bloqueur_id = u.id AND b.bloque_id = $1))
+         ORDER BY u.prenom, u.nom
+         LIMIT 500",
+    )
+    .bind(moi)
+    .fetch_all(pool.get_ref())
+    .await?;
+
+    let mut amis: Vec<AmiPresence> = rows
+        .into_iter()
+        .map(|r| {
+            let pr = sse.presence(r.id);
+            AmiPresence {
+                ami: MembreLight {
+                    id: r.id,
+                    nom: r.nom,
+                    prenom: r.prenom,
+                    slug: r.slug,
+                    photo_url: r.photo_url,
+                    fonction: r.fonction,
+                    pays: r.pays,
+                },
+                iso2: r.iso2,
+                en_ligne: pr.en_ligne,
+                vu_at: pr.vu_at,
+            }
+        })
+        .collect();
+    // Tri stable : en ligne d'abord, l'ordre alphabétique est gardé dans chaque groupe.
+    amis.sort_by_key(|a| !a.en_ligne);
+
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(amis), error: None }))
+}
+
+#[derive(Debug, Deserialize)]
+pub struct RechercheQuery {
+    pub q: Option<String>,
+}
+
+#[derive(Debug, FromRow, Serialize)]
+pub struct ResultatRecherche {
+    pub ami_id: Uuid,
+    pub message_id: Uuid,
+    pub extrait: String,
+    pub created_at: DateTime<Utc>,
+}
+
+/// GET /api/messagerie/recherche?q= : les messages de MES conversations qui
+/// contiennent le texte (« Rechercher un ami ou un message »). 20 au plus,
+/// les plus récents d'abord ; rien à travers un blocage.
+pub async fn rechercher_messages(
+    pool: web::Data<PgPool>,
+    req: HttpRequest,
+    query: web::Query<RechercheQuery>,
+) -> Result<HttpResponse, ApiErreur> {
+    let moi = utilisateur_courant(&req)?;
+    let q = query.q.as_deref().map(str::trim).unwrap_or("");
+    if q.chars().count() < 2 {
+        return Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(Vec::<ResultatRecherche>::new()), error: None }));
+    }
+    if q.chars().count() > 80 {
+        return Err(ApiErreur::Validation("Recherche trop longue (80 caractères au plus)".to_string()));
+    }
+    // Les jokers de LIKE sont échappés : « 100% » cherche « 100% ».
+    let motif = format!("%{}%", q.replace('\\', "\\\\").replace('%', "\\%").replace('_', "\\_"));
+    let resultats = sqlx::query_as::<_, ResultatRecherche>(
+        "SELECT CASE WHEN c.utilisateur_a_id = $1 THEN c.utilisateur_b_id ELSE c.utilisateur_a_id END AS ami_id,
+                m.id AS message_id,
+                left(m.contenu, 120) AS extrait,
+                m.created_at
+         FROM social.message m
+         JOIN social.conversation c ON c.id = m.conversation_id
+         WHERE (c.utilisateur_a_id = $1 OR c.utilisateur_b_id = $1)
+           AND m.deleted_at IS NULL
+           AND m.contenu ILIKE $2 ESCAPE '\\'
+           AND NOT EXISTS (SELECT 1 FROM social.blocage b
+                WHERE (b.bloqueur_id = c.utilisateur_a_id AND b.bloque_id = c.utilisateur_b_id)
+                   OR (b.bloqueur_id = c.utilisateur_b_id AND b.bloque_id = c.utilisateur_a_id))
+         ORDER BY m.created_at DESC
+         LIMIT 20",
+    )
+    .bind(moi)
+    .bind(motif)
+    .fetch_all(pool.get_ref())
+    .await?;
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(resultats), error: None }))
 }
 
 #[derive(Debug, Deserialize)]

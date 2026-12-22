@@ -1,0 +1,29 @@
+// Dessins des pictogrammes de la maquette du fil v2 (Bouillons/africans-fil-v2),
+// repris tels quels comme les douze animaux : un dessin sur 48 × 48, couleurs
+// posées par les classes t, o, c, v, n, i et les traits l, lc, lo, lt, lv
+// (voir components/fil/Icone.vue).
+export const ICONES_FIL: Record<string, string> = {
+  ecouter: "<path class=\"t\" d=\"M25 5c-9 0-15 6-15 14 0 5 3 7 4 11 1 6 3 13 10 13 5 0 8-3 8-7 0-5 7-8 7-17C39 10 33 5 25 5z\"/><path class=\"lc\" d=\"M17 20c0-5 3-8 8-8s8 3 8 8c0 6-7 6-7 11 0 3-2 4-4 4\"/><path class=\"lo\" d=\"M42 14c2 4 2 9 0 13M5 14c-2 4-2 9 0 13\"/>",
+  parler: "<path class=\"o\" d=\"M13 7h22l-5 17 5 17H13l5-17z\"/><path class=\"l\" d=\"M16 9l4 15-4 15M22 9v30M28 9l-1 15 1 15M32 9l-4 15 4 15\"/><rect class=\"t\" x=\"10\" y=\"4\" width=\"28\" height=\"7\" rx=\"3.500\"/><rect class=\"t\" x=\"10\" y=\"37\" width=\"28\" height=\"7\" rx=\"3.500\"/>",
+  rencontrer: "<path class=\"t\" d=\"M3 22h21c0 10-4 17-10.500 17S3 32 3 22z\"/><path class=\"o\" d=\"M24 22h21c0 10-4 17-10.500 17S24 32 24 22z\"/><path class=\"lc\" d=\"M6 28l4 3 3.500-3 3.500 3 4-3\"/><path class=\"l\" d=\"M27 28l4 3 3.500-3 3.500 3 4-3\"/><path class=\"lv\" d=\"M13 16c-3-4 3-5 0-9M24 15c-3-4 3-5 0-9M35 16c-3-4 3-5 0-9\"/>",
+  apprendre: "<path class=\"t\" d=\"M13 12h22v26c0 3-2 5-5 5H18c-3 0-5-2-5-5z\"/><path class=\"t\" d=\"M20 12c0-9 8-9 8 0z\"/><circle class=\"c\" cx=\"24\" cy=\"9\" r=\"2\"/><path class=\"lc\" d=\"M18 20h12M18 26h9M18 32h12\"/><path class=\"lo\" d=\"M40 8L31 29l-2 5\"/>",
+  transmettre: "<circle class=\"o\" cx=\"24\" cy=\"13\" r=\"7\"/><path class=\"lc\" d=\"M21 13h6M24 10v6\"/><path class=\"t\" d=\"M4 28c6-4 10-2 14 1l9 1c3 0 3 4 0 4h-7 8l10-6c3-2 6 1 4 4L31 43H15L4 40z\"/><path class=\"v\" d=\"M2 26h6v17H2z\"/>",
+  nid: "<path class=\"t\" d=\"M5 27h38c-1 9-8 15-19 15S6 36 5 27z\"/><path class=\"lo\" d=\"M9 32l8 5M15 30l11 9M24 30l11 7M33 31l6 2\"/><circle class=\"o\" cx=\"17\" cy=\"20\" r=\"7\"/><circle class=\"v\" cx=\"31\" cy=\"20\" r=\"7\"/><path class=\"l\" d=\"M15 19v.1M19 19v.1M29 19v.1M33 19v.1M15.500 22.500q1.500 1.500 3 0M29.500 22.500q1.500 1.500 3 0\"/>",
+  academie: "<path class=\"o\" d=\"M24 4l20 11-20 11L4 15z\"/><path class=\"t\" d=\"M12 22l12 7 12-7v10c-3 6-21 6-24 0z\"/><path class=\"lv\" d=\"M41 17v15\"/><circle class=\"v\" cx=\"41\" cy=\"35\" r=\"3.500\"/>",
+  alliances: "<circle class=\"o\" cx=\"15\" cy=\"19\" r=\"11\"/><circle class=\"t\" cx=\"33\" cy=\"19\" r=\"11\"/><path class=\"l\" d=\"M11 17v.1M18 16v.1M10 22q5 5 9 0\"/><path class=\"lc\" d=\"M30 16v.1M37 17v.1M29 22q4 5 9 0\"/><path class=\"lv\" d=\"M8 36c5 8 11 8 16 2 5 6 11 6 16-2\"/>",
+  jouer: "<path class=\"t\" d=\"M8 12h32l-4 26H12z\"/><ellipse class=\"o\" cx=\"24\" cy=\"12\" rx=\"17\" ry=\"6\"/><path class=\"lc\" d=\"M11 19l7 18M18 20l0 17M24 20l0 18M30 20l0 17M37 19l-7 18\"/><path class=\"l\" d=\"M14 4l8 8M36 3l-9 9\"/>",
+  decouvrir: "<circle class=\"o\" cx=\"24\" cy=\"24\" r=\"20\"/><circle class=\"c\" cx=\"24\" cy=\"24\" r=\"15\"/><path class=\"t\" d=\"M34 14l-6 14-8-8z\"/><path class=\"v\" d=\"M14 34l6-14 8 8z\"/><circle class=\"n\" cx=\"24\" cy=\"24\" r=\"2.500\"/>",
+  livre: "<path class=\"t\" d=\"M4 9c8-3 15-2 20 2v31c-5-4-12-5-20-2z\"/><path class=\"v\" d=\"M44 9c-8-3-15-2-20 2v31c5-4 12-5 20-2z\"/><path class=\"lc\" d=\"M9 17c4-1 7-.500 10 1M9 24c4-1 7-.500 10 1\"/><path class=\"o\" d=\"M33 16h4v5h5v4h-5v5h-4v-5h-5v-4h5z\"/>",
+  salut: "<path class=\"t\" d=\"M14 44c-4-5-8-10-9-15 2-3 5-1 7 2V12c0-4 6-4 6 0v10-14c0-4 6-4 6 0v14-11c0-4 6-4 6 0v13-7c0-4 6-4 6 0v15c0 5-2 9-5 12z\"/><path class=\"lc\" d=\"M16 32c4-3 11-3 15 0\"/><path class=\"lo\" d=\"M41 8c3 2 4 5 4 8M38 13c1.500 1 2 2.500 2 4\"/>",
+  loupe: "<circle class=\"c\" cx=\"20\" cy=\"20\" r=\"15\"/><circle class=\"l\" cx=\"20\" cy=\"20\" r=\"15\"/><circle class=\"t\" cx=\"14\" cy=\"17\" r=\"4\"/><circle class=\"o\" cx=\"24\" cy=\"14\" r=\"4\"/><circle class=\"v\" cx=\"22\" cy=\"25\" r=\"5\"/><path d=\"M31 31l12 12\" stroke=\"#A74916\" stroke-width=\"6\" stroke-linecap=\"round\"/>",
+  bulles: "<path class=\"t\" d=\"M4 8h26v17H16l-8 7v-7H4z\"/><path class=\"o\" d=\"M18 20h26v16h-4v7l-8-7H18z\"/><path class=\"lc\" d=\"M10 14h14M10 19h6\"/><path class=\"l\" d=\"M25 27h13M25 31h8\"/>",
+  cercle: "<circle class=\"t\" cx=\"24\" cy=\"9\" r=\"5\"/><circle class=\"o\" cx=\"39\" cy=\"20\" r=\"5\"/><circle class=\"v\" cx=\"33\" cy=\"38\" r=\"5\"/><circle class=\"t\" cx=\"15\" cy=\"38\" r=\"5\"/><circle class=\"o\" cx=\"9\" cy=\"20\" r=\"5\"/><circle class=\"l\" cx=\"24\" cy=\"25\" r=\"7\" stroke-dasharray=\"3 4\"/>",
+  mentor: "<circle class=\"t\" cx=\"17\" cy=\"14\" r=\"8\"/><path class=\"v\" d=\"M3 43c0-11 6-17 14-17s14 6 14 17z\"/><path class=\"o\" d=\"M37 7l2.500 6 6.500.500-5 4 1.600 6.500-5.600-3.500-5.600 3.500 1.600-6.500-5-4 6.500-.500z\"/>",
+  micro: "<rect class=\"t\" x=\"16\" y=\"4\" width=\"16\" height=\"25\" rx=\"8\"/><path class=\"lc\" d=\"M21 12h6M21 17h6\"/><path class=\"l\" d=\"M10 23c0 18 28 18 28 0M24 37v7M16 44h16\"/>",
+  atelier: "<path class=\"c\" d=\"M5 8h38v24H5z\"/><path class=\"l\" d=\"M5 8h38v24H5zM24 32v4M14 44l10-8 10 8\"/><path class=\"lv\" d=\"M12 25l7-8 6 5 9-9\"/>",
+  veiller: "<path class=\"c\" d=\"M3 24C12 8 36 8 45 24 36 40 12 40 3 24z\"/><path class=\"l\" d=\"M3 24C12 8 36 8 45 24 36 40 12 40 3 24z\"/><circle class=\"t\" cx=\"24\" cy=\"24\" r=\"9\"/><circle class=\"o\" cx=\"24\" cy=\"24\" r=\"4\"/>",
+  langues: "<circle class=\"t\" cx=\"11\" cy=\"14\" r=\"7\"/><circle class=\"o\" cx=\"27\" cy=\"10\" r=\"6\"/><circle class=\"v\" cx=\"38\" cy=\"21\" r=\"7\"/><circle class=\"o\" cx=\"15\" cy=\"31\" r=\"6\"/><circle class=\"t\" cx=\"31\" cy=\"37\" r=\"7\"/><circle class=\"l\" cx=\"24\" cy=\"23\" r=\"3\"/>",
+  accueil: "<path class=\"t\" d=\"M24 4L4 22h6v21h28V22h6z\"/><path class=\"o\" d=\"M18 43V31c0-8 12-8 12 0v12z\"/><path class=\"lc\" d=\"M14 25h20\"/>",
+}
+
+export type NomIconeFil = keyof typeof ICONES_FIL

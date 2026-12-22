@@ -677,15 +677,15 @@
     "repondre": "Yanola",
     "retrouver": "Luka baninga",
     "options": "Maponi ya «{encart}»",
-    "epingler": "Kangisa: ezongaka mokolo nyonso",
-    "desepingler": "Longola bokangisi",
-    "masquer": "Bomba mpo na lelo",
+    "epingler": "Kangisa",
+    "desepingler": "Longola",
+    "masquer": "Bomba lelo",
     "demain": "Ekozonga lobi na bakarte mosusu.",
     "erreur": "Etuluku ekoki koyanola te. Meka lisusu.",
-    "epingle_ok": "Ekangisami: ezongaka mokolo nyonso.",
-    "desepingle_ok": "Ekangisami lisusu te.",
-    "masque_ok": "Ebombami mpo na lelo.",
-    "pays_ok": "Mboka ebombami.",
+    "epingle_ok": "« {encart} » ekotikala awa mokolo na mokolo.",
+    "desepingle_ok": "Elongolami: ekozonga na mikolo mosusu.",
+    "masque_ok": "Ebombami lelo. Kare mosusu ezwi esika na yango.",
+    "pays_ok": "Nsango ezali sikawa kotya {pays} mpe etúká na yango liboso.",
     "encarts": {
       "defi": "Mokakatano ya mokolo",
       "direct": "Na mbala moko",
@@ -700,6 +700,44 @@
       "chaque_jour": "Mokolo nyonso",
       "selon_jour": "Engebene mokolo",
       "retire": "Elongolami"
+    },
+    "regler_titre": "Bongisa nsango na yo",
+    "vous_vivez_a": "Ofandaka na",
+    "pays_aide": "Mboka na yo mpe etúká na yo eyaka liboso.",
+    "cette_colonne": "Likonzi oyo",
+    "legende_tuile": "Simba kare mpo na komonisa to kolongola yango.",
+    "legende_punaise": "ebatelaka kare mokolo na mokolo.",
+    "garder_chaque_jour": "Batela mokolo na mokolo: {encart}",
+    "ne_plus_garder": "Kobatela lisusu mokolo na mokolo te",
+    "garder_titre": "Batela mokolo na mokolo",
+    "tout_remettre": "Zongisa nyonso lokola na ebandeli",
+    "termine": "Esili",
+    "tuiles": {
+      "defi": "Mokakatano ya mokolo",
+      "direct": "Na mbala moko",
+      "mot": "Liloba ya mokolo",
+      "proverbe": "Lisese ya mokolo",
+      "vrai_ou_faux": "Solo to lokuta?",
+      "idee": "Likanisi ya kosunga",
+      "recette": "Lolenge ya kolamba ya mokolo",
+      "amis": "Baninga na yo, sikawa"
+    },
+    "a_verifier": "Ya kotala",
+    "votre_reponse": "Eyano na yo",
+    "bien_vu": "Omoni malamu!",
+    "eh_non_vrai": "Te, ezali solo.",
+    "eh_non_faux": "Te, ezali lokuta.",
+    "soutiens": "mosungi | basungi",
+    "et_chez_vous": "Mpe epai na bino?",
+    "epingler_titre": "Kangisa: awa mokolo na mokolo",
+    "fait": {
+      "defi": "andimi mokakatano ya mokolo",
+      "publication": "atiaki na nsango",
+      "proverbe": "abakisi lisese"
+    },
+    "geste": {
+      "voir": "Tala",
+      "lire": "Tanga"
     }
   }
 }

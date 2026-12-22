@@ -677,15 +677,15 @@
     "repondre": "رُدّ",
     "retrouver": "ابحث عن أصدقاء",
     "options": "خيارات «{encart}»",
-    "epingler": "ثبّت: يعود كل يوم",
+    "epingler": "تثبيت",
     "desepingler": "إلغاء التثبيت",
     "masquer": "إخفاء اليوم",
     "demain": "يعود غدًا مع بطاقات أخرى.",
     "erreur": "تعذّر على العمود الرد. حاول مجددًا.",
-    "epingle_ok": "مثبّت: يعود كل يوم.",
-    "desepingle_ok": "لم يعد مثبّتًا.",
-    "masque_ok": "مخفي اليوم.",
-    "pays_ok": "تم حفظ البلد.",
+    "epingle_ok": "«{encart}» سيبقى هنا كل يوم.",
+    "desepingle_ok": "أُلغي التثبيت: سيعود حسب الأيام.",
+    "masque_ok": "أُخفي لليوم. يحلّ مكانه إطار آخر.",
+    "pays_ok": "يُبرز الموجز الآن {pays} ومنطقتها.",
     "encarts": {
       "defi": "تحدّي اليوم",
       "direct": "مباشر",
@@ -700,6 +700,44 @@
       "chaque_jour": "كل يوم",
       "selon_jour": "حسب اليوم",
       "retire": "مُزال"
+    },
+    "regler_titre": "ضبط موجزك",
+    "vous_vivez_a": "تعيش في",
+    "pays_aide": "يظهر بلدك ومنطقتك أولًا في الموجز.",
+    "cette_colonne": "هذا العمود",
+    "legende_tuile": "المس خانة لإظهارها أو إزالتها.",
+    "legende_punaise": "يُبقي الخانة كل يوم.",
+    "garder_chaque_jour": "إبقاء كل يوم: {encart}",
+    "ne_plus_garder": "التوقف عن الإبقاء كل يوم",
+    "garder_titre": "إبقاء كل يوم",
+    "tout_remettre": "إعادة كل شيء كما كان",
+    "termine": "تم",
+    "tuiles": {
+      "defi": "تحدي اليوم",
+      "direct": "مباشر",
+      "mot": "كلمة اليوم",
+      "proverbe": "مثل اليوم",
+      "vrai_ou_faux": "صحيح أم خطأ؟",
+      "idee": "فكرة تستحق الدعم",
+      "recette": "وصفة اليوم",
+      "amis": "أصدقاؤك الآن"
+    },
+    "a_verifier": "للتحقق",
+    "votre_reponse": "إجابتك",
+    "bien_vu": "أحسنت!",
+    "eh_non_vrai": "لا، إنه صحيح.",
+    "eh_non_faux": "لا، إنه خطأ.",
+    "soutiens": "داعم | داعمين",
+    "et_chez_vous": "وعندكم؟",
+    "epingler_titre": "تثبيت: هنا كل يوم",
+    "fait": {
+      "defi": "رفع تحدي اليوم",
+      "publication": "نشر في الموجز",
+      "proverbe": "أضاف مثلًا"
+    },
+    "geste": {
+      "voir": "عرض",
+      "lire": "اقرأ"
     }
   }
 }

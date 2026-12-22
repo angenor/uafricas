@@ -23,7 +23,8 @@ import { ENVIES_FIL, estEnvie, type EnvieFil } from '~/utils/filEnvies'
  * centre, le fil ; à droite, aujourd'hui (« Filtrer le fil », puis « Aujourd'hui
  * pour vous » à l'étape 7).
  *
- * Sous le fil vient « À propos d'AfricanS » (`/#a-propos`).
+ * « À propos d'AfricanS » est une fenêtre, ouverte depuis le pied de la
+ * colonne de gauche (`/#a-propos` l'ouvre aussi).
  * `/publications` redirige ici : l'adresse a circulé en partages et en signets.
  */
 definePageMeta({ layout: false })
@@ -358,16 +359,10 @@ const partagerAvis = async (avis: AvisPublicResume) => {
 
 // ── Ancres ────────────────────────────────────────────────────────────────
 
-// `/#a-propos` : la section est sous un fil qui se charge après coup.
-const ancreAPropos = useAncreTardive('a-propos')
+// `/#a-propos` (anciens liens) : « À propos » est une fenêtre (maquette § 10.3).
+const { ouvrirAPropos } = useAPropos()
 const ANCRE_A_PROPOS = '#a-propos'
-const DELAI_ANCRE = 5000
-
-watch(() => route.hash, (hash) => {
-  if (hash !== ANCRE_A_PROPOS) return ancreAPropos.relacher()
-  ancreAPropos.caler()
-  if (!chargement.value) ancreAPropos.relacherDans(DELAI_ANCRE)
-})
+watch(() => route.hash, (hash) => { if (hash === ANCRE_A_PROPOS) ouvrirAPropos() })
 
 /** Retour de connexion sur une carte de jeu (`#carte-jeu-…`) : on charge jusqu'à elle. */
 async function rejoindreCarteJeu() {
@@ -383,12 +378,11 @@ async function rejoindreCarteJeu() {
 }
 
 onMounted(async () => {
-  if (route.hash === ANCRE_A_PROPOS) ancreAPropos.caler()
+  if (route.hash === ANCRE_A_PROPOS) ouvrirAPropos()
   // Le jeton n'existe qu'en mémoire du navigateur : le fil se compose après la
   // reprise de session, sans quoi un membre recevrait d'abord le fil d'un visiteur.
   await initAuth()
   await charger()
-  ancreAPropos.relacherDans(DELAI_ANCRE)
   await rejoindreCarteJeu()
   await chargerAfricanites()
 })
@@ -502,7 +496,6 @@ onMounted(async () => {
         <FilFinDuFil v-else :vide="!cartes.length" :filtre="filtre" @revoir="toutRevoir" @publier="ouvrirComposeur()" />
       </template>
 
-      <AccueilAPropos class="mt-8" />
     </div>
 
     <template #rail>
@@ -514,6 +507,7 @@ onMounted(async () => {
         @duel="ouvrirDuel"
         @message="notifier"
         @proverbe="ouvrirComposeur()"
+        @statuts="ouvrirVisionneuse"
       />
     </template>
 

@@ -13,7 +13,9 @@
     "fermer_panneau": "Hanidy",
     "autres_applications": "Aplikasiona hafa: {categorie}",
     "engager": "Mandray anjara",
-    "se_divertir": "Hiala voly"
+    "se_divertir": "Hiala voly",
+    "nouvel_onglet": "tabilao vaovao",
+    "ouvre_onglet": "Misokatra amin’ny tabilao vaovao {page}"
   },
   "explorer": {
     "titre": "Hitety",

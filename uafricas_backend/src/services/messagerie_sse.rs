@@ -11,6 +11,7 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use actix_web::web::Bytes;
+use chrono::{DateTime, Utc};
 use futures_util::Stream;
 use tokio::sync::mpsc::{unbounded_channel, UnboundedReceiver, UnboundedSender};
 use uuid::Uuid;
@@ -20,14 +21,74 @@ use uuid::Uuid;
 const KEEP_ALIVE: Duration = Duration::from_secs(20);
 
 /// Registre partagé des connexions SSE. Cloner partage le même état (Arc interne).
+///
+/// Il sert aussi de PRÉSENCE (messagerie du fil v2) : un membre est « en ligne »
+/// tant qu'un de ses flux est ouvert, et `vus` garde l'heure où son dernier flux
+/// s'est fermé (« Actif il y a … »). En mémoire seulement : un redémarrage du
+/// serveur oublie ces heures, ce qui ne trompe personne (on dit alors rien).
 #[derive(Clone, Default)]
 pub struct RegistreSse {
     inner: Arc<Mutex<HashMap<Uuid, Vec<UnboundedSender<String>>>>>,
+    vus: Arc<Mutex<HashMap<Uuid, DateTime<Utc>>>>,
+}
+
+/// Présence d'un membre, telle que le registre la connaît.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Presence {
+    pub en_ligne: bool,
+    pub vu_at: Option<DateTime<Utc>>,
+}
+
+/// Tenue par le flux SSE : à sa fermeture, note l'heure et retire les
+/// connexions closes, pour que le membre ne paraisse pas en ligne après coup.
+pub struct GardePresence {
+    registre: RegistreSse,
+    utilisateur_id: Uuid,
+}
+
+impl Drop for GardePresence {
+    fn drop(&mut self) {
+        self.registre.connexion_fermee(self.utilisateur_id);
+    }
 }
 
 impl RegistreSse {
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// Garde à déplacer dans le flux SSE du membre (voir `GardePresence`).
+    pub fn garde(&self, utilisateur_id: Uuid) -> GardePresence {
+        GardePresence { registre: self.clone(), utilisateur_id }
+    }
+
+    fn connexion_fermee(&self, utilisateur_id: Uuid) {
+        if let Ok(mut map) = self.inner.lock()
+            && let Some(senders) = map.get_mut(&utilisateur_id)
+        {
+            senders.retain(|tx| !tx.is_closed());
+            if senders.is_empty() {
+                map.remove(&utilisateur_id);
+            }
+        }
+        if let Ok(mut vus) = self.vus.lock() {
+            vus.insert(utilisateur_id, Utc::now());
+        }
+    }
+
+    /// Présence d'un membre : un flux encore ouvert suffit.
+    pub fn presence(&self, utilisateur_id: Uuid) -> Presence {
+        let en_ligne = self
+            .inner
+            .lock()
+            .map(|m| m.get(&utilisateur_id).is_some_and(|s| s.iter().any(|tx| !tx.is_closed())))
+            .unwrap_or(false);
+        let vu_at = if en_ligne {
+            None
+        } else {
+            self.vus.lock().ok().and_then(|v| v.get(&utilisateur_id).copied())
+        };
+        Presence { en_ligne, vu_at }
     }
 
     /// Abonne une nouvelle connexion pour `utilisateur_id`. Renvoie le récepteur

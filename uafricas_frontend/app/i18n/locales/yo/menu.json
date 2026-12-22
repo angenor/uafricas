@@ -13,7 +13,9 @@
     "fermer_panneau": "Pa dé",
     "autres_applications": "Àwọn áàpù mìíràn : {categorie}",
     "engager": "Kópa",
-    "se_divertir": "Ṣeré"
+    "se_divertir": "Ṣeré",
+    "nouvel_onglet": "táàbù tuntun",
+    "ouvre_onglet": "{page} ń ṣí sínú táàbù tuntun"
   },
   "explorer": {
     "titre": "Ṣàwárí",

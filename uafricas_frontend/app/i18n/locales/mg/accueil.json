@@ -677,15 +677,15 @@
     "repondre": "Valio",
     "retrouver": "Hitady namana",
     "options": "Safidin’ny «{encart}»",
-    "epingler": "Apetaho: miverina isan’andro",
+    "epingler": "Apetaho",
     "desepingler": "Esory ny fametahana",
-    "masquer": "Afeno anio",
+    "masquer": "Afeno androany",
     "demain": "Miverina rahampitso miaraka amin’ny karatra hafa.",
     "erreur": "Tsy nahavaly ny tsanganana. Andramo indray.",
-    "epingle_ok": "Voapetaka: miverina isan’andro.",
-    "desepingle_ok": "Tsy voapetaka intsony.",
-    "masque_ok": "Nafenina anio.",
-    "pays_ok": "Voatahiry ny firenena.",
+    "epingle_ok": "« {encart} » hijanona eto isan’andro.",
+    "desepingle_ok": "Nesorina: hiverina arakaraka ny andro.",
+    "masque_ok": "Nafenina androany. Efajoro hafa no misolo azy.",
+    "pays_ok": "Ny vaovao izao dia manasongadina an’i {pays} sy ny faritra misy azy.",
     "encarts": {
       "defi": "Fanamby androany",
       "direct": "Mivantana",
@@ -700,6 +700,44 @@
       "chaque_jour": "Isan’andro",
       "selon_jour": "Arakaraka ny andro",
       "retire": "Nesorina"
+    },
+    "regler_titre": "Hikirakira ny vaovaonao",
+    "vous_vivez_a": "Monina any",
+    "pays_aide": "Ny fireneanao sy ny faritrao no aseho voalohany.",
+    "cette_colonne": "Ity tsanganana ity",
+    "legende_tuile": "Tsindrio ny efajoro iray hanehoana na hanesorana azy.",
+    "legende_punaise": "mitazona ny efajoro isan’andro.",
+    "garder_chaque_jour": "Tazomina isan’andro: {encart}",
+    "ne_plus_garder": "Aza tazomina isan’andro intsony",
+    "garder_titre": "Tazomina isan’andro",
+    "tout_remettre": "Avereno amin’ny tany am-boalohany ny zavatra rehetra",
+    "termine": "Vita",
+    "tuiles": {
+      "defi": "Fanamby androany",
+      "direct": "Mivantana",
+      "mot": "Ny teny androany",
+      "proverbe": "Ny ohabolana androany",
+      "vrai_ou_faux": "Marina sa diso?",
+      "idee": "Hevitra tokony ho tohanana",
+      "recette": "Ny fahandro androany",
+      "amis": "Ny namanao, izao"
+    },
+    "a_verifier": "Hojerena",
+    "votre_reponse": "Ny valinteninao",
+    "bien_vu": "Hitanao tsara!",
+    "eh_non_vrai": "Tsia, marina izany.",
+    "eh_non_faux": "Tsia, diso izany.",
+    "soutiens": "mpanohana | mpanohana",
+    "et_chez_vous": "Ary any aminareo?",
+    "epingler_titre": "Apetaho: eto isan’andro",
+    "fait": {
+      "defi": "nandray ny fanamby androany",
+      "publication": "namoaka tao amin’ny vaovao",
+      "proverbe": "nanampy ohabolana"
+    },
+    "geste": {
+      "voir": "Jereo",
+      "lire": "Vakio"
     }
   }
 }

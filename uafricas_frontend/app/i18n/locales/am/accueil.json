@@ -677,15 +677,15 @@
     "repondre": "ይመልሱ",
     "retrouver": "ጓደኞችን ያግኙ",
     "options": "የ«{encart}» አማራጮች",
-    "epingler": "ይሰኩ፦ በየቀኑ ይመለሳል",
-    "desepingler": "ከመሰካት ያንሱ",
-    "masquer": "ለዛሬ ደብቅ",
+    "epingler": "ሰካ",
+    "desepingler": "ንቀል",
+    "masquer": "ዛሬ ደብቅ",
     "demain": "ነገ በሌሎች ካርዶች ይመለሳል።",
     "erreur": "ዓምዱ መልስ መስጠት አልቻለም። እንደገና ይሞክሩ።",
-    "epingle_ok": "ተሰክቷል፦ በየቀኑ ይመለሳል።",
-    "desepingle_ok": "ከእንግዲህ አልተሰካም።",
-    "masque_ok": "ለዛሬ ተደብቋል።",
-    "pays_ok": "ሀገር ተቀምጧል።",
+    "epingle_ok": "«{encart}» በየቀኑ እዚህ ይቆያል።",
+    "desepingle_ok": "ተነቅሏል፦ እንደ ቀኑ ይመለሳል።",
+    "masque_ok": "ለዛሬ ተደብቋል። ሌላ ሳጥን ቦታውን ይይዛል።",
+    "pays_ok": "ምግቡ አሁን {pays}ን እና ክልሉን ያስቀድማል።",
     "encarts": {
       "defi": "የዕለቱ ፈተና",
       "direct": "ቀጥታ",
@@ -700,6 +700,44 @@
       "chaque_jour": "በየቀኑ",
       "selon_jour": "እንደ ቀኑ",
       "retire": "ተወግዷል"
+    },
+    "regler_titre": "ምግብዎን ያስተካክሉ",
+    "vous_vivez_a": "የሚኖሩት በ",
+    "pays_aide": "አገርዎና ክልልዎ በምግቡ ቀድመው ይመጣሉ።",
+    "cette_colonne": "ይህ ዓምድ",
+    "legende_tuile": "ለማሳየት ወይም ለማስወገድ ሳጥን ይንኩ።",
+    "legende_punaise": "ሳጥኑን በየቀኑ ያቆያል።",
+    "garder_chaque_jour": "በየቀኑ አቆይ፦ {encart}",
+    "ne_plus_garder": "በየቀኑ ማቆየት አቁም",
+    "garder_titre": "በየቀኑ አቆይ",
+    "tout_remettre": "ሁሉንም እንደ መጀመሪያው መልስ",
+    "termine": "ተጠናቋል",
+    "tuiles": {
+      "defi": "የዕለቱ ፈተና",
+      "direct": "በቀጥታ",
+      "mot": "የዕለቱ ቃል",
+      "proverbe": "የዕለቱ ምሳሌ",
+      "vrai_ou_faux": "እውነት ወይስ ሐሰት?",
+      "idee": "የሚደገፍ ሐሳብ",
+      "recette": "የዕለቱ የምግብ አሰራር",
+      "amis": "ጓደኞችዎ፣ አሁን"
+    },
+    "a_verifier": "የሚረጋገጥ",
+    "votre_reponse": "የእርስዎ መልስ",
+    "bien_vu": "በትክክል አይተዋል!",
+    "eh_non_vrai": "አይደለም፣ እውነት ነው።",
+    "eh_non_faux": "አይደለም፣ ሐሰት ነው።",
+    "soutiens": "ደጋፊ | ደጋፊዎች",
+    "et_chez_vous": "እናንተ ጋርስ?",
+    "epingler_titre": "ሰካ፦ በየቀኑ እዚህ",
+    "fait": {
+      "defi": "የዕለቱን ፈተና ተቀበለ",
+      "publication": "በምግቡ ላይ አጋራ",
+      "proverbe": "ምሳሌ ጨመረ"
+    },
+    "geste": {
+      "voir": "ተመልከት",
+      "lire": "አንብብ"
     }
   }
 }

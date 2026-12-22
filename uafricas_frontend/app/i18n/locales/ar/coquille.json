@@ -405,5 +405,11 @@
     "aucune_filtre": "لا شيء في هذا التصنيف.",
     "plus_anciennes": "أقدم",
     "voir_toutes": "عرض كل الإشعارات"
+  },
+  "pied_colonne": {
+    "a_propos": "حول",
+    "d_africans": "AfricanS",
+    "nos": "شركاؤنا",
+    "partenaires": "الشركاء"
   }
 }
