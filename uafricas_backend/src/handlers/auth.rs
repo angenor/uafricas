@@ -13,6 +13,7 @@ use crate::jwt;
 use crate::middleware::admin::charger_permissions;
 use crate::models::utilisateur::*;
 use crate::services::audit;
+use crate::services::image_validation;
 
 /// Reponse API generique
 #[derive(Serialize)]
@@ -902,66 +903,10 @@ pub async fn uploader_photo_profil(
     .await?
     .flatten();
 
-    let mut nouvelle_photo_url: Option<String> = None;
-
-    while let Some(item) = payload.next().await {
-        let mut field = item.map_err(|e| {
-            ApiErreur::Upload(format!("Erreur lecture multipart: {}", e))
-        })?;
-
-        let content_disposition = field.content_disposition().cloned();
-        let nom_champ = content_disposition
-            .as_ref()
-            .and_then(|cd| cd.get_name().map(|s| s.to_string()))
-            .unwrap_or_default();
-
-        if nom_champ == "photo" || nom_champ == "fichier" || nom_champ == "file" {
-            let nom_original = content_disposition
-                .as_ref()
-                .and_then(|cd| cd.get_filename().map(|f| sanitize_filename::sanitize(f)))
-                .unwrap_or_else(|| format!("{}.jpg", Uuid::new_v4()));
-
-            // Verifier l'extension
-            let extension = nom_original
-                .rsplit('.')
-                .next()
-                .unwrap_or("jpg")
-                .to_lowercase();
-            if !["jpg", "jpeg", "png", "webp"].contains(&extension.as_str()) {
-                return Err(ApiErreur::Validation(
-                    "Format de fichier non supporte. Utilisez JPG, PNG ou WebP".into(),
-                ));
-            }
-
-            let nom_fichier = format!("{}.{}", Uuid::new_v4(), extension);
-            let dossier = format!("{}/photos-profil", upload_dir.get_ref());
-            std::fs::create_dir_all(&dossier)
-                .map_err(|e| ApiErreur::Upload(format!("Impossible de creer le repertoire: {}", e)))?;
-
-            let chemin_complet = format!("{}/{}", dossier, nom_fichier);
-            let mut fichier = std::fs::File::create(&chemin_complet)
-                .map_err(|e| ApiErreur::Upload(format!("Impossible de creer le fichier: {}", e)))?;
-
-            let mut taille_totale: usize = 0;
-            while let Some(chunk) = field.next().await {
-                let data = chunk.map_err(|e| ApiErreur::Upload(format!("Erreur lecture: {}", e)))?;
-                taille_totale += data.len();
-                if taille_totale > 5 * 1024 * 1024 {
-                    // Supprimer le fichier partiel
-                    let _ = std::fs::remove_file(&chemin_complet);
-                    return Err(ApiErreur::Validation("La photo ne doit pas depasser 5 Mo".into()));
-                }
-                fichier
-                    .write_all(&data)
-                    .map_err(|e| ApiErreur::Upload(format!("Erreur ecriture: {}", e)))?;
-            }
-
-            nouvelle_photo_url = Some(format!("/uploads/photos-profil/{}", nom_fichier));
-        }
-    }
-
-    let photo_url = nouvelle_photo_url
-        .ok_or_else(|| ApiErreur::Validation("Aucun fichier photo recu".into()))?;
+    // Contrôlée et réencodée (320 × 320), jamais crue sur son extension.
+    let octets = lire_image_multipart(&mut payload).await?;
+    let photo = image_validation::image_profil(&octets, 320, 320).map_err(|e| ApiErreur::Validation(e.message()))?;
+    let photo_url = enregistrer_image_profil(upload_dir.get_ref(), "photos-profil", &photo)?;
 
     // Mettre a jour en BDD
     sqlx::query(
@@ -1093,4 +1038,66 @@ pub async fn changer_mot_de_passe(
         })),
         error: None,
     }))
+}
+
+/// Lit le fichier image d'un envoi multipart (champ `photo`, `couverture`,
+/// `fichier` ou `file`), 15 Mo au plus, en mémoire : il sera décodé ensuite.
+async fn lire_image_multipart(payload: &mut Multipart) -> Result<Vec<u8>, ApiErreur> {
+    while let Some(item) = payload.next().await {
+        let mut field = item.map_err(|e| ApiErreur::Upload(format!("Erreur lecture multipart: {}", e)))?;
+        let nom = field.content_disposition().and_then(|cd| cd.get_name().map(str::to_string)).unwrap_or_default();
+        if !["photo", "couverture", "fichier", "file"].contains(&nom.as_str()) {
+            continue;
+        }
+        let mut octets = Vec::new();
+        while let Some(chunk) = field.next().await {
+            let data = chunk.map_err(|e| ApiErreur::Upload(format!("Erreur lecture: {}", e)))?;
+            if octets.len() + data.len() > image_validation::TAILLE_MAX_ENTREE {
+                return Err(ApiErreur::Validation("L'image ne doit pas dépasser 15 Mo".into()));
+            }
+            octets.extend_from_slice(&data);
+        }
+        return Ok(octets);
+    }
+    Err(ApiErreur::Validation("Aucune image reçue".into()))
+}
+
+/// Écrit une image de profil déjà réencodée sous `uploads/<dossier>/`, nom opaque.
+fn enregistrer_image_profil(upload_dir: &str, dossier: &str, octets: &[u8]) -> Result<String, ApiErreur> {
+    let rep = format!("{}/{}", upload_dir, dossier);
+    std::fs::create_dir_all(&rep).map_err(|e| ApiErreur::Upload(format!("Impossible de creer le repertoire: {}", e)))?;
+    let nom = format!("{}.jpg", Uuid::new_v4());
+    std::fs::write(format!("{}/{}", rep, nom), octets).map_err(|e| ApiErreur::Upload(format!("Erreur ecriture: {}", e)))?;
+    Ok(format!("/uploads/{}/{}", dossier, nom))
+}
+
+/// POST /api/auth/profil/couverture : la couverture du profil (fil v2, étape 9).
+/// Recadrée à 960 × 320 dans le navigateur, contrôlée et réencodée ici.
+pub async fn uploader_couverture(
+    pool: web::Data<PgPool>,
+    jwt_config: web::Data<JwtConfig>,
+    upload_dir: web::Data<String>,
+    req: HttpRequest,
+    mut payload: Multipart,
+) -> Result<HttpResponse, ApiErreur> {
+    let utilisateur_id = extraire_utilisateur_id(&req, jwt_config.get_ref())?;
+    let octets = lire_image_multipart(&mut payload).await?;
+    let image = image_validation::image_profil(&octets, 960, 320).map_err(|e| ApiErreur::Validation(e.message()))?;
+    let url = enregistrer_image_profil(upload_dir.get_ref(), "couvertures-profil", &image)?;
+
+    let ancienne: Option<String> = sqlx::query_scalar(
+        "UPDATE iam.utilisateur u SET couverture_url = $1, updated_at = NOW()
+           FROM (SELECT couverture_url FROM iam.utilisateur WHERE id = $2) AS avant
+          WHERE u.id = $2 AND u.deleted_at IS NULL
+         RETURNING avant.couverture_url",
+    )
+    .bind(&url)
+    .bind(utilisateur_id)
+    .fetch_optional(pool.get_ref())
+    .await?
+    .flatten();
+    if let Some(a) = ancienne.as_deref().and_then(|a| a.strip_prefix("/uploads/couvertures-profil/")) {
+        let _ = std::fs::remove_file(format!("{}/couvertures-profil/{}", upload_dir.get_ref(), sanitize_filename::sanitize(a)));
+    }
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(serde_json::json!({ "couverture_url": url })), error: None }))
 }

@@ -312,6 +312,64 @@ pub fn photo_et_vignette(bytes: &[u8]) -> Result<(Vec<u8>, Vec<u8>), ErreurValid
     Ok((encoder(&grand, 82)?, encoder(&vignette, 72)?))
 }
 
+/// Photo ou couverture de profil (fil v2, étape 9). Recadrée dans le
+/// navigateur, mais jamais crue sur parole : la signature doit être celle d'une
+/// image JPEG, PNG ou WebP (un fichier renommé en .jpg est refusé), l'image est
+/// décodée, ramenée exactement à `largeur` × `hauteur` (recadrage au centre si
+/// les proportions diffèrent) et réencodée en JPEG, sans aucune métadonnée.
+pub fn image_profil(bytes: &[u8], largeur: u32, hauteur: u32) -> Result<Vec<u8>, ErreurValidationPhoto> {
+    use image::codecs::jpeg::JpegEncoder;
+
+    if bytes.len() > TAILLE_MAX_ENTREE {
+        return Err(ErreurValidationPhoto::TailleTropGrande { taille_octets: bytes.len(), max_octets: TAILLE_MAX_ENTREE });
+    }
+    match image::guess_format(bytes) {
+        Ok(image::ImageFormat::Jpeg | image::ImageFormat::Png | image::ImageFormat::WebP) => {}
+        Ok(autre) => {
+            return Err(ErreurValidationPhoto::FormatNonAutorise { format_detecte: Some(format!("{:?}", autre).to_lowercase()) });
+        }
+        Err(_) => return Err(ErreurValidationPhoto::FormatNonAutorise { format_detecte: None }),
+    }
+    let img = image::load_from_memory(bytes).map_err(|_| ErreurValidationPhoto::DecodageImpossible)?;
+    let (l, h) = img.dimensions();
+    if l > 12_000 || h > 12_000 {
+        return Err(ErreurValidationPhoto::DimensionsTropGrandes { largeur: l, hauteur: h, max: 12_000 });
+    }
+    let rgb = image::DynamicImage::ImageRgb8(img.to_rgb8())
+        .resize_to_fill(largeur, hauteur, image::imageops::FilterType::Lanczos3);
+    let mut out = Vec::new();
+    JpegEncoder::new_with_quality(&mut Cursor::new(&mut out), 85)
+        .encode_image(&rgb)
+        .map_err(|_| ErreurValidationPhoto::DecodageImpossible)?;
+    Ok(out)
+}
+
+#[cfg(test)]
+mod tests_profil {
+    use super::*;
+
+    #[test]
+    fn image_piegee_refusee() {
+        // Un texte renommé en .jpg : la signature n'est pas celle d'une image.
+        assert!(matches!(image_profil(b"<?php echo 'piege'; ?>", 320, 320), Err(ErreurValidationPhoto::FormatNonAutorise { .. })));
+        // Une en-tête JPEG suivie de n'importe quoi : indécodable.
+        let mut faux = vec![0xFF, 0xD8, 0xFF, 0xE0];
+        faux.extend_from_slice(&[0u8; 64]);
+        assert!(image_profil(&faux, 320, 320).is_err());
+    }
+
+    #[test]
+    fn image_ramenee_au_format() {
+        let img = image::DynamicImage::new_rgb8(1200, 500);
+        let mut png = Vec::new();
+        img.write_to(&mut Cursor::new(&mut png), image::ImageFormat::Png).unwrap();
+        let sortie = image_profil(&png, 960, 320).unwrap();
+        let relue = image::load_from_memory(&sortie).unwrap();
+        assert_eq!(relue.dimensions(), (960, 320));
+        assert_eq!(image::guess_format(&sortie).unwrap(), image::ImageFormat::Jpeg);
+    }
+}
+
 /// Entrée maximale d'un média de visite guidée (feature 023, research R6) :
 /// un panorama d'origine dépasse souvent les 15 Mo d'une photo ordinaire.
 pub const TAILLE_MAX_MEDIA_VISITE: usize = 30 * 1024 * 1024;

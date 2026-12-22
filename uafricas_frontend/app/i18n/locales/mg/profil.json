@@ -96,5 +96,18 @@
     "niveau_1": "Nisoratra tamin'ny mailaka",
     "niveau_2": "Nomena ny laharan-telefaonina",
     "niveau_3": "Voamarina ny maha-izy azy"
+  },
+  "recadrer": {
+    "aide": "Sintony ny sary hametrahana azy, ataovy lehibe amin’ny fanodinana.",
+    "zone": "Sary hotapahina: sintony, na afindrao amin’ny zana-tsipìkan’ny fitendry",
+    "zoom": "Ataovy lehibe",
+    "annuler": "Foano",
+    "valider": "Tehirizo",
+    "erreur": "Tsy voatahiry ny sary. Andramo indray.",
+    "changer_couverture": "Ovay ny fonony",
+    "ajouter_couverture": "Ampio fonony",
+    "changer_photo": "Ovay ny sary",
+    "titre_couverture": "Ny fononao",
+    "titre_photo": "Ny sarinao"
   }
 }

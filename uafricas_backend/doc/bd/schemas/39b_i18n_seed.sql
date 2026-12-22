@@ -12,7 +12,7 @@
 --  (es, pt) et 39c_i18n_langues_africaines.sql (ar, ha, am, zu, yo, mg, ig,
 --  wo, ln, ff).
 --
---  - shared.cle_traduction : 6900 clés, valeur_source = texte français.
+--  - shared.cle_traduction : 6911 clés, valeur_source = texte français.
 --  - shared.traduction     : langue(s) am, ar, en, es, ff, ha, ig, ln, mg, pt, wo, yo, zu. Le français n'y est pas semé :
 --    une ligne fr y est une SURCHARGE du texte source faite au back-office.
 --
@@ -5487,6 +5487,17 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('profil.partager.succes', 'profil', 'Ce profil apparaît désormais sur la page Publications.'),
     ('profil.partager.texte', 'profil', 'Vous partagez le profil de {nom} sur le mur communautaire.'),
     ('profil.partager.titre', 'profil', 'Partager ce profil'),
+    ('profil.recadrer.aide', 'profil', 'Glissez l’image pour la placer, agrandissez-la avec le curseur.'),
+    ('profil.recadrer.ajouter_couverture', 'profil', 'Ajouter une couverture'),
+    ('profil.recadrer.annuler', 'profil', 'Annuler'),
+    ('profil.recadrer.changer_couverture', 'profil', 'Changer la couverture'),
+    ('profil.recadrer.changer_photo', 'profil', 'Changer la photo'),
+    ('profil.recadrer.erreur', 'profil', 'L’image n’a pas pu être enregistrée. Réessayez.'),
+    ('profil.recadrer.titre_couverture', 'profil', 'Votre couverture'),
+    ('profil.recadrer.titre_photo', 'profil', 'Votre photo'),
+    ('profil.recadrer.valider', 'profil', 'Enregistrer'),
+    ('profil.recadrer.zone', 'profil', 'Image à recadrer : glissez-la, ou déplacez-la avec les flèches du clavier'),
+    ('profil.recadrer.zoom', 'profil', 'Agrandir'),
     ('profil.signaler.motifs.arnaque', 'profil', 'Arnaque / escroquerie'),
     ('profil.signaler.motifs.autre', 'profil', 'Autre'),
     ('profil.signaler.motifs.contenu_abusif', 'profil', 'Contenu abusif ou inapproprié'),
@@ -5547,7 +5558,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('projets.gouvernance.categories_proposition.union_africains', 'projets', 'Union des africains'),
     ('projets.gouvernance.categories_proposition.union_diaspora', 'projets', 'Union de la diaspora'),
     ('projets.gouvernance.categories_proposition.urbanisation_durable', 'projets', 'Urbanisation durable'),
-    ('projets.hero.badge', 'projets', 'Investissez dans l''avenir de l''Afrique'),
+    ('projets.hero.badge', 'projets', 'Investissez dans l''avenir de l''Afrique')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('projets.hero.sous_titre', 'projets', 'Découvrez des projets innovants et contribuez au développement durable du continent africain'),
     ('projets.hero.titre', 'projets', 'Projets de Développement'),
     ('projets.pagination.precedente', 'projets', 'Page précédente'),
@@ -5558,10 +5572,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('projets.partenaire.form.adresse', 'projets', 'Adresse complète'),
     ('projets.partenaire.form.adresse_placeholder', 'projets', 'Ex: Plateau, Rue du Commerce, Immeuble Alpha, 3e étage'),
     ('projets.partenaire.form.champs_obligatoires', 'projets', 'Les champs marqués d''un {etoile} sont obligatoires.'),
-    ('projets.partenaire.form.choisir_type', 'projets', 'Choisir un type')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('projets.partenaire.form.choisir_type', 'projets', 'Choisir un type'),
     ('projets.partenaire.form.description_organisation_placeholder', 'projets', 'Présentez brièvement votre organisation, ses missions et ses réalisations...'),
     ('projets.partenaire.form.document_legal', 'projets', 'Document légal : PDF (10 Mo max)'),
     ('projets.partenaire.form.documents', 'projets', 'Documents'),
@@ -6050,7 +6061,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('social.messagerie.rendez_vous', 'social', 'Rendez-vous'),
     ('social.messagerie.replier', 'social', 'Replier'),
     ('social.messagerie.replier_messagerie', 'social', 'Replier la messagerie'),
-    ('social.messagerie.reponse_statut', 'social', 'Réponse à votre Africanité'),
+    ('social.messagerie.reponse_statut', 'social', 'Réponse à votre Africanité')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('social.messagerie.reponse_statut_defi', 'social', 'Réponse à votre défi « {defi} »'),
     ('social.messagerie.revenir_liste', 'social', 'Revenir à la liste'),
     ('social.messagerie.supprimer_message', 'social', 'Supprimer le message'),
@@ -6061,10 +6075,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('social.notifications.africonnect.coordonnees_partagees', 'social', 'Des coordonnées viennent de vous être partagées.'),
     ('social.notifications.africonnect.correspondance_archivee', 'social', 'Une correspondance a été archivée.'),
     ('social.notifications.africonnect.defaut', 'social', 'Nouvelle activité sur vos avis de recherche.'),
-    ('social.notifications.africonnect.demande_retrait', 'social', 'Une demande de retrait vise un de vos avis de recherche.')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('social.notifications.africonnect.demande_retrait', 'social', 'Une demande de retrait vise un de vos avis de recherche.'),
     ('social.notifications.africonnect.nouvelle_correspondance', 'social', 'Une correspondance a été trouvée pour un de vos avis de recherche.'),
     ('social.notifications.africonnect.reponse_publique', 'social', 'Quelqu''un a répondu à votre avis de recherche.'),
     ('social.notifications.aucune', 'social', 'Aucune notification'),
@@ -6553,7 +6564,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('universite.gouvernance.decouverte.ideaforces.outils.structurees', 'universite', 'Propositions structurées'),
     ('universite.gouvernance.decouverte.ideaforces.sous_titre', 'universite', 'Un laboratoire d''intelligence collective pour l''Afrique'),
     ('universite.gouvernance.erreurs.chargement', 'universite', 'Erreur lors du chargement'),
-    ('universite.gouvernance.erreurs.inconnue', 'universite', 'Erreur inconnue'),
+    ('universite.gouvernance.erreurs.inconnue', 'universite', 'Erreur inconnue')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('universite.gouvernance.erreurs.partage', 'universite', 'Erreur lors du partage.'),
     ('universite.gouvernance.erreurs.reaction', 'universite', 'Erreur lors de la réaction'),
     ('universite.gouvernance.erreurs.signalement', 'universite', 'Erreur lors du signalement'),
@@ -6564,10 +6578,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('universite.gouvernance.factcheck.preuve_pdf', 'universite', 'Preuve (PDF)'),
     ('universite.gouvernance.factcheck.preuve_photo', 'universite', 'Voir la preuve (photo)'),
     ('universite.gouvernance.factcheck.publier', 'universite', 'Publier un factcheck'),
-    ('universite.gouvernance.factcheck.realite', 'universite', 'Réalité')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('universite.gouvernance.factcheck.realite', 'universite', 'Réalité'),
     ('universite.gouvernance.factcheck.sans_preuve', 'universite', 'Pas de preuve'),
     ('universite.gouvernance.factcheck.sources', 'universite', 'Sources'),
     ('universite.gouvernance.factcheck.sous_titre', 'universite', 'Vérifier des idées reçues sur l''Afrique'),
@@ -6970,7 +6981,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'vidafrica', 'Sous-titres enregistrés')
 ON CONFLICT (cle) DO NOTHING;
 
--- ── Traductions : am (6900) ────────────────────────────────────────────────
+-- ── Traductions : am (6911) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'am', 'ድርጅትዎ አፍሪካንና ዲያስፖራዋን ይደግፋል? የአጋርነት ሀሳብ ያቅርቡ፤ ቡድኑ ይመልስልዎታል።'),
     ('accueil.a_propos.titre', 'am', 'ስለ AfricanS'),
@@ -12430,6 +12441,17 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('profil.partager.succes', 'am', 'ይህ መገለጫ አሁን በልጥፎች ገጽ ላይ ይታያል።'),
     ('profil.partager.texte', 'am', 'የ{nom}ን መገለጫ በማህበረሰቡ ግድግዳ ላይ እያጋሩ ነው።'),
     ('profil.partager.titre', 'am', 'ይህንን መገለጫ አጋራ'),
+    ('profil.recadrer.aide', 'am', 'ምስሉን ለማስቀመጥ ይጎትቱት፣ በተንሸራታቹ ያስፉት።'),
+    ('profil.recadrer.ajouter_couverture', 'am', 'ሽፋን ያክሉ'),
+    ('profil.recadrer.annuler', 'am', 'ሰርዝ'),
+    ('profil.recadrer.changer_couverture', 'am', 'ሽፋኑን ይቀይሩ'),
+    ('profil.recadrer.changer_photo', 'am', 'ፎቶውን ይቀይሩ'),
+    ('profil.recadrer.erreur', 'am', 'ምስሉ ሊቀመጥ አልቻለም። እንደገና ይሞክሩ።'),
+    ('profil.recadrer.titre_couverture', 'am', 'የእርስዎ ሽፋን'),
+    ('profil.recadrer.titre_photo', 'am', 'የእርስዎ ፎቶ'),
+    ('profil.recadrer.valider', 'am', 'አስቀምጥ'),
+    ('profil.recadrer.zone', 'am', 'የሚከረከም ምስል፦ ይጎትቱት ወይም በቁልፍ ሰሌዳው ቀስቶች ያንቀሳቅሱት'),
+    ('profil.recadrer.zoom', 'am', 'አስፋ'),
     ('profil.signaler.motifs.arnaque', 'am', 'ማጭበርበር'),
     ('profil.signaler.motifs.autre', 'am', 'ሌላ'),
     ('profil.signaler.motifs.contenu_abusif', 'am', 'አስነዋሪ ወይም ተገቢ ያልሆነ ይዘት'),
@@ -12490,7 +12512,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.gouvernance.categories_proposition.union_africains', 'am', 'የአፍሪካውያን አንድነት'),
     ('projets.gouvernance.categories_proposition.union_diaspora', 'am', 'የዳያስፖራ አንድነት'),
     ('projets.gouvernance.categories_proposition.urbanisation_durable', 'am', 'ዘላቂ ከተሜነት'),
-    ('projets.hero.badge', 'am', 'በአፍሪካ የወደፊት ዕጣ ላይ ኢንቨስት ያድርጉ'),
+    ('projets.hero.badge', 'am', 'በአፍሪካ የወደፊት ዕጣ ላይ ኢንቨስት ያድርጉ')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.hero.sous_titre', 'am', 'ፈጠራዊ ፕሮጀክቶችን ያግኙ እና ለአፍሪካ አህጉር ዘላቂ ልማት አስተዋጽኦ ያድርጉ'),
     ('projets.hero.titre', 'am', 'የልማት ፕሮጀክቶች'),
     ('projets.pagination.precedente', 'am', 'ቀዳሚ ገጽ'),
@@ -12501,10 +12526,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.partenaire.form.adresse', 'am', 'ሙሉ አድራሻ'),
     ('projets.partenaire.form.adresse_placeholder', 'am', 'ለምሳሌ: Plateau, Rue du Commerce, Immeuble Alpha, 3ኛ ፎቅ'),
     ('projets.partenaire.form.champs_obligatoires', 'am', '{etoile} ምልክት ያላቸው መስኮች ግዴታ ናቸው።'),
-    ('projets.partenaire.form.choisir_type', 'am', 'ዓይነት ይምረጡ')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('projets.partenaire.form.choisir_type', 'am', 'ዓይነት ይምረጡ'),
     ('projets.partenaire.form.description_organisation_placeholder', 'am', 'ድርጅትዎን፣ ተልዕኮዎቹን እና ስኬቶቹን በአጭሩ ያስተዋውቁ...'),
     ('projets.partenaire.form.document_legal', 'am', 'ሕጋዊ ሰነድ: PDF (ቢበዛ 10 MB)'),
     ('projets.partenaire.form.documents', 'am', 'ሰነዶች'),
@@ -12993,7 +13015,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.rendez_vous', 'am', 'ቀጠሮ'),
     ('social.messagerie.replier', 'am', 'አሳንስ'),
     ('social.messagerie.replier_messagerie', 'am', 'መልዕክቶችን አሳንስ'),
-    ('social.messagerie.reponse_statut', 'am', 'ለአንተ Africanité መልስ'),
+    ('social.messagerie.reponse_statut', 'am', 'ለአንተ Africanité መልስ')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.reponse_statut_defi', 'am', 'ለ«{defi}» ፈተናህ መልስ'),
     ('social.messagerie.revenir_liste', 'am', 'ወደ ዝርዝሩ ተመለስ'),
     ('social.messagerie.supprimer_message', 'am', 'መልዕክቱን ሰርዝ'),
@@ -13004,10 +13029,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.notifications.africonnect.coordonnees_partagees', 'am', 'አድራሻዎች አሁን ተጋርተውልዎታል።'),
     ('social.notifications.africonnect.correspondance_archivee', 'am', 'አንድ ተዛማጅ በማህደር ተቀምጧል።'),
     ('social.notifications.africonnect.defaut', 'am', 'በፍለጋ ማስታወቂያዎችዎ ላይ አዲስ እንቅስቃሴ።'),
-    ('social.notifications.africonnect.demande_retrait', 'am', 'የማስወገድ ጥያቄ ከፍለጋ ማስታወቂያዎችዎ አንዱን ይመለከታል።')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('social.notifications.africonnect.demande_retrait', 'am', 'የማስወገድ ጥያቄ ከፍለጋ ማስታወቂያዎችዎ አንዱን ይመለከታል።'),
     ('social.notifications.africonnect.nouvelle_correspondance', 'am', 'ከፍለጋ ማስታወቂያዎችዎ ለአንዱ ተዛማጅ ተገኝቷል።'),
     ('social.notifications.africonnect.reponse_publique', 'am', 'አንድ ሰው ለፍለጋ ማስታወቂያዎ መልስ ሰጥቷል።'),
     ('social.notifications.aucune', 'am', 'ምንም ማሳወቂያ የለም'),
@@ -13496,7 +13518,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.decouverte.ideaforces.outils.structurees', 'am', 'የተደራጁ ጥቆማዎች'),
     ('universite.gouvernance.decouverte.ideaforces.sous_titre', 'am', 'ለአፍሪካ የጋራ አስተውሎት ቤተ ሙከራ'),
     ('universite.gouvernance.erreurs.chargement', 'am', 'በመጫን ወቅት ስህተት ተፈጥሯል'),
-    ('universite.gouvernance.erreurs.inconnue', 'am', 'ያልታወቀ ስህተት'),
+    ('universite.gouvernance.erreurs.inconnue', 'am', 'ያልታወቀ ስህተት')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.erreurs.partage', 'am', 'በማጋራት ወቅት ስህተት ተፈጥሯል።'),
     ('universite.gouvernance.erreurs.reaction', 'am', 'ምላሽ በመስጠት ወቅት ስህተት ተፈጥሯል'),
     ('universite.gouvernance.erreurs.signalement', 'am', 'ሪፖርት በማድረግ ወቅት ስህተት ተፈጥሯል'),
@@ -13507,10 +13532,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.factcheck.preuve_pdf', 'am', 'ማስረጃ (PDF)'),
     ('universite.gouvernance.factcheck.preuve_photo', 'am', 'ማስረጃውን ተመልከት (ፎቶ)'),
     ('universite.gouvernance.factcheck.publier', 'am', 'Factcheck ለጥፍ'),
-    ('universite.gouvernance.factcheck.realite', 'am', 'እውነታ')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.factcheck.realite', 'am', 'እውነታ'),
     ('universite.gouvernance.factcheck.sans_preuve', 'am', 'ማስረጃ የለም'),
     ('universite.gouvernance.factcheck.sources', 'am', 'ምንጮች'),
     ('universite.gouvernance.factcheck.sous_titre', 'am', 'ስለ አፍሪካ የተሳሳቱ አመለካከቶችን ያረጋግጡ'),
@@ -13913,7 +13935,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'am', 'የተቀመጡ የትርጉም ጽሑፎች')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : ar (6900) ────────────────────────────────────────────────
+-- ── Traductions : ar (6911) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'ar', 'هل تدعم منظمتكم أفريقيا ومغتربيها؟ اقترحوا شراكة وسيرد عليكم الفريق.'),
     ('accueil.a_propos.titre', 'ar', 'عن AfricanS'),
@@ -19373,6 +19395,17 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('profil.partager.succes', 'ar', 'يظهر هذا الملف الشخصي الآن في صفحة المنشورات.'),
     ('profil.partager.texte', 'ar', 'أنت تشارك الملف الشخصي لـ{nom} على حائط المجتمع.'),
     ('profil.partager.titre', 'ar', 'مشاركة هذا الملف الشخصي'),
+    ('profil.recadrer.aide', 'ar', 'اسحب الصورة لوضعها، وكبّرها بالمؤشر.'),
+    ('profil.recadrer.ajouter_couverture', 'ar', 'إضافة غلاف'),
+    ('profil.recadrer.annuler', 'ar', 'إلغاء'),
+    ('profil.recadrer.changer_couverture', 'ar', 'تغيير الغلاف'),
+    ('profil.recadrer.changer_photo', 'ar', 'تغيير الصورة'),
+    ('profil.recadrer.erreur', 'ar', 'تعذّر حفظ الصورة. حاول مجددًا.'),
+    ('profil.recadrer.titre_couverture', 'ar', 'غلافك'),
+    ('profil.recadrer.titre_photo', 'ar', 'صورتك'),
+    ('profil.recadrer.valider', 'ar', 'حفظ'),
+    ('profil.recadrer.zone', 'ar', 'صورة للقص: اسحبها أو حرّكها بأسهم لوحة المفاتيح'),
+    ('profil.recadrer.zoom', 'ar', 'تكبير'),
     ('profil.signaler.motifs.arnaque', 'ar', 'احتيال / نصب'),
     ('profil.signaler.motifs.autre', 'ar', 'أخرى'),
     ('profil.signaler.motifs.contenu_abusif', 'ar', 'محتوى مسيء أو غير لائق'),
@@ -19433,7 +19466,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.gouvernance.categories_proposition.union_africains', 'ar', 'وحدة الأفارقة'),
     ('projets.gouvernance.categories_proposition.union_diaspora', 'ar', 'وحدة الشتات'),
     ('projets.gouvernance.categories_proposition.urbanisation_durable', 'ar', 'التحضر المستدام'),
-    ('projets.hero.badge', 'ar', 'استثمر في مستقبل أفريقيا'),
+    ('projets.hero.badge', 'ar', 'استثمر في مستقبل أفريقيا')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.hero.sous_titre', 'ar', 'اكتشف مشاريع مبتكرة وساهم في التنمية المستدامة للقارة الأفريقية'),
     ('projets.hero.titre', 'ar', 'مشاريع التنمية'),
     ('projets.pagination.precedente', 'ar', 'الصفحة السابقة'),
@@ -19444,10 +19480,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.partenaire.form.adresse', 'ar', 'العنوان الكامل'),
     ('projets.partenaire.form.adresse_placeholder', 'ar', 'مثال: Plateau، شارع التجارة، مبنى ألفا، الطابق الثالث'),
     ('projets.partenaire.form.champs_obligatoires', 'ar', 'الحقول المميزة بـ {etoile} إلزامية.'),
-    ('projets.partenaire.form.choisir_type', 'ar', 'اختر نوعًا')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('projets.partenaire.form.choisir_type', 'ar', 'اختر نوعًا'),
     ('projets.partenaire.form.description_organisation_placeholder', 'ar', 'قدّم جهتك باختصار، ومهامها، وإنجازاتها...'),
     ('projets.partenaire.form.document_legal', 'ar', 'مستند قانوني: PDF (10 ميغابايت كحد أقصى)'),
     ('projets.partenaire.form.documents', 'ar', 'المستندات'),
@@ -19936,7 +19969,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.rendez_vous', 'ar', 'موعد'),
     ('social.messagerie.replier', 'ar', 'طيّ'),
     ('social.messagerie.replier_messagerie', 'ar', 'طيّ الرسائل'),
-    ('social.messagerie.reponse_statut', 'ar', 'رد على Africanité الخاصة بك'),
+    ('social.messagerie.reponse_statut', 'ar', 'رد على Africanité الخاصة بك')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.reponse_statut_defi', 'ar', 'رد على تحديك «{defi}»'),
     ('social.messagerie.revenir_liste', 'ar', 'العودة إلى القائمة'),
     ('social.messagerie.supprimer_message', 'ar', 'حذف الرسالة'),
@@ -19947,10 +19983,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.notifications.africonnect.coordonnees_partagees', 'ar', 'تمت مشاركة بيانات اتصال معك للتو.'),
     ('social.notifications.africonnect.correspondance_archivee', 'ar', 'تمت أرشفة تطابق.'),
     ('social.notifications.africonnect.defaut', 'ar', 'نشاط جديد على إعلانات البحث الخاصة بك.'),
-    ('social.notifications.africonnect.demande_retrait', 'ar', 'يستهدف طلب سحب أحد إعلانات البحث الخاصة بك.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('social.notifications.africonnect.demande_retrait', 'ar', 'يستهدف طلب سحب أحد إعلانات البحث الخاصة بك.'),
     ('social.notifications.africonnect.nouvelle_correspondance', 'ar', 'تم العثور على تطابق لأحد إعلانات البحث الخاصة بك.'),
     ('social.notifications.africonnect.reponse_publique', 'ar', 'ردّ شخص ما على إعلان البحث الخاص بك.'),
     ('social.notifications.aucune', 'ar', 'لا توجد إشعارات'),
@@ -20439,7 +20472,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.decouverte.ideaforces.outils.structurees', 'ar', 'اقتراحات منظمة'),
     ('universite.gouvernance.decouverte.ideaforces.sous_titre', 'ar', 'مختبر للذكاء الجماعي من أجل أفريقيا'),
     ('universite.gouvernance.erreurs.chargement', 'ar', 'خطأ أثناء التحميل'),
-    ('universite.gouvernance.erreurs.inconnue', 'ar', 'خطأ غير معروف'),
+    ('universite.gouvernance.erreurs.inconnue', 'ar', 'خطأ غير معروف')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.erreurs.partage', 'ar', 'خطأ أثناء المشاركة.'),
     ('universite.gouvernance.erreurs.reaction', 'ar', 'خطأ أثناء التفاعل'),
     ('universite.gouvernance.erreurs.signalement', 'ar', 'خطأ أثناء الإبلاغ'),
@@ -20450,10 +20486,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.factcheck.preuve_pdf', 'ar', 'دليل (PDF)'),
     ('universite.gouvernance.factcheck.preuve_photo', 'ar', 'عرض الدليل (صورة)'),
     ('universite.gouvernance.factcheck.publier', 'ar', 'نشر Factcheck'),
-    ('universite.gouvernance.factcheck.realite', 'ar', 'الواقع')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.factcheck.realite', 'ar', 'الواقع'),
     ('universite.gouvernance.factcheck.sans_preuve', 'ar', 'لا يوجد دليل'),
     ('universite.gouvernance.factcheck.sources', 'ar', 'المصادر'),
     ('universite.gouvernance.factcheck.sous_titre', 'ar', 'التحقق من الأفكار المسبقة عن أفريقيا'),
@@ -20856,7 +20889,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'ar', 'الترجمات المصاحبة المحفوظة')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : en (6900) ────────────────────────────────────────────────
+-- ── Traductions : en (6911) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'en', 'Does your organisation support Africa and its diaspora? Propose a partnership: the team will reply.'),
     ('accueil.a_propos.titre', 'en', 'About AfricanS'),
@@ -26316,6 +26349,17 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('profil.partager.succes', 'en', 'This profile now appears on the Posts page.'),
     ('profil.partager.texte', 'en', 'You are sharing {nom}''s profile on the community wall.'),
     ('profil.partager.titre', 'en', 'Share this profile'),
+    ('profil.recadrer.aide', 'en', 'Drag the image to place it, enlarge it with the slider.'),
+    ('profil.recadrer.ajouter_couverture', 'en', 'Add a cover'),
+    ('profil.recadrer.annuler', 'en', 'Cancel'),
+    ('profil.recadrer.changer_couverture', 'en', 'Change the cover'),
+    ('profil.recadrer.changer_photo', 'en', 'Change the photo'),
+    ('profil.recadrer.erreur', 'en', 'The image couldn’t be saved. Try again.'),
+    ('profil.recadrer.titre_couverture', 'en', 'Your cover'),
+    ('profil.recadrer.titre_photo', 'en', 'Your photo'),
+    ('profil.recadrer.valider', 'en', 'Save'),
+    ('profil.recadrer.zone', 'en', 'Image to crop: drag it, or move it with the arrow keys'),
+    ('profil.recadrer.zoom', 'en', 'Enlarge'),
     ('profil.signaler.motifs.arnaque', 'en', 'Scam / fraud'),
     ('profil.signaler.motifs.autre', 'en', 'Other'),
     ('profil.signaler.motifs.contenu_abusif', 'en', 'Abusive or inappropriate content'),
@@ -26376,7 +26420,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.gouvernance.categories_proposition.union_africains', 'en', 'Unity of Africans'),
     ('projets.gouvernance.categories_proposition.union_diaspora', 'en', 'Unity of the diaspora'),
     ('projets.gouvernance.categories_proposition.urbanisation_durable', 'en', 'Sustainable urbanisation'),
-    ('projets.hero.badge', 'en', 'Invest in Africa''s future'),
+    ('projets.hero.badge', 'en', 'Invest in Africa''s future')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.hero.sous_titre', 'en', 'Discover innovative projects and help drive sustainable development across the African continent'),
     ('projets.hero.titre', 'en', 'Development Projects'),
     ('projets.pagination.precedente', 'en', 'Previous page'),
@@ -26387,10 +26434,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.partenaire.form.adresse', 'en', 'Full address'),
     ('projets.partenaire.form.adresse_placeholder', 'en', 'E.g. Plateau, Rue du Commerce, Alpha Building, 3rd floor'),
     ('projets.partenaire.form.champs_obligatoires', 'en', 'Fields marked with {etoile} are required.'),
-    ('projets.partenaire.form.choisir_type', 'en', 'Choose a type')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('projets.partenaire.form.choisir_type', 'en', 'Choose a type'),
     ('projets.partenaire.form.description_organisation_placeholder', 'en', 'Briefly introduce your organisation, its mission and achievements...'),
     ('projets.partenaire.form.document_legal', 'en', 'Legal document: PDF (10 MB max)'),
     ('projets.partenaire.form.documents', 'en', 'Documents'),
@@ -26879,7 +26923,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.rendez_vous', 'en', 'Appointments'),
     ('social.messagerie.replier', 'en', 'Collapse'),
     ('social.messagerie.replier_messagerie', 'en', 'Collapse messaging'),
-    ('social.messagerie.reponse_statut', 'en', 'Reply to your Africanité'),
+    ('social.messagerie.reponse_statut', 'en', 'Reply to your Africanité')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.reponse_statut_defi', 'en', 'Reply to your “{defi}” challenge'),
     ('social.messagerie.revenir_liste', 'en', 'Back to the list'),
     ('social.messagerie.supprimer_message', 'en', 'Delete message'),
@@ -26890,10 +26937,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.notifications.africonnect.coordonnees_partagees', 'en', 'Contact details have just been shared with you.'),
     ('social.notifications.africonnect.correspondance_archivee', 'en', 'A match was archived.'),
     ('social.notifications.africonnect.defaut', 'en', 'New activity on your search notices.'),
-    ('social.notifications.africonnect.demande_retrait', 'en', 'A removal request targets one of your search notices.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('social.notifications.africonnect.demande_retrait', 'en', 'A removal request targets one of your search notices.'),
     ('social.notifications.africonnect.nouvelle_correspondance', 'en', 'A match was found for one of your search notices.'),
     ('social.notifications.africonnect.reponse_publique', 'en', 'Someone replied to your search notice.'),
     ('social.notifications.aucune', 'en', 'No notifications'),
@@ -27382,7 +27426,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.decouverte.ideaforces.outils.structurees', 'en', 'Structured proposals'),
     ('universite.gouvernance.decouverte.ideaforces.sous_titre', 'en', 'A collective intelligence lab for Africa'),
     ('universite.gouvernance.erreurs.chargement', 'en', 'Loading failed'),
-    ('universite.gouvernance.erreurs.inconnue', 'en', 'Unknown error'),
+    ('universite.gouvernance.erreurs.inconnue', 'en', 'Unknown error')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.erreurs.partage', 'en', 'Could not share.'),
     ('universite.gouvernance.erreurs.reaction', 'en', 'Could not save your reaction'),
     ('universite.gouvernance.erreurs.signalement', 'en', 'Could not send the report'),
@@ -27393,10 +27440,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.factcheck.preuve_pdf', 'en', 'Evidence (PDF)'),
     ('universite.gouvernance.factcheck.preuve_photo', 'en', 'View the evidence (photo)'),
     ('universite.gouvernance.factcheck.publier', 'en', 'Publish a factcheck'),
-    ('universite.gouvernance.factcheck.realite', 'en', 'Reality')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.factcheck.realite', 'en', 'Reality'),
     ('universite.gouvernance.factcheck.sans_preuve', 'en', 'No evidence'),
     ('universite.gouvernance.factcheck.sources', 'en', 'Sources'),
     ('universite.gouvernance.factcheck.sous_titre', 'en', 'Checking preconceptions about Africa'),
@@ -27799,7 +27843,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'en', 'Saved subtitles')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : es (6900) ────────────────────────────────────────────────
+-- ── Traductions : es (6911) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'es', '¿Tu organización apoya a África y su diáspora? Propón una colaboración: el equipo te responderá.'),
     ('accueil.a_propos.titre', 'es', 'Acerca de AfricanS'),
@@ -33259,6 +33303,17 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('profil.partager.succes', 'es', 'Este perfil aparece ahora en la página Publicaciones.'),
     ('profil.partager.texte', 'es', 'Compartes el perfil de {nom} en el muro comunitario.'),
     ('profil.partager.titre', 'es', 'Compartir este perfil'),
+    ('profil.recadrer.aide', 'es', 'Arrastra la imagen para colocarla y amplíala con el control.'),
+    ('profil.recadrer.ajouter_couverture', 'es', 'Añadir una portada'),
+    ('profil.recadrer.annuler', 'es', 'Cancelar'),
+    ('profil.recadrer.changer_couverture', 'es', 'Cambiar la portada'),
+    ('profil.recadrer.changer_photo', 'es', 'Cambiar la foto'),
+    ('profil.recadrer.erreur', 'es', 'No se pudo guardar la imagen. Inténtalo de nuevo.'),
+    ('profil.recadrer.titre_couverture', 'es', 'Tu portada'),
+    ('profil.recadrer.titre_photo', 'es', 'Tu foto'),
+    ('profil.recadrer.valider', 'es', 'Guardar'),
+    ('profil.recadrer.zone', 'es', 'Imagen para recortar: arrástrala o muévela con las flechas del teclado'),
+    ('profil.recadrer.zoom', 'es', 'Ampliar'),
     ('profil.signaler.motifs.arnaque', 'es', 'Estafa / fraude'),
     ('profil.signaler.motifs.autre', 'es', 'Otro'),
     ('profil.signaler.motifs.contenu_abusif', 'es', 'Contenido abusivo o inapropiado'),
@@ -33319,7 +33374,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.gouvernance.categories_proposition.union_africains', 'es', 'Unión de los africanos'),
     ('projets.gouvernance.categories_proposition.union_diaspora', 'es', 'Unión de la diáspora'),
     ('projets.gouvernance.categories_proposition.urbanisation_durable', 'es', 'Urbanización sostenible'),
-    ('projets.hero.badge', 'es', 'Invierte en el futuro de África'),
+    ('projets.hero.badge', 'es', 'Invierte en el futuro de África')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.hero.sous_titre', 'es', 'Descubre proyectos innovadores y contribuye al desarrollo sostenible del continente africano'),
     ('projets.hero.titre', 'es', 'Proyectos de Desarrollo'),
     ('projets.pagination.precedente', 'es', 'Página anterior'),
@@ -33330,10 +33388,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.partenaire.form.adresse', 'es', 'Dirección completa'),
     ('projets.partenaire.form.adresse_placeholder', 'es', 'Ej.: Plateau, Rue du Commerce, Edificio Alpha, 3.er piso'),
     ('projets.partenaire.form.champs_obligatoires', 'es', 'Los campos marcados con {etoile} son obligatorios.'),
-    ('projets.partenaire.form.choisir_type', 'es', 'Elegir un tipo')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('projets.partenaire.form.choisir_type', 'es', 'Elegir un tipo'),
     ('projets.partenaire.form.description_organisation_placeholder', 'es', 'Presenta brevemente tu organización, sus misiones y sus logros...'),
     ('projets.partenaire.form.document_legal', 'es', 'Documento legal: PDF (10 MB máx.)'),
     ('projets.partenaire.form.documents', 'es', 'Documentos'),
@@ -33822,7 +33877,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.rendez_vous', 'es', 'Cita'),
     ('social.messagerie.replier', 'es', 'Contraer'),
     ('social.messagerie.replier_messagerie', 'es', 'Contraer la mensajería'),
-    ('social.messagerie.reponse_statut', 'es', 'Respuesta a tu Africanité'),
+    ('social.messagerie.reponse_statut', 'es', 'Respuesta a tu Africanité')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.reponse_statut_defi', 'es', 'Respuesta a tu desafío «{defi}»'),
     ('social.messagerie.revenir_liste', 'es', 'Volver a la lista'),
     ('social.messagerie.supprimer_message', 'es', 'Eliminar el mensaje'),
@@ -33833,10 +33891,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.notifications.africonnect.coordonnees_partagees', 'es', 'Acaban de compartir contigo unos datos de contacto.'),
     ('social.notifications.africonnect.correspondance_archivee', 'es', 'Se ha archivado una coincidencia.'),
     ('social.notifications.africonnect.defaut', 'es', 'Nueva actividad en tus avisos de búsqueda.'),
-    ('social.notifications.africonnect.demande_retrait', 'es', 'Una solicitud de retirada afecta a uno de tus avisos de búsqueda.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('social.notifications.africonnect.demande_retrait', 'es', 'Una solicitud de retirada afecta a uno de tus avisos de búsqueda.'),
     ('social.notifications.africonnect.nouvelle_correspondance', 'es', 'Se ha encontrado una coincidencia para uno de tus avisos de búsqueda.'),
     ('social.notifications.africonnect.reponse_publique', 'es', 'Alguien ha respondido a tu aviso de búsqueda.'),
     ('social.notifications.aucune', 'es', 'Ninguna notificación'),
@@ -34325,7 +34380,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.decouverte.ideaforces.outils.structurees', 'es', 'Propuestas estructuradas'),
     ('universite.gouvernance.decouverte.ideaforces.sous_titre', 'es', 'Un laboratorio de inteligencia colectiva para África'),
     ('universite.gouvernance.erreurs.chargement', 'es', 'Error al cargar'),
-    ('universite.gouvernance.erreurs.inconnue', 'es', 'Error desconocido'),
+    ('universite.gouvernance.erreurs.inconnue', 'es', 'Error desconocido')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.erreurs.partage', 'es', 'Error al compartir.'),
     ('universite.gouvernance.erreurs.reaction', 'es', 'Error al reaccionar'),
     ('universite.gouvernance.erreurs.signalement', 'es', 'Error al denunciar'),
@@ -34336,10 +34394,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.factcheck.preuve_pdf', 'es', 'Prueba (PDF)'),
     ('universite.gouvernance.factcheck.preuve_photo', 'es', 'Ver la prueba (foto)'),
     ('universite.gouvernance.factcheck.publier', 'es', 'Publicar un factcheck'),
-    ('universite.gouvernance.factcheck.realite', 'es', 'Realidad')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.factcheck.realite', 'es', 'Realidad'),
     ('universite.gouvernance.factcheck.sans_preuve', 'es', 'Sin prueba'),
     ('universite.gouvernance.factcheck.sources', 'es', 'Fuentes'),
     ('universite.gouvernance.factcheck.sous_titre', 'es', 'Verificar tópicos sobre África'),
@@ -34742,7 +34797,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'es', 'Subtítulos guardados')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : ff (6900) ────────────────────────────────────────────────
+-- ── Traductions : ff (6911) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'ff', 'Goomu mon ana walla Afirik e ɓiɓɓe mum wonɓe caggal leydi? Ɗaɓɓee kawtal gollal: goomu amen jaabotoo on.'),
     ('accueil.a_propos.titre', 'ff', 'Baɗte AfricanS'),
@@ -40202,6 +40257,17 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('profil.partager.succes', 'ff', 'Ndee porfil ina yiyee jooni e hello Bayyinaaje.'),
     ('profil.partager.texte', 'ff', 'Ina on sennda porfil {nom} e mahol renndo.'),
     ('profil.partager.titre', 'ff', 'Senndu ndee porfil'),
+    ('profil.recadrer.aide', 'ff', 'Ŋoor natal ngal ngam waɗde ɗum e nokku mum, mawnin ɗum e curseur.'),
+    ('profil.recadrer.ajouter_couverture', 'ff', 'Ɓeydu tuddungal'),
+    ('profil.recadrer.annuler', 'ff', 'Haaytu'),
+    ('profil.recadrer.changer_couverture', 'ff', 'Waylu tuddungal'),
+    ('profil.recadrer.changer_photo', 'ff', 'Waylu natal'),
+    ('profil.recadrer.erreur', 'ff', 'Natal ngal waawaa mooftaade. Etu kadi.'),
+    ('profil.recadrer.titre_couverture', 'ff', 'Tuddungal maa'),
+    ('profil.recadrer.titre_photo', 'ff', 'Natal maa'),
+    ('profil.recadrer.valider', 'ff', 'Mooftu'),
+    ('profil.recadrer.zone', 'ff', 'Natal ngal taƴetee: ŋoor ɗum, walla dirtin ɗum e fiyɗe clavier'),
+    ('profil.recadrer.zoom', 'ff', 'Mawnin'),
     ('profil.signaler.motifs.arnaque', 'ff', 'Juutngol / njanfa'),
     ('profil.signaler.motifs.autre', 'ff', 'Goɗɗum'),
     ('profil.signaler.motifs.contenu_abusif', 'ff', 'Ko moƴƴaa maa ko haanaani'),
@@ -40262,7 +40328,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.gouvernance.categories_proposition.union_africains', 'ff', 'Ngootaagu Afirikaaɓe'),
     ('projets.gouvernance.categories_proposition.union_diaspora', 'ff', 'Ngootaagu diaspora'),
     ('projets.gouvernance.categories_proposition.urbanisation_durable', 'ff', 'Mahgol gure duumiiɗe'),
-    ('projets.hero.badge', 'ff', 'Huɓɓee kaalis mon e jaŋngo Afirik'),
+    ('projets.hero.badge', 'ff', 'Huɓɓee kaalis mon e jaŋngo Afirik')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.hero.sous_titre', 'ff', 'Ndaaree porojeeji keso, wallee ɓamtaare duumiinde kontinan Afirik'),
     ('projets.hero.titre', 'ff', 'Porojeeji Ɓamtaare'),
     ('projets.pagination.precedente', 'ff', 'Hello ɓaawo'),
@@ -40273,10 +40342,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.partenaire.form.adresse', 'ff', 'Adires timmuɗo'),
     ('projets.partenaire.form.adresse_placeholder', 'ff', 'Misal: Plateau, Rue du Commerce, Immeuble Alpha, 3e étage'),
     ('projets.partenaire.form.champs_obligatoires', 'ff', 'Kuuje maandinaaɗe {etoile} ina waɗɓe.'),
-    ('projets.partenaire.form.choisir_type', 'ff', 'Suɓo fannu')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('projets.partenaire.form.choisir_type', 'ff', 'Suɓo fannu'),
     ('projets.partenaire.form.description_organisation_placeholder', 'ff', 'Hollee fedde mon e ko seeɗa, golle mum e ko waɗi...'),
     ('projets.partenaire.form.document_legal', 'ff', 'Kaayit sariya : PDF (10 Mo ɓurɗo toownude)'),
     ('projets.partenaire.form.documents', 'ff', 'Kaayitaaji'),
@@ -40765,7 +40831,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.rendez_vous', 'ff', 'Kawrital'),
     ('social.messagerie.replier', 'ff', 'Taggu'),
     ('social.messagerie.replier_messagerie', 'ff', 'Taggu mesaajiiji'),
-    ('social.messagerie.reponse_statut', 'ff', 'Jaabawol e Africanité maa'),
+    ('social.messagerie.reponse_statut', 'ff', 'Jaabawol e Africanité maa')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.reponse_statut_defi', 'ff', 'Jaabawol e eetannde maa «{defi}»'),
     ('social.messagerie.revenir_liste', 'ff', 'Rutto e doggol'),
     ('social.messagerie.supprimer_message', 'ff', 'Momtu mesaaj'),
@@ -40776,10 +40845,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.notifications.africonnect.coordonnees_partagees', 'ff', 'Jokkondiral senndanaama on jooni.'),
     ('social.notifications.africonnect.correspondance_archivee', 'ff', 'Jokkondire danndaama.'),
     ('social.notifications.africonnect.defaut', 'ff', 'Golle kesɗe e kabaruuji yiylo mon.'),
-    ('social.notifications.africonnect.demande_retrait', 'ff', 'Ɗaɓɓitannde ittugol ina faalaa kabaaru yiylo mon gooto.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('social.notifications.africonnect.demande_retrait', 'ff', 'Ɗaɓɓitannde ittugol ina faalaa kabaaru yiylo mon gooto.'),
     ('social.notifications.africonnect.nouvelle_correspondance', 'ff', 'Jokkondire tawaama e kabaaru yiylo mon gooto.'),
     ('social.notifications.africonnect.reponse_publique', 'ff', 'Goɗɗo jaabii kabaaru yiylo mon.'),
     ('social.notifications.aucune', 'ff', 'Alaa tintinol'),
@@ -41268,7 +41334,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.decouverte.ideaforces.outils.structurees', 'ff', 'Hollirɗe feewnaaɗe'),
     ('universite.gouvernance.decouverte.ideaforces.sous_titre', 'ff', 'Nokku hakkillaaji kawtiiɗi ngam Afirik'),
     ('universite.gouvernance.erreurs.chargement', 'ff', 'Juumre e loowgol'),
-    ('universite.gouvernance.erreurs.inconnue', 'ff', 'Juumre nde anndaaka'),
+    ('universite.gouvernance.erreurs.inconnue', 'ff', 'Juumre nde anndaaka')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.erreurs.partage', 'ff', 'Juumre e senndugol.'),
     ('universite.gouvernance.erreurs.reaction', 'ff', 'Juumre e jaabawol'),
     ('universite.gouvernance.erreurs.signalement', 'ff', 'Juumre e habrugol'),
@@ -41279,10 +41348,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.factcheck.preuve_pdf', 'ff', 'Seedee (PDF)'),
     ('universite.gouvernance.factcheck.preuve_photo', 'ff', 'Ndaar seedee (foto)'),
     ('universite.gouvernance.factcheck.publier', 'ff', 'Bayyin factcheck'),
-    ('universite.gouvernance.factcheck.realite', 'ff', 'Goonga')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.factcheck.realite', 'ff', 'Goonga'),
     ('universite.gouvernance.factcheck.sans_preuve', 'ff', 'Alaa seedee'),
     ('universite.gouvernance.factcheck.sources', 'ff', 'Iwdi'),
     ('universite.gouvernance.factcheck.sous_titre', 'ff', 'Tabbintinde miijooji ɓennuɗi e dow Afirik'),
@@ -41685,7 +41751,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'ff', 'Binndi les danndaaɗi')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : ha (6900) ────────────────────────────────────────────────
+-- ── Traductions : ha (6911) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'ha', 'Ƙungiyarku tana goyon bayan Afirka da ''yan Afirka mazauna waje? Ku gabatar da haɗin gwiwa: tawagar za ta ba ku amsa.'),
     ('accueil.a_propos.titre', 'ha', 'Game da AfricanS'),
@@ -47145,6 +47211,17 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('profil.partager.succes', 'ha', 'Wannan bayanan martaba yanzu yana bayyana a shafin Wallafe-wallafe.'),
     ('profil.partager.texte', 'ha', 'Kuna raba bayanan martaba na {nom} a bangon al''umma.'),
     ('profil.partager.titre', 'ha', 'Raba wannan bayanan martaba'),
+    ('profil.recadrer.aide', 'ha', 'Ja hoton don ka sanya shi, ka girmama shi da maɓalli.'),
+    ('profil.recadrer.ajouter_couverture', 'ha', 'Ƙara bango'),
+    ('profil.recadrer.annuler', 'ha', 'Soke'),
+    ('profil.recadrer.changer_couverture', 'ha', 'Canza bango'),
+    ('profil.recadrer.changer_photo', 'ha', 'Canza hoto'),
+    ('profil.recadrer.erreur', 'ha', 'Ba a iya ajiye hoton ba. Sake gwadawa.'),
+    ('profil.recadrer.titre_couverture', 'ha', 'Bangonka'),
+    ('profil.recadrer.titre_photo', 'ha', 'Hotonka'),
+    ('profil.recadrer.valider', 'ha', 'Ajiye'),
+    ('profil.recadrer.zone', 'ha', 'Hoton da za a yanke: ja shi, ko motsa shi da kibiyoyin madannai'),
+    ('profil.recadrer.zoom', 'ha', 'Girmama'),
     ('profil.signaler.motifs.arnaque', 'ha', 'Zamba / damfara'),
     ('profil.signaler.motifs.autre', 'ha', 'Wani dabam'),
     ('profil.signaler.motifs.contenu_abusif', 'ha', 'Abun ciki mara kyau ko bai dace ba'),
@@ -47205,7 +47282,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.gouvernance.categories_proposition.union_africains', 'ha', 'Haɗin kan ''yan Afirka'),
     ('projets.gouvernance.categories_proposition.union_diaspora', 'ha', 'Haɗin kan ''yan ƙasashen waje'),
     ('projets.gouvernance.categories_proposition.urbanisation_durable', 'ha', 'Raya birane mai ɗorewa'),
-    ('projets.hero.badge', 'ha', 'Ku zuba jari a makomar Afirka'),
+    ('projets.hero.badge', 'ha', 'Ku zuba jari a makomar Afirka')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.hero.sous_titre', 'ha', 'Ku gano ayyuka na zamani, ku kuma ba da gudummawa ga ci gaba mai ɗorewa na nahiyar Afirka'),
     ('projets.hero.titre', 'ha', 'Ayyukan Ci gaba'),
     ('projets.pagination.precedente', 'ha', 'Shafin baya'),
@@ -47216,10 +47296,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.partenaire.form.adresse', 'ha', 'Cikakken adireshi'),
     ('projets.partenaire.form.adresse_placeholder', 'ha', 'Misali: Plateau, Rue du Commerce, Gidan Alpha, bene na 3'),
     ('projets.partenaire.form.champs_obligatoires', 'ha', 'Filayen da ke da {etoile} tilas ne.'),
-    ('projets.partenaire.form.choisir_type', 'ha', 'Zaɓi nau''i')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('projets.partenaire.form.choisir_type', 'ha', 'Zaɓi nau''i'),
     ('projets.partenaire.form.description_organisation_placeholder', 'ha', 'Ku gabatar da ƙungiyarku a taƙaice, ayyukanta da nasarorinta...'),
     ('projets.partenaire.form.document_legal', 'ha', 'Takardar shari''a: PDF (mafi yawa 10 MB)'),
     ('projets.partenaire.form.documents', 'ha', 'Takardu'),
@@ -47708,7 +47785,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.rendez_vous', 'ha', 'Ganawa'),
     ('social.messagerie.replier', 'ha', 'Naɗe'),
     ('social.messagerie.replier_messagerie', 'ha', 'Naɗe saƙonni'),
-    ('social.messagerie.reponse_statut', 'ha', 'Amsa ga Africanité ɗinka'),
+    ('social.messagerie.reponse_statut', 'ha', 'Amsa ga Africanité ɗinka')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.reponse_statut_defi', 'ha', 'Amsa ga ƙalubalenka «{defi}»'),
     ('social.messagerie.revenir_liste', 'ha', 'Koma ga jeri'),
     ('social.messagerie.supprimer_message', 'ha', 'Share saƙon'),
@@ -47719,10 +47799,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.notifications.africonnect.coordonnees_partagees', 'ha', 'An raba muku bayanan tuntuɓa.'),
     ('social.notifications.africonnect.correspondance_archivee', 'ha', 'An adana wani daidaito.'),
     ('social.notifications.africonnect.defaut', 'ha', 'Sabon aiki a kan sanarwar neman ku.'),
-    ('social.notifications.africonnect.demande_retrait', 'ha', 'Wata buƙatar cirewa ta shafi ɗaya daga cikin sanarwar neman ku.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('social.notifications.africonnect.demande_retrait', 'ha', 'Wata buƙatar cirewa ta shafi ɗaya daga cikin sanarwar neman ku.'),
     ('social.notifications.africonnect.nouvelle_correspondance', 'ha', 'An sami daidaito ga ɗaya daga cikin sanarwar neman ku.'),
     ('social.notifications.africonnect.reponse_publique', 'ha', 'Wani ya amsa sanarwar neman ku.'),
     ('social.notifications.aucune', 'ha', 'Babu sanarwa'),
@@ -48211,7 +48288,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.decouverte.ideaforces.outils.structurees', 'ha', 'Shawarwari masu tsari'),
     ('universite.gouvernance.decouverte.ideaforces.sous_titre', 'ha', 'Ɗakin gwaji na hikimar jama''a don Afirka'),
     ('universite.gouvernance.erreurs.chargement', 'ha', 'Kuskure yayin lodawa'),
-    ('universite.gouvernance.erreurs.inconnue', 'ha', 'Kuskuren da ba a sani ba'),
+    ('universite.gouvernance.erreurs.inconnue', 'ha', 'Kuskuren da ba a sani ba')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.erreurs.partage', 'ha', 'Kuskure yayin rabawa.'),
     ('universite.gouvernance.erreurs.reaction', 'ha', 'Kuskure yayin mayar da martani'),
     ('universite.gouvernance.erreurs.signalement', 'ha', 'Kuskure yayin bayar da rahoto'),
@@ -48222,10 +48302,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.factcheck.preuve_pdf', 'ha', 'Shaida (PDF)'),
     ('universite.gouvernance.factcheck.preuve_photo', 'ha', 'Duba shaida (hoto)'),
     ('universite.gouvernance.factcheck.publier', 'ha', 'Wallafa factcheck'),
-    ('universite.gouvernance.factcheck.realite', 'ha', 'Gaskiya')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.factcheck.realite', 'ha', 'Gaskiya'),
     ('universite.gouvernance.factcheck.sans_preuve', 'ha', 'Babu shaida'),
     ('universite.gouvernance.factcheck.sources', 'ha', 'Tushe'),
     ('universite.gouvernance.factcheck.sous_titre', 'ha', 'Tantance ra''ayoyi marasa tushe game da Afirka'),
@@ -48628,7 +48705,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'ha', 'Rubutun fassara da aka ajiye')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : ig (6900) ────────────────────────────────────────────────
+-- ── Traductions : ig (6911) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'ig', 'Nzukọ gị ọ na-akwado Afrịka na ụmụ ya bi ná mba ọzọ? Tụọ aro mmekọ: ndị otu anyị ga-aza gị.'),
     ('accueil.a_propos.titre', 'ig', 'Maka AfricanS'),
@@ -54088,6 +54165,17 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('profil.partager.succes', 'ig', 'Profaịlụ a na-apụta ugbu a na peeji Mbipụta.'),
     ('profil.partager.texte', 'ig', 'Ị na-ekesa profaịlụ {nom} na mgbidi obodo.'),
     ('profil.partager.titre', 'ig', 'Kesaa profaịlụ a'),
+    ('profil.recadrer.aide', 'ig', 'Dọkpụ foto ahụ ka ịtọọ ya, mee ya ka ọ buo ibu site na slider.'),
+    ('profil.recadrer.ajouter_couverture', 'ig', 'Tinye mkpuchi'),
+    ('profil.recadrer.annuler', 'ig', 'Kagbuo'),
+    ('profil.recadrer.changer_couverture', 'ig', 'Gbanwee mkpuchi'),
+    ('profil.recadrer.changer_photo', 'ig', 'Gbanwee foto'),
+    ('profil.recadrer.erreur', 'ig', 'Enweghị ike ichekwa foto ahụ. Nwaa ọzọ.'),
+    ('profil.recadrer.titre_couverture', 'ig', 'Mkpuchi gị'),
+    ('profil.recadrer.titre_photo', 'ig', 'Foto gị'),
+    ('profil.recadrer.valider', 'ig', 'Chekwaa'),
+    ('profil.recadrer.zone', 'ig', 'Foto a ga-egbutu: dọkpụ ya, ma ọ bụ jiri akụ keyboard bugharịa ya'),
+    ('profil.recadrer.zoom', 'ig', 'Mee ka ọ buo ibu'),
     ('profil.signaler.motifs.arnaque', 'ig', 'Aghụghọ / wayo'),
     ('profil.signaler.motifs.autre', 'ig', 'Ihe ọzọ'),
     ('profil.signaler.motifs.contenu_abusif', 'ig', 'Ọdịnaya na-adịghị mma'),
@@ -54148,7 +54236,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.gouvernance.categories_proposition.union_africains', 'ig', 'Ịdị n''otu ndị Afrịka'),
     ('projets.gouvernance.categories_proposition.union_diaspora', 'ig', 'Ịdị n''otu ndị nọ na mba ọzọ'),
     ('projets.gouvernance.categories_proposition.urbanisation_durable', 'ig', 'Mmepe obodo na-adigide'),
-    ('projets.hero.badge', 'ig', 'Tinye ego n''ọdịnihu Afrịka'),
+    ('projets.hero.badge', 'ig', 'Tinye ego n''ọdịnihu Afrịka')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.hero.sous_titre', 'ig', 'Chọpụta ọrụ ngo ọhụrụ ma nye aka na mmepe na-adigide nke kọntinent Afrịka'),
     ('projets.hero.titre', 'ig', 'Ọrụ ngo mmepe'),
     ('projets.pagination.precedente', 'ig', 'Peeji gara aga'),
@@ -54159,10 +54250,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.partenaire.form.adresse', 'ig', 'Adreesị zuru ezu'),
     ('projets.partenaire.form.adresse_placeholder', 'ig', 'Ọmụmaatụ: Plateau, Rue du Commerce, Immeuble Alpha, ala nke 3'),
     ('projets.partenaire.form.champs_obligatoires', 'ig', 'Ubi nwere {etoile} dị mkpa.'),
-    ('projets.partenaire.form.choisir_type', 'ig', 'Họrọ ụdị')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('projets.partenaire.form.choisir_type', 'ig', 'Họrọ ụdị'),
     ('projets.partenaire.form.description_organisation_placeholder', 'ig', 'Kọwaa nzukọ gị nkenke, ọrụ ya na ihe ọ rụpụtara…'),
     ('projets.partenaire.form.document_legal', 'ig', 'Akwụkwọ iwu: PDF (10 MB kachasị)'),
     ('projets.partenaire.form.documents', 'ig', 'Akwụkwọ'),
@@ -54651,7 +54739,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.rendez_vous', 'ig', 'Nzukọ'),
     ('social.messagerie.replier', 'ig', 'Mechie'),
     ('social.messagerie.replier_messagerie', 'ig', 'Mechie ozi'),
-    ('social.messagerie.reponse_statut', 'ig', 'Azịza na Africanité gị'),
+    ('social.messagerie.reponse_statut', 'ig', 'Azịza na Africanité gị')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.reponse_statut_defi', 'ig', 'Azịza na ịma aka gị «{defi}»'),
     ('social.messagerie.revenir_liste', 'ig', 'Laghachi na ndepụta'),
     ('social.messagerie.supprimer_message', 'ig', 'Hichapụ ozi'),
@@ -54662,10 +54753,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.notifications.africonnect.coordonnees_partagees', 'ig', 'E kesala gị kọntaktị ugbu a.'),
     ('social.notifications.africonnect.correspondance_archivee', 'ig', 'E debela otu ndakọrịta.'),
     ('social.notifications.africonnect.defaut', 'ig', 'Ihe ọhụrụ mere na mkpọsa nchọ gị.'),
-    ('social.notifications.africonnect.demande_retrait', 'ig', 'Arịrịọ mwepụ metụtara otu n''ime mkpọsa nchọ gị.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('social.notifications.africonnect.demande_retrait', 'ig', 'Arịrịọ mwepụ metụtara otu n''ime mkpọsa nchọ gị.'),
     ('social.notifications.africonnect.nouvelle_correspondance', 'ig', 'A hụla ndakọrịta maka otu n''ime mkpọsa nchọ gị.'),
     ('social.notifications.africonnect.reponse_publique', 'ig', 'Mmadụ azaala mkpọsa nchọ gị.'),
     ('social.notifications.aucune', 'ig', 'Enweghị ọkwa'),
@@ -55154,7 +55242,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.decouverte.ideaforces.outils.structurees', 'ig', 'Aro a haziri nke ọma'),
     ('universite.gouvernance.decouverte.ideaforces.sous_titre', 'ig', 'Ụlọ nyocha nke amamihe ọnụ maka Afrịka'),
     ('universite.gouvernance.erreurs.chargement', 'ig', 'Njehie mgbe a na-ebu'),
-    ('universite.gouvernance.erreurs.inconnue', 'ig', 'Njehie amaghị'),
+    ('universite.gouvernance.erreurs.inconnue', 'ig', 'Njehie amaghị')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.erreurs.partage', 'ig', 'Njehie mgbe a na-ekesa.'),
     ('universite.gouvernance.erreurs.reaction', 'ig', 'Njehie mgbe a na-emeghachi'),
     ('universite.gouvernance.erreurs.signalement', 'ig', 'Njehie mgbe a na-akọ'),
@@ -55165,10 +55256,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.factcheck.preuve_pdf', 'ig', 'Ihe akaebe (PDF)'),
     ('universite.gouvernance.factcheck.preuve_photo', 'ig', 'Hụ ihe akaebe (foto)'),
     ('universite.gouvernance.factcheck.publier', 'ig', 'Bipụta factcheck'),
-    ('universite.gouvernance.factcheck.realite', 'ig', 'Eziokwu')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.factcheck.realite', 'ig', 'Eziokwu'),
     ('universite.gouvernance.factcheck.sans_preuve', 'ig', 'Enweghị ihe akaebe'),
     ('universite.gouvernance.factcheck.sources', 'ig', 'Isi iyi'),
     ('universite.gouvernance.factcheck.sous_titre', 'ig', 'Nyochaa echiche ajọ banyere Afrịka'),
@@ -55571,7 +55659,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'ig', 'Ndepụta okwu echekwara')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : ln (6900) ────────────────────────────────────────────────
+-- ── Traductions : ln (6911) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'ln', 'Lisanga na bino ezali kosunga Afrika mpe bana na yango na mikili mosusu? Bósɛnga kosala elongo: ekipi ekoyanola bino.'),
     ('accueil.a_propos.titre', 'ln', 'Mpo na AfricanS'),
@@ -61031,6 +61119,17 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('profil.partager.succes', 'ln', 'Profil oyo emonanaka sikoyo na lokasa ya Bopanzi.'),
     ('profil.partager.texte', 'ln', 'Bozali kokabola profil ya {nom} na efelo ya lisanga.'),
     ('profil.partager.titre', 'ln', 'Kokabola profil oyo'),
+    ('profil.recadrer.aide', 'ln', 'Benda elilingi mpo na kotia yango, komisa yango monene na curseur.'),
+    ('profil.recadrer.ajouter_couverture', 'ln', 'Kobakisa couverture'),
+    ('profil.recadrer.annuler', 'ln', 'Kotika'),
+    ('profil.recadrer.changer_couverture', 'ln', 'Kobongola couverture'),
+    ('profil.recadrer.changer_photo', 'ln', 'Kobongola foto'),
+    ('profil.recadrer.erreur', 'ln', 'Elilingi ekoki kobombama te. Meka lisusu.'),
+    ('profil.recadrer.titre_couverture', 'ln', 'Couverture na yo'),
+    ('profil.recadrer.titre_photo', 'ln', 'Foto na yo'),
+    ('profil.recadrer.valider', 'ln', 'Kobomba'),
+    ('profil.recadrer.zone', 'ln', 'Elilingi ya kokata: benda yango, to tambwisa yango na ba flèche ya clavier'),
+    ('profil.recadrer.zoom', 'ln', 'Komisa monene'),
     ('profil.signaler.motifs.arnaque', 'ln', 'Bokosi / moyibi'),
     ('profil.signaler.motifs.autre', 'ln', 'Mosusu'),
     ('profil.signaler.motifs.contenu_abusif', 'ln', 'Makambo ya mabe to oyo ebongi te'),
@@ -61091,7 +61190,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.gouvernance.categories_proposition.union_africains', 'ln', 'Bomoko ya Baafrika'),
     ('projets.gouvernance.categories_proposition.union_diaspora', 'ln', 'Bomoko ya diaspora'),
     ('projets.gouvernance.categories_proposition.urbanisation_durable', 'ln', 'Botongi bingumba ya seko'),
-    ('projets.hero.badge', 'ln', 'Bobakisa mbongo na mikolo ekoya ya Afrika'),
+    ('projets.hero.badge', 'ln', 'Bobakisa mbongo na mikolo ekoya ya Afrika')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.hero.sous_titre', 'ln', 'Boyeba misala ya sika mpe bosalisa na bokoli ya seko ya kontina ya Afrika'),
     ('projets.hero.titre', 'ln', 'Misala ya bokoli'),
     ('projets.pagination.precedente', 'ln', 'Lokasa oyo eleki'),
@@ -61102,10 +61204,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.partenaire.form.adresse', 'ln', 'Adrɛsi mobimba'),
     ('projets.partenaire.form.adresse_placeholder', 'ln', 'Ndakisa: Plateau, Rue du Commerce, Immeuble Alpha, etazi ya 3'),
     ('projets.partenaire.form.champs_obligatoires', 'ln', 'Bisika oyo ezali na {etoile} esengeli.'),
-    ('projets.partenaire.form.choisir_type', 'ln', 'Kopona lolenge')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('projets.partenaire.form.choisir_type', 'ln', 'Kopona lolenge'),
     ('projets.partenaire.form.description_organisation_placeholder', 'ln', 'Bolakisa na mokuse ebongiseli na bino, misala na yango mpe oyo esili kosala...'),
     ('projets.partenaire.form.document_legal', 'ln', 'Mokanda ya mibeko : PDF (10 Mo kaka)'),
     ('projets.partenaire.form.documents', 'ln', 'Mikanda'),
@@ -61594,7 +61693,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.rendez_vous', 'ln', 'Bokutani'),
     ('social.messagerie.replier', 'ln', 'Kokanga'),
     ('social.messagerie.replier_messagerie', 'ln', 'Kokanga esika ya nsango'),
-    ('social.messagerie.reponse_statut', 'ln', 'Eyano na Africanité na yo'),
+    ('social.messagerie.reponse_statut', 'ln', 'Eyano na Africanité na yo')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.reponse_statut_defi', 'ln', 'Eyano na mokakatano na yo «{defi}»'),
     ('social.messagerie.revenir_liste', 'ln', 'Kozonga na molongo'),
     ('social.messagerie.supprimer_message', 'ln', 'Kolongola nsango'),
@@ -61605,10 +61707,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.notifications.africonnect.coordonnees_partagees', 'ln', 'Bakaboleli bino sikoyo ndenge ya kozwa moto.'),
     ('social.notifications.africonnect.correspondance_archivee', 'ln', 'Bokokani moko ebombami.'),
     ('social.notifications.africonnect.defaut', 'ln', 'Likambo ya sika na mayebisi na bino ya boluki.'),
-    ('social.notifications.africonnect.demande_retrait', 'ln', 'Bosenga moko ya kolongola etali moko ya mayebisi na bino ya boluki.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('social.notifications.africonnect.demande_retrait', 'ln', 'Bosenga moko ya kolongola etali moko ya mayebisi na bino ya boluki.'),
     ('social.notifications.africonnect.nouvelle_correspondance', 'ln', 'Bokokani moko emonani mpo na moko ya mayebisi na bino ya boluki.'),
     ('social.notifications.africonnect.reponse_publique', 'ln', 'Moto moko ayanoli na liyebisi na bino ya boluki.'),
     ('social.notifications.aucune', 'ln', 'Liyebisi moko te'),
@@ -62097,7 +62196,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.decouverte.ideaforces.outils.structurees', 'ln', 'Makanisi ebongisami'),
     ('universite.gouvernance.decouverte.ideaforces.sous_titre', 'ln', 'Esika ya mayele ya bato ebele mpo na Afrika'),
     ('universite.gouvernance.erreurs.chargement', 'ln', 'Libunga na ntango ya kozwa'),
-    ('universite.gouvernance.erreurs.inconnue', 'ln', 'Libunga eyebani te'),
+    ('universite.gouvernance.erreurs.inconnue', 'ln', 'Libunga eyebani te')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.erreurs.partage', 'ln', 'Libunga na ntango ya kokabola.'),
     ('universite.gouvernance.erreurs.reaction', 'ln', 'Libunga na ntango ya koyanola'),
     ('universite.gouvernance.erreurs.signalement', 'ln', 'Libunga na ntango ya kofunda'),
@@ -62108,10 +62210,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.factcheck.preuve_pdf', 'ln', 'Elembeteli (PDF)'),
     ('universite.gouvernance.factcheck.preuve_photo', 'ln', 'Komona elembeteli (foto)'),
     ('universite.gouvernance.factcheck.publier', 'ln', 'Kopanza factcheck'),
-    ('universite.gouvernance.factcheck.realite', 'ln', 'Solo')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.factcheck.realite', 'ln', 'Solo'),
     ('universite.gouvernance.factcheck.sans_preuve', 'ln', 'Elembeteli ezali te'),
     ('universite.gouvernance.factcheck.sources', 'ln', 'Bisika euti'),
     ('universite.gouvernance.factcheck.sous_titre', 'ln', 'Kotalela makanisi ya kala na ntina ya Afrika'),
@@ -62514,7 +62613,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'ln', 'Makomi na nse ebombami')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : mg (6900) ────────────────────────────────────────────────
+-- ── Traductions : mg (6911) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'mg', 'Manohana an''i Afrika sy ny diasporany ve ny fikambananareo? Manolora fiaraha-miombon''antoka: hamaly anareo ny ekipa.'),
     ('accueil.a_propos.titre', 'mg', 'Mombamomba ny AfricanS'),
@@ -67974,6 +68073,17 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('profil.partager.succes', 'mg', 'Hiseho eo amin''ny pejy Famoahana ity mombamomba ity manomboka izao.'),
     ('profil.partager.texte', 'mg', 'Mizara ny mombamomban''i {nom} eo amin''ny rindrin''ny vondrom-piarahamonina ianao.'),
     ('profil.partager.titre', 'mg', 'Hizara ity mombamomba ity'),
+    ('profil.recadrer.aide', 'mg', 'Sintony ny sary hametrahana azy, ataovy lehibe amin’ny fanodinana.'),
+    ('profil.recadrer.ajouter_couverture', 'mg', 'Ampio fonony'),
+    ('profil.recadrer.annuler', 'mg', 'Foano'),
+    ('profil.recadrer.changer_couverture', 'mg', 'Ovay ny fonony'),
+    ('profil.recadrer.changer_photo', 'mg', 'Ovay ny sary'),
+    ('profil.recadrer.erreur', 'mg', 'Tsy voatahiry ny sary. Andramo indray.'),
+    ('profil.recadrer.titre_couverture', 'mg', 'Ny fononao'),
+    ('profil.recadrer.titre_photo', 'mg', 'Ny sarinao'),
+    ('profil.recadrer.valider', 'mg', 'Tehirizo'),
+    ('profil.recadrer.zone', 'mg', 'Sary hotapahina: sintony, na afindrao amin’ny zana-tsipìkan’ny fitendry'),
+    ('profil.recadrer.zoom', 'mg', 'Ataovy lehibe'),
     ('profil.signaler.motifs.arnaque', 'mg', 'Fisolokiana / hosoka'),
     ('profil.signaler.motifs.autre', 'mg', 'Hafa'),
     ('profil.signaler.motifs.contenu_abusif', 'mg', 'Votoaty manitsakitsaka na tsy mety'),
@@ -68034,7 +68144,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.gouvernance.categories_proposition.union_africains', 'mg', 'Firaisan''ny Afrikanina'),
     ('projets.gouvernance.categories_proposition.union_diaspora', 'mg', 'Firaisan''ny diaspora'),
     ('projets.gouvernance.categories_proposition.urbanisation_durable', 'mg', 'Fanatanànana maharitra'),
-    ('projets.hero.badge', 'mg', 'Mampiasà vola amin''ny hoavin''i Afrika'),
+    ('projets.hero.badge', 'mg', 'Mampiasà vola amin''ny hoavin''i Afrika')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.hero.sous_titre', 'mg', 'Fantaro ireo tetikasa manavao ary andraiso anjara amin''ny fampandrosoana maharitra ny kaontinanta afrikanina'),
     ('projets.hero.titre', 'mg', 'Tetikasa fampandrosoana'),
     ('projets.pagination.precedente', 'mg', 'Pejy teo aloha'),
@@ -68045,10 +68158,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.partenaire.form.adresse', 'mg', 'Adiresy feno'),
     ('projets.partenaire.form.adresse_placeholder', 'mg', 'Ohatra: Plateau, Rue du Commerce, Trano Alpha, rihana faha-3'),
     ('projets.partenaire.form.champs_obligatoires', 'mg', 'Tsy maintsy fenoina ireo saha misy {etoile}.'),
-    ('projets.partenaire.form.choisir_type', 'mg', 'Misafidiana karazana')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('projets.partenaire.form.choisir_type', 'mg', 'Misafidiana karazana'),
     ('projets.partenaire.form.description_organisation_placeholder', 'mg', 'Aseho fohifohy ny fikambananao, ny asany ary ny zava-bitany…'),
     ('projets.partenaire.form.document_legal', 'mg', 'Antontan-taratasy ara-dalàna: PDF (10 Mo farafahabetsany)'),
     ('projets.partenaire.form.documents', 'mg', 'Antontan-taratasy'),
@@ -68537,7 +68647,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.rendez_vous', 'mg', 'Fotoana fihaonana'),
     ('social.messagerie.replier', 'mg', 'Hanakelika'),
     ('social.messagerie.replier_messagerie', 'mg', 'Hanakelika ny hafatra'),
-    ('social.messagerie.reponse_statut', 'mg', 'Valiny amin’ny Africanité-nao'),
+    ('social.messagerie.reponse_statut', 'mg', 'Valiny amin’ny Africanité-nao')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.reponse_statut_defi', 'mg', 'Valiny amin’ny fanambanao «{defi}»'),
     ('social.messagerie.revenir_liste', 'mg', 'Hiverina amin''ny lisitra'),
     ('social.messagerie.supprimer_message', 'mg', 'Hamafa ny hafatra'),
@@ -68548,10 +68661,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.notifications.africonnect.coordonnees_partagees', 'mg', 'Vao nozaraina taminao ny fifandraisana.'),
     ('social.notifications.africonnect.correspondance_archivee', 'mg', 'Nisy fifanarahana voatahiry an-tranom-boky.'),
     ('social.notifications.africonnect.defaut', 'mg', 'Hetsika vaovao momba ny filazana fikarohanao.'),
-    ('social.notifications.africonnect.demande_retrait', 'mg', 'Misy fangatahana fanesorana mikendry ny iray amin''ireo filazana fikarohanao.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('social.notifications.africonnect.demande_retrait', 'mg', 'Misy fangatahana fanesorana mikendry ny iray amin''ireo filazana fikarohanao.'),
     ('social.notifications.africonnect.nouvelle_correspondance', 'mg', 'Nisy fifanarahana hita ho an''ny iray amin''ireo filazana fikarohanao.'),
     ('social.notifications.africonnect.reponse_publique', 'mg', 'Nisy namaly ny filazana fikarohanao.'),
     ('social.notifications.aucune', 'mg', 'Tsy misy fampandrenesana'),
@@ -69040,7 +69150,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.decouverte.ideaforces.outils.structurees', 'mg', 'Tolo-kevitra voalamina'),
     ('universite.gouvernance.decouverte.ideaforces.sous_titre', 'mg', 'Laboratoara faharanitan-tsaina iombonana ho an''i Afrika'),
     ('universite.gouvernance.erreurs.chargement', 'mg', 'Nisy hadisoana tamin''ny fakana'),
-    ('universite.gouvernance.erreurs.inconnue', 'mg', 'Hadisoana tsy fantatra'),
+    ('universite.gouvernance.erreurs.inconnue', 'mg', 'Hadisoana tsy fantatra')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.erreurs.partage', 'mg', 'Nisy hadisoana tamin''ny fizarana.'),
     ('universite.gouvernance.erreurs.reaction', 'mg', 'Nisy hadisoana tamin''ny famaliana'),
     ('universite.gouvernance.erreurs.signalement', 'mg', 'Nisy hadisoana tamin''ny fitatitrana'),
@@ -69051,10 +69164,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.factcheck.preuve_pdf', 'mg', 'Porofo (PDF)'),
     ('universite.gouvernance.factcheck.preuve_photo', 'mg', 'Hijery ny porofo (sary)'),
     ('universite.gouvernance.factcheck.publier', 'mg', 'Hamoaka factcheck'),
-    ('universite.gouvernance.factcheck.realite', 'mg', 'Zava-misy')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.factcheck.realite', 'mg', 'Zava-misy'),
     ('universite.gouvernance.factcheck.sans_preuve', 'mg', 'Tsy misy porofo'),
     ('universite.gouvernance.factcheck.sources', 'mg', 'Loharano'),
     ('universite.gouvernance.factcheck.sous_titre', 'mg', 'Hanamarina ireo hevitra diso momba an''i Afrika'),
@@ -69457,7 +69567,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'mg', 'Dika an-tsoratra voatahiry')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : pt (6900) ────────────────────────────────────────────────
+-- ── Traductions : pt (6911) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'pt', 'A sua organização apoia África e a sua diáspora? Proponha uma parceria: a equipa responde-lhe.'),
     ('accueil.a_propos.titre', 'pt', 'Sobre a AfricanS'),
@@ -74917,6 +75027,17 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('profil.partager.succes', 'pt', 'Este perfil aparece agora na página Publicações.'),
     ('profil.partager.texte', 'pt', 'Está a partilhar o perfil de {nom} no mural comunitário.'),
     ('profil.partager.titre', 'pt', 'Partilhar este perfil'),
+    ('profil.recadrer.aide', 'pt', 'Arraste a imagem para a posicionar e amplie-a com o cursor.'),
+    ('profil.recadrer.ajouter_couverture', 'pt', 'Adicionar uma capa'),
+    ('profil.recadrer.annuler', 'pt', 'Cancelar'),
+    ('profil.recadrer.changer_couverture', 'pt', 'Mudar a capa'),
+    ('profil.recadrer.changer_photo', 'pt', 'Mudar a foto'),
+    ('profil.recadrer.erreur', 'pt', 'Não foi possível guardar a imagem. Tente de novo.'),
+    ('profil.recadrer.titre_couverture', 'pt', 'A sua capa'),
+    ('profil.recadrer.titre_photo', 'pt', 'A sua foto'),
+    ('profil.recadrer.valider', 'pt', 'Guardar'),
+    ('profil.recadrer.zone', 'pt', 'Imagem a recortar: arraste-a ou mova-a com as setas do teclado'),
+    ('profil.recadrer.zoom', 'pt', 'Ampliar'),
     ('profil.signaler.motifs.arnaque', 'pt', 'Burla / fraude'),
     ('profil.signaler.motifs.autre', 'pt', 'Outro'),
     ('profil.signaler.motifs.contenu_abusif', 'pt', 'Conteúdo abusivo ou impróprio'),
@@ -74977,7 +75098,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.gouvernance.categories_proposition.union_africains', 'pt', 'União dos africanos'),
     ('projets.gouvernance.categories_proposition.union_diaspora', 'pt', 'União da diáspora'),
     ('projets.gouvernance.categories_proposition.urbanisation_durable', 'pt', 'Urbanização sustentável'),
-    ('projets.hero.badge', 'pt', 'Invista no futuro de África'),
+    ('projets.hero.badge', 'pt', 'Invista no futuro de África')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.hero.sous_titre', 'pt', 'Descubra projetos inovadores e contribua para o desenvolvimento sustentável do continente africano'),
     ('projets.hero.titre', 'pt', 'Projetos de Desenvolvimento'),
     ('projets.pagination.precedente', 'pt', 'Página anterior'),
@@ -74988,10 +75112,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.partenaire.form.adresse', 'pt', 'Endereço completo'),
     ('projets.partenaire.form.adresse_placeholder', 'pt', 'Ex.: Plateau, Rue du Commerce, Edifício Alpha, 3.º andar'),
     ('projets.partenaire.form.champs_obligatoires', 'pt', 'Os campos marcados com {etoile} são obrigatórios.'),
-    ('projets.partenaire.form.choisir_type', 'pt', 'Escolher um tipo')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('projets.partenaire.form.choisir_type', 'pt', 'Escolher um tipo'),
     ('projets.partenaire.form.description_organisation_placeholder', 'pt', 'Apresente brevemente a sua organização, as suas missões e realizações...'),
     ('projets.partenaire.form.document_legal', 'pt', 'Documento legal: PDF (máx. 10 MB)'),
     ('projets.partenaire.form.documents', 'pt', 'Documentos'),
@@ -75480,7 +75601,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.rendez_vous', 'pt', 'Reunião'),
     ('social.messagerie.replier', 'pt', 'Recolher'),
     ('social.messagerie.replier_messagerie', 'pt', 'Recolher as mensagens'),
-    ('social.messagerie.reponse_statut', 'pt', 'Resposta à tua Africanité'),
+    ('social.messagerie.reponse_statut', 'pt', 'Resposta à tua Africanité')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.reponse_statut_defi', 'pt', 'Resposta ao teu desafio «{defi}»'),
     ('social.messagerie.revenir_liste', 'pt', 'Voltar à lista'),
     ('social.messagerie.supprimer_message', 'pt', 'Eliminar a mensagem'),
@@ -75491,10 +75615,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.notifications.africonnect.coordonnees_partagees', 'pt', 'Acabam de partilhar consigo dados de contacto.'),
     ('social.notifications.africonnect.correspondance_archivee', 'pt', 'Uma correspondência foi arquivada.'),
     ('social.notifications.africonnect.defaut', 'pt', 'Nova atividade nos seus avisos de procura.'),
-    ('social.notifications.africonnect.demande_retrait', 'pt', 'Um pedido de remoção visa um dos seus avisos de procura.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('social.notifications.africonnect.demande_retrait', 'pt', 'Um pedido de remoção visa um dos seus avisos de procura.'),
     ('social.notifications.africonnect.nouvelle_correspondance', 'pt', 'Foi encontrada uma correspondência para um dos seus avisos de procura.'),
     ('social.notifications.africonnect.reponse_publique', 'pt', 'Alguém respondeu ao seu aviso de procura.'),
     ('social.notifications.aucune', 'pt', 'Nenhuma notificação'),
@@ -75983,7 +76104,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.decouverte.ideaforces.outils.structurees', 'pt', 'Propostas estruturadas'),
     ('universite.gouvernance.decouverte.ideaforces.sous_titre', 'pt', 'Um laboratório de inteligência coletiva para África'),
     ('universite.gouvernance.erreurs.chargement', 'pt', 'Erro ao carregar'),
-    ('universite.gouvernance.erreurs.inconnue', 'pt', 'Erro desconhecido'),
+    ('universite.gouvernance.erreurs.inconnue', 'pt', 'Erro desconhecido')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.erreurs.partage', 'pt', 'Erro ao partilhar.'),
     ('universite.gouvernance.erreurs.reaction', 'pt', 'Erro na reação'),
     ('universite.gouvernance.erreurs.signalement', 'pt', 'Erro ao denunciar'),
@@ -75994,10 +76118,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.factcheck.preuve_pdf', 'pt', 'Prova (PDF)'),
     ('universite.gouvernance.factcheck.preuve_photo', 'pt', 'Ver a prova (fotografia)'),
     ('universite.gouvernance.factcheck.publier', 'pt', 'Publicar um factcheck'),
-    ('universite.gouvernance.factcheck.realite', 'pt', 'Realidade')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.factcheck.realite', 'pt', 'Realidade'),
     ('universite.gouvernance.factcheck.sans_preuve', 'pt', 'Sem prova'),
     ('universite.gouvernance.factcheck.sources', 'pt', 'Fontes'),
     ('universite.gouvernance.factcheck.sous_titre', 'pt', 'Verificar ideias feitas sobre África'),
@@ -76400,7 +76521,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'pt', 'Legendas guardadas')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : wo (6900) ────────────────────────────────────────────────
+-- ── Traductions : wo (6911) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'wo', 'Seen mbootaay dafa jàppale Afrig ak doomam yi nekk bitim réew? Digleleen ànd ci liggéey: kuréel gi dina leen tontu.'),
     ('accueil.a_propos.titre', 'wo', 'Ci mbirum AfricanS'),
@@ -81860,6 +81981,17 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('profil.partager.succes', 'wo', 'Porofil bii dina feeñ leegi ci xëtu Siiwal yi.'),
     ('profil.partager.texte', 'wo', 'Yaa ngi séddoo porofilu {nom} ci miiru mbooloo mi.'),
     ('profil.partager.titre', 'wo', 'Séddool porofil bii'),
+    ('profil.recadrer.aide', 'wo', 'Xëccal nataal bi ngir teg ko, magalal ko ak kurso bi.'),
+    ('profil.recadrer.ajouter_couverture', 'wo', 'Yokk kuwerteer'),
+    ('profil.recadrer.annuler', 'wo', 'Neenal'),
+    ('profil.recadrer.changer_couverture', 'wo', 'Soppi kuwerteer bi'),
+    ('profil.recadrer.changer_photo', 'wo', 'Soppi nataal bi'),
+    ('profil.recadrer.erreur', 'wo', 'Mënuñu woon a denc nataal bi. Jéemaat.'),
+    ('profil.recadrer.titre_couverture', 'wo', 'Sa kuwerteer'),
+    ('profil.recadrer.titre_photo', 'wo', 'Sa nataal'),
+    ('profil.recadrer.valider', 'wo', 'Denc'),
+    ('profil.recadrer.zone', 'wo', 'Nataal bu ñuy dagg: xëccal ko, walla nga yëngal ko ak fiti klawie bi'),
+    ('profil.recadrer.zoom', 'wo', 'Magal'),
     ('profil.signaler.motifs.arnaque', 'wo', 'Nax / sacc'),
     ('profil.signaler.motifs.autre', 'wo', 'Leneen'),
     ('profil.signaler.motifs.contenu_abusif', 'wo', 'Lu jaaxle walla lu jekkul'),
@@ -81920,7 +82052,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.gouvernance.categories_proposition.union_africains', 'wo', 'Booloo Afrigeen yi'),
     ('projets.gouvernance.categories_proposition.union_diaspora', 'wo', 'Booloo ñi nekk bitim-réew'),
     ('projets.gouvernance.categories_proposition.urbanisation_durable', 'wo', 'Tabaxu dëkk bu yàgg'),
-    ('projets.hero.badge', 'wo', 'Dugal xaalis ci ëllëgu Afrig'),
+    ('projets.hero.badge', 'wo', 'Dugal xaalis ci ëllëgu Afrig')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.hero.sous_titre', 'wo', 'Gisal ay porose yu bees te indil sa wàll ci yokkute bu yàgg bu kontinaa Afrig'),
     ('projets.hero.titre', 'wo', 'Porose yu Yokkute'),
     ('projets.pagination.precedente', 'wo', 'Xët wi jiitu'),
@@ -81931,10 +82066,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.partenaire.form.adresse', 'wo', 'Adrees bu mat'),
     ('projets.partenaire.form.adresse_placeholder', 'wo', 'Misaal: Plateau, Rue du Commerce, Immeuble Alpha, 3e étage'),
     ('projets.partenaire.form.champs_obligatoires', 'wo', 'Tool yi am {etoile} war nañu.'),
-    ('projets.partenaire.form.choisir_type', 'wo', 'Tànnal benn xeet')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('projets.partenaire.form.choisir_type', 'wo', 'Tànnal benn xeet'),
     ('projets.partenaire.form.description_organisation_placeholder', 'wo', 'Wonal sa kurél ci lu gàtt, ay liggéeyam ak li mu def...'),
     ('projets.partenaire.form.document_legal', 'wo', 'Këyitu yoon : PDF (10 Mo lu ëpp)'),
     ('projets.partenaire.form.documents', 'wo', 'Këyit yi'),
@@ -82423,7 +82555,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.rendez_vous', 'wo', 'Ndaje'),
     ('social.messagerie.replier', 'wo', 'Lemmal'),
     ('social.messagerie.replier_messagerie', 'wo', 'Lemmal bataaxal yi'),
-    ('social.messagerie.reponse_statut', 'wo', 'Tontu ci sa Africanité'),
+    ('social.messagerie.reponse_statut', 'wo', 'Tontu ci sa Africanité')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.reponse_statut_defi', 'wo', 'Tontu ci sa defi «{defi}»'),
     ('social.messagerie.revenir_liste', 'wo', 'Dellu ci lim bi'),
     ('social.messagerie.supprimer_message', 'wo', 'Faral bataaxal bi'),
@@ -82434,10 +82569,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.notifications.africonnect.coordonnees_partagees', 'wo', 'Séddoo nañu la ay xibaaru jokkoo.'),
     ('social.notifications.africonnect.correspondance_archivee', 'wo', 'Denc nañu benn dëppoo.'),
     ('social.notifications.africonnect.defaut', 'wo', 'Jëf ju bees ci say yéeneb seet.'),
-    ('social.notifications.africonnect.demande_retrait', 'wo', 'Am na ñaan dindi buy jëm ci benn ci say yéeneb seet.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('social.notifications.africonnect.demande_retrait', 'wo', 'Am na ñaan dindi buy jëm ci benn ci say yéeneb seet.'),
     ('social.notifications.africonnect.nouvelle_correspondance', 'wo', 'Gis nañu dëppoo ci benn ci say yéeneb seet.'),
     ('social.notifications.africonnect.reponse_publique', 'wo', 'Am na ku tontu sa yéeneb seet.'),
     ('social.notifications.aucune', 'wo', 'Amul xibaar'),
@@ -82926,7 +83058,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.decouverte.ideaforces.outils.structurees', 'wo', 'Digal yu xàjjalikoo'),
     ('universite.gouvernance.decouverte.ideaforces.sous_titre', 'wo', 'Ab bërëbu gëstu ci xelu mbooloo ngir Afrig'),
     ('universite.gouvernance.erreurs.chargement', 'wo', 'Njuumte ci yeb gi'),
-    ('universite.gouvernance.erreurs.inconnue', 'wo', 'Njuumte gu ñu xamul'),
+    ('universite.gouvernance.erreurs.inconnue', 'wo', 'Njuumte gu ñu xamul')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.erreurs.partage', 'wo', 'Njuumte ci séddoo gi.'),
     ('universite.gouvernance.erreurs.reaction', 'wo', 'Njuumte ci réaksiyoŋ bi'),
     ('universite.gouvernance.erreurs.signalement', 'wo', 'Njuumte ci yégle gi'),
@@ -82937,10 +83072,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.factcheck.preuve_pdf', 'wo', 'Firnde (PDF)'),
     ('universite.gouvernance.factcheck.preuve_photo', 'wo', 'Gis firnde bi (nataal)'),
     ('universite.gouvernance.factcheck.publier', 'wo', 'Siiwalal ab factcheck'),
-    ('universite.gouvernance.factcheck.realite', 'wo', 'Dëgg')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.factcheck.realite', 'wo', 'Dëgg'),
     ('universite.gouvernance.factcheck.sans_preuve', 'wo', 'Amul firnde'),
     ('universite.gouvernance.factcheck.sources', 'wo', 'Cosaan yi'),
     ('universite.gouvernance.factcheck.sous_titre', 'wo', 'Seetlu xalaat yu jiitu ci Afrig'),
@@ -83343,7 +83475,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'wo', 'Mbind ci suuf yi ñu denc')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : yo (6900) ────────────────────────────────────────────────
+-- ── Traductions : yo (6911) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'yo', 'Ṣé àjọ yín ń ṣàtìlẹ́yìn fún Áfíríkà àti àwọn ọmọ rẹ̀ ní òkèèrè? Ẹ dábàá àjọṣepọ̀: ẹgbẹ́ wa yóò dá yín lóhùn.'),
     ('accueil.a_propos.titre', 'yo', 'Nípa AfricanS'),
@@ -88803,6 +88935,17 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('profil.partager.succes', 'yo', 'Pírófáìlì yìí ti hàn báyìí lórí ojú-ìwé Àwọn àtẹ̀jáde.'),
     ('profil.partager.texte', 'yo', 'Ẹ ń pín pírófáìlì {nom} sórí ògiri àwùjọ.'),
     ('profil.partager.titre', 'yo', 'Pín pírófáìlì yìí'),
+    ('profil.recadrer.aide', 'yo', 'Fa àwòrán náà láti gbé e sí ipò, fi atọ́ka sún un tóbi.'),
+    ('profil.recadrer.ajouter_couverture', 'yo', 'Fi ìbòrí kún un'),
+    ('profil.recadrer.annuler', 'yo', 'Fagilé'),
+    ('profil.recadrer.changer_couverture', 'yo', 'Yí ìbòrí padà'),
+    ('profil.recadrer.changer_photo', 'yo', 'Yí fọ́tò padà'),
+    ('profil.recadrer.erreur', 'yo', 'A kò lè fi àwòrán náà pamọ́. Tún gbìyànjú.'),
+    ('profil.recadrer.titre_couverture', 'yo', 'Ìbòrí rẹ'),
+    ('profil.recadrer.titre_photo', 'yo', 'Fọ́tò rẹ'),
+    ('profil.recadrer.valider', 'yo', 'Fi pamọ́'),
+    ('profil.recadrer.zone', 'yo', 'Àwòrán láti gé: fà á, tàbí gbé e pẹ̀lú àwọn ọfà kọ́kọ́rọ́'),
+    ('profil.recadrer.zoom', 'yo', 'Sún tóbi'),
     ('profil.signaler.motifs.arnaque', 'yo', 'Jìbìtì / ẹ̀tàn'),
     ('profil.signaler.motifs.autre', 'yo', 'Òmíràn'),
     ('profil.signaler.motifs.contenu_abusif', 'yo', 'Àkóónú tí kò bójú mu'),
@@ -88863,7 +89006,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.gouvernance.categories_proposition.union_africains', 'yo', 'Ìṣọ̀kan àwọn ọmọ Áfíríkà'),
     ('projets.gouvernance.categories_proposition.union_diaspora', 'yo', 'Ìṣọ̀kan àwọn ọmọ Áfíríkà ní òkèèrè'),
     ('projets.gouvernance.categories_proposition.urbanisation_durable', 'yo', 'Ìdàgbàsókè ìlú alágbero'),
-    ('projets.hero.badge', 'yo', 'Ẹ dókòwò sí ọjọ́ iwájú Áfíríkà'),
+    ('projets.hero.badge', 'yo', 'Ẹ dókòwò sí ọjọ́ iwájú Áfíríkà')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.hero.sous_titre', 'yo', 'Ẹ ṣàwárí àwọn iṣẹ́ àkànṣe tuntun kí ẹ sì kópa nínú ìdàgbàsókè alágbero ilẹ̀ ńlá Áfíríkà'),
     ('projets.hero.titre', 'yo', 'Àwọn iṣẹ́ àkànṣe ìdàgbàsókè'),
     ('projets.pagination.precedente', 'yo', 'Ojú-ìwé tó ṣáájú'),
@@ -88874,10 +89020,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.partenaire.form.adresse', 'yo', 'Àdírẹ́sì kíkún'),
     ('projets.partenaire.form.adresse_placeholder', 'yo', 'Àpẹẹrẹ: Plateau, Rue du Commerce, Immeuble Alpha, 3e étage'),
     ('projets.partenaire.form.champs_obligatoires', 'yo', 'Àwọn àyè tí a sàmì sí pẹ̀lú {etoile} jẹ́ dandan.'),
-    ('projets.partenaire.form.choisir_type', 'yo', 'Yan irú kan')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('projets.partenaire.form.choisir_type', 'yo', 'Yan irú kan'),
     ('projets.partenaire.form.description_organisation_placeholder', 'yo', 'Ẹ ṣàfihàn àjọ yín ní ṣókí, àwọn iṣẹ́ rẹ̀ àti àwọn àṣeyọrí rẹ̀...'),
     ('projets.partenaire.form.document_legal', 'yo', 'Ìwé òfin : PDF (10 MB ní pọ̀jùlọ)'),
     ('projets.partenaire.form.documents', 'yo', 'Àwọn ìwé'),
@@ -89366,7 +89509,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.rendez_vous', 'yo', 'Ìpàdé'),
     ('social.messagerie.replier', 'yo', 'Ká a kéré'),
     ('social.messagerie.replier_messagerie', 'yo', 'Ká àwọn ìfiránṣẹ́ kéré'),
-    ('social.messagerie.reponse_statut', 'yo', 'Èsì sí Africanité rẹ'),
+    ('social.messagerie.reponse_statut', 'yo', 'Èsì sí Africanité rẹ')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.reponse_statut_defi', 'yo', 'Èsì sí ìpèníjà rẹ «{defi}»'),
     ('social.messagerie.revenir_liste', 'yo', 'Padà sí àkójọ'),
     ('social.messagerie.supprimer_message', 'yo', 'Pa ìfiránṣẹ́ rẹ́'),
@@ -89377,10 +89523,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.notifications.africonnect.coordonnees_partagees', 'yo', 'A ṣẹ̀ṣẹ̀ pín àwọn ìsọfúnni ìkànsí pẹ̀lú yín.'),
     ('social.notifications.africonnect.correspondance_archivee', 'yo', 'A ti fi ìbáramu kan pamọ́.'),
     ('social.notifications.africonnect.defaut', 'yo', 'Ìgbòkègbodò tuntun lórí àwọn ìkéde ìwákiri yín.'),
-    ('social.notifications.africonnect.demande_retrait', 'yo', 'Ìbéèrè ìyọkúrò kan kan ọ̀kan lára àwọn ìkéde ìwákiri yín.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('social.notifications.africonnect.demande_retrait', 'yo', 'Ìbéèrè ìyọkúrò kan kan ọ̀kan lára àwọn ìkéde ìwákiri yín.'),
     ('social.notifications.africonnect.nouvelle_correspondance', 'yo', 'A ti rí ìbáramu kan fún ọ̀kan lára àwọn ìkéde ìwákiri yín.'),
     ('social.notifications.africonnect.reponse_publique', 'yo', 'Ẹnìkan ti fèsì sí ìkéde ìwákiri yín.'),
     ('social.notifications.aucune', 'yo', 'Kò sí ìfitónilétí'),
@@ -89869,7 +90012,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.decouverte.ideaforces.outils.structurees', 'yo', 'Àwọn àbá tó wà létòlétò'),
     ('universite.gouvernance.decouverte.ideaforces.sous_titre', 'yo', 'Yàrá ìwádìí ọgbọ́n àpapọ̀ fún Áfíríkà'),
     ('universite.gouvernance.erreurs.chargement', 'yo', 'Àṣìṣe nígbà gbígbé wọlé'),
-    ('universite.gouvernance.erreurs.inconnue', 'yo', 'Àṣìṣe tí a kò mọ̀'),
+    ('universite.gouvernance.erreurs.inconnue', 'yo', 'Àṣìṣe tí a kò mọ̀')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.erreurs.partage', 'yo', 'Àṣìṣe nígbà ìpín.'),
     ('universite.gouvernance.erreurs.reaction', 'yo', 'Àṣìṣe nígbà ìfèsì'),
     ('universite.gouvernance.erreurs.signalement', 'yo', 'Àṣìṣe nígbà ìjábọ̀'),
@@ -89880,10 +90026,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.factcheck.preuve_pdf', 'yo', 'Ẹ̀rí (PDF)'),
     ('universite.gouvernance.factcheck.preuve_photo', 'yo', 'Wo ẹ̀rí (fọ́tò)'),
     ('universite.gouvernance.factcheck.publier', 'yo', 'Tẹ factcheck jáde'),
-    ('universite.gouvernance.factcheck.realite', 'yo', 'Òtítọ́')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.factcheck.realite', 'yo', 'Òtítọ́'),
     ('universite.gouvernance.factcheck.sans_preuve', 'yo', 'Kò sí ẹ̀rí'),
     ('universite.gouvernance.factcheck.sources', 'yo', 'Orísun'),
     ('universite.gouvernance.factcheck.sous_titre', 'yo', 'Ṣíṣàyẹ̀wò àwọn èrò àtijọ́ nípa Áfíríkà'),
@@ -90286,7 +90429,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'yo', 'Àwọn àkọlé ìsàlẹ̀ tí a fipamọ́')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : zu (6900) ────────────────────────────────────────────────
+-- ── Traductions : zu (6911) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'zu', 'Ingabe inhlangano yakho isekela i-Afrika nabantu bayo abaphesheya? Phakamisa ukubambisana: ithimba lizokuphendula.'),
     ('accueil.a_propos.titre', 'zu', 'Mayelana ne-AfricanS'),
@@ -95746,6 +95889,17 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('profil.partager.succes', 'zu', 'Le phrofayela manje isivela ekhasini Lokuthunyelwe.'),
     ('profil.partager.texte', 'zu', 'Wabelana ngephrofayela ka-{nom} odongeni lomphakathi.'),
     ('profil.partager.titre', 'zu', 'Yabelana ngale phrofayela'),
+    ('profil.recadrer.aide', 'zu', 'Hudula isithombe ukuze usibeke, usikhulise ngesilayida.'),
+    ('profil.recadrer.ajouter_couverture', 'zu', 'Engeza ikhava'),
+    ('profil.recadrer.annuler', 'zu', 'Khansela'),
+    ('profil.recadrer.changer_couverture', 'zu', 'Shintsha ikhava'),
+    ('profil.recadrer.changer_photo', 'zu', 'Shintsha isithombe'),
+    ('profil.recadrer.erreur', 'zu', 'Isithombe asikwazanga ukulondolozwa. Zama futhi.'),
+    ('profil.recadrer.titre_couverture', 'zu', 'Ikhava yakho'),
+    ('profil.recadrer.titre_photo', 'zu', 'Isithombe sakho'),
+    ('profil.recadrer.valider', 'zu', 'Londoloza'),
+    ('profil.recadrer.zone', 'zu', 'Isithombe sokusika: sihudule, noma usihambise ngemicibisholo yekhibhodi'),
+    ('profil.recadrer.zoom', 'zu', 'Khulisa'),
     ('profil.signaler.motifs.arnaque', 'zu', 'Inkohliso / ukukhwabanisa'),
     ('profil.signaler.motifs.autre', 'zu', 'Okunye'),
     ('profil.signaler.motifs.contenu_abusif', 'zu', 'Okuqukethwe okuhlukumezayo noma okungafanele'),
@@ -95806,7 +95960,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.gouvernance.categories_proposition.union_africains', 'zu', 'Ubunye bama-Afrika'),
     ('projets.gouvernance.categories_proposition.union_diaspora', 'zu', 'Ubunye be-diaspora'),
     ('projets.gouvernance.categories_proposition.urbanisation_durable', 'zu', 'Ukwakhiwa kwamadolobha okusimeme'),
-    ('projets.hero.badge', 'zu', 'Tshala imali ekusasa le-Afrika'),
+    ('projets.hero.badge', 'zu', 'Tshala imali ekusasa le-Afrika')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.hero.sous_titre', 'zu', 'Thola amaphrojekthi amasha futhi unikele entuthukweni esimeme yezwekazi lase-Afrika'),
     ('projets.hero.titre', 'zu', 'Amaphrojekthi Entuthuko'),
     ('projets.pagination.precedente', 'zu', 'Ikhasi elidlule'),
@@ -95817,10 +95974,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.partenaire.form.adresse', 'zu', 'Ikheli eliphelele'),
     ('projets.partenaire.form.adresse_placeholder', 'zu', 'Isib.: Plateau, Rue du Commerce, Immeuble Alpha, isitezi sesi-3'),
     ('projets.partenaire.form.champs_obligatoires', 'zu', 'Izinkambu ezimakwe ngo-{etoile} ziyadingeka.'),
-    ('projets.partenaire.form.choisir_type', 'zu', 'Khetha uhlobo')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('projets.partenaire.form.choisir_type', 'zu', 'Khetha uhlobo'),
     ('projets.partenaire.form.description_organisation_placeholder', 'zu', 'Yethula ngamafuphi inhlangano yakho, imisebenzi yayo nempumelelo yayo...'),
     ('projets.partenaire.form.document_legal', 'zu', 'Idokhumenti esemthethweni: PDF (u-10 MB okuphezulu)'),
     ('projets.partenaire.form.documents', 'zu', 'Amadokhumenti'),
@@ -96309,7 +96463,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.rendez_vous', 'zu', 'Umhlangano'),
     ('social.messagerie.replier', 'zu', 'Goqa'),
     ('social.messagerie.replier_messagerie', 'zu', 'Goqa imilayezo'),
-    ('social.messagerie.reponse_statut', 'zu', 'Impendulo ku-Africanité yakho'),
+    ('social.messagerie.reponse_statut', 'zu', 'Impendulo ku-Africanité yakho')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.reponse_statut_defi', 'zu', 'Impendulo enseleleni yakho ye-«{defi}»'),
     ('social.messagerie.revenir_liste', 'zu', 'Buyela ohlwini'),
     ('social.messagerie.supprimer_message', 'zu', 'Susa umlayezo'),
@@ -96320,10 +96477,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.notifications.africonnect.coordonnees_partagees', 'zu', 'Usanda kwabelwa imininingwane yokuxhumana.'),
     ('social.notifications.africonnect.correspondance_archivee', 'zu', 'Okufanayo kugcinwe kunqolobane.'),
     ('social.notifications.africonnect.defaut', 'zu', 'Umsebenzi omusha ezazisweni zakho zokusesha.'),
-    ('social.notifications.africonnect.demande_retrait', 'zu', 'Isicelo sokususa sihlose esinye sezaziso zakho zokusesha.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('social.notifications.africonnect.demande_retrait', 'zu', 'Isicelo sokususa sihlose esinye sezaziso zakho zokusesha.'),
     ('social.notifications.africonnect.nouvelle_correspondance', 'zu', 'Kutholakale okufanayo kwesinye sezaziso zakho zokusesha.'),
     ('social.notifications.africonnect.reponse_publique', 'zu', 'Othile uphendule isaziso sakho sokusesha.'),
     ('social.notifications.aucune', 'zu', 'Asikho isaziso'),
@@ -96812,7 +96966,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.decouverte.ideaforces.outils.structurees', 'zu', 'Iziphakamiso ezihlelekile'),
     ('universite.gouvernance.decouverte.ideaforces.sous_titre', 'zu', 'Ilabhorethri yobuhlakani obuhlanganyelwe ye-Afrika'),
     ('universite.gouvernance.erreurs.chargement', 'zu', 'Iphutha ekulayisheni'),
-    ('universite.gouvernance.erreurs.inconnue', 'zu', 'Iphutha elingaziwa'),
+    ('universite.gouvernance.erreurs.inconnue', 'zu', 'Iphutha elingaziwa')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.erreurs.partage', 'zu', 'Iphutha ekwabelaneni.'),
     ('universite.gouvernance.erreurs.reaction', 'zu', 'Iphutha ekusabeleni'),
     ('universite.gouvernance.erreurs.signalement', 'zu', 'Iphutha ekubikeni'),
@@ -96823,10 +96980,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.factcheck.preuve_pdf', 'zu', 'Ubufakazi (PDF)'),
     ('universite.gouvernance.factcheck.preuve_photo', 'zu', 'Bona ubufakazi (isithombe)'),
     ('universite.gouvernance.factcheck.publier', 'zu', 'Shicilela i-factcheck'),
-    ('universite.gouvernance.factcheck.realite', 'zu', 'Iqiniso')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.factcheck.realite', 'zu', 'Iqiniso'),
     ('universite.gouvernance.factcheck.sans_preuve', 'zu', 'Abukho ubufakazi'),
     ('universite.gouvernance.factcheck.sources', 'zu', 'Imithombo'),
     ('universite.gouvernance.factcheck.sous_titre', 'zu', 'Qinisekisa imibono engelona iqiniso nge-Afrika'),

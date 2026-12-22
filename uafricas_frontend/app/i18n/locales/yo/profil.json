@@ -96,5 +96,18 @@
     "niveau_1": "Forúkọ sílẹ̀ pẹ̀lú ímeèlì",
     "niveau_2": "Nọ́ḿbà fóònù ti wà",
     "niveau_3": "A ti fìdí ìdánimọ̀ múlẹ̀"
+  },
+  "recadrer": {
+    "aide": "Fa àwòrán náà láti gbé e sí ipò, fi atọ́ka sún un tóbi.",
+    "zone": "Àwòrán láti gé: fà á, tàbí gbé e pẹ̀lú àwọn ọfà kọ́kọ́rọ́",
+    "zoom": "Sún tóbi",
+    "annuler": "Fagilé",
+    "valider": "Fi pamọ́",
+    "erreur": "A kò lè fi àwòrán náà pamọ́. Tún gbìyànjú.",
+    "changer_couverture": "Yí ìbòrí padà",
+    "ajouter_couverture": "Fi ìbòrí kún un",
+    "changer_photo": "Yí fọ́tò padà",
+    "titre_couverture": "Ìbòrí rẹ",
+    "titre_photo": "Fọ́tò rẹ"
   }
 }

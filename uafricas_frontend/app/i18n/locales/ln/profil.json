@@ -96,5 +96,18 @@
     "niveau_1": "Amikomisi na email",
     "niveau_2": "Nimero ya telefone epesami",
     "niveau_3": "Bomoto endimami"
+  },
+  "recadrer": {
+    "aide": "Benda elilingi mpo na kotia yango, komisa yango monene na curseur.",
+    "zone": "Elilingi ya kokata: benda yango, to tambwisa yango na ba flèche ya clavier",
+    "zoom": "Komisa monene",
+    "annuler": "Kotika",
+    "valider": "Kobomba",
+    "erreur": "Elilingi ekoki kobombama te. Meka lisusu.",
+    "changer_couverture": "Kobongola couverture",
+    "ajouter_couverture": "Kobakisa couverture",
+    "changer_photo": "Kobongola foto",
+    "titre_couverture": "Couverture na yo",
+    "titre_photo": "Foto na yo"
   }
 }

@@ -327,6 +327,7 @@
 \ir schemas/85_evenement_suivi_rappels.sql
 \ir schemas/86_social_aujourdhui.sql
 \ir schemas/87_social_message_reaction.sql
+\ir schemas/88_iam_couverture_profil.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

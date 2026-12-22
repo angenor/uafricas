@@ -20,6 +20,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/renvoyer-verification", web::post().to(auth::renvoyer_verification))
                     .route("/profil", web::put().to(auth::modifier_profil))
                     .route("/profil/photo", web::post().to(auth::uploader_photo_profil))
+                    .route("/profil/couverture", web::post().to(auth::uploader_couverture))
                     .route("/changer-mot-de-passe", web::post().to(auth::changer_mot_de_passe))
                     // Profil trouvable (Retrouve Amis)
                     .route("/profil/trouvable", web::patch().to(retrouve_amis::basculer_trouvable))

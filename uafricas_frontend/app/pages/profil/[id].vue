@@ -217,6 +217,57 @@ useApercuSocial(() => apercu.value && {
   type: 'profile',
 })
 
+// ── Couverture et photo, recadrées dans le navigateur (fil v2, étape 9) ──
+const { changerCouverture, changerPhoto } = useProfil()
+const champImage = ref<HTMLInputElement | null>(null)
+const sorteImage = ref<'couverture' | 'photo'>('couverture')
+const fichierChoisi = ref<File | null>(null)
+const recadrageOuvert = ref(false)
+const envoiImage = ref(false)
+const erreurImage = ref('')
+
+const couvertureComplete = computed(() => {
+  const url = membre.value?.couvertureUrl
+  if (!url) return null
+  return url.startsWith('http') ? url : `${apiBase}${url}`
+})
+
+function choisirImage(sorte: 'couverture' | 'photo') {
+  sorteImage.value = sorte
+  if (champImage.value) {
+    champImage.value.value = ''
+    champImage.value.click()
+  }
+}
+
+function imageChoisie(e: Event) {
+  const f = (e.target as HTMLInputElement).files?.[0]
+  if (!f) return
+  fichierChoisi.value = f
+  erreurImage.value = ''
+  recadrageOuvert.value = true
+}
+
+async function envoyerImage(image: Blob) {
+  envoiImage.value = true
+  erreurImage.value = ''
+  try {
+    if (sorteImage.value === 'couverture') {
+      const url = await changerCouverture(image)
+      if (membre.value) membre.value.couvertureUrl = url
+    }
+    else {
+      const url = await changerPhoto(image)
+      if (membre.value && url) membre.value.photoUrl = url
+    }
+    recadrageOuvert.value = false
+  }
+  catch (err) {
+    erreurImage.value = (err as { data?: { error?: string } })?.data?.error ?? t('profil.recadrer.erreur')
+  }
+  finally { envoiImage.value = false }
+}
+
 const photoComplete = computed(() => {
   const url = profil.value?.photoUrl
   if (!url) return null
@@ -307,9 +358,50 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
     </div>
 
     <div v-else class="flex flex-col gap-6">
+      <!-- Couverture (960 × 320) : sans elle, une carte d'Afrique claire. -->
+      <div class="relative overflow-hidden rounded-lg border border-af-bordure bg-af-fond" style="aspect-ratio: 3 / 1">
+        <img v-if="couvertureComplete" :src="couvertureComplete" alt="" class="size-full object-cover">
+        <div v-else class="pointer-events-none absolute inset-y-0 end-0 w-1/2 opacity-60" aria-hidden="true">
+          <CommonCarteAfriqueValeurs :comptes="{}" :selected-iso="null" :couleur="() => '#DDD1BB'" :est-cliquable="() => false" masquer-noms />
+        </div>
+        <button
+          v-if="estMoi"
+          type="button"
+          class="absolute end-3 bottom-3 inline-flex min-h-10 items-center gap-2 rounded border border-af-encre bg-af-surface px-3 text-[14px] font-semibold text-af-encre hover:border-af-chocolat hover:text-af-chocolat"
+          @click="choisirImage('couverture')"
+        >
+          <font-awesome-icon icon="fa-solid fa-image" class="size-4" aria-hidden="true" />
+          {{ couvertureComplete ? $t('profil.recadrer.changer_couverture') : $t('profil.recadrer.ajouter_couverture') }}
+        </button>
+      </div>
+      <input ref="champImage" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" tabindex="-1" aria-hidden="true" @change="imageChoisie">
+      <ProfilRecadrerImage
+        v-model="recadrageOuvert"
+        :fichier="fichierChoisi"
+        :largeur="sorteImage === 'couverture' ? 960 : 320"
+        :hauteur="320"
+        :rond="sorteImage === 'photo'"
+        :titre="sorteImage === 'couverture' ? $t('profil.recadrer.titre_couverture') : $t('profil.recadrer.titre_photo')"
+        :envoi="envoiImage"
+        :erreur="erreurImage"
+        @valider="envoyerImage"
+      />
+
       <!-- Identité -->
       <section class="flex flex-col items-center gap-5 rounded-lg border border-af-bordure bg-af-surface p-6 text-center sm:flex-row sm:items-start sm:text-start">
-        <AfricansAvatar :nom="`${profil.prenom} ${profil.nom}`" :src="photoComplete" :taille="112" />
+        <div class="relative shrink-0">
+          <AfricansAvatar :nom="`${profil.prenom} ${profil.nom}`" :src="photoComplete" :taille="112" />
+          <button
+            v-if="estMoi"
+            type="button"
+            class="absolute end-0 bottom-0 grid size-10 place-items-center rounded-full border border-af-encre bg-af-surface text-af-encre hover:text-af-chocolat"
+            :aria-label="$t('profil.recadrer.changer_photo')"
+            :title="$t('profil.recadrer.changer_photo')"
+            @click="choisirImage('photo')"
+          >
+            <font-awesome-icon icon="fa-solid fa-camera" class="size-4" aria-hidden="true" />
+          </button>
+        </div>
 
         <div class="min-w-0 flex-1">
           <div class="flex flex-wrap items-center justify-center gap-2 sm:justify-start">

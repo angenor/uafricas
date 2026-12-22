@@ -96,5 +96,18 @@
     "niveau_1": "An yi rajista da imel",
     "niveau_2": "An bayar da lambar waya",
     "niveau_3": "An tabbatar da shaidar mutum"
+  },
+  "recadrer": {
+    "aide": "Ja hoton don ka sanya shi, ka girmama shi da maɓalli.",
+    "zone": "Hoton da za a yanke: ja shi, ko motsa shi da kibiyoyin madannai",
+    "zoom": "Girmama",
+    "annuler": "Soke",
+    "valider": "Ajiye",
+    "erreur": "Ba a iya ajiye hoton ba. Sake gwadawa.",
+    "changer_couverture": "Canza bango",
+    "ajouter_couverture": "Ƙara bango",
+    "changer_photo": "Canza hoto",
+    "titre_couverture": "Bangonka",
+    "titre_photo": "Hotonka"
   }
 }

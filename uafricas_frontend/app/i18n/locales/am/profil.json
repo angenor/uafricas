@@ -96,5 +96,18 @@
     "niveau_1": "በኢሜይል የተመዘገበ",
     "niveau_2": "ስልክ ቁጥር ተሰጥቷል",
     "niveau_3": "ማንነት ተረጋግጧል"
+  },
+  "recadrer": {
+    "aide": "ምስሉን ለማስቀመጥ ይጎትቱት፣ በተንሸራታቹ ያስፉት።",
+    "zone": "የሚከረከም ምስል፦ ይጎትቱት ወይም በቁልፍ ሰሌዳው ቀስቶች ያንቀሳቅሱት",
+    "zoom": "አስፋ",
+    "annuler": "ሰርዝ",
+    "valider": "አስቀምጥ",
+    "erreur": "ምስሉ ሊቀመጥ አልቻለም። እንደገና ይሞክሩ።",
+    "changer_couverture": "ሽፋኑን ይቀይሩ",
+    "ajouter_couverture": "ሽፋን ያክሉ",
+    "changer_photo": "ፎቶውን ይቀይሩ",
+    "titre_couverture": "የእርስዎ ሽፋን",
+    "titre_photo": "የእርስዎ ፎቶ"
   }
 }

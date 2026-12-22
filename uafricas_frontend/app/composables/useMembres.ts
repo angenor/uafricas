@@ -12,6 +12,8 @@ export interface MembreAPI {
   prenom: string
   slug: string | null
   photoUrl: string | null
+  /** Couverture du profil, 960 × 320 (fil v2, étape 9) ; absente = carte d'Afrique claire. */
+  couvertureUrl?: string | null
   fonction: string | null
   pays: string | null
   ville: string | null
