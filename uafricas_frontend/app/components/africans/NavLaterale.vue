@@ -160,7 +160,8 @@
         </li>
       </ul>
 
-      <AfricansBlocExplorer ref="explorerRef" />
+      <!-- Pas sur le fil : le fil a déjà « Mes envies » sous le menu (demande du 22/12). -->
+      <AfricansBlocExplorer v-if="route.path !== '/'" ref="explorerRef" />
 
       <AfricansTelechargerApplication />
 
