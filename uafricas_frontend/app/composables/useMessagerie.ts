@@ -10,6 +10,8 @@ import { useUserStore } from '~/stores/user'
 export interface ExtraitMessageAPI {
   extrait: string
   created_at: string
+  /** Le dernier message vient de moi : « Vous : … ». */
+  de_moi?: boolean
 }
 
 export interface AnnonceContexteAPI {
@@ -23,8 +25,27 @@ export interface ConversationAPI {
   ami: MembreLightAPI
   dernier_message?: ExtraitMessageAPI
   non_lus: number
+  /** Pays de résidence de l'ami (ISO2) : son heure locale. */
+  iso2?: string | null
+  /** Présence tenue par le serveur (un flux temps réel ouvert). */
+  en_ligne?: boolean
+  vu_at?: string | null
   verrouillee: boolean
   annonce?: AnnonceContexteAPI
+}
+
+/** Un ami et sa présence (`GET /api/messagerie/amis`). */
+export interface AmiPresenceAPI extends MembreLightAPI {
+  iso2: string | null
+  en_ligne: boolean
+  vu_at: string | null
+}
+
+export interface ResultatRechercheAPI {
+  ami_id: string
+  message_id: string
+  extrait: string
+  created_at: string
 }
 
 export interface MessageAPI {
@@ -79,6 +100,7 @@ export const useMessagerie = () => {
   // Signal d'ouverture programmatique de la fenêtre flottante sur un ami précis
   // (ex. bouton « Envoyer un message » depuis /codi-moi). La fenêtre l'observe.
   const demandeOuverture = useState<MembreLightAPI | null>('messagerie:demande-ouverture', () => null)
+  const amisPresence = useState<AmiPresenceAPI[]>('messagerie:amis', () => [])
 
   const authHeaders = (): Record<string, string> => {
     if (userStore.accessToken) return { Authorization: `Bearer ${userStore.accessToken}` }
@@ -104,6 +126,29 @@ export const useMessagerie = () => {
     }
     catch (e) {
       console.error('Erreur listerConversations:', e)
+    }
+  }
+
+  /** Mes amis et leur présence : « N amis en ligne », le rail des visages. */
+  const listerAmisPresence = async (): Promise<void> => {
+    try {
+      const r = await $fetch<ApiResponse<AmiPresenceAPI[]>>(`${apiBase}/api/messagerie/amis`, { headers: authHeaders() })
+      if (r.success && r.data) amisPresence.value = r.data
+    }
+    catch (e) {
+      console.error('Erreur listerAmisPresence:', e)
+    }
+  }
+
+  /** Cherche dans mes messages (2 lettres au moins, côté serveur). */
+  const rechercherMessages = async (q: string): Promise<ResultatRechercheAPI[]> => {
+    if (q.trim().length < 2) return []
+    try {
+      const r = await $fetch<ApiResponse<ResultatRechercheAPI[]>>(`${apiBase}/api/messagerie/recherche`, { headers: authHeaders(), query: { q: q.trim() } })
+      return r.success && r.data ? r.data : []
+    }
+    catch {
+      return []
     }
   }
 
@@ -275,6 +320,7 @@ export const useMessagerie = () => {
           conv.dernier_message = {
             extrait: evt.message.contenu ?? '',
             created_at: evt.message.created_at,
+            de_moi: evt.message.expediteur_id === moi,
           }
           // Remonter la conversation en tête
           conversations.value = [
@@ -322,6 +368,9 @@ export const useMessagerie = () => {
 
   return {
     reagirMessage,
+    amisPresence,
+    listerAmisPresence,
+    rechercherMessages,
     conversations,
     nonLusTotal,
     conversationOuverte,

@@ -26,6 +26,7 @@
           <div v-if="$slots['sous-nav']" class="mt-6 hidden border-t border-af-bordure pt-5 lg:block">
             <slot name="sous-nav" />
           </div>
+          <AfricansPiedColonne class="mt-6 hidden lg:flex" />
         </div>
         <!-- Filtres et recherche : une zone à part du rail. Le rail s'empile
              SOUS le contenu en dessous de 1280 px — des filtres qui y vivraient

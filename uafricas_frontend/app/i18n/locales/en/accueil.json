@@ -677,15 +677,15 @@
     "repondre": "Reply",
     "retrouver": "Find friends",
     "options": "Options for “{encart}”",
-    "epingler": "Pin: comes back every day",
+    "epingler": "Pin",
     "desepingler": "Unpin",
     "masquer": "Hide for today",
     "demain": "Comes back tomorrow with other cards.",
     "erreur": "The column couldn’t answer. Try again.",
-    "epingle_ok": "Pinned: it comes back every day.",
-    "desepingle_ok": "No longer pinned.",
-    "masque_ok": "Hidden for today.",
-    "pays_ok": "Country saved.",
+    "epingle_ok": "“{encart}” will stay here every day.",
+    "desepingle_ok": "Unpinned: it will come back some days.",
+    "masque_ok": "Hidden for today. Another box takes its place.",
+    "pays_ok": "The feed now puts {pays} and its region first.",
     "encarts": {
       "defi": "Challenge of the day",
       "direct": "Live",
@@ -700,6 +700,44 @@
       "chaque_jour": "Every day",
       "selon_jour": "Depending on the day",
       "retire": "Removed"
+    },
+    "regler_titre": "Adjust your feed",
+    "vous_vivez_a": "You live in",
+    "pays_aide": "Your country and region come first in the feed.",
+    "cette_colonne": "This column",
+    "legende_tuile": "Tap a tile to show or remove it.",
+    "legende_punaise": "keeps the tile every day.",
+    "garder_chaque_jour": "Keep every day: {encart}",
+    "ne_plus_garder": "Stop keeping every day",
+    "garder_titre": "Keep every day",
+    "tout_remettre": "Reset everything",
+    "termine": "Done",
+    "tuiles": {
+      "defi": "Challenge of the day",
+      "direct": "Live",
+      "mot": "Word of the day",
+      "proverbe": "Proverb of the day",
+      "vrai_ou_faux": "True or false?",
+      "idee": "An idea to support",
+      "recette": "Recipe of the day",
+      "amis": "Your friends, right now"
+    },
+    "a_verifier": "To check",
+    "votre_reponse": "Your answer",
+    "bien_vu": "Well spotted!",
+    "eh_non_vrai": "Not quite: it’s true.",
+    "eh_non_faux": "Not quite: it’s false.",
+    "soutiens": "supporter | supporters",
+    "et_chez_vous": "And where you live?",
+    "epingler_titre": "Pin: here every day",
+    "fait": {
+      "defi": "took up today’s challenge",
+      "publication": "posted in the feed",
+      "proverbe": "added a proverb"
+    },
+    "geste": {
+      "voir": "See",
+      "lire": "Read"
     }
   }
 }

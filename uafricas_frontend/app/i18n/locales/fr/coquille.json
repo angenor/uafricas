@@ -405,5 +405,11 @@
     "aucune_filtre": "Rien dans ce filtre.",
     "plus_anciennes": "Plus anciennes",
     "voir_toutes": "Voir toutes les notifications"
+  },
+  "pied_colonne": {
+    "a_propos": "À propos",
+    "d_africans": "d’AfricanS",
+    "nos": "Nos",
+    "partenaires": "partenaires"
   }
 }

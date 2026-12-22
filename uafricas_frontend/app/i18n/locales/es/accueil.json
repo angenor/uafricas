@@ -677,15 +677,15 @@
     "repondre": "Responder",
     "retrouver": "Buscar amigos",
     "options": "Opciones de «{encart}»",
-    "epingler": "Fijar: vuelve cada día",
-    "desepingler": "Dejar de fijar",
-    "masquer": "Ocultar por hoy",
+    "epingler": "Fijar",
+    "desepingler": "Desfijar",
+    "masquer": "Ocultar hoy",
     "demain": "Vuelve mañana con otros recuadros.",
     "erreur": "La columna no pudo responder. Inténtalo de nuevo.",
-    "epingle_ok": "Fijado: vuelve cada día.",
-    "desepingle_ok": "Ya no está fijado.",
-    "masque_ok": "Oculto por hoy.",
-    "pays_ok": "País guardado.",
+    "epingle_ok": "«{encart}» se quedará aquí cada día.",
+    "desepingle_ok": "Desfijado: volverá según el día.",
+    "masque_ok": "Oculto por hoy. Otro recuadro ocupa su lugar.",
+    "pays_ok": "El muro destaca ahora {pays} y su región.",
     "encarts": {
       "defi": "Reto del día",
       "direct": "Directo",
@@ -700,6 +700,44 @@
       "chaque_jour": "Cada día",
       "selon_jour": "Según el día",
       "retire": "Retirado"
+    },
+    "regler_titre": "Ajustar su muro",
+    "vous_vivez_a": "Vive en",
+    "pays_aide": "Su país y su región aparecen primero en el muro.",
+    "cette_colonne": "Esta columna",
+    "legende_tuile": "Toque una casilla para mostrarla o quitarla.",
+    "legende_punaise": "mantiene la casilla cada día.",
+    "garder_chaque_jour": "Mantener cada día: {encart}",
+    "ne_plus_garder": "Dejar de mantener cada día",
+    "garder_titre": "Mantener cada día",
+    "tout_remettre": "Volver a dejarlo todo como al principio",
+    "termine": "Listo",
+    "tuiles": {
+      "defi": "Reto del día",
+      "direct": "En directo",
+      "mot": "La palabra del día",
+      "proverbe": "El proverbio del día",
+      "vrai_ou_faux": "¿Verdadero o falso?",
+      "idee": "Una idea que apoyar",
+      "recette": "La receta del día",
+      "amis": "Sus amigos, ahora"
+    },
+    "a_verifier": "Por verificar",
+    "votre_reponse": "Su respuesta",
+    "bien_vu": "¡Bien visto!",
+    "eh_non_vrai": "Pues no, es verdad.",
+    "eh_non_faux": "Pues no, es falso.",
+    "soutiens": "apoyo | apoyos",
+    "et_chez_vous": "¿Y en su tierra?",
+    "epingler_titre": "Fijar: aquí cada día",
+    "fait": {
+      "defi": "aceptó el reto del día",
+      "publication": "publicó en el muro",
+      "proverbe": "añadió un proverbio"
+    },
+    "geste": {
+      "voir": "Ver",
+      "lire": "Leer"
     }
   }
 }

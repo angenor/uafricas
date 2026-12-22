@@ -34,3 +34,18 @@ export const useEngager = () => {
   const engagerOuvert = useState('menu-engager-ouvert', () => false)
   return { engagerOuvert, ouvrirEngager: () => { engagerOuvert.value = true } }
 }
+
+/** La fenêtre « À propos d'AfricanS » (maquette du fil v2, § 10.3), ouverte
+ *  depuis le pied de la colonne de gauche ; `partenaires` y descend tout droit. */
+export const useAPropos = () => {
+  const aProposOuvert = useState('menu-a-propos-ouvert', () => false)
+  const aProposSection = useState<'haut' | 'partenaires'>('menu-a-propos-section', () => 'haut')
+  return {
+    aProposOuvert,
+    aProposSection,
+    ouvrirAPropos: (section: 'haut' | 'partenaires' = 'haut') => {
+      aProposSection.value = section
+      aProposOuvert.value = true
+    },
+  }
+}

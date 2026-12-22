@@ -114,8 +114,9 @@ const TIRABLES: [Tirable; 5] = [
     },
     Tirable {
         encart: "vrai_ou_faux",
-        contenu: r#"SELECT jsonb_build_object('id', f.id, 'texte', left(f.contenu, 240), 'verdict', f.verdict,
-                        'pays', p.nom)::text
+        contenu: r#"SELECT jsonb_build_object('id', f.id, 'texte', left(COALESCE(NULLIF(f.prejuge_titre, ''), f.contenu), 240),
+                        'verdict', f.verdict, 'pays', p.nom,
+                        'explication', left(COALESCE(NULLIF(f.realite_description, ''), NULLIF(f.realite_titre, '')), 240))::text
                       FROM governance.factcheck f LEFT JOIN shared.pays p ON p.id = f.pays_id
                      WHERE f.id = $1 AND f.etat = 'publie' AND f.deleted_at IS NULL AND f.verdict IN ('vrai', 'faux')"#,
         tirer: r#"SELECT id FROM governance.factcheck
@@ -125,7 +126,8 @@ const TIRABLES: [Tirable; 5] = [
     Tirable {
         encart: "idee",
         contenu: r#"SELECT jsonb_build_object('id', i.id, 'titre', i.titre,
-                        'resume', left(i.description_generale, 180), 'pays', p.nom)::text
+                        'resume', left(i.description_generale, 180), 'pays', p.nom,
+                        'soutiens', i.nombre_soutiens)::text
                       FROM governance.idea_force i LEFT JOIN shared.pays p ON p.id = i.pays_id
                      WHERE i.id = $1 AND i.etat = 'publie' AND i.deleted_at IS NULL"#,
         tirer: "SELECT id FROM governance.idea_force WHERE etat = 'publie' AND deleted_at IS NULL ORDER BY random() LIMIT 1",
@@ -257,7 +259,8 @@ pub async fn composer(pool: &PgPool, membre: Option<Uuid>, envie: Option<&str>) 
         .bind(m)
         .fetch_one(pool)
         .await?;
-        contenus.insert("amis", serde_json::json!({ "demandes": demandes, "amis": amis }));
+        let activites = activites_amis(pool, m).await?;
+        contenus.insert("amis", serde_json::json!({ "demandes": demandes, "amis": amis, "activites": activites }));
         if proverbe_garde(pool, m, &contenus).await? {
             if let Some(Value::Object(o)) = contenus.get_mut("proverbe") {
                 o.insert("garde".into(), Value::Bool(true));
@@ -272,6 +275,46 @@ pub async fn composer(pool: &PgPool, membre: Option<Uuid>, envie: Option<&str>) 
         .filter_map(|(e, epingle)| contenus.remove(e).map(|v| (e.to_string(), epingle, v)))
         .collect();
     Ok(Colonne { encarts, choix })
+}
+
+/// « Vos amis, maintenant » : ce que les amis ont fait depuis deux jours, le
+/// plus récent d'abord (défi relevé, publication, proverbe). Seulement ce que
+/// le membre peut voir : statut visible, publication publique ou aux amis.
+const SQL_ACTIVITES_AMIS: &str = r#"
+WITH amis AS (
+  SELECT CASE WHEN utilisateur_a_id = $1 THEN utilisateur_b_id ELSE utilisateur_a_id END AS id
+    FROM social.amitie WHERE utilisateur_a_id = $1 OR utilisateur_b_id = $1
+), faits AS (
+  (SELECT DISTINCT ON (a.auteur_id) a.auteur_id AS ami, 'defi' AS fait, a.created_at AS le, NULL::uuid AS cible
+    FROM social.africanite a JOIN amis ON amis.id = a.auteur_id
+   WHERE a.defi IS NOT NULL AND a.deleted_at IS NULL AND a.expire_at > NOW() AND a.traitement = 'prete'
+   ORDER BY a.auteur_id, a.created_at DESC)
+  UNION ALL
+  (SELECT DISTINCT ON (p.auteur_id) p.auteur_id, 'publication', p.created_at, p.id
+    FROM social.publication p JOIN amis ON amis.id = p.auteur_id
+   WHERE p.etat = 'publiee' AND p.deleted_at IS NULL AND p.audience IN ('public', 'amis')
+     AND p.created_at > NOW() - INTERVAL '2 days'
+   ORDER BY p.auteur_id, p.created_at DESC)
+  UNION ALL
+  (SELECT DISTINCT ON (c.cree_par) c.cree_par, 'proverbe', c.created_at, c.id
+    FROM culture.codimoi c JOIN amis ON amis.id = c.cree_par
+   WHERE c.type = 'proverbe_adage' AND c.etat = 'publie' AND c.deleted_at IS NULL
+     AND c.created_at > NOW() - INTERVAL '2 days'
+   ORDER BY c.cree_par, c.created_at DESC)
+)
+SELECT jsonb_build_object('id', u.id, 'prenom', u.prenom, 'nom', u.nom, 'photo_url', u.photo_url,
+                          'fait', f.fait, 'le', f.le, 'cible', f.cible)::text
+  FROM faits f
+  JOIN iam.utilisateur u ON u.id = f.ami AND u.deleted_at IS NULL AND u.etat = 'actif'
+ WHERE NOT EXISTS (SELECT 1 FROM social.blocage b
+                    WHERE (b.bloqueur_id = f.ami AND b.bloque_id = $1) OR (b.bloqueur_id = $1 AND b.bloque_id = f.ami))
+ ORDER BY f.le DESC
+ LIMIT 3
+"#;
+
+async fn activites_amis(pool: &PgPool, membre: Uuid) -> Result<Vec<Value>, sqlx::Error> {
+    let lignes: Vec<String> = sqlx::query_scalar(SQL_ACTIVITES_AMIS).bind(membre).fetch_all(pool).await?;
+    Ok(lignes.iter().filter_map(|s| serde_json::from_str(s).ok()).collect())
 }
 
 async fn proverbe_garde(pool: &PgPool, membre: Uuid, contenus: &HashMap<&'static str, Value>) -> Result<bool, sqlx::Error> {

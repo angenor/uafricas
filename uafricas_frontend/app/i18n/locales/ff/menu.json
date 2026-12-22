@@ -13,7 +13,9 @@
     "fermer_panneau": "Uddu",
     "autres_applications": "Aplikasiyoŋuuji goɗɗi : {categorie}",
     "engager": "Naatde",
-    "se_divertir": "Fijde"
+    "se_divertir": "Fijde",
+    "nouvel_onglet": "tabbere kesere",
+    "ouvre_onglet": "{page} ina udditee e tabbere kesere"
   },
   "explorer": {
     "titre": "Njillu",

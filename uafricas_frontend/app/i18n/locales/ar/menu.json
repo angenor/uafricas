@@ -13,7 +13,9 @@
     "fermer_panneau": "إغلاق",
     "autres_applications": "تطبيقات أخرى: {categorie}",
     "engager": "شارك",
-    "se_divertir": "استمتع"
+    "se_divertir": "استمتع",
+    "nouvel_onglet": "علامة تبويب جديدة",
+    "ouvre_onglet": "تُفتح {page} في علامة تبويب جديدة"
   },
   "explorer": {
     "titre": "استكشاف",

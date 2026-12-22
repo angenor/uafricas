@@ -13,7 +13,9 @@
     "fermer_panneau": "Vala",
     "autres_applications": "Ezinye izinhlelo zokusebenza: {categorie}",
     "engager": "Zibandakanye",
-    "se_divertir": "Zijabulise"
+    "se_divertir": "Zijabulise",
+    "nouvel_onglet": "ithebhu entsha",
+    "ouvre_onglet": "{page} ivuleka kuthebhu entsha"
   },
   "explorer": {
     "titre": "Hlola",

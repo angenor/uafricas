@@ -677,15 +677,15 @@
     "repondre": "Phendula",
     "retrouver": "Thola abangane",
     "options": "Okukhethwa kukho kwe-«{encart}»",
-    "epingler": "Phina: libuya nsuku zonke",
-    "desepingler": "Susa ukuphina",
+    "epingler": "Phina",
+    "desepingler": "Susa iphini",
     "masquer": "Fihla namuhla",
     "demain": "Libuya kusasa namanye amakhadi.",
     "erreur": "Ikholomu ayikwazanga ukuphendula. Zama futhi.",
-    "epingle_ok": "Liphiniwe: libuya nsuku zonke.",
-    "desepingle_ok": "Alisaphiniwe.",
-    "masque_ok": "Lifihliwe namuhla.",
-    "pays_ok": "Izwe ligciniwe.",
+    "epingle_ok": "“{encart}” izohlala lapha nsuku zonke.",
+    "desepingle_ok": "Kususwe iphini: izobuya ngezinye izinsuku.",
+    "masque_ok": "Kufihliwe namuhla. Elinye ibhokisi lithatha indawo yalo.",
+    "pays_ok": "Okuqukethwe manje kugqamisa i-{pays} nesifunda sayo.",
     "encarts": {
       "defi": "Inselelo yosuku",
       "direct": "Bukhoma",
@@ -700,6 +700,44 @@
       "chaque_jour": "Nsuku zonke",
       "selon_jour": "Ngokosuku",
       "retire": "Kususiwe"
+    },
+    "regler_titre": "Lungisa okuqukethwe kwakho",
+    "vous_vivez_a": "Uhlala e",
+    "pays_aide": "Izwe lakho nesifunda sakho kuza kuqala.",
+    "cette_colonne": "Lolu khalamu",
+    "legende_tuile": "Thinta ibhokisi ukuze uyibonise noma uyisuse.",
+    "legende_punaise": "igcina ibhokisi nsuku zonke.",
+    "garder_chaque_jour": "Gcina nsuku zonke: {encart}",
+    "ne_plus_garder": "Yeka ukugcina nsuku zonke",
+    "garder_titre": "Gcina nsuku zonke",
+    "tout_remettre": "Buyisela konke njengasekuqaleni",
+    "termine": "Kuqediwe",
+    "tuiles": {
+      "defi": "Inselelo yosuku",
+      "direct": "Bukhoma",
+      "mot": "Igama losuku",
+      "proverbe": "Isaga losuku",
+      "vrai_ou_faux": "Iqiniso noma amanga?",
+      "idee": "Umqondo wokusekela",
+      "recette": "Iresiphi yosuku",
+      "amis": "Abangane bakho, manje"
+    },
+    "a_verifier": "Kuzohlolwa",
+    "votre_reponse": "Impendulo yakho",
+    "bien_vu": "Ubone kahle!",
+    "eh_non_vrai": "Cha, kuyiqiniso.",
+    "eh_non_faux": "Cha, kungamanga.",
+    "soutiens": "umsekeli | abasekeli",
+    "et_chez_vous": "Kanti kini?",
+    "epingler_titre": "Phina: lapha nsuku zonke",
+    "fait": {
+      "defi": "wamukele inselelo yosuku",
+      "publication": "uthumele okuthile",
+      "proverbe": "wengeze isaga"
+    },
+    "geste": {
+      "voir": "Bona",
+      "lire": "Funda"
     }
   }
 }

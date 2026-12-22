@@ -71,7 +71,10 @@
   --color-af-fond: #F1EADC;      /* papier du carnet : ground de tout le site public */
   --color-af-surface: #FFFDF8;   /* tirages, cartes, barres, modales, champs : ce qui SE POSE sur le papier */
   --color-af-bordure: #DDD1BB;   /* filets, contours de tuile */
-  --color-af-live: #FF0004;      /* pastille direct, usage unique */
+  --color-af-sable: #F3E1D3;     /* fil v2 : disques du menu, champs du fil, fond d'icône */
+  --color-af-sable-fonce: #EAD3BF; /* fil v2 : ligne choisie du menu */
+  --color-af-chocolat-fonce: #8A3A0F; /* survol d'une action pleine */
+  --color-af-live: #FF0004;     /* pastille direct, usage unique */
   --color-af-encre: #2A251E;     /* titres, encre (12,7:1 sur le papier) */
   --color-af-corps: #4A4238;     /* texte courant (8,3:1) */
   --color-af-atone: #6E6352;     /* métadonnées, crédits (4,9:1) */

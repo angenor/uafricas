@@ -67,6 +67,9 @@ pub struct ConversationRow {
     pub pays: Option<String>,
     pub dernier_contenu: Option<String>,
     pub dernier_at: Option<DateTime<Utc>>,
+    /// Le dernier message vient-il de moi (« Vous : … ») ?
+    pub dernier_de_moi: Option<bool>,
+    pub iso2: Option<String>,
     pub non_lus: i64,
     pub amis: bool,
     pub bloque: bool,
@@ -84,6 +87,7 @@ impl ConversationRow {
             (Some(contenu), Some(at)) => Some(ExtraitMessage {
                 extrait: tronquer(contenu, EXTRAIT_MAX),
                 created_at: at,
+                de_moi: self.dernier_de_moi.unwrap_or(false),
             }),
             _ => None,
         };
@@ -100,6 +104,9 @@ impl ConversationRow {
             },
             dernier_message,
             non_lus: self.non_lus,
+            iso2: self.iso2.clone(),
+            en_ligne: false,
+            vu_at: None,
             // FR-025 : verrouillée si l'amitié n'existe plus ou si blocage.
             // Exception marketplace : une conversation née d'un contact d'annonce
             // reste ouverte sans amitié (D2).
@@ -133,6 +140,7 @@ fn tronquer(s: &str, max: usize) -> String {
 pub struct ExtraitMessage {
     pub extrait: String,
     pub created_at: DateTime<Utc>,
+    pub de_moi: bool,
 }
 
 #[derive(Debug, Serialize)]
@@ -149,6 +157,11 @@ pub struct ConversationResponse {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dernier_message: Option<ExtraitMessage>,
     pub non_lus: i64,
+    /// Pays de résidence de l'ami (heure locale affichée par le navigateur).
+    pub iso2: Option<String>,
+    /// Présence tenue par le registre SSE (fil v2, messagerie).
+    pub en_ligne: bool,
+    pub vu_at: Option<DateTime<Utc>>,
     pub verrouillee: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub annonce: Option<AnnonceContexte>,

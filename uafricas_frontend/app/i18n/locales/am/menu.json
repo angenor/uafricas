@@ -13,7 +13,9 @@
     "fermer_panneau": "ዝጋ",
     "autres_applications": "ሌሎች መተግበሪያዎች፦ {categorie}",
     "engager": "ተሳተፍ",
-    "se_divertir": "ተዝናና"
+    "se_divertir": "ተዝናና",
+    "nouvel_onglet": "አዲስ ትር",
+    "ouvre_onglet": "{page} በአዲስ ትር ይከፈታል"
   },
   "explorer": {
     "titre": "አስስ",
