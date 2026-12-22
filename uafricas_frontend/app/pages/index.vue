@@ -75,7 +75,6 @@ const { lire } = useFil()
 const cartes = ref<CarteFil[]>([])
 const suivant = ref<string | null>(null)
 const total = ref<number | null>(null)
-const parApplication = ref<Record<string, number>>({})
 // Vrai dès le départ : sinon le rendu serveur annonce un fil vide avant de charger.
 const chargement = ref(true)
 const chargementSuite = ref(false)
@@ -93,7 +92,6 @@ async function charger() {
     cartes.value = page.cartes
     suivant.value = page.suivant
     total.value = page.total
-    if (page.par_application) parApplication.value = page.par_application
   }
   catch (e: any) {
     if (n !== demande) return
@@ -516,11 +514,6 @@ onMounted(async () => {
         @duel="ouvrirDuel"
         @message="notifier"
         @proverbe="ouvrirComposeur()"
-      />
-      <FilFiltrerLeFil
-        :model-value="choix.application"
-        :par-application="parApplication"
-        @update:model-value="(a: string | null) => choisir({ application: a })"
       />
     </template>
 
