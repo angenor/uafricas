@@ -653,5 +653,53 @@
     "jeu_suivant": "Po bi ci topp",
     "moins": "Wàññi po bii",
     "tous_les_jeux": "Po yépp"
+  },
+  "aujourdhui": {
+    "titre": "Tey ngir yow",
+    "regler": "Defar",
+    "pays": "Réew mi ngay dëkk",
+    "choisir_pays": "Tànnal benn réew",
+    "fermer": "Tëj",
+    "en_direct": "Ci saa si",
+    "rejoindre": "Bokk",
+    "mot_du_jour": "Baat bu tey",
+    "lexique": "Lekkiku baat yi",
+    "proverbe_africain": "Léebu Afrig",
+    "garder": "Denc",
+    "garde": "Denc nañu ko",
+    "partager_le_votre": "Séddoo sa bos",
+    "vrai": "Dëgg",
+    "faux": "Fen",
+    "pourquoi": "Lu tax?",
+    "soutenir": "Dimbali",
+    "demandes": "Am nga benn ñaan bu xaritoo | Am nga {n} ñaan yu xaritoo",
+    "retrouver_texte": "Gis ñi nga réer.",
+    "repondre": "Tontu",
+    "retrouver": "Wut ay xarit",
+    "options": "Tànneef yu «{encart}»",
+    "epingler": "Taqal: dina dellusi bés bu nekk",
+    "desepingler": "Dindi taqal gi",
+    "masquer": "Nëbb ko tey",
+    "demain": "Dina dellusi ëllëg ak yeneen kart.",
+    "erreur": "Kolon bi mënul a tontu. Jéemaat.",
+    "epingle_ok": "Taqal nañu ko: dina dellusi bés bu nekk.",
+    "desepingle_ok": "Taqatu ko.",
+    "masque_ok": "Nëbb nañu ko tey.",
+    "pays_ok": "Denc nañu réew mi.",
+    "encarts": {
+      "defi": "Kàddu bu tey",
+      "direct": "Ci saa si",
+      "mot": "Baat bu tey",
+      "proverbe": "Léebu bu tey",
+      "vrai_ou_faux": "Dëgg walla fen",
+      "idee": "Xalaat",
+      "recette": "Togg",
+      "amis": "Xarit yi"
+    },
+    "modes": {
+      "chaque_jour": "Bés bu nekk",
+      "selon_jour": "Ci bés bi",
+      "retire": "Dindi nañu ko"
+    }
   }
 }

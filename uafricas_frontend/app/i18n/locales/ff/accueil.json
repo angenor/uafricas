@@ -653,5 +653,53 @@
     "jeu_suivant": "Fijo garoowo",
     "moins": "Ustu fijo ngoo",
     "tous_les_jeux": "Fijooji fof"
+  },
+  "aujourdhui": {
+    "titre": "Hannde ngam maa",
+    "regler": "Teeltinde",
+    "pays": "Leydi ndi njooɗiɗaa",
+    "choisir_pays": "Suɓo leydi",
+    "fermer": "Uddu",
+    "en_direct": "E sahaa oo",
+    "rejoindre": "Naat",
+    "mot_du_jour": "Konngol ñalnde",
+    "lexique": "Saggitorde konngi",
+    "proverbe_africain": "Tindol Afrik",
+    "garder": "Mooftu",
+    "garde": "Mooftaama",
+    "partager_le_votre": "Lollin maa",
+    "vrai": "Goonga",
+    "faux": "Fenaande",
+    "pourquoi": "Ko waɗi?",
+    "soutenir": "Wallu",
+    "demandes": "A woodi ɗaɓɓitannde yiggiraagal | A woodi ɗaɓɓitanɗe yiggiraagal {n}",
+    "retrouver_texte": "Yiytu ɓe njeeyɗaa.",
+    "repondre": "Jaabo",
+    "retrouver": "Yiylo yiɓɓe",
+    "options": "Suɓaaɗe «{encart}»",
+    "epingler": "Tako: ina rewta ñalnde kala",
+    "desepingler": "Itto takkol",
+    "masquer": "Suuɗ hannde",
+    "demain": "Ina rewta jaango e karte goɗɗe.",
+    "erreur": "Coñal ngal waawaa jaabaade. Etu kadi.",
+    "epingle_ok": "Takkaama: ina rewta ñalnde kala.",
+    "desepingle_ok": "Takkaaka kadi.",
+    "masque_ok": "Suuɗaama hannde.",
+    "pays_ok": "Leydi mooftaama.",
+    "encarts": {
+      "defi": "Ndarnde ñalnde",
+      "direct": "E sahaa oo",
+      "mot": "Konngol ñalnde",
+      "proverbe": "Tindol ñalnde",
+      "vrai_ou_faux": "Goonga walla fenaande",
+      "idee": "Miijo",
+      "recette": "Defte",
+      "amis": "Yiɓɓe"
+    },
+    "modes": {
+      "chaque_jour": "Ñalnde kala",
+      "selon_jour": "No ñalnde nde wayri",
+      "retire": "Ittaama"
+    }
   }
 }

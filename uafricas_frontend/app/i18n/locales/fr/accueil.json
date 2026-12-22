@@ -653,5 +653,53 @@
     "jeu_suivant": "Jeu suivant",
     "moins": "Moins de ce jeu",
     "tous_les_jeux": "Tous les jeux"
+  },
+  "aujourdhui": {
+    "titre": "Aujourd’hui pour vous",
+    "regler": "Régler",
+    "pays": "Le pays où vous vivez",
+    "choisir_pays": "Choisir un pays",
+    "fermer": "Fermer",
+    "en_direct": "En direct",
+    "rejoindre": "Rejoindre",
+    "mot_du_jour": "Mot du jour",
+    "lexique": "Le lexique",
+    "proverbe_africain": "Proverbe africain",
+    "garder": "Garder",
+    "garde": "Gardé",
+    "partager_le_votre": "Partager le vôtre",
+    "vrai": "Vrai",
+    "faux": "Faux",
+    "pourquoi": "Pourquoi ?",
+    "soutenir": "Soutenir",
+    "demandes": "Vous avez une demande d’amitié | Vous avez {n} demandes d’amitié",
+    "retrouver_texte": "Retrouvez celles et ceux que vous avez perdus de vue.",
+    "repondre": "Répondre",
+    "retrouver": "Retrouver des amis",
+    "options": "Options de l’encart « {encart} »",
+    "epingler": "Épingler : revient chaque jour",
+    "desepingler": "Ne plus épingler",
+    "masquer": "Masquer pour aujourd’hui",
+    "demain": "Revient demain avec d’autres encarts.",
+    "erreur": "La colonne n’a pas pu répondre. Réessayez.",
+    "epingle_ok": "Épinglé : il revient chaque jour.",
+    "desepingle_ok": "N’est plus épinglé.",
+    "masque_ok": "Masqué pour aujourd’hui.",
+    "pays_ok": "Pays enregistré.",
+    "encarts": {
+      "defi": "Défi du jour",
+      "direct": "Direct",
+      "mot": "Mot du jour",
+      "proverbe": "Proverbe du jour",
+      "vrai_ou_faux": "Vrai ou faux",
+      "idee": "Idée",
+      "recette": "Recette",
+      "amis": "Amis"
+    },
+    "modes": {
+      "chaque_jour": "Chaque jour",
+      "selon_jour": "Selon le jour",
+      "retire": "Retiré"
+    }
   }
 }

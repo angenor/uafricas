@@ -653,5 +653,53 @@
     "jeu_suivant": "Eré tó kàn",
     "moins": "Dín eré yìí kù",
     "tous_les_jeux": "Gbogbo eré"
+  },
+  "aujourdhui": {
+    "titre": "Òní fún ọ",
+    "regler": "Ètò",
+    "pays": "Orílẹ̀-èdè tí o ń gbé",
+    "choisir_pays": "Yan orílẹ̀-èdè",
+    "fermer": "Pa á dé",
+    "en_direct": "Ní tààràtà",
+    "rejoindre": "Darapọ̀",
+    "mot_du_jour": "Ọ̀rọ̀ ọjọ́",
+    "lexique": "Àkójọ ọ̀rọ̀",
+    "proverbe_africain": "Òwe Áfíríkà",
+    "garder": "Pa á mọ́",
+    "garde": "A ti pa á mọ́",
+    "partager_le_votre": "Pín tìrẹ",
+    "vrai": "Òótọ́",
+    "faux": "Irọ́",
+    "pourquoi": "Kí nìdí?",
+    "soutenir": "Ṣàtìlẹ́yìn",
+    "demandes": "O ní ìbéèrè ọ̀rẹ́ kan | O ní ìbéèrè ọ̀rẹ́ {n}",
+    "retrouver_texte": "Wá àwọn tí o ti pàdánù.",
+    "repondre": "Fèsì",
+    "retrouver": "Wá àwọn ọ̀rẹ́",
+    "options": "Àṣàyàn «{encart}»",
+    "epingler": "Lẹ̀ ẹ́: ó ń padà lójoojúmọ́",
+    "desepingler": "Yọ ìlẹ̀ kúrò",
+    "masquer": "Fi pamọ́ fún òní",
+    "demain": "Ó ń padà lọ́la pẹ̀lú àwọn káàdì míràn.",
+    "erreur": "Ọ̀wọ̀n náà kò lè fèsì. Tún gbìyànjú.",
+    "epingle_ok": "A ti lẹ̀ ẹ́: ó ń padà lójoojúmọ́.",
+    "desepingle_ok": "Kò sí ní ìlẹ̀ mọ́.",
+    "masque_ok": "A fi pamọ́ fún òní.",
+    "pays_ok": "A ti fi orílẹ̀-èdè pamọ́.",
+    "encarts": {
+      "defi": "Ìpèníjà ọjọ́",
+      "direct": "Tààràtà",
+      "mot": "Ọ̀rọ̀ ọjọ́",
+      "proverbe": "Òwe ọjọ́",
+      "vrai_ou_faux": "Òótọ́ tàbí irọ́",
+      "idee": "Èrò",
+      "recette": "Ìlànà oúnjẹ",
+      "amis": "Àwọn ọ̀rẹ́"
+    },
+    "modes": {
+      "chaque_jour": "Lójoojúmọ́",
+      "selon_jour": "Gẹ́gẹ́ bí ọjọ́",
+      "retire": "A ti yọ ọ́"
+    }
   }
 }

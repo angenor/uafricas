@@ -653,5 +653,53 @@
     "jeu_suivant": "Juego siguiente",
     "moins": "Menos de este juego",
     "tous_les_jeux": "Todos los juegos"
+  },
+  "aujourdhui": {
+    "titre": "Hoy para ti",
+    "regler": "Ajustar",
+    "pays": "El país donde vives",
+    "choisir_pays": "Elige un país",
+    "fermer": "Cerrar",
+    "en_direct": "En directo",
+    "rejoindre": "Unirse",
+    "mot_du_jour": "Palabra del día",
+    "lexique": "El léxico",
+    "proverbe_africain": "Proverbio africano",
+    "garder": "Guardar",
+    "garde": "Guardado",
+    "partager_le_votre": "Comparte el tuyo",
+    "vrai": "Verdadero",
+    "faux": "Falso",
+    "pourquoi": "¿Por qué?",
+    "soutenir": "Apoyar",
+    "demandes": "Tienes una solicitud de amistad | Tienes {n} solicitudes de amistad",
+    "retrouver_texte": "Reencuentra a quienes perdiste de vista.",
+    "repondre": "Responder",
+    "retrouver": "Buscar amigos",
+    "options": "Opciones de «{encart}»",
+    "epingler": "Fijar: vuelve cada día",
+    "desepingler": "Dejar de fijar",
+    "masquer": "Ocultar por hoy",
+    "demain": "Vuelve mañana con otros recuadros.",
+    "erreur": "La columna no pudo responder. Inténtalo de nuevo.",
+    "epingle_ok": "Fijado: vuelve cada día.",
+    "desepingle_ok": "Ya no está fijado.",
+    "masque_ok": "Oculto por hoy.",
+    "pays_ok": "País guardado.",
+    "encarts": {
+      "defi": "Reto del día",
+      "direct": "Directo",
+      "mot": "Palabra del día",
+      "proverbe": "Proverbio del día",
+      "vrai_ou_faux": "Verdadero o falso",
+      "idee": "Idea",
+      "recette": "Receta",
+      "amis": "Amigos"
+    },
+    "modes": {
+      "chaque_jour": "Cada día",
+      "selon_jour": "Según el día",
+      "retire": "Retirado"
+    }
   }
 }

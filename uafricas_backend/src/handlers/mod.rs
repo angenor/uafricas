@@ -78,6 +78,7 @@ pub mod zlecaf_referent;
 pub mod partenaires;
 pub mod fil;
 pub mod fil_jeux;
+pub mod aujourdhui;
 pub mod reactions;
 pub mod publications;
 pub mod fil_contenus;

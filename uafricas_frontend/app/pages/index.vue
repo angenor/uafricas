@@ -508,13 +508,14 @@ onMounted(async () => {
     </div>
 
     <template #rail>
-      <FilEncartDefi
-        v-if="userStore.isAuthenticated"
+      <FilAujourdhuiPourVous
         ref="encartDefi"
+        :envie="choix.envie"
         @relever="(d: DefiAfricanite) => ouvrirAfricanite(d)"
         @photo="(d: DuelAPI) => ouvrirAfricanite(null, d)"
         @duel="ouvrirDuel"
         @message="notifier"
+        @proverbe="ouvrirComposeur()"
       />
       <FilFiltrerLeFil
         :model-value="choix.application"

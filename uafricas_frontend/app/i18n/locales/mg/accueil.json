@@ -653,5 +653,53 @@
     "jeu_suivant": "Lalao manaraka",
     "moins": "Ahenao ity lalao ity",
     "tous_les_jeux": "Lalao rehetra"
+  },
+  "aujourdhui": {
+    "titre": "Anio ho anao",
+    "regler": "Fandrindrana",
+    "pays": "Ny firenena onenanao",
+    "choisir_pays": "Misafidiana firenena",
+    "fermer": "Hidio",
+    "en_direct": "Mivantana",
+    "rejoindre": "Midira",
+    "mot_du_jour": "Teny androany",
+    "lexique": "Ny rakibolana",
+    "proverbe_africain": "Ohabolana afrikana",
+    "garder": "Tehirizo",
+    "garde": "Voatahiry",
+    "partager_le_votre": "Zarao ny anao",
+    "vrai": "Marina",
+    "faux": "Diso",
+    "pourquoi": "Nahoana?",
+    "soutenir": "Tohano",
+    "demandes": "Manana fangatahana ho namana iray ianao | Manana fangatahana ho namana {n} ianao",
+    "retrouver_texte": "Tadiavo ireo very hevitra taminao.",
+    "repondre": "Valio",
+    "retrouver": "Hitady namana",
+    "options": "Safidin’ny «{encart}»",
+    "epingler": "Apetaho: miverina isan’andro",
+    "desepingler": "Esory ny fametahana",
+    "masquer": "Afeno anio",
+    "demain": "Miverina rahampitso miaraka amin’ny karatra hafa.",
+    "erreur": "Tsy nahavaly ny tsanganana. Andramo indray.",
+    "epingle_ok": "Voapetaka: miverina isan’andro.",
+    "desepingle_ok": "Tsy voapetaka intsony.",
+    "masque_ok": "Nafenina anio.",
+    "pays_ok": "Voatahiry ny firenena.",
+    "encarts": {
+      "defi": "Fanamby androany",
+      "direct": "Mivantana",
+      "mot": "Teny androany",
+      "proverbe": "Ohabolana androany",
+      "vrai_ou_faux": "Marina sa diso",
+      "idee": "Hevitra",
+      "recette": "Fomba fahandro",
+      "amis": "Namana"
+    },
+    "modes": {
+      "chaque_jour": "Isan’andro",
+      "selon_jour": "Arakaraka ny andro",
+      "retire": "Nesorina"
+    }
   }
 }

@@ -653,5 +653,53 @@
     "jeu_suivant": "Next game",
     "moins": "Less of this game",
     "tous_les_jeux": "All games"
+  },
+  "aujourdhui": {
+    "titre": "Today for you",
+    "regler": "Settings",
+    "pays": "The country you live in",
+    "choisir_pays": "Choose a country",
+    "fermer": "Close",
+    "en_direct": "Live",
+    "rejoindre": "Join",
+    "mot_du_jour": "Word of the day",
+    "lexique": "The lexicon",
+    "proverbe_africain": "African proverb",
+    "garder": "Keep",
+    "garde": "Kept",
+    "partager_le_votre": "Share yours",
+    "vrai": "True",
+    "faux": "False",
+    "pourquoi": "Why?",
+    "soutenir": "Support",
+    "demandes": "You have a friend request | You have {n} friend requests",
+    "retrouver_texte": "Find the people you lost touch with.",
+    "repondre": "Reply",
+    "retrouver": "Find friends",
+    "options": "Options for “{encart}”",
+    "epingler": "Pin: comes back every day",
+    "desepingler": "Unpin",
+    "masquer": "Hide for today",
+    "demain": "Comes back tomorrow with other cards.",
+    "erreur": "The column couldn’t answer. Try again.",
+    "epingle_ok": "Pinned: it comes back every day.",
+    "desepingle_ok": "No longer pinned.",
+    "masque_ok": "Hidden for today.",
+    "pays_ok": "Country saved.",
+    "encarts": {
+      "defi": "Challenge of the day",
+      "direct": "Live",
+      "mot": "Word of the day",
+      "proverbe": "Proverb of the day",
+      "vrai_ou_faux": "True or false",
+      "idee": "Idea",
+      "recette": "Recipe",
+      "amis": "Friends"
+    },
+    "modes": {
+      "chaque_jour": "Every day",
+      "selon_jour": "Depending on the day",
+      "retire": "Removed"
+    }
   }
 }

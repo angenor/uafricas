@@ -653,5 +653,53 @@
     "jeu_suivant": "Umdlalo olandelayo",
     "moins": "Okuncane kwalo mdlalo",
     "tous_les_jeux": "Yonke imidlalo"
+  },
+  "aujourdhui": {
+    "titre": "Namuhla ngawe",
+    "regler": "Hlela",
+    "pays": "Izwe ohlala kulo",
+    "choisir_pays": "Khetha izwe",
+    "fermer": "Vala",
+    "en_direct": "Bukhoma",
+    "rejoindre": "Joyina",
+    "mot_du_jour": "Igama losuku",
+    "lexique": "Isichazamazwi",
+    "proverbe_africain": "Isaga sase-Afrika",
+    "garder": "Gcina",
+    "garde": "Kugciniwe",
+    "partager_le_votre": "Yabelana ngesakho",
+    "vrai": "Kuyiqiniso",
+    "faux": "Akulona iqiniso",
+    "pourquoi": "Kungani?",
+    "soutenir": "Sekela",
+    "demandes": "Unesicelo sobungane | Unezicelo zobungane ezingu-{n}",
+    "retrouver_texte": "Thola labo olahlekelwe yibo.",
+    "repondre": "Phendula",
+    "retrouver": "Thola abangane",
+    "options": "Okukhethwa kukho kwe-«{encart}»",
+    "epingler": "Phina: libuya nsuku zonke",
+    "desepingler": "Susa ukuphina",
+    "masquer": "Fihla namuhla",
+    "demain": "Libuya kusasa namanye amakhadi.",
+    "erreur": "Ikholomu ayikwazanga ukuphendula. Zama futhi.",
+    "epingle_ok": "Liphiniwe: libuya nsuku zonke.",
+    "desepingle_ok": "Alisaphiniwe.",
+    "masque_ok": "Lifihliwe namuhla.",
+    "pays_ok": "Izwe ligciniwe.",
+    "encarts": {
+      "defi": "Inselelo yosuku",
+      "direct": "Bukhoma",
+      "mot": "Igama losuku",
+      "proverbe": "Isaga sosuku",
+      "vrai_ou_faux": "Iqiniso noma amanga",
+      "idee": "Umbono",
+      "recette": "Iresiphi",
+      "amis": "Abangane"
+    },
+    "modes": {
+      "chaque_jour": "Nsuku zonke",
+      "selon_jour": "Ngokosuku",
+      "retire": "Kususiwe"
+    }
   }
 }

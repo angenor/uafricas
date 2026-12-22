@@ -653,5 +653,53 @@
     "jeu_suivant": "اللعبة التالية",
     "moins": "أقل من هذه اللعبة",
     "tous_les_jeux": "كل الألعاب"
+  },
+  "aujourdhui": {
+    "titre": "اليوم من أجلك",
+    "regler": "الإعدادات",
+    "pays": "البلد الذي تعيش فيه",
+    "choisir_pays": "اختر بلدًا",
+    "fermer": "إغلاق",
+    "en_direct": "مباشر",
+    "rejoindre": "انضم",
+    "mot_du_jour": "كلمة اليوم",
+    "lexique": "المعجم",
+    "proverbe_africain": "مثل أفريقي",
+    "garder": "احتفظ",
+    "garde": "محفوظ",
+    "partager_le_votre": "شارك مثلك",
+    "vrai": "صحيح",
+    "faux": "خطأ",
+    "pourquoi": "لماذا؟",
+    "soutenir": "ادعم",
+    "demandes": "لديك طلب صداقة | لديك {n} طلبات صداقة",
+    "retrouver_texte": "اعثر على من فقدت أثرهم.",
+    "repondre": "رُدّ",
+    "retrouver": "ابحث عن أصدقاء",
+    "options": "خيارات «{encart}»",
+    "epingler": "ثبّت: يعود كل يوم",
+    "desepingler": "إلغاء التثبيت",
+    "masquer": "إخفاء اليوم",
+    "demain": "يعود غدًا مع بطاقات أخرى.",
+    "erreur": "تعذّر على العمود الرد. حاول مجددًا.",
+    "epingle_ok": "مثبّت: يعود كل يوم.",
+    "desepingle_ok": "لم يعد مثبّتًا.",
+    "masque_ok": "مخفي اليوم.",
+    "pays_ok": "تم حفظ البلد.",
+    "encarts": {
+      "defi": "تحدّي اليوم",
+      "direct": "مباشر",
+      "mot": "كلمة اليوم",
+      "proverbe": "مثل اليوم",
+      "vrai_ou_faux": "صحيح أم خطأ",
+      "idee": "فكرة",
+      "recette": "وصفة",
+      "amis": "الأصدقاء"
+    },
+    "modes": {
+      "chaque_jour": "كل يوم",
+      "selon_jour": "حسب اليوم",
+      "retire": "مُزال"
+    }
   }
 }

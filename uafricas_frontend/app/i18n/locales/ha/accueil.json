@@ -653,5 +653,53 @@
     "jeu_suivant": "Wasa na gaba",
     "moins": "Rage wannan wasan",
     "tous_les_jeux": "Duk wasanni"
+  },
+  "aujourdhui": {
+    "titre": "Yau gare ka",
+    "regler": "Saituna",
+    "pays": "Ƙasar da kake zaune",
+    "choisir_pays": "Zaɓi ƙasa",
+    "fermer": "Rufe",
+    "en_direct": "Kai tsaye",
+    "rejoindre": "Shiga",
+    "mot_du_jour": "Kalmar yau",
+    "lexique": "Ƙamus",
+    "proverbe_africain": "Karin maganar Afirka",
+    "garder": "Ajiye",
+    "garde": "An ajiye",
+    "partager_le_votre": "Raba naka",
+    "vrai": "Gaskiya",
+    "faux": "Ƙarya",
+    "pourquoi": "Me ya sa?",
+    "soutenir": "Goyi baya",
+    "demandes": "Kana da buƙatar abota | Kana da buƙatun abota {n}",
+    "retrouver_texte": "Nemo waɗanda ka rasa labarinsu.",
+    "repondre": "Amsa",
+    "retrouver": "Nemo abokai",
+    "options": "Zaɓuɓɓukan «{encart}»",
+    "epingler": "Liƙa: yana dawowa kowace rana",
+    "desepingler": "Cire liƙa",
+    "masquer": "Ɓoye na yau",
+    "demain": "Zai dawo gobe da wasu katuna.",
+    "erreur": "Shafin bai iya amsawa ba. Sake gwadawa.",
+    "epingle_ok": "An liƙa: yana dawowa kowace rana.",
+    "desepingle_ok": "Ba a liƙa ba yanzu.",
+    "masque_ok": "An ɓoye na yau.",
+    "pays_ok": "An ajiye ƙasa.",
+    "encarts": {
+      "defi": "Ƙalubalen yau",
+      "direct": "Kai tsaye",
+      "mot": "Kalmar yau",
+      "proverbe": "Karin maganar yau",
+      "vrai_ou_faux": "Gaskiya ko ƙarya",
+      "idee": "Ra’ayi",
+      "recette": "Girki",
+      "amis": "Abokai"
+    },
+    "modes": {
+      "chaque_jour": "Kowace rana",
+      "selon_jour": "Gwargwadon rana",
+      "retire": "An cire"
+    }
   }
 }

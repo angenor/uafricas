@@ -653,5 +653,53 @@
     "jeu_suivant": "ቀጣይ ጨዋታ",
     "moins": "ከዚህ ጨዋታ ያነሰ",
     "tous_les_jeux": "ሁሉም ጨዋታዎች"
+  },
+  "aujourdhui": {
+    "titre": "ዛሬ ለእርስዎ",
+    "regler": "ቅንብር",
+    "pays": "የሚኖሩበት ሀገር",
+    "choisir_pays": "ሀገር ይምረጡ",
+    "fermer": "ዝጋ",
+    "en_direct": "በቀጥታ",
+    "rejoindre": "ይቀላቀሉ",
+    "mot_du_jour": "የዕለቱ ቃል",
+    "lexique": "መዝገበ ቃላት",
+    "proverbe_africain": "የአፍሪካ ምሳሌ",
+    "garder": "አስቀምጥ",
+    "garde": "ተቀምጧል",
+    "partager_le_votre": "የእርስዎን ያጋሩ",
+    "vrai": "እውነት",
+    "faux": "ሐሰት",
+    "pourquoi": "ለምን?",
+    "soutenir": "ይደግፉ",
+    "demandes": "የጓደኝነት ጥያቄ አለዎት | {n} የጓደኝነት ጥያቄዎች አለዎት",
+    "retrouver_texte": "የጠፉብዎትን ሰዎች ያግኙ።",
+    "repondre": "ይመልሱ",
+    "retrouver": "ጓደኞችን ያግኙ",
+    "options": "የ«{encart}» አማራጮች",
+    "epingler": "ይሰኩ፦ በየቀኑ ይመለሳል",
+    "desepingler": "ከመሰካት ያንሱ",
+    "masquer": "ለዛሬ ደብቅ",
+    "demain": "ነገ በሌሎች ካርዶች ይመለሳል።",
+    "erreur": "ዓምዱ መልስ መስጠት አልቻለም። እንደገና ይሞክሩ።",
+    "epingle_ok": "ተሰክቷል፦ በየቀኑ ይመለሳል።",
+    "desepingle_ok": "ከእንግዲህ አልተሰካም።",
+    "masque_ok": "ለዛሬ ተደብቋል።",
+    "pays_ok": "ሀገር ተቀምጧል።",
+    "encarts": {
+      "defi": "የዕለቱ ፈተና",
+      "direct": "ቀጥታ",
+      "mot": "የዕለቱ ቃል",
+      "proverbe": "የዕለቱ ምሳሌ",
+      "vrai_ou_faux": "እውነት ወይስ ሐሰት",
+      "idee": "ሐሳብ",
+      "recette": "የምግብ አሰራር",
+      "amis": "ጓደኞች"
+    },
+    "modes": {
+      "chaque_jour": "በየቀኑ",
+      "selon_jour": "እንደ ቀኑ",
+      "retire": "ተወግዷል"
+    }
   }
 }

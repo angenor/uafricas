@@ -653,5 +653,53 @@
     "jeu_suivant": "Lisano oyo elandi",
     "moins": "Moke ya lisano oyo",
     "tous_les_jeux": "Masano nyonso"
+  },
+  "aujourdhui": {
+    "titre": "Lelo mpo na yo",
+    "regler": "Bobongisi",
+    "pays": "Mboka oyo ofandi",
+    "choisir_pays": "Pona mboka",
+    "fermer": "Kanga",
+    "en_direct": "Na mbala moko",
+    "rejoindre": "Kota",
+    "mot_du_jour": "Liloba ya mokolo",
+    "lexique": "Bokebisi ya maloba",
+    "proverbe_africain": "Lisese ya Afrika",
+    "garder": "Bomba",
+    "garde": "Ebombami",
+    "partager_le_votre": "Kabola oyo ya yo",
+    "vrai": "Solo",
+    "faux": "Lokuta",
+    "pourquoi": "Mpo na nini?",
+    "soutenir": "Sunga",
+    "demandes": "Ozali na bosenga moko ya boninga | Ozali na bisenga {n} ya boninga",
+    "retrouver_texte": "Luka baye obungisaki.",
+    "repondre": "Yanola",
+    "retrouver": "Luka baninga",
+    "options": "Maponi ya «{encart}»",
+    "epingler": "Kangisa: ezongaka mokolo nyonso",
+    "desepingler": "Longola bokangisi",
+    "masquer": "Bomba mpo na lelo",
+    "demain": "Ekozonga lobi na bakarte mosusu.",
+    "erreur": "Etuluku ekoki koyanola te. Meka lisusu.",
+    "epingle_ok": "Ekangisami: ezongaka mokolo nyonso.",
+    "desepingle_ok": "Ekangisami lisusu te.",
+    "masque_ok": "Ebombami mpo na lelo.",
+    "pays_ok": "Mboka ebombami.",
+    "encarts": {
+      "defi": "Mokakatano ya mokolo",
+      "direct": "Na mbala moko",
+      "mot": "Liloba ya mokolo",
+      "proverbe": "Lisese ya mokolo",
+      "vrai_ou_faux": "Solo to lokuta",
+      "idee": "Likanisi",
+      "recette": "Bolambi",
+      "amis": "Baninga"
+    },
+    "modes": {
+      "chaque_jour": "Mokolo nyonso",
+      "selon_jour": "Engebene mokolo",
+      "retire": "Elongolami"
+    }
   }
 }

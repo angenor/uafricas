@@ -653,5 +653,53 @@
     "jeu_suivant": "Egwuregwu na-esote",
     "moins": "Belata egwuregwu a",
     "tous_les_jeux": "Egwuregwu niile"
+  },
+  "aujourdhui": {
+    "titre": "Taa maka gị",
+    "regler": "Ntọala",
+    "pays": "Obodo ị bi",
+    "choisir_pays": "Họrọ obodo",
+    "fermer": "Mechie",
+    "en_direct": "Ndụ",
+    "rejoindre": "Sonye",
+    "mot_du_jour": "Okwu ụbọchị",
+    "lexique": "Nchịkọta okwu",
+    "proverbe_africain": "Ilu Afrịka",
+    "garder": "Debe",
+    "garde": "Edebere",
+    "partager_le_votre": "Kesaa nke gị",
+    "vrai": "Eziokwu",
+    "faux": "Ụgha",
+    "pourquoi": "Gịnị kpatara?",
+    "soutenir": "Kwado",
+    "demandes": "Ị nwere arịrịọ enyi | Ị nwere arịrịọ enyi {n}",
+    "retrouver_texte": "Chọta ndị ị tụfuru.",
+    "repondre": "Zaa",
+    "retrouver": "Chọta ndị enyi",
+    "options": "Nhọrọ «{encart}»",
+    "epingler": "Kpachie: ọ na-alọta kwa ụbọchị",
+    "desepingler": "Wepụ mkpachi",
+    "masquer": "Zoo maka taa",
+    "demain": "Ọ ga-alọta echi ya na kaadị ndị ọzọ.",
+    "erreur": "Kọlụm ahụ enweghị ike ịza. Nwaa ọzọ.",
+    "epingle_ok": "Ekpachiri: ọ na-alọta kwa ụbọchị.",
+    "desepingle_ok": "Ekpachighị ya ọzọ.",
+    "masque_ok": "Ezoro maka taa.",
+    "pays_ok": "Echekwala obodo.",
+    "encarts": {
+      "defi": "Ịma aka ụbọchị",
+      "direct": "Ndụ",
+      "mot": "Okwu ụbọchị",
+      "proverbe": "Ilu ụbọchị",
+      "vrai_ou_faux": "Eziokwu ma ọ bụ ụgha",
+      "idee": "Echiche",
+      "recette": "Nri",
+      "amis": "Ndị enyi"
+    },
+    "modes": {
+      "chaque_jour": "Kwa ụbọchị",
+      "selon_jour": "Dabere n’ụbọchị",
+      "retire": "Ewepụrụ"
+    }
   }
 }
