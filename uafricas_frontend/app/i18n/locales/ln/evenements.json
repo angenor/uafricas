@@ -292,5 +292,43 @@
     "filtres": "Bopono",
     "annee": "Mobu",
     "zone": "Esika"
+  },
+  "suivi": {
+    "question": "Ndenge nini ya kolanda yango na mosika?",
+    "choix": {
+      "africalive": "Na mbala moko na Africalive",
+      "page": "Lokasa to réseau social",
+      "sur_place": "Kaka na esika"
+    },
+    "lien": "Lien ya lokasa, ya live to ya visio",
+    "a_distance": "Kolanda na mosika",
+    "sans_lien": "Soki lien ezali te, kaka baye bazali wana bakomona yango.",
+    "ajouter_lien": "Bakisa lien",
+    "ajouter": "Bakisa",
+    "annuler": "Kozongisa",
+    "me_prevenir": "Kundolisa ngai",
+    "serez_prevenu": "Bakokundolisa yo",
+    "par_email": "Mpe na e-mail",
+    "dans_min": "na miniti {n}",
+    "dans_h": "na ngonga {n}",
+    "rejoindre_direct": "Kota na live",
+    "fini": "Esili",
+    "revoir": "Tala lisusu",
+    "sur_place": "Na esika",
+    "voir_page": "Tala lokasa",
+    "suivre_sur": "Landa na {nom}",
+    "rejoindre_sur": "Kota na {nom}",
+    "erreurs": {
+      "choisir": "Loba ndenge ya kolanda likambo na mosika.",
+      "lien": "Lien esengeli kobanda na https:// mpe kolakisa adrese.",
+      "rappel": "Bakoki te kobomba bokundoli.",
+      "enregistrer": "Bakoki te kobomba lien."
+    }
+  },
+  "desabonnement": {
+    "titre": "Bokundoli ya likambo",
+    "fait": "Okozwa lisusu e-mail te mpo na «{titre}». Bokundoli etikali na bansango ya site.",
+    "erreur": "Lien oyo ya kolongola nkombo ezali malamu te.",
+    "retour": "Tala makambo"
   }
 }

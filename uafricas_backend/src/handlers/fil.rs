@@ -165,6 +165,7 @@ pub async fn fil(
     let fin = (offset + limite).min(c.cartes.len());
     let mut cartes = c.cartes.get(offset..fin).map(<[Value]>::to_vec).unwrap_or_default();
     joindre_reactions(pool.get_ref(), &mut cartes, lecteur).await;
+    joindre_rappels(pool.get_ref(), &mut cartes, lecteur).await;
     let suivant = (fin < c.cartes.len()).then(|| format!("{id}.{fin}"));
 
     Ok(HttpResponse::Ok().json(ApiResponse {
@@ -335,6 +336,24 @@ async fn joindre_reactions(pool: &PgPool, cartes: &mut [Value], lecteur: Option<
             if let Some(o) = c.as_object_mut() {
                 o.insert("reactions".into(), serde_json::to_value(r).unwrap_or(Value::Null));
             }
+        }
+    }
+}
+
+/// « Me prévenir » du lecteur sur les événements de la page, lu à chaque
+/// page comme les réactions (la composition gardée ne le fige pas).
+async fn joindre_rappels(pool: &PgPool, cartes: &mut [Value], lecteur: Option<Uuid>) {
+    let Some(moi) = lecteur else { return };
+    let id_evenement = |c: &Value| -> Option<Uuid> {
+        (c.get("genre")?.as_str()? == "evenement").then(|| uuid(c, &["donnee", "id"]))?
+    };
+    let ids: Vec<Uuid> = cartes.iter().filter_map(id_evenement).collect();
+    let rappels = evenements::mes_rappels(pool, moi, &ids).await;
+    for c in cartes.iter_mut() {
+        let Some(id) = id_evenement(c) else { continue };
+        let rappel = rappels.get(&id).map(|e| json!({ "actif": true, "par_email": e })).unwrap_or(json!({ "actif": false, "par_email": false }));
+        if let Some(d) = c.get_mut("donnee").and_then(Value::as_object_mut) {
+            d.insert("rappel".into(), rappel);
         }
     }
 }

@@ -118,6 +118,7 @@ const handleSubmit = async (data: any) => {
       date_heure_fin: data.date_heure_fin,
       adresse: data.adresse,
       lien_en_ligne: data.lien_en_ligne,
+      suivi: data.suivi,
       nombre_places: data.nombre_places,
       type_organisateur: data.type_organisateur,
       contact_nom: data.contact_nom,

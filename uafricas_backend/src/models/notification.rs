@@ -79,6 +79,10 @@ pub mod africanite {
     pub const DUEL_REFUSE: &str = "africanite.duel_refuse";
 }
 
+pub mod evenement {
+    pub const RAPPEL: &str = "evenement.rappel";
+}
+
 pub mod identite {
     pub const VALIDEE: &str = "identite.validee";
     pub const REFUSEE: &str = "identite.refusee";

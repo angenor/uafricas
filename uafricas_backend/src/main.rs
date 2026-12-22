@@ -122,6 +122,7 @@ async fn main() -> std::io::Result<()> {
     // Notifications du jeu (feature 024) : la seule tournée périodique du jeu,
     // choisie pour pouvoir écrire par e-mail à un membre qui ne revient pas.
     services::jeu_notifications::demarrer(pool.clone(), smtp_config.clone());
+    services::evenement_rappels::demarrer(pool.clone(), smtp_config.clone());
 
     // Vidéos d'Africalive dont la conversion a été coupée par un arrêt.
     tokio::spawn(services::videos_africalive::reprendre(pool.clone(), upload_dir.clone()));

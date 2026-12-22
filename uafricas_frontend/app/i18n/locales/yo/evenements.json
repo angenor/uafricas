@@ -292,5 +292,43 @@
     "filtres": "Àwọn àṣẹ́",
     "annee": "Ọdún",
     "zone": "Ẹkùn"
+  },
+  "suivi": {
+    "question": "Báwo ni a ṣe lè tẹ̀lé e láti ọ̀nà jíjìn?",
+    "choix": {
+      "africalive": "Ní tààrà lórí Africalive",
+      "page": "Ojú-ìwé tàbí ìkànnì àwùjọ",
+      "sur_place": "Ní ojú-ìṣẹ̀lẹ̀ nìkan"
+    },
+    "lien": "Ìjápọ̀ ojú-ìwé, ìgbéjáde tààrà tàbí ìpè fídíò",
+    "a_distance": "Tẹ̀lé láti ọ̀nà jíjìn",
+    "sans_lien": "Láìsí ìjápọ̀, àwọn tó wà níbẹ̀ nìkan ni yóò rí i.",
+    "ajouter_lien": "Ṣàfikún ìjápọ̀",
+    "ajouter": "Ṣàfikún",
+    "annuler": "Fagilé",
+    "me_prevenir": "Rán mi létí",
+    "serez_prevenu": "A ó rán ọ létí",
+    "par_email": "Pẹ̀lú ímeèlì",
+    "dans_min": "ní ìṣẹ́jú {n}",
+    "dans_h": "ní wákàtí {n}",
+    "rejoindre_direct": "Darapọ̀ mọ́ ìgbéjáde tààrà",
+    "fini": "Ó ti parí",
+    "revoir": "Wò ó lẹ́ẹ̀kan sí i",
+    "sur_place": "Ní ojú-ìṣẹ̀lẹ̀",
+    "voir_page": "Wo ojú-ìwé náà",
+    "suivre_sur": "Tẹ̀lé lórí {nom}",
+    "rejoindre_sur": "Darapọ̀ lórí {nom}",
+    "erreurs": {
+      "choisir": "Sọ bí a ṣe lè tẹ̀lé ìṣẹ̀lẹ̀ náà láti ọ̀nà jíjìn.",
+      "lien": "Ìjápọ̀ gbọ́dọ̀ bẹ̀rẹ̀ pẹ̀lú https:// kí ó sì tọ́ka sí àdírẹ́sì.",
+      "rappel": "A kò lè fi ìránnilétí náà pamọ́.",
+      "enregistrer": "A kò lè fi ìjápọ̀ náà pamọ́."
+    }
+  },
+  "desabonnement": {
+    "titre": "Ìránnilétí ìṣẹ̀lẹ̀",
+    "fait": "O kò ní gba ímeèlì nípa «{titre}» mọ́. Ìránnilétí náà wà nínú àwọn ìfitónilétí ojú-òpó.",
+    "erreur": "Ìjápọ̀ ìyọkúrò yìí kò wúlò.",
+    "retour": "Wo àwọn ìṣẹ̀lẹ̀"
   }
 }

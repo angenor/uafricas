@@ -292,5 +292,43 @@
     "filtres": "Filters",
     "annee": "Year",
     "zone": "Area"
+  },
+  "suivi": {
+    "question": "How can people follow it remotely?",
+    "choix": {
+      "africalive": "Live on Africalive",
+      "page": "A page or social network",
+      "sur_place": "In person only"
+    },
+    "lien": "Link to the page, live stream or video call",
+    "a_distance": "Follow remotely",
+    "sans_lien": "Without a link, only those present will see it.",
+    "ajouter_lien": "Add a link",
+    "ajouter": "Add",
+    "annuler": "Cancel",
+    "me_prevenir": "Remind me",
+    "serez_prevenu": "You’ll be reminded",
+    "par_email": "By e-mail too",
+    "dans_min": "in {n} min",
+    "dans_h": "in {n} h",
+    "rejoindre_direct": "Join the live",
+    "fini": "It’s over",
+    "revoir": "Watch again",
+    "sur_place": "In person",
+    "voir_page": "See the page",
+    "suivre_sur": "Follow on {nom}",
+    "rejoindre_sur": "Join on {nom}",
+    "erreurs": {
+      "choisir": "Say how the event can be followed remotely.",
+      "lien": "The link must start with https:// and point to an address.",
+      "rappel": "The reminder could not be saved.",
+      "enregistrer": "The link could not be saved."
+    }
+  },
+  "desabonnement": {
+    "titre": "Event reminder",
+    "fait": "You will no longer get e-mails for “{titre}”. The reminder stays in the site’s notifications.",
+    "erreur": "This unsubscribe link is not valid.",
+    "retour": "See events"
   }
 }

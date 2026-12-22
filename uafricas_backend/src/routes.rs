@@ -1093,12 +1093,17 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("", web::post().to(evenements::creer_evenement))
                     // Gestion par l'organisateur (membre), declare avant /{id}
                     .route("/mes-evenements", web::get().to(evenements::lister_mes_evenements))
+                    // Avant « /{id} » : un segment littéral serait lu comme un identifiant.
+                    .route("/rappels/desabonnement", web::post().to(evenements::desabonner_rappel))
                     .route("/{id}", web::get().to(evenements::obtenir_evenement))
                     .route("/{id}", web::put().to(evenements::modifier_mon_evenement))
                     .route("/{id}", web::delete().to(evenements::supprimer_mon_evenement))
                     .route("/{id}/couverture", web::post().to(evenements::changer_couverture_mon_evenement))
                     .route("/{id}/inscrits", web::get().to(evenements::lister_inscrits_mon_evenement))
                     .route("/{id}/inscription", web::post().to(evenements::inscrire_evenement))
+                    .route("/{id}/suivi", web::put().to(evenements::definir_suivi))
+                    .route("/{id}/rappel", web::post().to(evenements::poser_rappel))
+                    .route("/{id}/rappel", web::delete().to(evenements::retirer_rappel))
                     // Direct en streaming (feature 001-evenements-streaming)
                     .route("/{id}/direct", web::get().to(evenement_streaming::etat_direct))
                     .route("/{id}/direct/rejoindre", web::post().to(evenement_streaming::rejoindre))

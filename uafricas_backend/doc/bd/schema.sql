@@ -324,6 +324,7 @@
 \ir schemas/82_social_reaction.sql
 \ir schemas/83_social_publication.sql
 \ir schemas/84_social_africanite_defis.sql
+\ir schemas/85_evenement_suivi_rappels.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════
