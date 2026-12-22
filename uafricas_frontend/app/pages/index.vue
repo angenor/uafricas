@@ -426,13 +426,6 @@ onMounted(async () => {
             </i18n-t>
             <button type="button" class="ms-2 font-semibold text-af-chocolat underline underline-offset-[3px]" @click="toutRevoir">{{ t('accueil.fin.tout_revoir') }}</button>
           </p>
-          <!-- La phrase de l'envie, soulignée des cinq couleurs du continent. -->
-          <h2 class="w-fit text-[20px]/[1.3] text-af-encre">
-            {{ t(envieChoisie.phrase) }}
-            <span class="mt-1.5 grid h-1 grid-cols-5" aria-hidden="true">
-              <span class="bg-af-chocolat" /><span class="bg-af-or" /><span class="bg-af-orange" /><span class="bg-af-vert" /><span class="bg-af-indigo" />
-            </span>
-          </h2>
         </template>
       </div>
 
