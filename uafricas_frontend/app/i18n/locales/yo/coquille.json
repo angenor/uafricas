@@ -64,7 +64,15 @@
     "mes_supports": "Àwọn ìkànnì ìròyìn mi",
     "invitations_medias": "Àwọn ìpè ìròyìn",
     "propositions_medias": "Àwọn àbá ìròyìn",
-    "recommandations": "Àwọn ìmọ̀ràn"
+    "recommandations": "Àwọn ìmọ̀ràn",
+    "aide": {
+      "profil": "Fọ́tò, àlàyé, ta ló ń rí kí ni",
+      "engagement": "Àmì, ìpele àti bájì rẹ",
+      "activites": "Eré, ìpèníjà, líìgì àti ìtẹ̀léra",
+      "amis": "Àwọn ọ̀rẹ́ rẹ àti ìbéèrè tó dé",
+      "contributions": "Ohun tí o ti dábàá fún ojú-òpó",
+      "administration": "Ibi ìṣàkóso ẹgbẹ́"
+    }
   },
   "nav": {
     "fil": "Ìròyìn tuntun",
@@ -164,7 +172,8 @@
     "rechercher_placeholder": "Ẹ wá lórí AfricanS…",
     "mon_compte": "Àkọọ́lẹ̀ mi",
     "administration": "Ìṣàkóso",
-    "decouvrir": "Ṣàwárí AfricanS"
+    "decouvrir": "Ṣàwárí AfricanS",
+    "voir_ma_page": "Wo ojú-ìwé mi"
   },
   "lateral": {
     "attout": {

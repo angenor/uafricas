@@ -228,5 +228,18 @@
       }
     },
     "sur": "Motema ya AfricanS"
+  },
+  "appli": {
+    "sur": "Application AfricanS",
+    "titre": "Elongo na yo bisika nyonso",
+    "chapeau": "Compte moko, fil moko, na ba écran na yo nyonso.",
+    "web": "Na web",
+    "iphone": "Na iPhone",
+    "android": "Na Android",
+    "iphone_detail": "Na App Store",
+    "android_detail": "Na Google Play",
+    "ouvrir": "Fungola",
+    "installer": "Kotia",
+    "pied": "Baninga, bamposa mpe bansango na yo elandaka yo uta na écran moko tii na mosusu."
   }
 }

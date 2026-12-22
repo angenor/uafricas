@@ -64,7 +64,15 @@
     "mes_supports": "Ny haino aman-jery tantaniko",
     "invitations_medias": "Fanasana haino aman-jery",
     "propositions_medias": "Tolo-kevitra haino aman-jery",
-    "recommandations": "Tolo-kevitra"
+    "recommandations": "Tolo-kevitra",
+    "aide": {
+      "profil": "Sary, fampahalalana, iza no mahita inona",
+      "engagement": "Ny isa, ny haavo ary ny mari-pankasitrahanao",
+      "activites": "Lalao, fanamby, ligy ary andiany",
+      "amis": "Ny namanao sy ny fangatahana voaray",
+      "contributions": "Izay natolotrao ho an’ny tranonkala",
+      "administration": "Ny fitantanana ataon’ny ekipa"
+    }
   },
   "nav": {
     "fil": "Vaovao",
@@ -164,7 +172,8 @@
     "rechercher_placeholder": "Hikaroka ao amin'ny AfricanS…",
     "mon_compte": "Ny kaontiko",
     "administration": "Fitantanana",
-    "decouvrir": "Hahafantatra ny AfricanS"
+    "decouvrir": "Hahafantatra ny AfricanS",
+    "voir_ma_page": "Hijery ny pejiko"
   },
   "lateral": {
     "attout": {

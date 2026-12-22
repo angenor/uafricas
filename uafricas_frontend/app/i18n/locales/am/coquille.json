@@ -64,7 +64,15 @@
     "mes_supports": "የሚዲያ ጣቢያዎቼ",
     "invitations_medias": "የሚዲያ ግብዣዎች",
     "propositions_medias": "የሚዲያ ጥቆማዎች",
-    "recommandations": "ምክሮች"
+    "recommandations": "ምክሮች",
+    "aide": {
+      "profil": "ፎቶ፣ መረጃ፣ ማን ምን ያያል",
+      "engagement": "ነጥቦችዎ፣ ደረጃዎ፣ ባጆችዎ",
+      "activites": "ጨዋታዎች፣ ፈተናዎች፣ ሊግ እና ተከታታይ",
+      "amis": "ጓደኞችዎ እና የደረሱ ጥያቄዎች",
+      "contributions": "ለጣቢያው ያቀረቡት",
+      "administration": "የቡድኑ አስተዳደር"
+    }
   },
   "nav": {
     "fil": "የዜና ምግብ",
@@ -164,7 +172,8 @@
     "rechercher_placeholder": "በAfricanS ላይ ፈልግ…",
     "mon_compte": "መለያዬ",
     "administration": "አስተዳደር",
-    "decouvrir": "AfricanSን ያግኙ"
+    "decouvrir": "AfricanSን ያግኙ",
+    "voir_ma_page": "ገጼን ይመልከቱ"
   },
   "lateral": {
     "attout": {

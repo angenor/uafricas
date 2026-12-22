@@ -228,5 +228,18 @@
       }
     },
     "sur": "Ọkàn AfricanS"
+  },
+  "appli": {
+    "sur": "Ohun èlò AfricanS",
+    "titre": "Pẹ̀lú rẹ níbi gbogbo",
+    "chapeau": "Àkọọ́lẹ̀ kan náà, ìtàkùn kan náà, lórí gbogbo ojú-ìbòjú rẹ.",
+    "web": "Lórí wẹ́ẹ̀bù",
+    "iphone": "Lórí iPhone",
+    "android": "Lórí Android",
+    "iphone_detail": "Nínú App Store",
+    "android_detail": "Nínú Google Play",
+    "ouvrir": "Ṣí",
+    "installer": "Fi sórí ẹ̀rọ",
+    "pied": "Àwọn ọ̀rẹ́, ìfẹ́ àti ìfitónilétí rẹ ń tẹ̀lé ọ láti ojú-ìbòjú kan sí èkejì."
   }
 }

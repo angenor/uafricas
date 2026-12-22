@@ -64,7 +64,15 @@
     "mes_supports": "Mgbasa ozi m",
     "invitations_medias": "Oku mgbasa ozi",
     "propositions_medias": "Aro mgbasa ozi",
-    "recommandations": "Ndụmọdụ"
+    "recommandations": "Ndụmọdụ",
+    "aide": {
+      "profil": "Foto, ozi, onye na-ahụ gịnị",
+      "engagement": "Akara gị, ọkwa gị na baajị gị",
+      "activites": "Egwuregwu, ihe ịma aka, otu na usoro",
+      "amis": "Ndị enyi gị na arịrịọ natara",
+      "contributions": "Ihe ị tụrụ aro na saịtị",
+      "administration": "Ebe nchịkwa otu"
+    }
   },
   "nav": {
     "fil": "Akụkọ ndị ọhụrụ",
@@ -164,7 +172,8 @@
     "rechercher_placeholder": "Chọọ na AfricanS…",
     "mon_compte": "Akaụntụ m",
     "administration": "Nchịkwa",
-    "decouvrir": "Chọpụta AfricanS"
+    "decouvrir": "Chọpụta AfricanS",
+    "voir_ma_page": "Lee peeji m"
   },
   "lateral": {
     "attout": {

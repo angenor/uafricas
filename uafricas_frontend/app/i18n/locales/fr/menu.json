@@ -228,5 +228,18 @@
       }
     },
     "sur": "Le cœur d’AfricanS"
+  },
+  "appli": {
+    "sur": "L’application AfricanS",
+    "titre": "Partout avec vous",
+    "chapeau": "Le même compte, le même fil, sur tous vos écrans.",
+    "web": "Sur le web",
+    "iphone": "Sur iPhone",
+    "android": "Sur Android",
+    "iphone_detail": "Dans l’App Store",
+    "android_detail": "Dans Google Play",
+    "ouvrir": "Ouvrir",
+    "installer": "Installer",
+    "pied": "Vos amis, vos envies et vos notifications vous suivent d’un écran à l’autre."
   }
 }

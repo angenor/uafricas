@@ -64,7 +64,15 @@
     "mes_supports": "Bisaleli na ngai ya media",
     "invitations_medias": "Mabyangi ya media",
     "propositions_medias": "Bopendekisi ya media",
-    "recommandations": "Matatoli"
+    "recommandations": "Matatoli",
+    "aide": {
+      "profil": "Foto, makambo, nani amonaka nini",
+      "engagement": "Ba points, niveau mpe ba badges na yo",
+      "activites": "Masano, mikakatano, liga mpe molongo",
+      "amis": "Baninga na yo mpe masɛngi oyo okozwi",
+      "contributions": "Oyo opesaki na site",
+      "administration": "Esika ya boyangeli ya ekipe"
+    }
   },
   "nav": {
     "fil": "Makambo ya sika",
@@ -164,7 +172,8 @@
     "rechercher_placeholder": "Koluka na AfricanS…",
     "mon_compte": "Kɔnti na ngai",
     "administration": "Boyangeli ya site",
-    "decouvrir": "Koyeba AfricanS"
+    "decouvrir": "Koyeba AfricanS",
+    "voir_ma_page": "Tala lokasa na ngai"
   },
   "lateral": {
     "attout": {

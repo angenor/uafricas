@@ -228,5 +228,18 @@
       }
     },
     "sur": "Ɓernde AfricanS"
+  },
+  "appli": {
+    "sur": "Jaaɓnirgal AfricanS",
+    "titre": "E maa nokku kala",
+    "chapeau": "Konte gooto, fil gooto, e yiytirɗe maa fof.",
+    "web": "E geese",
+    "iphone": "E iPhone",
+    "android": "E Android",
+    "iphone_detail": "Nder App Store",
+    "android_detail": "Nder Google Play",
+    "ouvrir": "Uddit",
+    "installer": "Aaf",
+    "pied": "Sehilaaɓe maa, faale maa e tintine maa ina ndewa ma gila e yiytirde haa e goɗɗunde."
   }
 }

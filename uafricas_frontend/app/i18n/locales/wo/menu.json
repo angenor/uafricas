@@ -228,5 +228,18 @@
       }
     },
     "sur": "Xolu AfricanS"
+  },
+  "appli": {
+    "sur": "Appli AfricanS",
+    "titre": "Ak yaw fépp",
+    "chapeau": "Benn kont, benn fil, ci say écran yépp.",
+    "web": "Ci web bi",
+    "iphone": "Ci iPhone",
+    "android": "Ci Android",
+    "iphone_detail": "Ci App Store",
+    "android_detail": "Ci Google Play",
+    "ouvrir": "Ubbi",
+    "installer": "Samp",
+    "pied": "Say xarit, say bëgg-bëgg ak say yëgle dañu lay topp ci benn écran ba ci beneen."
   }
 }

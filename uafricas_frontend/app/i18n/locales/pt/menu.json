@@ -228,5 +228,18 @@
       }
     },
     "sur": "O coração da AfricanS"
+  },
+  "appli": {
+    "sur": "A aplicação AfricanS",
+    "titre": "Em todo o lado consigo",
+    "chapeau": "A mesma conta, o mesmo feed, em todos os seus ecrãs.",
+    "web": "Na web",
+    "iphone": "No iPhone",
+    "android": "No Android",
+    "iphone_detail": "Na App Store",
+    "android_detail": "No Google Play",
+    "ouvrir": "Abrir",
+    "installer": "Instalar",
+    "pied": "Os seus amigos, interesses e notificações seguem-no de ecrã em ecrã."
   }
 }

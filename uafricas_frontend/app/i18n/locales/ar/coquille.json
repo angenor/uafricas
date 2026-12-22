@@ -64,7 +64,15 @@
     "mes_supports": "وسائطي الإعلامية",
     "invitations_medias": "دعوات إعلامية",
     "propositions_medias": "اقتراحات إعلامية",
-    "recommandations": "التوصيات"
+    "recommandations": "التوصيات",
+    "aide": {
+      "profil": "الصورة والمعلومات ومن يرى ماذا",
+      "engagement": "نقاطك ومستواك وشاراتك",
+      "activites": "الألعاب والتحديات والدوري والسلسلة",
+      "amis": "أصدقاؤك والطلبات الواردة",
+      "contributions": "ما اقترحته على الموقع",
+      "administration": "لوحة إدارة الفريق"
+    }
   },
   "nav": {
     "fil": "آخر المستجدات",
@@ -164,7 +172,8 @@
     "rechercher_placeholder": "ابحث في AfricanS…",
     "mon_compte": "حسابي",
     "administration": "الإدارة",
-    "decouvrir": "اكتشف AfricanS"
+    "decouvrir": "اكتشف AfricanS",
+    "voir_ma_page": "عرض صفحتي"
   },
   "lateral": {
     "attout": {

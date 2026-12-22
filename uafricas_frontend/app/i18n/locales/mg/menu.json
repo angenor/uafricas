@@ -228,5 +228,18 @@
       }
     },
     "sur": "Ny fon’ny AfricanS"
+  },
+  "appli": {
+    "sur": "Ny rindranasa AfricanS",
+    "titre": "Miaraka aminao na aiza na aiza",
+    "chapeau": "Kaonty iray ihany, vaovao iray ihany, amin’ny efijery rehetra.",
+    "web": "Amin’ny tranonkala",
+    "iphone": "Amin’ny iPhone",
+    "android": "Amin’ny Android",
+    "iphone_detail": "Ao amin’ny App Store",
+    "android_detail": "Ao amin’ny Google Play",
+    "ouvrir": "Sokafy",
+    "installer": "Apetraka",
+    "pied": "Ny namanao, ny fanirianao ary ny fampahafantaranao dia manaraka anao amin’ny efijery rehetra."
   }
 }

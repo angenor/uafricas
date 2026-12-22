@@ -228,5 +228,18 @@
       }
     },
     "sur": "قلب AfricanS"
+  },
+  "appli": {
+    "sur": "تطبيق AfricanS",
+    "titre": "معك في كل مكان",
+    "chapeau": "الحساب نفسه والخلاصة نفسها على كل شاشاتك.",
+    "web": "على الويب",
+    "iphone": "على iPhone",
+    "android": "على Android",
+    "iphone_detail": "في App Store",
+    "android_detail": "في Google Play",
+    "ouvrir": "فتح",
+    "installer": "تثبيت",
+    "pied": "أصدقاؤك واهتماماتك وإشعاراتك تتبعك من شاشة إلى أخرى."
   }
 }

@@ -228,5 +228,18 @@
       }
     },
     "sur": "Inhliziyo ye-AfricanS"
+  },
+  "appli": {
+    "sur": "Uhlelo lwe-AfricanS",
+    "titre": "Nawe yonke indawo",
+    "chapeau": "I-akhawunti efanayo, okuphakelayo okufanayo, kuzo zonke izikrini zakho.",
+    "web": "Kuwebhu",
+    "iphone": "Ku-iPhone",
+    "android": "Ku-Android",
+    "iphone_detail": "Ku-App Store",
+    "android_detail": "Ku-Google Play",
+    "ouvrir": "Vula",
+    "installer": "Faka",
+    "pied": "Abangane bakho, izintshisekelo nezaziso zikulandela kusuka kwesinye isikrini kuya kwesinye."
   }
 }

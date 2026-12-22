@@ -228,5 +228,18 @@
       }
     },
     "sur": "Zuciyar AfricanS"
+  },
+  "appli": {
+    "sur": "Manhajar AfricanS",
+    "titre": "Tare da kai ko’ina",
+    "chapeau": "Asusu ɗaya, labarai iri ɗaya, a duk allonka.",
+    "web": "A yanar gizo",
+    "iphone": "A iPhone",
+    "android": "A Android",
+    "iphone_detail": "A App Store",
+    "android_detail": "A Google Play",
+    "ouvrir": "Buɗe",
+    "installer": "Shigar",
+    "pied": "Abokanka, sha’awarka da sanarwarka suna bin ka daga allo zuwa allo."
   }
 }

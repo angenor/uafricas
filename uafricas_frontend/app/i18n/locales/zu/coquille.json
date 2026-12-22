@@ -64,7 +64,15 @@
     "mes_supports": "Imithombo yami yezindaba",
     "invitations_medias": "Izimemo zezindaba",
     "propositions_medias": "Iziphakamiso zezindaba",
-    "recommandations": "Izincomo"
+    "recommandations": "Izincomo",
+    "aide": {
+      "profil": "Isithombe, imininingwane, obona okuthile",
+      "engagement": "Amaphuzu akho, izinga namabheji",
+      "activites": "Imidlalo, izinselelo, iligi nochungechunge",
+      "amis": "Abangane bakho nezicelo ezitholiwe",
+      "contributions": "Okuphakamisile kusayithi",
+      "administration": "Ingxenye yokuphatha yethimba"
+    }
   },
   "nav": {
     "fil": "Okuphakelayo kwezindaba",
@@ -164,7 +172,8 @@
     "rechercher_placeholder": "Sesha ku-AfricanS…",
     "mon_compte": "I-akhawunti yami",
     "administration": "Ukuphatha",
-    "decouvrir": "Thola i-AfricanS"
+    "decouvrir": "Thola i-AfricanS",
+    "voir_ma_page": "Buka ikhasi lami"
   },
   "lateral": {
     "attout": {

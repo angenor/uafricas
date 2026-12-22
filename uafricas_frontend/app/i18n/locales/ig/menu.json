@@ -228,5 +228,18 @@
       }
     },
     "sur": "Obi AfricanS"
+  },
+  "appli": {
+    "sur": "Ngwa AfricanS",
+    "titre": "Ya na gị ebe niile",
+    "chapeau": "Otu akaụntụ, otu nri ozi, n’ihuenyo gị niile.",
+    "web": "Na weebụ",
+    "iphone": "Na iPhone",
+    "android": "Na Android",
+    "iphone_detail": "N’ime App Store",
+    "android_detail": "N’ime Google Play",
+    "ouvrir": "Mepee",
+    "installer": "Wụnye",
+    "pied": "Ndị enyi gị, ihe ị na-achọ na ọkwa gị na-eso gị site n’otu ihuenyo gaa n’ọzọ."
   }
 }

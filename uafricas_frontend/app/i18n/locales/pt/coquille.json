@@ -64,7 +64,15 @@
     "mes_supports": "Os meus meios de comunicação",
     "invitations_medias": "Convites de média",
     "propositions_medias": "Propostas de média",
-    "recommandations": "Recomendações"
+    "recommandations": "Recomendações",
+    "aide": {
+      "profil": "Foto, dados, quem vê o quê",
+      "engagement": "Os seus pontos, nível e distintivos",
+      "activites": "Partidas, desafios, liga e série",
+      "amis": "Os seus amigos e pedidos recebidos",
+      "contributions": "O que propôs ao site",
+      "administration": "A administração da equipa"
+    }
   },
   "nav": {
     "fil": "Feed de notícias",
@@ -164,7 +172,8 @@
     "rechercher_placeholder": "Pesquisar na AfricanS…",
     "mon_compte": "A minha conta",
     "administration": "Administração",
-    "decouvrir": "Descobrir a AfricanS"
+    "decouvrir": "Descobrir a AfricanS",
+    "voir_ma_page": "Ver a minha página"
   },
   "lateral": {
     "attout": {

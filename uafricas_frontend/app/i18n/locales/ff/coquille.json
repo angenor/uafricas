@@ -64,7 +64,15 @@
     "mes_supports": "Medyaaji am",
     "invitations_medias": "Noddaangooji medyaa",
     "propositions_medias": "Medyaaji hollaaɗi",
-    "recommandations": "Wasiyaaji"
+    "recommandations": "Wasiyaaji",
+    "aide": {
+      "profil": "Natal, humpito, moy yiyata ko",
+      "engagement": "Poonte maa, tolno maa e maandeeji maa",
+      "activites": "Fijirde, ndaarooje, liig e ɗoftondiral",
+      "amis": "Sehilaaɓe maa e ɗaɓɓi heɓaaɗi",
+      "contributions": "Ko wasiyii-ɗaa e lowre ndee",
+      "administration": "Nokku toppitagol fedde ndee"
+    }
   },
   "nav": {
     "fil": "Kabaruuji",
@@ -164,7 +172,8 @@
     "rechercher_placeholder": "Yiylo e AfricanS…",
     "mon_compte": "Konte am",
     "administration": "Toppitagol lowre",
-    "decouvrir": "Ndaar AfricanS"
+    "decouvrir": "Ndaar AfricanS",
+    "voir_ma_page": "Yiy hello am"
   },
   "lateral": {
     "attout": {

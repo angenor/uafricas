@@ -64,7 +64,15 @@
     "mes_supports": "Mes supports médias",
     "invitations_medias": "Invitations médias",
     "propositions_medias": "Propositions médias",
-    "recommandations": "Recommandations"
+    "recommandations": "Recommandations",
+    "aide": {
+      "profil": "Photo, informations, qui voit quoi",
+      "engagement": "Vos points, votre niveau, vos badges",
+      "activites": "Parties, défis, ligue et série",
+      "amis": "Vos ami(e)s et les demandes reçues",
+      "contributions": "Ce que vous avez proposé au site",
+      "administration": "Le back-office de l’équipe"
+    }
   },
   "nav": {
     "fil": "Fil d'actualité",
@@ -164,7 +172,8 @@
     "rechercher_placeholder": "Rechercher sur AfricanS…",
     "mon_compte": "Mon compte",
     "administration": "Administration",
-    "decouvrir": "Découvrir AfricanS"
+    "decouvrir": "Découvrir AfricanS",
+    "voir_ma_page": "Voir ma page"
   },
   "lateral": {
     "attout": {

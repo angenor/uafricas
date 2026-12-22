@@ -128,25 +128,61 @@
 
             <div
               v-if="menuOuvert"
-              class="absolute right-0 z-50 mt-3 w-60 overflow-hidden rounded-lg border border-af-bordure bg-af-surface py-2 shadow-md"
+              class="absolute end-0 z-50 mt-3 w-[300px] max-w-[calc(100vw-24px)] overflow-hidden rounded-lg border border-af-bordure bg-af-surface shadow-md"
             >
-              <NuxtLink
-                v-for="lien in liensCompte"
-                :key="lien.vers"
-                :to="lien.vers"
-                class="flex items-center gap-3 px-4 py-2.5 text-[14px]/[1.4] text-af-corps transition hover:bg-af-fond"
-                @click="menuOuvert = false"
-              >
-                <font-awesome-icon :icon="lien.icone" class="w-4 shrink-0 text-af-atone" />
-                {{ t(lien.cle) }}
-              </NuxtLink>
+              <!-- En-tête : qui est connecté, et sa page telle que les autres la voient. -->
+              <div class="flex items-center gap-3 border-b border-af-bordure px-4 py-3.5">
+                <img v-if="photo" :src="photo" alt="" class="size-12 shrink-0 rounded-full object-cover" />
+                <span v-else class="grid size-12 shrink-0 place-items-center rounded-full bg-af-sable text-af-chocolat">
+                  <AfricansIconeMenu nom="user" class="size-6" />
+                </span>
+                <div class="min-w-0">
+                  <p class="flex items-center gap-1.5 text-[16px]/[1.3] font-bold text-af-encre">
+                    <span class="truncate">{{ nomAffiche }}</span>
+                    <AfricansPointIdentification v-if="userStore.user?.id" :membre="userStore.user.id" />
+                  </p>
+                  <NuxtLink
+                    v-if="userStore.user?.id"
+                    :to="`/profil/${userStore.user.id}`"
+                    class="text-[13px]/[1.4] font-semibold text-af-chocolat hover:underline"
+                    @click="menuOuvert = false"
+                  >
+                    {{ t('coquille.barre.voir_ma_page') }}
+                  </NuxtLink>
+                </div>
+              </div>
+
+              <nav :aria-label="t('coquille.barre.mon_compte')" class="py-1.5">
+                <NuxtLink
+                  v-for="lien in liensCompte"
+                  :key="lien.vers"
+                  :to="lien.vers"
+                  class="group flex items-center gap-3 px-3 py-2 transition-colors duration-150 ease-out hover:bg-af-fond"
+                  :class="route.path.startsWith(lien.vers) && 'bg-af-sable/40'"
+                  :aria-current="route.path.startsWith(lien.vers) ? 'page' : undefined"
+                  @click="menuOuvert = false"
+                >
+                  <span
+                    class="grid size-10 shrink-0 place-items-center rounded-full"
+                    :style="{ background: lien.clair ?? '#EAD3BF', color: lien.fonce ?? '#6B4226' }"
+                  >
+                    <AfricansIconeMenu v-if="lien.dessin" :nom="lien.dessin" class="size-5" />
+                    <font-awesome-icon v-else :icon="lien.icone" class="size-4" />
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block truncate text-[15px]/[1.3] font-semibold text-af-encre">{{ t(lien.cle) }}</span>
+                    <span v-if="lien.aide" class="block truncate text-[12.5px]/[1.35] text-af-atone">{{ t(lien.aide) }}</span>
+                  </span>
+                  <AfricansIconeMenu nom="chevron-right" class="size-4 shrink-0 text-af-atone opacity-0 transition-opacity duration-150 ease-out group-hover:opacity-100 rtl:-scale-x-100" />
+                </NuxtLink>
+              </nav>
 
               <button
                 type="button"
-                class="flex w-full items-center gap-3 border-t border-af-bordure px-4 py-2.5 text-start text-[14px]/[1.4] text-af-corps transition hover:bg-af-fond hover:text-af-live"
+                class="flex w-full items-center gap-3 border-t border-af-bordure bg-af-fond px-4 py-3 text-start text-[14px]/[1.4] font-semibold text-af-corps transition-colors duration-150 ease-out hover:text-af-faux"
                 @click="seDeconnecter"
               >
-                <font-awesome-icon icon="fa-solid fa-right-from-bracket" class="w-4 shrink-0 text-af-atone" />
+                <AfricansIconeMenu nom="logout" class="size-5 shrink-0 rtl:-scale-x-100" />
                 {{ t('commun.actions.se_deconnecter') }}
               </button>
             </div>
@@ -173,6 +209,7 @@ import { useUserStore } from '~/stores/user'
 import { NAV_COMPTE } from '~/utils/navigation-compte'
 
 const userStore = useUserStore()
+const route = useRoute()
 const { logout } = useAuth()
 const { t } = useI18n()
 
@@ -209,7 +246,7 @@ const surRaccourciRecherche = (e: KeyboardEvent) => {
 const liensCompte = computed(() => [
   ...NAV_COMPTE.filter(e => e.dansLeMenu),
   ...(userStore.accesAdmin
-    ? [{ libelle: 'Administration', cle: 'coquille.barre.administration', vers: '/admin', icone: 'fa-solid fa-shield-halved' }]
+    ? [{ libelle: 'Administration', cle: 'coquille.barre.administration', aide: 'coquille.compte.aide.administration', vers: '/admin', icone: 'fa-solid fa-shield-halved', dessin: 'shield-check', clair: '#E7E2DA', fonce: '#3B2A1E' }]
     : []),
 ])
 

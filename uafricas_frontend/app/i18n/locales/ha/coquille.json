@@ -64,7 +64,15 @@
     "mes_supports": "Kafofin yaɗa labaraina",
     "invitations_medias": "Gayyatar kafofin yaɗa labarai",
     "propositions_medias": "Shawarwarin kafofin yaɗa labarai",
-    "recommandations": "Shawarwari"
+    "recommandations": "Shawarwari",
+    "aide": {
+      "profil": "Hoto, bayanai, wa ke ganin me",
+      "engagement": "Makinka, matakinka da lambobinka",
+      "activites": "Wasanni, ƙalubale, gasar da jeri",
+      "amis": "Abokanka da buƙatun da aka karɓa",
+      "contributions": "Abin da ka gabatar wa shafin",
+      "administration": "Ɓangaren gudanarwa na ƙungiya"
+    }
   },
   "nav": {
     "fil": "Jerin labarai",
@@ -164,7 +172,8 @@
     "rechercher_placeholder": "Bincika a AfricanS…",
     "mon_compte": "Asusuna",
     "administration": "Gudanarwa",
-    "decouvrir": "Gano AfricanS"
+    "decouvrir": "Gano AfricanS",
+    "voir_ma_page": "Duba shafina"
   },
   "lateral": {
     "attout": {

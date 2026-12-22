@@ -64,7 +64,15 @@
     "mes_supports": "My media outlets",
     "invitations_medias": "Media invitations",
     "propositions_medias": "Media proposals",
-    "recommandations": "Recommendations"
+    "recommandations": "Recommendations",
+    "aide": {
+      "profil": "Photo, details, who sees what",
+      "engagement": "Your points, level and badges",
+      "activites": "Games, challenges, league and streak",
+      "amis": "Your friends and requests received",
+      "contributions": "What you have proposed to the site",
+      "administration": "The team’s back office"
+    }
   },
   "nav": {
     "fil": "News feed",
@@ -164,7 +172,8 @@
     "rechercher_placeholder": "Search AfricanS…",
     "mon_compte": "My account",
     "administration": "Administration",
-    "decouvrir": "Discover AfricanS"
+    "decouvrir": "Discover AfricanS",
+    "voir_ma_page": "View my page"
   },
   "lateral": {
     "attout": {

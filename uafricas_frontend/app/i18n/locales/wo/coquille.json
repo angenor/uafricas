@@ -64,7 +64,15 @@
     "mes_supports": "Samay medya",
     "invitations_medias": "Woote yu medya",
     "propositions_medias": "Digal yu medya",
-    "recommandations": "Digle yi"
+    "recommandations": "Digle yi",
+    "aide": {
+      "profil": "Nataal, xibaar, kan moo gis lan",
+      "engagement": "Say poñ, sa tolluwaay ak say badge",
+      "activites": "Po, kàddu, liig ak toftal",
+      "amis": "Say xarit ak laaj yi nga jot",
+      "contributions": "Li nga jox xeet wi",
+      "administration": "Bérab saytu bu ekip bi"
+    }
   },
   "nav": {
     "fil": "Xibaar yi",
@@ -164,7 +172,8 @@
     "rechercher_placeholder": "Seetal ci AfricanS…",
     "mon_compte": "Sama kont",
     "administration": "Jiiteef",
-    "decouvrir": "Gisal AfricanS"
+    "decouvrir": "Gisal AfricanS",
+    "voir_ma_page": "Xool sama xët"
   },
   "lateral": {
     "attout": {

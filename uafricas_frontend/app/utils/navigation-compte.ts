@@ -23,11 +23,11 @@ export interface EntreeCompte {
 }
 
 export const NAV_COMPTE: EntreeCompte[] = [
-  { libelle: 'Mon profil', cle: 'coquille.compte.profil', vers: '/mon-compte/profil', icone: 'fa-solid fa-user', dansLeMenu: true },
-  { libelle: 'Mon engagement', cle: 'coquille.compte.engagement', vers: '/mon-compte/engagement', icone: 'fa-solid fa-medal', dansLeMenu: true },
-  { libelle: 'Mes activités', cle: 'coquille.compte.activites', vers: '/mon-compte/activites', icone: 'fa-solid fa-gamepad', dansLeMenu: true },
-  { libelle: 'Mes ami(e)s', cle: 'coquille.compte.amis', vers: '/mon-compte/amis', icone: 'fa-solid fa-user-check', dansLeMenu: true },
-  { libelle: 'Mes contributions', cle: 'coquille.compte.contributions', vers: '/mon-compte/contributions', icone: 'fa-solid fa-clipboard-list', dansLeMenu: true },
+  { libelle: 'Mon profil', cle: 'coquille.compte.profil', aide: 'coquille.compte.aide.profil', dessin: 'user', clair: '#F3E1D3', fonce: '#A74916', vers: '/mon-compte/profil', icone: 'fa-solid fa-user', dansLeMenu: true },
+  { libelle: 'Mon engagement', cle: 'coquille.compte.engagement', aide: 'coquille.compte.aide.engagement', dessin: 'medal', clair: '#F8EBCB', fonce: '#8A6200', vers: '/mon-compte/engagement', icone: 'fa-solid fa-medal', dansLeMenu: true },
+  { libelle: 'Mes activités', cle: 'coquille.compte.activites', aide: 'coquille.compte.aide.activites', dessin: 'device-gamepad-2', clair: '#DDEBDA', fonce: '#187A18', vers: '/mon-compte/activites', icone: 'fa-solid fa-gamepad', dansLeMenu: true },
+  { libelle: 'Mes ami(e)s', cle: 'coquille.compte.amis', aide: 'coquille.compte.aide.amis', dessin: 'users', clair: '#DFE0EE', fonce: '#2B2D6E', vers: '/mon-compte/amis', icone: 'fa-solid fa-user-check', dansLeMenu: true },
+  { libelle: 'Mes contributions', cle: 'coquille.compte.contributions', aide: 'coquille.compte.aide.contributions', dessin: 'notebook', clair: '#FBE3D5', fonce: '#B5481F', vers: '/mon-compte/contributions', icone: 'fa-solid fa-clipboard-list', dansLeMenu: true },
   { libelle: 'Mes supports médias', cle: 'coquille.compte.mes_supports', vers: '/mon-compte/mes-supports', icone: 'fa-solid fa-tv' },
   { libelle: 'Invitations médias', cle: 'coquille.compte.invitations_medias', vers: '/mon-compte/invitations-medias', icone: 'fa-solid fa-envelope' },
   { libelle: 'Propositions médias', cle: 'coquille.compte.propositions_medias', vers: '/mon-compte/propositions-medias', icone: 'fa-solid fa-paper-plane' },

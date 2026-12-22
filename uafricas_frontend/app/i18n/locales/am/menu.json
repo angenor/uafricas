@@ -228,5 +228,18 @@
       }
     },
     "sur": "የAfricanS ልብ"
+  },
+  "appli": {
+    "sur": "የAfricanS መተግበሪያ",
+    "titre": "በየቦታው ከእርስዎ ጋር",
+    "chapeau": "አንድ መለያ፣ አንድ ምግብ፣ በሁሉም ማያ ገጾችዎ።",
+    "web": "በድር ላይ",
+    "iphone": "በiPhone ላይ",
+    "android": "በAndroid ላይ",
+    "iphone_detail": "በApp Store ውስጥ",
+    "android_detail": "በGoogle Play ውስጥ",
+    "ouvrir": "ክፈት",
+    "installer": "ጫን",
+    "pied": "ጓደኞችዎ፣ ፍላጎቶችዎ እና ማሳወቂያዎችዎ ከማያ ገጽ ወደ ማያ ገጽ ይከተሉዎታል።"
   }
 }
