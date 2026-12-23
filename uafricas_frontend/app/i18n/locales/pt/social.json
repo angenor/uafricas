@@ -164,7 +164,15 @@
     "annuler_reponse": "Annuler la réponse",
     "vous": "Vous",
     "vu": "Vu",
-    "ecrit": "{prenom} écrit…"
+    "ecrit": "{prenom} écrit…",
+    "traduire": "Traduzir",
+    "traduction_en_cours": "A traduzir…",
+    "traduit_de": "Traduzido {source} · Ver o original",
+    "voir_traduction": "Ver a tradução",
+    "deja_votre_langue": "Já está na sua língua",
+    "traduire_note": "O texto desta mensagem é enviado ao Claude (Anthropic) para ser traduzido e depois esquecido.",
+    "traduction_plafond": "Atingiu o limite de traduções de hoje. Tente amanhã.",
+    "traduction_echec": "A tradução falhou. Tente mais tarde."
   },
   "salle": {
     "preparation": "A preparar a sala…",

@@ -71,6 +71,13 @@ export interface MessageAPI {
   reponse_a?: CitationMessageAPI
 }
 
+export interface TraductionMessageAPI {
+  traduction: string
+  /** « du wolof », dans la langue demandée. */
+  langue_source: string
+  deja_traduit: boolean
+}
+
 export interface CitationMessageAPI {
   id: string
   expediteur_id: string
@@ -218,6 +225,31 @@ export const useMessagerie = () => {
     $fetch(`${apiBase}/api/messagerie/conversations/${amiId}/ecrit`, {
       method: 'POST', headers: { 'Content-Type': 'application/json', ...authHeaders() }, body: {},
     }).catch(() => { /* sans conséquence */ })
+  }
+
+  // ── Traduction d'un message (API Claude, fermée sans clé côté serveur) ──
+  const traductionOuverte = useState<boolean | null>('messagerie:traduction', () => null)
+  const chargerEtatTraduction = async (): Promise<void> => {
+    if (traductionOuverte.value !== null) return
+    try {
+      const r = await $fetch<ApiResponse<{ ouverte: boolean }>>(`${apiBase}/api/messagerie/traduction`, { headers: authHeaders() })
+      traductionOuverte.value = !!r.data?.ouverte
+    }
+    catch {
+      traductionOuverte.value = false
+    }
+  }
+  /** Rien n'est gardé côté serveur ; l'appelant garde la traduction le temps de la fenêtre. */
+  const traduireMessage = async (messageId: string, vers: string): Promise<TraductionMessageAPI | 'plafond' | null> => {
+    try {
+      const r = await $fetch<ApiResponse<TraductionMessageAPI>>(`${apiBase}/api/messagerie/messages/${messageId}/traduction`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', ...authHeaders() }, body: { vers },
+      })
+      return r.data ?? null
+    }
+    catch (e) {
+      return (e as { statusCode?: number })?.statusCode === 429 ? 'plafond' : null
+    }
   }
 
   const envoyerMessage = async (amiId: string, contenu: string, reponseA?: string): Promise<MessageAPI | null> => {
@@ -476,6 +508,9 @@ export const useMessagerie = () => {
   return {
     ecritPar,
     signalerEcriture,
+    traductionOuverte,
+    chargerEtatTraduction,
+    traduireMessage,
     reagirMessage,
     amisPresence,
     listerAmisPresence,

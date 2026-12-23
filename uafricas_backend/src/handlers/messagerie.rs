@@ -975,3 +975,91 @@ pub async fn reagir_message(
         error: None,
     }))
 }
+
+// ════════════════════════════════════════════════════════════════
+// Traduction d'un message (maquette du fil v2, § 7)
+// ════════════════════════════════════════════════════════════════
+
+/// GET /api/messagerie/traduction : le site n'affiche « Traduire » que si
+/// le service est ouvert.
+pub async fn etat_traduction(traducteur: web::Data<crate::services::traduction::Traducteur>) -> HttpResponse {
+    HttpResponse::Ok().json(ApiResponse {
+        success: true,
+        data: Some(serde_json::json!({
+            "ouverte": traducteur.ouverte(),
+            "plafond_jour": crate::services::traduction::PLAFOND_JOUR,
+        })),
+        error: None,
+    })
+}
+
+#[derive(Debug, Deserialize)]
+pub struct TraductionBody {
+    /// Code d'une langue active de l'interface (`fr`, `en`, `wo`…).
+    pub vers: String,
+}
+
+#[derive(FromRow)]
+struct MessageATraduire {
+    contenu: Option<String>,
+    genre: String,
+    utilisateur_a_id: Uuid,
+    utilisateur_b_id: Uuid,
+}
+
+/// POST /api/messagerie/messages/{id}/traduction
+///
+/// Seul un membre de la conversation peut faire traduire un message, et
+/// seulement s'il n'y a pas de blocage. Le texte part chez Anthropic pour
+/// cette seule demande ; rien n'est gardé.
+pub async fn traduire_message(
+    pool: web::Data<PgPool>,
+    traducteur: web::Data<crate::services::traduction::Traducteur>,
+    req: HttpRequest,
+    chemin: web::Path<Uuid>,
+    body: web::Json<TraductionBody>,
+) -> Result<HttpResponse, ApiErreur> {
+    use crate::services::traduction::EchecTraduction;
+
+    let moi = utilisateur_courant(&req)?;
+    let message_id = chemin.into_inner();
+
+    let row = sqlx::query_as::<_, MessageATraduire>(
+        "SELECT m.contenu, m.genre::text AS genre, c.utilisateur_a_id, c.utilisateur_b_id
+         FROM social.message m
+         JOIN social.conversation c ON c.id = m.conversation_id
+         WHERE m.id = $1 AND m.deleted_at IS NULL",
+    )
+    .bind(message_id)
+    .fetch_optional(pool.get_ref())
+    .await?
+    .filter(|r| r.utilisateur_a_id == moi || r.utilisateur_b_id == moi)
+    // Hors de sa conversation, le message n'existe pas.
+    .ok_or_else(|| ApiErreur::NonTrouve("Message introuvable".to_string()))?;
+    let autre = if row.utilisateur_a_id == moi { row.utilisateur_b_id } else { row.utilisateur_a_id };
+    if blocage_existe(pool.get_ref(), moi, autre).await? {
+        return Err(ApiErreur::AccesInterdit("Conversation indisponible".to_string()));
+    }
+    let texte = row.contenu.as_deref().map(str::trim).filter(|t| !t.is_empty());
+    let Some(texte) = texte.filter(|_| row.genre == "texte") else {
+        return Err(ApiErreur::Validation("Seul un message écrit se traduit".to_string()));
+    };
+
+    let vers: Option<String> = sqlx::query_scalar(
+        "SELECT libelle FROM shared.langue WHERE code = $1 AND actif AND deleted_at IS NULL",
+    )
+    .bind(body.vers.trim())
+    .fetch_optional(pool.get_ref())
+    .await?;
+    let vers = vers.ok_or_else(|| ApiErreur::Validation("Langue inconnue".to_string()))?;
+
+    match traducteur.traduire(moi, texte, &vers).await {
+        Ok(t) => Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(t), error: None })),
+        Err(EchecTraduction::Plafond) => Err(ApiErreur::LimiteAtteinte(format!(
+            "{} traductions par jour au plus : réessayez demain",
+            crate::services::traduction::PLAFOND_JOUR
+        ))),
+        Err(EchecTraduction::Fermee) => Err(ApiErreur::NonTrouve("La traduction n'est pas ouverte".to_string())),
+        Err(EchecTraduction::Indisponible) => Err(ApiErreur::Conflit("Traduction impossible pour l'instant".to_string())),
+    }
+}

@@ -115,6 +115,8 @@ async fn main() -> std::io::Result<()> {
     // Registre des appels directs en cours (éphémère, mono-instance)
     let registre_appels = services::appels::RegistreAppels::new();
     let registre_fil = handlers::fil::RegistreFil::new();
+    // Traduction des messages (API Claude), fermée sans ANTHROPIC_API_KEY.
+    let traducteur = services::traduction::Traducteur::depuis_env();
 
     // Envois du formulaire de contact, comptés par adresse IP (éphémère, mono-instance)
     let limite_contact = handlers::contact::LimiteContact::new();
@@ -159,6 +161,7 @@ async fn main() -> std::io::Result<()> {
             .app_data(web::Data::new(registre_sse.clone()))
             .app_data(web::Data::new(registre_appels.clone()))
             .app_data(web::Data::new(registre_fil.clone()))
+            .app_data(web::Data::new(traducteur.clone()))
             .app_data(web::Data::new(limite_contact.clone()))
             .app_data(web::PayloadConfig::new(50 * 1024 * 1024))
             .configure(routes::configurer_routes)

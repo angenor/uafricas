@@ -10,7 +10,7 @@
       <span class="grid size-8 place-items-center rounded-full bg-af-sable text-af-chocolat">
         <AfricansIconeMenu nom="adjustments-horizontal" class="size-[18px]" />
       </span>
-      <span class="text-[12px] font-bold tracking-[.08em] text-af-chocolat uppercase">{{ t('accueil.envies.filtrer') }}</span>
+      <span class="text-[13px] font-bold text-af-chocolat">{{ t('accueil.envies.filtrer') }}</span>
       <span class="sr-only">: {{ t('accueil.envies.consigne') }}</span>
     </p>
     <ul class="flex flex-col gap-0.5">

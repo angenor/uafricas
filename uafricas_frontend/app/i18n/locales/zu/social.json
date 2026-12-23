@@ -164,7 +164,15 @@
     "annuler_reponse": "Annuler la réponse",
     "vous": "Vous",
     "vu": "Vu",
-    "ecrit": "{prenom} écrit…"
+    "ecrit": "{prenom} écrit…",
+    "traduire": "Traduire",
+    "traduction_en_cours": "Traduction…",
+    "traduit_de": "Traduit {source} · Voir l’original",
+    "voir_traduction": "Voir la traduction",
+    "deja_votre_langue": "Déjà dans votre langue",
+    "traduire_note": "Le texte de ce message est envoyé à Claude (Anthropic) pour être traduit, puis oublié.",
+    "traduction_plafond": "Vous avez atteint la limite de traductions du jour. Réessayez demain.",
+    "traduction_echec": "La traduction n’a pas abouti. Réessayez plus tard."
   },
   "salle": {
     "preparation": "Kulungiswa igumbi…",
