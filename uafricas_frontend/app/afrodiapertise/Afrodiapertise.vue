@@ -96,7 +96,24 @@
             <form class="autre-domaine" :class="{ choisi: filtres.domaine === 'autre' }" @submit.prevent="choisirDomaine('autre', $event.target.elements.precision.value); $event.target.closest('details').open = false"><img src="/afrodiapertise/images/autre.svg" alt="" width="30" height="30"><label for="precision">Autre domaine</label><input id="precision" name="precision" type="text" maxlength="120" :value="filtres.autre" placeholder="Précisez : horlogerie, parfumerie…"><button type="submit" class="bouton plein">Chercher</button></form>
           </div>
         </details>
-        <select v-model="filtres.pays" aria-label="Pays d’Afrique"><option value="">Tous les pays</option><option v-for="p in PAYS" :key="p">{{ p }}</option></select>
+        <details class="menu-haut choix-pays" @toggle="motPays = ''">
+          <summary><img v-if="drapeauDe(filtres.pays)" class="drapeau" :src="drapeauDe(filtres.pays)" alt="" width="26" height="18"><icone v-else nom="monde"></icone><span>{{ filtres.pays || 'Tous les pays' }}</span></summary>
+          <div class="panneau-pays">
+            <div class="tete-pays">
+              <label class="cherche-pays"><icone nom="chercher"></icone><input v-model="motPays" type="search" placeholder="Chercher un pays" aria-label="Chercher un pays"></label>
+              <button type="button" class="tous-pays" :aria-pressed="!filtres.pays" @click="filtres.pays = ''; $event.currentTarget.closest('details').open = false"><icone nom="monde"></icone>Tous les pays</button>
+            </div>
+            <div class="regions-pays">
+              <section v-for="g in GROUPES_PAYS" v-show="g.pays.some((p) => paysCorrespond(p, motPays))" :key="g.nom">
+                <h3>{{ g.nom }}</h3>
+                <div class="liste-pays">
+                  <button v-for="p in g.pays" v-show="paysCorrespond(p, motPays)" :key="p" type="button" :class="{ rien: !comptesListe[p] }" :aria-pressed="filtres.pays === p" @click="filtres.pays = filtres.pays === p ? '' : p; $event.currentTarget.closest('details').open = false"><img class="drapeau" :src="drapeauDe(p)" alt="" width="26" height="18"><span>{{ p }}</span><small v-if="comptesListe[p]">{{ comptesListe[p] }}</small></button>
+                </div>
+              </section>
+              <p v-if="!PAYS.some((p) => paysCorrespond(p, motPays))" class="aucun-pays">Aucun pays ne s’appelle ainsi.</p>
+            </div>
+          </div>
+        </details>
         <details class="menu-haut plus-filtres">
           <summary class="bouton contour"><icone nom="reglages"></icone>Filtres<b v-if="nbFiltres">{{ nbFiltres }}</b></summary>
           <div class="panneau">
@@ -592,7 +609,7 @@ import { LIENS, DOMAINES, TEMPS, FORMULES, LIENS_AFRIQUE, ENVIES, CADRES, CONTRA
 import { REGIONS, TYPES_COMMUNAUTE, COMMUNAUTES } from './communautes.js';
 import { PAYS_AFRIQUE, PAYS_MONDE, VILLES } from './carte.js';
 import { EXPERTISES, TOUTES_EXPERTISES } from './expertises.js';
-import { ficheAfripulse } from './afripulse.js';
+import { ficheAfripulse, GROUPES_PAYS, drapeauDe, paysCorrespond } from './afripulse.js';
 import Icone from './Icone.vue';
 import CarteBesoin from './CarteBesoin.vue';
 import CarteExpert from './CarteExpert.vue';
@@ -678,6 +695,7 @@ export default {
       TEMPS, FORMULES, CONTRATS, NIVEAUX, EXPERTISES, TOUTES_EXPERTISES, DUREES, OUVERTURES, CHARGES, TYPES_STRUCTURE, REGIONS, TYPES_COMMUNAUTE, MONDE, DOMAINES, LIENS_AFRIQUE, ENVIES, CADRES, LIEUX, SITUATIONS, OBJECTIFS, ETAPES_PROFIL, AIDE, RAISONS, TRACE_AFRIQUE, ETAPES, LANGUES, LANGUES_SITE, LIENS, MENU, RAISONS_SIGNALEMENT,
       VILLES, PAYS_HORS_AFRIQUE,
       PAYS: PAYS_AFRIQUE.map((p) => p.nom),
+      GROUPES_PAYS, drapeauDe, paysCorrespond, motPays: '',
       services: creerServices(this.mode, this.api, () => this.jeton, () => this.rafraichir?.()),
       contenu: { experts: [], besoins: [] }, memoire: memoireVide(), pret: false, panne: '',
       cheminLocal: '', pas: 0, recule: false, defilements: {},

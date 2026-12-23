@@ -123,4 +123,57 @@ raccorder('Afrodiapertise.vue', [
     '<a :href="e.profil || lien(\'expert/\' + e.id)" @click.prevent="e.profil ? $emit(\'naviguer\', e.profil) : aller(\'expert/\' + e.id)">{{ e.nom }}</a><button type="button" class="bouton contour" @click="retenir(b, e)">'],
 ])
 
+// 6. Le filtre « Tous les pays » était la liste du navigateur (`<select>`), sèche
+//    à côté du panneau des domaines. Il devient un panneau du même genre :
+//    recherche (sans accents), pays rangés par région de l'Union africaine,
+//    drapeau (ceux d'Afripulse) et nombre de résultats ; un pays sans résultat
+//    reste choisissable, en gris. Styles dans `pages/afrodiapertise/[...chemin].vue`.
+const REGIONS_UA = [
+  ['Afrique du Nord', ['dz', 'eg', 'ly', 'ma', 'mr', 'tn']],
+  ['Afrique de l’Ouest', ['bj', 'bf', 'cv', 'ci', 'gm', 'gh', 'gn', 'gw', 'lr', 'ml', 'ne', 'ng', 'sn', 'sl', 'tg']],
+  ['Afrique centrale', ['bi', 'cm', 'cf', 'td', 'cg', 'cd', 'gq', 'ga', 'st']],
+  ['Afrique de l’Est', ['km', 'dj', 'er', 'et', 'ke', 'mg', 'mu', 'rw', 'sc', 'so', 'ss', 'sd', 'tz', 'ug']],
+  ['Afrique australe', ['ao', 'bw', 'sz', 'ls', 'mw', 'mz', 'na', 'za', 'zm', 'zw']],
+]
+const NOM_DE_CODE = Object.fromEntries(Object.entries(CODES_PAYS).map(([nom, code]) => [code, nom]))
+const GROUPES_PAYS = REGIONS_UA.map(([nom, codes]) => ({
+  nom,
+  pays: codes.map((c) => NOM_DE_CODE[c]).sort((a, b) => a.localeCompare(b, 'fr')),
+}))
+if (GROUPES_PAYS.flatMap((g) => g.pays).filter(Boolean).length !== Object.keys(CODES_PAYS).length) {
+  throw new Error('Régions de l’Union africaine : un pays manque ou figure deux fois.')
+}
+raccorder('afripulse.js', [
+  ['export { FICHES_AFRIPULSE, ficheAfripulse };',
+    `const GROUPES_PAYS = ${JSON.stringify(GROUPES_PAYS)};
+const drapeauDe = (nom) => (CODES_PAYS[nom] ? '/afripulse/images/drapeaux/' + CODES_PAYS[nom] + '.webp' : '');
+const sansAccents = (texte) => texte.normalize('NFD').replace(/\\p{M}/gu, '').toLowerCase();
+const paysCorrespond = (nom, mot) => !mot.trim() || sansAccents(nom).includes(sansAccents(mot.trim()));
+
+export { FICHES_AFRIPULSE, ficheAfripulse, GROUPES_PAYS, drapeauDe, paysCorrespond };`],
+])
+raccorder('Afrodiapertise.vue', [
+  ["import { ficheAfripulse } from './afripulse.js';", "import { ficheAfripulse, GROUPES_PAYS, drapeauDe, paysCorrespond } from './afripulse.js';"],
+  ['      PAYS: PAYS_AFRIQUE.map((p) => p.nom),', '      PAYS: PAYS_AFRIQUE.map((p) => p.nom),\n      GROUPES_PAYS, drapeauDe, paysCorrespond, motPays: \'\','],
+  [`<select v-model="filtres.pays" aria-label="Pays d’Afrique"><option value="">Tous les pays</option><option v-for="p in PAYS" :key="p">{{ p }}</option></select>`,
+    `<details class="menu-haut choix-pays" @toggle="motPays = ''">
+          <summary><img v-if="drapeauDe(filtres.pays)" class="drapeau" :src="drapeauDe(filtres.pays)" alt="" width="26" height="18"><icone v-else nom="monde"></icone><span>{{ filtres.pays || 'Tous les pays' }}</span></summary>
+          <div class="panneau-pays">
+            <div class="tete-pays">
+              <label class="cherche-pays"><icone nom="chercher"></icone><input v-model="motPays" type="search" placeholder="Chercher un pays" aria-label="Chercher un pays"></label>
+              <button type="button" class="tous-pays" :aria-pressed="!filtres.pays" @click="filtres.pays = ''; $event.currentTarget.closest('details').open = false"><icone nom="monde"></icone>Tous les pays</button>
+            </div>
+            <div class="regions-pays">
+              <section v-for="g in GROUPES_PAYS" v-show="g.pays.some((p) => paysCorrespond(p, motPays))" :key="g.nom">
+                <h3>{{ g.nom }}</h3>
+                <div class="liste-pays">
+                  <button v-for="p in g.pays" v-show="paysCorrespond(p, motPays)" :key="p" type="button" :class="{ rien: !comptesListe[p] }" :aria-pressed="filtres.pays === p" @click="filtres.pays = filtres.pays === p ? '' : p; $event.currentTarget.closest('details').open = false"><img class="drapeau" :src="drapeauDe(p)" alt="" width="26" height="18"><span>{{ p }}</span><small v-if="comptesListe[p]">{{ comptesListe[p] }}</small></button>
+                </div>
+              </section>
+              <p v-if="!PAYS.some((p) => paysCorrespond(p, motPays))" class="aucun-pays">Aucun pays ne s’appelle ainsi.</p>
+            </div>
+          </div>
+        </details>`],
+])
+
 console.log('Afrodiapertise installé dans app/afrodiapertise et public/afrodiapertise.')
