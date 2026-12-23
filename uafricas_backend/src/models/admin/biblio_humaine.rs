@@ -70,6 +70,8 @@ pub struct AdminDemandeBiblioDetailResponse {
     pub traite_le: Option<DateTime<Utc>>,
     #[serde(rename = "createdAt")]
     pub created_at: DateTime<Utc>,
+    /// Ce que la page Humantech a demandé (migration 96) et la vérification.
+    pub humantech: serde_json::Value,
 }
 
 #[derive(Debug, Serialize)]
@@ -143,6 +145,7 @@ impl AdminDemandeBiblioRow {
             traite_par_nom: self.traite_par_nom.clone(),
             traite_le: self.traite_le,
             created_at: self.created_at,
+            humantech: serde_json::Value::Null,
         }
     }
 }

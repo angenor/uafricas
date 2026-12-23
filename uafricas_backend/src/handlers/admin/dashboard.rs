@@ -406,6 +406,14 @@ SELECT cle, nombre, plus_ancien FROM (
     ) a
   UNION ALL SELECT 'afrodiapertise_signalements', COUNT(*), MIN(created_at)
     FROM exchange.signalement_fiche WHERE etat = 'nouveau'
+  UNION ALL SELECT 'humantech_recits', COUNT(*), MIN(created_at)
+    FROM iam.humantech_recit WHERE statut = 'en_attente' AND deleted_at IS NULL
+  UNION ALL SELECT 'humantech_signalements', COUNT(*), MIN(premier)
+    FROM (
+      SELECT MIN(s.created_at) AS premier FROM iam.humantech_signalement s
+        JOIN iam.humantech_demande d ON d.id = s.demande_id AND d.etat <> 'retiree' AND d.deleted_at IS NULL
+       WHERE s.traite_le IS NULL GROUP BY s.demande_id
+    ) h
   UNION ALL SELECT 'candidatures', COUNT(*), MIN(created_at)
     FROM exchange.candidature WHERE statut::text IN ('soumise', 'en_revue')
   UNION ALL SELECT 'factcheck_signales', COUNT(*), MIN(updated_at)
@@ -426,7 +434,7 @@ fn permissions_de_la_file(cle: &str) -> &'static [(&'static str, &'static str)] 
         "partenariats" | "publicites" => &[("utilisateur", "voir")],
         "experts" => &[("expertise", "voir")],
         "identites" => &[("identite", "verifier")],
-        "bibliotheques" => &[("bibliotheque_humaine", "voir")],
+        "bibliotheques" | "humantech_recits" | "humantech_signalements" => &[("bibliotheque_humaine", "voir")],
         "contributions" | "contributions_signalees" | "afripulse_envois" => {
             &[("fiche_pays", "moderer"), ("fiche_pays", "gerer")]
         }

@@ -42,7 +42,15 @@
     "aucun_document_aide": "Zama elinye igama elingukhiye noma olunye uhlobo lombhalo.",
     "contribuer_titre": "Nikela",
     "contribuer_texte": "Idiserteshini, ithisisi, umbiko, ucwaningo noma okushicilelwe: layisha imisebenzi yakho ukuze ifinyeleleke kubantu abaningi ngangokunokwenzeka.",
-    "erreur_creation": "Iphutha ekwakheni umbhalo."
+    "erreur_creation": "Iphutha ekwakheni umbhalo.",
+    "recits": {
+      "titre": "Izindaba zemitapo yolwazi ephilayo",
+      "texte": "Amazwi alabo abaphethe inkumbulo, aqoshwe ngemvume yabo ku-Humantech.",
+      "lien": "Hlangana nomtapo wolwazi ophilayo",
+      "voix": "Izwi",
+      "video": "Ividiyo",
+      "plus": "Bona ezinye izindaba"
+    }
   },
   "types_document": {
     "livre": "Incwadi",

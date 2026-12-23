@@ -32,7 +32,7 @@
 
 use actix_web::{web, HttpRequest, HttpResponse};
 use base64::Engine;
-use chrono::{DateTime, NaiveDate, Utc};
+use chrono::{NaiveDate, Utc};
 use serde::Deserialize;
 use serde_json::{json, Value};
 use sqlx::PgPool;
@@ -42,9 +42,8 @@ use crate::errors::ApiErreur;
 use crate::handlers::afripulse::{ligne, paragraphe};
 use crate::handlers::fiche_pays_social::extraire_utilisateur_id;
 use crate::middleware::admin::{charger_permissions, est_role_administrateur};
-use crate::models::amitie::paire_canonique;
-use crate::models::messagerie::{evt_message, MessageResponse};
 use crate::models::notification;
+use crate::services::messagerie_directe::ecrire;
 use crate::services::messagerie_sse::RegistreSse;
 use crate::services::{audit, engagement, image_validation, reaction};
 use crate::ApiResponse;
@@ -1143,42 +1142,6 @@ async fn expert_publie(pool: &PgPool, compte: Uuid) -> Result<Option<(Uuid, Stri
 /// message, sans exiger l'amitié : comme un contact d'annonce du marché, on
 /// écrit à une structure ou à un expert qu'on ne connaît pas encore. Une fois
 /// la conversation ouverte, les deux peuvent se répondre.
-async fn ecrire(pool: &PgPool, sse: &RegistreSse, moi: Uuid, destinataire: Uuid, texte: &str) -> Result<Uuid, ApiErreur> {
-    let (a, b) = paire_canonique(moi, destinataire);
-    let conversation: Uuid = sqlx::query_scalar(
-        "INSERT INTO social.conversation (utilisateur_a_id, utilisateur_b_id) VALUES ($1, $2)
-         ON CONFLICT (utilisateur_a_id, utilisateur_b_id) DO UPDATE SET dernier_message_at = NOW()
-         RETURNING id",
-    )
-    .bind(a)
-    .bind(b)
-    .fetch_one(pool)
-    .await?;
-    let (message_id, created_at): (Uuid, DateTime<Utc>) = sqlx::query_as(
-        "INSERT INTO social.message (conversation_id, expediteur_id, contenu) VALUES ($1, $2, $3) RETURNING id, created_at",
-    )
-    .bind(conversation)
-    .bind(moi)
-    .bind(texte)
-    .fetch_one(pool)
-    .await?;
-    sqlx::query("UPDATE social.conversation SET dernier_message_at = NOW() WHERE id = $1")
-        .bind(conversation)
-        .execute(pool)
-        .await?;
-    let message = MessageResponse {
-        id: message_id,
-        expediteur_id: moi,
-        contenu: Some(texte.to_string()),
-        created_at,
-        ..Default::default()
-    };
-    let evt = evt_message(conversation, &message);
-    sse.publier(destinataire, &evt);
-    sse.publier(moi, &evt);
-    Ok(conversation)
-}
-
 // ── Candidater, écrire à un expert ──────────────────────────────────────────
 
 #[derive(Debug, Deserialize, Default)]

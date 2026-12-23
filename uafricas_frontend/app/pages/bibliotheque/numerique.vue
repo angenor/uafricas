@@ -211,6 +211,9 @@ function libelleType(type: string) {
           {{ t('bibliotheque.numerique.aucun_document_aide') }}
         </p>
       </div>
+
+      <!-- Récits enregistrés sur Humantech, gardés ici après validation. -->
+      <BibliothequeRecitsHumantech />
     </div>
 
     <template #rail>

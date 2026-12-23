@@ -42,7 +42,15 @@
     "aucun_document_aide": "Try another keyword or another document type.",
     "contribuer_titre": "Contribute",
     "contribuer_texte": "Dissertation, thesis, report, study or publication: submit your work to make it accessible to as many people as possible.",
-    "erreur_creation": "Error while creating the document."
+    "erreur_creation": "Error while creating the document.",
+    "recits": {
+      "titre": "Stories from living libraries",
+      "texte": "The voices of those who carry memory, recorded with their consent on Humantech.",
+      "lien": "Meet a living library",
+      "voix": "Voice",
+      "video": "Video",
+      "plus": "See more stories"
+    }
   },
   "types_document": {
     "livre": "Book",

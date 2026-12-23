@@ -335,6 +335,7 @@
 \ir schemas/93_social_message_medias.sql
 \ir schemas/94_social_message_reponse.sql
 \ir schemas/95_afrodiapertise.sql
+\ir schemas/96_humantech.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

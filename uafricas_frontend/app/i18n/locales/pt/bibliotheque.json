@@ -42,7 +42,15 @@
     "aucun_document_aide": "Experimente outra palavra-chave ou outro tipo de documento.",
     "contribuer_titre": "Contribuir",
     "contribuer_texte": "Dissertação, tese, relatório, estudo ou publicação: deposite os seus trabalhos para os tornar acessíveis ao maior número possível de pessoas.",
-    "erreur_creation": "Erro ao criar o documento."
+    "erreur_creation": "Erro ao criar o documento.",
+    "recits": {
+      "titre": "Relatos das bibliotecas vivas",
+      "texte": "A voz de quem guarda a memória, gravada com o seu consentimento no Humantech.",
+      "lien": "Conhecer uma biblioteca viva",
+      "voix": "Voz",
+      "video": "Vídeo",
+      "plus": "Ver mais relatos"
+    }
   },
   "types_document": {
     "livre": "Livro",

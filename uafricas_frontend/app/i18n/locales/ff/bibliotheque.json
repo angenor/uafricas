@@ -42,7 +42,15 @@
     "aucun_document_aide": "Eto konngol yiylorgol goo maa sifaa dokimaa goo.",
     "contribuer_titre": "Wallit",
     "contribuer_texte": "Memuwaar, teese, rapoor, ndaartol maa bayyinal : waɗee golle mon ngam ɓe heewɓe heɓa ɗe.",
-    "erreur_creation": "Juumre waɗii e tagugol dokimaa."
+    "erreur_creation": "Juumre waɗii e tagugol dokimaa.",
+    "recits": {
+      "titre": "Taariihi defte-galle wuurɗe",
+      "texte": "Hito ɓe njogii siftorde, winndaa e jaɓɓol maɓɓe e Humantech.",
+      "lien": "Hawru e defte-galle wuurɗo",
+      "voix": "Hito",
+      "video": "Widewo",
+      "plus": "Yiy taariihi goɗɗi"
+    }
   },
   "types_document": {
     "livre": "Deftere",

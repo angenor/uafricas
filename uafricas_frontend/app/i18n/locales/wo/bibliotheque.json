@@ -42,7 +42,15 @@
     "aucun_document_aide": "Jéemal beneen baat walla beneen xeetu kayit.",
     "contribuer_titre": "Indil sa wàll",
     "contribuer_texte": "Memwaar, tees, rapoor, gëstu walla siiwal : yebal say liggéey ngir ñu bare mën leen a jot.",
-    "erreur_creation": "Njuumte am na bi ñuy sos kayit bi."
+    "erreur_creation": "Njuumte am na bi ñuy sos kayit bi.",
+    "recits": {
+      "titre": "Léeb yi ci bibliyoteek yu dund yi",
+      "texte": "Baatu ñi yor fàttaliku yi, ñu dencc ko ak seen nangu ci Humantech.",
+      "lien": "Gis ak bibliyoteek bu dund",
+      "voix": "Baat",
+      "video": "Wideyo",
+      "plus": "Gis yeneen léeb"
+    }
   },
   "types_document": {
     "livre": "Téere",

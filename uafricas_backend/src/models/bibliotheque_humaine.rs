@@ -7,33 +7,45 @@ use uuid::Uuid;
 // Colonnes SQL
 // ────────────────────────────────────────────────────────────────
 
-/// Colonnes pour SELECT sur iam.utilisateur u + shared.pays p
-/// Les specialites sont recuperees dans une sous-requete separee
+/// Colonnes pour SELECT sur iam.utilisateur u, la fiche validée d (jointure
+/// `BIBLIO_HUMAINE_JOINTURES`) et son pays. Une fiche inscrite par un proche
+/// (Humantech, migration 96) porte le nom et la photo de l'aîné, jamais ceux du
+/// compte ; les sujets choisis sur la page passent avant les spécialités.
 pub const BIBLIO_HUMAINE_COLONNES: &str =
     "u.id,
-     u.nom,
-     u.prenom,
-     u.photo_url,
-     u.fonction,
-     u.biographie,
-     u.ville,
+     CASE WHEN d.inscrit_pour = 'proche' THEN '' ELSE u.nom END AS nom,
+     CASE WHEN d.inscrit_pour = 'proche' THEN d.nom_personne ELSE u.prenom END AS prenom,
+     CASE WHEN d.inscrit_pour = 'proche' THEN d.photo_url ELSE COALESCE(d.photo_url, u.photo_url) END AS photo_url,
+     CASE WHEN d.inscrit_pour = 'proche' THEN d.fonction ELSE COALESCE(u.fonction, d.fonction) END AS fonction,
+     CASE WHEN d.inscrit_pour = 'proche' THEN d.biographie ELSE COALESCE(u.biographie, d.biographie) END AS biographie,
+     CASE WHEN d.inscrit_pour = 'proche' THEN NULL ELSE u.ville END AS ville,
      u.created_at,
-     p.nom AS pays_nom,
-     COALESCE(
-         (SELECT string_agg(sb.nom, ', ' ORDER BY sb.nom)
+     COALESCE(d.pays_nom, pd.nom, p.nom) AS pays_nom,
+     CASE WHEN cardinality(d.sujets) > 0 THEN array_to_string(d.sujets, chr(31)) ELSE COALESCE(
+         (SELECT string_agg(sb.nom, chr(31) ORDER BY sb.nom)
           FROM iam.utilisateur_specialite us2
           JOIN iam.specialite_bibliotheque sb ON sb.id = us2.specialite_id
           WHERE us2.utilisateur_id = u.id),
-         ''
-     ) AS specialites_noms,
-     COALESCE(
-         (SELECT sb2.nom
-          FROM iam.utilisateur_specialite us3
-          JOIN iam.specialite_bibliotheque sb2 ON sb2.id = us3.specialite_id
-          WHERE us3.utilisateur_id = u.id
-          LIMIT 1),
-         ''
-     ) AS specialite_principale";
+         '') END AS specialites_noms,
+     COALESCE(d.profil, '') AS profil,
+     d.situation,
+     d.langues,
+     d.formats,
+     d.durees,
+     d.verifiee_le IS NOT NULL AS verifiee";
+
+/// La fiche validée la plus récente (une seule active par compte, cf. 04b).
+/// Absente : le compte n'est pas une bibliothèque vivante (`d.id IS NULL`).
+pub const BIBLIO_HUMAINE_JOINTURES: &str =
+    "LEFT JOIN LATERAL (
+         SELECT * FROM iam.demande_biblio_humaine dv
+          WHERE dv.utilisateur_id = u.id AND dv.statut = 'valide' AND dv.deleted_at IS NULL
+          ORDER BY dv.traite_le DESC NULLS LAST LIMIT 1) d ON TRUE
+     LEFT JOIN shared.pays pd ON pd.id = d.pays_origine_id
+     LEFT JOIN shared.pays p ON p.id = u.pays_origine_id";
+
+/// Séparateur des sujets agrégés (chr(31)) : un sujet peut contenir une virgule.
+pub const SEPARATEUR_SUJETS: char = '\u{1F}';
 
 // ────────────────────────────────────────────────────────────────
 // Row brute depuis la BDD
@@ -51,7 +63,12 @@ pub struct BiblioHumaineRow {
     pub created_at: DateTime<Utc>,
     pub pays_nom: Option<String>,
     pub specialites_noms: String,
-    pub specialite_principale: String,
+    pub profil: String,
+    pub situation: Option<String>,
+    pub langues: Vec<String>,
+    pub formats: Vec<String>,
+    pub durees: Vec<String>,
+    pub verifiee: bool,
 }
 
 // ────────────────────────────────────────────────────────────────
@@ -74,6 +91,14 @@ pub struct BiblioHumaineResponse {
     pub specialites: Vec<String>,
     pub biographie: String,
     pub ville: Option<String>,
+    // Humantech (migration 96)
+    pub profil: String,
+    pub situation: Option<String>,
+    pub langues: Vec<String>,
+    pub formats: Vec<String>,
+    pub durees: Vec<String>,
+    /// Identité contrôlée en appel vidéo : ouvre les rencontres en personne.
+    pub verifiee: bool,
     #[serde(rename = "dateInscription")]
     pub date_inscription: DateTime<Utc>,
     // Interactions (renseignées sur le détail uniquement, cf. obtenir_biblio)
@@ -129,13 +154,27 @@ pub struct BiblioHumaineQueryParams {
 }
 
 /// Body pour l'inscription en tant que bibliotheque humaine
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Default)]
+#[serde(default)]
 pub struct InscriptionBiblioBody {
     pub specialites: Vec<String>,
     pub biographie: Option<String>,
     pub fonction: Option<String>,
     pub pays: Option<String>,
     pub organisation: Option<String>,
+    // Humantech (migration 96)
+    pub profil: Option<String>,
+    pub situation: Option<String>,
+    pub langues: Vec<String>,
+    pub durees: Vec<String>,
+    pub formats: Vec<String>,
+    /// `moi` ou `proche`
+    pub inscrit_pour: Option<String>,
+    pub nom_personne: Option<String>,
+    /// Image JPEG en texte (`data:image/jpeg;base64,…`), vide sinon.
+    pub photo: Option<String>,
+    pub photo_du_compte: bool,
+    pub consentement: bool,
 }
 
 /// Reponse apres soumission d'une demande (201)
@@ -156,6 +195,9 @@ pub struct MaDemandeResponse {
     pub biographie: String,
     pub pays: Option<String>,
     pub specialites: Vec<String>,
+    /// Photo de la fiche (celle du compte si la personne l'a gardée).
+    pub photo: Option<String>,
+    pub verifiee: bool,
     #[serde(rename = "commentaireAdmin")]
     pub commentaire_admin: Option<String>,
     #[serde(rename = "createdAt")]
@@ -252,7 +294,7 @@ impl BiblioHumaineRow {
             vec![]
         } else {
             self.specialites_noms
-                .split(", ")
+                .split(SEPARATEUR_SUJETS)
                 .map(|s| s.to_string())
                 .collect()
         };
@@ -265,14 +307,16 @@ impl BiblioHumaineRow {
             photo_url: self.photo_url.clone(),
             fonction: self.fonction.clone().unwrap_or_else(|| "Expert".to_string()),
             pays: self.pays_nom.clone().unwrap_or_else(|| "International".to_string()),
-            specialite: if self.specialite_principale.is_empty() {
-                "Bibliothèque Humaine".to_string()
-            } else {
-                self.specialite_principale.clone()
-            },
+            specialite: specialites.first().cloned().unwrap_or_else(|| "Bibliothèque Humaine".to_string()),
             specialites,
             biographie: self.biographie.clone().unwrap_or_default(),
             ville: self.ville.clone(),
+            profil: self.profil.clone(),
+            situation: self.situation.clone(),
+            langues: self.langues.clone(),
+            formats: self.formats.clone(),
+            durees: self.durees.clone(),
+            verifiee: self.verifiee,
             date_inscription: self.created_at,
             nombre_likes: 0,
             nombre_dislikes: 0,

@@ -42,7 +42,15 @@
     "aucun_document_aide": "Nwaa okwu isi ọzọ ma ọ bụ ụdị dọkụmentị ọzọ.",
     "contribuer_titre": "Nye onyinye",
     "contribuer_texte": "Edemede nzere, tesis, akụkọ, nnyocha ma ọ bụ mbipụta: bulite ọrụ gị ka ọtụtụ mmadụ nweta ya.",
-    "erreur_creation": "Njehie mere mgbe a na-emepụta dọkụmentị ahụ."
+    "erreur_creation": "Njehie mere mgbe a na-emepụta dọkụmentị ahụ.",
+    "recits": {
+      "titre": "Akụkọ sitere n’ọbá akwụkwọ ndị dị ndụ",
+      "texte": "Olu ndị na-ebu ncheta, e dekọrọ ya na nkwenye ha na Humantech.",
+      "lien": "Zute ọbá akwụkwọ dị ndụ",
+      "voix": "Olu",
+      "video": "Vidiyo",
+      "plus": "Hụ akụkọ ndị ọzọ"
+    }
   },
   "types_document": {
     "livre": "Akwụkwọ",

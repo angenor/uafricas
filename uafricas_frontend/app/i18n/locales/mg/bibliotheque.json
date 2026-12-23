@@ -42,7 +42,15 @@
     "aucun_document_aide": "Andramo teny fototra hafa na karazana antontan-taratasy hafa.",
     "contribuer_titre": "Handray anjara",
     "contribuer_texte": "Asa fikarohana, tezy, tatitra, fandalinana na famoahana: apetraho ny asanao mba ho azon'ny maro an'isa idirana.",
-    "erreur_creation": "Nisy hadisoana nandritra ny famoronana ny antontan-taratasy."
+    "erreur_creation": "Nisy hadisoana nandritra ny famoronana ny antontan-taratasy.",
+    "recits": {
+      "titre": "Tantaran’ireo tranomboky velona",
+      "texte": "Ny feon’ireo mitondra ny fahatsiarovana, voarakitra tamin’ny fanekeny tao amin’ny Humantech.",
+      "lien": "Hihaona amin’ny tranomboky velona",
+      "voix": "Feo",
+      "video": "Horonantsary",
+      "plus": "Hijery tantara hafa"
+    }
   },
   "types_document": {
     "livre": "Boky",

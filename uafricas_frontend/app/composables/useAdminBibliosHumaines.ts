@@ -1,4 +1,5 @@
 import { useUserStore } from '~/stores/user'
+import type { FicheHumantech } from '~/composables/useAdminHumantech'
 
 // ──────────────────────────────────────────────────────────────
 // Types
@@ -23,6 +24,8 @@ export interface AdminDemandeBiblioDetail extends AdminDemandeBiblio {
   commentaireAdmin: string | null
   traiteLe: string | null
   traiteParNom: string | null
+  /** Ce que la page Humantech a demandé, et la vérification (migration 96). */
+  humantech: FicheHumantech | null
 }
 
 interface AdminDemandeBiblioListeAPI {

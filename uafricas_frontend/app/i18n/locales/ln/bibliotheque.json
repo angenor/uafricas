@@ -42,7 +42,15 @@
     "aucun_document_aide": "Bomeka liloba mosusu to ndenge mosusu ya mokanda.",
     "contribuer_titre": "Kosalisa",
     "contribuer_texte": "Memwar, these, lapolo, boyekoli to bopanzi : botia misala na bino mpo bato mingi bakoka kozwa yango.",
-    "erreur_creation": "Libunga ntango ya kosala mokanda."
+    "erreur_creation": "Libunga ntango ya kosala mokanda.",
+    "recits": {
+      "titre": "Masolo ya babiblioteke ya bomoi",
+      "texte": "Mongongo ya baoyo bazali komema bokundoli, ekangami na ndingisa na bango na Humantech.",
+      "lien": "Kutana na biblioteke ya bomoi",
+      "voix": "Mongongo",
+      "video": "Video",
+      "plus": "Tala masolo mosusu"
+    }
   },
   "types_document": {
     "livre": "Buku",

@@ -42,7 +42,15 @@
     "aucun_document_aide": "Ẹ gbìyànjú ọ̀rọ̀ pàtàkì mìíràn tàbí irú ìwé àkọsílẹ̀ mìíràn.",
     "contribuer_titre": "Ṣe ìdásí",
     "contribuer_texte": "Àròkọ, ìwé ìwádìí ọ̀mọ̀wé, ìjábọ̀ iṣẹ́, ìwádìí tàbí àtẹ̀jáde : ẹ fi àwọn iṣẹ́ yín sílẹ̀ kí ọ̀pọ̀lọpọ̀ ènìyàn lè rí wọn.",
-    "erreur_creation": "Àṣìṣe nígbà ṣíṣẹ̀dá ìwé àkọsílẹ̀ náà."
+    "erreur_creation": "Àṣìṣe nígbà ṣíṣẹ̀dá ìwé àkọsílẹ̀ náà.",
+    "recits": {
+      "titre": "Àwọn ìtàn láti ilé-ìkàwé alààyè",
+      "texte": "Ohùn àwọn tí ó ń gbé ìrántí, tí a gbà sílẹ̀ pẹ̀lú ìfọwọ́sí wọn lórí Humantech.",
+      "lien": "Pàdé ilé-ìkàwé alààyè kan",
+      "voix": "Ohùn",
+      "video": "Fídíò",
+      "plus": "Wo àwọn ìtàn míràn"
+    }
   },
   "types_document": {
     "livre": "Ìwé",

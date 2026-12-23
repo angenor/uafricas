@@ -42,7 +42,15 @@
     "aucun_document_aide": "Essayez un autre mot-clé ou un autre type de document.",
     "contribuer_titre": "Contribuer",
     "contribuer_texte": "Mémoire, thèse, rapport, étude ou publication : déposez vos travaux pour les rendre accessibles au plus grand nombre.",
-    "erreur_creation": "Erreur lors de la création du document."
+    "erreur_creation": "Erreur lors de la création du document.",
+    "recits": {
+      "titre": "Récits des bibliothèques vivantes",
+      "texte": "La voix de celles et ceux qui portent la mémoire, enregistrée avec leur accord sur Humantech.",
+      "lien": "Rencontrer une bibliothèque vivante",
+      "voix": "Voix",
+      "video": "Vidéo",
+      "plus": "Voir plus de récits"
+    }
   },
   "types_document": {
     "livre": "Livre",

@@ -9,8 +9,10 @@ use crate::models::bibliotheque_humaine::{
     CommentaireBiblioRequest, CommentaireBiblioResponse, DemandeCreeeResponse,
     InscriptionBiblioBody, MaDemandeResponse, ReactionBiblioRequest, ReactionBiblioResponse,
     RecommandationBiblioRequest, RecommandationBiblioResponse, RecommandationEtatResponse,
-    SpecialiteRow, BIBLIO_HUMAINE_COLONNES,
+    SpecialiteRow, BIBLIO_HUMAINE_COLONNES, BIBLIO_HUMAINE_JOINTURES,
 };
+use crate::handlers::humantech::{liste, ligne, paragraphe, DUREES, FORMATS};
+use crate::services::image_validation;
 
 #[derive(serde::Serialize)]
 struct ApiResponse<T: serde::Serialize> {
@@ -71,17 +73,13 @@ pub async fn lister_biblios(
     params: web::Query<BiblioHumaineQueryParams>,
 ) -> Result<HttpResponse, ApiErreur> {
     let page = params.page.unwrap_or(1).max(1);
-    let par_page = params.par_page.unwrap_or(12).clamp(1, 50);
+    // 100 : Humantech lit tout l'annuaire, page par page.
+    let par_page = params.par_page.unwrap_or(12).clamp(1, 100);
     let offset = (page - 1) * par_page;
 
+    // Jamais de fiche non validée : `d` est la fiche validée (BIBLIO_HUMAINE_JOINTURES).
     let mut conditions: Vec<String> = vec![
-        "EXISTS (
-            SELECT 1 FROM iam.demande_biblio_humaine d
-            WHERE d.utilisateur_id = u.id
-              AND d.statut = 'valide'
-              AND d.deleted_at IS NULL
-         )"
-        .to_string(),
+        "d.id IS NOT NULL".to_string(),
         "u.deleted_at IS NULL".to_string(),
         "u.etat = 'actif'".to_string(),
     ];
@@ -93,10 +91,11 @@ pub async fn lister_biblios(
         let trimmed = specialite.trim();
         if !trimmed.is_empty() && trimmed != "Tous" {
             conditions.push(format!(
-                "EXISTS (SELECT 1 FROM iam.utilisateur_specialite us
+                "(EXISTS (SELECT 1 FROM iam.utilisateur_specialite us
                  JOIN iam.specialite_bibliotheque sb ON sb.id = us.specialite_id
-                 WHERE us.utilisateur_id = u.id AND LOWER(sb.nom) = LOWER(${}))",
-                bind_index
+                 WHERE us.utilisateur_id = u.id AND LOWER(sb.nom) = LOWER(${idx}))
+                 OR EXISTS (SELECT 1 FROM unnest(d.sujets) s WHERE LOWER(s) = LOWER(${idx})))",
+                idx = bind_index
             ));
             bind_values.push(trimmed.to_string());
             bind_index += 1;
@@ -107,7 +106,7 @@ pub async fn lister_biblios(
     if let Some(ref pays) = params.pays {
         let trimmed = pays.trim();
         if !trimmed.is_empty() {
-            conditions.push(format!("LOWER(p.nom) = LOWER(${})", bind_index));
+            conditions.push(format!("LOWER(COALESCE(d.pays_nom, pd.nom, p.nom)) = LOWER(${})", bind_index));
             bind_values.push(trimmed.to_string());
             bind_index += 1;
         }
@@ -136,10 +135,8 @@ pub async fn lister_biblios(
 
     // Compter le total
     let count_query = format!(
-        "SELECT COUNT(*) FROM iam.utilisateur u
-         LEFT JOIN shared.pays p ON p.id = u.pays_origine_id
-         WHERE {}",
-        where_clause
+        "SELECT COUNT(*) FROM iam.utilisateur u {} WHERE {}",
+        BIBLIO_HUMAINE_JOINTURES, where_clause
     );
     let mut count_q = sqlx::query_scalar::<_, i64>(&count_query);
     for val in &bind_values {
@@ -149,10 +146,9 @@ pub async fn lister_biblios(
 
     // Recuperer les bibliotheques humaines
     let select_query = format!(
-        "SELECT {} FROM iam.utilisateur u
-         LEFT JOIN shared.pays p ON p.id = u.pays_origine_id
+        "SELECT {} FROM iam.utilisateur u {}
          WHERE {} ORDER BY u.created_at DESC LIMIT ${} OFFSET ${}",
-        BIBLIO_HUMAINE_COLONNES, where_clause, bind_index, bind_index + 1
+        BIBLIO_HUMAINE_COLONNES, BIBLIO_HUMAINE_JOINTURES, where_clause, bind_index, bind_index + 1
     );
 
     let mut select_q = sqlx::query_as::<_, BiblioHumaineRow>(&select_query);
@@ -192,15 +188,11 @@ pub async fn obtenir_biblio(
     let utilisateur_id = chemin.into_inner();
 
     let query = format!(
-        "SELECT {} FROM iam.utilisateur u
-         LEFT JOIN shared.pays p ON p.id = u.pays_origine_id
+        "SELECT {} FROM iam.utilisateur u {}
          WHERE u.id = $1
            AND u.deleted_at IS NULL
-           AND EXISTS (
-               SELECT 1 FROM iam.demande_biblio_humaine d
-               WHERE d.utilisateur_id = u.id AND d.statut = 'valide' AND d.deleted_at IS NULL
-           )",
-        BIBLIO_HUMAINE_COLONNES
+           AND d.id IS NOT NULL",
+        BIBLIO_HUMAINE_COLONNES, BIBLIO_HUMAINE_JOINTURES
     );
 
     let row = sqlx::query_as::<_, BiblioHumaineRow>(&query)
@@ -275,6 +267,7 @@ pub async fn obtenir_biblio(
 /// Cree une demande en statut 'en_attente' ; retourne 409 si demande active existante
 pub async fn inscrire_biblio(
     pool: web::Data<PgPool>,
+    upload_dir: web::Data<String>,
     req: HttpRequest,
     body: web::Json<InscriptionBiblioBody>,
 ) -> Result<HttpResponse, ApiErreur> {
@@ -312,79 +305,61 @@ pub async fn inscrire_biblio(
         ));
     }
 
-    // Valider les champs obligatoires
-    if body.specialites.is_empty() {
-        return Err(ApiErreur::Validation(
-            "Au moins une specialite est requise".to_string(),
-        ));
-    }
+    let f = body.into_inner();
+    let photo_compte: Option<String> = sqlx::query_scalar("SELECT photo_url FROM iam.utilisateur WHERE id = $1")
+        .bind(utilisateur_id)
+        .fetch_one(pool.get_ref())
+        .await?;
+    let saisie = valider_inscription(f, upload_dir.get_ref(), photo_compte.is_some())?;
 
-    let biographie = body.biographie.as_deref().unwrap_or("").trim().to_string();
-    if biographie.is_empty() {
-        return Err(ApiErreur::Validation(
-            "La biographie est obligatoire".to_string(),
-        ));
-    }
-    if biographie.len() < 20 {
-        return Err(ApiErreur::Validation(
-            "La biographie doit contenir au moins 20 caracteres".to_string(),
-        ));
-    }
-
-    let fonction = body.fonction.as_deref().unwrap_or("").trim().to_string();
-    if fonction.is_empty() {
-        return Err(ApiErreur::Validation(
-            "La fonction est obligatoire".to_string(),
-        ));
-    }
-
-    // Resoudre le pays si fourni
-    let pays_nom = body.pays.as_deref().unwrap_or("").trim().to_string();
-    let pays_id: Option<Uuid> = if !pays_nom.is_empty() {
-        sqlx::query_scalar::<_, Uuid>(
-            "SELECT id FROM shared.pays WHERE LOWER(nom) = LOWER($1)",
-        )
-        .bind(&pays_nom)
-        .fetch_optional(pool.get_ref())
-        .await?
-    } else {
-        None
-    };
-
-    // Creer la demande
-    let demande_id: Uuid = sqlx::query_scalar(
-        "INSERT INTO iam.demande_biblio_humaine
-         (utilisateur_id, statut, fonction, biographie, pays_origine_id)
-         VALUES ($1, 'en_attente', $2, $3, $4)
-         RETURNING id",
-    )
-    .bind(utilisateur_id)
-    .bind(&fonction)
-    .bind(&biographie)
-    .bind(pays_id)
-    .fetch_one(pool.get_ref())
-    .await?;
-
-    // Associer les specialites a la demande
-    for nom_specialite in &body.specialites {
-        let specialite_id: Option<Uuid> = sqlx::query_scalar(
-            "SELECT id FROM iam.specialite_bibliotheque WHERE LOWER(nom) = LOWER($1)",
-        )
-        .bind(nom_specialite)
+    // Pays : le nom tel que la page le donne (hors d'Afrique compris) ; l'id
+    // quand shared.pays le connaît.
+    let pays_id: Option<Uuid> = sqlx::query_scalar::<_, Uuid>("SELECT id FROM shared.pays WHERE LOWER(nom) = LOWER($1) LIMIT 1")
+        .bind(&saisie.pays)
         .fetch_optional(pool.get_ref())
         .await?;
 
-        if let Some(spec_id) = specialite_id {
-            sqlx::query(
-                "INSERT INTO iam.demande_biblio_specialite (demande_id, specialite_id)
-                 VALUES ($1, $2) ON CONFLICT DO NOTHING",
-            )
-            .bind(demande_id)
-            .bind(spec_id)
-            .execute(pool.get_ref())
-            .await?;
-        }
-    }
+    let mut tx = pool.begin().await?;
+    let demande_id: Uuid = sqlx::query_scalar(
+        "INSERT INTO iam.demande_biblio_humaine
+         (utilisateur_id, statut, fonction, biographie, pays_origine_id, pays_nom, profil, situation, sujets,
+          langues, durees, formats, inscrit_pour, nom_personne, photo_url, photo_du_compte, consentement_at)
+         VALUES ($1, 'en_attente', $2, $3, $4, NULLIF($5, ''), NULLIF($6, ''), $7, $8, $9, $10, $11, $12, $13, $14, $15,
+                 CASE WHEN $16 THEN NOW() END)
+         RETURNING id",
+    )
+    .bind(utilisateur_id)
+    .bind(&saisie.fonction)
+    .bind(&saisie.biographie)
+    .bind(pays_id)
+    .bind(&saisie.pays)
+    .bind(&saisie.profil)
+    .bind(&saisie.situation)
+    .bind(&saisie.sujets)
+    .bind(&saisie.langues)
+    .bind(&saisie.durees)
+    .bind(&saisie.formats)
+    .bind(&saisie.inscrit_pour)
+    .bind(&saisie.nom_personne)
+    .bind(&saisie.photo_url)
+    .bind(saisie.photo_du_compte)
+    .bind(saisie.consentement)
+    .fetch_one(&mut *tx)
+    .await?;
+
+    // Les sujets connus : la spécialité. Un sujet nouveau attend la validation
+    // de la fiche (créé alors par la modération, cf. admin::valider_demande).
+    sqlx::query(
+        "INSERT INTO iam.demande_biblio_specialite (demande_id, specialite_id)
+         SELECT $1, sb.id FROM iam.specialite_bibliotheque sb
+          WHERE LOWER(sb.nom) IN (SELECT LOWER(s) FROM unnest($2::TEXT[]) s)
+         ON CONFLICT DO NOTHING",
+    )
+    .bind(demande_id)
+    .bind(&saisie.sujets)
+    .execute(&mut *tx)
+    .await?;
+    tx.commit().await?;
 
     log::info!(
         "Demande bibliotheque humaine soumise par {} (demande: {})",
@@ -411,6 +386,126 @@ pub async fn inscrire_biblio(
     }))
 }
 
+/// Ce que l'inscription retient, une fois contrôlé.
+struct Saisie {
+    fonction: String,
+    biographie: String,
+    pays: String,
+    profil: String,
+    situation: Option<String>,
+    sujets: Vec<String>,
+    langues: Vec<String>,
+    durees: Vec<String>,
+    formats: Vec<String>,
+    inscrit_pour: String,
+    nom_personne: Option<String>,
+    photo_url: Option<String>,
+    photo_du_compte: bool,
+    consentement: bool,
+}
+
+const SITUATIONS: &[&str] = &["afrique", "diaspora", "afrodescendant"];
+
+/// Les contrôles de la page Humantech, refaits ici (LISEZMOI : « le serveur
+/// doit refaire les siens »). La photo ajoutée est recadrée en carré de 480
+/// pixels et réencodée en JPEG sans métadonnée ; pour un proche, la photo du
+/// compte n'est jamais utilisée.
+fn valider_inscription(f: InscriptionBiblioBody, upload_dir: &str, compte_a_photo: bool) -> Result<Saisie, ApiErreur> {
+    let erreur = |t: &str| ApiErreur::Validation(t.to_string());
+    if !f.consentement {
+        return Err(erreur("La personne inscrite doit être d’accord pour être contactée."));
+    }
+    let inscrit_pour = f.inscrit_pour.as_deref().unwrap_or("moi").to_string();
+    if !matches!(inscrit_pour.as_str(), "moi" | "proche") {
+        return Err(erreur("Indiquez qui vous inscrivez."));
+    }
+    let nom_personne = ligne(f.nom_personne.as_deref().unwrap_or(""));
+    if inscrit_pour == "proche" && !(2..=120).contains(&nom_personne.chars().count()) {
+        return Err(erreur("Indiquez le nom de la personne que vous inscrivez."));
+    }
+    let profil = ligne(f.profil.as_deref().unwrap_or(""));
+    if profil.chars().count() > 120 {
+        return Err(erreur("Le profil : 120 caractères au plus."));
+    }
+    let fonction = {
+        let role = ligne(f.fonction.as_deref().unwrap_or(""));
+        if role.is_empty() { profil.clone() } else { role }
+    };
+    if !(2..=60).contains(&fonction.chars().count()) {
+        return Err(erreur("Le rôle affiché sur la fiche : entre 2 et 60 caractères."));
+    }
+    let situation = f.situation.as_deref().map(str::trim).filter(|s| !s.is_empty()).map(str::to_string);
+    if let Some(s) = &situation {
+        if !SITUATIONS.contains(&s.as_str()) {
+            return Err(erreur("Choisissez : en Afrique, diaspora ou afrodescendant."));
+        }
+    }
+    let pays = ligne(f.pays.as_deref().unwrap_or(""));
+    if pays.chars().count() > 120 || situation.is_some() && pays.is_empty() {
+        return Err(erreur("Choisissez le pays dans la liste."));
+    }
+    let sujets = liste(&f.specialites, 20, 200);
+    if sujets.is_empty() {
+        return Err(erreur("Ajoutez au moins un sujet à transmettre."));
+    }
+    let langues = liste(&f.langues, 10, 60);
+    let durees: Vec<String> = liste(&f.durees, 4, 10);
+    let formats: Vec<String> = liste(&f.formats, 4, 20);
+    if durees.iter().any(|d| !DUREES.contains(&d.as_str())) || formats.iter().any(|x| !FORMATS.contains(&x.as_str())) {
+        return Err(erreur("Durée ou format inconnu."));
+    }
+    // Une fiche de la page Humantech porte langues, durées et formats.
+    if f.profil.is_some() && (langues.is_empty() || durees.is_empty() || formats.is_empty()) {
+        return Err(erreur("Indiquez les langues, au moins une durée et au moins un format."));
+    }
+    let biographie = paragraphe(f.biographie.as_deref().unwrap_or(""));
+    if !(20..=2000).contains(&biographie.chars().count()) {
+        return Err(erreur("Ce que vous voulez transmettre : entre 20 et 2 000 caractères."));
+    }
+
+    let photo_url = match f.photo.as_deref().map(str::trim).filter(|p| !p.is_empty()) {
+        None => None,
+        Some(valeur) => {
+            let donnees = valeur
+                .strip_prefix("data:image/")
+                .and_then(|reste| reste.split_once(";base64,"))
+                .map(|(_, d)| d)
+                .ok_or_else(|| erreur("Choisissez une image JPG, PNG ou WebP."))?;
+            if donnees.len() > 6 * 1024 * 1024 {
+                return Err(erreur("Cette photo est trop lourde."));
+            }
+            use base64::Engine;
+            let octets = base64::engine::general_purpose::STANDARD
+                .decode(donnees)
+                .map_err(|_| erreur("Cette photo ne s’ouvre pas. Choisissez une image JPG, PNG ou WebP."))?;
+            let image = image_validation::image_profil(&octets, 480, 480).map_err(|e| ApiErreur::Validation(e.message()))?;
+            let dossier = format!("{upload_dir}/photos-bibliotheques");
+            std::fs::create_dir_all(&dossier).map_err(|e| ApiErreur::Upload(format!("Dossier des photos inaccessible : {e}")))?;
+            let nom = format!("{}.jpg", Uuid::new_v4());
+            std::fs::write(format!("{dossier}/{nom}"), image).map_err(|e| ApiErreur::Upload(format!("Photo non enregistrée : {e}")))?;
+            Some(format!("/uploads/photos-bibliotheques/{nom}"))
+        }
+    };
+    let photo_du_compte = inscrit_pour == "moi" && photo_url.is_none() && f.photo_du_compte && compte_a_photo;
+
+    Ok(Saisie {
+        fonction,
+        biographie,
+        pays,
+        profil,
+        situation,
+        sujets,
+        langues,
+        durees,
+        formats,
+        nom_personne: (inscrit_pour == "proche").then_some(nom_personne),
+        inscrit_pour,
+        photo_url,
+        photo_du_compte,
+        consentement: true,
+    })
+}
+
 /// GET /api/bibliotheques-humaines/moi/demande, Suivi de statut pour le candidat (US4)
 pub async fn ma_demande(
     pool: web::Data<PgPool>,
@@ -427,6 +522,8 @@ pub async fn ma_demande(
         biographie: String,
         pays: Option<String>,
         specialites_noms: String,
+        photo: Option<String>,
+        verifiee: bool,
         commentaire_admin: Option<String>,
         created_at: chrono::DateTime<chrono::Utc>,
         traite_le: Option<chrono::DateTime<chrono::Utc>>,
@@ -438,18 +535,21 @@ pub async fn ma_demande(
             d.statut::TEXT AS statut,
             d.fonction,
             d.biographie,
-            p.nom AS pays,
-            COALESCE(
-                (SELECT string_agg(sb.nom, ', ' ORDER BY sb.nom)
+            COALESCE(d.pays_nom, p.nom) AS pays,
+            CASE WHEN cardinality(d.sujets) > 0 THEN array_to_string(d.sujets, chr(31)) ELSE COALESCE(
+                (SELECT string_agg(sb.nom, chr(31) ORDER BY sb.nom)
                  FROM iam.demande_biblio_specialite ds2
                  JOIN iam.specialite_bibliotheque sb ON sb.id = ds2.specialite_id
                  WHERE ds2.demande_id = d.id),
                 ''
-            ) AS specialites_noms,
+            ) END AS specialites_noms,
+            CASE WHEN d.inscrit_pour = 'proche' THEN d.photo_url ELSE COALESCE(d.photo_url, u.photo_url) END AS photo,
+            d.verifiee_le IS NOT NULL AS verifiee,
             d.commentaire_admin,
             d.created_at,
             d.traite_le
          FROM iam.demande_biblio_humaine d
+         JOIN iam.utilisateur u ON u.id = d.utilisateur_id
          LEFT JOIN shared.pays p ON p.id = d.pays_origine_id
          WHERE d.utilisateur_id = $1
            AND d.deleted_at IS NULL
@@ -464,7 +564,7 @@ pub async fn ma_demande(
     let specialites: Vec<String> = if row.specialites_noms.is_empty() {
         vec![]
     } else {
-        row.specialites_noms.split(", ").map(|s: &str| s.to_string()).collect()
+        row.specialites_noms.split(crate::models::bibliotheque_humaine::SEPARATEUR_SUJETS).map(|s: &str| s.to_string()).collect()
     };
 
     Ok(HttpResponse::Ok().json(ApiResponse {
@@ -476,6 +576,8 @@ pub async fn ma_demande(
             biographie: row.biographie,
             pays: row.pays,
             specialites,
+            photo: row.photo,
+            verifiee: row.verifiee,
             commentaire_admin: row.commentaire_admin,
             created_at: row.created_at,
             traite_le: row.traite_le,

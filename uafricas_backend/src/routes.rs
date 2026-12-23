@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrodiapertise, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, fil_jeux, guide, aujourdhui, cloche, reactions, publications, coffre, i18n, identite, contact};
+use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrodiapertise, humantech, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, fil_jeux, guide, aujourdhui, cloche, reactions, publications, coffre, i18n, identite, contact};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -708,6 +708,15 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/bibliotheques-humaines/{id}", web::get().to(admin::bibliotheques_humaines::obtenir_demande))
                     .route("/bibliotheques-humaines/{id}/valider", web::patch().to(admin::bibliotheques_humaines::valider_demande))
                     .route("/bibliotheques-humaines/{id}/rejeter", web::patch().to(admin::bibliotheques_humaines::rejeter_demande))
+                    // Humantech (migration 96) : vérification d'identité, récits, signalements
+                    .route("/bibliotheques-humaines/{id}/verification", web::put().to(admin::humantech::verifier))
+                    .route("/bibliotheques-humaines/{id}/verification", web::delete().to(admin::humantech::retirer_verification))
+                    .route("/humantech/recits", web::get().to(admin::humantech::lister_recits))
+                    .route("/humantech/recits/{id}/valider", web::post().to(admin::humantech::valider_recit))
+                    .route("/humantech/recits/{id}/refuser", web::post().to(admin::humantech::refuser_recit))
+                    .route("/humantech/signalements", web::get().to(admin::humantech::lister_signalements))
+                    .route("/humantech/demandes/{id}/garder", web::post().to(admin::humantech::garder_demande))
+                    .route("/humantech/demandes/{id}/retirer", web::post().to(admin::humantech::retirer_demande))
                     // Demandes d'expertise admin (US2)
                     .route("/experts", web::get().to(admin::expertise::lister_demandes))
                     .route("/experts/{id}", web::get().to(admin::expertise::obtenir_demande))
@@ -1333,6 +1342,18 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
             // chaque handler pose sa garde. Les routes littérales (`/moi`,
             // `/propositions/…`, `/besoins/{id}/retenir`) passent AVANT
             // `/{dossier}/{id}/…`, qui les capterait.
+            .service(
+                web::scope("/humantech")
+                    .route("/demandes", web::get().to(humantech::lister_demandes))
+                    .route("/demandes", web::post().to(humantech::publier_demande))
+                    .route("/demandes/{id}/reponses", web::post().to(humantech::repondre))
+                    .route("/demandes/{id}/signalements", web::post().to(humantech::signaler))
+                    .route("/rencontres", web::post().to(humantech::demander_rencontre))
+                    .route("/recits", web::get().to(humantech::lister_recits))
+                    .route("/recits", web::post().to(humantech::envoyer_recit))
+                    .route("/recits/moi", web::get().to(humantech::mes_recits))
+                    .route("/recits/{id}/fichier", web::get().to(humantech::fichier_recit)),
+            )
             .service(
                 web::scope("/afrodiapertise")
                     .route("", web::get().to(afrodiapertise::lire_public))

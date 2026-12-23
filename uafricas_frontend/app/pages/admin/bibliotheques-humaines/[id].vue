@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useUserStore } from '~/stores/user'
+import { SITUATIONS_HUMANTECH } from '~/composables/useAdminHumantech'
+
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 
 const route = useRoute()
@@ -13,6 +16,60 @@ const {
   validerDemande,
   rejeterDemande,
 } = useAdminBibliosHumaines()
+const { verifier, retirerVerification } = useAdminHumantech()
+const userStore = useUserStore()
+const peutModifier = computed(() => userStore.peut('bibliotheque_humaine', 'modifier'))
+const apiBase = useRuntimeConfig().public.apiBaseUrl as string
+const photoFiche = computed(() => {
+  const p = demandeDetail.value?.humantech?.photo
+  return p?.startsWith('/uploads/') ? apiBase + p : p
+})
+
+// Vérification d'identité (Humantech) : appel vidéo, pièce montrée et jamais
+// enregistrée ; pour un aîné inscrit par un proche, son accord de vive voix.
+const showVerifModal = ref(false)
+const accordAine = ref(false)
+const pieceVue = ref(false)
+const erreurVerif = ref<string | null>(null)
+
+function ouvrirVerification() {
+  accordAine.value = false
+  pieceVue.value = false
+  erreurVerif.value = null
+  showVerifModal.value = true
+}
+
+async function confirmerVerification() {
+  if (!demandeDetail.value) return
+  actionLoading.value = true
+  erreurVerif.value = null
+  try {
+    demandeDetail.value.humantech = await verifier(id, accordAine.value)
+    showVerifModal.value = false
+    afficherSucces('Profil vérifié : les rencontres en personne sont ouvertes.')
+  }
+  catch (e: any) {
+    erreurVerif.value = e?.data?.error || 'La vérification n\'a pas pu être enregistrée.'
+  }
+  finally {
+    actionLoading.value = false
+  }
+}
+
+async function retirerVerif() {
+  if (!demandeDetail.value || !confirm('Retirer la vérification de ce profil ? Les rencontres en personne se ferment.')) return
+  actionLoading.value = true
+  try {
+    demandeDetail.value.humantech = await retirerVerification(id)
+    afficherSucces('Vérification retirée.')
+  }
+  catch (e: any) {
+    erreur.value = e?.data?.error || 'La vérification n\'a pas pu être retirée.'
+  }
+  finally {
+    actionLoading.value = false
+  }
+}
 
 useHead({ title: computed(() => demandeDetail.value ? `${demandeDetail.value.prenom} ${demandeDetail.value.nom}, Admin` : 'Chargement…') })
 
@@ -227,9 +284,92 @@ onMounted(() => obtenirDemande(id))
               </div>
             </div>
           </div>
+
+          <!-- Humantech : ce que la page a demandé (migration 96) -->
+          <div v-if="demandeDetail.humantech?.profil || demandeDetail.humantech?.langues?.length" class="card bg-base-100 shadow-sm">
+            <div class="card-body gap-3 text-sm">
+              <h2 class="card-title text-base">Fiche Humantech</h2>
+              <div v-if="demandeDetail.humantech.inscritPour === 'proche'" class="alert alert-info py-2 text-sm">
+                Inscrit par un proche, pour <strong>{{ demandeDetail.humantech.nomPersonne }}</strong>.
+              </div>
+              <img v-if="photoFiche" :src="photoFiche" alt="Photo de la fiche" class="h-24 w-24 rounded-full object-cover">
+              <p v-if="demandeDetail.humantech.profil"><span class="text-base-content/60">Profil :</span> {{ demandeDetail.humantech.profil }}</p>
+              <p v-if="demandeDetail.humantech.situation">
+                <span class="text-base-content/60">Situation :</span> {{ SITUATIONS_HUMANTECH[demandeDetail.humantech.situation] }}<template v-if="demandeDetail.humantech.pays">, {{ demandeDetail.humantech.pays }}</template>
+              </p>
+              <p v-if="demandeDetail.humantech.langues.length"><span class="text-base-content/60">Langues :</span> {{ demandeDetail.humantech.langues.join(', ') }}</p>
+              <p v-if="demandeDetail.humantech.durees.length"><span class="text-base-content/60">Durées :</span> {{ demandeDetail.humantech.durees.join(', ') }}</p>
+              <p v-if="demandeDetail.humantech.formats.length"><span class="text-base-content/60">Formats :</span> {{ demandeDetail.humantech.formats.join(', ') }}</p>
+              <div v-if="demandeDetail.humantech.sujets.length">
+                <p class="text-base-content/60">Sujets</p>
+                <div class="mt-1 flex flex-wrap gap-1">
+                  <span v-for="s in demandeDetail.humantech.sujets" :key="s" class="badge badge-outline badge-sm" :class="{ 'badge-warning': demandeDetail.humantech.sujetsNouveaux.includes(s) }">{{ s }}</span>
+                </div>
+                <p v-if="demandeDetail.humantech.sujetsNouveaux.length" class="mt-1 text-xs text-base-content/60">
+                  En jaune : sujets proposés, absents de la liste. Valider la fiche les ajoute à la liste.
+                </p>
+              </div>
+              <p v-if="demandeDetail.humantech.consentementLe" class="text-base-content/60">Accord pour être contacté donné le {{ formatDate(demandeDetail.humantech.consentementLe) }}</p>
+            </div>
+          </div>
+
+          <!-- Vérification d'identité : après la validation -->
+          <div v-if="demandeDetail.humantech && demandeDetail.statut === 'valide'" class="card bg-base-100 shadow-sm">
+            <div class="card-body gap-3 text-sm">
+              <h2 class="card-title text-base">Vérification d'identité</h2>
+              <template v-if="demandeDetail.humantech.verifiee">
+                <p><span class="badge badge-success badge-sm">Vérifiée</span> le {{ formatDate(demandeDetail.humantech.verifieeLe) }} par {{ demandeDetail.humantech.verifieePar }}</p>
+                <p v-if="demandeDetail.humantech.inscritPour === 'proche'">Accord de l'aîné entendu : {{ demandeDetail.humantech.accordAineEntendu ? 'oui' : 'non' }}</p>
+                <button v-if="peutModifier" type="button" class="btn btn-ghost btn-sm text-error self-start" :disabled="actionLoading" @click="retirerVerif">
+                  Retirer la vérification
+                </button>
+              </template>
+              <template v-else>
+                <p class="text-base-content/70">Non vérifiée : la fiche est publiée, mais les rencontres en personne restent fermées.</p>
+                <button v-if="peutModifier" type="button" class="btn btn-primary btn-sm self-start" :disabled="actionLoading" @click="ouvrirVerification">
+                  Marquer comme vérifiée
+                </button>
+              </template>
+            </div>
+          </div>
         </div>
       </div>
     </template>
+
+    <!-- Modal de vérification -->
+    <Teleport to="body">
+      <div v-if="showVerifModal && demandeDetail?.humantech" class="modal modal-open">
+        <div class="modal-box max-w-md">
+          <h3 class="font-bold text-lg mb-1">Vérifier ce profil</h3>
+          <ol class="list-decimal ps-5 text-sm space-y-1 mb-4">
+            <li>Appel vidéo avec la bibliothèque vivante elle-même.</li>
+            <li>Pièce d'identité montrée pendant l'appel. Elle n'est jamais enregistrée : ni photo, ni capture, ni numéro.</li>
+            <li v-if="demandeDetail.humantech.inscritPour === 'proche'">{{ demandeDetail.humantech.nomPersonne }} donne son accord de vive voix, et pas seulement le proche.</li>
+          </ol>
+          <label class="flex items-start gap-2 text-sm mb-2">
+            <input v-model="pieceVue" type="checkbox" class="checkbox checkbox-sm mt-0.5">
+            J'ai vu la personne et sa pièce d'identité pendant l'appel, sans rien enregistrer.
+          </label>
+          <label v-if="demandeDetail.humantech.inscritPour === 'proche'" class="flex items-start gap-2 text-sm">
+            <input v-model="accordAine" type="checkbox" class="checkbox checkbox-sm mt-0.5">
+            J'ai entendu l'accord de {{ demandeDetail.humantech.nomPersonne }}.
+          </label>
+          <p v-if="erreurVerif" role="alert" class="alert alert-error mt-3 text-sm">{{ erreurVerif }}</p>
+          <div class="modal-action">
+            <button type="button" class="btn btn-ghost" @click="showVerifModal = false">Annuler</button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              :disabled="actionLoading || !pieceVue || (demandeDetail.humantech.inscritPour === 'proche' && !accordAine)"
+              @click="confirmerVerification"
+            >
+              Marquer comme vérifiée
+            </button>
+          </div>
+        </div>
+        <div class="modal-backdrop" @click="showVerifModal = false" />
+      </div>
+    </Teleport>
 
     <!-- Modal rejet/révocation -->
     <Teleport to="body">

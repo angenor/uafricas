@@ -159,9 +159,12 @@ pub async fn obtenir_demande(
         .await?
         .ok_or_else(|| ApiErreur::NonTrouve(format!("Demande {} non trouvee", demande_id)))?;
 
+    let mut detail = row.to_detail_response();
+    detail.humantech = crate::handlers::admin::humantech::fiche_humantech(pool.get_ref(), demande_id).await?;
+
     Ok(HttpResponse::Ok().json(ApiResponse {
         success: true,
-        data: Some(row.to_detail_response()),
+        data: Some(detail),
         error: None,
     }))
 }
@@ -185,10 +188,12 @@ pub async fn valider_demande(
         fonction: String,
         biographie: String,
         pays_origine_id: Option<Uuid>,
+        inscrit_pour: String,
+        sujets: Vec<String>,
     }
 
     let demande = sqlx::query_as::<_, DemandeInfoRow>(
-        "SELECT utilisateur_id, fonction, biographie, pays_origine_id
+        "SELECT utilisateur_id, fonction, biographie, pays_origine_id, inscrit_pour, sujets
          FROM iam.demande_biblio_humaine
          WHERE id = $1 AND deleted_at IS NULL",
     )
@@ -212,22 +217,54 @@ pub async fn valider_demande(
     .execute(&mut *tx)
     .await?;
 
-    // 2. Mettre a jour le profil utilisateur
-    sqlx::query(
-        "UPDATE iam.utilisateur
-         SET bibliotheque_humain = TRUE,
-             fonction = $2,
-             biographie = $3,
-             pays_origine_id = $4,
-             updated_at = NOW()
-         WHERE id = $1",
-    )
-    .bind(utilisateur_id)
-    .bind(&demande.fonction)
-    .bind(&demande.biographie)
-    .bind(demande.pays_origine_id)
-    .execute(&mut *tx)
-    .await?;
+    // 2. Mettre a jour le profil utilisateur. Une fiche inscrite par un proche
+    //    (Humantech) est celle d'un aîné : elle ne remplace pas le profil du proche.
+    if demande.inscrit_pour == "moi" {
+        sqlx::query(
+            "UPDATE iam.utilisateur
+             SET bibliotheque_humain = TRUE,
+                 fonction = $2,
+                 biographie = $3,
+                 pays_origine_id = COALESCE($4, pays_origine_id),
+                 updated_at = NOW()
+             WHERE id = $1",
+        )
+        .bind(utilisateur_id)
+        .bind(&demande.fonction)
+        .bind(&demande.biographie)
+        .bind(demande.pays_origine_id)
+        .execute(&mut *tx)
+        .await?;
+    } else {
+        sqlx::query("UPDATE iam.utilisateur SET bibliotheque_humain = TRUE, updated_at = NOW() WHERE id = $1")
+            .bind(utilisateur_id)
+            .execute(&mut *tx)
+            .await?;
+    }
+
+    // 2 bis. Les sujets proposés sur la page et absents des spécialités
+    //        entrent dans la liste : valider la fiche, c'est les accepter.
+    for sujet in &demande.sujets {
+        let slug = slug_sujet(sujet);
+        let specialite: Uuid = sqlx::query_scalar(
+            "WITH nouveau AS (
+                 INSERT INTO iam.specialite_bibliotheque (nom, slug)
+                 SELECT $1, $2 WHERE NOT EXISTS (SELECT 1 FROM iam.specialite_bibliotheque WHERE LOWER(nom) = LOWER($1))
+                 ON CONFLICT DO NOTHING RETURNING id)
+             SELECT id FROM nouveau
+             UNION ALL SELECT id FROM iam.specialite_bibliotheque WHERE LOWER(nom) = LOWER($1) OR slug = $2
+             LIMIT 1",
+        )
+        .bind(sujet)
+        .bind(&slug)
+        .fetch_one(&mut *tx)
+        .await?;
+        sqlx::query("INSERT INTO iam.demande_biblio_specialite (demande_id, specialite_id) VALUES ($1, $2) ON CONFLICT DO NOTHING")
+            .bind(demande_id)
+            .bind(specialite)
+            .execute(&mut *tx)
+            .await?;
+    }
 
     // 3. Remplacer les specialites actives par celles de la demande
     sqlx::query("DELETE FROM iam.utilisateur_specialite WHERE utilisateur_id = $1")
@@ -282,6 +319,28 @@ pub async fn valider_demande(
     }))
 }
 
+/// Slug d'un sujet proposé : préfixé comme les 252 de la migration 96.
+fn slug_sujet(sujet: &str) -> String {
+    use unicode_normalization::UnicodeNormalization;
+    let simple: String = sujet.nfd().filter(|c| c.is_ascii()).collect::<String>().to_lowercase();
+    let mut slug = String::from("humantech-");
+    let mut tiret = false;
+    for c in simple.chars() {
+        if c.is_ascii_alphanumeric() {
+            slug.push(c);
+            tiret = false;
+        } else if !tiret && !slug.ends_with('-') {
+            slug.push('-');
+            tiret = true;
+        }
+    }
+    let mut slug = slug.trim_end_matches('-').chars().take(190).collect::<String>();
+    if slug == "humantech" {
+        slug = format!("humantech-{}", Uuid::new_v4().simple());
+    }
+    slug
+}
+
 /// PATCH /api/admin/bibliotheques-humaines/{id}/rejeter
 pub async fn rejeter_demande(
     admin: AdminUtilisateur,
@@ -323,7 +382,8 @@ pub async fn rejeter_demande(
     sqlx::query(
         "UPDATE iam.demande_biblio_humaine
          SET statut = 'rejete', commentaire_admin = $2,
-             traite_par = $3, traite_le = NOW(), updated_at = NOW()
+             traite_par = $3, traite_le = NOW(), updated_at = NOW(),
+             verifiee_par = NULL, verifiee_le = NULL, accord_aine_entendu = NULL
          WHERE id = $1",
     )
     .bind(demande_id)

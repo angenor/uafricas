@@ -39,6 +39,10 @@ pub mod jeu_tournoi;
 pub mod jeu_derivation;
 pub mod matching;
 pub mod messagerie_sse;
+/// Écrire à un membre dans la messagerie depuis une application.
+pub mod messagerie_directe;
+/// Récits enregistrés de Humantech : contrôle et nettoyage du fichier.
+pub mod humantech_recit;
 /// Prestataire de paiement : **unique point de bascule vers CinetPay** (SC-012).
 /// Le basculement vers l'encaissement réel ne doit toucher que ce fichier.
 pub mod paiement;

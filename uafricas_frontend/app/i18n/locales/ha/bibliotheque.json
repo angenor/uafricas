@@ -42,7 +42,15 @@
     "aucun_document_aide": "Ku gwada wata kalmar bincike ko wani nau'in takarda.",
     "contribuer_titre": "Ba da gudummawa",
     "contribuer_texte": "Kundin bincike, digirin digirgir, rahoto, nazari ko wallafa: ku ɗora ayyukanku don mutane da yawa su same su.",
-    "erreur_creation": "Kuskure yayin ƙirƙirar takardar."
+    "erreur_creation": "Kuskure yayin ƙirƙirar takardar.",
+    "recits": {
+      "titre": "Labarun ɗakunan karatu masu rai",
+      "texte": "Muryoyin masu ɗauke da tarihi, an naɗa su da izininsu a Humantech.",
+      "lien": "Haɗu da ɗakin karatu mai rai",
+      "voix": "Murya",
+      "video": "Bidiyo",
+      "plus": "Duba ƙarin labarai"
+    }
   },
   "types_document": {
     "livre": "Littafi",

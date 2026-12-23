@@ -29,6 +29,8 @@ export type CleFileAdmin =
   | 'experts'
   | 'identites'
   | 'bibliotheques'
+  | 'humantech_recits'
+  | 'humantech_signalements'
   | 'contributions'
   | 'contributions_signalees'
   | 'afripulse_envois'
@@ -271,6 +273,8 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
           { libelle: 'Experts', icone: 'user-tie', route: '/admin/experts', acces: ['expertise.voir'], file: 'experts', attente: ['candidature d\'expert', 'candidatures d\'experts'], motsCles: ['diapertise', 'expertise'] },
           { libelle: 'Bibliothèques humaines', icone: 'book-open', route: '/admin/bibliotheques-humaines', acces: ['bibliotheque_humaine.voir'], motsCles: ['humantech'] },
           { libelle: 'Demandes de bibliothèque humaine', icone: 'inbox', route: '/admin/bibliotheque/humaine', acces: ['bibliotheque_humaine.voir'], file: 'bibliotheques', attente: ['demande de bibliothèque humaine', 'demandes de bibliothèque humaine'] },
+          { libelle: 'Récits de Humantech', icone: 'microphone', route: '/admin/humantech/recits', acces: ['bibliotheque_humaine.voir'], file: 'humantech_recits', attente: ['récit Humantech à écouter', 'récits Humantech à écouter'], motsCles: ['humantech', 'librafrica', 'voix', 'vidéo', 'enregistrement'] },
+          { libelle: 'Demandes signalées de Humantech', icone: 'flag', route: '/admin/humantech/signalements', acces: ['bibliotheque_humaine.voir'], file: 'humantech_signalements', attente: ['demande Humantech signalée', 'demandes Humantech signalées'], motsCles: ['humantech', 'questions', 'abonnés'] },
           { libelle: 'Retrouve Amis', icone: 'magnifying-glass', route: '/admin/retrouve-amis', acces: ['retrouve_amis.voir'] },
           { libelle: 'Signalements Retrouve Amis', icone: 'flag', route: '/admin/retrouve-amis/signalements', acces: ['retrouve_amis.voir'], file: 'signalements_retrouve_amis', attente: ['signalement Retrouve Amis', 'signalements Retrouve Amis'] },
         ],
