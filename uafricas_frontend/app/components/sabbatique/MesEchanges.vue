@@ -12,7 +12,7 @@
         {{ t('sabbatique.mes_echanges.vide') }}
       </p>
       <NuxtLink
-        to="/echanges-sabbatiques/proposer"
+        to="/afrodiapertise/publier/conges"
         class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-vert text-white font-medium rounded-lg hover:bg-af-vert/90 transition-all"
       >
         <font-awesome-icon icon="fa-solid fa-plus" />
@@ -30,7 +30,7 @@
       <div class="p-4 flex flex-wrap items-start justify-between gap-3">
         <div class="min-w-0">
           <NuxtLink
-            :to="`/echanges-sabbatiques/${prog.id}`"
+            :to="`/afrodiapertise/besoin/${prog.id}`"
             class="font-semibold text-af-encre hover:text-af-vert transition-colors"
           >
             {{ prog.titre }}

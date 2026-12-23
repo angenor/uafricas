@@ -117,7 +117,7 @@ raccorder('village.js', [
   writeFileSync(chemin, texte.replace(ligne, 'const MAQUETTES = {};'))
 }
 raccorder('contenus.js', [
-  ['\'https://www.africans-world.org/devenir-expert\'', '\'/devenir-expert\''],
+  ['\'https://www.africans-world.org/devenir-expert\'', '\'/afrodiapertise/offrir\''],
 ])
 raccorder('Jouer.vue', [
   [':href="\'https://www.africans-world.org/activites/\' + q[3]" target="_blank" rel="noopener"', ':href="\'/activites/\' + q[3]"'],

@@ -638,7 +638,7 @@
                 <font-awesome-icon icon="fa-solid fa-user-tie" class="text-4xl text-af-atone-2 mb-3" />
                 <p class="text-af-atone text-sm mb-4">{{ t('compte.profil.expertise.aucune') }}</p>
                 <NuxtLink
-                  to="/devenir-expert"
+                  to="/afrodiapertise/offrir"
                   class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-md transition-all duration-300"
                 >
                   <font-awesome-icon icon="fa-solid fa-plus" />
@@ -695,7 +695,7 @@
                 <!-- Re-soumettre si refusé -->
                 <div v-if="maCandidatureExpert.statut === 'refuse'" class="text-center pt-2">
                   <NuxtLink
-                    to="/devenir-expert"
+                    to="/afrodiapertise/offrir"
                     class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-md transition-all duration-300"
                   >
                     <font-awesome-icon icon="fa-solid fa-rotate-left" />
@@ -706,7 +706,7 @@
                 <!-- Lien fiche publique si validé -->
                 <div v-if="maCandidatureExpert.statut === 'valide' && profil" class="text-center pt-2">
                   <NuxtLink
-                    :to="`/experts/${profil.id}`"
+                    :to="`/afrodiapertise/expert/${profil.id}`"
                     class="inline-flex items-center gap-2 px-5 py-2.5 text-sm border border-af-vert text-af-vert font-medium rounded-lg hover:bg-af-vert/5 transition-all duration-300"
                   >
                     <font-awesome-icon icon="fa-solid fa-arrow-up-right-from-square" />
@@ -733,7 +733,7 @@
               <div class="flex items-center justify-between">
                 <h2 class="text-lg font-semibold text-af-encre">{{ t('compte.profil.echanges.titre') }}</h2>
                 <NuxtLink
-                  to="/echanges-sabbatiques/proposer"
+                  to="/afrodiapertise/publier/conges"
                   class="inline-flex items-center gap-2 px-4 py-2 text-sm bg-af-vert text-white font-medium rounded-lg hover:bg-af-vert/90 transition-all"
                 >
                   <font-awesome-icon icon="fa-solid fa-plus" />

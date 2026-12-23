@@ -249,5 +249,9 @@
       "non_enregistree": "No se pudo guardar la solicitud.",
       "soumission": "Se produjo un error al enviar la solicitud."
     }
+  },
+  "afrodiapertise": {
+    "titre_page": "Afrodiapertise: expertos, años sabáticos y empleos | AfricanS",
+    "meta_description": "Ofrezca su experiencia a África, encuentre un experto de la diáspora, publique un sabático o una oferta de empleo."
   }
 }

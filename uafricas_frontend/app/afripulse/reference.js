@@ -49,8 +49,8 @@ const CRITERES = [
 // Les autres applications d'AfricanS. adresse : à remplacer par l'adresse de la plateforme.
 const MODULES = {
   afroback: { nom: 'Afroback', illus: 'retour', texte: 'Le guichet du retour : statut, nationalité, foncier.' },
-  diapertise: { nom: 'Afrodiapertise', illus: 'contribuer', texte: 'Un emploi, une mission, votre expertise.', adresse: '/experts' },
-  sabbafrica: { nom: 'Sabbafrica', illus: 'weekend', texte: 'Un congé sabbatique utile, quelques semaines.', adresse: '/echanges-sabbatiques' },
+  diapertise: { nom: 'Afrodiapertise', illus: 'contribuer', texte: 'Un emploi, une mission, votre expertise.', adresse: '/afrodiapertise' },
+  sabbafrica: { nom: 'Sabbafrica', illus: 'weekend', texte: 'Un congé sabbatique utile, quelques semaines.', adresse: '/afrodiapertise/conges' },
   marche: { nom: 'AfroZmarket', illus: 'budget', texte: 'Acheter, vendre et investir entre Africains.', adresse: '/marche-africain' },
   rootstree: { nom: 'Rootstree', illus: 'arbre', texte: 'Construire son arbre généalogique.', adresse: '/arbre-genealogique' },
   africonnect: { nom: 'Africonnect', illus: 'famille', texte: 'Retrouver des proches perdus de vue.', adresse: '/retrouve-amis' },

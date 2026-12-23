@@ -243,7 +243,7 @@ const definirSources = (t: (cle: string) => string): SourceRecherche[] => [
         id: exp.id,
         titre: `${exp.prenom || ''} ${exp.nom || ''}`.trim(),
         sousTexte: joindre(exp.expertiseInfo?.domaine, exp.pays),
-        lien: `/experts/${exp.id}`,
+        lien: `/afrodiapertise/expert/${exp.id}`,
       })),
   },
   {
@@ -341,7 +341,7 @@ const definirSources = (t: (cle: string) => string): SourceRecherche[] => [
         id: s.id,
         titre: s.titre,
         sousTexte: joindre(s.pays, s.ville),
-        lien: '/echanges-sabbatiques',
+        lien: '/afrodiapertise/conges',
       })),
   },
 ]

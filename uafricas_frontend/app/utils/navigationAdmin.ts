@@ -32,6 +32,8 @@ export type CleFileAdmin =
   | 'contributions'
   | 'contributions_signalees'
   | 'afripulse_envois'
+  | 'afrodiapertise_envois'
+  | 'afrodiapertise_signalements'
   | 'episodes'
   | 'propositions_medias'
   | 'medias_signales'
@@ -95,6 +97,16 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
           // La nouvelle page relit elle-même ses envois (/afripulse/moderation).
           { libelle: 'Envois de la page', icone: 'inbox', route: '/afripulse/moderation', acces: ['fiche_pays.moderer', 'fiche_pays.gerer'], file: 'afripulse_envois', attente: ['envoi Afripulse à relire', 'envois Afripulse à relire'], motsCles: ['afripulse', 'avis', 'mises en avant', 'publicité', 'prix'] },
           { libelle: 'Contributions signalées', icone: 'flag', route: '/admin/profils-pays/contributions-suspendues', acces: ['fiche_pays.moderer', 'fiche_pays.gerer'], file: 'contributions_signalees', attente: ['contribution suspendue par ses signalements', 'contributions suspendues par leurs signalements'] },
+        ],
+      },
+      {
+        libelle: 'Afrodiapertise',
+        acces: ['expertise.valider', 'programme.modifier'],
+        entrees: [
+          // La page relit elle-même les annonces (« À vérifier » de /afrodiapertise/espace) ;
+          // les fiches d'experts restent dans « Experts » (file `experts`).
+          { libelle: 'Annonces à vérifier', icone: 'inbox', route: '/afrodiapertise/espace', file: 'afrodiapertise_envois', attente: ['annonce Afrodiapertise à vérifier', 'annonces Afrodiapertise à vérifier'], motsCles: ['diapertise', 'sabbafrica', 'emploi', 'congé sabbatique', 'offres'] },
+          { libelle: 'Signalements', icone: 'flag', route: '/admin/afrodiapertise/signalements', file: 'afrodiapertise_signalements', attente: ['signalement Afrodiapertise', 'signalements Afrodiapertise'], motsCles: ['diapertise', 'sabbafrica', 'commentaires'] },
         ],
       },
       {

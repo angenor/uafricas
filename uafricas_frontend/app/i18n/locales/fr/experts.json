@@ -249,5 +249,9 @@
       "non_enregistree": "La demande n'a pas pu être enregistrée.",
       "soumission": "Une erreur est survenue lors de la soumission."
     }
+  },
+  "afrodiapertise": {
+    "titre_page": "Afrodiapertise : experts, congés sabbatiques et emplois | AfricanS",
+    "meta_description": "Proposez votre expertise à l’Afrique, trouvez un expert de la diaspora, publiez un congé sabbatique ou une offre d’emploi."
   }
 }

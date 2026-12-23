@@ -17,7 +17,7 @@
         <p class="max-w-xl text-[16px]/[1.4] text-af-corps sm:text-[20px]/[1.4]">
           {{ $t('accueil.expert.texte') }}
         </p>
-        <AfricansBouton variante="vert" vers="/experts" icone="fa-solid fa-arrow-right">
+        <AfricansBouton variante="vert" vers="/afrodiapertise/experts" icone="fa-solid fa-arrow-right">
           {{ $t('accueil.expert.bouton') }}
         </AfricansBouton>
       </div>

@@ -55,8 +55,8 @@ function raccorder(fichier, remplacements) {
 
 // 1. Les autres applications de la plateforme, à leurs vraies adresses.
 const ADRESSES = {
-  diapertise: '/experts',
-  sabbafrica: '/echanges-sabbatiques',
+  diapertise: '/afrodiapertise',
+  sabbafrica: '/afrodiapertise/conges',
   marche: '/marche-africain',
   rootstree: '/arbre-genealogique',
   africonnect: '/retrouve-amis',

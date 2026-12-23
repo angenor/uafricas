@@ -8,7 +8,7 @@
        la hauteur de leur rangée. `h-80` l'empêchait, et laissait un grand vide
        entre le titre et la date dès que le titre tenait sur une seule ligne. -->
   <NuxtLink
-    :to="`/echanges-sabbatiques/${programme.id}`"
+    :to="`/afrodiapertise/besoin/${programme.id}`"
     class="group flex flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat"
   >
     <div class="relative aspect-[16/10] shrink-0 overflow-hidden">

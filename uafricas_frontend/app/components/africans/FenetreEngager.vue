@@ -19,13 +19,13 @@ const APPLICATIONS = new Map<string, SousModuleAfricans>(
 
 /** Façons de la maquette (ENGAGEMENTS), avec leur dessin. */
 const FACONS: Array<{ id: string, app: string, vers: string, icone: string }> = [
-  { id: 'expertise', app: 'diapertise', vers: '/devenir-expert', icone: 'mentor' },
+  { id: 'expertise', app: 'diapertise', vers: '/afrodiapertise/offrir', icone: 'mentor' },
   { id: 'financer', app: 'africans_international', vers: '/financer-projet', icone: 'nid' },
   { id: 'innovation', app: 'dix_projets', vers: '/africanphonie', icone: 'decouvrir' },
   { id: 'idee', app: 'ideaforces', vers: '/universite/gouvernance/ideaforces?proposer=1', icone: 'apprendre' },
   { id: 'initiative', app: 'africans_international', vers: '/initiatives', icone: 'atelier' },
   { id: 'langue', app: 'afrolang', vers: '/afrolang', icone: 'langues' },
-  { id: 'mission', app: 'sabbafrica', vers: '/echanges-sabbatiques', icone: 'cercle' },
+  { id: 'mission', app: 'sabbafrica', vers: '/afrodiapertise/conges', icone: 'cercle' },
   { id: 'pratique', app: 'goodways', vers: '/universite/gouvernance/goodways?proposer=1', icone: 'alliances' },
 ]
 const TEINTES = ['#F3E1D3', '#F8EBCB', '#DDEBDA', '#DFE0EE', '#FBE3D5', '#EAD3BF']

@@ -21,7 +21,7 @@
 
     <template #actions>
       <NuxtLink
-        :to="`/echanges-sabbatiques/${programme.id}`"
+        :to="`/afrodiapertise/besoin/${programme.id}`"
         class="flex items-center gap-2 text-af-chocolat transition hover:opacity-70"
       >
         <font-awesome-icon icon="fa-solid fa-circle-info" />

@@ -74,8 +74,8 @@ export const MODULES_AFRICANS: ModuleAfricans[] = [
     items: [
       { id: 'afripulse', label: 'Afripulse', cle: 'menu.apps.afripulse', to: '/afripulse', icone: 'map-pin', icon: 'fa-solid fa-location-dot', motsCles: 'tourisme voyage visa pays territoires sites recettes agenda' },
       { id: 'afrozmarket', label: 'AfroZmarket', cle: 'menu.apps.afrozmarket', to: '/marche-africain', icone: 'building-store', icon: 'fa-solid fa-store', anciensNoms: ['Afromarket'], motsCles: 'marché ZLECAf annonces filières' },
-      { id: 'sabbafrica', label: 'Sabbafrica', cle: 'menu.apps.sabbafrica', to: '/echanges-sabbatiques', icone: 'plane', icon: 'fa-solid fa-plane', motsCles: 'échanges sabbatiques volontariat' },
-      { id: 'diapertise', label: 'Diapertise', cle: 'menu.apps.diapertise', to: '/experts', icone: 'briefcase', icon: 'fa-solid fa-user-tie', motsCles: 'experts diaspora expertise' },
+      { id: 'sabbafrica', label: 'Sabbafrica', cle: 'menu.apps.sabbafrica', to: '/afrodiapertise/conges', icone: 'plane', icon: 'fa-solid fa-plane', motsCles: 'échanges sabbatiques volontariat' },
+      { id: 'diapertise', label: 'Diapertise', cle: 'menu.apps.diapertise', to: '/afrodiapertise', icone: 'briefcase', icon: 'fa-solid fa-user-tie', motsCles: 'experts diaspora expertise' },
     ],
   },
   {
@@ -138,7 +138,6 @@ export const MODULES_AFRICANS: ModuleAfricans[] = [
 /** Pages d'une application qui ne vivent pas sous son adresse d'entrée. */
 const RATTACHEMENTS: Array<{ prefixe: string, app: string }> = [
   { prefixe: '/evenements', app: 'africalive' },
-  { prefixe: '/devenir-expert', app: 'diapertise' },
   { prefixe: '/medias/chaines', app: 'tele' },
   { prefixe: '/medias/emissions-tele', app: 'tele' },
   { prefixe: '/medias/programmes-tele', app: 'tele' },

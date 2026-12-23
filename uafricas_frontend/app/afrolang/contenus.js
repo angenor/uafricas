@@ -110,7 +110,7 @@ const THEMES_GROUPES = [
 // Modérateurs désignés par les administrateurs, par langue. Le serveur les fournit.
 const MODERATEURS = { wol: ['sadio'], mos: ['awa'] };
 // Inscription des accompagnateurs : passe par Afrodiapertise, le réseau d'experts d'AfricanS.
-const INSCRIPTION_ACCOMPAGNATEUR = '/devenir-expert';
+const INSCRIPTION_ACCOMPAGNATEUR = '/afrodiapertise/offrir';
 
 // Parcours « Interroge tes aînés »
 const QUESTIONS = [

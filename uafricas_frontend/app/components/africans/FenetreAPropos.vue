@@ -231,7 +231,7 @@ const QUESTIONS = [
   { cle: 'q1', fond: '#DDEBDA', encre: '#1C8C1C', vers: '/a-propos/mission' },
   { cle: 'q2', fond: '#DFE0EE', encre: '#2B2D6E', vers: '/register' },
   { cle: 'q3', fond: '#F8EBCB', encre: '#A74916', vers: '' },
-  { cle: 'q4', fond: '#F3E1D3', encre: '#8E2F1A', vers: '/echanges-sabbatiques' },
+  { cle: 'q4', fond: '#F3E1D3', encre: '#8E2F1A', vers: '/afrodiapertise/conges' },
 ]
 
 /** Trois organisations par semaine, à tour de rôle (même règle que la maquette). */

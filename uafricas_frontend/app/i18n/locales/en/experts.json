@@ -249,5 +249,9 @@
       "non_enregistree": "The request could not be saved.",
       "soumission": "An error occurred while submitting."
     }
+  },
+  "afrodiapertise": {
+    "titre_page": "Afrodiapertise: experts, sabbaticals and jobs | AfricanS",
+    "meta_description": "Offer your expertise to Africa, find a diaspora expert, post a sabbatical or a job offer."
   }
 }

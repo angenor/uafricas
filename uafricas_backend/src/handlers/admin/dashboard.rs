@@ -399,6 +399,13 @@ SELECT cle, nombre, plus_ancien FROM (
   UNION ALL SELECT 'videos_africalive', COUNT(*), MIN(created_at)
     FROM media_content.video_africalive
    WHERE etat = 'en_attente' AND traitement = 'pret' AND deleted_at IS NULL
+  UNION ALL SELECT 'afrodiapertise_envois', COUNT(*), MIN(created_at)
+    FROM (
+      SELECT created_at FROM exchange.offre_emploi WHERE statut = 'attente' AND deleted_at IS NULL
+      UNION ALL SELECT created_at FROM exchange.programme WHERE etat::text = 'en_attente_validation' AND deleted_at IS NULL
+    ) a
+  UNION ALL SELECT 'afrodiapertise_signalements', COUNT(*), MIN(created_at)
+    FROM exchange.signalement_fiche WHERE etat = 'nouveau'
   UNION ALL SELECT 'candidatures', COUNT(*), MIN(created_at)
     FROM exchange.candidature WHERE statut::text IN ('soumise', 'en_revue')
   UNION ALL SELECT 'factcheck_signales', COUNT(*), MIN(updated_at)
@@ -428,6 +435,8 @@ fn permissions_de_la_file(cle: &str) -> &'static [(&'static str, &'static str)] 
         "liens_afrolang" | "mots_lexique" => &[("afrolang_publication", "moderer"), ("afrolang", "modifier")],
         "videos_africalive" => &[("evenement", "modifier")],
         "candidatures" => &[("programme", "voir")],
+        // Même règle que `afrodiapertise::peut_verifier`.
+        "afrodiapertise_envois" | "afrodiapertise_signalements" => &[("expertise", "valider"), ("programme", "modifier")],
         "factcheck_signales" => &[("gouvernance", "voir")],
         "signalements_retrouve_amis" => &[("retrouve_amis", "voir")],
         "publications_fil" => &[("publication", "moderer")],

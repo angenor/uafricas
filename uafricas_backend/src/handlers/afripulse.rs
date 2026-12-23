@@ -161,7 +161,7 @@ fn cree(data: Value) -> HttpResponse {
 }
 
 /// Une ligne : espaces réduits, caractères de contrôle retirés.
-fn ligne(texte: &str) -> String {
+pub(crate) fn ligne(texte: &str) -> String {
     texte
         .split_whitespace()
         .map(|m| m.chars().filter(|c| !c.is_control()).collect::<String>())
@@ -172,7 +172,7 @@ fn ligne(texte: &str) -> String {
 
 /// Plusieurs lignes (ingrédients, étapes) : retours à la ligne gardés, au plus
 /// une ligne vide de suite.
-fn paragraphe(texte: &str) -> String {
+pub(crate) fn paragraphe(texte: &str) -> String {
     let lignes: Vec<String> = texte.replace("\r\n", "\n").split('\n').map(ligne).collect();
     let mut sortie: Vec<String> = Vec::new();
     for l in lignes {

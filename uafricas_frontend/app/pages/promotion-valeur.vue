@@ -25,9 +25,9 @@ const { t } = useI18n()
 
 // `libelle` = clé de traduction.
 const AUTRES_ENTREES = [
-  { libelle: 'divers.promotion.autres.experts', to: '/experts', icone: 'fa-solid fa-user-tie' },
+  { libelle: 'divers.promotion.autres.experts', to: '/afrodiapertise/experts', icone: 'fa-solid fa-user-tie' },
   { libelle: 'divers.promotion.autres.opportunites', to: '/opportunite-afrique', icone: 'fa-solid fa-earth-africa' },
-  { libelle: 'divers.promotion.autres.sabbatiques', to: '/echanges-sabbatiques', icone: 'fa-solid fa-right-left' }]
+  { libelle: 'divers.promotion.autres.sabbatiques', to: '/afrodiapertise/conges', icone: 'fa-solid fa-right-left' }]
 
 useHead({
   title: () => t('divers.promotion.titre_page'),

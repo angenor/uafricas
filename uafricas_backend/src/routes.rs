@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, fil_jeux, guide, aujourdhui, cloche, reactions, publications, coffre, i18n, identite, contact};
+use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrodiapertise, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, fil_jeux, guide, aujourdhui, cloche, reactions, publications, coffre, i18n, identite, contact};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -1323,6 +1323,30 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     // programme. Seule l'adresse de DÉTAIL est conservée, les
                     // slugs ayant survécu à 09q, elle résout sur l'épisode.
                     .route("/slug/{slug}", web::get().to(stations_radio::obtenir_episode_radio_slug)),
+            )
+            // Afrodiapertise : experts, congés sabbatiques et offres d'emploi
+            // (migration 94). Membres et vérification dans le même scope :
+            // chaque handler pose sa garde. Les routes littérales (`/moi`,
+            // `/propositions/…`, `/besoins/{id}/retenir`) passent AVANT
+            // `/{dossier}/{id}/…`, qui les capterait.
+            .service(
+                web::scope("/afrodiapertise")
+                    .route("", web::get().to(afrodiapertise::lire_public))
+                    .route("/moi", web::get().to(afrodiapertise::lire_moi))
+                    .route("/experts", web::post().to(afrodiapertise::enregistrer_expert))
+                    .route("/besoins", web::post().to(afrodiapertise::publier_besoin))
+                    .route("/besoins/{id}/retenir", web::post().to(afrodiapertise::retenir))
+                    .route("/propositions", web::post().to(afrodiapertise::proposer))
+                    .route("/propositions/{id}", web::delete().to(afrodiapertise::retirer_proposition))
+                    .route("/propositions/{id}/bilan", web::post().to(afrodiapertise::ecrire_bilan))
+                    .route("/gardes/{id}", web::put().to(afrodiapertise::garder))
+                    .route("/signalements", web::post().to(afrodiapertise::signaler))
+                    .route("/signalements", web::get().to(afrodiapertise::lister_signalements))
+                    .route("/signalements/{id}", web::put().to(afrodiapertise::traiter_signalement))
+                    .route("/{dossier}/{id}/reaction", web::put().to(afrodiapertise::reagir))
+                    .route("/{dossier}/{id}/statut", web::put().to(afrodiapertise::decider))
+                    .route("/{dossier}/{id}/commentaires", web::post().to(afrodiapertise::commenter))
+                    .route("/{dossier}/{id}/commentaires/{cid}", web::delete().to(afrodiapertise::retirer_commentaire)),
             )
             // Afripulse, la nouvelle page (migration 77). Membres et relecture
             // dans le même scope : chaque handler pose sa garde. L'ordre compte :

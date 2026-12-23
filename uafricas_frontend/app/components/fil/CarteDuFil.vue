@@ -37,7 +37,7 @@
     <PublicationsCarteContribution v-else-if="carte.genre === 'gouvernance'" :contribution="d" />
     <RetrouveAmisCarteAvisFil v-else-if="carte.genre === 'avis_recherche'" :avis="d" dans-le-fil @partager="emit('avis', d)" />
     <MarcheCarteAnnonceFil v-else-if="carte.genre === 'annonce'" :annonce="d" @partager="emit('copier', `/marche-africain/${d.id}`)" />
-    <SabbatiqueCarteProgrammeFil v-else-if="carte.genre === 'sabbatique'" :programme="d" @partager="emit('copier', `/echanges-sabbatiques/${d.id}`)" />
+    <SabbatiqueCarteProgrammeFil v-else-if="carte.genre === 'sabbatique'" :programme="d" @partager="emit('copier', `/afrodiapertise/besoin/${d.id}`)" />
     <ExpertsCarteExpertFil v-else-if="carte.genre === 'expert'" :expert="d" @partager="emit('copier', `/profil/${d.id}`)" />
     <FilCarteEvenement v-else-if="carte.genre === 'evenement'" :evenement="d" />
     <FilCarteMot v-else-if="carte.genre === 'mot'" :mot="d" />
