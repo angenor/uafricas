@@ -101,7 +101,10 @@
     "bandeau": "Sanarwar nema: ku taimaka a nemo wannan mutum",
     "retrouvee": "An sami wannan mutum.",
     "voir_avis": "Duba sanarwar",
-    "action": "yana neman wani mutum da ya ɓace"
+    "action": "yana neman wani mutum da ya ɓace",
+    "je_crois_la": "Je crois la connaître",
+    "je_crois_le": "Je crois le connaître",
+    "je_crois": "Je crois connaître cette personne"
   },
   "photo_de": "Hoton {nom}",
   "photo_indisponible": "Hoto ba ya samuwa",

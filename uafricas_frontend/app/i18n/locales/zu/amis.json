@@ -101,7 +101,10 @@
     "bandeau": "Isaziso sokufuna: siza ukuthola lo muntu",
     "retrouvee": "Lo muntu utholakele.",
     "voir_avis": "Bona isaziso",
-    "action": "ufuna umuntu alahlekelwa nguye"
+    "action": "ufuna umuntu alahlekelwa nguye",
+    "je_crois_la": "Je crois la connaître",
+    "je_crois_le": "Je crois le connaître",
+    "je_crois": "Je crois connaître cette personne"
   },
   "photo_de": "Isithombe sika-{nom}",
   "photo_indisponible": "Isithombe asitholakali",

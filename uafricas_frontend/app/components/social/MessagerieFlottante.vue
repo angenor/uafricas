@@ -27,9 +27,15 @@ const {
   amisPresence, listerAmisPresence, rechercherMessages,
 } = useMessagerie()
 const { nbAttenteMoi, compterAttenteMoi } = useRendezVous()
-const { appelEntrant, appelActif, accepterAppel, refuserAppel, appeler } = useAppels()
+const { appelEntrant, appelActif, accepterAppel, refuserAppel, appeler, erreurAppel } = useAppels()
+// Un appel qui n'aboutit pas le dit, puis le message s'efface.
+let minuterieErreurAppel: ReturnType<typeof setTimeout> | undefined
+watch(erreurAppel, (e) => {
+  clearTimeout(minuterieErreurAppel)
+  if (e) minuterieErreurAppel = setTimeout(() => { erreurAppel.value = null }, 6000)
+})
 const { invitation: invitationDuel } = useDuels()
-const { t } = useI18n()
+const { t, te } = useI18n()
 const { formaterDate, formaterHeure } = useFormatLocale()
 const { aUnContenu: lectureMediaActive } = useLecteurMedia()
 
@@ -198,6 +204,17 @@ const libelleEnLigne = computed(() => t('social.messagerie.amis_en_ligne', { n: 
     <SocialAppelEntrantPrompt v-if="appelEntrant" :appel="appelEntrant" @accepter="accepterAppel" @refuser="refuserAppel" />
     <JeuInvitationDuelPrompt v-if="invitationDuel && !appelEntrant" :invitation="invitationDuel" />
     <SocialAppelDirectSalle v-if="appelActif" :salle="appelActif" />
+    <p
+      v-if="erreurAppel"
+      role="alert"
+      class="fixed inset-x-3 top-20 z-[995] mx-auto flex max-w-md items-start gap-3 rounded-lg border border-af-bordure bg-af-surface px-4 py-3 text-[14px]/[1.4] text-af-encre shadow-md"
+    >
+      <font-awesome-icon icon="fa-solid fa-phone-slash" class="mt-0.5 text-af-faux" aria-hidden="true" />
+      <span class="flex-1">{{ te(erreurAppel) ? t(erreurAppel) : erreurAppel }}</span>
+      <button type="button" class="text-af-atone hover:text-af-encre" :aria-label="t('commun.actions.fermer')" @click="erreurAppel = null">
+        <font-awesome-icon icon="fa-solid fa-xmark" aria-hidden="true" />
+      </button>
+    </p>
     <SocialFenetreProfil />
 
     <template v-if="!sansDock">

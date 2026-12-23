@@ -76,7 +76,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div
-    class="fixed right-6 z-[75] w-[20rem] max-w-[calc(100vw-3rem)] bg-af-surface rounded-lg shadow-md border border-af-bordure overflow-hidden"
+    class="fixed right-6 z-[985] w-[20rem] max-w-[calc(100vw-3rem)] bg-af-surface rounded-lg shadow-md border border-af-bordure overflow-hidden"
     :class="lectureMediaActive ? 'bottom-46' : 'bottom-24'"
   >
     <!-- Bandeau dégradé -->

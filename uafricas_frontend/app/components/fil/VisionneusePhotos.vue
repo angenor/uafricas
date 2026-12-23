@@ -36,8 +36,12 @@
           </button>
         </div>
 
-        <div class="relative flex min-h-0 flex-1 items-center justify-center px-3" @click.self="fermer">
-          <img :src="images[modelValue]" :alt="alts?.[modelValue] || ''" class="max-h-full max-w-full rounded-sm object-contain" />
+        <div class="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-3 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]" @click.self="fermer">
+          <img :src="images[modelValue]" :alt="alts?.[modelValue] || ''" class="min-h-0 max-w-full shrink rounded-sm object-contain" :class="avecReactions ? 'max-h-[calc(100%-96px)]' : 'max-h-full'" />
+          <!-- Les animaux de la carte, juste sous la photo : on l'apprécie sans la refermer. -->
+          <div v-if="avecReactions" class="flex w-full max-w-[640px] shrink-0 flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-af-surface px-4 py-2">
+            <FilReactionsCarte />
+          </div>
           <template v-if="images.length > 1">
             <button type="button" :class="[FLECHE, 'start-3']" :aria-label="t('accueil.visionneuse.precedente')" @click="aller(-1)">
               <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current rtl:-scale-x-100" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
@@ -47,14 +51,6 @@
             </button>
           </template>
         </div>
-
-        <!-- Les animaux de la carte : on apprécie la photo sans la refermer. -->
-        <div v-if="avecReactions" class="mx-auto w-full max-w-[640px] px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-af-surface px-4 py-2">
-            <FilReactionsCarte />
-          </div>
-        </div>
-        <div v-else class="h-4" />
       </div>
     </Transition>
   </Teleport>

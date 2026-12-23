@@ -101,7 +101,10 @@
     "bandeau": "Search notice: help find this person",
     "retrouvee": "This person has been found.",
     "voir_avis": "View notice",
-    "action": "is looking for someone they lost touch with"
+    "action": "is looking for someone they lost touch with",
+    "je_crois_la": "I think I know her",
+    "je_crois_le": "I think I know him",
+    "je_crois": "I think I know this person"
   },
   "photo_de": "Photo of {nom}",
   "photo_indisponible": "No photo available",

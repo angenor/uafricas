@@ -158,7 +158,13 @@
       "photo": "ፎቶ",
       "voix": "የድምፅ መልእክት",
       "animal": "እንስሳ"
-    }
+    },
+    "repondre": "Répondre",
+    "reponse_a": "Réponse à {nom}",
+    "annuler_reponse": "Annuler la réponse",
+    "vous": "Vous",
+    "vu": "Vu",
+    "ecrit": "{prenom} écrit…"
   },
   "salle": {
     "preparation": "ክፍሉን በማዘጋጀት ላይ…",
@@ -207,7 +213,8 @@
     "vous_appelle_visio": "በቪዲዮ እየደወለልዎ ነው…",
     "vous_appelle": "እየደወለልዎ ነው…",
     "refuser_aria": "ጥሪውን አትቀበል",
-    "accepter_aria": "ጥሪውን ተቀበል"
+    "accepter_aria": "ጥሪውን ተቀበል",
+    "sans_camera": "Caméra indisponible : l’appel se fait au micro seul"
   },
   "annuaire": {
     "rechercher_placeholder": "አባል ፈልግ…",
@@ -395,6 +402,17 @@
     "complet": "ሙሉ መገለጫ ይመልከቱ",
     "signaler": "ሪፖርት አድርግ",
     "merci": "እናመሰግናለን። ቡድኑ ይህን መገለጫ ይመለከታል።",
-    "profil": "መገለጫ"
+    "profil": "መገለጫ",
+    "chiffre_amis": "ami | amis",
+    "chiffre_publications": "publication | publications",
+    "chiffre_defis": "défi relevé | défis relevés",
+    "originaire": "Pays d’origine : {pays}",
+    "en_commun": "En commun",
+    "communs": "{n} ami en commun : {nom} | {n} amis en commun, dont {nom}",
+    "africanite": "Son Africanité",
+    "amis_de": "Les amis de {prenom}",
+    "chercher_ami": "Chercher un ami",
+    "aucun_ami": "Aucun ami ne correspond.",
+    "voir_amis": "Voir les amis de {prenom}"
   }
 }

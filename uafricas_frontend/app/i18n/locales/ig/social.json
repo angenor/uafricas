@@ -158,7 +158,13 @@
       "photo": "Foto",
       "voix": "Ozi olu",
       "animal": "Anụmanụ"
-    }
+    },
+    "repondre": "Répondre",
+    "reponse_a": "Réponse à {nom}",
+    "annuler_reponse": "Annuler la réponse",
+    "vous": "Vous",
+    "vu": "Vu",
+    "ecrit": "{prenom} écrit…"
   },
   "salle": {
     "preparation": "Ọ na-akwado ọnụ ụlọ…",
@@ -207,7 +213,8 @@
     "vous_appelle_visio": "na-akpọ gị na vidiyo…",
     "vous_appelle": "na-akpọ gị…",
     "refuser_aria": "Jụ oku",
-    "accepter_aria": "Nabata oku"
+    "accepter_aria": "Nabata oku",
+    "sans_camera": "Caméra indisponible : l’appel se fait au micro seul"
   },
   "annuaire": {
     "rechercher_placeholder": "Chọọ onye otu…",
@@ -395,6 +402,17 @@
     "complet": "Lee profaịlụ zuru ezu",
     "signaler": "Kọọ",
     "merci": "Daalụ. Otu ga-elele profaịlụ a.",
-    "profil": "Profaịlụ"
+    "profil": "Profaịlụ",
+    "chiffre_amis": "ami | amis",
+    "chiffre_publications": "publication | publications",
+    "chiffre_defis": "défi relevé | défis relevés",
+    "originaire": "Pays d’origine : {pays}",
+    "en_commun": "En commun",
+    "communs": "{n} ami en commun : {nom} | {n} amis en commun, dont {nom}",
+    "africanite": "Son Africanité",
+    "amis_de": "Les amis de {prenom}",
+    "chercher_ami": "Chercher un ami",
+    "aucun_ami": "Aucun ami ne correspond.",
+    "voir_amis": "Voir les amis de {prenom}"
   }
 }

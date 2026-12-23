@@ -101,7 +101,10 @@
     "bandeau": "Yéenu wut : dimbalil ñu gis nit kii",
     "retrouvee": "Nit kii gisaat nañu ko.",
     "voir_avis": "Xoolal yéene bi",
-    "action": "mi ngi wut benn nit ku mu sore"
+    "action": "mi ngi wut benn nit ku mu sore",
+    "je_crois_la": "Je crois la connaître",
+    "je_crois_le": "Je crois le connaître",
+    "je_crois": "Je crois connaître cette personne"
   },
   "photo_de": "Nataalu {nom}",
   "photo_indisponible": "Nataal bi nekkul fi",

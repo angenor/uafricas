@@ -158,7 +158,13 @@
       "photo": "Nataal",
       "voix": "Kàddu",
       "animal": "Benn mala"
-    }
+    },
+    "repondre": "Répondre",
+    "reponse_a": "Réponse à {nom}",
+    "annuler_reponse": "Annuler la réponse",
+    "vous": "Vous",
+    "vu": "Vu",
+    "ecrit": "{prenom} écrit…"
   },
   "salle": {
     "preparation": "Ñu ngi waajal néeg bi…",
@@ -207,7 +213,8 @@
     "vous_appelle_visio": "mi ngi lay woo ci wideyo…",
     "vous_appelle": "mi ngi lay woo…",
     "refuser_aria": "Gàntal woote bi",
-    "accepter_aria": "Nangul woote bi"
+    "accepter_aria": "Nangul woote bi",
+    "sans_camera": "Caméra indisponible : l’appel se fait au micro seul"
   },
   "annuaire": {
     "rechercher_placeholder": "Seetal cër…",
@@ -395,6 +402,17 @@
     "complet": "Xool profil bu mat",
     "signaler": "Yëgal",
     "merci": "Jërëjëf. Ekip bi dina xool profil bii.",
-    "profil": "Profil"
+    "profil": "Profil",
+    "chiffre_amis": "ami | amis",
+    "chiffre_publications": "publication | publications",
+    "chiffre_defis": "défi relevé | défis relevés",
+    "originaire": "Pays d’origine : {pays}",
+    "en_commun": "En commun",
+    "communs": "{n} ami en commun : {nom} | {n} amis en commun, dont {nom}",
+    "africanite": "Son Africanité",
+    "amis_de": "Les amis de {prenom}",
+    "chercher_ami": "Chercher un ami",
+    "aucun_ami": "Aucun ami ne correspond.",
+    "voir_amis": "Voir les amis de {prenom}"
   }
 }

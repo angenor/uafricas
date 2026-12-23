@@ -158,3 +158,146 @@ pub async fn obtenir_membre(
         error: None,
     }))
 }
+
+// ── Aperçu d'un membre pour la fenêtre « Profil » du fil ────────────────────
+
+/// Les chiffres et les amis de la fiche en fenêtre (maquette du fil v2) :
+/// combien d'amis, de publications, de défis relevés ; les amis en commun ;
+/// et la liste des amis, servie au membre lui-même et à ses amis SEULEMENT.
+#[derive(serde::Serialize)]
+pub struct ApercuMembre {
+    pub nb_amis: i64,
+    pub nb_publications: i64,
+    pub nb_defis: i64,
+    pub nb_amis_communs: i64,
+    pub amis_communs: Vec<crate::models::amitie::MembreLight>,
+    /// `None` : le lecteur n'est ni le membre ni l'un de ses amis.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amis: Option<Vec<crate::models::amitie::MembreLight>>,
+    pub est_ami: bool,
+    /// « Originaire de » (pays d'origine déclaré).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pays_origine: Option<String>,
+}
+
+/// Amis d'un membre (comptes actifs, hors comptes supprimés).
+const AMIS_DE: &str = "SELECT CASE WHEN am.utilisateur_a_id = $1 THEN am.utilisateur_b_id ELSE am.utilisateur_a_id END AS id
+   FROM social.amitie am
+  WHERE am.utilisateur_a_id = $1 OR am.utilisateur_b_id = $1";
+
+/// GET /api/utilisateurs/{id}/apercu
+pub async fn apercu_membre(
+    req: actix_web::HttpRequest,
+    pool: web::Data<PgPool>,
+    chemin: web::Path<Uuid>,
+) -> Result<HttpResponse, ApiErreur> {
+    use crate::models::amitie::{MembreLight, MEMBRE_LIGHT_COLONNES};
+    let membre = chemin.into_inner();
+    let lecteur = crate::handlers::fiche_pays_social::extraire_utilisateur_id(&req);
+    let pool = pool.get_ref();
+
+    let actif: bool = sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM iam.utilisateur WHERE id = $1 AND deleted_at IS NULL AND etat = 'actif')",
+    )
+    .bind(membre)
+    .fetch_one(pool)
+    .await?;
+    if !actif {
+        return Err(ApiErreur::NonTrouve("Membre introuvable".into()));
+    }
+    // Un blocage, dans un sens ou dans l'autre : rien n'est servi.
+    if let Some(l) = lecteur {
+        let bloque: bool = sqlx::query_scalar(
+            "SELECT EXISTS (SELECT 1 FROM social.blocage
+                 WHERE (bloqueur_id = $1 AND bloque_id = $2) OR (bloqueur_id = $2 AND bloque_id = $1))",
+        )
+        .bind(l)
+        .bind(membre)
+        .fetch_one(pool)
+        .await?;
+        if bloque {
+            return Err(ApiErreur::NonTrouve("Membre introuvable".into()));
+        }
+    }
+
+    let pays_origine: Option<String> = sqlx::query_scalar(
+        "SELECT po.nom FROM iam.utilisateur u JOIN shared.pays po ON po.id = u.pays_origine_id WHERE u.id = $1",
+    )
+    .bind(membre)
+    .fetch_optional(pool)
+    .await?;
+
+    let nb_amis: i64 = sqlx::query_scalar(&format!(
+        "SELECT COUNT(*) FROM ({AMIS_DE}) x JOIN iam.utilisateur u ON u.id = x.id
+          WHERE u.deleted_at IS NULL AND u.etat = 'actif'"
+    ))
+    .bind(membre)
+    .fetch_one(pool)
+    .await?;
+
+    // Publications que CE lecteur peut lire (la règle unique de lecture).
+    let nb_publications: i64 = sqlx::query_scalar(&format!(
+        "SELECT COUNT(*) FROM social.publication p WHERE p.auteur_id = $2 AND p.etat = 'publiee' AND {}",
+        crate::services::publication::VISIBLE
+    ))
+    .bind(lecteur.unwrap_or(Uuid::nil()))
+    .bind(membre)
+    .fetch_one(pool)
+    .await?;
+
+    let nb_defis: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM social.africanite
+          WHERE auteur_id = $1 AND defi IS NOT NULL AND traitement = 'prete'",
+    )
+    .bind(membre)
+    .fetch_one(pool)
+    .await
+    .unwrap_or(0);
+
+    let (mut amis_communs, mut nb_amis_communs, mut amis, mut est_ami) = (Vec::new(), 0, None, false);
+    if let Some(l) = lecteur.filter(|l| *l != membre) {
+        let communs_sql = format!(
+            "SELECT {MEMBRE_LIGHT_COLONNES} FROM iam.utilisateur u
+               LEFT JOIN shared.pays p ON p.id = u.pays_residence_id
+              WHERE u.deleted_at IS NULL AND u.etat = 'actif'
+                AND u.id IN ({AMIS_DE})
+                AND u.id IN ({})
+              ORDER BY u.prenom, u.nom",
+            AMIS_DE.replace("$1", "$2")
+        );
+        let communs = sqlx::query_as::<_, MembreLight>(&communs_sql)
+            .bind(membre)
+            .bind(l)
+            .fetch_all(pool)
+            .await?;
+        nb_amis_communs = communs.len() as i64;
+        amis_communs = communs.into_iter().take(6).collect();
+        est_ami = sqlx::query_scalar(
+            "SELECT EXISTS (SELECT 1 FROM social.amitie
+                 WHERE utilisateur_a_id = LEAST($1, $2) AND utilisateur_b_id = GREATEST($1, $2))",
+        )
+        .bind(l)
+        .bind(membre)
+        .fetch_one(pool)
+        .await?;
+    }
+    if est_ami || lecteur == Some(membre) {
+        let liste = sqlx::query_as::<_, MembreLight>(&format!(
+            "SELECT {MEMBRE_LIGHT_COLONNES} FROM iam.utilisateur u
+               LEFT JOIN shared.pays p ON p.id = u.pays_residence_id
+              WHERE u.deleted_at IS NULL AND u.etat = 'actif' AND u.id IN ({AMIS_DE})
+              ORDER BY u.prenom, u.nom
+              LIMIT 500"
+        ))
+        .bind(membre)
+        .fetch_all(pool)
+        .await?;
+        amis = Some(liste);
+    }
+
+    Ok(HttpResponse::Ok().json(ApiResponse {
+        success: true,
+        data: Some(ApercuMembre { nb_amis, nb_publications, nb_defis, nb_amis_communs, amis_communs, amis, est_ami, pays_origine }),
+        error: None,
+    }))
+}

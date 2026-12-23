@@ -101,7 +101,10 @@
     "bandeau": "Bosakoli ya boluki: bosalisa mpo na kozwa moto oyo",
     "retrouvee": "Moto oyo amonani.",
     "voir_avis": "Komona bosakoli",
-    "action": "azali koluka moto oyo abungaki"
+    "action": "azali koluka moto oyo abungaki",
+    "je_crois_la": "Je crois la connaître",
+    "je_crois_le": "Je crois le connaître",
+    "je_crois": "Je crois connaître cette personne"
   },
   "photo_de": "Foto ya {nom}",
   "photo_indisponible": "Foto ezali te",

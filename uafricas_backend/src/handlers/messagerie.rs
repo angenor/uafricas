@@ -11,7 +11,7 @@ use crate::errors::ApiErreur;
 use crate::jwt;
 use crate::models::amitie::{paire_canonique, MembreLight};
 use crate::models::messagerie::{
-    evt_message, evt_message_supprime, evt_non_lus, evt_reaction, ConversationRow, MessageResponse, MessageRow,
+    evt_ecrit, evt_message, evt_message_supprime, evt_messages_lus, evt_non_lus, evt_reaction, CitationMessage, ConversationRow, MessageResponse, MessageRow,
     ReactionMessage,
 };
 use crate::services::audit;
@@ -400,9 +400,12 @@ pub async fn lister_messages(
     let rows = sqlx::query_as::<_, MessageRow>(
         "SELECT m.id, m.expediteur_id, m.contenu, m.created_at, m.lu_at, m.deleted_at,
                 m.africanite_id, af.defi AS africanite_defi,
-                m.genre::text AS genre, m.animal, m.fichier, m.duree_s
+                m.genre::text AS genre, m.animal, m.fichier, m.duree_s,
+                m.reponse_a_id, c.expediteur_id AS cite_expediteur_id, c.contenu AS cite_contenu,
+                c.genre::text AS cite_genre, (c.deleted_at IS NOT NULL) AS cite_supprime
          FROM social.message m
          LEFT JOIN social.africanite af ON af.id = m.africanite_id
+         LEFT JOIN social.message c ON c.id = m.reponse_a_id
          WHERE m.conversation_id = $1 AND ($2::timestamptz IS NULL OR m.created_at < $2)
          ORDER BY m.created_at DESC
          LIMIT $3",
@@ -447,6 +450,9 @@ pub struct EnvoyerMessageBody {
     /// Un des douze animaux, envoyé seul (migration 93).
     #[serde(default)]
     pub animal: Option<String>,
+    /// Message cité, de la même conversation (migration 94).
+    #[serde(default)]
+    pub reponse_a: Option<Uuid>,
 }
 
 /// Vérifie qu'on peut écrire à cet ami et rend la conversation (créée au besoin).
@@ -467,8 +473,44 @@ async fn conversation_pour_ecrire(pool: &PgPool, moi: Uuid, ami_id: Uuid) -> Res
     }
 }
 
+/// Le message cité doit appartenir à la conversation : sinon, 404.
+async fn citation_dans(pool: &PgPool, conv_id: Uuid, message_id: Uuid) -> Result<CitationMessage, ApiErreur> {
+    let ligne: Option<(Uuid, String, String, bool)> = sqlx::query_as(
+        "SELECT expediteur_id, contenu, genre::text, deleted_at IS NOT NULL
+           FROM social.message WHERE id = $1 AND conversation_id = $2",
+    )
+    .bind(message_id)
+    .bind(conv_id)
+    .fetch_optional(pool)
+    .await?;
+    let (expediteur_id, contenu, genre, supprime) =
+        ligne.ok_or_else(|| ApiErreur::NonTrouve("Message cité introuvable".to_string()))?;
+    Ok(CitationMessage::de(message_id, expediteur_id, Some(&contenu), Some(&genre), supprime))
+}
+
+/// POST /api/messagerie/conversations/{ami_id}/ecrit : « … écrit », poussé à
+/// l'ami (le navigateur l'envoie au plus toutes les 3 s pendant la frappe).
+/// Rien n'est écrit en base.
+pub async fn signaler_ecriture(
+    pool: web::Data<PgPool>,
+    sse: web::Data<RegistreSse>,
+    req: HttpRequest,
+    chemin: web::Path<Uuid>,
+) -> Result<HttpResponse, ApiErreur> {
+    let moi = utilisateur_courant(&req)?;
+    let ami_id = chemin.into_inner();
+    if !blocage_existe(pool.get_ref(), moi, ami_id).await? {
+        if let Some(conv_id) = trouver_conversation(pool.get_ref(), moi, ami_id).await? {
+            sse.publier(ami_id, &evt_ecrit(conv_id, moi));
+        }
+    }
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(serde_json::json!({})), error: None }))
+}
+
 /// Ce qu'un message porte, au-delà de son texte (migration 93).
 struct Pieces {
+    /// Message cité, déjà vérifié dans la conversation.
+    reponse_a: Option<CitationMessage>,
     genre: &'static str,
     animal: Option<String>,
     fichier: Option<String>,
@@ -488,8 +530,8 @@ async fn publier_message(
 ) -> Result<MessageResponse, ApiErreur> {
     let longueur = contenu.chars().count();
     let (message_id, created_at): (Uuid, DateTime<Utc>) = sqlx::query_as(
-        "INSERT INTO social.message (conversation_id, expediteur_id, contenu, genre, animal, fichier, duree_s)
-         VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id, created_at",
+        "INSERT INTO social.message (conversation_id, expediteur_id, contenu, genre, animal, fichier, duree_s, reponse_a_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id, created_at",
     )
     .bind(conv_id)
     .bind(moi)
@@ -498,6 +540,7 @@ async fn publier_message(
     .bind(&pieces.animal)
     .bind(&pieces.fichier)
     .bind(pieces.duree_s)
+    .bind(pieces.reponse_a.as_ref().map(|c| c.id))
     .fetch_one(pool)
     .await?;
 
@@ -509,6 +552,7 @@ async fn publier_message(
     let media = pieces.genre != "texte";
     // L'adresse du fichier est signée pour chacun des deux lecteurs.
     let pour = |lecteur: Uuid| MessageResponse {
+        reponse_a: pieces.reponse_a.clone(),
         id: message_id,
         expediteur_id: moi,
         contenu: Some(contenu.clone()),
@@ -570,7 +614,7 @@ pub async fn envoyer_message(
             if !reaction::ANIMAUX.contains(&a) {
                 return Err(ApiErreur::Validation("Animal inconnu".to_string()));
             }
-            Pieces { genre: "animal", animal: Some(a.to_string()), fichier: None, duree_s: None }
+            Pieces { reponse_a: None, genre: "animal", animal: Some(a.to_string()), fichier: None, duree_s: None }
         }
         None => {
             // FR-027 : contenu non vide et ≤ 2000 caractères
@@ -578,12 +622,16 @@ pub async fn envoyer_message(
             if body.contenu.trim().is_empty() || longueur > CONTENU_MAX {
                 return Err(ApiErreur::Validation("Le message doit contenir entre 1 et 2000 caractères".to_string()));
             }
-            Pieces { genre: "texte", animal: None, fichier: None, duree_s: None }
+            Pieces { reponse_a: None, genre: "texte", animal: None, fichier: None, duree_s: None }
         }
     };
     let contenu = if pieces.genre == "texte" { body.contenu } else { String::new() };
 
     let conv_id = conversation_pour_ecrire(pool.get_ref(), moi, ami_id).await?;
+    let mut pieces = pieces;
+    if let Some(cite) = body.reponse_a {
+        pieces.reponse_a = Some(citation_dans(pool.get_ref(), conv_id, cite).await?);
+    }
     let message = publier_message(pool.get_ref(), &sse, &req, moi, ami_id, conv_id, contenu, pieces).await?;
 
     Ok(HttpResponse::Created().json(ApiResponse {
@@ -651,14 +699,14 @@ pub async fn envoyer_media(
             let nom = web::block(move || messagerie_media::ranger_photo(&octets))
                 .await
                 .map_err(|e| ApiErreur::BaseDeDonnees(format!("Traitement interrompu : {e}")))??;
-            Pieces { genre: "photo", animal: None, fichier: Some(nom), duree_s: None }
+            Pieces { reponse_a: None, genre: "photo", animal: None, fichier: Some(nom), duree_s: None }
         }
         "voix" => {
             legende.clear();
             let (nom, duree) = web::block(move || messagerie_media::ranger_voix(&octets))
                 .await
                 .map_err(|e| ApiErreur::BaseDeDonnees(format!("Traitement interrompu : {e}")))??;
-            Pieces { genre: "voix", animal: None, fichier: Some(nom), duree_s: Some(duree) }
+            Pieces { reponse_a: None, genre: "voix", animal: None, fichier: Some(nom), duree_s: Some(duree) }
         }
         _ => return Err(ApiErreur::Validation("Genre inconnu : photo ou voix".into())),
     };
@@ -735,7 +783,7 @@ pub async fn marquer_conversation_lue(
     let ami_id = chemin.into_inner();
 
     if let Some(conv_id) = trouver_conversation(pool.get_ref(), moi, ami_id).await? {
-        sqlx::query(
+        let lus = sqlx::query(
             "UPDATE social.message SET lu_at = NOW()
              WHERE conversation_id = $1 AND expediteur_id = $2
                AND lu_at IS NULL AND deleted_at IS NULL",
@@ -744,6 +792,10 @@ pub async fn marquer_conversation_lue(
         .bind(ami_id)
         .execute(pool.get_ref())
         .await?;
+        // « Vu » : l'expéditeur l'apprend sans recharger.
+        if lus.rows_affected() > 0 {
+            sse.publier(ami_id, &evt_messages_lus(conv_id, moi, Utc::now()));
+        }
 
         // Synchronise les autres connexions de l'utilisateur (badge non-lus).
         sse.publier(moi, &evt_non_lus(conv_id, 0));

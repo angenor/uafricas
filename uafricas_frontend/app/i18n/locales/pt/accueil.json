@@ -923,5 +923,9 @@
         "question": "Dans quel pays ?"
       }
     }
+  },
+  "haut_du_fil": {
+    "libelle": "Topo",
+    "aria": "Voltar ao topo do mural"
   }
 }

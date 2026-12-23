@@ -14,7 +14,7 @@
          Le badge en haut à droite ne se lit qu'une fois la carte regardée ;
          ce bandeau la signale pendant le défilement. -->
     <template v-if="dansLeFil" #bandeau>
-      <p class="flex items-center gap-2 bg-af-degrade px-4 py-2 text-[13px]/[1.4] font-bold text-white">
+      <p class="flex items-center gap-2 bg-af-chocolat px-4 py-2 text-[13px]/[1.4] font-bold text-af-surface">
         <font-awesome-icon icon="fa-solid fa-magnifying-glass" />
         {{ t('amis.carte_fil.bandeau') }}
       </p>
@@ -33,7 +33,16 @@
     </template>
 
     <template #actions>
+      <!-- Dans le fil, l'appel de la maquette : « Je crois la connaître ». -->
       <NuxtLink
+        v-if="dansLeFil && avis.etat !== 'cloture'"
+        :to="`/retrouve-amis/public/${avis.slug}`"
+        class="inline-flex min-h-9 items-center gap-2 rounded bg-af-chocolat px-3 text-[14px] font-semibold text-af-surface transition-colors duration-150 hover:bg-af-chocolat-fonce"
+      >
+        {{ t(cleJeCrois) }}
+      </NuxtLink>
+      <NuxtLink
+        v-else
         :to="`/retrouve-amis/public/${avis.slug}`"
         class="flex items-center gap-2 text-af-chocolat transition hover:opacity-70"
       >
@@ -103,6 +112,12 @@ const etiquettes = computed(() => {
     props.avis.ecole_rencontre || null,
     lieu || null].filter(Boolean) as string[]
 })
+
+/** Accord avec la personne recherchée, quand l'avis le dit. */
+const cleJeCrois = computed(() =>
+  props.avis.genre_recherche === 'femme'
+    ? 'amis.carte_fil.je_crois_la'
+    : props.avis.genre_recherche === 'homme' ? 'amis.carte_fil.je_crois_le' : 'amis.carte_fil.je_crois')
 
 const dateRelative = computed(() => formaterRelatif(props.avis.created_at))
 </script>

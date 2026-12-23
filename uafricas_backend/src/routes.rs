@@ -1175,6 +1175,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/partages", web::get().to(profil_social::lister_partages_profils))
                     .route("/niveaux", web::get().to(identite::niveaux))
                     .route("/{id}", web::get().to(membres::obtenir_membre))
+                    .route("/{id}/apercu", web::get().to(membres::apercu_membre))
                     .route("/{id}/partages", web::post().to(profil_social::partager_profil))
                     .route("/{id}/signalement", web::post().to(profil_social::signaler_profil)),
             )
@@ -1219,6 +1220,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/conversations/{ami_id}/messages", web::post().to(messagerie::envoyer_message))
                     // Photo ou message vocal (migration 93)
                     .route("/conversations/{ami_id}/medias", web::post().to(messagerie::envoyer_media))
+                    .route("/conversations/{ami_id}/ecrit", web::post().to(messagerie::signaler_ecriture))
                     .route("/medias/{id}/{nom}", web::get().to(messagerie::media))
                     .route("/conversations/{ami_id}/lu", web::post().to(messagerie::marquer_conversation_lue))
                     .route("/messages/{id}", web::delete().to(messagerie::supprimer_message))

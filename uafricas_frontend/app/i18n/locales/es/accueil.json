@@ -923,5 +923,9 @@
         "question": "Dans quel pays ?"
       }
     }
+  },
+  "haut_du_fil": {
+    "libelle": "Arriba",
+    "aria": "Volver al inicio del muro"
   }
 }
