@@ -140,7 +140,9 @@
       "a": "Ak mbégte!",
       "b": "Ñu woote?",
       "c": "Dinaa ko xool."
-    }
+    },
+    "afficher_liste_amis": "Wone limu xarit yi",
+    "masquer_liste_amis": "Nëbb limu xarit yi"
   },
   "salle": {
     "preparation": "Ñu ngi waajal néeg bi…",
@@ -376,6 +378,7 @@
     "membre_depuis": "Bokk na ca {date}",
     "complet": "Xool profil bu mat",
     "signaler": "Yëgal",
-    "merci": "Jërëjëf. Ekip bi dina xool profil bii."
+    "merci": "Jërëjëf. Ekip bi dina xool profil bii.",
+    "profil": "Profil"
   }
 }

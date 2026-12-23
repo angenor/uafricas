@@ -140,7 +140,9 @@
       "a": "Amim-pifaliana!",
       "b": "Hifampiantso ve isika?",
       "c": "Hojereko izany."
-    }
+    },
+    "afficher_liste_amis": "Asehoy ny lisitry ny namana",
+    "masquer_liste_amis": "Afeno ny lisitry ny namana"
   },
   "salle": {
     "preparation": "Eo am-panomanana ny efitrano…",
@@ -376,6 +378,7 @@
     "membre_depuis": "Mpikambana nanomboka {date}",
     "complet": "Hijery ny mombamomba feno",
     "signaler": "Hitaraina",
-    "merci": "Misaotra. Hojeren’ny ekipa ity mombamomba ity."
+    "merci": "Misaotra. Hojeren’ny ekipa ity mombamomba ity.",
+    "profil": "Mombamomba"
   }
 }

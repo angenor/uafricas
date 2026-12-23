@@ -9,8 +9,13 @@ import { libelleLienAfrique } from '~/utils/lienAfrique'
  * quitter la messagerie. Rien n'y est montré que la fiche publique ne montre
  * déjà (`GET /api/utilisateurs/{id}`).
  */
-const props = defineProps<{ ami: MembreLightAPI, enLigne?: boolean }>()
-const emit = defineEmits<{ (e: 'fermer'): void, (e: 'appeler', video: boolean): void }>()
+/**
+ * `seule` : la fiche est ouverte en fenêtre (un nom cliqué dans le fil) et non
+ * dans la messagerie ; l'en-tête dit « Profil », « Écrire » ouvre la
+ * discussion. `peutEcrire` : seulement entre amis (la messagerie l'exige).
+ */
+const props = withDefaults(defineProps<{ ami: MembreLightAPI, enLigne?: boolean, seule?: boolean, peutEcrire?: boolean }>(), { peutEcrire: true })
+const emit = defineEmits<{ (e: 'fermer'): void, (e: 'ecrire'): void, (e: 'appeler', video: boolean): void }>()
 
 const { t } = useI18n()
 const { formaterDate } = useFormatLocale()
@@ -25,7 +30,7 @@ onMounted(async () => {
   charge.value = true
 })
 
-const nom = computed(() => `${props.ami.prenom} ${props.ami.nom}`)
+const nom = computed(() => `${props.ami.prenom} ${props.ami.nom}`.trim())
 const lieu = computed(() => [membre.value?.ville, membre.value?.pays].filter(Boolean).join(', '))
 
 /** « À propos » : une ligne par information connue, avec son dessin. */
@@ -48,9 +53,10 @@ async function signaler() {
 </script>
 
 <template>
-  <section class="absolute inset-0 z-20 flex flex-col overflow-y-auto bg-af-surface" :aria-label="nom">
+  <section class="flex flex-col overflow-y-auto bg-af-surface" :class="seule ? 'max-h-[inherit]' : 'absolute inset-0 z-20'" :aria-label="nom">
     <header class="sticky top-0 z-10 flex min-h-12 shrink-0 items-center justify-between border-b border-af-bordure bg-af-surface ps-1.5 pe-1.5">
-      <button type="button" class="inline-flex min-h-9 items-center gap-1.5 rounded px-2 text-[14px] font-semibold text-af-chocolat hover:bg-af-fond" @click="emit('fermer')">
+      <span v-if="seule" class="px-2 font-af-titre text-[17px] text-af-encre">{{ t('social.profil_fenetre.profil') }}</span>
+      <button v-else type="button" class="inline-flex min-h-9 items-center gap-1.5 rounded px-2 text-[14px] font-semibold text-af-chocolat hover:bg-af-fond" @click="emit('fermer')">
         <AfricansIconeMenu nom="chevron-right" class="size-4 -scale-x-100 rtl:scale-x-100" />{{ t('social.profil_fenetre.discussion') }}
       </button>
       <button type="button" class="grid size-9 place-items-center rounded-full text-af-corps hover:bg-af-fond" :aria-label="t('social.profil_fenetre.fermer')" @click="emit('fermer')">
@@ -77,8 +83,8 @@ async function signaler() {
       </p>
       <p v-if="membre?.biographie" class="mx-auto mt-2 max-w-sm font-af-titre text-[14.5px]/[1.45] text-af-corps">« {{ membre.biographie }} »</p>
 
-      <p class="mt-3 flex items-center justify-center gap-2">
-        <button type="button" class="inline-flex min-h-10 items-center gap-2 rounded bg-af-chocolat px-4 text-[14px] font-bold text-af-surface hover:bg-af-chocolat-fonce" @click="emit('fermer')">
+      <p v-if="peutEcrire" class="mt-3 flex items-center justify-center gap-2">
+        <button type="button" class="inline-flex min-h-10 items-center gap-2 rounded bg-af-chocolat px-4 text-[14px] font-bold text-af-surface hover:bg-af-chocolat-fonce" @click="seule ? emit('ecrire') : emit('fermer')">
           <AfricansIconeMenu nom="message-bolt" class="size-5" />{{ t('social.profil_fenetre.ecrire') }}
         </button>
         <button type="button" class="grid size-10 place-items-center rounded-full border border-af-bordure text-af-encre hover:bg-af-fond" :aria-label="t('social.messagerie.appel_vocal', { prenom: ami.prenom })" :title="t('social.messagerie.appel_vocal', { prenom: ami.prenom })" @click="emit('appeler', false)">

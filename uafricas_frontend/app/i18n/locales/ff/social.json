@@ -140,7 +140,9 @@
       "a": "E weltaare!",
       "b": "Ñoddindiren?",
       "c": "Mi yiyay ɗum."
-    }
+    },
+    "afficher_liste_amis": "Hollu doggol sehilaaɓe",
+    "masquer_liste_amis": "Suuɗ doggol sehilaaɓe"
   },
   "salle": {
     "preparation": "Ina moƴƴina suudu ndu…",
@@ -376,6 +378,7 @@
     "membre_depuis": "Tergal gila {date}",
     "complet": "Yiy profil timmuka",
     "signaler": "Habru",
-    "merci": "A jaaraama. Fedde ndee yiyay profil ngol."
+    "merci": "A jaaraama. Fedde ndee yiyay profil ngol.",
+    "profil": "Profil"
   }
 }

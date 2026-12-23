@@ -140,7 +140,9 @@
       "a": "Ọ dị m mma!",
       "b": "Ka anyị kpọọ?",
       "c": "Aga m lee ya."
-    }
+    },
+    "afficher_liste_amis": "Gosi ndepụta ndị enyi",
+    "masquer_liste_amis": "Zoo ndepụta ndị enyi"
   },
   "salle": {
     "preparation": "Ọ na-akwado ọnụ ụlọ…",
@@ -376,6 +378,7 @@
     "membre_depuis": "Onye otu kemgbe {date}",
     "complet": "Lee profaịlụ zuru ezu",
     "signaler": "Kọọ",
-    "merci": "Daalụ. Otu ga-elele profaịlụ a."
+    "merci": "Daalụ. Otu ga-elele profaịlụ a.",
+    "profil": "Profaịlụ"
   }
 }

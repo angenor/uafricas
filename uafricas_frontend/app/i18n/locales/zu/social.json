@@ -140,7 +140,9 @@
       "a": "Ngenjabulo!",
       "b": "Sizoshayelana?",
       "c": "Ngizokubheka."
-    }
+    },
+    "afficher_liste_amis": "Bonisa uhlu lwabangane",
+    "masquer_liste_amis": "Fihla uhlu lwabangane"
   },
   "salle": {
     "preparation": "Kulungiswa igumbi…",
@@ -376,6 +378,7 @@
     "membre_depuis": "Ilungu kusukela ngo-{date}",
     "complet": "Bona iphrofayela ephelele",
     "signaler": "Bika",
-    "merci": "Siyabonga. Ithimba lizobheka le phrofayela."
+    "merci": "Siyabonga. Ithimba lizobheka le phrofayela.",
+    "profil": "Iphrofayela"
   }
 }

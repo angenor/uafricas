@@ -5,13 +5,18 @@
          référence des vidéos dont l'auteur réel n'est pas toujours connu, et
          un avatar « anonyme » inventerait une personne. -->
     <header v-if="auteur || categorie" class="flex items-start gap-3 p-4">
-      <AfricansAvatar v-if="auteur" :src="auteur.photo" :nom="auteur.nom" :taille="44" />
+      <button v-if="auteur && peutVoirFiche" type="button" class="shrink-0 rounded-full" :aria-label="t('social.messagerie.voir_profil', { nom: auteur.nom })" @click="voirFiche">
+        <AfricansAvatar :src="auteur.photo" :nom="auteur.nom" :taille="44" />
+      </button>
+      <AfricansAvatar v-else-if="auteur" :src="auteur.photo" :nom="auteur.nom" :taille="44" />
 
       <div v-if="auteur" class="min-w-0">
         <p class="flex items-center gap-2 text-[14px]/[1.4] font-bold">
-          <NuxtLink v-if="auteur.vers" :to="auteur.vers" class="hover:text-af-chocolat">
+          <!-- Connecté : le nom ouvre la fiche en fenêtre (maquette) ; « Voir le
+               profil complet » y mène à la page. Visiteur : la page directement. -->
+          <a v-if="auteur.vers" :href="auteur.vers" class="hover:text-af-chocolat" @click="peutVoirFiche && ($event.preventDefault(), voirFiche())">
             {{ auteur.nom }}
-          </NuxtLink>
+          </a>
           <span v-else>{{ auteur.nom }}</span>
           <AfricansPointIdentification :membre="auteur.id" />
           <!-- Ce que l'auteur a FAIT, quand la publication relaie autre chose
@@ -86,6 +91,7 @@
  */
 import type { ActionInteraction } from './BarreInteractions.vue'
 import { CLE_REACTIONS_FIL } from '~/utils/reactionsFil'
+import { useUserStore } from '~/stores/user'
 
 export interface AuteurPublication {
   nom: string
@@ -120,6 +126,19 @@ const props = withDefaults(defineProps<{
 defineEmits<{ jaime: [], commenter: [], partager: [] }>()
 
 const reactionsFil = inject(CLE_REACTIONS_FIL, null)
+
+// La fiche d'un membre s'ouvre en fenêtre, pour un compte connecté et un
+// auteur qui est un membre (son adresse est celle de son profil).
+const { t } = useI18n()
+const userStore = useUserStore()
+const { voirProfil } = useProfilFenetre()
+const peutVoirFiche = computed(() =>
+  !!userStore.user && !!props.auteur?.id && props.auteur.vers === `/profil/${props.auteur.id}`)
+function voirFiche() {
+  const a = props.auteur
+  if (!a?.id) return
+  voirProfil({ id: a.id, prenom: a.nom, nom: '', photoUrl: a.photo ?? null } as never)
+}
 const actionsSansJaime = computed(() =>
   (props.actions ?? ['jaime', 'commenter', 'partager']).filter(a => a !== 'jaime'))
 </script>

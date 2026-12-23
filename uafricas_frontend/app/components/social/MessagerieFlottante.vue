@@ -34,7 +34,8 @@ const { formaterDate, formaterHeure } = useFormatLocale()
 const { aUnContenu: lectureMediaActive } = useLecteurMedia()
 
 const ouvert = ref(false)
-const mode = ref<'liste' | 'rail'>('liste')
+// La maquette s'ouvre sur le rail des visages ; la liste complète se déplie à la demande.
+const mode = ref<'liste' | 'rail'>('rail')
 const vue = ref<'discussion' | 'membres' | 'rendezvous' | 'ia'>('discussion')
 /** Ouvre « Africans IA » à la place de la discussion. */
 const ouvrirIA = () => { vue.value = 'ia'; amiSelectionne.value = null }
@@ -193,6 +194,7 @@ const libelleEnLigne = computed(() => t('social.messagerie.amis_en_ligne', { n: 
     <SocialAppelEntrantPrompt v-if="appelEntrant" :appel="appelEntrant" @accepter="accepterAppel" @refuser="refuserAppel" />
     <JeuInvitationDuelPrompt v-if="invitationDuel && !appelEntrant" :invitation="invitationDuel" />
     <SocialAppelDirectSalle v-if="appelActif" :salle="appelActif" />
+    <SocialFenetreProfil />
 
     <template v-if="!sansDock">
       <!-- ── Fermée, téléphone : la bulle ── -->
@@ -255,12 +257,13 @@ const libelleEnLigne = computed(() => t('social.messagerie.amis_en_ligne', { n: 
           <button
             type="button"
             class="hidden size-9 place-items-center rounded-full text-af-corps hover:bg-af-fond hover:text-af-chocolat min-[761px]:grid"
-            :aria-pressed="mode === 'rail'"
-            :aria-label="mode === 'liste' ? t('social.messagerie.mode_rail') : t('social.messagerie.mode_liste')"
-            :title="mode === 'liste' ? t('social.messagerie.mode_rail') : t('social.messagerie.mode_liste')"
+            :aria-pressed="mode === 'liste'"
+            :aria-label="mode === 'liste' ? t('social.messagerie.masquer_liste_amis') : t('social.messagerie.afficher_liste_amis')"
+            :title="mode === 'liste' ? t('social.messagerie.masquer_liste_amis') : t('social.messagerie.afficher_liste_amis')"
+            :class="mode === 'liste' && 'bg-af-sable text-af-chocolat'"
             @click="mode = mode === 'liste' ? 'rail' : 'liste'"
           >
-            <AfricansIconeMenu :nom="mode === 'liste' ? 'layout-sidebar-left-collapse' : 'layout-sidebar-left-expand'" class="size-5 rtl:-scale-x-100" />
+            <AfricansIconeMenu nom="list" class="size-5 rtl:-scale-x-100" />
           </button>
           <button
             type="button"

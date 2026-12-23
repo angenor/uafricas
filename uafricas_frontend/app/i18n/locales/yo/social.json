@@ -140,7 +140,9 @@
       "a": "Pẹ̀lú ìdùnnú!",
       "b": "Ṣé a pe ara wa?",
       "c": "Màá wò ó."
-    }
+    },
+    "afficher_liste_amis": "Fi àkójọ àwọn ọ̀rẹ́ hàn",
+    "masquer_liste_amis": "Fi àkójọ àwọn ọ̀rẹ́ pamọ́"
   },
   "salle": {
     "preparation": "Ń pèsè yàrá sílẹ̀…",
@@ -376,6 +378,7 @@
     "membre_depuis": "Ọmọ ẹgbẹ́ láti {date}",
     "complet": "Wo àkọsílẹ̀ kíkún",
     "signaler": "Jábọ̀",
-    "merci": "Ẹ ṣé. Ẹgbẹ́ yóò wo àkọsílẹ̀ yìí."
+    "merci": "Ẹ ṣé. Ẹgbẹ́ yóò wo àkọsílẹ̀ yìí.",
+    "profil": "Àkọsílẹ̀"
   }
 }

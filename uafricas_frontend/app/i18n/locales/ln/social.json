@@ -140,7 +140,9 @@
       "a": "Na esengo!",
       "b": "Tobenga?",
       "c": "Nakotala yango."
-    }
+    },
+    "afficher_liste_amis": "Lakisa liste ya baninga",
+    "masquer_liste_amis": "Bomba liste ya baninga"
   },
   "salle": {
     "preparation": "Ezali kobongisa ndako…",
@@ -376,6 +378,7 @@
     "membre_depuis": "Mosangani banda {date}",
     "complet": "Tala profil mobimba",
     "signaler": "Kosakola",
-    "merci": "Matondo. Ekipe ekotala profil oyo."
+    "merci": "Matondo. Ekipe ekotala profil oyo.",
+    "profil": "Profil"
   }
 }

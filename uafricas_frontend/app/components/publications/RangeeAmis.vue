@@ -19,6 +19,7 @@
       :key="ami.id"
       :to="`/profil/${ami.id}`"
       class="flex w-20 shrink-0 flex-col items-center gap-2 group"
+      @click.prevent="voirProfil(ami)"
     >
       <span class="rounded-full p-0.5 ring-2 ring-af-chocolat/40 transition group-hover:ring-af-chocolat">
         <AfricansAvatar :nom="`${ami.prenom} ${ami.nom}`" :src="photo(ami.photoUrl)" :taille="60" />
@@ -32,6 +33,8 @@
 
 <script setup lang="ts">
 import type { MembreLightAPI } from '~/composables/useAmis'
+
+const { voirProfil } = useProfilFenetre()
 
 /**
  * Rangée d'ami(e)s en tête du fil. La maquette y dessine des pastilles rondes

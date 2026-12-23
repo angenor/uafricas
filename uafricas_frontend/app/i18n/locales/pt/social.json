@@ -140,7 +140,9 @@
       "a": "Com prazer!",
       "b": "Ligamos?",
       "c": "Vou ver isso."
-    }
+    },
+    "afficher_liste_amis": "Mostrar a lista de amigos",
+    "masquer_liste_amis": "Ocultar a lista de amigos"
   },
   "salle": {
     "preparation": "A preparar a sala…",
@@ -376,6 +378,7 @@
     "membre_depuis": "Membro desde {date}",
     "complet": "Ver o perfil completo",
     "signaler": "Denunciar",
-    "merci": "Obrigado. A equipa verá este perfil."
+    "merci": "Obrigado. A equipa verá este perfil.",
+    "profil": "Perfil"
   }
 }

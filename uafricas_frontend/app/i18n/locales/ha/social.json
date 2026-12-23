@@ -140,7 +140,9 @@
       "a": "Da farin ciki!",
       "b": "Mu kira juna?",
       "c": "Zan duba."
-    }
+    },
+    "afficher_liste_amis": "Nuna jerin abokai",
+    "masquer_liste_amis": "Ɓoye jerin abokai"
   },
   "salle": {
     "preparation": "Ana shirya ɗakin…",
@@ -376,6 +378,7 @@
     "membre_depuis": "Memba tun {date}",
     "complet": "Duba cikakken bayani",
     "signaler": "Kai rahoto",
-    "merci": "Na gode. Ƙungiyar za ta duba wannan bayani."
+    "merci": "Na gode. Ƙungiyar za ta duba wannan bayani.",
+    "profil": "Bayani"
   }
 }
