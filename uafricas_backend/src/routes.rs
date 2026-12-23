@@ -1225,7 +1225,9 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/conversations/{ami_id}/lu", web::post().to(messagerie::marquer_conversation_lue))
                     .route("/messages/{id}", web::delete().to(messagerie::supprimer_message))
                     // Réagir à un message (fil v2, étape 8)
-                    .route("/messages/{id}/reaction", web::put().to(messagerie::reagir_message)),
+                    .route("/messages/{id}/reaction", web::put().to(messagerie::reagir_message))
+                    .route("/messages/{id}/traduction", web::post().to(messagerie::traduire_message))
+                    .route("/traduction", web::get().to(messagerie::etat_traduction)),
             )
             // Routes des rendez-vous en visioconférence (feature 001-rendez-vous-visio)
             .service(

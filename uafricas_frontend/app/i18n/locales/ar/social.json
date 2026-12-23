@@ -164,7 +164,15 @@
     "annuler_reponse": "Annuler la réponse",
     "vous": "Vous",
     "vu": "Vu",
-    "ecrit": "{prenom} écrit…"
+    "ecrit": "{prenom} écrit…",
+    "traduire": "ترجمة",
+    "traduction_en_cours": "جارٍ الترجمة…",
+    "traduit_de": "مترجَم {source} · عرض الأصل",
+    "voir_traduction": "عرض الترجمة",
+    "deja_votre_langue": "الرسالة بلغتك أصلًا",
+    "traduire_note": "يُرسَل نص هذه الرسالة إلى Claude (Anthropic) لترجمته ثم يُنسى.",
+    "traduction_plafond": "بلغت حدّ الترجمات لهذا اليوم. حاول غدًا.",
+    "traduction_echec": "تعذّرت الترجمة. حاول لاحقًا."
   },
   "salle": {
     "preparation": "جارٍ تجهيز الغرفة…",

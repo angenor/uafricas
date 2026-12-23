@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { MembreLightAPI } from '~/composables/useAmis'
-import type { MessageAPI } from '~/composables/useMessagerie'
+import type { MessageAPI, TraductionMessageAPI } from '~/composables/useMessagerie'
 import { ANIMAUX, type Animal } from '~/utils/reactionsFil'
 import { useUserStore } from '~/stores/user'
 import { heureDansPays } from '~/utils/fuseauPays'
@@ -43,7 +43,7 @@ const heureLa = computed(() => {
   const h = heureDansPays(props.iso2, locale.value)
   return h ? `${h}, ${nomTerritoire(props.iso2 ?? '', props.iso2)}` : null
 })
-const { conversations, messages, chargementMessages, ouvrirConversation, fermerConversation, envoyerMessage, supprimerMessage, reagirMessage, envoyerAnimal, envoyerMedia, ecritPar, signalerEcriture } = useMessagerie()
+const { conversations, messages, chargementMessages, ouvrirConversation, fermerConversation, envoyerMessage, supprimerMessage, reagirMessage, envoyerAnimal, envoyerMedia, ecritPar, signalerEcriture, traductionOuverte, chargerEtatTraduction, traduireMessage } = useMessagerie()
 const apiBase = useRuntimeConfig().public.apiBaseUrl as string
 const urlFichier = (m: MessageAPI) => (m.media_url ? `${apiBase}${m.media_url}` : '')
 
@@ -202,6 +202,42 @@ const citer = (m: MessageAPI) => {
   cite.value = m
   palette.value = null
   nextTick(() => champ.value?.focus())
+}
+
+// ── Traduire un message reçu (maquette : « Traduire du wolof ») ──
+// Le serveur ne garde rien : la traduction vit le temps de cette fenêtre.
+const traductions = ref<Record<string, TraductionMessageAPI>>({})
+const montreTraduit = ref<Record<string, boolean>>({})
+const enTraduction = ref<string | null>(null)
+const echecTraduction = ref<{ id: string, texte: string } | null>(null)
+chargerEtatTraduction()
+const traduisible = (m: MessageAPI) => traductionOuverte.value === true && m.expediteur_id !== moi.value
+  && !m.supprime && (m.genre ?? 'texte') === 'texte' && !!m.contenu?.trim()
+async function traduire(m: MessageAPI) {
+  const deja = traductions.value[m.id]
+  if (deja) {
+    if (!deja.deja_traduit) montreTraduit.value[m.id] = !montreTraduit.value[m.id]
+    return
+  }
+  if (enTraduction.value) return
+  enTraduction.value = m.id
+  echecTraduction.value = null
+  const r = await traduireMessage(m.id, locale.value)
+  enTraduction.value = null
+  if (r && r !== 'plafond') {
+    traductions.value[m.id] = r
+    montreTraduit.value[m.id] = !r.deja_traduit
+  }
+  else {
+    echecTraduction.value = { id: m.id, texte: t(r === 'plafond' ? 'social.messagerie.traduction_plafond' : 'social.messagerie.traduction_echec') }
+  }
+}
+const libelleTraduction = (m: MessageAPI) => {
+  if (enTraduction.value === m.id) return t('social.messagerie.traduction_en_cours')
+  const tr = traductions.value[m.id]
+  if (!tr) return t('social.messagerie.traduire')
+  if (tr.deja_traduit) return t('social.messagerie.deja_votre_langue')
+  return montreTraduit.value[m.id] ? t('social.messagerie.traduit_de', { source: tr.langue_source }) : t('social.messagerie.voir_traduction')
 }
 
 // « … écrit » : signalé à l'ami pendant la frappe, au plus toutes les 3 s.
@@ -421,7 +457,7 @@ const direRapide = async (texte: string) => {
                   <span v-if="m.africanite" class="mb-1 block border-s-2 border-current ps-2 text-[12px] opacity-80">
                     {{ m.africanite.defi ? t('social.messagerie.reponse_statut_defi', { defi: t(`accueil.africanite.defis.${m.africanite.defi}.titre`) }) : t('social.messagerie.reponse_statut') }}
                   </span>
-                  <span>{{ m.contenu }}</span>
+                  <span dir="auto">{{ montreTraduit[m.id] ? traductions[m.id]?.traduction : m.contenu }}</span>
                 </template>
                 <span
                   class="block text-[10px] mt-0.5 text-end"
@@ -444,6 +480,24 @@ const direRapide = async (texte: string) => {
                   <FilAnimal :nom="r.animal as Animal" :taille="20" />
                 </component>
               </div>
+
+              <!-- Traduire : au survol (toujours visible sans souris), puis « Voir l'original ». -->
+              <button
+                v-if="traduisible(m)"
+                type="button"
+                class="mt-0.5 inline-flex items-center gap-1 text-[12px] font-semibold transition-opacity duration-150 ease-out hover:underline focus:opacity-100 disabled:no-underline"
+                :class="[
+                  traductions[m.id] || enTraduction === m.id ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100',
+                  traductions[m.id] && montreTraduit[m.id] ? 'text-af-atone' : 'text-af-indigo',
+                ]"
+                :disabled="enTraduction === m.id || traductions[m.id]?.deja_traduit"
+                :aria-pressed="traductions[m.id] && !traductions[m.id]?.deja_traduit ? !!montreTraduit[m.id] : undefined"
+                :title="traductions[m.id] ? undefined : t('social.messagerie.traduire_note')"
+                @click="traduire(m)"
+              >
+                <FilIcone nom="langues" class="size-[15px]" />{{ libelleTraduction(m) }}
+              </button>
+              <p v-if="echecTraduction?.id === m.id" class="mt-0.5 text-[11.5px] text-af-faux" role="status">{{ echecTraduction.texte }}</p>
             </div>
 
             <!-- Six animaux, puis « + » pour les douze. -->

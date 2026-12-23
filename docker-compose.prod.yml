@@ -64,6 +64,8 @@ services:
       # Nginx ne monte PAS (à la différence de uploads_data, servi à tous).
       COFFRE_CLE: ${COFFRE_CLE}
       COFFRE_DIR: /app/coffre
+      # Traduction des messages (API Claude) : vide = bouton « Traduire » absent.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     volumes:
       - uploads_data:/app/uploads
       - coffre_data:/app/coffre

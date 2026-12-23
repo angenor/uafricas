@@ -164,7 +164,15 @@
     "annuler_reponse": "Cancel reply",
     "vous": "You",
     "vu": "Seen",
-    "ecrit": "{prenom} is typing…"
+    "ecrit": "{prenom} is typing…",
+    "traduire": "Translate",
+    "traduction_en_cours": "Translating…",
+    "traduit_de": "Translated {source} · See original",
+    "voir_traduction": "See translation",
+    "deja_votre_langue": "Already in your language",
+    "traduire_note": "The text of this message is sent to Claude (Anthropic) to be translated, then forgotten.",
+    "traduction_plafond": "You have reached today’s translation limit. Try again tomorrow.",
+    "traduction_echec": "The translation failed. Try again later."
   },
   "salle": {
     "preparation": "Preparing the room…",
