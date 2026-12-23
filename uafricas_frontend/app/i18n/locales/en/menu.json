@@ -241,5 +241,13 @@
     "ouvrir": "Open",
     "installer": "Install",
     "pied": "Your friends, interests and notifications follow you from screen to screen."
+  },
+  "bas": {
+    "aria": "Main navigation",
+    "fil": "Feed",
+    "divertir": "Have fun",
+    "publier": "Post",
+    "engager": "Get involved",
+    "moi": "Me"
   }
 }

@@ -142,7 +142,23 @@
       "c": "Hojereko izany."
     },
     "afficher_liste_amis": "Asehoy ny lisitry ny namana",
-    "masquer_liste_amis": "Afeno ny lisitry ny namana"
+    "masquer_liste_amis": "Afeno ny lisitry ny namana",
+    "envoi_echec": "Tsy lasa ny fandefasana. Andramo indray.",
+    "micro_refuse": "Tsy azo ampiasaina ny mikrô: avelao ao amin’ny mpitety.",
+    "photo": "Sary",
+    "pause": "Atsaharo",
+    "ecouter_vocal": "Henoy ny hafatra feo",
+    "animaux": "Ireo biby roa ambin’ny folo",
+    "annuler_vocal": "Foano ny hafatra feo",
+    "enregistrement": "Mandrakitra…",
+    "envoyer_vocal": "Alefaso ny hafatra feo",
+    "envoyer_photo": "Handefa sary",
+    "enregistrer_vocal": "Handrakitra hafatra feo",
+    "apercu": {
+      "photo": "Sary",
+      "voix": "Hafatra feo",
+      "animal": "Biby iray"
+    }
   },
   "salle": {
     "preparation": "Eo am-panomanana ny efitrano…",

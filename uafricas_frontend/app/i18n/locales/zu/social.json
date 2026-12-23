@@ -142,7 +142,23 @@
       "c": "Ngizokubheka."
     },
     "afficher_liste_amis": "Bonisa uhlu lwabangane",
-    "masquer_liste_amis": "Fihla uhlu lwabangane"
+    "masquer_liste_amis": "Fihla uhlu lwabangane",
+    "envoi_echec": "Ukuthumela kwehlulekile. Zama futhi.",
+    "micro_refuse": "Imakrofoni ayitholakali: yivumele kusiphequluli sakho.",
+    "photo": "Isithombe",
+    "pause": "Misa okwesikhashana",
+    "ecouter_vocal": "Lalela umyalezo wezwi",
+    "animaux": "Izilwane eziyishumi nambili",
+    "annuler_vocal": "Khansela umyalezo wezwi",
+    "enregistrement": "Kuyaqoshwa…",
+    "envoyer_vocal": "Thumela umyalezo wezwi",
+    "envoyer_photo": "Thumela isithombe",
+    "enregistrer_vocal": "Qopha umyalezo wezwi",
+    "apercu": {
+      "photo": "Isithombe",
+      "voix": "Umyalezo wezwi",
+      "animal": "Isilwane"
+    }
   },
   "salle": {
     "preparation": "Kulungiswa igumbi…",

@@ -92,7 +92,9 @@
   "carte": {
     "explication": "Firo",
     "explication_deux_points": "Firo :",
-    "non_specifie": "Hollaaka"
+    "non_specifie": "Hollaaka",
+    "que_veut_dire": "Ko ɗum firti?",
+    "que_dit": "Ko ɗum wi’i?"
   },
   "modale": {
     "vues_non_comptees": "(ndaarle limaaka)",

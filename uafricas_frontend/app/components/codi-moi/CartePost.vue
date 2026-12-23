@@ -15,8 +15,22 @@
     <template #media>
       <!-- Proverbe et citation : le texte EST le média. Le fond coloré est
            choisi par l'auteur à la publication, il n'est pas décoratif. -->
+      <!-- Dans le fil (maquette) : le proverbe en grand sur la carte, son
+           sens derrière « Que veut-il dire ? ». -->
+      <div v-if="citationOuProverbe && tete" class="px-[18px] pb-2">
+        <blockquote class="text-[20px]/[1.4] font-bold text-af-encre">
+          « {{ post.contenu }} »
+          <footer v-if="post.nom_auteur_originel" class="mt-1 text-[14px]/[1.4] font-normal text-af-atone">{{ post.nom_auteur_originel }}</footer>
+        </blockquote>
+        <template v-if="post.explication">
+          <p v-if="sensVu" class="mt-2 text-[16px]/[1.5] whitespace-pre-line text-af-corps" role="status">{{ post.explication }}</p>
+          <button v-else type="button" class="mt-2 text-[15px] font-semibold text-af-chocolat hover:underline" @click="sensVu = true">
+            {{ t(post.type === 'citation' ? 'codimoi.carte.que_dit' : 'codimoi.carte.que_veut_dire') }}
+          </button>
+        </template>
+      </div>
       <blockquote
-        v-if="citationOuProverbe"
+        v-else-if="citationOuProverbe"
         class="px-8 py-10 text-center text-white"
         :style="{ backgroundColor: post.couleur_fond || '#2D5A27' }"
       >
@@ -33,7 +47,7 @@
     </template>
 
     <template #sous-media>
-      <div v-if="post.explication" class="relative isolate overflow-hidden px-4 py-4">
+      <div v-if="post.explication && !(tete && citationOuProverbe)" class="relative isolate overflow-hidden px-4 py-4">
         <template v-if="post.image_arriere_plan_url">
           <img :src="post.image_arriere_plan_url" alt="" class="absolute inset-0 -z-10 size-full object-cover" />
           <div class="absolute inset-0 -z-10 bg-black/60" />
@@ -93,6 +107,7 @@ import {
   type CategoriePost,
 } from '~/composables/useCodiMoi'
 import { CLE_REACTIONS_FIL } from '~/utils/reactionsFil'
+import { CLE_TETE_FIL } from '~/utils/teteFil'
 
 /**
  * Publication Codimoi sur la carte de la refonte. Le mapping se fait ici et
@@ -101,6 +116,8 @@ import { CLE_REACTIONS_FIL } from '~/utils/reactionsFil'
  */
 const props = defineProps<{ post: CodiMoiPostAPI }>()
 const reactionsFil = inject(CLE_REACTIONS_FIL, null)
+const tete = inject(CLE_TETE_FIL, null)?.value ?? null
+const sensVu = ref(false)
 
 defineEmits<{ jaime: [], 'jaime-pas': [], commenter: [], partager: [] }>()
 

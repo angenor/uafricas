@@ -26,7 +26,25 @@
       "titre": "Ẹ kàn sí wa",
       "description": "Fún ìbéèrè, àbá tàbí ìmọ̀ràn ìfọwọ́sowọ́pọ̀ èyíkéyìí."
     },
-    "meta_description": "AfricanS, àwọn ọmọ Áfíríkà, àwọn ọmọ Áfíríkà ní òkèèrè, Orílẹ̀ àti ìdàgbàsókè tó ń tẹ̀síwájú. Ẹ ṣàwárí àyíká àwọn ohun èlò Áfíríkà-lápapọ̀."
+    "meta_description": "AfricanS, àwọn ọmọ Áfíríkà, àwọn ọmọ Áfíríkà ní òkèèrè, Orílẹ̀ àti ìdàgbàsókè tó ń tẹ̀síwájú. Ẹ ṣàwárí àyíká àwọn ohun èlò Áfíríkà-lápapọ̀.",
+    "sur": "Láti ṣàwárí lórí AfricanS",
+    "credit": "Fọ́tò: {credit}",
+    "site": {
+      "libelle": "Ibì tó yẹ kó o rí",
+      "action": "Wo ibẹ̀"
+    },
+    "plat": {
+      "libelle": "Oúnjẹ láti tọ́",
+      "action": "Wo ìlànà"
+    },
+    "personnalite": {
+      "libelle": "Gbajúmọ̀ ènìyàn",
+      "action": "Ka àkọsílẹ̀ rẹ̀"
+    },
+    "decouverte": {
+      "libelle": "Ìpilẹ̀ṣẹ̀ láti lóye",
+      "action": "Ṣí ibi iṣẹ́"
+    }
   },
   "histoire": {
     "titre": "Ṣé ẹ mọ ìtàn Áfíríkà?",
@@ -752,6 +770,158 @@
     "geste": {
       "voir": "Wò ó",
       "lire": "Kà á"
+    }
+  },
+  "visionneuse": {
+    "aria": "Fọ́tò ńlá",
+    "agrandir": "Wo fọ́tò ní ńlá",
+    "precedente": "Fọ́tò tó ṣáájú",
+    "suivante": "Fọ́tò tó kàn"
+  },
+  "tetes": {
+    "message": "Ìròyìn",
+    "proverbe": "Òwe",
+    "citation": "Ọ̀rọ̀ àyọlò",
+    "document": "Láti kà",
+    "pratique": "Àṣà rere",
+    "verite": "Òótọ́ tàbí irọ́?",
+    "idee": "Èrò",
+    "avis": "Ìkéde ìwákiri",
+    "annonce": "Ìpolówó",
+    "sejour": "Ìsinmi tó wúlò",
+    "expert": "Ìmọ̀ amọ̀ja",
+    "salle": "Yàrá tó ṣí sílẹ̀",
+    "video": "Fídíò",
+    "radio": "Lórí rédíò",
+    "pays": "Orílẹ̀-èdè",
+    "lieu": "Ibì kan",
+    "plat": "Ìlànà oúnjẹ",
+    "personnalite": "Gbajúmọ̀ ènìyàn",
+    "opportunite": "Àǹfààní",
+    "profil": "Àkọsílẹ̀",
+    "relaye": "{nom} pín èyí"
+  },
+  "formulaires": {
+    "vers": "A ó fi ránṣẹ́ sí {app}",
+    "etape": "Ìbéèrè {n} nínú {total}",
+    "facultatif": "(àṣàyàn)",
+    "choisir_pays": "Yan orílẹ̀-èdè",
+    "choisir_langue": "Yan èdè",
+    "precedente": "Ìbéèrè tó ṣáájú",
+    "complet": "Fọ́ọ̀mù kíkún",
+    "passer": "Fò ó",
+    "suivant": "Èyí tó kàn",
+    "envoi": "Ń fi ránṣẹ́…",
+    "merci": "Ẹ ṣé!",
+    "retour_fil": "Padà sí ìtàkùn",
+    "erreurs": {
+      "vide": "Ìdáhùn, jọ̀ọ́.",
+      "court": "Ó kéré tán lẹ́tà {n}.",
+      "long": "Lẹ́tà {n} ní púpọ̀ jùlọ.",
+      "envoi": "Fífiránṣẹ́ kò ṣeé ṣe. Tún gbìyànjú."
+    },
+    "proverbe": {
+      "nom": "Dire un proverbe",
+      "bouton": "Donner ce proverbe",
+      "apres": "Il paraît dans le fil et dans Codimoi.",
+      "texte": {
+        "question": "Que dit-on chez vous ?",
+        "exemple": "Toute calebasse a son couvercle."
+      },
+      "sens": {
+        "question": "Que veut-il dire ?",
+        "exemple": "Chacun finit par rencontrer la personne qui lui correspond."
+      },
+      "pays": {
+        "question": "De quel pays vient-il ?"
+      },
+      "peuple": {
+        "question": "Dans quelle langue, ou chez quel peuple ?",
+        "exemple": "Wolof"
+      }
+    },
+    "mot": {
+      "nom": "Apprendre un mot",
+      "bouton": "Donner ce mot",
+      "apres": "L’équipe d’AfroLang le relit, puis il entre au lexique.",
+      "mot": {
+        "question": "Quel mot ?",
+        "exemple": "jant"
+      },
+      "sens": {
+        "question": "Que veut-il dire, en français ?",
+        "exemple": "soleil"
+      },
+      "langue": {
+        "question": "Dans quelle langue ?"
+      },
+      "prononciation": {
+        "question": "Comment se prononce-t-il ?",
+        "exemple": "djannt"
+      }
+    },
+    "verite": {
+      "nom": "Corriger une idée reçue",
+      "bouton": "Proposer",
+      "apres": "Elle paraît dans FactCheck et dans le fil.",
+      "texte": {
+        "question": "Qu’entend-on dire ?",
+        "exemple": "Les pyramides n’existent qu’en Égypte."
+      },
+      "realite": {
+        "question": "Et en vérité ?",
+        "exemple": "Le Soudan en compte davantage : plus de 200, autour de Méroé."
+      },
+      "source": {
+        "question": "Sur quoi vous appuyez-vous ?",
+        "exemple": "Un livre, un site, un témoin"
+      }
+    },
+    "idee": {
+      "nom": "Proposer une idée",
+      "bouton": "Lancer mon idée",
+      "apres": "Elle paraît dans IdeaForces : la communauté peut la soutenir.",
+      "theme": {
+        "question": "Quel thème ?"
+      },
+      "titre": {
+        "question": "Votre idée, en une phrase ?",
+        "exemple": "Une heure de langue maternelle par semaine dans chaque école"
+      },
+      "probleme": {
+        "question": "Quel problème règle-t-elle ?",
+        "exemple": "Les enfants apprennent mieux quand ils comprennent la langue du maître."
+      },
+      "comment": {
+        "question": "Comment la mettre en œuvre ?",
+        "exemple": "Former deux enseignants par école, commencer par dix écoles pilotes."
+      },
+      "pays": {
+        "question": "Pour quel pays ?"
+      }
+    },
+    "pratique": {
+      "nom": "Saluer un bon geste",
+      "bouton": "Saluer ce geste",
+      "apres": "Il paraît dans Goodways et dans le fil.",
+      "titre": {
+        "question": "Quel geste, en quelques mots ?",
+        "exemple": "Toute la ville au crépissage"
+      },
+      "texte": {
+        "question": "Qu’avez-vous vu de bien ?",
+        "exemple": "Une fois par an, chacun apporte sa part de terre."
+      },
+      "refaire": {
+        "question": "Comment le refaire ailleurs ?",
+        "exemple": "Fixer une date, prévenir les familles, partager les outils."
+      },
+      "categorie": {
+        "question": "De quel genre ?"
+      },
+      "pays": {
+        "question": "Dans quel pays ?"
+      }
     }
   }
 }

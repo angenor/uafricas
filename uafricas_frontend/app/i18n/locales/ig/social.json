@@ -142,7 +142,23 @@
       "c": "Aga m lee ya."
     },
     "afficher_liste_amis": "Gosi ndepụta ndị enyi",
-    "masquer_liste_amis": "Zoo ndepụta ndị enyi"
+    "masquer_liste_amis": "Zoo ndepụta ndị enyi",
+    "envoi_echec": "Iziga agaghị nke ọma. Nwaa ọzọ.",
+    "micro_refuse": "Igwe okwu adịghị: kwe ya na ihe nchọgharị gị.",
+    "photo": "Foto",
+    "pause": "Kwụsịtụ",
+    "ecouter_vocal": "Gee ntị n’ozi olu",
+    "animaux": "Anụmanụ iri na abụọ",
+    "annuler_vocal": "Kagbuo ozi olu",
+    "enregistrement": "Na-edekọ…",
+    "envoyer_vocal": "Ziga ozi olu",
+    "envoyer_photo": "Ziga foto",
+    "enregistrer_vocal": "Dekọọ ozi olu",
+    "apercu": {
+      "photo": "Foto",
+      "voix": "Ozi olu",
+      "animal": "Anụmanụ"
+    }
   },
   "salle": {
     "preparation": "Ọ na-akwado ọnụ ụlọ…",

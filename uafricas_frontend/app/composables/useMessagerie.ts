@@ -12,6 +12,8 @@ export interface ExtraitMessageAPI {
   created_at: string
   /** Le dernier message vient de moi : « Vous : … ». */
   de_moi?: boolean
+  /** Photo, voix ou animal (migration 93) ; absent = texte. */
+  genre?: 'photo' | 'voix' | 'animal'
 }
 
 export interface AnnonceContexteAPI {
@@ -59,6 +61,12 @@ export interface MessageAPI {
   africanite?: { defi: string | null }
   /** Réactions des deux membres (fil v2, étape 8) : un animal par membre. */
   reactions?: ReactionMessageAPI[]
+  /** Photo, voix ou animal (migration 93) ; absent = texte. */
+  genre?: 'photo' | 'voix' | 'animal'
+  animal?: string
+  /** Adresse signée pour moi seul (12 h), relative à l'API. */
+  media_url?: string
+  duree_s?: number
 }
 
 export interface ReactionMessageAPI {
@@ -202,6 +210,51 @@ export const useMessagerie = () => {
     catch (e) {
       console.error('Erreur envoyerMessage:', e)
       return null
+    }
+  }
+
+  /** Un des douze animaux, envoyé seul. */
+  const envoyerAnimal = async (amiId: string, animal: string): Promise<MessageAPI | null> => {
+    try {
+      const r = await $fetch<ApiResponse<{ message: MessageAPI }>>(
+        `${apiBase}/api/messagerie/conversations/${amiId}/messages`,
+        { method: 'POST', headers: { 'Content-Type': 'application/json', ...authHeaders() }, body: { animal } },
+      )
+      if (r.success && r.data) {
+        ajouterMessageSiAbsent(r.data.message)
+        return r.data.message
+      }
+      return null
+    }
+    catch (e) {
+      console.error('Erreur envoyerAnimal:', e)
+      return null
+    }
+  }
+
+  /**
+   * Une photo ou un message vocal. Le serveur réencode, retire les
+   * métadonnées et range le fichier hors des dépôts publics. Rend le message,
+   * ou le texte d'erreur du serveur.
+   */
+  const envoyerMedia = async (amiId: string, genre: 'photo' | 'voix', fichier: Blob, nomFichier: string, legende = ''): Promise<MessageAPI | string> => {
+    const corps = new FormData()
+    corps.append('genre', genre)
+    if (legende) corps.append('legende', legende)
+    corps.append('fichier', fichier, nomFichier)
+    try {
+      const r = await $fetch<ApiResponse<{ message: MessageAPI }>>(
+        `${apiBase}/api/messagerie/conversations/${amiId}/medias`,
+        { method: 'POST', headers: authHeaders(), body: corps },
+      )
+      if (r.success && r.data) {
+        ajouterMessageSiAbsent(r.data.message)
+        return r.data.message
+      }
+      return r.error || ''
+    }
+    catch (e: any) {
+      return e?.data?.error || ''
     }
   }
 
@@ -377,6 +430,8 @@ export const useMessagerie = () => {
     messages,
     chargementMessages,
     demandeOuverture,
+    envoyerAnimal,
+    envoyerMedia,
     listerConversations,
     obtenirNonLus,
     listerMessages,

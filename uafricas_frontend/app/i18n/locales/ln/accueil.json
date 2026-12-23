@@ -26,7 +26,25 @@
       "titre": "Bosolola na biso",
       "description": "Mpo na motuna nyonso, likanisi to bosenga ya kosala elongo."
     },
-    "meta_description": "AfricanS, Baafrika, bana ya Afrika na mokili mobimba, Ekolo mpe bokoli ya ntango molai. Boyeba ba-application ya Afrika mobimba."
+    "meta_description": "AfricanS, Baafrika, bana ya Afrika na mokili mobimba, Ekolo mpe bokoli ya ntango molai. Boyeba ba-application ya Afrika mobimba.",
+    "sur": "Ya koyeba na AfricanS",
+    "credit": "Foto: {credit}",
+    "site": {
+      "libelle": "Esika ya kotala",
+      "action": "Tala esika"
+    },
+    "plat": {
+      "libelle": "Bilei ya komeka",
+      "action": "Tala lolenge"
+    },
+    "personnalite": {
+      "libelle": "Moto ya lokumu",
+      "action": "Tanga lisolo na ye"
+    },
+    "decouverte": {
+      "libelle": "Likambo ya sika ya kososola",
+      "action": "Fungola esika ya mosala"
+    }
   },
   "histoire": {
     "titre": "Boyebi lisolo ya Afrika ?",
@@ -752,6 +770,158 @@
     "geste": {
       "voir": "Tala",
       "lire": "Tanga"
+    }
+  },
+  "visionneuse": {
+    "aria": "Foto monene",
+    "agrandir": "Tala foto monene",
+    "precedente": "Foto ya liboso",
+    "suivante": "Foto oyo elandi"
+  },
+  "tetes": {
+    "message": "Sango",
+    "proverbe": "Lisese",
+    "citation": "Liloba",
+    "document": "Ya kotánga",
+    "pratique": "Momeseno ya malamu",
+    "verite": "Solo to lokuta?",
+    "idee": "Likanisi",
+    "avis": "Sango ya koluka",
+    "annonce": "Litoli",
+    "sejour": "Bopemi ya ntina",
+    "expert": "Mayele",
+    "salle": "Ndako ya polele",
+    "video": "Video",
+    "radio": "Na radio",
+    "pays": "Ekolo",
+    "lieu": "Esika",
+    "plat": "Lolenge ya kolamba",
+    "personnalite": "Moto ya lokumu",
+    "opportunite": "Libaku",
+    "profil": "Profil",
+    "relaye": "{nom} akaboli oyo"
+  },
+  "formulaires": {
+    "vers": "Ekotindama na {app}",
+    "etape": "Motuna {n} na {total}",
+    "facultatif": "(na boponi)",
+    "choisir_pays": "Pona ekolo",
+    "choisir_langue": "Pona monoko",
+    "precedente": "Motuna ya liboso",
+    "complet": "Formulaire mobimba",
+    "passer": "Leka",
+    "suivant": "Oyo elandi",
+    "envoi": "Ezali kotinda…",
+    "merci": "Matondi!",
+    "retour_fil": "Zonga na fil",
+    "erreurs": {
+      "vide": "Eyano, palado.",
+      "court": "Ata mikanda {n}.",
+      "long": "Mikanda {n} mingi koleka.",
+      "envoi": "Kotinda elongi te. Meka lisusu."
+    },
+    "proverbe": {
+      "nom": "Dire un proverbe",
+      "bouton": "Donner ce proverbe",
+      "apres": "Il paraît dans le fil et dans Codimoi.",
+      "texte": {
+        "question": "Que dit-on chez vous ?",
+        "exemple": "Toute calebasse a son couvercle."
+      },
+      "sens": {
+        "question": "Que veut-il dire ?",
+        "exemple": "Chacun finit par rencontrer la personne qui lui correspond."
+      },
+      "pays": {
+        "question": "De quel pays vient-il ?"
+      },
+      "peuple": {
+        "question": "Dans quelle langue, ou chez quel peuple ?",
+        "exemple": "Wolof"
+      }
+    },
+    "mot": {
+      "nom": "Apprendre un mot",
+      "bouton": "Donner ce mot",
+      "apres": "L’équipe d’AfroLang le relit, puis il entre au lexique.",
+      "mot": {
+        "question": "Quel mot ?",
+        "exemple": "jant"
+      },
+      "sens": {
+        "question": "Que veut-il dire, en français ?",
+        "exemple": "soleil"
+      },
+      "langue": {
+        "question": "Dans quelle langue ?"
+      },
+      "prononciation": {
+        "question": "Comment se prononce-t-il ?",
+        "exemple": "djannt"
+      }
+    },
+    "verite": {
+      "nom": "Corriger une idée reçue",
+      "bouton": "Proposer",
+      "apres": "Elle paraît dans FactCheck et dans le fil.",
+      "texte": {
+        "question": "Qu’entend-on dire ?",
+        "exemple": "Les pyramides n’existent qu’en Égypte."
+      },
+      "realite": {
+        "question": "Et en vérité ?",
+        "exemple": "Le Soudan en compte davantage : plus de 200, autour de Méroé."
+      },
+      "source": {
+        "question": "Sur quoi vous appuyez-vous ?",
+        "exemple": "Un livre, un site, un témoin"
+      }
+    },
+    "idee": {
+      "nom": "Proposer une idée",
+      "bouton": "Lancer mon idée",
+      "apres": "Elle paraît dans IdeaForces : la communauté peut la soutenir.",
+      "theme": {
+        "question": "Quel thème ?"
+      },
+      "titre": {
+        "question": "Votre idée, en une phrase ?",
+        "exemple": "Une heure de langue maternelle par semaine dans chaque école"
+      },
+      "probleme": {
+        "question": "Quel problème règle-t-elle ?",
+        "exemple": "Les enfants apprennent mieux quand ils comprennent la langue du maître."
+      },
+      "comment": {
+        "question": "Comment la mettre en œuvre ?",
+        "exemple": "Former deux enseignants par école, commencer par dix écoles pilotes."
+      },
+      "pays": {
+        "question": "Pour quel pays ?"
+      }
+    },
+    "pratique": {
+      "nom": "Saluer un bon geste",
+      "bouton": "Saluer ce geste",
+      "apres": "Il paraît dans Goodways et dans le fil.",
+      "titre": {
+        "question": "Quel geste, en quelques mots ?",
+        "exemple": "Toute la ville au crépissage"
+      },
+      "texte": {
+        "question": "Qu’avez-vous vu de bien ?",
+        "exemple": "Une fois par an, chacun apporte sa part de terre."
+      },
+      "refaire": {
+        "question": "Comment le refaire ailleurs ?",
+        "exemple": "Fixer une date, prévenir les familles, partager les outils."
+      },
+      "categorie": {
+        "question": "De quel genre ?"
+      },
+      "pays": {
+        "question": "Dans quel pays ?"
+      }
     }
   }
 }

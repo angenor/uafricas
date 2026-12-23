@@ -92,7 +92,9 @@
   "carte": {
     "explication": "الشرح",
     "explication_deux_points": "الشرح:",
-    "non_specifie": "غير محدد"
+    "non_specifie": "غير محدد",
+    "que_veut_dire": "ماذا يعني؟",
+    "que_dit": "ماذا تقول؟"
   },
   "modale": {
     "vues_non_comptees": "(المشاهدات غير محتسبة)",

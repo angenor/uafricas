@@ -142,7 +142,23 @@
       "c": "አየዋለሁ።"
     },
     "afficher_liste_amis": "የጓደኞች ዝርዝር አሳይ",
-    "masquer_liste_amis": "የጓደኞች ዝርዝር ደብቅ"
+    "masquer_liste_amis": "የጓደኞች ዝርዝር ደብቅ",
+    "envoi_echec": "መላክ አልተሳካም። እንደገና ይሞክሩ።",
+    "micro_refuse": "ማይክሮፎኑ አይገኝም፦ በአሳሽዎ ይፍቀዱ።",
+    "photo": "ፎቶ",
+    "pause": "ለአፍታ አቁም",
+    "ecouter_vocal": "የድምፅ መልእክቱን ያዳምጡ",
+    "animaux": "አሥራ ሁለቱ እንስሳት",
+    "annuler_vocal": "የድምፅ መልእክቱን ሰርዝ",
+    "enregistrement": "በመቅዳት ላይ…",
+    "envoyer_vocal": "የድምፅ መልእክቱን ላክ",
+    "envoyer_photo": "ፎቶ ላክ",
+    "enregistrer_vocal": "የድምፅ መልእክት ቅዳ",
+    "apercu": {
+      "photo": "ፎቶ",
+      "voix": "የድምፅ መልእክት",
+      "animal": "እንስሳ"
+    }
   },
   "salle": {
     "preparation": "ክፍሉን በማዘጋጀት ላይ…",

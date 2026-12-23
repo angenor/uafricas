@@ -241,5 +241,13 @@
     "ouvrir": "Ouvrir",
     "installer": "Installer",
     "pied": "Vos amis, vos envies et vos notifications vous suivent d’un écran à l’autre."
+  },
+  "bas": {
+    "aria": "Navigation principale",
+    "fil": "Fil",
+    "divertir": "Se divertir",
+    "publier": "Publier",
+    "engager": "S’engager",
+    "moi": "Moi"
   }
 }

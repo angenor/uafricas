@@ -142,7 +142,23 @@
       "c": "Zan duba."
     },
     "afficher_liste_amis": "Nuna jerin abokai",
-    "masquer_liste_amis": "Ɓoye jerin abokai"
+    "masquer_liste_amis": "Ɓoye jerin abokai",
+    "envoi_echec": "Aikawa bai yi nasara ba. Sake gwadawa.",
+    "micro_refuse": "Ba a samun makirufo: ba da izini a burauzarka.",
+    "photo": "Hoto",
+    "pause": "Dakata",
+    "ecouter_vocal": "Saurari saƙon murya",
+    "animaux": "Dabbobi goma sha biyu",
+    "annuler_vocal": "Soke saƙon murya",
+    "enregistrement": "Ana nadi…",
+    "envoyer_vocal": "Aika saƙon murya",
+    "envoyer_photo": "Aika hoto",
+    "enregistrer_vocal": "Nadi saƙon murya",
+    "apercu": {
+      "photo": "Hoto",
+      "voix": "Saƙon murya",
+      "animal": "Dabba"
+    }
   },
   "salle": {
     "preparation": "Ana shirya ɗakin…",

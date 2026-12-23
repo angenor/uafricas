@@ -11,7 +11,8 @@
   "contribution": {
     "prejuge": "Préjugé",
     "realite": "Réalité",
-    "objectif": "Objectif"
+    "objectif": "Objectif",
+    "faux": "Faux"
   },
   "direct": {
     "live": "Live",

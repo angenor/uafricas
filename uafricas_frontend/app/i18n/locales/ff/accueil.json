@@ -26,7 +26,25 @@
       "titre": "Jokkondir e amen",
       "description": "Ngam naamnal kala, miijo walla ɗaɓɓitannde gollodiral."
     },
-    "meta_description": "AfricanS, yimɓe Afirik, ɓiɓɓe Afirik ɓe diaspora, Ummaatoore e ɓamtaare juutnde. Anndu renndo jaaɓnirgal Afirik fof."
+    "meta_description": "AfricanS, yimɓe Afirik, ɓiɓɓe Afirik ɓe diaspora, Ummaatoore e ɓamtaare juutnde. Anndu renndo jaaɓnirgal Afirik fof.",
+    "sur": "Ngam yiytude e AfricanS",
+    "credit": "Natal: {credit}",
+    "site": {
+      "libelle": "Nokku yiyteteeɗo",
+      "action": "Yiy nokku oo"
+    },
+    "plat": {
+      "libelle": "Ñamri ndaarteteeɗi",
+      "action": "Yiy defte oo"
+    },
+    "personnalite": {
+      "libelle": "Neɗɗo lollirɗo",
+      "action": "Jangu tinndinoore makko"
+    },
+    "decouverte": {
+      "libelle": "Fennaande faamteteende",
+      "action": "Uddit golleyirde"
+    }
   },
   "histoire": {
     "titre": "Hara on anndi taariki Afirik?",
@@ -752,6 +770,158 @@
     "geste": {
       "voir": "Yiy",
       "lire": "Jangu"
+    }
+  },
+  "visionneuse": {
+    "aria": "Natal mawnde",
+    "agrandir": "Yiy natal mawnde",
+    "precedente": "Natal adinoowal",
+    "suivante": "Natal garoowal"
+  },
+  "tetes": {
+    "message": "Kabaaru",
+    "proverbe": "Taalol",
+    "citation": "Konngol",
+    "document": "Ngam janngude",
+    "pratique": "Golle moƴƴe",
+    "verite": "Goonga walla fenaande?",
+    "idee": "Miijo",
+    "avis": "Kabaaru ɗaɓɓitagol",
+    "annonce": "Yeeyirde",
+    "sejour": "Fooftaare nafoore",
+    "expert": "Ganndal",
+    "salle": "Suudu udditiindu",
+    "video": "Widewo",
+    "radio": "E rajo",
+    "pays": "Leydi",
+    "lieu": "Nokku",
+    "plat": "Defte",
+    "personnalite": "Neɗɗo lollirɗo",
+    "opportunite": "Fursa",
+    "profil": "Tinndinoore",
+    "relaye": "{nom} lollini ɗum"
+  },
+  "formulaires": {
+    "vers": "Neldetee {app}",
+    "etape": "Naamnal {n} e {total}",
+    "facultatif": "(walaa doole)",
+    "choisir_pays": "Suɓo leydi",
+    "choisir_langue": "Suɓo ɗemngal",
+    "precedente": "Naamnal adinoowal",
+    "complet": "Formeer timmuɗo",
+    "passer": "Diw",
+    "suivant": "Garoowo",
+    "envoi": "Ina nelda…",
+    "merci": "A jaaraama!",
+    "retour_fil": "Rutto e fil",
+    "erreurs": {
+      "vide": "Jaabawol, tiiɗno.",
+      "court": "Ko famɗi fof alkule {n}.",
+      "long": "Alkule {n} ɓurɗe.",
+      "envoi": "Neldugol jaɓɓaaki. Fuɗɗito."
+    },
+    "proverbe": {
+      "nom": "Dire un proverbe",
+      "bouton": "Donner ce proverbe",
+      "apres": "Il paraît dans le fil et dans Codimoi.",
+      "texte": {
+        "question": "Que dit-on chez vous ?",
+        "exemple": "Toute calebasse a son couvercle."
+      },
+      "sens": {
+        "question": "Que veut-il dire ?",
+        "exemple": "Chacun finit par rencontrer la personne qui lui correspond."
+      },
+      "pays": {
+        "question": "De quel pays vient-il ?"
+      },
+      "peuple": {
+        "question": "Dans quelle langue, ou chez quel peuple ?",
+        "exemple": "Wolof"
+      }
+    },
+    "mot": {
+      "nom": "Apprendre un mot",
+      "bouton": "Donner ce mot",
+      "apres": "L’équipe d’AfroLang le relit, puis il entre au lexique.",
+      "mot": {
+        "question": "Quel mot ?",
+        "exemple": "jant"
+      },
+      "sens": {
+        "question": "Que veut-il dire, en français ?",
+        "exemple": "soleil"
+      },
+      "langue": {
+        "question": "Dans quelle langue ?"
+      },
+      "prononciation": {
+        "question": "Comment se prononce-t-il ?",
+        "exemple": "djannt"
+      }
+    },
+    "verite": {
+      "nom": "Corriger une idée reçue",
+      "bouton": "Proposer",
+      "apres": "Elle paraît dans FactCheck et dans le fil.",
+      "texte": {
+        "question": "Qu’entend-on dire ?",
+        "exemple": "Les pyramides n’existent qu’en Égypte."
+      },
+      "realite": {
+        "question": "Et en vérité ?",
+        "exemple": "Le Soudan en compte davantage : plus de 200, autour de Méroé."
+      },
+      "source": {
+        "question": "Sur quoi vous appuyez-vous ?",
+        "exemple": "Un livre, un site, un témoin"
+      }
+    },
+    "idee": {
+      "nom": "Proposer une idée",
+      "bouton": "Lancer mon idée",
+      "apres": "Elle paraît dans IdeaForces : la communauté peut la soutenir.",
+      "theme": {
+        "question": "Quel thème ?"
+      },
+      "titre": {
+        "question": "Votre idée, en une phrase ?",
+        "exemple": "Une heure de langue maternelle par semaine dans chaque école"
+      },
+      "probleme": {
+        "question": "Quel problème règle-t-elle ?",
+        "exemple": "Les enfants apprennent mieux quand ils comprennent la langue du maître."
+      },
+      "comment": {
+        "question": "Comment la mettre en œuvre ?",
+        "exemple": "Former deux enseignants par école, commencer par dix écoles pilotes."
+      },
+      "pays": {
+        "question": "Pour quel pays ?"
+      }
+    },
+    "pratique": {
+      "nom": "Saluer un bon geste",
+      "bouton": "Saluer ce geste",
+      "apres": "Il paraît dans Goodways et dans le fil.",
+      "titre": {
+        "question": "Quel geste, en quelques mots ?",
+        "exemple": "Toute la ville au crépissage"
+      },
+      "texte": {
+        "question": "Qu’avez-vous vu de bien ?",
+        "exemple": "Une fois par an, chacun apporte sa part de terre."
+      },
+      "refaire": {
+        "question": "Comment le refaire ailleurs ?",
+        "exemple": "Fixer une date, prévenir les familles, partager les outils."
+      },
+      "categorie": {
+        "question": "De quel genre ?"
+      },
+      "pays": {
+        "question": "Dans quel pays ?"
+      }
     }
   }
 }

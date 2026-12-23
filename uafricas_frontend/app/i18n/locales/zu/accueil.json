@@ -26,7 +26,25 @@
       "titre": "Xhumana nathi",
       "description": "Nganoma yimuphi umbuzo, isiphakamiso noma isicelo sokubambisana."
     },
-    "meta_description": "AfricanS, abantu base-Afrika, abantu bokudabuka e-Afrika, iSizwe nentuthuko esimeme. Thola uhlelo lwezinhlelo zokusebenza lwe-pan-Afrika."
+    "meta_description": "AfricanS, abantu base-Afrika, abantu bokudabuka e-Afrika, iSizwe nentuthuko esimeme. Thola uhlelo lwezinhlelo zokusebenza lwe-pan-Afrika.",
+    "sur": "Okokuthola ku-AfricanS",
+    "credit": "Isithombe: {credit}",
+    "site": {
+      "libelle": "Indawo okufanele uyibone",
+      "action": "Bona indawo"
+    },
+    "plat": {
+      "libelle": "Isidlo okufanele usinambithe",
+      "action": "Bona iresiphi"
+    },
+    "personnalite": {
+      "libelle": "Umuntu odumile",
+      "action": "Funda imininingwane"
+    },
+    "decouverte": {
+      "libelle": "Okusungulwe okufanele ukuqonde",
+      "action": "Vula ishabhu"
+    }
   },
   "histoire": {
     "titre": "Uyawazi umlando we-Afrika?",
@@ -752,6 +770,158 @@
     "geste": {
       "voir": "Bona",
       "lire": "Funda"
+    }
+  },
+  "visionneuse": {
+    "aria": "Isithombe esikhulisiwe",
+    "agrandir": "Buka isithombe sisikhulu",
+    "precedente": "Isithombe esedlule",
+    "suivante": "Isithombe esilandelayo"
+  },
+  "tetes": {
+    "message": "Izindaba",
+    "proverbe": "Isaga",
+    "citation": "Isicaphuno",
+    "document": "Okokufunda",
+    "pratique": "Umkhuba omuhle",
+    "verite": "Iqiniso noma amanga?",
+    "idee": "Umbono",
+    "avis": "Isaziso sokufuna",
+    "annonce": "Isikhangiso",
+    "sejour": "Ikhefu eliwusizo",
+    "expert": "Ubuchwepheshe",
+    "salle": "Igumbi elivulekile",
+    "video": "Ividiyo",
+    "radio": "Emsakazweni",
+    "pays": "Izwe",
+    "lieu": "Indawo",
+    "plat": "Iresiphi",
+    "personnalite": "Umuntu odumile",
+    "opportunite": "Ithuba",
+    "profil": "Iphrofayela",
+    "relaye": "{nom} wabelana ngalokhu"
+  },
+  "formulaires": {
+    "vers": "Kuthunyelwa ku-{app}",
+    "etape": "Umbuzo {n} kwangu-{total}",
+    "facultatif": "(uyazikhethela)",
+    "choisir_pays": "Khetha izwe",
+    "choisir_langue": "Khetha ulimi",
+    "precedente": "Umbuzo odlule",
+    "complet": "Ifomu ephelele",
+    "passer": "Yeqa",
+    "suivant": "Okulandelayo",
+    "envoi": "Kuyathunyelwa…",
+    "merci": "Ngiyabonga!",
+    "retour_fil": "Buyela kokuphakelayo",
+    "erreurs": {
+      "vide": "Impendulo, ngicela.",
+      "court": "Okungenani izinhlamvu ezingu-{n}.",
+      "long": "Izinhlamvu ezingu-{n} kakhulu.",
+      "envoi": "Ukuthumela kwehlulekile. Zama futhi."
+    },
+    "proverbe": {
+      "nom": "Dire un proverbe",
+      "bouton": "Donner ce proverbe",
+      "apres": "Il paraît dans le fil et dans Codimoi.",
+      "texte": {
+        "question": "Que dit-on chez vous ?",
+        "exemple": "Toute calebasse a son couvercle."
+      },
+      "sens": {
+        "question": "Que veut-il dire ?",
+        "exemple": "Chacun finit par rencontrer la personne qui lui correspond."
+      },
+      "pays": {
+        "question": "De quel pays vient-il ?"
+      },
+      "peuple": {
+        "question": "Dans quelle langue, ou chez quel peuple ?",
+        "exemple": "Wolof"
+      }
+    },
+    "mot": {
+      "nom": "Apprendre un mot",
+      "bouton": "Donner ce mot",
+      "apres": "L’équipe d’AfroLang le relit, puis il entre au lexique.",
+      "mot": {
+        "question": "Quel mot ?",
+        "exemple": "jant"
+      },
+      "sens": {
+        "question": "Que veut-il dire, en français ?",
+        "exemple": "soleil"
+      },
+      "langue": {
+        "question": "Dans quelle langue ?"
+      },
+      "prononciation": {
+        "question": "Comment se prononce-t-il ?",
+        "exemple": "djannt"
+      }
+    },
+    "verite": {
+      "nom": "Corriger une idée reçue",
+      "bouton": "Proposer",
+      "apres": "Elle paraît dans FactCheck et dans le fil.",
+      "texte": {
+        "question": "Qu’entend-on dire ?",
+        "exemple": "Les pyramides n’existent qu’en Égypte."
+      },
+      "realite": {
+        "question": "Et en vérité ?",
+        "exemple": "Le Soudan en compte davantage : plus de 200, autour de Méroé."
+      },
+      "source": {
+        "question": "Sur quoi vous appuyez-vous ?",
+        "exemple": "Un livre, un site, un témoin"
+      }
+    },
+    "idee": {
+      "nom": "Proposer une idée",
+      "bouton": "Lancer mon idée",
+      "apres": "Elle paraît dans IdeaForces : la communauté peut la soutenir.",
+      "theme": {
+        "question": "Quel thème ?"
+      },
+      "titre": {
+        "question": "Votre idée, en une phrase ?",
+        "exemple": "Une heure de langue maternelle par semaine dans chaque école"
+      },
+      "probleme": {
+        "question": "Quel problème règle-t-elle ?",
+        "exemple": "Les enfants apprennent mieux quand ils comprennent la langue du maître."
+      },
+      "comment": {
+        "question": "Comment la mettre en œuvre ?",
+        "exemple": "Former deux enseignants par école, commencer par dix écoles pilotes."
+      },
+      "pays": {
+        "question": "Pour quel pays ?"
+      }
+    },
+    "pratique": {
+      "nom": "Saluer un bon geste",
+      "bouton": "Saluer ce geste",
+      "apres": "Il paraît dans Goodways et dans le fil.",
+      "titre": {
+        "question": "Quel geste, en quelques mots ?",
+        "exemple": "Toute la ville au crépissage"
+      },
+      "texte": {
+        "question": "Qu’avez-vous vu de bien ?",
+        "exemple": "Une fois par an, chacun apporte sa part de terre."
+      },
+      "refaire": {
+        "question": "Comment le refaire ailleurs ?",
+        "exemple": "Fixer une date, prévenir les familles, partager les outils."
+      },
+      "categorie": {
+        "question": "De quel genre ?"
+      },
+      "pays": {
+        "question": "Dans quel pays ?"
+      }
     }
   }
 }

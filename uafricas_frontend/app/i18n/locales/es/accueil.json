@@ -26,7 +26,25 @@
       "titre": "Contáctanos",
       "description": "Para cualquier pregunta, sugerencia o propuesta de colaboración."
     },
-    "meta_description": "AfricanS, africanos, afrodescendientes, Nación y desarrollo sostenible. Descubre el ecosistema panafricano de aplicaciones."
+    "meta_description": "AfricanS, africanos, afrodescendientes, Nación y desarrollo sostenible. Descubre el ecosistema panafricano de aplicaciones.",
+    "sur": "Para descubrir en AfricanS",
+    "credit": "Foto: {credit}",
+    "site": {
+      "libelle": "Un lugar para ver",
+      "action": "Ver el lugar"
+    },
+    "plat": {
+      "libelle": "Un plato para probar",
+      "action": "Ver la receta"
+    },
+    "personnalite": {
+      "libelle": "Una personalidad",
+      "action": "Leer su ficha"
+    },
+    "decouverte": {
+      "libelle": "Un invento para entender",
+      "action": "Abrir el taller"
+    }
   },
   "histoire": {
     "titre": "¿Conoces la historia de África?",
@@ -752,6 +770,158 @@
     "geste": {
       "voir": "Ver",
       "lire": "Leer"
+    }
+  },
+  "visionneuse": {
+    "aria": "Foto ampliada",
+    "agrandir": "Ver la foto en grande",
+    "precedente": "Foto anterior",
+    "suivante": "Foto siguiente"
+  },
+  "tetes": {
+    "message": "Una noticia",
+    "proverbe": "Un proverbio",
+    "citation": "Una cita",
+    "document": "Para leer",
+    "pratique": "Una buena práctica",
+    "verite": "¿Verdadero o falso?",
+    "idee": "Una idea",
+    "avis": "Un aviso de búsqueda",
+    "annonce": "Un anuncio",
+    "sejour": "Un permiso útil",
+    "expert": "Una pericia",
+    "salle": "Una sala abierta",
+    "video": "Un vídeo",
+    "radio": "En la radio",
+    "pays": "Un país",
+    "lieu": "Un lugar",
+    "plat": "Una receta",
+    "personnalite": "Una personalidad",
+    "opportunite": "Una oportunidad",
+    "profil": "Un perfil",
+    "relaye": "{nom} comparte esto"
+  },
+  "formulaires": {
+    "vers": "Se envía a {app}",
+    "etape": "Pregunta {n} de {total}",
+    "facultatif": "(opcional)",
+    "choisir_pays": "Elegir un país",
+    "choisir_langue": "Elegir un idioma",
+    "precedente": "Pregunta anterior",
+    "complet": "Formulario completo",
+    "passer": "Saltar",
+    "suivant": "Siguiente",
+    "envoi": "Enviando…",
+    "merci": "¡Gracias!",
+    "retour_fil": "Volver al hilo",
+    "erreurs": {
+      "vide": "Una respuesta, por favor.",
+      "court": "Al menos {n} caracteres.",
+      "long": "{n} caracteres como máximo.",
+      "envoi": "No se pudo enviar. Inténtelo de nuevo."
+    },
+    "proverbe": {
+      "nom": "Dire un proverbe",
+      "bouton": "Donner ce proverbe",
+      "apres": "Il paraît dans le fil et dans Codimoi.",
+      "texte": {
+        "question": "Que dit-on chez vous ?",
+        "exemple": "Toute calebasse a son couvercle."
+      },
+      "sens": {
+        "question": "Que veut-il dire ?",
+        "exemple": "Chacun finit par rencontrer la personne qui lui correspond."
+      },
+      "pays": {
+        "question": "De quel pays vient-il ?"
+      },
+      "peuple": {
+        "question": "Dans quelle langue, ou chez quel peuple ?",
+        "exemple": "Wolof"
+      }
+    },
+    "mot": {
+      "nom": "Apprendre un mot",
+      "bouton": "Donner ce mot",
+      "apres": "L’équipe d’AfroLang le relit, puis il entre au lexique.",
+      "mot": {
+        "question": "Quel mot ?",
+        "exemple": "jant"
+      },
+      "sens": {
+        "question": "Que veut-il dire, en français ?",
+        "exemple": "soleil"
+      },
+      "langue": {
+        "question": "Dans quelle langue ?"
+      },
+      "prononciation": {
+        "question": "Comment se prononce-t-il ?",
+        "exemple": "djannt"
+      }
+    },
+    "verite": {
+      "nom": "Corriger une idée reçue",
+      "bouton": "Proposer",
+      "apres": "Elle paraît dans FactCheck et dans le fil.",
+      "texte": {
+        "question": "Qu’entend-on dire ?",
+        "exemple": "Les pyramides n’existent qu’en Égypte."
+      },
+      "realite": {
+        "question": "Et en vérité ?",
+        "exemple": "Le Soudan en compte davantage : plus de 200, autour de Méroé."
+      },
+      "source": {
+        "question": "Sur quoi vous appuyez-vous ?",
+        "exemple": "Un livre, un site, un témoin"
+      }
+    },
+    "idee": {
+      "nom": "Proposer une idée",
+      "bouton": "Lancer mon idée",
+      "apres": "Elle paraît dans IdeaForces : la communauté peut la soutenir.",
+      "theme": {
+        "question": "Quel thème ?"
+      },
+      "titre": {
+        "question": "Votre idée, en une phrase ?",
+        "exemple": "Une heure de langue maternelle par semaine dans chaque école"
+      },
+      "probleme": {
+        "question": "Quel problème règle-t-elle ?",
+        "exemple": "Les enfants apprennent mieux quand ils comprennent la langue du maître."
+      },
+      "comment": {
+        "question": "Comment la mettre en œuvre ?",
+        "exemple": "Former deux enseignants par école, commencer par dix écoles pilotes."
+      },
+      "pays": {
+        "question": "Pour quel pays ?"
+      }
+    },
+    "pratique": {
+      "nom": "Saluer un bon geste",
+      "bouton": "Saluer ce geste",
+      "apres": "Il paraît dans Goodways et dans le fil.",
+      "titre": {
+        "question": "Quel geste, en quelques mots ?",
+        "exemple": "Toute la ville au crépissage"
+      },
+      "texte": {
+        "question": "Qu’avez-vous vu de bien ?",
+        "exemple": "Une fois par an, chacun apporte sa part de terre."
+      },
+      "refaire": {
+        "question": "Comment le refaire ailleurs ?",
+        "exemple": "Fixer une date, prévenir les familles, partager les outils."
+      },
+      "categorie": {
+        "question": "De quel genre ?"
+      },
+      "pays": {
+        "question": "Dans quel pays ?"
+      }
     }
   }
 }

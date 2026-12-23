@@ -7,6 +7,8 @@
  * applications viennent du menu (décision n° 14).
  */
 import { MODULES_AFRICANS, type SousModuleAfricans } from '~/utils/navigation-modules'
+import { useFormulaireFil } from '~/utils/formulairesFil'
+import { useUserStore } from '~/stores/user'
 
 const { t } = useI18n()
 const { engagerOuvert } = useEngager()
@@ -33,8 +35,12 @@ const idTitre = useId()
 const TRAIT = 'fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:1.7]'
 
 const fermer = () => fenetre.value?.close()
-const aller = async (vers: string) => {
+const { ouvrirFormulaire } = useFormulaireFil()
+const userStore = useUserStore()
+/** L'idée et le bon geste s'écrivent dans le formulaire du fil ; le reste mène à sa page. */
+const aller = async (vers: string, id?: string) => {
   fermer()
+  if ((id === 'idee' || id === 'pratique') && userStore.isAuthenticated) return ouvrirFormulaire(id)
   await navigateTo(vers)
 }
 
@@ -73,7 +79,7 @@ onMounted(() => { if (engagerOuvert.value) fenetre.value?.showModal() })
           <button
             type="button"
             class="group flex h-full w-full items-start gap-3.5 rounded-lg border border-af-bordure bg-af-surface p-4 text-start transition-colors duration-150 ease-out hover:border-af-chocolat"
-            @click="aller(f.vers)"
+            @click="aller(f.vers, f.id)"
           >
             <span class="grid size-12 shrink-0 place-items-center rounded-full" :style="{ background: TEINTES[i % TEINTES.length] }">
               <FilIcone :nom="f.icone" class="size-[30px]" />

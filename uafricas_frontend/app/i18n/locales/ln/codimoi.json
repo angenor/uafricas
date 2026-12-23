@@ -92,7 +92,9 @@
   "carte": {
     "explication": "Ndimbola",
     "explication_deux_points": "Ndimbola :",
-    "non_specifie": "Elakisami te"
+    "non_specifie": "Elakisami te",
+    "que_veut_dire": "Elingi koloba nini?",
+    "que_dit": "Elobi nini?"
   },
   "modale": {
     "vues_non_comptees": "(botali etangami te)",

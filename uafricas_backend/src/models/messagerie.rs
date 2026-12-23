@@ -35,11 +35,18 @@ pub struct MessageRow {
     /// Réponse à un statut d’Africanité (migration 84).
     pub africanite_id: Option<Uuid>,
     pub africanite_defi: Option<String>,
+    /// Migration 93.
+    pub genre: String,
+    pub animal: Option<String>,
+    pub fichier: Option<String>,
+    pub duree_s: Option<i16>,
 }
 
 impl MessageRow {
-    pub fn to_response(&self) -> MessageResponse {
+    /// `lecteur` : l'adresse du fichier est signée pour lui seul.
+    pub fn to_response(&self, lecteur: Uuid) -> MessageResponse {
         let supprime = self.deleted_at.is_some();
+        let media = !supprime && self.genre != "texte";
         MessageResponse {
             id: self.id,
             expediteur_id: self.expediteur_id,
@@ -50,6 +57,14 @@ impl MessageRow {
             lu_at: self.lu_at,
             africanite: self.africanite_id.map(|_| RappelAfricanite { defi: self.africanite_defi.clone() }),
             reactions: Vec::new(),
+            genre: media.then(|| self.genre.clone()),
+            animal: if media { self.animal.clone() } else { None },
+            media_url: if media {
+                self.fichier.as_deref().map(|f| crate::services::messagerie_media::adresse(self.id, f, lecteur))
+            } else {
+                None
+            },
+            duree_s: if media { self.duree_s } else { None },
         }
     }
 }
@@ -69,6 +84,8 @@ pub struct ConversationRow {
     pub dernier_at: Option<DateTime<Utc>>,
     /// Le dernier message vient-il de moi (« Vous : … ») ?
     pub dernier_de_moi: Option<bool>,
+    /// Genre du dernier message (migration 93) : « Photo », « Message vocal »…
+    pub dernier_genre: Option<String>,
     pub iso2: Option<String>,
     pub non_lus: i64,
     pub amis: bool,
@@ -88,6 +105,7 @@ impl ConversationRow {
                 extrait: tronquer(contenu, EXTRAIT_MAX),
                 created_at: at,
                 de_moi: self.dernier_de_moi.unwrap_or(false),
+                genre: self.dernier_genre.clone().filter(|g| g != "texte"),
             }),
             _ => None,
         };
@@ -141,6 +159,8 @@ pub struct ExtraitMessage {
     pub extrait: String,
     pub created_at: DateTime<Utc>,
     pub de_moi: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub genre: Option<String>,
 }
 
 #[derive(Debug, Serialize)]
@@ -167,7 +187,7 @@ pub struct ConversationResponse {
     pub annonce: Option<AnnonceContexte>,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Default, Serialize)]
 pub struct MessageResponse {
     pub id: Uuid,
     pub expediteur_id: Uuid,
@@ -180,6 +200,16 @@ pub struct MessageResponse {
     pub africanite: Option<RappelAfricanite>,
     /// Réactions des deux membres (migration 87) ; « J'aime pas » de l'autre jamais servi.
     pub reactions: Vec<ReactionMessage>,
+    /// Photo, voix ou animal (migration 93) ; absent = texte.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub genre: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub animal: Option<String>,
+    /// Adresse signée pour CE lecteur (12 h) : le fichier n'est jamais public.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub media_url: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub duree_s: Option<i16>,
 }
 
 #[derive(Debug, Clone, Serialize, FromRow)]

@@ -26,7 +26,25 @@
       "titre": "ያግኙን",
       "description": "ለማንኛውም ጥያቄ፣ አስተያየት ወይም የትብብር ሀሳብ።"
     },
-    "meta_description": "AfricanS፣ አፍሪካውያን፣ የአፍሪካ ዝርያ ያላቸው ሰዎች፣ ብሔር እና ዘላቂ ልማት። የፓን-አፍሪካዊ መተግበሪያዎች ሥነ-ምህዳርን ያስሱ።"
+    "meta_description": "AfricanS፣ አፍሪካውያን፣ የአፍሪካ ዝርያ ያላቸው ሰዎች፣ ብሔር እና ዘላቂ ልማት። የፓን-አፍሪካዊ መተግበሪያዎች ሥነ-ምህዳርን ያስሱ።",
+    "sur": "በAfricanS ላይ ለማወቅ",
+    "credit": "ፎቶ፦ {credit}",
+    "site": {
+      "libelle": "የሚታይ ቦታ",
+      "action": "ቦታውን ይመልከቱ"
+    },
+    "plat": {
+      "libelle": "የሚቀመስ ምግብ",
+      "action": "የምግብ አዘገጃጀቱን ይመልከቱ"
+    },
+    "personnalite": {
+      "libelle": "ታዋቂ ሰው",
+      "action": "መግለጫውን ያንብቡ"
+    },
+    "decouverte": {
+      "libelle": "የሚረዳ ፈጠራ",
+      "action": "አውደ ጥናቱን ክፈት"
+    }
   },
   "histoire": {
     "titre": "የአፍሪካን ታሪክ ያውቃሉ?",
@@ -752,6 +770,158 @@
     "geste": {
       "voir": "ተመልከት",
       "lire": "አንብብ"
+    }
+  },
+  "visionneuse": {
+    "aria": "የተሰፋ ፎቶ",
+    "agrandir": "ፎቶውን በትልቁ ይመልከቱ",
+    "precedente": "ያለፈው ፎቶ",
+    "suivante": "ቀጣይ ፎቶ"
+  },
+  "tetes": {
+    "message": "ዜና",
+    "proverbe": "ምሳሌ",
+    "citation": "ጥቅስ",
+    "document": "ለማንበብ",
+    "pratique": "መልካም ተሞክሮ",
+    "verite": "እውነት ወይስ ሐሰት?",
+    "idee": "ሐሳብ",
+    "avis": "የፍለጋ ማስታወቂያ",
+    "annonce": "ማስታወቂያ",
+    "sejour": "ጠቃሚ ፈቃድ",
+    "expert": "ሙያ",
+    "salle": "ክፍት ክፍል",
+    "video": "ቪዲዮ",
+    "radio": "በሬዲዮ",
+    "pays": "አገር",
+    "lieu": "ቦታ",
+    "plat": "የምግብ አዘገጃጀት",
+    "personnalite": "ታዋቂ ሰው",
+    "opportunite": "ዕድል",
+    "profil": "መገለጫ",
+    "relaye": "{nom} ይህን አጋርቷል"
+  },
+  "formulaires": {
+    "vers": "ወደ {app} ይላካል",
+    "etape": "ጥያቄ {n} ከ{total}",
+    "facultatif": "(አማራጭ)",
+    "choisir_pays": "አገር ይምረጡ",
+    "choisir_langue": "ቋንቋ ይምረጡ",
+    "precedente": "ያለፈው ጥያቄ",
+    "complet": "ሙሉ ቅጽ",
+    "passer": "ዝለል",
+    "suivant": "ቀጣይ",
+    "envoi": "በመላክ ላይ…",
+    "merci": "እናመሰግናለን!",
+    "retour_fil": "ወደ ምግቡ ተመለስ",
+    "erreurs": {
+      "vide": "እባክዎ መልስ ይስጡ።",
+      "court": "ቢያንስ {n} ፊደላት።",
+      "long": "ቢበዛ {n} ፊደላት።",
+      "envoi": "መላክ አልተሳካም። እንደገና ይሞክሩ።"
+    },
+    "proverbe": {
+      "nom": "Dire un proverbe",
+      "bouton": "Donner ce proverbe",
+      "apres": "Il paraît dans le fil et dans Codimoi.",
+      "texte": {
+        "question": "Que dit-on chez vous ?",
+        "exemple": "Toute calebasse a son couvercle."
+      },
+      "sens": {
+        "question": "Que veut-il dire ?",
+        "exemple": "Chacun finit par rencontrer la personne qui lui correspond."
+      },
+      "pays": {
+        "question": "De quel pays vient-il ?"
+      },
+      "peuple": {
+        "question": "Dans quelle langue, ou chez quel peuple ?",
+        "exemple": "Wolof"
+      }
+    },
+    "mot": {
+      "nom": "Apprendre un mot",
+      "bouton": "Donner ce mot",
+      "apres": "L’équipe d’AfroLang le relit, puis il entre au lexique.",
+      "mot": {
+        "question": "Quel mot ?",
+        "exemple": "jant"
+      },
+      "sens": {
+        "question": "Que veut-il dire, en français ?",
+        "exemple": "soleil"
+      },
+      "langue": {
+        "question": "Dans quelle langue ?"
+      },
+      "prononciation": {
+        "question": "Comment se prononce-t-il ?",
+        "exemple": "djannt"
+      }
+    },
+    "verite": {
+      "nom": "Corriger une idée reçue",
+      "bouton": "Proposer",
+      "apres": "Elle paraît dans FactCheck et dans le fil.",
+      "texte": {
+        "question": "Qu’entend-on dire ?",
+        "exemple": "Les pyramides n’existent qu’en Égypte."
+      },
+      "realite": {
+        "question": "Et en vérité ?",
+        "exemple": "Le Soudan en compte davantage : plus de 200, autour de Méroé."
+      },
+      "source": {
+        "question": "Sur quoi vous appuyez-vous ?",
+        "exemple": "Un livre, un site, un témoin"
+      }
+    },
+    "idee": {
+      "nom": "Proposer une idée",
+      "bouton": "Lancer mon idée",
+      "apres": "Elle paraît dans IdeaForces : la communauté peut la soutenir.",
+      "theme": {
+        "question": "Quel thème ?"
+      },
+      "titre": {
+        "question": "Votre idée, en une phrase ?",
+        "exemple": "Une heure de langue maternelle par semaine dans chaque école"
+      },
+      "probleme": {
+        "question": "Quel problème règle-t-elle ?",
+        "exemple": "Les enfants apprennent mieux quand ils comprennent la langue du maître."
+      },
+      "comment": {
+        "question": "Comment la mettre en œuvre ?",
+        "exemple": "Former deux enseignants par école, commencer par dix écoles pilotes."
+      },
+      "pays": {
+        "question": "Pour quel pays ?"
+      }
+    },
+    "pratique": {
+      "nom": "Saluer un bon geste",
+      "bouton": "Saluer ce geste",
+      "apres": "Il paraît dans Goodways et dans le fil.",
+      "titre": {
+        "question": "Quel geste, en quelques mots ?",
+        "exemple": "Toute la ville au crépissage"
+      },
+      "texte": {
+        "question": "Qu’avez-vous vu de bien ?",
+        "exemple": "Une fois par an, chacun apporte sa part de terre."
+      },
+      "refaire": {
+        "question": "Comment le refaire ailleurs ?",
+        "exemple": "Fixer une date, prévenir les familles, partager les outils."
+      },
+      "categorie": {
+        "question": "De quel genre ?"
+      },
+      "pays": {
+        "question": "Dans quel pays ?"
+      }
     }
   }
 }

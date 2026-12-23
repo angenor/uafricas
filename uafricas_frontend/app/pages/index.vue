@@ -266,6 +266,13 @@ const ouvrirPublication = (fichiers: File[]) => {
   publicationOuverte.value = true
 }
 
+// « Publier » de la barre du bas : `/?publier=1` ouvre la fenêtre, puis l'adresse redevient celle du fil.
+watch(() => route.query.publier, (v) => {
+  if (v !== '1') return
+  router.replace({ query: { ...route.query, publier: undefined } })
+  ouvrirPublication([])
+}, { immediate: true })
+
 /** La publication paraît en tête du fil de son auteur, sans recharger. */
 const apresPublication = (p: Publication) => {
   fichiersDepart.value = []

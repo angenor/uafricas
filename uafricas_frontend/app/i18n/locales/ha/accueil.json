@@ -26,7 +26,25 @@
       "titre": "Tuntuɓe mu",
       "description": "Don kowace tambaya, shawara ko neman haɗin gwiwa."
     },
-    "meta_description": "AfricanS, Afirkawa, zuriyar Afirka, Al'umma da ci gaba mai ɗorewa. Ku gano tsarin manhajoji na haɗin kan Afirka."
+    "meta_description": "AfricanS, Afirkawa, zuriyar Afirka, Al'umma da ci gaba mai ɗorewa. Ku gano tsarin manhajoji na haɗin kan Afirka.",
+    "sur": "Don ganowa a AfricanS",
+    "credit": "Hoto: {credit}",
+    "site": {
+      "libelle": "Wurin gani",
+      "action": "Duba wurin"
+    },
+    "plat": {
+      "libelle": "Abincin dandanawa",
+      "action": "Duba girke-girken"
+    },
+    "personnalite": {
+      "libelle": "Fitaccen mutum",
+      "action": "Karanta bayaninsa"
+    },
+    "decouverte": {
+      "libelle": "Ƙirƙira don fahimta",
+      "action": "Buɗe bita"
+    }
   },
   "histoire": {
     "titre": "Kun san tarihin Afirka?",
@@ -752,6 +770,158 @@
     "geste": {
       "voir": "Duba",
       "lire": "Karanta"
+    }
+  },
+  "visionneuse": {
+    "aria": "Hoto babba",
+    "agrandir": "Duba hoto babba",
+    "precedente": "Hoton baya",
+    "suivante": "Hoto na gaba"
+  },
+  "tetes": {
+    "message": "Labari",
+    "proverbe": "Karin magana",
+    "citation": "Zance",
+    "document": "Don karantawa",
+    "pratique": "Kyakkyawar al’ada",
+    "verite": "Gaskiya ko ƙarya?",
+    "idee": "Shawara",
+    "avis": "Sanarwar nema",
+    "annonce": "Talla",
+    "sejour": "Hutu mai amfani",
+    "expert": "Ƙwarewa",
+    "salle": "Ɗaki a buɗe",
+    "video": "Bidiyo",
+    "radio": "A rediyo",
+    "pays": "Ƙasa",
+    "lieu": "Wuri",
+    "plat": "Girke-girke",
+    "personnalite": "Fitaccen mutum",
+    "opportunite": "Dama",
+    "profil": "Bayani",
+    "relaye": "{nom} ya raba wannan"
+  },
+  "formulaires": {
+    "vers": "Za a aika zuwa {app}",
+    "etape": "Tambaya {n} cikin {total}",
+    "facultatif": "(ba dole ba)",
+    "choisir_pays": "Zaɓi ƙasa",
+    "choisir_langue": "Zaɓi harshe",
+    "precedente": "Tambayar baya",
+    "complet": "Cikakken fom",
+    "passer": "Tsallake",
+    "suivant": "Na gaba",
+    "envoi": "Ana aikawa…",
+    "merci": "Na gode!",
+    "retour_fil": "Koma ga labarai",
+    "erreurs": {
+      "vide": "Amsa, don Allah.",
+      "court": "Aƙalla haruffa {n}.",
+      "long": "Haruffa {n} a mafi yawa.",
+      "envoi": "Aikawa bai yi nasara ba. Sake gwadawa."
+    },
+    "proverbe": {
+      "nom": "Dire un proverbe",
+      "bouton": "Donner ce proverbe",
+      "apres": "Il paraît dans le fil et dans Codimoi.",
+      "texte": {
+        "question": "Que dit-on chez vous ?",
+        "exemple": "Toute calebasse a son couvercle."
+      },
+      "sens": {
+        "question": "Que veut-il dire ?",
+        "exemple": "Chacun finit par rencontrer la personne qui lui correspond."
+      },
+      "pays": {
+        "question": "De quel pays vient-il ?"
+      },
+      "peuple": {
+        "question": "Dans quelle langue, ou chez quel peuple ?",
+        "exemple": "Wolof"
+      }
+    },
+    "mot": {
+      "nom": "Apprendre un mot",
+      "bouton": "Donner ce mot",
+      "apres": "L’équipe d’AfroLang le relit, puis il entre au lexique.",
+      "mot": {
+        "question": "Quel mot ?",
+        "exemple": "jant"
+      },
+      "sens": {
+        "question": "Que veut-il dire, en français ?",
+        "exemple": "soleil"
+      },
+      "langue": {
+        "question": "Dans quelle langue ?"
+      },
+      "prononciation": {
+        "question": "Comment se prononce-t-il ?",
+        "exemple": "djannt"
+      }
+    },
+    "verite": {
+      "nom": "Corriger une idée reçue",
+      "bouton": "Proposer",
+      "apres": "Elle paraît dans FactCheck et dans le fil.",
+      "texte": {
+        "question": "Qu’entend-on dire ?",
+        "exemple": "Les pyramides n’existent qu’en Égypte."
+      },
+      "realite": {
+        "question": "Et en vérité ?",
+        "exemple": "Le Soudan en compte davantage : plus de 200, autour de Méroé."
+      },
+      "source": {
+        "question": "Sur quoi vous appuyez-vous ?",
+        "exemple": "Un livre, un site, un témoin"
+      }
+    },
+    "idee": {
+      "nom": "Proposer une idée",
+      "bouton": "Lancer mon idée",
+      "apres": "Elle paraît dans IdeaForces : la communauté peut la soutenir.",
+      "theme": {
+        "question": "Quel thème ?"
+      },
+      "titre": {
+        "question": "Votre idée, en une phrase ?",
+        "exemple": "Une heure de langue maternelle par semaine dans chaque école"
+      },
+      "probleme": {
+        "question": "Quel problème règle-t-elle ?",
+        "exemple": "Les enfants apprennent mieux quand ils comprennent la langue du maître."
+      },
+      "comment": {
+        "question": "Comment la mettre en œuvre ?",
+        "exemple": "Former deux enseignants par école, commencer par dix écoles pilotes."
+      },
+      "pays": {
+        "question": "Pour quel pays ?"
+      }
+    },
+    "pratique": {
+      "nom": "Saluer un bon geste",
+      "bouton": "Saluer ce geste",
+      "apres": "Il paraît dans Goodways et dans le fil.",
+      "titre": {
+        "question": "Quel geste, en quelques mots ?",
+        "exemple": "Toute la ville au crépissage"
+      },
+      "texte": {
+        "question": "Qu’avez-vous vu de bien ?",
+        "exemple": "Une fois par an, chacun apporte sa part de terre."
+      },
+      "refaire": {
+        "question": "Comment le refaire ailleurs ?",
+        "exemple": "Fixer une date, prévenir les familles, partager les outils."
+      },
+      "categorie": {
+        "question": "De quel genre ?"
+      },
+      "pays": {
+        "question": "Dans quel pays ?"
+      }
     }
   }
 }

@@ -8,7 +8,7 @@
       - les gouttières y valent 73 et 26 px → une seule valeur de 40 px, qui
         redonne 739 px à la colonne principale, à 6 px du 733 d'origine.
   -->
-  <div class="flex min-h-screen flex-col bg-af-fond font-af text-af-encre antialiased">
+  <div class="flex min-h-screen flex-col bg-af-fond pb-16 font-af text-af-encre antialiased md:pb-0">
     <AfricansBarreSuperieure />
     <AfricansOngletsApplications />
 
@@ -50,6 +50,10 @@
          navigation. Les retirer ici casserait les deux. -->
     <ClientOnly>
       <SocialMessagerieFlottante v-if="estConnecte" />
+    </ClientOnly>
+    <AfricansBarreBas />
+    <ClientOnly>
+      <FilFenetreQuestions v-if="estConnecte" />
     </ClientOnly>
     <ClientOnly>
       <MediaBarreLecturePersistante />
@@ -123,6 +127,12 @@ const estConnecte = computed(() => userStore.isAuthenticated)
   scrollbar-width: none;
 }
 
+/* Téléphone : la barre du bas (maquette) remplace le menu d'icônes. */
+@media (width < 48rem) {
+  .af-grille { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'principale' 'rail'; }
+  .af-grille--filtres { grid-template-areas: 'filtres' 'principale' 'rail'; }
+  .af-zone-nav { display: none; }
+}
 @media (min-width: 48rem) {
   .af-grille { column-gap: 1.5rem; }
 }

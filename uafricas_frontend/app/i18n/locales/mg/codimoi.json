@@ -92,7 +92,9 @@
   "carte": {
     "explication": "Fanazavana",
     "explication_deux_points": "Fanazavana:",
-    "non_specifie": "Tsy voalaza"
+    "non_specifie": "Tsy voalaza",
+    "que_veut_dire": "Inona no heviny?",
+    "que_dit": "Inona no lazainy?"
   },
   "modale": {
     "vues_non_comptees": "(tsy isaina ny fijerena)",

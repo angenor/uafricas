@@ -332,6 +332,7 @@
 \ir schemas/90_i18n_menu_engager.sql
 \ir schemas/91_i18n_aujourdhui_maquette.sql
 \ir schemas/92_i18n_cloche_maquette.sql
+\ir schemas/93_social_message_medias.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

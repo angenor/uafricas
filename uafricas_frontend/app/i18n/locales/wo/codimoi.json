@@ -92,7 +92,9 @@
   "carte": {
     "explication": "Firi",
     "explication_deux_points": "Firi :",
-    "non_specifie": "Waxuñu ko"
+    "non_specifie": "Waxuñu ko",
+    "que_veut_dire": "Lan lay tekki?",
+    "que_dit": "Lu muy wax?"
   },
   "modale": {
     "vues_non_comptees": "(xool yi waññiwuñu leen)",

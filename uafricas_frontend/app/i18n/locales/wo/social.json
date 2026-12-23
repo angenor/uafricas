@@ -142,7 +142,23 @@
       "c": "Dinaa ko xool."
     },
     "afficher_liste_amis": "Wone limu xarit yi",
-    "masquer_liste_amis": "Nëbb limu xarit yi"
+    "masquer_liste_amis": "Nëbb limu xarit yi",
+    "envoi_echec": "Yónnee bi antuwul. Jéemaatal.",
+    "micro_refuse": "Mikro bi jotul: may ko ci sa navigateur.",
+    "photo": "Nataal",
+    "pause": "Taxawal",
+    "ecouter_vocal": "Déglu kàddu gi",
+    "animaux": "Fukki ak ñaari mala yi",
+    "annuler_vocal": "Neenal kàddu gi",
+    "enregistrement": "Mi ngi ciy dugal…",
+    "envoyer_vocal": "Yónnee kàddu gi",
+    "envoyer_photo": "Yónnee nataal",
+    "enregistrer_vocal": "Dugal kàddu",
+    "apercu": {
+      "photo": "Nataal",
+      "voix": "Kàddu",
+      "animal": "Benn mala"
+    }
   },
   "salle": {
     "preparation": "Ñu ngi waajal néeg bi…",

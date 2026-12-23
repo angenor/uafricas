@@ -26,7 +26,25 @@
       "titre": "Hifandray aminay",
       "description": "Ho an'izay fanontaniana, soso-kevitra na tolo-kevitra fiaraha-miasa rehetra."
     },
-    "meta_description": "AfricanS, Afrikanina, taranaka afrikanina, Firenena sy fampandrosoana maharitra. Fantaro ny tontolon'ny aplikasiona panafrikanina."
+    "meta_description": "AfricanS, Afrikanina, taranaka afrikanina, Firenena sy fampandrosoana maharitra. Fantaro ny tontolon'ny aplikasiona panafrikanina.",
+    "sur": "Ho fantarina ao amin’ny AfricanS",
+    "credit": "Sary: {credit}",
+    "site": {
+      "libelle": "Toerana tokony hojerena",
+      "action": "Jereo ny toerana"
+    },
+    "plat": {
+      "libelle": "Sakafo tokony hotsapaina",
+      "action": "Jereo ny fomba fahandro"
+    },
+    "personnalite": {
+      "libelle": "Olo malaza",
+      "action": "Vakio ny momba azy"
+    },
+    "decouverte": {
+      "libelle": "Famoronana tokony ho azo",
+      "action": "Sokafy ny atrikasa"
+    }
   },
   "histoire": {
     "titre": "Fantatrao ve ny tantaran'i Afrika?",
@@ -752,6 +770,158 @@
     "geste": {
       "voir": "Jereo",
       "lire": "Vakio"
+    }
+  },
+  "visionneuse": {
+    "aria": "Sary nohalehibeina",
+    "agrandir": "Hijery ny sary lehibe",
+    "precedente": "Sary teo aloha",
+    "suivante": "Sary manaraka"
+  },
+  "tetes": {
+    "message": "Vaovao",
+    "proverbe": "Ohabolana",
+    "citation": "Teny voatonona",
+    "document": "Hovakiana",
+    "pratique": "Fanao tsara",
+    "verite": "Marina sa diso?",
+    "idee": "Hevitra",
+    "avis": "Filazana fikarohana",
+    "annonce": "Dokam-barotra",
+    "sejour": "Fialan-tsasatra mahasoa",
+    "expert": "Fahaizana",
+    "salle": "Efitra misokatra",
+    "video": "Horonan-tsary",
+    "radio": "Amin’ny radio",
+    "pays": "Firenena",
+    "lieu": "Toerana",
+    "plat": "Fomba fahandro",
+    "personnalite": "Olo malaza",
+    "opportunite": "Fahafahana",
+    "profil": "Mombamomba",
+    "relaye": "{nom} mizara ity"
+  },
+  "formulaires": {
+    "vers": "Halefa any amin’i {app}",
+    "etape": "Fanontaniana {n} amin’ny {total}",
+    "facultatif": "(tsy voatery)",
+    "choisir_pays": "Misafidiana firenena",
+    "choisir_langue": "Misafidiana fiteny",
+    "precedente": "Fanontaniana teo aloha",
+    "complet": "Taratasy feno",
+    "passer": "Dinganina",
+    "suivant": "Manaraka",
+    "envoi": "Mandefa…",
+    "merci": "Misaotra!",
+    "retour_fil": "Hiverina amin’ny vaovao",
+    "erreurs": {
+      "vide": "Valiny azafady.",
+      "court": "Litera {n} farafahakeliny.",
+      "long": "Litera {n} farafahabetsany.",
+      "envoi": "Tsy lasa ny fandefasana. Andramo indray."
+    },
+    "proverbe": {
+      "nom": "Dire un proverbe",
+      "bouton": "Donner ce proverbe",
+      "apres": "Il paraît dans le fil et dans Codimoi.",
+      "texte": {
+        "question": "Que dit-on chez vous ?",
+        "exemple": "Toute calebasse a son couvercle."
+      },
+      "sens": {
+        "question": "Que veut-il dire ?",
+        "exemple": "Chacun finit par rencontrer la personne qui lui correspond."
+      },
+      "pays": {
+        "question": "De quel pays vient-il ?"
+      },
+      "peuple": {
+        "question": "Dans quelle langue, ou chez quel peuple ?",
+        "exemple": "Wolof"
+      }
+    },
+    "mot": {
+      "nom": "Apprendre un mot",
+      "bouton": "Donner ce mot",
+      "apres": "L’équipe d’AfroLang le relit, puis il entre au lexique.",
+      "mot": {
+        "question": "Quel mot ?",
+        "exemple": "jant"
+      },
+      "sens": {
+        "question": "Que veut-il dire, en français ?",
+        "exemple": "soleil"
+      },
+      "langue": {
+        "question": "Dans quelle langue ?"
+      },
+      "prononciation": {
+        "question": "Comment se prononce-t-il ?",
+        "exemple": "djannt"
+      }
+    },
+    "verite": {
+      "nom": "Corriger une idée reçue",
+      "bouton": "Proposer",
+      "apres": "Elle paraît dans FactCheck et dans le fil.",
+      "texte": {
+        "question": "Qu’entend-on dire ?",
+        "exemple": "Les pyramides n’existent qu’en Égypte."
+      },
+      "realite": {
+        "question": "Et en vérité ?",
+        "exemple": "Le Soudan en compte davantage : plus de 200, autour de Méroé."
+      },
+      "source": {
+        "question": "Sur quoi vous appuyez-vous ?",
+        "exemple": "Un livre, un site, un témoin"
+      }
+    },
+    "idee": {
+      "nom": "Proposer une idée",
+      "bouton": "Lancer mon idée",
+      "apres": "Elle paraît dans IdeaForces : la communauté peut la soutenir.",
+      "theme": {
+        "question": "Quel thème ?"
+      },
+      "titre": {
+        "question": "Votre idée, en une phrase ?",
+        "exemple": "Une heure de langue maternelle par semaine dans chaque école"
+      },
+      "probleme": {
+        "question": "Quel problème règle-t-elle ?",
+        "exemple": "Les enfants apprennent mieux quand ils comprennent la langue du maître."
+      },
+      "comment": {
+        "question": "Comment la mettre en œuvre ?",
+        "exemple": "Former deux enseignants par école, commencer par dix écoles pilotes."
+      },
+      "pays": {
+        "question": "Pour quel pays ?"
+      }
+    },
+    "pratique": {
+      "nom": "Saluer un bon geste",
+      "bouton": "Saluer ce geste",
+      "apres": "Il paraît dans Goodways et dans le fil.",
+      "titre": {
+        "question": "Quel geste, en quelques mots ?",
+        "exemple": "Toute la ville au crépissage"
+      },
+      "texte": {
+        "question": "Qu’avez-vous vu de bien ?",
+        "exemple": "Une fois par an, chacun apporte sa part de terre."
+      },
+      "refaire": {
+        "question": "Comment le refaire ailleurs ?",
+        "exemple": "Fixer une date, prévenir les familles, partager les outils."
+      },
+      "categorie": {
+        "question": "De quel genre ?"
+      },
+      "pays": {
+        "question": "Dans quel pays ?"
+      }
     }
   }
 }

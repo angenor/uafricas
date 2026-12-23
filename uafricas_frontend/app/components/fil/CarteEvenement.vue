@@ -3,11 +3,11 @@
        selon le mode de suivi et le moment (avant, pendant, après). -->
   <article class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface" :aria-label="evenement.titre">
     <header class="flex items-center gap-3 px-5 pt-4 pb-3">
-      <span class="grid size-10 shrink-0 place-items-center rounded-full bg-af-fond text-af-chocolat">
-        <font-awesome-icon icon="fa-solid fa-calendar-days" class="size-4" aria-hidden="true" />
+      <span class="grid size-11 shrink-0 place-items-center rounded-full bg-[#F8EBCB]">
+        <FilIcone nom="rencontrer" class="size-8" />
       </span>
       <div class="min-w-0 flex-1">
-        <p class="text-[15px]/[1.3] font-semibold text-af-encre">{{ libelleFormat(evenement.type) || t('accueil.cartes.evenement.titre') }}</p>
+        <p class="text-[14px]/[1.4] font-bold text-af-encre">{{ libelleFormat(evenement.type) || t('accueil.cartes.evenement.titre') }}</p>
         <p class="truncate text-[12px]/[1.3] text-af-atone">
           Africalive<template v-if="lieu"> · {{ lieu }}</template>
         </p>
@@ -32,7 +32,7 @@
           <span class="text-[13px]/[1.2] font-semibold">{{ mois }}</span>
         </span>
         <div class="min-w-0 flex-1">
-          <h3 class="text-[19px]/[1.3] text-af-encre group-hover:underline">{{ evenement.titre }}</h3>
+          <p role="heading" aria-level="3" class="text-[20px]/[1.35] font-bold text-af-encre group-hover:underline">{{ evenement.titre }}</p>
           <p class="mt-1 text-[14px]/[1.4] font-semibold text-af-corps tabular-nums">
             <template v-if="evenement.ville">{{ evenement.ville }}, </template>{{ heure }}
           </p>

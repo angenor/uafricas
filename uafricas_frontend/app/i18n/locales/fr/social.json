@@ -142,7 +142,23 @@
       "c": "Je regarde ça."
     },
     "afficher_liste_amis": "Afficher la liste des amis",
-    "masquer_liste_amis": "Masquer la liste des amis"
+    "masquer_liste_amis": "Masquer la liste des amis",
+    "envoi_echec": "L’envoi n’a pas abouti. Réessayez.",
+    "micro_refuse": "Le micro n’est pas accessible : autorisez-le dans votre navigateur.",
+    "photo": "Photo",
+    "pause": "Mettre en pause",
+    "ecouter_vocal": "Écouter le message vocal",
+    "animaux": "Les douze animaux",
+    "annuler_vocal": "Annuler le message vocal",
+    "enregistrement": "Enregistrement…",
+    "envoyer_vocal": "Envoyer le message vocal",
+    "envoyer_photo": "Envoyer une photo",
+    "enregistrer_vocal": "Enregistrer un message vocal",
+    "apercu": {
+      "photo": "Photo",
+      "voix": "Message vocal",
+      "animal": "Un animal"
+    }
   },
   "salle": {
     "preparation": "Préparation de la salle…",

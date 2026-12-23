@@ -142,7 +142,23 @@
       "c": "I’ll look at it."
     },
     "afficher_liste_amis": "Show the friends list",
-    "masquer_liste_amis": "Hide the friends list"
+    "masquer_liste_amis": "Hide the friends list",
+    "envoi_echec": "Sending failed. Try again.",
+    "micro_refuse": "The microphone is not available: allow it in your browser.",
+    "photo": "Photo",
+    "pause": "Pause",
+    "ecouter_vocal": "Play the voice message",
+    "animaux": "The twelve animals",
+    "annuler_vocal": "Cancel the voice message",
+    "enregistrement": "Recording…",
+    "envoyer_vocal": "Send the voice message",
+    "envoyer_photo": "Send a photo",
+    "enregistrer_vocal": "Record a voice message",
+    "apercu": {
+      "photo": "Photo",
+      "voix": "Voice message",
+      "animal": "An animal"
+    }
   },
   "salle": {
     "preparation": "Preparing the room…",

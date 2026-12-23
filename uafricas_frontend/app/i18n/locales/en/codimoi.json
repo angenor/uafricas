@@ -92,7 +92,9 @@
   "carte": {
     "explication": "Explanation",
     "explication_deux_points": "Explanation:",
-    "non_specifie": "Not specified"
+    "non_specifie": "Not specified",
+    "que_veut_dire": "What does it mean?",
+    "que_dit": "What does it say?"
   },
   "modale": {
     "vues_non_comptees": "(views not counted)",

@@ -142,7 +142,23 @@
       "c": "Màá wò ó."
     },
     "afficher_liste_amis": "Fi àkójọ àwọn ọ̀rẹ́ hàn",
-    "masquer_liste_amis": "Fi àkójọ àwọn ọ̀rẹ́ pamọ́"
+    "masquer_liste_amis": "Fi àkójọ àwọn ọ̀rẹ́ pamọ́",
+    "envoi_echec": "Fífiránṣẹ́ kò ṣeé ṣe. Tún gbìyànjú.",
+    "micro_refuse": "Gbohùngbohùn kò sí: fún un láàyè nínú aṣàwákiri rẹ.",
+    "photo": "Fọ́tò",
+    "pause": "Dá dúró",
+    "ecouter_vocal": "Tẹ́tí sí ohùn",
+    "animaux": "Àwọn ẹranko méjìlá",
+    "annuler_vocal": "Fagilé ohùn",
+    "enregistrement": "Ń gba ohùn sílẹ̀…",
+    "envoyer_vocal": "Fi ohùn ránṣẹ́",
+    "envoyer_photo": "Fi fọ́tò ránṣẹ́",
+    "enregistrer_vocal": "Gba ohùn sílẹ̀",
+    "apercu": {
+      "photo": "Fọ́tò",
+      "voix": "Ohùn",
+      "animal": "Ẹranko kan"
+    }
   },
   "salle": {
     "preparation": "Ń pèsè yàrá sílẹ̀…",

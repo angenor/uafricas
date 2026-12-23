@@ -92,7 +92,9 @@
   "carte": {
     "explication": "Àlàyé",
     "explication_deux_points": "Àlàyé :",
-    "non_specifie": "Kò sí ní pàtó"
+    "non_specifie": "Kò sí ní pàtó",
+    "que_veut_dire": "Kí ló túmọ̀ sí?",
+    "que_dit": "Kí ló sọ?"
   },
   "modale": {
     "vues_non_comptees": "(a kò ka àwọn ìwò)",

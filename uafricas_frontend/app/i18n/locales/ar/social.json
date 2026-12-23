@@ -142,7 +142,23 @@
       "c": "سأنظر في ذلك."
     },
     "afficher_liste_amis": "عرض قائمة الأصدقاء",
-    "masquer_liste_amis": "إخفاء قائمة الأصدقاء"
+    "masquer_liste_amis": "إخفاء قائمة الأصدقاء",
+    "envoi_echec": "تعذّر الإرسال. حاول مجددًا.",
+    "micro_refuse": "الميكروفون غير متاح: اسمح به في متصفحك.",
+    "photo": "صورة",
+    "pause": "إيقاف مؤقت",
+    "ecouter_vocal": "استمع إلى الرسالة الصوتية",
+    "animaux": "الحيوانات الاثنا عشر",
+    "annuler_vocal": "إلغاء الرسالة الصوتية",
+    "enregistrement": "جارٍ التسجيل…",
+    "envoyer_vocal": "إرسال الرسالة الصوتية",
+    "envoyer_photo": "إرسال صورة",
+    "enregistrer_vocal": "تسجيل رسالة صوتية",
+    "apercu": {
+      "photo": "صورة",
+      "voix": "رسالة صوتية",
+      "animal": "حيوان"
+    }
   },
   "salle": {
     "preparation": "جارٍ تجهيز الغرفة…",

@@ -51,6 +51,7 @@
 import { formaterDuree } from '~/mocks/vidafrica'
 import type { CarteFil } from '~/composables/useFil'
 import { CLE_REACTIONS_FIL, RESUME_VIDE } from '~/utils/reactionsFil'
+import { CLE_TETE_FIL, type TeteFil, type SorteFil } from '~/utils/teteFil'
 
 const props = defineProps<{ carte: CarteFil }>()
 const emit = defineEmits<{
@@ -77,6 +78,38 @@ if (props.carte.cible) {
   watch(() => props.carte.reactions, (r) => { if (r) resume.value = r })
   provide(CLE_REACTIONS_FIL, { cible: props.carte.cible, sobre: props.carte.sobre ?? null, resume })
 }
+
+// La tête de la carte, à la manière de la maquette : ce que c'est et d'où
+// cela vient. Les cartes qui ont déjà la leur (mot, événement…) l'ignorent.
+const SORTE_CODIMOI: Record<string, SorteFil> = { proverbe_adage: 'proverbe', citation: 'citation', ressource_historique: 'document', bonne_pratique: 'pratique' }
+const SORTE_CONTRIBUTION: Record<string, [SorteFil, string]> = { factcheck: ['verite', 'FactCheck'], ideaforces: ['idee', 'IdeaForces'], goodhabits: ['pratique', 'Goodways'] }
+const SORTE_ELEMENT: Record<string, SorteFil> = { recette_culinaire: 'plat', site_touristique: 'lieu', personnalite_connue: 'personnalite', secteur_developpement: 'opportunite' }
+provide(CLE_TETE_FIL, computed<TeteFil | null>(() => {
+  const x = d.value
+  switch (props.carte.genre) {
+    case 'publication': return { sorte: 'message' }
+    case 'codimoi': return { sorte: SORTE_CODIMOI[x?.type] ?? 'message', application: 'Codimoi' }
+    case 'gouvernance': {
+      const [sorte, application] = SORTE_CONTRIBUTION[x?.type] ?? ['idee', undefined]
+      return { sorte, application }
+    }
+    case 'avis_recherche': return { sorte: 'avis', application: 'Africonnect' }
+    case 'annonce': return { sorte: 'annonce', application: 'AfroZmarket' }
+    case 'sabbatique': return { sorte: 'sejour', application: 'Sabbafrica' }
+    case 'expert': return { sorte: 'expert', application: 'Diapertise' }
+    case 'afrolang_direct': return { sorte: 'salle', application: 'AfroLang', etat: 'direct' }
+    case 'territoire_partage': return { sorte: 'pays', application: 'Afripulse', relaye: true }
+    case 'element_partage': return { sorte: SORTE_ELEMENT[x?.element?.type_objet] ?? 'lieu', application: 'Afripulse', relaye: true }
+    case 'profil_partage': return { sorte: 'profil', relaye: true }
+    case 'contribution_partage': {
+      const [sorte, application] = SORTE_CONTRIBUTION[x?.contribution?.type_contribution] ?? ['idee', undefined]
+      return { sorte, application, relaye: true }
+    }
+    case 'video_partage': return { sorte: 'video', application: 'Vidafrica', relaye: true }
+    case 'media_partage': return { sorte: /radio/.test(x?.media?.type_media ?? '') ? 'radio' : 'video', relaye: true }
+    default: return null
+  }
+}))
 
 const resoudreUrl = (url: string | null | undefined): string | null =>
   !url ? null : url.startsWith('http') ? url : `${apiBase}${url}`

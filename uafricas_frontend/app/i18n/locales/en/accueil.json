@@ -26,7 +26,25 @@
       "titre": "Contact us",
       "description": "For any question, suggestion or collaboration proposal."
     },
-    "meta_description": "AfricanS: Africans, people of African descent, Nation and sustainable development. Discover the pan-African app ecosystem."
+    "meta_description": "AfricanS: Africans, people of African descent, Nation and sustainable development. Discover the pan-African app ecosystem.",
+    "sur": "To discover on AfricanS",
+    "credit": "Photo: {credit}",
+    "site": {
+      "libelle": "A place to see",
+      "action": "See the place"
+    },
+    "plat": {
+      "libelle": "A dish to taste",
+      "action": "See the recipe"
+    },
+    "personnalite": {
+      "libelle": "A notable figure",
+      "action": "Read the profile"
+    },
+    "decouverte": {
+      "libelle": "An invention to understand",
+      "action": "Open the workshop"
+    }
   },
   "histoire": {
     "titre": "Do you know Africa's history?",
@@ -752,6 +770,158 @@
     "geste": {
       "voir": "See",
       "lire": "Read"
+    }
+  },
+  "visionneuse": {
+    "aria": "Enlarged photo",
+    "agrandir": "View the photo full size",
+    "precedente": "Previous photo",
+    "suivante": "Next photo"
+  },
+  "tetes": {
+    "message": "News",
+    "proverbe": "A proverb",
+    "citation": "A quote",
+    "document": "To read",
+    "pratique": "A good practice",
+    "verite": "True or false?",
+    "idee": "An idea",
+    "avis": "A search notice",
+    "annonce": "A listing",
+    "sejour": "A useful leave",
+    "expert": "An expertise",
+    "salle": "An open room",
+    "video": "A video",
+    "radio": "On the radio",
+    "pays": "A country",
+    "lieu": "A place",
+    "plat": "A recipe",
+    "personnalite": "A notable figure",
+    "opportunite": "An opportunity",
+    "profil": "A profile",
+    "relaye": "{nom} shares this"
+  },
+  "formulaires": {
+    "vers": "Sent to {app}",
+    "etape": "Question {n} of {total}",
+    "facultatif": "(optional)",
+    "choisir_pays": "Choose a country",
+    "choisir_langue": "Choose a language",
+    "precedente": "Previous question",
+    "complet": "Full form",
+    "passer": "Skip",
+    "suivant": "Next",
+    "envoi": "Sending…",
+    "merci": "Thank you!",
+    "retour_fil": "Back to the feed",
+    "erreurs": {
+      "vide": "An answer, please.",
+      "court": "At least {n} characters.",
+      "long": "{n} characters at most.",
+      "envoi": "Sending failed. Try again."
+    },
+    "proverbe": {
+      "nom": "Share a proverb",
+      "bouton": "Share this proverb",
+      "apres": "It appears in the feed and in Codimoi.",
+      "texte": {
+        "question": "What do people say where you come from?",
+        "exemple": "Every calabash has its lid."
+      },
+      "sens": {
+        "question": "What does it mean?",
+        "exemple": "Everyone ends up meeting the person who suits them."
+      },
+      "pays": {
+        "question": "Which country is it from?"
+      },
+      "peuple": {
+        "question": "In which language, or among which people?",
+        "exemple": "Wolof"
+      }
+    },
+    "mot": {
+      "nom": "Teach a word",
+      "bouton": "Share this word",
+      "apres": "The AfroLang team reviews it, then it joins the lexicon.",
+      "mot": {
+        "question": "Which word?",
+        "exemple": "jant"
+      },
+      "sens": {
+        "question": "What does it mean, in French?",
+        "exemple": "sun"
+      },
+      "langue": {
+        "question": "In which language?"
+      },
+      "prononciation": {
+        "question": "How is it pronounced?",
+        "exemple": "djannt"
+      }
+    },
+    "verite": {
+      "nom": "Correct a misconception",
+      "bouton": "Submit",
+      "apres": "It appears in FactCheck and in the feed.",
+      "texte": {
+        "question": "What do people say?",
+        "exemple": "Pyramids only exist in Egypt."
+      },
+      "realite": {
+        "question": "And in truth?",
+        "exemple": "Sudan has more: over 200, around Meroë."
+      },
+      "source": {
+        "question": "What is your source?",
+        "exemple": "A book, a website, a witness"
+      }
+    },
+    "idee": {
+      "nom": "Suggest an idea",
+      "bouton": "Launch my idea",
+      "apres": "It appears in IdeaForces: the community can support it.",
+      "theme": {
+        "question": "Which theme?"
+      },
+      "titre": {
+        "question": "Your idea, in one sentence?",
+        "exemple": "One hour of mother tongue per week in every school"
+      },
+      "probleme": {
+        "question": "Which problem does it solve?",
+        "exemple": "Children learn better when they understand the teacher’s language."
+      },
+      "comment": {
+        "question": "How would it be put in place?",
+        "exemple": "Train two teachers per school, start with ten pilot schools."
+      },
+      "pays": {
+        "question": "For which country?"
+      }
+    },
+    "pratique": {
+      "nom": "Praise a good deed",
+      "bouton": "Praise this deed",
+      "apres": "It appears in Goodways and in the feed.",
+      "titre": {
+        "question": "Which deed, in a few words?",
+        "exemple": "The whole town at the replastering"
+      },
+      "texte": {
+        "question": "What good thing did you see?",
+        "exemple": "Once a year, everyone brings their share of earth."
+      },
+      "refaire": {
+        "question": "How could it be done elsewhere?",
+        "exemple": "Set a date, tell families, share the tools."
+      },
+      "categorie": {
+        "question": "What kind?"
+      },
+      "pays": {
+        "question": "In which country?"
+      }
     }
   }
 }

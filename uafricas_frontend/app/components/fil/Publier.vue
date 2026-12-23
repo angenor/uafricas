@@ -55,12 +55,12 @@
         </label>
 
         <component
-          :is="g.evenement ? 'button' : NuxtLink"
+          :is="g.formulaire || g.evenement ? 'button' : NuxtLink"
           v-for="(g, i) in GESTES"
           :key="g.cle"
-          v-bind="g.evenement ? { type: 'button' } : { to: g.vers }"
+          v-bind="g.formulaire || g.evenement ? { type: 'button' } : { to: g.vers }"
           :class="[TUILE, 'border-af-bordure bg-af-surface text-af-encre hover:border-af-encre', !tout && i >= 2 ? 'hidden md:inline-flex' : '']"
-          @click="g.evenement && emit(g.evenement)"
+          @click="g.formulaire ? ouvrirSiConnecte(g.formulaire) : g.evenement && emit(g.evenement)"
         >
           <span :class="ROND" :style="{ background: TEINTES[(i + 1) % TEINTES.length] }" aria-hidden="true"><FilIcone :nom="g.icone" class="size-[22px]" /></span>
           <b class="font-semibold">
@@ -97,6 +97,7 @@
 </template>
 
 <script setup lang="ts">
+import { useFormulaireFil, type SorteFormulaire } from '~/utils/formulairesFil'
 import { NuxtLink } from '#components'
 import type { NomIconeFil } from '~/utils/iconesFil'
 
@@ -108,6 +109,8 @@ interface Geste {
   detail?: string
   vers?: string
   evenement?: 'proverbe'
+  /** Formulaire du fil (maquette) : une question à la fois, sans quitter le fil. */
+  formulaire?: SorteFormulaire
 }
 
 /**
@@ -118,12 +121,12 @@ interface Geste {
 const GESTES: Geste[] = [
   { cle: 'lieu', icone: 'decouvrir', long: 'accueil.publier.envois.lieu', court: 'accueil.publier.envois.lieu', detail: 'accueil.publier.lieu_detail', vers: '/afripulse/contribuer' },
   { cle: 'annonce', icone: 'nid', long: 'accueil.publier.envois.annonce', court: 'accueil.publier.envois.annonce', vers: '/marche-africain/annonces?publier=1' },
-  { cle: 'proverbe', icone: 'bulles', long: 'accueil.publier.envois.proverbe', court: 'accueil.publier.court.proverbe', evenement: 'proverbe' },
-  { cle: 'mot', icone: 'ecouter', long: 'accueil.publier.envois.mot', court: 'accueil.publier.court.mot', vers: '/afrolang/lexique?proposer=1' },
-  { cle: 'idee', icone: 'apprendre', long: 'accueil.publier.envois.idee', court: 'accueil.publier.court.idee', vers: '/universite/gouvernance/ideaforces?proposer=1' },
-  { cle: 'verite', icone: 'loupe', long: 'accueil.publier.envois.verite', court: 'accueil.publier.court.verite', vers: '/universite/gouvernance/factcheck?proposer=1' },
+  { cle: 'proverbe', icone: 'bulles', long: 'accueil.publier.envois.proverbe', court: 'accueil.publier.court.proverbe', formulaire: 'proverbe' },
+  { cle: 'mot', icone: 'ecouter', long: 'accueil.publier.envois.mot', court: 'accueil.publier.court.mot', formulaire: 'mot' },
+  { cle: 'idee', icone: 'apprendre', long: 'accueil.publier.envois.idee', court: 'accueil.publier.court.idee', formulaire: 'idee' },
+  { cle: 'verite', icone: 'loupe', long: 'accueil.publier.envois.verite', court: 'accueil.publier.court.verite', formulaire: 'verite' },
   { cle: 'evenement', icone: 'rencontrer', long: 'accueil.publier.envois.evenement', court: 'accueil.publier.court.evenement', vers: '/evenements/liste?proposer=1' },
-  { cle: 'pratique', icone: 'alliances', long: 'accueil.publier.envois.pratique', court: 'accueil.publier.court.pratique', vers: '/universite/gouvernance/goodways?proposer=1' },
+  { cle: 'pratique', icone: 'alliances', long: 'accueil.publier.envois.pratique', court: 'accueil.publier.court.pratique', formulaire: 'pratique' },
   { cle: 'initiative', icone: 'atelier', long: 'accueil.publier.envois.initiative', court: 'accueil.publier.court.initiative', vers: '/africantives?publier=1' },
   { cle: 'recette', icone: 'nid', long: 'accueil.publier.envois.recette', court: 'accueil.publier.court.recette', vers: '/afripulse/contribuer' },
 ]
@@ -137,6 +140,13 @@ const emit = defineEmits<{ ecrire: [fichiers: File[]], proverbe: [] }>()
 
 const { t } = useI18n()
 const userStore = useUserStore()
+const { ouvrirFormulaire } = useFormulaireFil()
+const { redirigerVersConnexion } = useAuth()
+/** Un visiteur se connecte d'abord, puis revient au fil. */
+const ouvrirSiConnecte = (s: SorteFormulaire) => {
+  if (!userStore.isAuthenticated) return redirigerVersConnexion()
+  ouvrirFormulaire(s)
+}
 const tout = ref(false)
 const bande = ref<HTMLElement | null>(null)
 /** Bords de la bande qui défile (null tant qu'on n'a pas mesuré : aucune flèche au rendu serveur). */

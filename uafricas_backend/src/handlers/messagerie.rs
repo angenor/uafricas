@@ -15,6 +15,7 @@ use crate::models::messagerie::{
     ReactionMessage,
 };
 use crate::services::audit;
+use crate::services::{messagerie_media, publication, reaction};
 use crate::services::messagerie_sse::{flux_sse, RegistreSse};
 use crate::ApiResponse;
 
@@ -176,6 +177,9 @@ pub async fn lister_conversations(
             (SELECT m.expediteur_id = $1 FROM social.message m
                 WHERE m.conversation_id = c.id AND m.deleted_at IS NULL
                 ORDER BY m.created_at DESC LIMIT 1) AS dernier_de_moi,
+            (SELECT m.genre::text FROM social.message m
+                WHERE m.conversation_id = c.id AND m.deleted_at IS NULL
+                ORDER BY m.created_at DESC LIMIT 1) AS dernier_genre,
             p.code_iso2::text AS iso2,
             (SELECT COUNT(*) FROM social.message m
                 WHERE m.conversation_id = c.id AND m.expediteur_id <> $1
@@ -395,7 +399,8 @@ pub async fn lister_messages(
     // Page la plus récente (ou plus ancienne que `avant`), triée du plus récent au plus ancien.
     let rows = sqlx::query_as::<_, MessageRow>(
         "SELECT m.id, m.expediteur_id, m.contenu, m.created_at, m.lu_at, m.deleted_at,
-                m.africanite_id, af.defi AS africanite_defi
+                m.africanite_id, af.defi AS africanite_defi,
+                m.genre::text AS genre, m.animal, m.fichier, m.duree_s
          FROM social.message m
          LEFT JOIN social.africanite af ON af.id = m.africanite_id
          WHERE m.conversation_id = $1 AND ($2::timestamptz IS NULL OR m.created_at < $2)
@@ -409,7 +414,7 @@ pub async fn lister_messages(
     .await?;
 
     // Réordonner du plus ancien au plus récent dans la page renvoyée.
-    let mut messages: Vec<MessageResponse> = rows.iter().rev().map(|r| r.to_response()).collect();
+    let mut messages: Vec<MessageResponse> = rows.iter().rev().map(|r| r.to_response(moi)).collect();
 
     // Réactions de la page, en une requête. « J'aime pas » : à son auteur seul.
     let ids: Vec<Uuid> = messages.iter().map(|m| m.id).collect();
@@ -437,85 +442,96 @@ pub async fn lister_messages(
 
 #[derive(Debug, Deserialize)]
 pub struct EnvoyerMessageBody {
+    #[serde(default)]
     pub contenu: String,
+    /// Un des douze animaux, envoyé seul (migration 93).
+    #[serde(default)]
+    pub animal: Option<String>,
 }
 
-/// POST /api/messagerie/conversations/{ami_id}/messages, Envoyer un message (FR-021).
-pub async fn envoyer_message(
-    pool: web::Data<PgPool>,
-    sse: web::Data<RegistreSse>,
-    req: HttpRequest,
-    chemin: web::Path<Uuid>,
-    body: web::Json<EnvoyerMessageBody>,
-) -> Result<HttpResponse, ApiErreur> {
-    let moi = utilisateur_courant(&req)?;
-    let ami_id = chemin.into_inner();
-
-    // FR-027 : contenu non vide et ≤ 2000 caractères
-    let contenu = body.contenu.clone();
-    let longueur = contenu.chars().count();
-    if contenu.trim().is_empty() || longueur > CONTENU_MAX {
-        return Err(ApiErreur::Validation(
-            "Le message doit contenir entre 1 et 2000 caractères".to_string(),
-        ));
-    }
-
+/// Vérifie qu'on peut écrire à cet ami et rend la conversation (créée au besoin).
+async fn conversation_pour_ecrire(pool: &PgPool, moi: Uuid, ami_id: Uuid) -> Result<Uuid, ApiErreur> {
     // FR-022 / R5 : amitié active requise, aucun blocage
-    if blocage_existe(pool.get_ref(), moi, ami_id).await? {
-        return Err(ApiErreur::AccesInterdit(
-            "Messagerie indisponible avec ce membre".to_string(),
-        ));
+    if blocage_existe(pool, moi, ami_id).await? {
+        return Err(ApiErreur::AccesInterdit("Messagerie indisponible avec ce membre".to_string()));
     }
     // R5 / D2 : envoi autorisé si amitié active OU si une conversation existe
     // déjà (ex. née d'un contact d'annonce du Marché Africain, sans amitié).
-    let conversation_existante = trouver_conversation(pool.get_ref(), moi, ami_id).await?;
-    if conversation_existante.is_none() && !amitie_active(pool.get_ref(), moi, ami_id).await? {
-        return Err(ApiErreur::AccesInterdit(
-            "Vous devez être amis pour démarrer cette conversation".to_string(),
-        ));
+    let conversation_existante = trouver_conversation(pool, moi, ami_id).await?;
+    if conversation_existante.is_none() && !amitie_active(pool, moi, ami_id).await? {
+        return Err(ApiErreur::AccesInterdit("Vous devez être amis pour démarrer cette conversation".to_string()));
     }
+    match conversation_existante {
+        Some(id) => Ok(id),
+        None => obtenir_ou_creer_conversation(pool, moi, ami_id).await,
+    }
+}
 
-    let conv_id = match conversation_existante {
-        Some(id) => id,
-        None => obtenir_ou_creer_conversation(pool.get_ref(), moi, ami_id).await?,
-    };
+/// Ce qu'un message porte, au-delà de son texte (migration 93).
+struct Pieces {
+    genre: &'static str,
+    animal: Option<String>,
+    fichier: Option<String>,
+    duree_s: Option<i16>,
+}
 
+/// Écrit le message, le pousse aux deux membres, le journalise.
+async fn publier_message(
+    pool: &PgPool,
+    sse: &RegistreSse,
+    req: &HttpRequest,
+    moi: Uuid,
+    ami_id: Uuid,
+    conv_id: Uuid,
+    contenu: String,
+    pieces: Pieces,
+) -> Result<MessageResponse, ApiErreur> {
+    let longueur = contenu.chars().count();
     let (message_id, created_at): (Uuid, DateTime<Utc>) = sqlx::query_as(
-        "INSERT INTO social.message (conversation_id, expediteur_id, contenu)
-         VALUES ($1, $2, $3) RETURNING id, created_at",
+        "INSERT INTO social.message (conversation_id, expediteur_id, contenu, genre, animal, fichier, duree_s)
+         VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id, created_at",
     )
     .bind(conv_id)
     .bind(moi)
     .bind(&contenu)
-    .fetch_one(pool.get_ref())
+    .bind(pieces.genre)
+    .bind(&pieces.animal)
+    .bind(&pieces.fichier)
+    .bind(pieces.duree_s)
+    .fetch_one(pool)
     .await?;
 
     sqlx::query("UPDATE social.conversation SET dernier_message_at = NOW() WHERE id = $1")
         .bind(conv_id)
-        .execute(pool.get_ref())
+        .execute(pool)
         .await?;
 
-    let message = MessageResponse {
+    let media = pieces.genre != "texte";
+    // L'adresse du fichier est signée pour chacun des deux lecteurs.
+    let pour = |lecteur: Uuid| MessageResponse {
         id: message_id,
         expediteur_id: moi,
-        contenu: Some(contenu),
+        contenu: Some(contenu.clone()),
         supprime: false,
         created_at,
         lu_at: None,
         africanite: None,
         reactions: Vec::new(),
+        genre: media.then(|| pieces.genre.to_string()),
+        animal: pieces.animal.clone(),
+        duree_s: pieces.duree_s,
+        media_url: pieces.fichier.as_deref().map(|f| messagerie_media::adresse(message_id, f, lecteur)),
     };
-
-    // Push temps réel au destinataire et aux autres connexions de l'expéditeur.
-    let evt = evt_message(conv_id, &message);
-    sse.publier(ami_id, &evt);
-    sse.publier(moi, &evt);
+    let pour_ami = pour(ami_id);
+    let pour_moi = pour(moi);
+    sse.publier(ami_id, &evt_message(conv_id, &pour_ami));
+    sse.publier(moi, &evt_message(conv_id, &pour_moi));
 
     // Audit : métadonnées uniquement, jamais le contenu (Décision 9).
-    let ip = audit::extraire_ip(&req);
-    let ua = audit::extraire_user_agent(&req);
+    let ip = audit::extraire_ip(req);
+    let ua = audit::extraire_user_agent(req);
     audit::log_action(
-        pool.get_ref(),
+        pool,
         Some(moi),
         "CREATE",
         "social",
@@ -526,17 +542,186 @@ pub async fn envoyer_message(
             "conversation_id": conv_id,
             "expediteur_id": moi,
             "longueur": longueur,
+            "genre": pieces.genre,
         })),
         ip.as_deref(),
         ua.as_deref(),
     )
     .await;
 
+    Ok(pour_moi)
+}
+
+/// POST /api/messagerie/conversations/{ami_id}/messages, Envoyer un message
+/// (FR-021) : un texte, ou un des douze animaux seul.
+pub async fn envoyer_message(
+    pool: web::Data<PgPool>,
+    sse: web::Data<RegistreSse>,
+    req: HttpRequest,
+    chemin: web::Path<Uuid>,
+    body: web::Json<EnvoyerMessageBody>,
+) -> Result<HttpResponse, ApiErreur> {
+    let moi = utilisateur_courant(&req)?;
+    let ami_id = chemin.into_inner();
+    let body = body.into_inner();
+
+    let pieces = match body.animal.as_deref() {
+        Some(a) => {
+            if !reaction::ANIMAUX.contains(&a) {
+                return Err(ApiErreur::Validation("Animal inconnu".to_string()));
+            }
+            Pieces { genre: "animal", animal: Some(a.to_string()), fichier: None, duree_s: None }
+        }
+        None => {
+            // FR-027 : contenu non vide et ≤ 2000 caractères
+            let longueur = body.contenu.chars().count();
+            if body.contenu.trim().is_empty() || longueur > CONTENU_MAX {
+                return Err(ApiErreur::Validation("Le message doit contenir entre 1 et 2000 caractères".to_string()));
+            }
+            Pieces { genre: "texte", animal: None, fichier: None, duree_s: None }
+        }
+    };
+    let contenu = if pieces.genre == "texte" { body.contenu } else { String::new() };
+
+    let conv_id = conversation_pour_ecrire(pool.get_ref(), moi, ami_id).await?;
+    let message = publier_message(pool.get_ref(), &sse, &req, moi, ami_id, conv_id, contenu, pieces).await?;
+
     Ok(HttpResponse::Created().json(ApiResponse {
         success: true,
         data: Some(serde_json::json!({ "message": message })),
         error: None,
     }))
+}
+
+/// POST /api/messagerie/conversations/{ami_id}/medias, Envoyer une photo ou
+/// un message vocal (migration 93). Champs : `genre` (`photo` | `voix`, en
+/// premier), `fichier`, `legende` (facultative, photo seulement, 2 000).
+pub async fn envoyer_media(
+    pool: web::Data<PgPool>,
+    sse: web::Data<RegistreSse>,
+    req: HttpRequest,
+    chemin: web::Path<Uuid>,
+    mut payload: actix_multipart::Multipart,
+) -> Result<HttpResponse, ApiErreur> {
+    use futures_util::StreamExt as _;
+    let moi = utilisateur_courant(&req)?;
+    let ami_id = chemin.into_inner();
+    let conv_id = conversation_pour_ecrire(pool.get_ref(), moi, ami_id).await?;
+
+    let envoyes: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM social.message
+          WHERE expediteur_id = $1 AND genre IN ('photo', 'voix') AND created_at > NOW() - INTERVAL '24 hours'",
+    )
+    .bind(moi)
+    .fetch_one(pool.get_ref())
+    .await?;
+    if envoyes >= messagerie_media::MEDIAS_PAR_JOUR {
+        return Err(ApiErreur::Validation("Vous avez envoyé beaucoup de photos et de messages vocaux aujourd'hui. Réessayez demain.".into()));
+    }
+
+    let mut genre = String::new();
+    let mut legende = String::new();
+    let mut octets: Option<Vec<u8>> = None;
+    while let Some(item) = payload.next().await {
+        let mut champ = item.map_err(|e| ApiErreur::Upload(format!("Erreur de lecture : {e}")))?;
+        let nom = champ.content_disposition().and_then(|c| c.get_name()).unwrap_or("").to_string();
+        let max = if nom == "fichier" { publication::PHOTO_POIDS_MAX.max(messagerie_media::VOIX_POIDS_MAX) } else { 8 * 1024 };
+        let mut lu = Vec::new();
+        while let Some(m) = champ.next().await {
+            let m = m.map_err(|e| ApiErreur::Upload(format!("Envoi interrompu : {e}")))?;
+            if lu.len() + m.len() > max {
+                return Err(ApiErreur::Validation("Fichier trop lourd".into()));
+            }
+            lu.extend_from_slice(&m);
+        }
+        match nom.as_str() {
+            "genre" => genre = String::from_utf8_lossy(&lu).trim().to_string(),
+            "legende" => legende = String::from_utf8_lossy(&lu).trim().to_string(),
+            "fichier" => octets = Some(lu),
+            _ => {}
+        }
+    }
+    let octets = octets.ok_or_else(|| ApiErreur::Validation("Aucun fichier".into()))?;
+    if legende.chars().count() > CONTENU_MAX {
+        return Err(ApiErreur::Validation("Légende trop longue".into()));
+    }
+
+    let pieces = match genre.as_str() {
+        "photo" => {
+            let nom = web::block(move || messagerie_media::ranger_photo(&octets))
+                .await
+                .map_err(|e| ApiErreur::BaseDeDonnees(format!("Traitement interrompu : {e}")))??;
+            Pieces { genre: "photo", animal: None, fichier: Some(nom), duree_s: None }
+        }
+        "voix" => {
+            legende.clear();
+            let (nom, duree) = web::block(move || messagerie_media::ranger_voix(&octets))
+                .await
+                .map_err(|e| ApiErreur::BaseDeDonnees(format!("Traitement interrompu : {e}")))??;
+            Pieces { genre: "voix", animal: None, fichier: Some(nom), duree_s: Some(duree) }
+        }
+        _ => return Err(ApiErreur::Validation("Genre inconnu : photo ou voix".into())),
+    };
+    let fichier = pieces.fichier.clone();
+    match publier_message(pool.get_ref(), &sse, &req, moi, ami_id, conv_id, legende, pieces).await {
+        Ok(message) => Ok(HttpResponse::Created().json(ApiResponse {
+            success: true,
+            data: Some(serde_json::json!({ "message": message })),
+            error: None,
+        })),
+        Err(e) => {
+            if let Some(f) = fichier {
+                messagerie_media::effacer(&f);
+            }
+            Err(e)
+        }
+    }
+}
+
+#[derive(Debug, Deserialize)]
+pub struct SignatureMedia {
+    pub l: Option<Uuid>,
+    pub exp: Option<i64>,
+    pub sig: Option<String>,
+}
+
+/// GET /api/messagerie/medias/{id}/{nom}, Le fichier d'un message, pour un
+/// membre de la conversation seulement (adresse signée, relue à chaque demande).
+pub async fn media(
+    req: HttpRequest,
+    pool: web::Data<PgPool>,
+    chemin: web::Path<(Uuid, String)>,
+    q: web::Query<SignatureMedia>,
+) -> Result<HttpResponse, ApiErreur> {
+    let (id, nom) = chemin.into_inner();
+    let refus = || ApiErreur::NonTrouve("Fichier introuvable".into());
+    if !messagerie_media::nom_sur(&nom) {
+        return Err(refus());
+    }
+    let (Some(l), Some(exp), Some(sig)) = (q.l, q.exp, q.sig.as_deref()) else { return Err(refus()) };
+    if !messagerie_media::signature_valide(id, &nom, l, exp, sig) {
+        return Err(refus());
+    }
+    let permis: bool = sqlx::query_scalar(
+        "SELECT EXISTS(SELECT 1 FROM social.message m
+                         JOIN social.conversation c ON c.id = m.conversation_id
+                        WHERE m.id = $1 AND m.fichier = $2 AND m.deleted_at IS NULL
+                          AND (c.utilisateur_a_id = $3 OR c.utilisateur_b_id = $3))",
+    )
+    .bind(id)
+    .bind(&nom)
+    .bind(l)
+    .fetch_one(pool.get_ref())
+    .await?;
+    if !permis {
+        return Err(refus());
+    }
+    let fichier = actix_files::NamedFile::open_async(messagerie_media::dossier().join(&nom)).await.map_err(|_| refus())?;
+    let mut reponse = fichier.use_etag(true).use_last_modified(true).into_response(&req);
+    let entetes = reponse.headers_mut();
+    entetes.insert(actix_web::http::header::CACHE_CONTROL, actix_web::http::header::HeaderValue::from_static("private, max-age=3600"));
+    entetes.insert(actix_web::http::header::X_CONTENT_TYPE_OPTIONS, actix_web::http::header::HeaderValue::from_static("nosniff"));
+    Ok(reponse)
 }
 
 /// POST /api/messagerie/conversations/{ami_id}/lu, Marquer les messages reçus lus (FR-024).
@@ -606,10 +791,17 @@ pub async fn supprimer_message(
         ));
     }
 
-    sqlx::query("UPDATE social.message SET deleted_at = NOW() WHERE id = $1 AND deleted_at IS NULL")
-        .bind(message_id)
-        .execute(pool.get_ref())
-        .await?;
+    // Le fichier d'une photo ou d'une voix est effacé avec le message.
+    let fichier: Option<String> = sqlx::query_scalar(
+        "UPDATE social.message SET deleted_at = NOW() WHERE id = $1 AND deleted_at IS NULL RETURNING fichier",
+    )
+    .bind(message_id)
+    .fetch_optional(pool.get_ref())
+    .await?
+    .flatten();
+    if let Some(f) = fichier {
+        messagerie_media::effacer(&f);
+    }
 
     // Push aux deux participants.
     let autre = if row.utilisateur_a_id == moi {

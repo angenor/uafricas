@@ -92,7 +92,9 @@
   "carte": {
     "explication": "ማብራሪያ",
     "explication_deux_points": "ማብራሪያ:",
-    "non_specifie": "አልተገለጸም"
+    "non_specifie": "አልተገለጸም",
+    "que_veut_dire": "ምን ማለት ነው?",
+    "que_dit": "ምን ይላል?"
   },
   "modale": {
     "vues_non_comptees": "(እይታዎች አልተቆጠሩም)",

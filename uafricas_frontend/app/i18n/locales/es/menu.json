@@ -241,5 +241,13 @@
     "ouvrir": "Abrir",
     "installer": "Instalar",
     "pied": "Sus amistades, intereses y notificaciones le siguen de una pantalla a otra."
+  },
+  "bas": {
+    "aria": "Navegación principal",
+    "fil": "Hilo",
+    "divertir": "Divertirse",
+    "publier": "Publicar",
+    "engager": "Comprometerse",
+    "moi": "Yo"
   }
 }

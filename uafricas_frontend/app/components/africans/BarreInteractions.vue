@@ -21,7 +21,7 @@
       @click="$emit('commenter')"
     >
       <font-awesome-icon icon="fa-solid fa-comment" />
-      {{ commentaires === undefined ? $t('commun.actions.commenter') : $t('coquille.interactions.commentaires', { nb: formater(commentaires) }, commentaires) }}
+      {{ !commentaires ? $t('commun.actions.commenter') : $t('coquille.interactions.commentaires', { nb: formater(commentaires) }, commentaires) }}
     </button>
 
     <button
@@ -31,7 +31,7 @@
       @click="$emit('partager')"
     >
       <font-awesome-icon icon="fa-solid fa-share-nodes" />
-      {{ partages === undefined ? $t('commun.actions.partager') : $t('coquille.interactions.partages', { nb: formater(partages) }, partages) }}
+      {{ !partages ? $t('commun.actions.partager') : $t('coquille.interactions.partages', { nb: formater(partages) }, partages) }}
     </button>
 
     <!-- Actions propres à l'appelant : je n'aime pas, vues, cadeau… La maquette

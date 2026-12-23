@@ -142,7 +142,23 @@
       "c": "Mi yiyay ɗum."
     },
     "afficher_liste_amis": "Hollu doggol sehilaaɓe",
-    "masquer_liste_amis": "Suuɗ doggol sehilaaɓe"
+    "masquer_liste_amis": "Suuɗ doggol sehilaaɓe",
+    "envoi_echec": "Neldugol jaɓɓaaki. Fuɗɗito.",
+    "micro_refuse": "Mikro oo heɓaaki: yamir ɗum e wanngorde maa.",
+    "photo": "Natal",
+    "pause": "Dartin",
+    "ecouter_vocal": "Heɗito mesaas sowtu",
+    "animaux": "Kulle sappo e ɗiɗi",
+    "annuler_vocal": "Haaɗ mesaas sowtu",
+    "enregistrement": "Ina winnda…",
+    "envoyer_vocal": "Neldu mesaas sowtu",
+    "envoyer_photo": "Neldu natal",
+    "enregistrer_vocal": "Winndu mesaas sowtu",
+    "apercu": {
+      "photo": "Natal",
+      "voix": "Mesaas sowtu",
+      "animal": "Kullel"
+    }
   },
   "salle": {
     "preparation": "Ina moƴƴina suudu ndu…",

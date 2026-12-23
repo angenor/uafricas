@@ -92,7 +92,9 @@
   "carte": {
     "explication": "Bayani",
     "explication_deux_points": "Bayani:",
-    "non_specifie": "Ba a fayyace ba"
+    "non_specifie": "Ba a fayyace ba",
+    "que_veut_dire": "Me yake nufi?",
+    "que_dit": "Me take faɗi?"
   },
   "modale": {
     "vues_non_comptees": "(ba a ƙidaya kallo ba)",

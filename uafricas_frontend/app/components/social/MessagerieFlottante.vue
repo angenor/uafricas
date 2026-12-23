@@ -103,6 +103,10 @@ const nomDe = (amiId: string) => {
   return l ? `${l.ami.prenom} ${l.ami.nom}` : ''
 }
 
+/** « Photo », « Message vocal », « Un animal » pour ce qui n'est pas du texte. */
+const extraitDe = (d: { extrait: string, genre?: string }) =>
+  d.genre ? (d.extrait ? `${t(`social.messagerie.apercu.${d.genre}`)} · ${d.extrait}` : t(`social.messagerie.apercu.${d.genre}`)) : d.extrait
+
 const quand = (iso: string): string => {
   const d = new Date(iso)
   const maintenant = new Date()
@@ -202,7 +206,7 @@ const libelleEnLigne = computed(() => t('social.messagerie.amis_en_ligne', { n: 
         v-if="!ouvert"
         type="button"
         class="fixed end-4 z-[950] grid size-[54px] place-items-center rounded-full bg-af-chocolat text-af-surface shadow-md min-[761px]:hidden"
-        :class="lectureMediaActive ? 'bottom-24' : 'bottom-4'"
+        :class="lectureMediaActive ? 'bottom-36' : 'bottom-20'"
         :aria-label="nonLusTotal > 0 ? t('social.messagerie.ouvrir_non_lus', { n: nonLusTotal }) : t('social.messagerie.ouvrir')"
         @click="ouvrir"
       >
@@ -398,7 +402,7 @@ const libelleEnLigne = computed(() => t('social.messagerie.amis_en_ligne', { n: 
                       </span>
                       <span class="block truncate text-[12px]/[1.35]" :class="l.nonLus ? 'font-bold text-af-encre' : 'text-af-atone'">
                         <template v-if="l.conversation?.verrouillee">{{ t('social.messagerie.conversation_verrouillee') }}</template>
-                        <template v-else-if="l.conversation?.dernier_message">{{ l.conversation.dernier_message.de_moi ? t('social.messagerie.vous_extrait', { extrait: l.conversation.dernier_message.extrait }) : l.conversation.dernier_message.extrait }}</template>
+                        <template v-else-if="l.conversation?.dernier_message">{{ l.conversation.dernier_message.de_moi ? t('social.messagerie.vous_extrait', { extrait: extraitDe(l.conversation.dernier_message) }) : extraitDe(l.conversation.dernier_message) }}</template>
                         <template v-else>{{ l.enLigne ? t('social.messagerie.en_ligne') : t('social.messagerie.ecrire_a', { prenom: l.ami.prenom }) }}</template>
                       </span>
                     </span>

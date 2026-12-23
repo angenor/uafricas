@@ -92,7 +92,9 @@
   "carte": {
     "explication": "Nkọwa",
     "explication_deux_points": "Nkọwa:",
-    "non_specifie": "Akọwaghị ya"
+    "non_specifie": "Akọwaghị ya",
+    "que_veut_dire": "Gịnị ka ọ pụtara?",
+    "que_dit": "Gịnị ka ọ na-ekwu?"
   },
   "modale": {
     "vues_non_comptees": "(a gụghị nlele)",

@@ -4,16 +4,16 @@
        vous ? » viendra avec l'étape des réponses. -->
   <article class="rounded-lg border border-af-bordure bg-af-surface p-5" :aria-label="t('accueil.cartes.mot.aria', { sens: mot.signification })">
     <header class="flex items-center gap-3">
-      <span class="grid size-10 shrink-0 place-items-center rounded-full bg-af-fond text-af-chocolat">
-        <font-awesome-icon icon="fa-solid fa-language" class="size-4" aria-hidden="true" />
+      <span class="grid size-11 shrink-0 place-items-center rounded-full bg-[#F3E1D3]">
+        <FilIcone nom="ecouter" class="size-8" />
       </span>
       <div class="min-w-0">
-        <p class="text-[15px]/[1.3] font-semibold text-af-encre">{{ t('accueil.cartes.mot.titre') }}</p>
+        <p class="text-[14px]/[1.4] font-bold text-af-encre">{{ t('accueil.cartes.mot.titre') }}</p>
         <p class="text-[12px]/[1.3] text-af-atone">{{ t('accueil.cartes.mot.sur') }}</p>
       </div>
     </header>
 
-    <h3 class="mt-4 text-[22px]/[1.25] text-af-encre">« {{ mot.signification }} »</h3>
+    <p role="heading" aria-level="3" class="mt-4 text-[20px]/[1.35] font-bold text-af-encre">« {{ mot.signification }} »</p>
     <ul class="mt-3 flex flex-col divide-y divide-af-bordure border-y border-af-bordure">
       <li v-for="m in mot.mots.slice(0, 6)" :key="m.id" class="flex flex-wrap items-baseline gap-x-3 py-2">
         <span class="text-[18px]/[1.3] font-semibold text-af-encre" lang="und">{{ m.mot }}</span>

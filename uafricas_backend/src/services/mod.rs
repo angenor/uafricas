@@ -50,5 +50,6 @@ pub mod fil;
 pub mod fil_jeux;
 pub mod aujourdhui;
 pub mod reaction;
+pub mod messagerie_media;
 pub mod publication;
 pub mod publication_video;

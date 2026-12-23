@@ -43,7 +43,103 @@ const heureLa = computed(() => {
   const h = heureDansPays(props.iso2, locale.value)
   return h ? `${h}, ${nomTerritoire(props.iso2 ?? '', props.iso2)}` : null
 })
-const { conversations, messages, chargementMessages, ouvrirConversation, fermerConversation, envoyerMessage, supprimerMessage, reagirMessage } = useMessagerie()
+const { conversations, messages, chargementMessages, ouvrirConversation, fermerConversation, envoyerMessage, supprimerMessage, reagirMessage, envoyerAnimal, envoyerMedia } = useMessagerie()
+const apiBase = useRuntimeConfig().public.apiBaseUrl as string
+const urlFichier = (m: MessageAPI) => (m.media_url ? `${apiBase}${m.media_url}` : '')
+
+// ── Photo, animal, message vocal (maquette § 7.4 ; migration 93) ──
+const erreurEnvoi = ref('')
+const panneauAnimaux = ref(false)
+const choixPhoto = ref<HTMLInputElement | null>(null)
+
+async function envoyerPhoto(e: Event) {
+  const champ = e.target as HTMLInputElement
+  const f = champ.files?.[0]
+  champ.value = ''
+  if (!f || envoiEnCours.value) return
+  erreurEnvoi.value = ''
+  envoiEnCours.value = true
+  const r = await envoyerMedia(props.ami.id, 'photo', f, f.name, brouillon.value.trim())
+  envoiEnCours.value = false
+  if (typeof r === 'string') erreurEnvoi.value = r || t('social.messagerie.envoi_echec')
+  else brouillon.value = ''
+  defilerEnBas()
+}
+
+async function choisirAnimal(a: Animal) {
+  panneauAnimaux.value = false
+  if (envoiEnCours.value) return
+  envoiEnCours.value = true
+  await envoyerAnimal(props.ami.id, a)
+  envoiEnCours.value = false
+  defilerEnBas()
+}
+
+// Enregistrement : MediaRecorder, deux minutes au plus, annulable.
+const enreg = ref<number | null>(null)
+let enregistreur: MediaRecorder | null = null
+let morceaux: Blob[] = []
+let minuteurEnreg: ReturnType<typeof setInterval> | null = null
+let envoyerALaFin = false
+const peutEnregistrer = computed(() => import.meta.client && typeof MediaRecorder !== 'undefined' && !!navigator.mediaDevices?.getUserMedia)
+
+async function commencerVoix() {
+  erreurEnvoi.value = ''
+  try {
+    const flux = await navigator.mediaDevices.getUserMedia({ audio: true })
+    morceaux = []
+    envoyerALaFin = false
+    enregistreur = new MediaRecorder(flux)
+    enregistreur.ondataavailable = (ev) => { if (ev.data.size) morceaux.push(ev.data) }
+    enregistreur.onstop = async () => {
+      flux.getTracks().forEach(p => p.stop())
+      if (minuteurEnreg) clearInterval(minuteurEnreg)
+      enreg.value = null
+      if (!envoyerALaFin || !morceaux.length) return
+      const type = enregistreur?.mimeType || 'audio/webm'
+      const blob = new Blob(morceaux, { type })
+      envoiEnCours.value = true
+      const r = await envoyerMedia(props.ami.id, 'voix', blob, type.includes('mp4') ? 'voix.m4a' : 'voix.webm')
+      envoiEnCours.value = false
+      if (typeof r === 'string') erreurEnvoi.value = r || t('social.messagerie.envoi_echec')
+      defilerEnBas()
+    }
+    enregistreur.start()
+    enreg.value = 0
+    minuteurEnreg = setInterval(() => {
+      enreg.value = (enreg.value ?? 0) + 1
+      if (enreg.value >= 120) terminerVoix(true)
+    }, 1000)
+  }
+  catch {
+    erreurEnvoi.value = t('social.messagerie.micro_refuse')
+  }
+}
+function terminerVoix(envoyer: boolean) {
+  envoyerALaFin = envoyer
+  if (enregistreur?.state === 'recording') enregistreur.stop()
+}
+onBeforeUnmount(() => terminerVoix(false))
+const duree = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+
+// Lecture d'un message vocal : un seul à la fois.
+const lecteur = ref<HTMLAudioElement | null>(null)
+const enLecture = ref<string | null>(null)
+const avance = ref(0)
+function ecouter(m: MessageAPI) {
+  if (enLecture.value === m.id) { lecteur.value?.pause(); enLecture.value = null; return }
+  lecteur.value?.pause()
+  const a = new Audio(urlFichier(m))
+  a.ontimeupdate = () => { avance.value = a.duration ? a.currentTime / a.duration : 0 }
+  a.onended = () => { enLecture.value = null; avance.value = 0 }
+  a.play().catch(() => { enLecture.value = null })
+  lecteur.value = a
+  enLecture.value = m.id
+  avance.value = 0
+}
+onBeforeUnmount(() => lecteur.value?.pause())
+/** Barres de l'onde, fixes pour un message donné. */
+const onde = (id: string) => Array.from({ length: 22 }, (_, k) => 30 + ((id.charCodeAt(k % id.length) * 7 + k * 13) % 8) * 9)
 
 // ── Réagir à un message (fil v2, étape 8) ──
 const RAPIDES: Animal[] = ['jaime', 'jadore', 'rire', 'emerveille', 'tendresse', 'bravo']
@@ -232,9 +328,11 @@ const direRapide = async (texte: string) => {
             <div class="flex min-w-0 flex-col" :class="m.expediteur_id === moi ? 'items-end' : 'items-start'">
               <div
                 class="rounded-lg px-3.5 py-2 text-sm break-words select-text"
-                :class="m.expediteur_id === moi
-                  ? 'bg-af-chocolat text-af-surface rounded-ee-sm'
-                  : 'bg-af-sable text-af-encre rounded-es-sm'"
+                :class="m.genre === 'animal' && !m.supprime
+                  ? 'bg-transparent px-0! py-0! text-af-atone'
+                  : m.expediteur_id === moi
+                    ? 'bg-af-chocolat text-af-surface rounded-ee-sm'
+                    : 'bg-af-sable text-af-encre rounded-es-sm'"
                 @touchstart.passive="appuiLong(m)"
                 @touchend="annulerAppui"
                 @touchmove.passive="annulerAppui"
@@ -242,6 +340,38 @@ const direRapide = async (texte: string) => {
                 <span v-if="m.supprime" class="italic opacity-70">
                   <font-awesome-icon icon="fa-solid fa-ban" class="me-1 text-[11px]" />{{ t('social.messagerie.message_supprime') }}
                 </span>
+                <template v-else-if="m.genre === 'photo'">
+                  <a :href="urlFichier(m)" target="_blank" rel="noopener" class="-mx-2 -mt-1 mb-1 block overflow-hidden rounded">
+                    <img :src="urlFichier(m)" :alt="t('social.messagerie.photo')" class="max-h-64 w-full max-w-60 object-cover" loading="lazy">
+                  </a>
+                  <span v-if="m.contenu">{{ m.contenu }}</span>
+                </template>
+                <template v-else-if="m.genre === 'voix'">
+                  <span class="flex min-w-48 items-center gap-2">
+                    <button
+                      type="button"
+                      class="grid size-8 shrink-0 place-items-center rounded-full"
+                      :class="m.expediteur_id === moi ? 'bg-af-surface text-af-chocolat' : 'bg-af-chocolat text-af-surface'"
+                      :aria-label="enLecture === m.id ? t('social.messagerie.pause') : t('social.messagerie.ecouter_vocal')"
+                      @click="ecouter(m)"
+                    >
+                      <svg viewBox="0 0 24 24" class="size-4 fill-current" aria-hidden="true"><path v-if="enLecture === m.id" d="M7 5h4v14H7zM13 5h4v14h-4z" /><path v-else d="M8 5v14l11-7z" /></svg>
+                    </button>
+                    <span class="flex h-6 flex-1 items-center gap-[2px]" aria-hidden="true">
+                      <i
+                        v-for="(b, k) in onde(m.id)"
+                        :key="k"
+                        class="w-[3px] rounded-full bg-current"
+                        :class="enLecture === m.id && k / 22 <= avance ? 'opacity-100' : 'opacity-45'"
+                        :style="{ height: b + '%' }"
+                      />
+                    </span>
+                    <small class="shrink-0 tabular-nums">{{ duree(m.duree_s ?? 0) }}</small>
+                  </span>
+                </template>
+                <template v-else-if="m.genre === 'animal' && m.animal">
+                  <FilAnimal :nom="m.animal as Animal" :taille="60" />
+                </template>
                 <template v-else>
                   <span v-if="m.africanite" class="mb-1 block border-s-2 border-current ps-2 text-[12px] opacity-80">
                     {{ m.africanite.defi ? t('social.messagerie.reponse_statut_defi', { defi: t(`accueil.africanite.defis.${m.africanite.defi}.titre`) }) : t('social.messagerie.reponse_statut') }}
@@ -327,29 +457,91 @@ const direRapide = async (texte: string) => {
         <font-awesome-icon icon="fa-solid fa-ban" class="me-1" />
         {{ t('social.messagerie.verrouillee_explication') }}
       </div>
-      <form v-else class="flex items-end gap-2" @submit.prevent="envoyer">
-        <div class="flex-1">
-          <textarea
-            v-model="brouillon"
-            rows="1"
-            :maxlength="CONTENU_MAX"
-            :placeholder="t('social.messagerie.ecrire_a', { prenom: ami.prenom })"
-            class="max-h-28 min-h-11 w-full resize-none rounded-lg border border-transparent bg-af-sable px-3.5 py-2.5 text-[15px] text-af-encre transition-colors placeholder:text-af-atone focus:border-af-chocolat focus:bg-af-surface focus:outline-none"
-            @keydown.enter.exact.prevent="envoyer"
-          />
-          <p v-if="brouillon.length > CONTENU_MAX * 0.9" class="text-[10px] text-af-atone text-end mt-0.5">
-            {{ brouillon.length }}/{{ CONTENU_MAX }}
-          </p>
+      <template v-else>
+        <p v-if="erreurEnvoi" class="mb-1.5 text-[12.5px] text-af-faux" role="alert">{{ erreurEnvoi }}</p>
+
+        <!-- Les douze animaux, envoyés seuls (maquette : panneau d'émoticônes). -->
+        <div v-if="panneauAnimaux" class="mb-2 grid grid-cols-6 gap-1 rounded-lg border border-af-bordure bg-af-surface p-1.5" role="group" :aria-label="t('social.messagerie.animaux')">
+          <button
+            v-for="a in ANIMAUX"
+            :key="a"
+            type="button"
+            class="grid justify-items-center gap-0.5 rounded py-1 hover:bg-af-fond"
+            :title="nomAnimal(a)"
+            @click="choisirAnimal(a)"
+          >
+            <FilAnimal :nom="a" :taille="30" />
+            <small class="w-full truncate text-center text-[10.5px] text-af-atone">{{ nomAnimal(a) }}</small>
+          </button>
         </div>
-        <button
-          type="submit"
-          :disabled="!peutEnvoyer || envoiEnCours"
-          class="flex size-11 shrink-0 items-center justify-center rounded-full bg-af-chocolat text-af-surface transition-colors hover:bg-af-chocolat-fonce disabled:cursor-not-allowed disabled:bg-af-sable disabled:text-af-atone"
-          :aria-label="t('commun.actions.envoyer')"
-        >
-          <font-awesome-icon :icon="envoiEnCours ? 'fa-solid fa-spinner' : 'fa-solid fa-paper-plane'" :class="{ 'animate-spin': envoiEnCours }" />
-        </button>
-      </form>
+
+        <!-- Enregistrement en cours : corbeille, minuteur, envoyer. -->
+        <div v-if="enreg !== null" class="flex items-center gap-2" role="status" aria-live="polite">
+          <button type="button" class="grid size-10 place-items-center rounded-full text-af-corps hover:bg-af-fond hover:text-af-faux" :aria-label="t('social.messagerie.annuler_vocal')" @click="terminerVoix(false)">
+            <font-awesome-icon icon="fa-solid fa-trash" />
+          </button>
+          <span class="flex flex-1 items-center gap-2 rounded-lg bg-af-sable px-3.5 py-2.5 text-[15px] text-af-encre">
+            <i class="size-2.5 animate-pulse rounded-full bg-af-faux" aria-hidden="true" />
+            <span class="tabular-nums">{{ duree(enreg) }}</span>
+            <span class="text-[13px] text-af-atone">{{ t('social.messagerie.enregistrement') }}</span>
+          </span>
+          <button type="button" class="flex size-11 shrink-0 items-center justify-center rounded-full bg-af-chocolat text-af-surface hover:bg-af-chocolat-fonce" :aria-label="t('social.messagerie.envoyer_vocal')" @click="terminerVoix(true)">
+            <font-awesome-icon icon="fa-solid fa-paper-plane" />
+          </button>
+        </div>
+
+        <form v-else class="flex items-end gap-1.5" @submit.prevent="envoyer">
+          <label class="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-af-chocolat hover:bg-af-fond" :title="t('social.messagerie.envoyer_photo')">
+            <svg viewBox="0 0 24 24" class="size-[22px] fill-none stroke-current" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2" /><circle cx="12" cy="12.5" r="3.5" /><path d="M8 5l1.5-2h5L16 5" /></svg>
+            <span class="sr-only">{{ t('social.messagerie.envoyer_photo') }}</span>
+            <input ref="choixPhoto" type="file" accept="image/*" class="sr-only" :disabled="envoiEnCours" @change="envoyerPhoto">
+          </label>
+          <button
+            type="button"
+            class="grid size-10 shrink-0 place-items-center rounded-full hover:bg-af-fond"
+            :class="panneauAnimaux ? 'bg-af-sable text-af-chocolat' : 'text-af-chocolat'"
+            :aria-expanded="panneauAnimaux"
+            :aria-label="t('social.messagerie.animaux')"
+            :title="t('social.messagerie.animaux')"
+            @click="panneauAnimaux = !panneauAnimaux"
+          >
+            <svg viewBox="0 0 24 24" class="size-[22px] fill-none stroke-current" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2M9 9.5h.01M15 9.5h.01" /></svg>
+          </button>
+          <div class="min-w-0 flex-1">
+            <textarea
+              v-model="brouillon"
+              rows="1"
+              :maxlength="CONTENU_MAX"
+              :placeholder="t('social.messagerie.ecrire_a', { prenom: ami.prenom })"
+              class="max-h-28 min-h-11 w-full resize-none rounded-lg border border-transparent bg-af-sable px-3.5 py-2.5 text-[15px] text-af-encre transition-colors placeholder:text-af-atone focus:border-af-chocolat focus:bg-af-surface focus:outline-none"
+              @keydown.enter.exact.prevent="envoyer"
+            />
+            <p v-if="brouillon.length > CONTENU_MAX * 0.9" class="mt-0.5 text-end text-[10px] text-af-atone">
+              {{ brouillon.length }}/{{ CONTENU_MAX }}
+            </p>
+          </div>
+          <button
+            v-if="brouillon.trim() || !peutEnregistrer"
+            type="submit"
+            :disabled="!peutEnvoyer || envoiEnCours"
+            class="flex size-11 shrink-0 items-center justify-center rounded-full bg-af-chocolat text-af-surface transition-colors hover:bg-af-chocolat-fonce disabled:cursor-not-allowed disabled:bg-af-sable disabled:text-af-atone"
+            :aria-label="t('commun.actions.envoyer')"
+          >
+            <font-awesome-icon :icon="envoiEnCours ? 'fa-solid fa-spinner' : 'fa-solid fa-paper-plane'" :class="{ 'animate-spin': envoiEnCours }" />
+          </button>
+          <button
+            v-else
+            type="button"
+            :disabled="envoiEnCours"
+            class="flex size-11 shrink-0 items-center justify-center rounded-full bg-af-sable text-af-chocolat transition-colors hover:bg-af-chocolat hover:text-af-surface"
+            :aria-label="t('social.messagerie.enregistrer_vocal')"
+            :title="t('social.messagerie.enregistrer_vocal')"
+            @click="commencerVoix"
+          >
+            <font-awesome-icon :icon="envoiEnCours ? 'fa-solid fa-spinner' : 'fa-solid fa-microphone'" :class="{ 'animate-spin': envoiEnCours }" />
+          </button>
+        </form>
+      </template>
     </footer>
 
     <SocialProfilFenetre

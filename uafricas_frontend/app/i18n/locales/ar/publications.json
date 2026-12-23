@@ -11,7 +11,8 @@
   "contribution": {
     "prejuge": "حكم مسبق",
     "realite": "الواقع",
-    "objectif": "الهدف"
+    "objectif": "الهدف",
+    "faux": "خطأ"
   },
   "direct": {
     "live": "مباشر",

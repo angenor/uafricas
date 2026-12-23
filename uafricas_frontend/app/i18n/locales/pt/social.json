@@ -142,7 +142,23 @@
       "c": "Vou ver isso."
     },
     "afficher_liste_amis": "Mostrar a lista de amigos",
-    "masquer_liste_amis": "Ocultar a lista de amigos"
+    "masquer_liste_amis": "Ocultar a lista de amigos",
+    "envoi_echec": "O envio falhou. Tente de novo.",
+    "micro_refuse": "O microfone não está acessível: autorize-o no navegador.",
+    "photo": "Foto",
+    "pause": "Pausar",
+    "ecouter_vocal": "Ouvir a mensagem de voz",
+    "animaux": "Os doze animais",
+    "annuler_vocal": "Cancelar a mensagem de voz",
+    "enregistrement": "A gravar…",
+    "envoyer_vocal": "Enviar a mensagem de voz",
+    "envoyer_photo": "Enviar uma foto",
+    "enregistrer_vocal": "Gravar uma mensagem de voz",
+    "apercu": {
+      "photo": "Foto",
+      "voix": "Mensagem de voz",
+      "animal": "Um animal"
+    }
   },
   "salle": {
     "preparation": "A preparar a sala…",

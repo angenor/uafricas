@@ -3,28 +3,39 @@
        Trois et plus : une grande à gauche, deux empilées à droite. Au-delà de
        trois, la troisième vignette porte le compte restant, la maquette ne
        montre jamais plus de trois pavés, et en ajouter casserait la hauteur
-       constante de la carte dans le fil. -->
+       constante de la carte dans le fil. Un clic ouvre la photo en grand,
+       avec les animaux de la carte pour réagir sans la refermer. -->
   <div v-if="images.length === 1" class="aspect-[16/10] w-full overflow-hidden bg-af-bordure">
-    <img :src="images[0]" :alt="altDe(0)" class="size-full object-cover" />
+    <button type="button" :class="PAVE" :aria-label="t('accueil.visionneuse.agrandir')" @click="ouvrir(0)">
+      <img :src="images[0]" :alt="altDe(0)" class="size-full object-cover" />
+    </button>
   </div>
 
   <div v-else-if="images.length === 2" class="grid aspect-[16/10] grid-cols-2 gap-1 overflow-hidden bg-af-bordure">
-    <img v-for="(src, i) in images" :key="i" :src="src" :alt="altDe(i)" class="size-full object-cover" />
+    <button v-for="(src, i) in images" :key="i" type="button" :class="PAVE" :aria-label="t('accueil.visionneuse.agrandir')" @click="ouvrir(i)">
+      <img :src="src" :alt="altDe(i)" class="size-full object-cover" />
+    </button>
   </div>
 
   <div v-else-if="images.length > 2" class="grid aspect-[16/10] grid-cols-2 grid-rows-2 gap-1 overflow-hidden bg-af-bordure">
-    <img :src="images[0]" :alt="altDe(0)" class="row-span-2 size-full object-cover" />
-    <img :src="images[1]" :alt="altDe(1)" class="size-full object-cover" />
-    <div class="relative">
+    <button type="button" :class="[PAVE, 'row-span-2']" :aria-label="t('accueil.visionneuse.agrandir')" @click="ouvrir(0)">
+      <img :src="images[0]" :alt="altDe(0)" class="size-full object-cover" />
+    </button>
+    <button type="button" :class="PAVE" :aria-label="t('accueil.visionneuse.agrandir')" @click="ouvrir(1)">
+      <img :src="images[1]" :alt="altDe(1)" class="size-full object-cover" />
+    </button>
+    <button type="button" :class="[PAVE, 'relative']" :aria-label="t('accueil.visionneuse.agrandir')" @click="ouvrir(2)">
       <img :src="images[2]" :alt="altDe(2)" class="size-full object-cover" />
-      <div
+      <span
         v-if="images.length > 3"
         class="absolute inset-0 grid place-items-center bg-black/65 text-[20px]/[1.4] font-bold text-white"
       >
         +{{ images.length - 3 }}
-      </div>
-    </div>
+      </span>
+    </button>
   </div>
+
+  <FilVisionneusePhotos v-model="index" :images="images" :alts="images.map((_, i) => altDe(i))" />
 </template>
 
 <script setup lang="ts">
@@ -40,6 +51,13 @@ const props = withDefaults(defineProps<{
    */
   alt?: string
 }>(), { alt: '' })
+
+const { t } = useI18n()
+const PAVE = 'block size-full cursor-zoom-in overflow-hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-af-chocolat'
+
+/** Photo ouverte en grand ; `null` = visionneuse fermée. */
+const index = ref<number | null>(null)
+const ouvrir = (i: number) => { index.value = i }
 
 const altDe = (i: number) => props.alts?.[i] || props.alt
 </script>

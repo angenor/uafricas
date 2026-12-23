@@ -26,7 +26,25 @@
       "titre": "Jokkool ak nun",
       "description": "Ngir benn laaj, benn xalaat walla benn ndigal ci liggéey ànd."
     },
-    "meta_description": "AfricanS, Afrikeen, doomi Afrig yu bitim réew, Nasioŋ ak yokkute gu yàgg. Xamal aplikaasioŋ yu Afrig gu mat."
+    "meta_description": "AfricanS, Afrikeen, doomi Afrig yu bitim réew, Nasioŋ ak yokkute gu yàgg. Xamal aplikaasioŋ yu Afrig gu mat.",
+    "sur": "Ngir gis ci AfricanS",
+    "credit": "Nataal: {credit}",
+    "site": {
+      "libelle": "Bérab bu ñu war a gis",
+      "action": "Xool bérab bi"
+    },
+    "plat": {
+      "libelle": "Ñam bu ñu war a mos",
+      "action": "Xool njaxas mi"
+    },
+    "personnalite": {
+      "libelle": "Ku siiw",
+      "action": "Jàng ay xibaaram"
+    },
+    "decouverte": {
+      "libelle": "Lu ñu sos ngir xam",
+      "action": "Ubbi atelie bi"
+    }
   },
   "histoire": {
     "titre": "Ndax xam nga taariixu Afrig ?",
@@ -752,6 +770,158 @@
     "geste": {
       "voir": "Xool",
       "lire": "Jàng"
+    }
+  },
+  "visionneuse": {
+    "aria": "Nataal bu mag",
+    "agrandir": "Xool nataal bi ci mag",
+    "precedente": "Nataal bi jiitu",
+    "suivante": "Nataal bi ci topp"
+  },
+  "tetes": {
+    "message": "Xibaar",
+    "proverbe": "Léeb",
+    "citation": "Wax",
+    "document": "Ngir jàng",
+    "pratique": "Jëf ju baax",
+    "verite": "Dëgg walla fen?",
+    "idee": "Xalaat",
+    "avis": "Yéggle ngir wut",
+    "annonce": "Yéggle",
+    "sejour": "Noflaay bu am njariñ",
+    "expert": "Xam-xam",
+    "salle": "Néeg bu ubbeeku",
+    "video": "Widewo",
+    "radio": "Ci rajo bi",
+    "pays": "Réew",
+    "lieu": "Bérab",
+    "plat": "Njaxas",
+    "personnalite": "Ku siiw",
+    "opportunite": "Yoon",
+    "profil": "Mbiri",
+    "relaye": "{nom} séddoo na lii"
+  },
+  "formulaires": {
+    "vers": "Dinañu ko yónnee {app}",
+    "etape": "Laaj {n} ci {total}",
+    "facultatif": "(du lu war)",
+    "choisir_pays": "Tànnal réew",
+    "choisir_langue": "Tànnal làkk",
+    "precedente": "Laaj bi jiitu",
+    "complet": "Formileer bu mat",
+    "passer": "Wacc",
+    "suivant": "Ci topp",
+    "envoi": "Mi ngi yónnee…",
+    "merci": "Jërëjëf!",
+    "retour_fil": "Dellu ci fil bi",
+    "erreurs": {
+      "vide": "Tontu, su la neexee.",
+      "court": "Lu néew lépp {n} araf.",
+      "long": "{n} araf lu ëpp.",
+      "envoi": "Yónnee bi antuwul. Jéemaatal."
+    },
+    "proverbe": {
+      "nom": "Dire un proverbe",
+      "bouton": "Donner ce proverbe",
+      "apres": "Il paraît dans le fil et dans Codimoi.",
+      "texte": {
+        "question": "Que dit-on chez vous ?",
+        "exemple": "Toute calebasse a son couvercle."
+      },
+      "sens": {
+        "question": "Que veut-il dire ?",
+        "exemple": "Chacun finit par rencontrer la personne qui lui correspond."
+      },
+      "pays": {
+        "question": "De quel pays vient-il ?"
+      },
+      "peuple": {
+        "question": "Dans quelle langue, ou chez quel peuple ?",
+        "exemple": "Wolof"
+      }
+    },
+    "mot": {
+      "nom": "Apprendre un mot",
+      "bouton": "Donner ce mot",
+      "apres": "L’équipe d’AfroLang le relit, puis il entre au lexique.",
+      "mot": {
+        "question": "Quel mot ?",
+        "exemple": "jant"
+      },
+      "sens": {
+        "question": "Que veut-il dire, en français ?",
+        "exemple": "soleil"
+      },
+      "langue": {
+        "question": "Dans quelle langue ?"
+      },
+      "prononciation": {
+        "question": "Comment se prononce-t-il ?",
+        "exemple": "djannt"
+      }
+    },
+    "verite": {
+      "nom": "Corriger une idée reçue",
+      "bouton": "Proposer",
+      "apres": "Elle paraît dans FactCheck et dans le fil.",
+      "texte": {
+        "question": "Qu’entend-on dire ?",
+        "exemple": "Les pyramides n’existent qu’en Égypte."
+      },
+      "realite": {
+        "question": "Et en vérité ?",
+        "exemple": "Le Soudan en compte davantage : plus de 200, autour de Méroé."
+      },
+      "source": {
+        "question": "Sur quoi vous appuyez-vous ?",
+        "exemple": "Un livre, un site, un témoin"
+      }
+    },
+    "idee": {
+      "nom": "Proposer une idée",
+      "bouton": "Lancer mon idée",
+      "apres": "Elle paraît dans IdeaForces : la communauté peut la soutenir.",
+      "theme": {
+        "question": "Quel thème ?"
+      },
+      "titre": {
+        "question": "Votre idée, en une phrase ?",
+        "exemple": "Une heure de langue maternelle par semaine dans chaque école"
+      },
+      "probleme": {
+        "question": "Quel problème règle-t-elle ?",
+        "exemple": "Les enfants apprennent mieux quand ils comprennent la langue du maître."
+      },
+      "comment": {
+        "question": "Comment la mettre en œuvre ?",
+        "exemple": "Former deux enseignants par école, commencer par dix écoles pilotes."
+      },
+      "pays": {
+        "question": "Pour quel pays ?"
+      }
+    },
+    "pratique": {
+      "nom": "Saluer un bon geste",
+      "bouton": "Saluer ce geste",
+      "apres": "Il paraît dans Goodways et dans le fil.",
+      "titre": {
+        "question": "Quel geste, en quelques mots ?",
+        "exemple": "Toute la ville au crépissage"
+      },
+      "texte": {
+        "question": "Qu’avez-vous vu de bien ?",
+        "exemple": "Une fois par an, chacun apporte sa part de terre."
+      },
+      "refaire": {
+        "question": "Comment le refaire ailleurs ?",
+        "exemple": "Fixer une date, prévenir les familles, partager les outils."
+      },
+      "categorie": {
+        "question": "De quel genre ?"
+      },
+      "pays": {
+        "question": "Dans quel pays ?"
+      }
     }
   }
 }

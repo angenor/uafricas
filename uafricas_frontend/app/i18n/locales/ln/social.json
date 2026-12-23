@@ -142,7 +142,23 @@
       "c": "Nakotala yango."
     },
     "afficher_liste_amis": "Lakisa liste ya baninga",
-    "masquer_liste_amis": "Bomba liste ya baninga"
+    "masquer_liste_amis": "Bomba liste ya baninga",
+    "envoi_echec": "Kotinda elongi te. Meka lisusu.",
+    "micro_refuse": "Mikro ezali te: pesa nzela na navigateur na yo.",
+    "photo": "Foto",
+    "pause": "Telemisa",
+    "ecouter_vocal": "Yoka nsango ya mongongo",
+    "animaux": "Banyama zomi na mibale",
+    "annuler_vocal": "Longola nsango ya mongongo",
+    "enregistrement": "Ezali kokanga…",
+    "envoyer_vocal": "Tinda nsango ya mongongo",
+    "envoyer_photo": "Tinda foto",
+    "enregistrer_vocal": "Kanga nsango ya mongongo",
+    "apercu": {
+      "photo": "Foto",
+      "voix": "Nsango ya mongongo",
+      "animal": "Nyama moko"
+    }
   },
   "salle": {
     "preparation": "Ezali kobongisa ndako…",

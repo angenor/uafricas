@@ -92,7 +92,9 @@
   "carte": {
     "explication": "Explicação",
     "explication_deux_points": "Explicação:",
-    "non_specifie": "Não especificado"
+    "non_specifie": "Não especificado",
+    "que_veut_dire": "O que quer dizer?",
+    "que_dit": "O que diz?"
   },
   "modale": {
     "vues_non_comptees": "(visualizações não contabilizadas)",

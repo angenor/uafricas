@@ -92,7 +92,9 @@
   "carte": {
     "explication": "Incazelo",
     "explication_deux_points": "Incazelo:",
-    "non_specifie": "Akuchaziwe"
+    "non_specifie": "Akuchaziwe",
+    "que_veut_dire": "Kusho ukuthini?",
+    "que_dit": "Kuthini?"
   },
   "modale": {
     "vues_non_comptees": "(ukubukwa akubalwanga)",
