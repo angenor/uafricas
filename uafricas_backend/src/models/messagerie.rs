@@ -40,6 +40,12 @@ pub struct MessageRow {
     pub animal: Option<String>,
     pub fichier: Option<String>,
     pub duree_s: Option<i16>,
+    /// Message cité (migration 94).
+    pub reponse_a_id: Option<Uuid>,
+    pub cite_expediteur_id: Option<Uuid>,
+    pub cite_contenu: Option<String>,
+    pub cite_genre: Option<String>,
+    pub cite_supprime: Option<bool>,
 }
 
 impl MessageRow {
@@ -47,7 +53,18 @@ impl MessageRow {
     pub fn to_response(&self, lecteur: Uuid) -> MessageResponse {
         let supprime = self.deleted_at.is_some();
         let media = !supprime && self.genre != "texte";
+        let reponse_a = match (self.reponse_a_id, self.cite_expediteur_id) {
+            (Some(id), Some(expediteur_id)) => Some(CitationMessage::de(
+                id,
+                expediteur_id,
+                self.cite_contenu.as_deref(),
+                self.cite_genre.as_deref(),
+                self.cite_supprime.unwrap_or(false),
+            )),
+            _ => None,
+        };
         MessageResponse {
+            reponse_a,
             id: self.id,
             expediteur_id: self.expediteur_id,
             // FR-028 : un message supprimé n'expose plus son contenu
@@ -189,6 +206,9 @@ pub struct ConversationResponse {
 
 #[derive(Debug, Default, Serialize)]
 pub struct MessageResponse {
+    /// Le message auquel celui-ci répond (migration 94).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reponse_a: Option<CitationMessage>,
     pub id: Uuid,
     pub expediteur_id: Uuid,
     pub contenu: Option<String>,
@@ -265,5 +285,43 @@ pub fn evt_non_lus(conversation_id: Uuid, non_lus: i64) -> serde_json::Value {
         "type": "non_lus",
         "conversation_id": conversation_id,
         "non_lus": non_lus,
+    })
+}
+
+/// Rappel du message cité : un extrait, jamais un fichier.
+#[derive(Debug, Clone, Default, Serialize)]
+pub struct CitationMessage {
+    pub id: Uuid,
+    pub expediteur_id: Uuid,
+    /// Extrait du texte ; vide pour une photo, une voix, un animal, ou un message supprimé.
+    pub extrait: String,
+    /// `texte`, `photo`, `voix`, `animal` ; `supprime` si le message a été retiré.
+    pub genre: String,
+}
+
+impl CitationMessage {
+    pub fn de(id: Uuid, expediteur_id: Uuid, contenu: Option<&str>, genre: Option<&str>, supprime: bool) -> Self {
+        let genre = if supprime { "supprime".to_string() } else { genre.unwrap_or("texte").to_string() };
+        let extrait = if genre == "texte" { tronquer(contenu.unwrap_or(""), 120) } else { String::new() };
+        CitationMessage { id, expediteur_id, extrait, genre }
+    }
+}
+
+/// `{ type: "messages_lus", conversation_id, lecteur_id, lu_at }` : à l'expéditeur.
+pub fn evt_messages_lus(conversation_id: Uuid, lecteur_id: Uuid, lu_at: DateTime<Utc>) -> serde_json::Value {
+    serde_json::json!({
+        "type": "messages_lus",
+        "conversation_id": conversation_id,
+        "lecteur_id": lecteur_id,
+        "lu_at": lu_at,
+    })
+}
+
+/// `{ type: "ecrit", conversation_id, auteur_id }` : l'ami est en train d'écrire.
+pub fn evt_ecrit(conversation_id: Uuid, auteur_id: Uuid) -> serde_json::Value {
+    serde_json::json!({
+        "type": "ecrit",
+        "conversation_id": conversation_id,
+        "auteur_id": auteur_id,
     })
 }

@@ -158,7 +158,13 @@
       "photo": "Photo",
       "voix": "Voice message",
       "animal": "An animal"
-    }
+    },
+    "repondre": "Reply",
+    "reponse_a": "Replying to {nom}",
+    "annuler_reponse": "Cancel reply",
+    "vous": "You",
+    "vu": "Seen",
+    "ecrit": "{prenom} is typing…"
   },
   "salle": {
     "preparation": "Preparing the room…",
@@ -207,7 +213,8 @@
     "vous_appelle_visio": "is video calling you…",
     "vous_appelle": "is calling you…",
     "refuser_aria": "Decline the call",
-    "accepter_aria": "Accept the call"
+    "accepter_aria": "Accept the call",
+    "sans_camera": "Camera unavailable: the call uses the microphone only"
   },
   "annuaire": {
     "rechercher_placeholder": "Search for a member…",
@@ -395,6 +402,17 @@
     "complet": "See the full profile",
     "signaler": "Report",
     "merci": "Thank you. The team will look at this profile.",
-    "profil": "Profile"
+    "profil": "Profile",
+    "chiffre_amis": "friend | friends",
+    "chiffre_publications": "post | posts",
+    "chiffre_defis": "challenge taken | challenges taken",
+    "originaire": "Originally from {pays}",
+    "en_commun": "In common",
+    "communs": "{n} mutual friend: {nom} | {n} mutual friends, including {nom}",
+    "africanite": "Their Africanité",
+    "amis_de": "{prenom}’s friends",
+    "chercher_ami": "Search a friend",
+    "aucun_ami": "No friend matches.",
+    "voir_amis": "See {prenom}’s friends"
   }
 }

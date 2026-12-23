@@ -67,6 +67,15 @@ export interface MessageAPI {
   /** Adresse signée pour moi seul (12 h), relative à l'API. */
   media_url?: string
   duree_s?: number
+  /** Le message cité (migration 94) : un extrait, jamais un fichier. */
+  reponse_a?: CitationMessageAPI
+}
+
+export interface CitationMessageAPI {
+  id: string
+  expediteur_id: string
+  extrait: string
+  genre: 'texte' | 'photo' | 'voix' | 'animal' | 'supprime'
 }
 
 export interface ReactionMessageAPI {
@@ -82,7 +91,7 @@ interface ApiResponse<T> {
 
 // Évènements SSE (discriminés par `type`)
 export interface EvenementSse {
-  type: 'message' | 'message_supprime' | 'non_lus' | 'demande_recue' | 'demande_acceptee' | 'reaction'
+  type: 'message' | 'message_supprime' | 'non_lus' | 'demande_recue' | 'demande_acceptee' | 'reaction' | 'messages_lus' | 'ecrit'
   conversation_id?: string
   message?: MessageAPI
   message_id?: string
@@ -92,7 +101,16 @@ export interface EvenementSse {
   utilisateur?: MembreLightAPI
   membre_id?: string
   animal?: string | null
+  /** `messages_lus` : l'ami qui a lu, et quand. */
+  lecteur_id?: string
+  lu_at?: string
+  /** `ecrit` : l'ami en train d'écrire. */
+  auteur_id?: string
 }
+
+/** Pas plus d'un signal « écrit » toutes les 3 s par conversation. */
+const dernierSignalEcriture = new Map<string, number>()
+const minuteriesEcrit = new Map<string, ReturnType<typeof setTimeout>>()
 
 export const useMessagerie = () => {
   const config = useRuntimeConfig()
@@ -190,14 +208,26 @@ export const useMessagerie = () => {
     }
   }
 
-  const envoyerMessage = async (amiId: string, contenu: string): Promise<MessageAPI | null> => {
+  /** Amis en train d'écrire (« … écrit ») : identifiant → vrai. */
+  const ecritPar = useState<Record<string, boolean>>('messagerie:ecrit', () => ({}))
+
+  const signalerEcriture = (amiId: string): void => {
+    const maintenant = Date.now()
+    if (maintenant - (dernierSignalEcriture.get(amiId) ?? 0) < 3000) return
+    dernierSignalEcriture.set(amiId, maintenant)
+    $fetch(`${apiBase}/api/messagerie/conversations/${amiId}/ecrit`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', ...authHeaders() }, body: {},
+    }).catch(() => { /* sans conséquence */ })
+  }
+
+  const envoyerMessage = async (amiId: string, contenu: string, reponseA?: string): Promise<MessageAPI | null> => {
     try {
       const r = await $fetch<ApiResponse<{ message: MessageAPI }>>(
         `${apiBase}/api/messagerie/conversations/${amiId}/messages`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', ...authHeaders() },
-          body: { contenu },
+          body: reponseA ? { contenu, reponse_a: reponseA } : { contenu },
         },
       )
       if (r.success && r.data) {
@@ -382,6 +412,10 @@ export const useMessagerie = () => {
           ]
         }
 
+        if (evt.message.expediteur_id !== moi && ecritPar.value[evt.message.expediteur_id]) {
+          const { [evt.message.expediteur_id]: _, ...reste } = ecritPar.value
+          ecritPar.value = reste
+        }
         if (estOuverte) {
           ajouterMessageSiAbsent(evt.message)
           if (amiId) await marquerLue(amiId)
@@ -408,6 +442,26 @@ export const useMessagerie = () => {
         }
         break
       }
+      case 'messages_lus': {
+        // « Vu » : mes messages de cette conversation sont lus.
+        if (evt.lecteur_id && conversationOuverte.value === evt.lecteur_id) {
+          const quand = evt.lu_at ?? new Date().toISOString()
+          messages.value = messages.value.map(m =>
+            m.expediteur_id === moi && !m.lu_at ? { ...m, lu_at: quand } : m)
+        }
+        break
+      }
+      case 'ecrit': {
+        const qui = evt.auteur_id
+        if (!qui) break
+        ecritPar.value = { ...ecritPar.value, [qui]: true }
+        clearTimeout(minuteriesEcrit.get(qui))
+        minuteriesEcrit.set(qui, setTimeout(() => {
+          const { [qui]: _, ...reste } = ecritPar.value
+          ecritPar.value = reste
+        }, 5000))
+        break
+      }
       case 'demande_acceptee': {
         // Un nouvel ami → recharger la liste pour faire apparaître sa conversation
         await listerConversations()
@@ -420,6 +474,8 @@ export const useMessagerie = () => {
   }
 
   return {
+    ecritPar,
+    signalerEcriture,
     reagirMessage,
     amisPresence,
     listerAmisPresence,

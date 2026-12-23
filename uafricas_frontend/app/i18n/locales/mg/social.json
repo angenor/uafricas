@@ -158,7 +158,13 @@
       "photo": "Sary",
       "voix": "Hafatra feo",
       "animal": "Biby iray"
-    }
+    },
+    "repondre": "Répondre",
+    "reponse_a": "Réponse à {nom}",
+    "annuler_reponse": "Annuler la réponse",
+    "vous": "Vous",
+    "vu": "Vu",
+    "ecrit": "{prenom} écrit…"
   },
   "salle": {
     "preparation": "Eo am-panomanana ny efitrano…",
@@ -207,7 +213,8 @@
     "vous_appelle_visio": "miantso anao an-tsary…",
     "vous_appelle": "miantso anao…",
     "refuser_aria": "Handà ny antso",
-    "accepter_aria": "Hanaiky ny antso"
+    "accepter_aria": "Hanaiky ny antso",
+    "sans_camera": "Caméra indisponible : l’appel se fait au micro seul"
   },
   "annuaire": {
     "rechercher_placeholder": "Hikaroka mpikambana…",
@@ -395,6 +402,17 @@
     "complet": "Hijery ny mombamomba feno",
     "signaler": "Hitaraina",
     "merci": "Misaotra. Hojeren’ny ekipa ity mombamomba ity.",
-    "profil": "Mombamomba"
+    "profil": "Mombamomba",
+    "chiffre_amis": "ami | amis",
+    "chiffre_publications": "publication | publications",
+    "chiffre_defis": "défi relevé | défis relevés",
+    "originaire": "Pays d’origine : {pays}",
+    "en_commun": "En commun",
+    "communs": "{n} ami en commun : {nom} | {n} amis en commun, dont {nom}",
+    "africanite": "Son Africanité",
+    "amis_de": "Les amis de {prenom}",
+    "chercher_ami": "Chercher un ami",
+    "aucun_ami": "Aucun ami ne correspond.",
+    "voir_amis": "Voir les amis de {prenom}"
   }
 }

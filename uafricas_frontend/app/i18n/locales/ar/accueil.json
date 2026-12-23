@@ -923,5 +923,9 @@
         "question": "Dans quel pays ?"
       }
     }
+  },
+  "haut_du_fil": {
+    "libelle": "أعلى الصفحة",
+    "aria": "العودة إلى أعلى الصفحة"
   }
 }

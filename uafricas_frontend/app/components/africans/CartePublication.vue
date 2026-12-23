@@ -1,5 +1,5 @@
 <template>
-  <article class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
+  <article class="relative overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
     <!-- ── Dans le fil : l'anatomie de la maquette v2 ──
          en tête, ce que c'est (un dessin, « Un proverbe », d'où) ; l'auteur
          signe en bas. Le bandeau coloré des modules n'y paraît plus. -->
@@ -8,8 +8,18 @@
         <AfricansAvatar :src="auteur.photo" :nom="auteur.nom" :taille="22" />
         <b class="font-semibold text-af-encre">{{ t('accueil.tetes.relaye', { nom: auteur.nom }) }}</b>
       </p>
-      <header class="flex items-center gap-3 px-[18px] pt-[14px] pb-2.5">
-        <span class="grid size-11 shrink-0 place-items-center rounded-full" :style="{ background: SORTES_FIL[tete.sorte].teinte }">
+      <!-- Sans photo, certaines cartes (un avis de recherche, une annonce…)
+           portent leur dessin en grand, en haut à droite, comme la maquette. -->
+      <span
+        v-if="vignette"
+        class="absolute end-3.5 top-3.5 grid size-28 place-items-center rounded-lg"
+        :style="{ background: SORTES_FIL[tete.sorte].teinte }"
+        aria-hidden="true"
+      >
+        <FilIcone :nom="SORTES_FIL[tete.sorte].icone" class="size-[74px]" />
+      </span>
+      <header class="flex items-center gap-3 px-[18px] pt-[14px] pb-2.5" :class="{ 'pe-[136px]': vignette }">
+        <span v-if="!vignette" class="grid size-11 shrink-0 place-items-center rounded-full" :style="{ background: SORTES_FIL[tete.sorte].teinte }">
           <FilIcone :nom="SORTES_FIL[tete.sorte].icone" class="size-8" />
         </span>
         <p class="min-w-0 flex-1 text-[14px]/[1.4] font-bold text-af-encre">
@@ -64,17 +74,25 @@
       </AfricansEtiquette>
     </header>
 
-    <p v-if="titre && tete" role="heading" aria-level="3" class="px-[18px] pb-1.5 text-[20px]/[1.35] font-bold text-af-encre">{{ titre }}</p>
+    <p
+      v-if="titre && tete"
+      role="heading"
+      aria-level="3"
+      class="ps-[18px] pb-1.5 font-bold text-af-encre"
+      :class="vignette ? 'min-h-[66px] pe-[136px] text-[24px]/[1.25]' : 'pe-[18px] text-[20px]/[1.35]'"
+    >
+      {{ titre }}
+    </p>
     <h3 v-else-if="titre" class="px-4 pb-1 text-[14px]/[1.4] font-bold first:pt-4">{{ titre }}</h3>
 
     <!-- `texte` : une publication libre y rend ses @ et # cliquables. -->
     <slot name="texte">
-      <p v-if="texte" class="pb-3 whitespace-pre-line text-af-corps" :class="tete ? 'px-[18px] text-[16px]/[1.5]' : 'px-4 text-[14px]/[1.4]'">
+      <p v-if="texte" class="pb-3 whitespace-pre-line text-af-corps" :class="tete ? ['ps-[18px] text-[16px]/[1.5]', vignette ? 'pe-[136px]' : 'pe-[18px]'] : 'px-4 text-[14px]/[1.4]'">
         {{ texte }}
       </p>
     </slot>
 
-    <div v-if="etiquettes?.length" class="flex flex-wrap gap-2 pb-3" :class="tete ? 'px-[18px]' : 'px-4'">
+    <div v-if="etiquettes?.length" class="flex flex-wrap gap-2 pb-3" :class="tete ? ['ps-[18px]', vignette ? 'pe-[136px]' : 'pe-[18px]'] : 'px-4'">
       <AfricansEtiquette v-for="e in etiquettes" :key="e">{{ e }}</AfricansEtiquette>
     </div>
 
@@ -173,6 +191,11 @@ defineEmits<{ jaime: [], commenter: [], partager: [] }>()
 const reactionsFil = inject(CLE_REACTIONS_FIL, null)
 const teteFil = inject(CLE_TETE_FIL, null)
 const tete = computed(() => teteFil?.value ?? null)
+
+/** Sortes qui, sans photo, montrent leur dessin en grand (maquette : `vignette`). */
+const SORTES_VIGNETTE = new Set(['avis', 'annonce', 'sejour', 'expert'])
+const vignette = computed(() =>
+  !!tete.value && !tete.value.relaye && !props.images?.length && SORTES_VIGNETTE.has(tete.value.sorte))
 /** « Guinée · Peul · Codimoi » : le lieu de l'auteur, puis l'application. */
 const ligneOu = computed(() => [props.auteur?.lieu, tete.value?.application].filter(Boolean).join(' · '))
 

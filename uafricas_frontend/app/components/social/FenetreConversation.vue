@@ -43,7 +43,7 @@ const heureLa = computed(() => {
   const h = heureDansPays(props.iso2, locale.value)
   return h ? `${h}, ${nomTerritoire(props.iso2 ?? '', props.iso2)}` : null
 })
-const { conversations, messages, chargementMessages, ouvrirConversation, fermerConversation, envoyerMessage, supprimerMessage, reagirMessage, envoyerAnimal, envoyerMedia } = useMessagerie()
+const { conversations, messages, chargementMessages, ouvrirConversation, fermerConversation, envoyerMessage, supprimerMessage, reagirMessage, envoyerAnimal, envoyerMedia, ecritPar, signalerEcriture } = useMessagerie()
 const apiBase = useRuntimeConfig().public.apiBaseUrl as string
 const urlFichier = (m: MessageAPI) => (m.media_url ? `${apiBase}${m.media_url}` : '')
 
@@ -187,12 +187,42 @@ const defilerEnBas = async () => {
   if (filRef.value) filRef.value.scrollTop = filRef.value.scrollHeight
 }
 
+// ── Répondre à un message (maquette : « citer ») ──
+const cite = ref<MessageAPI | null>(null)
+const champ = ref<HTMLTextAreaElement | null>(null)
+const extraitDe = (genre: string | undefined, contenu: string | null | undefined): string => {
+  if (genre === 'photo') return t('social.messagerie.apercu.photo')
+  if (genre === 'voix') return t('social.messagerie.apercu.voix')
+  if (genre === 'animal') return t('social.messagerie.apercu.animal')
+  if (genre === 'supprime') return t('social.messagerie.message_supprime')
+  return contenu ?? ''
+}
+const auteurDe = (id: string) => id === moi.value ? t('social.messagerie.vous') : props.ami.prenom
+const citer = (m: MessageAPI) => {
+  cite.value = m
+  palette.value = null
+  nextTick(() => champ.value?.focus())
+}
+
+// « … écrit » : signalé à l'ami pendant la frappe, au plus toutes les 3 s.
+watch(brouillon, (v) => { if (v.trim()) signalerEcriture(props.ami.id) })
+const amiEcrit = computed(() => !!ecritPar.value[props.ami.id])
+watch(amiEcrit, (v) => { if (v) defilerEnBas() })
+
+// « Vu » : sous mon dernier message, s'il est lu et que l'ami n'a pas répondu depuis.
+const vuDernier = computed(() => {
+  const d = messages.value[messages.value.length - 1]
+  return !!d && d.expediteur_id === moi.value && !!d.lu_at && !d.supprime
+})
+
 const envoyer = async () => {
   if (!peutEnvoyer.value || envoiEnCours.value) return
   const contenu = brouillon.value
+  const reponseA = cite.value?.id
   brouillon.value = ''
+  cite.value = null
   envoiEnCours.value = true
-  await envoyerMessage(props.ami.id, contenu)
+  await envoyerMessage(props.ami.id, contenu, reponseA)
   envoiEnCours.value = false
   defilerEnBas()
 }
@@ -324,6 +354,17 @@ const direRapide = async (texte: string) => {
             >
               <font-awesome-icon icon="fa-solid fa-face-smile" class="text-[13px]" />
             </button>
+            <!-- Répondre en citant ce message -->
+            <button
+              v-if="!m.supprime && !verrouillee"
+              type="button"
+              class="opacity-0 group-hover:opacity-100 focus:opacity-100 p-1 text-af-atone-2 hover:text-af-chocolat transition shrink-0"
+              :aria-label="t('social.messagerie.repondre')"
+              :title="t('social.messagerie.repondre')"
+              @click="citer(m)"
+            >
+              <font-awesome-icon icon="fa-solid fa-reply" class="text-[12px] rtl:-scale-x-100" />
+            </button>
 
             <div class="flex min-w-0 flex-col" :class="m.expediteur_id === moi ? 'items-end' : 'items-start'">
               <div
@@ -337,6 +378,10 @@ const direRapide = async (texte: string) => {
                 @touchend="annulerAppui"
                 @touchmove.passive="annulerAppui"
               >
+                <span v-if="m.reponse_a && !m.supprime" class="mb-1 block rounded-sm border-s-2 border-current bg-af-encre/[0.06] py-0.5 ps-2 pe-1.5 text-[12px] opacity-85">
+                  <b class="block font-semibold">{{ auteurDe(m.reponse_a.expediteur_id) }}</b>
+                  <span class="line-clamp-2">{{ extraitDe(m.reponse_a.genre, m.reponse_a.extrait) }}</span>
+                </span>
                 <span v-if="m.supprime" class="italic opacity-70">
                   <font-awesome-icon icon="fa-solid fa-ban" class="me-1 text-[11px]" />{{ t('social.messagerie.message_supprime') }}
                 </span>
@@ -435,6 +480,16 @@ const direRapide = async (texte: string) => {
           </div>
         </div>
         </template>
+
+        <p v-if="vuDernier && !amiEcrit" class="flex items-center justify-end gap-1.5 pe-1 text-[11.5px] text-af-atone">
+          <AfricansAvatar :nom="`${ami.prenom} ${ami.nom}`" :src="urlMedia(ami.photoUrl)" :taille="14" />{{ t('social.messagerie.vu') }}
+        </p>
+        <div v-if="amiEcrit" class="flex items-end gap-2" role="status" :aria-label="t('social.messagerie.ecrit', { prenom: ami.prenom })">
+          <AfricansAvatar :nom="`${ami.prenom} ${ami.nom}`" :src="urlMedia(ami.photoUrl)" :taille="22" />
+          <span class="inline-flex items-center gap-1 rounded-lg rounded-es-sm bg-af-sable px-3.5 py-3" aria-hidden="true">
+            <i v-for="k in 3" :key="k" class="size-1.5 animate-pulse rounded-full bg-af-atone" :style="{ animationDelay: `${k * 150}ms` }" />
+          </span>
+        </div>
       </template>
     </div>
 
@@ -490,7 +545,18 @@ const direRapide = async (texte: string) => {
           </button>
         </div>
 
-        <form v-else class="flex items-end gap-1.5" @submit.prevent="envoyer">
+        <div v-if="cite && enreg === null" class="mb-2 flex items-center gap-2 rounded-lg border-s-2 border-af-chocolat bg-af-fond py-1.5 ps-2.5 pe-1">
+          <font-awesome-icon icon="fa-solid fa-reply" class="text-[12px] text-af-chocolat rtl:-scale-x-100" aria-hidden="true" />
+          <span class="min-w-0 flex-1 text-[12.5px]/[1.35] text-af-corps">
+            <b class="font-semibold text-af-encre">{{ t('social.messagerie.reponse_a', { nom: auteurDe(cite.expediteur_id) }) }}</b>
+            <span class="block truncate">{{ extraitDe(cite.genre, cite.contenu) }}</span>
+          </span>
+          <button type="button" class="grid size-8 place-items-center rounded-full text-af-atone hover:bg-af-surface hover:text-af-encre" :aria-label="t('social.messagerie.annuler_reponse')" @click="cite = null">
+            <font-awesome-icon icon="fa-solid fa-xmark" />
+          </button>
+        </div>
+
+        <form v-if="enreg === null" class="flex items-end gap-1.5" @submit.prevent="envoyer">
           <label class="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-af-chocolat hover:bg-af-fond" :title="t('social.messagerie.envoyer_photo')">
             <svg viewBox="0 0 24 24" class="size-[22px] fill-none stroke-current" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2" /><circle cx="12" cy="12.5" r="3.5" /><path d="M8 5l1.5-2h5L16 5" /></svg>
             <span class="sr-only">{{ t('social.messagerie.envoyer_photo') }}</span>
@@ -509,6 +575,7 @@ const direRapide = async (texte: string) => {
           </button>
           <div class="min-w-0 flex-1">
             <textarea
+              ref="champ"
               v-model="brouillon"
               rows="1"
               :maxlength="CONTENU_MAX"

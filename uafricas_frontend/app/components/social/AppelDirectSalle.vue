@@ -88,10 +88,33 @@ const gererAppel = (call: MediaConnection) => {
   })
 }
 
+/** Caméra indisponible (absente, refusée, prise par une autre application) :
+ *  l'appel continue au micro seul, plutôt que d'échouer. */
+const sansCamera = ref(false)
+
+const obtenirFluxLocal = async (): Promise<MediaStream> => {
+  const essais: MediaStreamConstraints[] = [
+    { video: true, audio: true },
+    { audio: true },
+    { video: true },
+  ]
+  let derniere: unknown
+  for (const c of essais) {
+    try {
+      const flux = await navigator.mediaDevices.getUserMedia(c)
+      sansCamera.value = flux.getVideoTracks().length === 0
+      if (sansCamera.value) cameraActive.value = false
+      return flux
+    }
+    catch (e) { derniere = e }
+  }
+  throw derniere
+}
+
 const demarrer = async () => {
   // 1. Flux local (caméra + micro).
   try {
-    fluxLocal = await navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+    fluxLocal = await obtenirFluxLocal()
     // Applique l'état initial de la caméra (coupée pour un appel « normal »).
     fluxLocal.getVideoTracks().forEach((t) => { t.enabled = cameraActive.value })
     if (videoLocal.value) videoLocal.value.srcObject = fluxLocal
@@ -170,6 +193,7 @@ const basculerMicro = () => {
   fluxLocal?.getAudioTracks().forEach((t) => { t.enabled = microActif.value })
 }
 const basculerCamera = () => {
+  if (sansCamera.value) return
   cameraActive.value = !cameraActive.value
   fluxLocal?.getVideoTracks().forEach((t) => { t.enabled = cameraActive.value })
 }
@@ -299,7 +323,7 @@ onBeforeUnmount(() => {
   <div
     ref="racine"
     :style="styleFenetre"
-    class="fixed z-[80] bg-af-encre flex flex-col overflow-hidden shadow-md border border-white/10"
+    class="fixed z-[990] bg-af-encre flex flex-col overflow-hidden shadow-md border border-white/10"
     :class="[deplace ? 'select-none' : '', plein ? 'rounded-none' : 'rounded-lg']"
   >
     <!-- En-tête (zone de déplacement) -->
@@ -441,9 +465,11 @@ onBeforeUnmount(() => {
       </button>
       <button
         type="button"
-        class="w-12 h-12 rounded-full flex items-center justify-center transition"
+        class="w-12 h-12 rounded-full flex items-center justify-center transition disabled:opacity-50"
         :class="cameraActive ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-af-faux text-white'"
-        :aria-label="cameraActive ? t('social.salle.couper_camera') : t('social.salle.activer_camera')"
+        :aria-label="sansCamera ? t('social.appel.sans_camera') : cameraActive ? t('social.salle.couper_camera') : t('social.salle.activer_camera')"
+        :title="sansCamera ? t('social.appel.sans_camera') : undefined"
+        :disabled="sansCamera"
         @click="basculerCamera"
       >
         <font-awesome-icon :icon="cameraActive ? 'fa-solid fa-video' : 'fa-solid fa-video-slash'" />

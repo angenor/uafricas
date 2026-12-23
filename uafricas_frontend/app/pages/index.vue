@@ -494,6 +494,7 @@ onMounted(async () => {
           </button>
         </template>
         <FilFinDuFil v-else :vide="!cartes.length" :filtre="filtre" @revoir="toutRevoir" @publier="ouvrirComposeur()" />
+        <ClientOnly><FilHautDuFil /></ClientOnly>
       </template>
 
     </div>

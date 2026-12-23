@@ -101,7 +101,10 @@
     "bandeau": "Avis de recherche : aidez à retrouver cette personne",
     "retrouvee": "Cette personne a été retrouvée.",
     "voir_avis": "Voir l'avis",
-    "action": "recherche une personne perdue de vue"
+    "action": "recherche une personne perdue de vue",
+    "je_crois_la": "Je crois la connaître",
+    "je_crois_le": "Je crois le connaître",
+    "je_crois": "Je crois connaître cette personne"
   },
   "photo_de": "Photo de {nom}",
   "photo_indisponible": "Photo non disponible",

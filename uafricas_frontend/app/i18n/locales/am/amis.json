@@ -101,7 +101,10 @@
     "bandeau": "የፍለጋ ማስታወቂያ፦ ይህን ሰው ለማግኘት ያግዙ",
     "retrouvee": "ይህ ሰው ተገኝቷል።",
     "voir_avis": "ማስታወቂያውን አሳይ",
-    "action": "የተራራቀውን ሰው እየፈለገ ነው"
+    "action": "የተራራቀውን ሰው እየፈለገ ነው",
+    "je_crois_la": "Je crois la connaître",
+    "je_crois_le": "Je crois le connaître",
+    "je_crois": "Je crois connaître cette personne"
   },
   "photo_de": "የ{nom} ፎቶ",
   "photo_indisponible": "ፎቶ አይገኝም",

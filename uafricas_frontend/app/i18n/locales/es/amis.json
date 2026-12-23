@@ -101,7 +101,10 @@
     "bandeau": "Aviso de búsqueda: ayuda a encontrar a esta persona",
     "retrouvee": "Esta persona ha sido encontrada.",
     "voir_avis": "Ver el aviso",
-    "action": "busca a una persona de la que perdió el rastro"
+    "action": "busca a una persona de la que perdió el rastro",
+    "je_crois_la": "Creo que la conozco",
+    "je_crois_le": "Creo que lo conozco",
+    "je_crois": "Creo que conozco a esta persona"
   },
   "photo_de": "Foto de {nom}",
   "photo_indisponible": "Foto no disponible",

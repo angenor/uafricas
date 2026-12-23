@@ -101,7 +101,10 @@
     "bandeau": "Ọkwa nchọ: nyere aka chọta onye a",
     "retrouvee": "A chọtala onye a.",
     "voir_avis": "Hụ ọkwa ahụ",
-    "action": "na-achọ onye ọ na-ahụbeghị kemgbe"
+    "action": "na-achọ onye ọ na-ahụbeghị kemgbe",
+    "je_crois_la": "Je crois la connaître",
+    "je_crois_le": "Je crois le connaître",
+    "je_crois": "Je crois connaître cette personne"
   },
   "photo_de": "Foto {nom}",
   "photo_indisponible": "Foto adịghị",

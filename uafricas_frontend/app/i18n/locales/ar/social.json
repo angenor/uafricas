@@ -158,7 +158,13 @@
       "photo": "صورة",
       "voix": "رسالة صوتية",
       "animal": "حيوان"
-    }
+    },
+    "repondre": "Répondre",
+    "reponse_a": "Réponse à {nom}",
+    "annuler_reponse": "Annuler la réponse",
+    "vous": "Vous",
+    "vu": "Vu",
+    "ecrit": "{prenom} écrit…"
   },
   "salle": {
     "preparation": "جارٍ تجهيز الغرفة…",
@@ -207,7 +213,8 @@
     "vous_appelle_visio": "يتصل بك بالفيديو…",
     "vous_appelle": "يتصل بك…",
     "refuser_aria": "رفض المكالمة",
-    "accepter_aria": "قبول المكالمة"
+    "accepter_aria": "قبول المكالمة",
+    "sans_camera": "Caméra indisponible : l’appel se fait au micro seul"
   },
   "annuaire": {
     "rechercher_placeholder": "ابحث عن عضو…",
@@ -395,6 +402,17 @@
     "complet": "عرض الملف الكامل",
     "signaler": "إبلاغ",
     "merci": "شكرًا. سيراجع الفريق هذا الملف.",
-    "profil": "الملف الشخصي"
+    "profil": "الملف الشخصي",
+    "chiffre_amis": "ami | amis",
+    "chiffre_publications": "publication | publications",
+    "chiffre_defis": "défi relevé | défis relevés",
+    "originaire": "Pays d’origine : {pays}",
+    "en_commun": "En commun",
+    "communs": "{n} ami en commun : {nom} | {n} amis en commun, dont {nom}",
+    "africanite": "Son Africanité",
+    "amis_de": "Les amis de {prenom}",
+    "chercher_ami": "Chercher un ami",
+    "aucun_ami": "Aucun ami ne correspond.",
+    "voir_amis": "Voir les amis de {prenom}"
   }
 }

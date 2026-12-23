@@ -158,7 +158,13 @@
       "photo": "Natal",
       "voix": "Mesaas sowtu",
       "animal": "Kullel"
-    }
+    },
+    "repondre": "Répondre",
+    "reponse_a": "Réponse à {nom}",
+    "annuler_reponse": "Annuler la réponse",
+    "vous": "Vous",
+    "vu": "Vu",
+    "ecrit": "{prenom} écrit…"
   },
   "salle": {
     "preparation": "Ina moƴƴina suudu ndu…",
@@ -207,7 +213,8 @@
     "vous_appelle_visio": "ina nodda on e widewo…",
     "vous_appelle": "ina nodda on…",
     "refuser_aria": "Salo noddaango",
-    "accepter_aria": "Jaɓ noddaango"
+    "accepter_aria": "Jaɓ noddaango",
+    "sans_camera": "Caméra indisponible : l’appel se fait au micro seul"
   },
   "annuaire": {
     "rechercher_placeholder": "Yiylo terɗo…",
@@ -395,6 +402,17 @@
     "complet": "Yiy profil timmuka",
     "signaler": "Habru",
     "merci": "A jaaraama. Fedde ndee yiyay profil ngol.",
-    "profil": "Profil"
+    "profil": "Profil",
+    "chiffre_amis": "ami | amis",
+    "chiffre_publications": "publication | publications",
+    "chiffre_defis": "défi relevé | défis relevés",
+    "originaire": "Pays d’origine : {pays}",
+    "en_commun": "En commun",
+    "communs": "{n} ami en commun : {nom} | {n} amis en commun, dont {nom}",
+    "africanite": "Son Africanité",
+    "amis_de": "Les amis de {prenom}",
+    "chercher_ami": "Chercher un ami",
+    "aucun_ami": "Aucun ami ne correspond.",
+    "voir_amis": "Voir les amis de {prenom}"
   }
 }

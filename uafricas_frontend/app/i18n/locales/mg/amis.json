@@ -101,7 +101,10 @@
     "bandeau": "Filazana fikarohana: ampio hahita indray ity olona ity",
     "retrouvee": "Hita indray ity olona ity.",
     "voir_avis": "Hijery ny filazana",
-    "action": "mitady olona very tsy hita intsony"
+    "action": "mitady olona very tsy hita intsony",
+    "je_crois_la": "Je crois la connaître",
+    "je_crois_le": "Je crois le connaître",
+    "je_crois": "Je crois connaître cette personne"
   },
   "photo_de": "Sarin'i {nom}",
   "photo_indisponible": "Tsy misy sary",
