@@ -105,7 +105,7 @@ const TYPES: &[Type] = &[
     },
     Type { nom: "annonce", table: "marketplace.annonce", publie: "etat = 'publiee' AND deleted_at IS NULL", sobre: None },
     Type { nom: "programme_sabbatique", table: "exchange.programme", publie: "etat = 'publie' AND deleted_at IS NULL", sobre: None },
-    // Offre d'emploi d'Afrodiapertise (migration 94).
+    // Offre d'emploi d'Afrodiapertise (migration 95).
     Type { nom: "offre_emploi", table: "exchange.offre_emploi", publie: "statut = 'publie' AND deleted_at IS NULL", sobre: None },
     Type { nom: "evenement", table: "media_content.evenement", publie: "etat = 'publie' AND deleted_at IS NULL", sobre: None },
     Type { nom: "decouverte", table: "jeu.decouverte", publie: "etat = 'publiee'", sobre: None },

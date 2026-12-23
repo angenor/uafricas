@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════════════════
-// Afrodiapertise : Diapertise, Sabbafrica et les offres d'emploi (migration 94)
+// Afrodiapertise : Diapertise, Sabbafrica et les offres d'emploi (migration 95)
 //
 // La page (`uafricas_frontend/app/afrodiapertise/`, maquette de l'équipe
 // design) filtre elle-même ; ces routes lui servent ce qui est publié et

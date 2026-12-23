@@ -1,5 +1,5 @@
 -- ============================================================================
--- 94 : Afrodiapertise (maquette de l'équipe design, `Bouillons/diapertise-a-envoyer.zip`)
+-- 95 : Afrodiapertise (maquette de l'équipe design, `Bouillons/diapertise-a-envoyer.zip`)
 -- ============================================================================
 --
 -- Une seule page, /afrodiapertise, réunit Diapertise (les experts), Sabbafrica

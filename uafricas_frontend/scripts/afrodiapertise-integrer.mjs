@@ -65,7 +65,7 @@ raccorder('reference.js', [
   ["  africalive: 'https://www.africans-world.org/evenements',", "  africalive: '/evenements',"],
   ["  africamood: 'https://www.africans-world.org/medias',", "  africamood: '/medias',"],
 ])
-// Mêmes codes que `exchange.pays_page` (migration 94).
+// Mêmes codes que `exchange.pays_page` (migration 95).
 const CODES_PAYS = {
   'Afrique du Sud': 'za', 'Algérie': 'dz', 'Angola': 'ao', 'Bénin': 'bj', 'Botswana': 'bw', 'Burkina Faso': 'bf',
   'Burundi': 'bi', 'Cameroun': 'cm', 'Cap-Vert': 'cv', 'Centrafrique': 'cf', 'Comores': 'km', 'Congo': 'cg',

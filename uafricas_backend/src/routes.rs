@@ -1325,7 +1325,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/slug/{slug}", web::get().to(stations_radio::obtenir_episode_radio_slug)),
             )
             // Afrodiapertise : experts, congés sabbatiques et offres d'emploi
-            // (migration 94). Membres et vérification dans le même scope :
+            // (migration 95). Membres et vérification dans le même scope :
             // chaque handler pose sa garde. Les routes littérales (`/moi`,
             // `/propositions/…`, `/besoins/{id}/retenir`) passent AVANT
             // `/{dossier}/{id}/…`, qui les capterait.

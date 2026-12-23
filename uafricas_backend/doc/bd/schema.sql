@@ -333,7 +333,7 @@
 \ir schemas/91_i18n_aujourdhui_maquette.sql
 \ir schemas/92_i18n_cloche_maquette.sql
 \ir schemas/93_social_message_medias.sql
-\ir schemas/94_afrodiapertise.sql
+\ir schemas/95_afrodiapertise.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════
