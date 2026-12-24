@@ -30,7 +30,9 @@ pub async fn lister_factchecks(
         tri_dir: params.tri_dir.clone(),
     };
 
-    let mut conditions = vec!["f.deleted_at IS NULL".to_string()];
+    let mut conditions = vec!["f.deleted_at IS NULL".to_string(),
+        // Les jeux de la liste et les sujets à relire ont leur écran (/admin/factcheck/sujets).
+        "f.origine <> 'africans' AND (f.relecture IS NULL OR f.relecture = 'acceptee')".to_string()];
     let mut bind_values: Vec<String> = Vec::new();
     let mut bind_uuids: Vec<Uuid> = Vec::new();
     let mut bind_index: u32 = 1;

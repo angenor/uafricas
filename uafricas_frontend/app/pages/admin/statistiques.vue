@@ -144,7 +144,7 @@ const modulesOverview = computed(() => {
     { label: 'Livres', total: s.livres.total, icon: 'book', lien: '/admin/livres' },
     { label: 'Radio', total: s.radio_tv.stations_radio, icon: 'radio', lien: '/admin/radio' },
     { label: 'TV', total: s.radio_tv.chaines_tv, icon: 'tv', lien: '/admin/television' },
-    { label: 'Factchecks', total: s.factchecks.total, icon: 'scale-balanced', lien: '/admin/factcheck' },
+    { label: 'Afrofactcheck', total: s.factchecks.total, icon: 'scale-balanced', lien: '/admin/factcheck' },
     { label: 'Fiches territoires', total: s.fiches_pays.total, icon: 'earth-africa', lien: '/admin/profils-pays' },
   ]
 })
@@ -230,7 +230,7 @@ const modulesOverview = computed(() => {
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <!-- Donut factchecks -->
           <AdminChart
-            titre="Factchecks par verdict"
+            titre="Afrofactcheck par verdict"
             type="donut"
             :segments="segmentsFactchecks"
           />

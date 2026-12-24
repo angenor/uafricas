@@ -1,0 +1,476 @@
+{
+  "meta": {
+    "titre": "Afrofactcheck : déconstruisons les idées reçues",
+    "description": "Vrai ou faux ? Jouez sur l’Afrique et les Afrodescendants : la bonne réponse s’affiche toujours, avec sa source."
+  },
+  "nav": {
+    "nom": "Afrofactcheck",
+    "choisir": "Suɓo",
+    "jouer": "Fij",
+    "sujets": "Tiitooɗe fof",
+    "lancer": "Fuɗɗu tiitoonde am"
+  },
+  "commun": {
+    "retour": "Rutto",
+    "continuer": "Jokku",
+    "preuve": "Seedamfaagu",
+    "ou": "maa",
+    "erreur": "La connexion a échoué. Réessayez.",
+    "reessayer": "Eto kadi",
+    "sujets": "Aucun sujet | {n} sujet | {n} sujets"
+  },
+  "verdict": {
+    "vrai": "Goonga",
+    "faux": "Fewre",
+    "nuance": "Nuance"
+  },
+  "credit": {
+    "photo": "Natal: {credit}",
+    "drapeau": "Drapeau : {credit}"
+  },
+  "lieu": {
+    "afrique": "Afirik fof",
+    "continent": "Le continent entier",
+    "afro": "Afrodescendants"
+  },
+  "themes": {
+    "tout": "Fof",
+    "histoire": "Taariha",
+    "sciences": "Anndal",
+    "education": "Jaŋde",
+    "sante": "Cellal",
+    "climat": "Weeyo",
+    "economie": "Faggudu",
+    "gouvernance": "Laamu",
+    "cultures": "Aadaaji",
+    "metiers": "Métiers",
+    "decouvertes": "Keɓe",
+    "inventeurs": "Inventeurs",
+    "prejuges": "Préjugés"
+  },
+  "themes_phrase": {
+    "tout": "les idées reçues",
+    "histoire": "l’histoire",
+    "sciences": "les sciences",
+    "education": "l’éducation",
+    "sante": "la santé",
+    "climat": "la nature et le climat",
+    "economie": "l’économie",
+    "gouvernance": "la gouvernance",
+    "cultures": "les cultures et les langues",
+    "metiers": "les métiers",
+    "decouvertes": "les découvertes",
+    "inventeurs": "les inventions",
+    "prejuges": "les préjugés"
+  },
+  "accueil": {
+    "titre": "En pusta",
+    "titre_idees": "miijooji fewre",
+    "titre_lieu": "dow Afirik e taaniraaɓe Afirik",
+    "je_joue": "Mi don fija",
+    "je_joue_aide": "Goonga maa fewre? Meemu jaabawol maa.",
+    "je_lance": "Mi fuɗɗa tiitoonde am",
+    "je_lance_aide": "Quelle idée reçue vous agace ?",
+    "ecrivez": "Winndu ɗum ɗo",
+    "aucun_jeu": "Aucun jeu n’est ouvert pour l’instant.",
+    "votre_sujet": "Suɓo tiitoonde maa",
+    "duel": "Duwel hakkunde sehilaaɓe",
+    "duel_aide": "Moy ɓuri anndude?",
+    "tuile": {
+      "afrique": "Afirik",
+      "afro": "Les Afrodescendants",
+      "carte": "Un pays ou un thème"
+    },
+    "sur_carte": "Sur la carte",
+    "votre_jeu": "Maa suɓo fijirde maa",
+    "aujourdhui": "Fijirɗe hannde",
+    "aujourdhui_aide": "La sélection change à chaque visite.",
+    "melanger": "Jillu",
+    "genre": {
+      "continent": "Continent",
+      "diaspora": "Diaspora",
+      "pays": "Leydi",
+      "theme": "Tiitoonde"
+    },
+    "voir_sujets": "Aucun sujet | Le sujet | Les {n} sujets",
+    "autres_jeux": "Voir d’autres jeux"
+  },
+  "jeux": {
+    "pagne": {
+      "nom": "Wudere",
+      "court": "Wudere",
+      "texte": "Répondez, et le tissu s’ouvre.",
+      "lancer": "Le tissu s’ouvre sur la réponse."
+    },
+    "mot": {
+      "nom": "Konngol fewowol",
+      "court": "Konngol",
+      "texte": "Trouvez-le et corrigez la phrase.",
+      "lancer": "Les autres cherchent le mot faux."
+    },
+    "perles": {
+      "nom": "Nyaaƴe",
+      "court": "Nyaaƴe",
+      "texte": "Une bonne réponse, une perle.",
+      "lancer": "Votre sujet devient une perle."
+    },
+    "vote": {
+      "nom": "Woote mawnde",
+      "court": "Woote",
+      "texte": "Votez. La vérité tombe après 24 heures.",
+      "lancer": "Vrai ou faux, pendant 24 heures."
+    },
+    "arguments": {
+      "nom": "Les arguments",
+      "lancer": "Chacun apporte une preuve ou un lien."
+    }
+  },
+  "jeu": {
+    "question": "Naamnal {n} e {total}",
+    "touchez": "Meemu jaabawol maa",
+    "motif": "Motif inspiré du kente, ou kita, du Ghana",
+    "bien_vu": "A yi ɗum no feewi!",
+    "eh_non": "Aa'aa!",
+    "nuance": "Ni tout à fait vrai, ni tout à fait faux.",
+    "mon_score": "Poɓɓe am",
+    "pagne_suivant": "Pagne suivant",
+    "phrase_suivante": "Phrase suivante",
+    "perle_suivante": "Perle suivante",
+    "un_mot_faux": "Un mot est faux. Touchez-le !",
+    "mot_vrai": "Ce mot-là dit vrai. Cherchez encore.",
+    "reparee": "Bien vu, la phrase est réparée !",
+    "perles_jouees": "Aucune perle jouée sur {total} | {n} perle jouée sur {total} | {n} perles jouées sur {total}",
+    "autre_perle": "Ou touchez une autre perle pour changer d’histoire.",
+    "choisir_perle": "Choisir une perle",
+    "perle": "Perle {n} : {phrase}",
+    "changer": "Changer de jeu",
+    "avancee": "{n} réponses données sur {total}",
+    "vide": "Aucun sujet vérifié pour ce choix : {lieu}",
+    "vide_aide": "Lancez le premier sujet, ou élargissez votre choix.",
+    "toute_afrique": "Voir toute l’Afrique"
+  },
+  "grain": {
+    "juste": "Question {n} : juste",
+    "rate": "Question {n} : raté",
+    "nuance": "Question {n} : nuance, non comptée",
+    "avenir": "Question {n} : à venir"
+  },
+  "bilan": {
+    "victoire": "Poolgu!",
+    "presque": "Presque !",
+    "essaye": "Bien essayé !",
+    "score": "{n} sur {total}",
+    "votre_niveau": "Votre niveau :",
+    "encore": "La victoire est à vous. Il en fallait {seuil}. | Encore {n} bonne réponse et la victoire était à vous. Il en faut {seuil}. | Encore {n} bonnes réponses et la victoire était à vous. Il en faut {seuil}.",
+    "nuances": "Une réponse nuancée ne compte pas dans le score.",
+    "rejouer": "Fij kadi",
+    "revanche": "Prendre ma revanche",
+    "defier": "Défier quelqu’un en duel",
+    "partager": "Senndu poɓɓe am",
+    "message": "J’ai trouvé {n} réponses sur {total} sur Afrofactcheck. Et toi ?",
+    "garder": "Se connecter pour garder mon score"
+  },
+  "niveaux": {
+    "griot": {
+      "nom": "Griot",
+      "texte": "Vous pourriez transmettre l’histoire."
+    },
+    "connaisseur": {
+      "nom": "Connaisseur"
+    },
+    "voyageur": {
+      "nom": "Voyageur"
+    }
+  },
+  "reaction": {
+    "titre": "Votre réaction ?",
+    "bravo": "Bravo",
+    "fierte": "Teddungal",
+    "jadore": "Mi yiɗi masin",
+    "emerveille": "Haawnaare",
+    "rire": "Ça fait rire",
+    "bizarre": "Étonnant"
+  },
+  "vote": {
+    "ouvert": "Vote ouvert 24 h",
+    "termine": "Vote terminé",
+    "reste": "Moins d’une heure | Encore {n} heure | Encore {n} heures",
+    "touchez": "Touchez pour voter",
+    "cachee": "La vérité reste cachée jusqu’à la fin du vote.",
+    "vote_vrai": "Vous avez voté Vrai.",
+    "vote_faux": "Vous avez voté Faux.",
+    "votre_sujet": "C’est votre sujet.",
+    "attente": "Le résultat et la vérité tombent à la fin du vote.",
+    "inviter": "Inviter à voter",
+    "message": "« {phrase} » Vrai ou faux ? Votez sur Afrofactcheck.",
+    "trompes": "{n} % se sont trompés.",
+    "votants": "Aucun vote | {n} vote | {n} votes",
+    "autre": "Voter sur un autre sujet",
+    "lance_par": "Lancé par {nom}",
+    "aucun": "Vous avez voté partout !",
+    "aucun_aide": "Revenez demain : les résultats tombent après 24 heures.",
+    "jouer_pagne": "Jouer au pagne",
+    "voter_vrai": "Wootu goonga",
+    "voter_faux": "Wootu fewre"
+  },
+  "carte": {
+    "aide": "Vrai ou faux ? Jouez sur toute l’Afrique, sur un pays ou sur les Afrodescendants. La bonne réponse s’affiche toujours, avec sa source.",
+    "ou": "Où ?",
+    "chercher": "Chercher un pays",
+    "theme": "Suɓo tiitoonde",
+    "comment": "Comment voulez-vous jouer ?",
+    "aucun": "Aucun pays de la liste ne porte ce nom. Vérifiez l’orthographe.",
+    "zone": {
+      "afrique": "Toute l’Afrique et ses pays",
+      "continent": "Le continent entier",
+      "afrodescendants": "Afrodescendants"
+    },
+    "groupe": {
+      "avec": "En Afrique, des sujets à déconstruire",
+      "monde": "Les Afrodescendants dans le monde",
+      "sans": "À vous de lancer le premier sujet"
+    }
+  },
+  "liste": {
+    "titre": "Tous les sujets d’Afrique",
+    "titre_pays": "Tous les sujets {lieu}",
+    "titre_afro": "Tous les sujets sur les Afrodescendants",
+    "compte": "Aucun sujet à déconstruire | {n} sujet à déconstruire | {n} sujets à déconstruire",
+    "jouer": "Jouer avec ce choix",
+    "echelle": "De quoi parlent les sujets",
+    "afrique": "Tous les sujets d’Afrique",
+    "afrique_compte": "Aucun sujet | {n} sujet, pays compris | {n} sujets, pays compris",
+    "continent": "Tout le continent à la fois",
+    "continent_compte": "Aucun sujet | {n} sujet sans pays précis | {n} sujets sans pays précis",
+    "origine": "Origine des sujets",
+    "africans": "Proposés par AfricanS",
+    "membres": "Lancés par les membres",
+    "moi": "Mes sujets",
+    "chercher": "Chercher : pyramides, santé…",
+    "chercher_nom": "Chercher un sujet",
+    "retirer": "Retirer ce pays",
+    "aide": "Touchez une photo pour voir la réponse, ou un jeu pour déconstruire le sujet.",
+    "aide_membres": "Touchez un sujet pour voter ou donner un argument.",
+    "voir": "Yiy jaabawol",
+    "argument": "Donner un argument",
+    "jouer_avec": "Jouer ce sujet avec",
+    "vide": "Aucun sujet ici pour l’instant.",
+    "vide_aide": "Soyez la première personne à en lancer un.",
+    "lancer": "Lancer ce sujet",
+    "plus": "Voir {n} sujets de plus",
+    "idees": "Des idées à lancer",
+    "idees_aide": "Des phrases que l’on entend, pas encore vérifiées. Touchez-en une pour la lancer."
+  },
+  "etat": {
+    "publie": "Bayyinaama",
+    "verification": "En vérification",
+    "corriger": "À corriger",
+    "refuse": "Non retenu",
+    "suspendu": "Darnaama",
+    "vote": "Vote ouvert",
+    "arguments": "Arguments",
+    "bientot": "Bientôt en jeu"
+  },
+  "fiche": {
+    "source": "Iwdi:",
+    "motif": "L’équipe écrit :",
+    "cachee": "L’auteur a déjà donné sa réponse. Elle reste cachée tant que vous ne la demandez pas, et jusqu’à la fin d’un vote ouvert.",
+    "pas_vue": "Vrai ou faux ? Faites-vous votre idée avant de voir la réponse.",
+    "voir": "Yiy jaabawol",
+    "voter": "Wootu",
+    "aidez": "Aidez à déconstruire cette idée",
+    "argument": "Votre argument, et le lien de votre source",
+    "ajouter": "Ajouter mon argument",
+    "deviendra": "Ce sujet deviendra un jeu.",
+    "partager": "Senndu",
+    "inviter": "Inviter à déconstruire",
+    "message": "« {phrase} » Vrai ou faux ? La réponse est sur Afrofactcheck.",
+    "signaler": "Signaler une erreur",
+    "merci": "Merci, on revérifie",
+    "compte": "Connectez-vous pour réagir, signaler une erreur ou donner un argument."
+  },
+  "duel": {
+    "titre": "Qui défiez-vous ?",
+    "sujets": "Sujets du duel",
+    "choix": {
+      "deux": "Les deux",
+      "afrique": "Afirik",
+      "afro": "Afrodescendants"
+    },
+    "choix_long": {
+      "deux": "Afrique et Afrodescendants",
+      "afrique": "Afirik",
+      "afro": "Afrodescendants"
+    },
+    "nom_ami": "Le nom de votre ami",
+    "tapez": "Tapez le nom de votre ami",
+    "defier": "Noddu fijirde",
+    "defier_nom": "Défier {nom}",
+    "pas_ami": "{nom} n’est pas encore parmi vos amis sur AfricanS.",
+    "inviter": "L’inviter en duel",
+    "sans_ami": "Vos amis AfricanS apparaîtront ici. Tapez un nom pour inviter quelqu’un par lien.",
+    "sans_compte": "Un duel se joue avec un compte, gratuit.",
+    "se_connecter": "Naatu",
+    "ouvert": "Duel ouvert",
+    "ouvert_aide": "Le premier qui accepte joue",
+    "ici": "Ici, à deux",
+    "ici_aide": "Sur le même écran",
+    "second": "Prénom du second joueur",
+    "commencer": "Fuɗɗo",
+    "mes_duels": "Duwelji am",
+    "etat": {
+      "termine": "Terminé : voir le résultat",
+      "attend": "En attente d’une réponse",
+      "vous_defie": "Vous défie : à vous d’accepter",
+      "a_vous": "Ko on fijata",
+      "a_lui": "L’autre joueur répond"
+    },
+    "ouverts": "Duels ouverts",
+    "qui_releve": "Qui relève le défi ?",
+    "lancer_ouvert": "Lancer un duel ouvert",
+    "aucun_ouvert": "Aucun duel ouvert pour l’instant. Lancez le vôtre.",
+    "cherche": "{nom} cherche un adversaire",
+    "votre_duel": "Votre duel attend",
+    "n_sujets": "Aucun sujet : | {n} sujet : | {n} sujets :",
+    "n_questions": "Aucune question. | {n} question : | {n} questions :",
+    "accepter": "Jaɓ",
+    "decliner": "Salo",
+    "voir": "Yiy",
+    "attendent": "Ils attendent un adversaire",
+    "tires": "10 sujets au plus, tirés de la liste Afrofactcheck.",
+    "envoye": "Défi envoyé !",
+    "envoye_aide": "{nom} le reçoit dans ses notifications AfricanS. Vous serez prévenu dès sa réponse.",
+    "est_ouvert": "Votre duel est ouvert !",
+    "est_ouvert_aide": "Tous les membres le voient dans « Duels ouverts ». Le premier qui l’accepte joue contre vous, et vous êtes prévenu.",
+    "invitez": "Invitez {nom}",
+    "invitez_aide": "Envoyez ce message par WhatsApp, SMS ou courriel. Vous répondrez tous les deux aux mêmes questions.",
+    "lien_perdu": "Le lien ne s’affiche que dans l’onglet où vous l’avez créé.",
+    "partager_invitation": "Partager l’invitation",
+    "message_invitation": "{nom} vous défie en duel sur Afrofactcheck : qui connaît le mieux l’Afrique et les Afrodescendants ?",
+    "autre_defi": "Défier quelqu’un d’autre",
+    "annuler": "Annuler ce duel",
+    "vous_defie": "{nom} vous défie en duel",
+    "invitation_aide": "Dix questions au plus, les mêmes pour vous deux. Vous avez 24 heures une fois le duel accepté.",
+    "invitation_close": "Cette invitation a déjà servi ou n’est plus valable.",
+    "jouer_seul": "Jouer seul",
+    "patience": "À {nom} de jouer",
+    "patience_aide": "Vos réponses sont enregistrées. Le résultat s’affichera quand vous aurez joué tous les deux.",
+    "clos": {
+      "expire": "Ce duel a expiré",
+      "annule": "Ce duel est annulé",
+      "decline": "Défi décliné",
+      "aide": "Personne n’a gagné ni perdu."
+    },
+    "sans_copier": "Répondez chacun de votre côté, sans copier.",
+    "repondu": "Réponse donnée",
+    "autre_joue": "{nom} joue de son côté. Son score s’affichera à la fin.",
+    "autre_fini": "{nom} a répondu à toutes les questions.",
+    "un_point": "Un point !",
+    "rate": "Raté",
+    "suivante": "Naamnal jokkowal",
+    "finir": "Timmin",
+    "voir_gagnant": "Voir le gagnant",
+    "vous": "Onon",
+    "joueur_deux": "Joueur 2",
+    "gagne": "{nom} gagne le duel !",
+    "vous_gagnez": "Vous gagnez le duel !",
+    "egalite": "Poti!",
+    "departager": "Impossible de vous départager. Une belle ?",
+    "une_pres": "À une réponse près.",
+    "avance": "Avec {n} réponses d’avance.",
+    "niveau": "Niveau :",
+    "echelle": "Griot : 80 % et plus. Connaisseur : la moitié et plus. Voyageur : moins de la moitié.",
+    "revanche": "Revanche",
+    "belle": "Jouer la belle",
+    "partager": "Partager le résultat",
+    "message": "Duel sur Afrofactcheck : {a} à {b}. Et vous, qui défiez-vous ?",
+    "changer": "Changer de joueurs"
+  },
+  "lancer": {
+    "avancee": "Étape {n} sur 5",
+    "etapes": {
+      "1": "Votre sujet",
+      "2": "La façon de jouer",
+      "3": "Jaabawol maa",
+      "4": "Les invités"
+    },
+    "phrase": "La phrase que l’on répète",
+    "phrase_aide": "Écrivez-la telle qu’on vous l’a dite.",
+    "minimum": "Au moins 10 caractères",
+    "compte": "{n} sur 200",
+    "deja": "Déjà vérifié ? Voir la réponse",
+    "de_qui": "Elle parle de qui ?",
+    "portee": {
+      "continent": "L’Afrique",
+      "pays": "Leydi",
+      "afrodescendants": "Les Afrodescendants"
+    },
+    "quel_pays": "Quel pays ?",
+    "pays_afro": "Dans quel pays ? (facultatif)",
+    "pays_aide": "Écrivez ou choisissez un pays",
+    "theme": "Le thème",
+    "facon": "Comment les autres vont-ils la déconstruire ?",
+    "bonne_reponse": "Quelle est la bonne réponse ?",
+    "mot_faux_seul": "Pour « Le mot qui ment », la phrase est forcément fausse.",
+    "mot_faux": "Le mot qui ment",
+    "mot_juste": "Le bon mot",
+    "mot_absent": "Ce mot n’est pas dans votre phrase.",
+    "expliquez": "Expliquez en une phrase",
+    "source": "Le lien de votre source",
+    "source_aide": "Sans source, votre sujet attendra la relecture de l’équipe.",
+    "invites": "Qui invitez-vous ?",
+    "cible": {
+      "tous": {
+        "nom": "Tout AfricanS",
+        "texte": "Tous les membres peuvent le déconstruire."
+      },
+      "amis": {
+        "nom": "Sehilaaɓe am",
+        "texte": "Seuls vos amis voient le sujet."
+      },
+      "groupe": {
+        "nom": "Un groupe",
+        "texte": "Votre classe, votre association, votre famille."
+      }
+    },
+    "quel_groupe": "Quel groupe ?",
+    "sans_groupe": "Vous n’avez pas encore de groupe. Créez-en un depuis « Publier », sur l’accueil.",
+    "controle_aide": "Votre réponse reste cachée. Avant la publication, l’agent IA d’AfricanS la compare à des sources fiables. En cas de doute, une personne de l’équipe décide.",
+    "en_cours": "Contrôle en cours…",
+    "controle": "Contrôle de l’agent IA",
+    "votre_reponse": "Votre réponse :",
+    "votre_source": "Votre source :",
+    "source_recue": "reçue.",
+    "source_absente": "aucun lien donné.",
+    "comparaison": "Comparaison :",
+    "jumeau_dit": "un sujet déjà vérifié dit « {verdict} ».",
+    "source_trouvee": "Source trouvée :",
+    "corriger": "Corriger ma réponse",
+    "relecture": "Demander une relecture",
+    "relecture_envoyee": "Ɗaɓɓitannde neldaama",
+    "inviter": "Partager l’invitation",
+    "message": "« {phrase} » Vrai ou faux ? Viens déconstruire mon sujet sur AfricanS.",
+    "voir": "Voir mon sujet",
+    "fin": {
+      "vert": {
+        "titre": "Votre sujet est lancé !",
+        "avis": "Votre réponse est confirmée",
+        "comparaison": "un sujet déjà vérifié dit la même chose.",
+        "vote": "Le vote est ouvert pendant 24 heures. Ensuite, la vérité s’affiche avec sa source.",
+        "pret": "Vos invités peuvent donner leurs arguments."
+      },
+      "orange": {
+        "titre": "Votre sujet est bien reçu",
+        "avis": "À relire par une personne",
+        "comparaison": "aucun sujet vérifié ne permet de trancher.",
+        "aide": "Une personne de l’équipe relit votre réponse. En attendant, vous seul voyez le sujet, avec la mention « En vérification »."
+      },
+      "rouge": {
+        "titre": "Un point à corriger",
+        "avis": "Votre réponse contredit une source sûre",
+        "comparaison": "un sujet déjà vérifié dit le contraire.",
+        "aide": "Votre sujet n’est pas publié pour l’instant."
+      }
+    }
+  }
+}

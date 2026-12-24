@@ -47,13 +47,13 @@ pub const ACTIONS_INSTRUMENTEES: &[CatalogueAction] = &[
     ),
     (
         "factcheck_valide",
-        "FactCheck jugé correct",
+        "Afrofactcheck jugé correct",
         &["factcheck"],
         "admin/gouvernance",
     ),
     (
         "factcheck_faux",
-        "FactCheck jugé faux / abusif",
+        "Afrofactcheck jugé faux / abusif",
         &["factcheck"],
         "admin/gouvernance",
     ),

@@ -45,6 +45,7 @@ export type CleFileAdmin =
   | 'videos_africalive'
   | 'candidatures'
   | 'factcheck_signales'
+  | 'sujets_factcheck'
   | 'signalements_retrouve_amis'
   | 'publications_fil'
 
@@ -124,7 +125,8 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
         libelle: 'Gouvernance',
         acces: ['gouvernance.voir'],
         entrees: [
-          { libelle: 'FactCheck', icone: 'circle-check', route: '/admin/factcheck', file: 'factcheck_signales', filtre: { etat: 'suspendu' }, attente: ['FactCheck suspendu par ses signalements', 'FactCheck suspendus par leurs signalements'], motsCles: ['préjugés', 'vérification'] },
+          { libelle: 'Afrofactcheck', icone: 'circle-check', route: '/admin/factcheck', file: 'factcheck_signales', filtre: { etat: 'suspendu' }, attente: ['publication Afrofactcheck suspendue par ses signalements', 'publications Afrofactcheck suspendues par leurs signalements'], motsCles: ['préjugés', 'vérification'] },
+          { libelle: 'Afrofactcheck : sujets et jeux', icone: 'clipboard-check', route: '/admin/factcheck/sujets', file: 'sujets_factcheck', attente: ['sujet Afrofactcheck à relire', 'sujets Afrofactcheck à relire'], motsCles: ['idées reçues', 'factcheck', 'vote', 'duel', 'pagne', 'agent IA'] },
           { libelle: 'Bonnes pratiques', icone: 'thumbs-up', route: '/admin/goodhabits' },
           { libelle: 'Idées forces', icone: 'star', route: '/admin/idea-forces' },
         ],

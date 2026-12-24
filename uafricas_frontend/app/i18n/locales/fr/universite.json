@@ -362,9 +362,9 @@
       "signalement": "Erreur lors du signalement"
     },
     "factcheck": {
-      "aide": "C'est quoi Factcheck ?",
+      "aide": "C'est quoi Afrofactcheck ?",
       "meta_description": "Vérifier ensemble les idées reçues et les fausses informations qui circulent sur l'Afrique.",
-      "meta_titre": "Factcheck : Gouvernance citoyenne | AfricanS",
+      "meta_titre": "Afrofactcheck : Gouvernance citoyenne | AfricanS",
       "prejuge": "Préjugé",
       "preuve_pdf": "Preuve (PDF)",
       "preuve_photo": "Voir la preuve (photo)",
@@ -497,7 +497,7 @@
       "sinon_sans_preuve": "Sinon, « Pas de preuve » sera affiché.",
       "source": "Source",
       "sous_titre": "Vérifier une idée reçue sur l'Afrique",
-      "titre": "Publier un FactCheck",
+      "titre": "Publier un Afrofactcheck",
       "titre_prejuge": "Titre du préjugé",
       "titre_realite": "Titre de la réalité",
       "type": "Type",

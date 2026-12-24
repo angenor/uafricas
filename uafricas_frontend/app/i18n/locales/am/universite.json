@@ -362,13 +362,13 @@
       "signalement": "ሪፖርት በማድረግ ወቅት ስህተት ተፈጥሯል"
     },
     "factcheck": {
-      "aide": "Factcheck ምንድን ነው?",
+      "aide": "Afrofactcheck ምንድን ነው?",
       "meta_description": "ስለ አፍሪካ የሚሰራጩ የተሳሳቱ አመለካከቶችንና የሐሰት መረጃዎችን በጋራ ማረጋገጥ።",
-      "meta_titre": "Factcheck: የዜጎች አስተዳደር | AfricanS",
+      "meta_titre": "Afrofactcheck: የዜጎች አስተዳደር | AfricanS",
       "prejuge": "የተሳሳተ አመለካከት",
       "preuve_pdf": "ማስረጃ (PDF)",
       "preuve_photo": "ማስረጃውን ተመልከት (ፎቶ)",
-      "publier": "Factcheck ለጥፍ",
+      "publier": "Afrofactcheck ለጥፍ",
       "realite": "እውነታ",
       "sans_preuve": "ማስረጃ የለም",
       "sources": "ምንጮች",
@@ -487,9 +487,9 @@
     },
     "modale_factcheck": {
       "caracteres": "{n} ቁምፊዎች (ቢያንስ 10)",
-      "contenu": "የFactcheck ይዘት",
+      "contenu": "የAfrofactcheck ይዘት",
       "contenu_placeholder": "የሚረጋገጠውን የተሳሳተ አመለካከት ይግለጹ፣ በእውነታ ላይ የተመሠረተ ትንታኔዎንም ያቅርቡ…",
-      "contenu_trop_court": "የFactcheck ይዘቱ ቢያንስ 10 ቁምፊዎች ሊኖሩት ይገባል።",
+      "contenu_trop_court": "የAfrofactcheck ይዘቱ ቢያንስ 10 ቁምፊዎች ሊኖሩት ይገባል።",
       "etapes": {
         "affirmation": "አባባሉ",
         "analyse": "ትንታኔው"
@@ -497,7 +497,7 @@
       "sinon_sans_preuve": "አለበለዚያ « ማስረጃ የለም » ይታያል።",
       "source": "ምንጭ",
       "sous_titre": "ስለ አፍሪካ የተሳሳተ አመለካከትን ያረጋግጡ",
-      "titre": "FactCheck ለጥፍ",
+      "titre": "Afrofactcheck ለጥፍ",
       "titre_prejuge": "የተሳሳተው አመለካከት ርዕስ",
       "titre_realite": "የእውነታው ርዕስ",
       "type": "ዓይነት",

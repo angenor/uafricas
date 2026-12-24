@@ -336,6 +336,8 @@
 \ir schemas/94_social_message_reponse.sql
 \ir schemas/95_afrodiapertise.sql
 \ir schemas/96_humantech.sql
+\ir schemas/97_afrofactcheck.sql
+\ir schemas/98_i18n_afrofactcheck.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

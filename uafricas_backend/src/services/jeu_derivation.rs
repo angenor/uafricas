@@ -573,7 +573,7 @@ pub const FORMES: &[Forme] = &[
                               CASE f.verdict WHEN 'vrai' THEN 'vraie.' ELSE 'fausse.' END) AS explication,
                      NULL::text AS media_url, f.pays_id AS pays_id
                 FROM governance.factcheck f
-               WHERE f.etat = 'publie' AND f.deleted_at IS NULL
+               WHERE f.etat = 'publie' AND f.deleted_at IS NULL AND f.origine = 'fil'
                  AND f.verdict IN ('vrai', 'faux')
                  AND btrim(COALESCE(f.prejuge_titre, '')) <> ''
                  AND $1::text[] IS NOT NULL",
@@ -596,10 +596,10 @@ pub const FORMES: &[Forme] = &[
                        || ' Les trois autres sont des idées reçues.' AS explication,
                      NULL::text AS media_url, f.pays_id AS pays_id,
                      ARRAY(SELECT btrim(f2.prejuge_titre) FROM governance.factcheck f2
-                            WHERE f2.etat = 'publie' AND f2.deleted_at IS NULL AND f2.verdict = 'faux'
+                            WHERE f2.etat = 'publie' AND f2.deleted_at IS NULL AND f2.origine = 'fil' AND f2.verdict = 'faux'
                               AND btrim(COALESCE(f2.prejuge_titre, '')) <> '') AS distracteurs
                 FROM governance.factcheck f
-               WHERE f.etat = 'publie' AND f.deleted_at IS NULL AND f.verdict = 'vrai'
+               WHERE f.etat = 'publie' AND f.deleted_at IS NULL AND f.origine = 'fil' AND f.verdict = 'vrai'
                  AND btrim(COALESCE(f.prejuge_titre, '')) <> ''
                  AND $1::text[] IS NOT NULL",
     },
@@ -621,10 +621,10 @@ pub const FORMES: &[Forme] = &[
                        || ' Les trois autres affirmations sont vraies.' AS explication,
                      NULL::text AS media_url, f.pays_id AS pays_id,
                      ARRAY(SELECT btrim(f2.prejuge_titre) FROM governance.factcheck f2
-                            WHERE f2.etat = 'publie' AND f2.deleted_at IS NULL AND f2.verdict = 'vrai'
+                            WHERE f2.etat = 'publie' AND f2.deleted_at IS NULL AND f2.origine = 'fil' AND f2.verdict = 'vrai'
                               AND btrim(COALESCE(f2.prejuge_titre, '')) <> '') AS distracteurs
                 FROM governance.factcheck f
-               WHERE f.etat = 'publie' AND f.deleted_at IS NULL AND f.verdict = 'faux'
+               WHERE f.etat = 'publie' AND f.deleted_at IS NULL AND f.origine = 'fil' AND f.verdict = 'faux'
                  AND btrim(COALESCE(f.prejuge_titre, '')) <> ''
                  AND $1::text[] IS NOT NULL",
     },
@@ -1017,12 +1017,12 @@ pub const FORMES: &[Forme] = &[
                             string_agg('« ' || y.prejuge || ' » → ' || y.realite, ' ; ') AS detail
                        FROM (SELECT btrim(f2.prejuge_titre) AS prejuge, btrim(f2.realite_titre) AS realite
                                FROM governance.factcheck f2
-                              WHERE f2.etat = 'publie' AND f2.deleted_at IS NULL AND f2.verdict = 'faux'
+                              WHERE f2.etat = 'publie' AND f2.deleted_at IS NULL AND f2.origine = 'fil' AND f2.verdict = 'faux'
                                 AND f2.id <> f.id
                                 AND btrim(COALESCE(f2.prejuge_titre, '')) <> ''
                                 AND btrim(COALESCE(f2.realite_titre, '')) <> ''
                               ORDER BY random() LIMIT 3) y) o
-               WHERE f.etat = 'publie' AND f.deleted_at IS NULL AND f.verdict = 'faux'
+               WHERE f.etat = 'publie' AND f.deleted_at IS NULL AND f.origine = 'fil' AND f.verdict = 'faux'
                  AND btrim(COALESCE(f.prejuge_titre, '')) <> ''
                  AND btrim(COALESCE(f.realite_titre, '')) <> ''
                  AND cardinality(o.prejuges) = 3 AND $1::text[] IS NOT NULL",

@@ -118,9 +118,9 @@ const TIRABLES: [Tirable; 5] = [
                         'verdict', f.verdict, 'pays', p.nom,
                         'explication', left(COALESCE(NULLIF(f.realite_description, ''), NULLIF(f.realite_titre, '')), 240))::text
                       FROM governance.factcheck f LEFT JOIN shared.pays p ON p.id = f.pays_id
-                     WHERE f.id = $1 AND f.etat = 'publie' AND f.deleted_at IS NULL AND f.verdict IN ('vrai', 'faux')"#,
+                     WHERE f.id = $1 AND f.etat = 'publie' AND f.deleted_at IS NULL AND f.origine = 'fil' AND f.verdict IN ('vrai', 'faux')"#,
         tirer: r#"SELECT id FROM governance.factcheck
-                   WHERE etat = 'publie' AND deleted_at IS NULL AND verdict IN ('vrai', 'faux')
+                   WHERE etat = 'publie' AND deleted_at IS NULL AND origine = 'fil' AND verdict IN ('vrai', 'faux')
                    ORDER BY random() LIMIT 1"#,
     },
     Tirable {

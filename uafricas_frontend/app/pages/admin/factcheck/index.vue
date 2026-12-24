@@ -90,7 +90,7 @@ watch([() => pagination.page, () => pagination.parPage, () => sort.column, () =>
 
 <template>
   <div>
-    <AdminPageHeader titre="FactCheck" sous-titre="Verifier les affirmations">
+    <AdminPageHeader titre="Afrofactcheck : publications des membres" sous-titre="Verifier les affirmations">
       <template #actions>
         <NuxtLink to="/admin/factcheck/create" class="btn btn-primary btn-sm">
           <font-awesome-icon icon="plus" class="mr-1" /> Nouveau factcheck

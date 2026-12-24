@@ -863,7 +863,7 @@
     "verite": {
       "nom": "Corriger une idée reçue",
       "bouton": "Proposer",
-      "apres": "Elle paraît dans FactCheck et dans le fil.",
+      "apres": "Elle paraît dans Afrofactcheck et dans le fil.",
       "texte": {
         "question": "Qu’entend-on dire ?",
         "exemple": "Les pyramides n’existent qu’en Égypte."

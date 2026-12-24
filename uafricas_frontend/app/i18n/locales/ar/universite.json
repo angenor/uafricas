@@ -362,13 +362,13 @@
       "signalement": "خطأ أثناء الإبلاغ"
     },
     "factcheck": {
-      "aide": "ما هو Factcheck؟",
+      "aide": "ما هو Afrofactcheck؟",
       "meta_description": "نتحقق معًا من الأفكار المسبقة والمعلومات الكاذبة المتداولة عن أفريقيا.",
-      "meta_titre": "Factcheck: الحوكمة المواطنية | AfricanS",
+      "meta_titre": "Afrofactcheck: الحوكمة المواطنية | AfricanS",
       "prejuge": "حكم مسبق",
       "preuve_pdf": "دليل (PDF)",
       "preuve_photo": "عرض الدليل (صورة)",
-      "publier": "نشر Factcheck",
+      "publier": "نشر Afrofactcheck",
       "realite": "الواقع",
       "sans_preuve": "لا يوجد دليل",
       "sources": "المصادر",
@@ -487,9 +487,9 @@
     },
     "modale_factcheck": {
       "caracteres": "{n} حرف (10 على الأقل)",
-      "contenu": "محتوى Factcheck",
+      "contenu": "محتوى Afrofactcheck",
       "contenu_placeholder": "صف الفكرة المسبقة المراد التحقق منها وقدّم تحليلك المستند إلى الوقائع…",
-      "contenu_trop_court": "يجب أن يحتوي محتوى Factcheck على 10 أحرف على الأقل.",
+      "contenu_trop_court": "يجب أن يحتوي محتوى Afrofactcheck على 10 أحرف على الأقل.",
       "etapes": {
         "affirmation": "الادعاء",
         "analyse": "التحليل"
@@ -497,7 +497,7 @@
       "sinon_sans_preuve": "وإلا فسيُعرض « لا يوجد دليل ».",
       "source": "المصدر",
       "sous_titre": "التحقق من فكرة مسبقة عن أفريقيا",
-      "titre": "نشر FactCheck",
+      "titre": "نشر Afrofactcheck",
       "titre_prejuge": "عنوان الحكم المسبق",
       "titre_realite": "عنوان الواقع",
       "type": "النوع",

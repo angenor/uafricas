@@ -1,0 +1,476 @@
+{
+  "meta": {
+    "titre": "Afrofactcheck: let’s take apart received ideas",
+    "description": "True or false? Play on Africa and people of African descent: the right answer always appears, with its source."
+  },
+  "nav": {
+    "nom": "Afrofactcheck",
+    "choisir": "Choose",
+    "jouer": "Play",
+    "sujets": "All topics",
+    "lancer": "Start my topic"
+  },
+  "commun": {
+    "retour": "Back",
+    "continuer": "Continue",
+    "preuve": "The proof",
+    "ou": "or",
+    "erreur": "The connection failed. Try again.",
+    "reessayer": "Try again",
+    "sujets": "No topics | {n} topic | {n} topics"
+  },
+  "verdict": {
+    "vrai": "True",
+    "faux": "False",
+    "nuance": "It depends"
+  },
+  "credit": {
+    "photo": "Photo: {credit}",
+    "drapeau": "Flag: {credit}"
+  },
+  "lieu": {
+    "afrique": "All of Africa",
+    "continent": "The whole continent",
+    "afro": "African descendants"
+  },
+  "themes": {
+    "tout": "All",
+    "histoire": "History",
+    "sciences": "Science",
+    "education": "Education",
+    "sante": "Health",
+    "climat": "Climate",
+    "economie": "Economy",
+    "gouvernance": "Governance",
+    "cultures": "Cultures",
+    "metiers": "Trades",
+    "decouvertes": "Discoveries",
+    "inventeurs": "Inventors",
+    "prejuges": "Prejudice"
+  },
+  "themes_phrase": {
+    "tout": "received ideas",
+    "histoire": "history",
+    "sciences": "science",
+    "education": "education",
+    "sante": "health",
+    "climat": "nature and climate",
+    "economie": "the economy",
+    "gouvernance": "governance",
+    "cultures": "cultures and languages",
+    "metiers": "trades",
+    "decouvertes": "discoveries",
+    "inventeurs": "inventions",
+    "prejuges": "prejudice"
+  },
+  "accueil": {
+    "titre": "Let’s take apart",
+    "titre_idees": "received ideas",
+    "titre_lieu": "about Africa and people of African descent",
+    "je_joue": "I play",
+    "je_joue_aide": "True or false? Tap your answer.",
+    "je_lance": "I start my topic",
+    "je_lance_aide": "Which received idea annoys you?",
+    "ecrivez": "Write it here",
+    "aucun_jeu": "No game is open right now.",
+    "votre_sujet": "Choose your topic",
+    "duel": "Duel between friends",
+    "duel_aide": "Who knows the most?",
+    "tuile": {
+      "afrique": "Africa",
+      "afro": "African descendants",
+      "carte": "A country or a theme"
+    },
+    "sur_carte": "On the map",
+    "votre_jeu": "Or choose your game",
+    "aujourdhui": "To play today",
+    "aujourdhui_aide": "The selection changes on every visit.",
+    "melanger": "Shuffle",
+    "genre": {
+      "continent": "Continent",
+      "diaspora": "Diaspora",
+      "pays": "Country",
+      "theme": "Theme"
+    },
+    "voir_sujets": "No topics | The topic | All {n} topics",
+    "autres_jeux": "See more games"
+  },
+  "jeux": {
+    "pagne": {
+      "nom": "The cloth",
+      "court": "The cloth",
+      "texte": "Answer, and the cloth opens.",
+      "lancer": "The cloth opens onto the answer."
+    },
+    "mot": {
+      "nom": "The lying word",
+      "court": "The word",
+      "texte": "Find it and fix the sentence.",
+      "lancer": "The others look for the false word."
+    },
+    "perles": {
+      "nom": "The beads",
+      "court": "The beads",
+      "texte": "One right answer, one bead.",
+      "lancer": "Your topic becomes a bead."
+    },
+    "vote": {
+      "nom": "The big vote",
+      "court": "The vote",
+      "texte": "Vote. The truth comes out after 24 hours.",
+      "lancer": "True or false, for 24 hours."
+    },
+    "arguments": {
+      "nom": "The arguments",
+      "lancer": "Everyone brings proof or a link."
+    }
+  },
+  "jeu": {
+    "question": "Question {n} of {total}",
+    "touchez": "Tap your answer",
+    "motif": "Pattern inspired by kente, or kita, from Ghana",
+    "bien_vu": "Well spotted!",
+    "eh_non": "Not quite!",
+    "nuance": "Neither quite true nor quite false.",
+    "mon_score": "My score",
+    "pagne_suivant": "Next cloth",
+    "phrase_suivante": "Next sentence",
+    "perle_suivante": "Next bead",
+    "un_mot_faux": "One word is false. Tap it!",
+    "mot_vrai": "That word is true. Keep looking.",
+    "reparee": "Well spotted, the sentence is fixed!",
+    "perles_jouees": "No bead played out of {total} | {n} bead played out of {total} | {n} beads played out of {total}",
+    "autre_perle": "Or tap another bead to change story.",
+    "choisir_perle": "Choose a bead",
+    "perle": "Bead {n}: {phrase}",
+    "changer": "Change game",
+    "avancee": "{n} answers given out of {total}",
+    "vide": "No verified topic for this choice: {lieu}",
+    "vide_aide": "Start the first topic, or widen your choice.",
+    "toute_afrique": "See all of Africa"
+  },
+  "grain": {
+    "juste": "Question {n}: right",
+    "rate": "Question {n}: missed",
+    "nuance": "Question {n}: it depends, not counted",
+    "avenir": "Question {n}: to come"
+  },
+  "bilan": {
+    "victoire": "Victory!",
+    "presque": "Almost!",
+    "essaye": "Nice try!",
+    "score": "{n} out of {total}",
+    "votre_niveau": "Your level:",
+    "encore": "Victory is yours. You needed {seuil}. | {n} more right answer and victory was yours. You need {seuil}. | {n} more right answers and victory was yours. You need {seuil}.",
+    "nuances": "An “it depends” answer does not count in the score.",
+    "rejouer": "Play again",
+    "revanche": "Take my revenge",
+    "defier": "Challenge someone to a duel",
+    "partager": "Share my score",
+    "message": "I got {n} answers out of {total} on Afrofactcheck. What about you?",
+    "garder": "Log in to keep my score"
+  },
+  "niveaux": {
+    "griot": {
+      "nom": "Griot",
+      "texte": "You could pass the story on."
+    },
+    "connaisseur": {
+      "nom": "Connoisseur"
+    },
+    "voyageur": {
+      "nom": "Traveller"
+    }
+  },
+  "reaction": {
+    "titre": "Your reaction?",
+    "bravo": "Bravo",
+    "fierte": "Pride",
+    "jadore": "Love it",
+    "emerveille": "Amazed",
+    "rire": "Funny",
+    "bizarre": "Surprising"
+  },
+  "vote": {
+    "ouvert": "Vote open for 24 h",
+    "termine": "Vote closed",
+    "reste": "Less than an hour | {n} hour left | {n} hours left",
+    "touchez": "Tap to vote",
+    "cachee": "The truth stays hidden until the vote ends.",
+    "vote_vrai": "You voted True.",
+    "vote_faux": "You voted False.",
+    "votre_sujet": "This is your topic.",
+    "attente": "The result and the truth come out when the vote ends.",
+    "inviter": "Invite people to vote",
+    "message": "“{phrase}” True or false? Vote on Afrofactcheck.",
+    "trompes": "{n}% got it wrong.",
+    "votants": "No votes | {n} vote | {n} votes",
+    "autre": "Vote on another topic",
+    "lance_par": "Started by {nom}",
+    "aucun": "You have voted everywhere!",
+    "aucun_aide": "Come back tomorrow: results come out after 24 hours.",
+    "jouer_pagne": "Play the cloth game",
+    "voter_vrai": "Vote true",
+    "voter_faux": "Vote false"
+  },
+  "carte": {
+    "aide": "True or false? Play on all of Africa, one country or people of African descent. The right answer always appears, with its source.",
+    "ou": "Where?",
+    "chercher": "Search for a country",
+    "theme": "Choose a theme",
+    "comment": "How do you want to play?",
+    "aucun": "No country in the list has this name. Check the spelling.",
+    "zone": {
+      "afrique": "All of Africa and its countries",
+      "continent": "The whole continent",
+      "afrodescendants": "African descendants"
+    },
+    "groupe": {
+      "avec": "In Africa, topics to take apart",
+      "monde": "People of African descent around the world",
+      "sans": "Yours to start the first topic"
+    }
+  },
+  "liste": {
+    "titre": "All topics on Africa",
+    "titre_pays": "All topics: {lieu}",
+    "titre_afro": "All topics on people of African descent",
+    "compte": "No topics to take apart | {n} topic to take apart | {n} topics to take apart",
+    "jouer": "Play with this choice",
+    "echelle": "What the topics are about",
+    "afrique": "All topics on Africa",
+    "afrique_compte": "No topics | {n} topic, countries included | {n} topics, countries included",
+    "continent": "The whole continent at once",
+    "continent_compte": "No topics | {n} topic with no single country | {n} topics with no single country",
+    "origine": "Where the topics come from",
+    "africans": "Offered by AfricanS",
+    "membres": "Started by members",
+    "moi": "My topics",
+    "chercher": "Search: pyramids, health…",
+    "chercher_nom": "Search for a topic",
+    "retirer": "Remove this country",
+    "aide": "Tap a photo to see the answer, or a game to take the topic apart.",
+    "aide_membres": "Tap a topic to vote or give an argument.",
+    "voir": "See the answer",
+    "argument": "Give an argument",
+    "jouer_avec": "Play this topic with",
+    "vide": "No topics here yet.",
+    "vide_aide": "Be the first person to start one.",
+    "lancer": "Start this topic",
+    "plus": "See {n} more topics",
+    "idees": "Ideas to start",
+    "idees_aide": "Sentences people say, not yet verified. Tap one to start it."
+  },
+  "etat": {
+    "publie": "Published",
+    "verification": "Being checked",
+    "corriger": "To be corrected",
+    "refuse": "Not accepted",
+    "suspendu": "Suspended",
+    "vote": "Vote open",
+    "arguments": "Arguments",
+    "bientot": "Coming to a game soon"
+  },
+  "fiche": {
+    "source": "The source:",
+    "motif": "The team writes:",
+    "cachee": "The author has already given an answer. It stays hidden until you ask for it, and until any open vote ends.",
+    "pas_vue": "True or false? Make up your mind before seeing the answer.",
+    "voir": "See the answer",
+    "voter": "Vote",
+    "aidez": "Help take this idea apart",
+    "argument": "Your argument, and the link to your source",
+    "ajouter": "Add my argument",
+    "deviendra": "This topic will become a game.",
+    "partager": "Share",
+    "inviter": "Invite others to take it apart",
+    "message": "“{phrase}” True or false? The answer is on Afrofactcheck.",
+    "signaler": "Report an error",
+    "merci": "Thank you, we will check again",
+    "compte": "Log in to react, report an error or give an argument."
+  },
+  "duel": {
+    "titre": "Who will you challenge?",
+    "sujets": "Topics of the duel",
+    "choix": {
+      "deux": "Both",
+      "afrique": "Africa",
+      "afro": "African descendants"
+    },
+    "choix_long": {
+      "deux": "Africa and people of African descent",
+      "afrique": "Africa",
+      "afro": "People of African descent"
+    },
+    "nom_ami": "Your friend’s name",
+    "tapez": "Type your friend’s name",
+    "defier": "Challenge",
+    "defier_nom": "Challenge {nom}",
+    "pas_ami": "{nom} is not one of your friends on AfricanS yet.",
+    "inviter": "Invite them to a duel",
+    "sans_ami": "Your AfricanS friends will appear here. Type a name to invite someone by link.",
+    "sans_compte": "A duel needs an account, which is free.",
+    "se_connecter": "Log in",
+    "ouvert": "Open duel",
+    "ouvert_aide": "The first to accept plays",
+    "ici": "Here, the two of us",
+    "ici_aide": "On the same screen",
+    "second": "Second player’s first name",
+    "commencer": "Start",
+    "mes_duels": "My duels",
+    "etat": {
+      "termine": "Finished: see the result",
+      "attend": "Waiting for a reply",
+      "vous_defie": "Challenges you: yours to accept",
+      "a_vous": "Your turn to play",
+      "a_lui": "The other player is answering"
+    },
+    "ouverts": "Open duels",
+    "qui_releve": "Who takes up the challenge?",
+    "lancer_ouvert": "Start an open duel",
+    "aucun_ouvert": "No open duel right now. Start your own.",
+    "cherche": "{nom} is looking for an opponent",
+    "votre_duel": "Your duel is waiting",
+    "n_sujets": "No topics: | {n} topic: | {n} topics:",
+    "n_questions": "No questions. | {n} question: | {n} questions:",
+    "accepter": "Accept",
+    "decliner": "Decline",
+    "voir": "View",
+    "attendent": "Waiting for an opponent",
+    "tires": "Up to 10 topics, drawn from the Afrofactcheck list.",
+    "envoye": "Challenge sent!",
+    "envoye_aide": "{nom} gets it in their AfricanS notifications. You will be told as soon as they reply.",
+    "est_ouvert": "Your duel is open!",
+    "est_ouvert_aide": "All members see it under “Open duels”. The first to accept plays against you, and you are told.",
+    "invitez": "Invite {nom}",
+    "invitez_aide": "Send this message by WhatsApp, text or email. You will both answer the same questions.",
+    "lien_perdu": "The link only shows in the tab where you created it.",
+    "partager_invitation": "Share the invitation",
+    "message_invitation": "{nom} challenges you to a duel on Afrofactcheck: who knows Africa and people of African descent best?",
+    "autre_defi": "Challenge someone else",
+    "annuler": "Cancel this duel",
+    "vous_defie": "{nom} challenges you to a duel",
+    "invitation_aide": "Up to ten questions, the same for both of you. You have 24 hours once the duel is accepted.",
+    "invitation_close": "This invitation has been used or is no longer valid.",
+    "jouer_seul": "Play alone",
+    "patience": "{nom}’s turn to play",
+    "patience_aide": "Your answers are saved. The result will appear once you have both played.",
+    "clos": {
+      "expire": "This duel has expired",
+      "annule": "This duel is cancelled",
+      "decline": "Challenge declined",
+      "aide": "Nobody won or lost."
+    },
+    "sans_copier": "Each answer on your own side, no copying.",
+    "repondu": "Answer given",
+    "autre_joue": "{nom} plays separately. Their score will appear at the end.",
+    "autre_fini": "{nom} has answered every question.",
+    "un_point": "One point!",
+    "rate": "Missed",
+    "suivante": "Next question",
+    "finir": "Finish",
+    "voir_gagnant": "See the winner",
+    "vous": "You",
+    "joueur_deux": "Player 2",
+    "gagne": "{nom} wins the duel!",
+    "vous_gagnez": "You win the duel!",
+    "egalite": "It’s a tie!",
+    "departager": "Nothing between you. A decider?",
+    "une_pres": "By a single answer.",
+    "avance": "{n} answers ahead.",
+    "niveau": "Level:",
+    "echelle": "Griot: 80% and above. Connoisseur: half and above. Traveller: less than half.",
+    "revanche": "Rematch",
+    "belle": "Play the decider",
+    "partager": "Share the result",
+    "message": "Duel on Afrofactcheck: {a} to {b}. Who will you challenge?",
+    "changer": "Change players"
+  },
+  "lancer": {
+    "avancee": "Step {n} of 5",
+    "etapes": {
+      "1": "Your topic",
+      "2": "How to play it",
+      "3": "Your answer",
+      "4": "Your guests"
+    },
+    "phrase": "The sentence people repeat",
+    "phrase_aide": "Write it just as you heard it.",
+    "minimum": "At least 10 characters",
+    "compte": "{n} of 200",
+    "deja": "Already verified? See the answer",
+    "de_qui": "Who is it about?",
+    "portee": {
+      "continent": "Africa",
+      "pays": "A country",
+      "afrodescendants": "African descendants"
+    },
+    "quel_pays": "Which country?",
+    "pays_afro": "In which country? (optional)",
+    "pays_aide": "Type or choose a country",
+    "theme": "The theme",
+    "facon": "How will the others take it apart?",
+    "bonne_reponse": "What is the right answer?",
+    "mot_faux_seul": "For “The lying word”, the sentence has to be false.",
+    "mot_faux": "The lying word",
+    "mot_juste": "The right word",
+    "mot_absent": "This word is not in your sentence.",
+    "expliquez": "Explain in one sentence",
+    "source": "The link to your source",
+    "source_aide": "Without a source, your topic will wait for the team’s review.",
+    "invites": "Who are you inviting?",
+    "cible": {
+      "tous": {
+        "nom": "All of AfricanS",
+        "texte": "Every member can take it apart."
+      },
+      "amis": {
+        "nom": "My friends",
+        "texte": "Only your friends see the topic."
+      },
+      "groupe": {
+        "nom": "A group",
+        "texte": "Your class, your association, your family."
+      }
+    },
+    "quel_groupe": "Which group?",
+    "sans_groupe": "You have no group yet. Create one from “Post”, on the home page.",
+    "controle_aide": "Your answer stays hidden. Before publication, the AfricanS AI agent compares it with reliable sources. If in doubt, a person on the team decides.",
+    "en_cours": "Checking…",
+    "controle": "AI agent check",
+    "votre_reponse": "Your answer:",
+    "votre_source": "Your source:",
+    "source_recue": "received.",
+    "source_absente": "no link given.",
+    "comparaison": "Comparison:",
+    "jumeau_dit": "a topic already verified says “{verdict}”.",
+    "source_trouvee": "Source found:",
+    "corriger": "Correct my answer",
+    "relecture": "Ask for a review",
+    "relecture_envoyee": "Request sent",
+    "inviter": "Share the invitation",
+    "message": "“{phrase}” True or false? Come and take my topic apart on AfricanS.",
+    "voir": "See my topic",
+    "fin": {
+      "vert": {
+        "titre": "Your topic is live!",
+        "avis": "Your answer is confirmed",
+        "comparaison": "a topic already verified says the same.",
+        "vote": "The vote is open for 24 hours. Then the truth appears with its source.",
+        "pret": "Your guests can give their arguments."
+      },
+      "orange": {
+        "titre": "Your topic has been received",
+        "avis": "To be reviewed by a person",
+        "comparaison": "no verified topic can settle it.",
+        "aide": "A person on the team is reviewing your answer. Meanwhile only you see the topic, marked “Being checked”."
+      },
+      "rouge": {
+        "titre": "One point to correct",
+        "avis": "Your answer contradicts a reliable source",
+        "comparaison": "a topic already verified says the opposite.",
+        "aide": "Your topic is not published for now."
+      }
+    }
+  }
+}

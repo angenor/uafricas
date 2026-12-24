@@ -362,9 +362,9 @@
       "signalement": "Juumre e habrugol"
     },
     "factcheck": {
-      "aide": "Ko honɗum woni Factcheck ?",
+      "aide": "Ko honɗum woni Afrofactcheck ?",
       "meta_description": "Tabbintinde kamɓe fof miijooji ɓennuɗi e kabaaruuji fewnde yahooɗi e dow Afirik.",
-      "meta_titre": "Factcheck : Laamu yimɓe | AfricanS",
+      "meta_titre": "Afrofactcheck : Laamu yimɓe | AfricanS",
       "prejuge": "Miijo ɓennungo",
       "preuve_pdf": "Seedee (PDF)",
       "preuve_photo": "Ndaar seedee (foto)",
@@ -497,7 +497,7 @@
       "sinon_sans_preuve": "Si wonaa ɗum, « Alaa seedee » hollete.",
       "source": "Iwdi",
       "sous_titre": "Tabbintinde miijo ɓennungo e dow Afirik",
-      "titre": "Bayyin FactCheck",
+      "titre": "Bayyin Afrofactcheck",
       "titre_prejuge": "Tiitoonde miijo ɓennungo",
       "titre_realite": "Tiitoonde goonga",
       "type": "Sifa",

@@ -118,7 +118,7 @@ const { t } = useI18n()
 const { formaterDate, formaterNombreCompact } = useFormatLocale()
 
 const STYLES: Record<string, { label: string, vers: string }> = {
-  factcheck: { label: 'FactCheck', vers: '/universite/gouvernance/factcheck' },
+  factcheck: { label: 'Afrofactcheck', vers: '/universite/gouvernance/factcheck' },
   ideaforces: { label: 'IdeaForces', vers: '/universite/gouvernance/ideaforces' },
   goodhabits: { label: 'Goodways', vers: '/universite/gouvernance/goodways' },
 }

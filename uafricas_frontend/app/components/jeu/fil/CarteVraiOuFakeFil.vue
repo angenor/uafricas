@@ -8,7 +8,7 @@
       </span>
       <div>
         <p class="text-[12px]/[1.4] font-bold uppercase tracking-wide text-af-vert">Vrai ou fake ?</p>
-        <p class="text-[12px]/[1.4] text-af-atone">Une idée reçue vérifiée par FactCheck</p>
+        <p class="text-[12px]/[1.4] text-af-atone">Une idée reçue vérifiée par Afrofactcheck</p>
       </div>
     </header>
 

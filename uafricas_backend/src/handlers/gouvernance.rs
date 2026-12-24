@@ -76,7 +76,7 @@ fn generer_slug(titre: &str) -> String {
 pub async fn obtenir_stats(pool: web::Data<PgPool>) -> Result<HttpResponse, ApiErreur> {
     let (factcheck,): (i64,) = sqlx::query_as(
         "SELECT COUNT(*) FROM governance.factcheck
-         WHERE deleted_at IS NULL AND etat = 'publie'",
+         WHERE deleted_at IS NULL AND etat = 'publie' AND origine = 'fil'",
     )
     .fetch_one(pool.get_ref())
     .await?;
@@ -202,7 +202,7 @@ fn build_contributions_query(filtre_type: Option<&str>) -> String {
                     f.realite_titre, f.realite_description, f.realite_nombre_likes AS realite_likes,
                     f.nombre_coeur, f.nombre_pouce, f.nombre_rire, f.nombre_jaime_pas
              FROM governance.factcheck f
-             WHERE f.deleted_at IS NULL AND f.etat = 'publie'"
+             WHERE f.deleted_at IS NULL AND f.etat = 'publie' AND f.origine = 'fil'"
                 .to_string(),
         );
     }
@@ -340,7 +340,7 @@ const PARTAGE_CONTRIBUTION_SELECT: &str = "SELECT
      FROM governance.partage_contribution pc
      LEFT JOIN governance.factcheck f
          ON pc.type_contribution = 'factcheck' AND f.id = pc.contribution_id
-            AND f.deleted_at IS NULL AND f.etat = 'publie'
+            AND f.deleted_at IS NULL AND f.etat = 'publie' AND f.cible = 'tous'
      LEFT JOIN governance.bad_habit b
          ON pc.type_contribution = 'goodhabits' AND b.id = pc.contribution_id
             AND b.deleted_at IS NULL AND b.etat = 'publie' AND b.type_pratique = 'bonne'
@@ -363,8 +363,10 @@ async fn contribution_publiee_existe(
         _ => return Ok(false),
     };
     let existe: bool = sqlx::query_scalar(&format!(
-        "SELECT EXISTS(SELECT 1 FROM {} WHERE id = $1 AND etat = 'publie' AND deleted_at IS NULL)",
-        table
+        "SELECT EXISTS(SELECT 1 FROM {} WHERE id = $1 AND etat = 'publie' AND deleted_at IS NULL{})",
+        table,
+        // Un sujet réservé aux amis ou à un groupe ne se partage pas sur le mur.
+        if type_contribution == "factcheck" { " AND cible = 'tous'" } else { "" }
     ))
     .bind(contribution_id)
     .fetch_one(pool)
@@ -486,7 +488,7 @@ pub async fn lister_partages_contributions(
          FROM governance.partage_contribution pc
          LEFT JOIN governance.factcheck f
              ON pc.type_contribution = 'factcheck' AND f.id = pc.contribution_id
-                AND f.deleted_at IS NULL AND f.etat = 'publie'
+                AND f.deleted_at IS NULL AND f.etat = 'publie' AND f.cible = 'tous'
          LEFT JOIN governance.bad_habit b
              ON pc.type_contribution = 'goodhabits' AND b.id = pc.contribution_id
                 AND b.deleted_at IS NULL AND b.etat = 'publie' AND b.type_pratique = 'bonne'
@@ -829,11 +831,12 @@ pub async fn signaler_factcheck(
 
     let doit_suspendre = nombre > SEUIL_SIGNALEMENTS_SUSPENSION;
 
-    // Met a jour le compteur ; suspend uniquement (jamais de re-publication auto)
+    // Met a jour le compteur ; suspend uniquement (jamais de re-publication auto).
+    // Un jeu verifie par AfricanS n'est jamais retire par le nombre : l'equipe tranche.
     let etat: String = sqlx::query_scalar(
         "UPDATE governance.factcheck
          SET nombre_signalements = $2,
-             etat = CASE WHEN $3 AND etat = 'publie' THEN 'suspendu' ELSE etat END,
+             etat = CASE WHEN $3 AND etat = 'publie' AND origine IS DISTINCT FROM 'africans' THEN 'suspendu' ELSE etat END,
              updated_at = NOW()
          WHERE id = $1
          RETURNING etat",

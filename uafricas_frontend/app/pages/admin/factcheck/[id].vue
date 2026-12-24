@@ -126,7 +126,7 @@ onMounted(() => charger())
 <template>
   <div>
     <AdminPageHeader
-      :titre="factcheckDetail ? 'FactCheck' : 'Chargement...'"
+      :titre="factcheckDetail ? 'Afrofactcheck' : 'Chargement...'"
       sous-titre="Edition du factcheck"
     >
       <template #actions>

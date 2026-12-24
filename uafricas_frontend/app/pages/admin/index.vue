@@ -216,7 +216,7 @@ const quand = (iso: string, genre: string) => {
             <dd class="font-semibold tabular-nums">{{ nombre(jour.semaine.parties) }}</dd>
           </div>
           <div class="flex items-baseline justify-between gap-3 py-2">
-            <dt>FactCheck publiés</dt>
+            <dt>Afrofactcheck publiés</dt>
             <dd class="font-semibold tabular-nums">{{ nombre(jour.semaine.factchecks_publies) }}</dd>
           </div>
         </dl>

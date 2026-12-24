@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrodiapertise, humantech, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, fil_jeux, guide, aujourdhui, cloche, reactions, publications, coffre, i18n, identite, contact};
+use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrodiapertise, humantech, factcheck, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, fil_jeux, guide, aujourdhui, cloche, reactions, publications, coffre, i18n, identite, contact};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -520,6 +520,12 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/afrolang/salles/{salle_id}/administrateurs", web::post().to(admin::salles::nommer_administrateur_salle))
                     .route("/afrolang/salles/{salle_id}/administrateurs/{utilisateur_id}", web::delete().to(admin::salles::revoquer_administrateur_salle))
                     // Gouvernance - FactCheck
+                    .route("/factcheck-sujets", web::get().to(admin::factcheck_sujets::lister))
+                    .route("/factcheck-sujets/{id}", web::put().to(admin::factcheck_sujets::modifier))
+                    .route("/factcheck-sujets/{id}/accepter", web::post().to(admin::factcheck_sujets::accepter))
+                    .route("/factcheck-sujets/{id}/refuser", web::post().to(admin::factcheck_sujets::refuser))
+                    .route("/factcheck-sujets/{id}/verifier", web::post().to(admin::factcheck_sujets::verifier))
+                    .route("/factcheck-sujets/{id}/retirer", web::post().to(admin::factcheck_sujets::retirer))
                     .route("/factcheck", web::get().to(admin::gouvernance::lister_factchecks))
                     .route("/factcheck", web::post().to(admin::gouvernance::creer_factcheck))
                     .route("/factcheck/{id}", web::get().to(admin::gouvernance::obtenir_factcheck))
@@ -1336,6 +1342,38 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     // programme. Seule l'adresse de DÉTAIL est conservée, les
                     // slugs ayant survécu à 09q, elle résout sur l'épisode.
                     .route("/slug/{slug}", web::get().to(stations_radio::obtenir_episode_radio_slug)),
+            )
+            // Afrofactcheck (migration 97) : jeux, votes, sujets, duels. Le verdict ne sort
+            // qu'après la réponse ; chaque handler pose sa garde.
+            .service(
+                web::scope("/factcheck")
+                    .route("/accueil", web::get().to(factcheck::accueil))
+                    .route("/reperes", web::get().to(factcheck::reperes))
+                    .route("/sujets", web::get().to(factcheck::lister_sujets))
+                    .route("/sujets", web::post().to(factcheck::lancer_sujet))
+                    .route("/sujets/{id}", web::get().to(factcheck::lire_sujet))
+                    .route("/sujets/{id}", web::put().to(factcheck::corriger_sujet))
+                    .route("/sujets/{id}/reponse", web::get().to(factcheck::lire_reponse))
+                    .route("/sujets/{id}/arguments", web::get().to(factcheck::lister_arguments))
+                    .route("/sujets/{id}/arguments", web::post().to(factcheck::ajouter_argument))
+                    .route("/sujets/{id}/vote", web::put().to(factcheck::voter))
+                    .route("/sujets/{id}/relecture", web::post().to(factcheck::demander_relecture))
+                    .route("/vote", web::get().to(factcheck::prochain_vote))
+                    .route("/proche", web::get().to(factcheck::sujet_proche))
+                    .route("/parties", web::post().to(factcheck::creer_partie))
+                    .route("/parties/{id}/reponses", web::post().to(factcheck::repondre_partie))
+                    .route("/parties/{id}/garder", web::post().to(factcheck::garder_partie))
+                    .route("/moi", web::get().to(factcheck::moi))
+                    .route("/amis", web::get().to(factcheck::amis))
+                    .route("/duels", web::get().to(factcheck::lister_duels))
+                    .route("/duels", web::post().to(factcheck::creer_duel))
+                    .route("/duels/{id}", web::get().to(factcheck::obtenir_duel))
+                    .route("/duels/{id}/accepter", web::post().to(factcheck::accepter_duel))
+                    .route("/duels/{id}/decliner", web::post().to(factcheck::decliner_duel))
+                    .route("/duels/{id}/annuler", web::post().to(factcheck::annuler_duel))
+                    .route("/duels/{id}/reponses", web::post().to(factcheck::repondre_duel))
+                    .route("/invitations/{jeton}", web::get().to(factcheck::lire_invitation))
+                    .route("/invitations/{jeton}/accepter", web::post().to(factcheck::accepter_invitation)),
             )
             // Afrodiapertise : experts, congés sabbatiques et offres d'emploi
             // (migration 95). Membres et vérification dans le même scope :

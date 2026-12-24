@@ -1,0 +1,476 @@
+{
+  "meta": {
+    "titre": "Afrofactcheck: desmontemos las ideas preconcebidas",
+    "description": "¿Verdadero o falso? Juega sobre África y los afrodescendientes: la respuesta correcta aparece siempre, con su fuente."
+  },
+  "nav": {
+    "nom": "Afrofactcheck",
+    "choisir": "Elegir",
+    "jouer": "Jugar",
+    "sujets": "Todos los temas",
+    "lancer": "Lanzar mi tema"
+  },
+  "commun": {
+    "retour": "Volver",
+    "continuer": "Continuar",
+    "preuve": "La prueba",
+    "ou": "o",
+    "erreur": "La conexión ha fallado. Inténtalo de nuevo.",
+    "reessayer": "Reintentar",
+    "sujets": "Ningún tema | {n} tema | {n} temas"
+  },
+  "verdict": {
+    "vrai": "Verdadero",
+    "faux": "Falso",
+    "nuance": "Matiz"
+  },
+  "credit": {
+    "photo": "Foto: {credit}",
+    "drapeau": "Bandera: {credit}"
+  },
+  "lieu": {
+    "afrique": "Toda África",
+    "continent": "El continente entero",
+    "afro": "Afrodescendientes"
+  },
+  "themes": {
+    "tout": "Todo",
+    "histoire": "Historia",
+    "sciences": "Ciencias",
+    "education": "Educación",
+    "sante": "Salud",
+    "climat": "Clima",
+    "economie": "Economía",
+    "gouvernance": "Gobernanza",
+    "cultures": "Culturas",
+    "metiers": "Oficios",
+    "decouvertes": "Hallazgos",
+    "inventeurs": "Inventores",
+    "prejuges": "Prejuicios"
+  },
+  "themes_phrase": {
+    "tout": "las ideas preconcebidas",
+    "histoire": "la historia",
+    "sciences": "las ciencias",
+    "education": "la educación",
+    "sante": "la salud",
+    "climat": "la naturaleza y el clima",
+    "economie": "la economía",
+    "gouvernance": "la gobernanza",
+    "cultures": "las culturas y las lenguas",
+    "metiers": "los oficios",
+    "decouvertes": "los hallazgos",
+    "inventeurs": "los inventos",
+    "prejuges": "los prejuicios"
+  },
+  "accueil": {
+    "titre": "Desmontemos",
+    "titre_idees": "las ideas preconcebidas",
+    "titre_lieu": "sobre África y los afrodescendientes",
+    "je_joue": "Yo juego",
+    "je_joue_aide": "¿Verdadero o falso? Toca tu respuesta.",
+    "je_lance": "Lanzo mi tema",
+    "je_lance_aide": "¿Qué idea preconcebida te molesta?",
+    "ecrivez": "Escríbela aquí",
+    "aucun_jeu": "No hay ningún juego abierto por ahora.",
+    "votre_sujet": "Elige tu tema",
+    "duel": "Duelo entre amigos",
+    "duel_aide": "¿Quién sabe más?",
+    "tuile": {
+      "afrique": "África",
+      "afro": "Los afrodescendientes",
+      "carte": "Un país o un tema"
+    },
+    "sur_carte": "En el mapa",
+    "votre_jeu": "O elige tu juego",
+    "aujourdhui": "Para jugar hoy",
+    "aujourdhui_aide": "La selección cambia en cada visita.",
+    "melanger": "Mezclar",
+    "genre": {
+      "continent": "Continente",
+      "diaspora": "Diáspora",
+      "pays": "País",
+      "theme": "Tema"
+    },
+    "voir_sujets": "Ningún tema | El tema | Los {n} temas",
+    "autres_jeux": "Ver más juegos"
+  },
+  "jeux": {
+    "pagne": {
+      "nom": "La tela",
+      "court": "La tela",
+      "texte": "Responde, y la tela se abre.",
+      "lancer": "La tela se abre sobre la respuesta."
+    },
+    "mot": {
+      "nom": "La palabra que miente",
+      "court": "La palabra",
+      "texte": "Encuéntrala y corrige la frase.",
+      "lancer": "Los demás buscan la palabra falsa."
+    },
+    "perles": {
+      "nom": "Las perlas",
+      "court": "Las perlas",
+      "texte": "Una respuesta correcta, una perla.",
+      "lancer": "Tu tema se convierte en una perla."
+    },
+    "vote": {
+      "nom": "La gran votación",
+      "court": "El voto",
+      "texte": "Vota. La verdad sale a las 24 horas.",
+      "lancer": "Verdadero o falso, durante 24 horas."
+    },
+    "arguments": {
+      "nom": "Los argumentos",
+      "lancer": "Cada uno aporta una prueba o un enlace."
+    }
+  },
+  "jeu": {
+    "question": "Pregunta {n} de {total}",
+    "touchez": "Toca tu respuesta",
+    "motif": "Motivo inspirado en el kente, o kita, de Ghana",
+    "bien_vu": "¡Bien visto!",
+    "eh_non": "¡Pues no!",
+    "nuance": "Ni del todo verdadero ni del todo falso.",
+    "mon_score": "Mi puntuación",
+    "pagne_suivant": "Siguiente tela",
+    "phrase_suivante": "Siguiente frase",
+    "perle_suivante": "Siguiente perla",
+    "un_mot_faux": "Una palabra es falsa. ¡Tócala!",
+    "mot_vrai": "Esa palabra dice la verdad. Sigue buscando.",
+    "reparee": "¡Bien visto, la frase está arreglada!",
+    "perles_jouees": "Ninguna perla jugada de {total} | {n} perla jugada de {total} | {n} perlas jugadas de {total}",
+    "autre_perle": "O toca otra perla para cambiar de historia.",
+    "choisir_perle": "Elegir una perla",
+    "perle": "Perla {n}: {phrase}",
+    "changer": "Cambiar de juego",
+    "avancee": "{n} respuestas dadas de {total}",
+    "vide": "Ningún tema verificado para esta elección: {lieu}",
+    "vide_aide": "Lanza el primer tema o amplía tu elección.",
+    "toute_afrique": "Ver toda África"
+  },
+  "grain": {
+    "juste": "Pregunta {n}: correcta",
+    "rate": "Pregunta {n}: fallada",
+    "nuance": "Pregunta {n}: matiz, no cuenta",
+    "avenir": "Pregunta {n}: pendiente"
+  },
+  "bilan": {
+    "victoire": "¡Victoria!",
+    "presque": "¡Casi!",
+    "essaye": "¡Buen intento!",
+    "score": "{n} de {total}",
+    "votre_niveau": "Tu nivel:",
+    "encore": "La victoria es tuya. Hacían falta {seuil}. | {n} respuesta correcta más y la victoria era tuya. Hacen falta {seuil}. | {n} respuestas correctas más y la victoria era tuya. Hacen falta {seuil}.",
+    "nuances": "Una respuesta con matices no cuenta en la puntuación.",
+    "rejouer": "Jugar otra vez",
+    "revanche": "Tomarme la revancha",
+    "defier": "Retar a alguien a un duelo",
+    "partager": "Compartir mi puntuación",
+    "message": "He acertado {n} respuestas de {total} en Afrofactcheck. ¿Y tú?",
+    "garder": "Iniciar sesión para guardar mi puntuación"
+  },
+  "niveaux": {
+    "griot": {
+      "nom": "Griot",
+      "texte": "Podrías transmitir la historia."
+    },
+    "connaisseur": {
+      "nom": "Conocedor"
+    },
+    "voyageur": {
+      "nom": "Viajero"
+    }
+  },
+  "reaction": {
+    "titre": "¿Tu reacción?",
+    "bravo": "Bravo",
+    "fierte": "Orgullo",
+    "jadore": "Me encanta",
+    "emerveille": "Maravillado",
+    "rire": "Da risa",
+    "bizarre": "Sorprendente"
+  },
+  "vote": {
+    "ouvert": "Votación abierta 24 h",
+    "termine": "Votación cerrada",
+    "reste": "Menos de una hora | Queda {n} hora | Quedan {n} horas",
+    "touchez": "Toca para votar",
+    "cachee": "La verdad queda oculta hasta el final de la votación.",
+    "vote_vrai": "Has votado Verdadero.",
+    "vote_faux": "Has votado Falso.",
+    "votre_sujet": "Este es tu tema.",
+    "attente": "El resultado y la verdad salen al final de la votación.",
+    "inviter": "Invitar a votar",
+    "message": "«{phrase}» ¿Verdadero o falso? Vota en Afrofactcheck.",
+    "trompes": "El {n} % se equivocó.",
+    "votants": "Ningún voto | {n} voto | {n} votos",
+    "autre": "Votar sobre otro tema",
+    "lance_par": "Lanzado por {nom}",
+    "aucun": "¡Has votado en todo!",
+    "aucun_aide": "Vuelve mañana: los resultados salen a las 24 horas.",
+    "jouer_pagne": "Jugar a la tela",
+    "voter_vrai": "Votar verdadero",
+    "voter_faux": "Votar falso"
+  },
+  "carte": {
+    "aide": "¿Verdadero o falso? Juega sobre toda África, un país o los afrodescendientes. La respuesta correcta aparece siempre, con su fuente.",
+    "ou": "¿Dónde?",
+    "chercher": "Buscar un país",
+    "theme": "Elegir un tema",
+    "comment": "¿Cómo quieres jugar?",
+    "aucun": "Ningún país de la lista lleva ese nombre. Revisa la ortografía.",
+    "zone": {
+      "afrique": "Toda África y sus países",
+      "continent": "El continente entero",
+      "afrodescendants": "Afrodescendientes"
+    },
+    "groupe": {
+      "avec": "En África, temas por desmontar",
+      "monde": "Los afrodescendientes en el mundo",
+      "sans": "Te toca lanzar el primer tema"
+    }
+  },
+  "liste": {
+    "titre": "Todos los temas de África",
+    "titre_pays": "Todos los temas: {lieu}",
+    "titre_afro": "Todos los temas sobre los afrodescendientes",
+    "compte": "Ningún tema por desmontar | {n} tema por desmontar | {n} temas por desmontar",
+    "jouer": "Jugar con esta elección",
+    "echelle": "De qué hablan los temas",
+    "afrique": "Todos los temas de África",
+    "afrique_compte": "Ningún tema | {n} tema, países incluidos | {n} temas, países incluidos",
+    "continent": "Todo el continente a la vez",
+    "continent_compte": "Ningún tema | {n} tema sin país preciso | {n} temas sin país preciso",
+    "origine": "Origen de los temas",
+    "africans": "Propuestos por AfricanS",
+    "membres": "Lanzados por los miembros",
+    "moi": "Mis temas",
+    "chercher": "Buscar: pirámides, salud…",
+    "chercher_nom": "Buscar un tema",
+    "retirer": "Quitar este país",
+    "aide": "Toca una foto para ver la respuesta, o un juego para desmontar el tema.",
+    "aide_membres": "Toca un tema para votar o dar un argumento.",
+    "voir": "Ver la respuesta",
+    "argument": "Dar un argumento",
+    "jouer_avec": "Jugar este tema con",
+    "vide": "No hay temas aquí por ahora.",
+    "vide_aide": "Sé la primera persona en lanzar uno.",
+    "lancer": "Lanzar este tema",
+    "plus": "Ver {n} temas más",
+    "idees": "Ideas para lanzar",
+    "idees_aide": "Frases que se oyen, aún sin verificar. Toca una para lanzarla."
+  },
+  "etat": {
+    "publie": "Publicado",
+    "verification": "En verificación",
+    "corriger": "Por corregir",
+    "refuse": "No aceptado",
+    "suspendu": "Suspendido",
+    "vote": "Votación abierta",
+    "arguments": "Argumentos",
+    "bientot": "Pronto en juego"
+  },
+  "fiche": {
+    "source": "La fuente:",
+    "motif": "El equipo escribe:",
+    "cachee": "El autor ya ha dado su respuesta. Queda oculta hasta que la pidas y hasta el final de una votación abierta.",
+    "pas_vue": "¿Verdadero o falso? Hazte una idea antes de ver la respuesta.",
+    "voir": "Ver la respuesta",
+    "voter": "Votar",
+    "aidez": "Ayuda a desmontar esta idea",
+    "argument": "Tu argumento y el enlace de tu fuente",
+    "ajouter": "Añadir mi argumento",
+    "deviendra": "Este tema se convertirá en un juego.",
+    "partager": "Compartir",
+    "inviter": "Invitar a desmontar",
+    "message": "«{phrase}» ¿Verdadero o falso? La respuesta está en Afrofactcheck.",
+    "signaler": "Señalar un error",
+    "merci": "Gracias, lo revisamos",
+    "compte": "Inicia sesión para reaccionar, señalar un error o dar un argumento."
+  },
+  "duel": {
+    "titre": "¿A quién retas?",
+    "sujets": "Temas del duelo",
+    "choix": {
+      "deux": "Los dos",
+      "afrique": "África",
+      "afro": "Afrodescendientes"
+    },
+    "choix_long": {
+      "deux": "África y afrodescendientes",
+      "afrique": "África",
+      "afro": "Afrodescendientes"
+    },
+    "nom_ami": "El nombre de tu amigo",
+    "tapez": "Escribe el nombre de tu amigo",
+    "defier": "Retar",
+    "defier_nom": "Retar a {nom}",
+    "pas_ami": "{nom} aún no está entre tus amigos en AfricanS.",
+    "inviter": "Invitar al duelo",
+    "sans_ami": "Tus amigos de AfricanS aparecerán aquí. Escribe un nombre para invitar por enlace.",
+    "sans_compte": "Para un duelo hace falta una cuenta, gratuita.",
+    "se_connecter": "Iniciar sesión",
+    "ouvert": "Duelo abierto",
+    "ouvert_aide": "Juega el primero que acepte",
+    "ici": "Aquí, los dos",
+    "ici_aide": "En la misma pantalla",
+    "second": "Nombre del segundo jugador",
+    "commencer": "Empezar",
+    "mes_duels": "Mis duelos",
+    "etat": {
+      "termine": "Terminado: ver el resultado",
+      "attend": "A la espera de respuesta",
+      "vous_defie": "Te reta: tú decides",
+      "a_vous": "Te toca jugar",
+      "a_lui": "El otro jugador responde"
+    },
+    "ouverts": "Duelos abiertos",
+    "qui_releve": "¿Quién acepta el reto?",
+    "lancer_ouvert": "Lanzar un duelo abierto",
+    "aucun_ouvert": "Ningún duelo abierto por ahora. Lanza el tuyo.",
+    "cherche": "{nom} busca rival",
+    "votre_duel": "Tu duelo espera",
+    "n_sujets": "Ningún tema: | {n} tema: | {n} temas:",
+    "n_questions": "Ninguna pregunta. | {n} pregunta: | {n} preguntas:",
+    "accepter": "Aceptar",
+    "decliner": "Rechazar",
+    "voir": "Ver",
+    "attendent": "Esperan rival",
+    "tires": "Hasta 10 temas, sacados de la lista Afrofactcheck.",
+    "envoye": "¡Reto enviado!",
+    "envoye_aide": "{nom} lo recibe en sus notificaciones de AfricanS. Te avisaremos en cuanto responda.",
+    "est_ouvert": "¡Tu duelo está abierto!",
+    "est_ouvert_aide": "Todos los miembros lo ven en «Duelos abiertos». El primero que lo acepta juega contra ti y te avisamos.",
+    "invitez": "Invita a {nom}",
+    "invitez_aide": "Envía este mensaje por WhatsApp, SMS o correo. Responderéis los dos a las mismas preguntas.",
+    "lien_perdu": "El enlace solo se muestra en la pestaña donde lo creaste.",
+    "partager_invitation": "Compartir la invitación",
+    "message_invitation": "{nom} te reta a un duelo en Afrofactcheck: ¿quién conoce mejor África y a los afrodescendientes?",
+    "autre_defi": "Retar a otra persona",
+    "annuler": "Anular este duelo",
+    "vous_defie": "{nom} te reta a un duelo",
+    "invitation_aide": "Hasta diez preguntas, las mismas para los dos. Tenéis 24 horas una vez aceptado el duelo.",
+    "invitation_close": "Esta invitación ya se ha usado o ya no es válida.",
+    "jouer_seul": "Jugar solo",
+    "patience": "Le toca a {nom}",
+    "patience_aide": "Tus respuestas están guardadas. El resultado aparecerá cuando hayáis jugado los dos.",
+    "clos": {
+      "expire": "Este duelo ha caducado",
+      "annule": "Este duelo está anulado",
+      "decline": "Reto rechazado",
+      "aide": "Nadie ha ganado ni perdido."
+    },
+    "sans_copier": "Responded cada uno por su lado, sin copiar.",
+    "repondu": "Respuesta dada",
+    "autre_joue": "{nom} juega por su lado. Su puntuación aparecerá al final.",
+    "autre_fini": "{nom} ha respondido a todas las preguntas.",
+    "un_point": "¡Un punto!",
+    "rate": "Fallo",
+    "suivante": "Siguiente pregunta",
+    "finir": "Terminar",
+    "voir_gagnant": "Ver al ganador",
+    "vous": "Tú",
+    "joueur_deux": "Jugador 2",
+    "gagne": "¡{nom} gana el duelo!",
+    "vous_gagnez": "¡Ganas el duelo!",
+    "egalite": "¡Empate!",
+    "departager": "Imposible desempatar. ¿Una más?",
+    "une_pres": "Por una sola respuesta.",
+    "avance": "Con {n} respuestas de ventaja.",
+    "niveau": "Nivel:",
+    "echelle": "Griot: 80 % o más. Conocedor: la mitad o más. Viajero: menos de la mitad.",
+    "revanche": "Revancha",
+    "belle": "Jugar el desempate",
+    "partager": "Compartir el resultado",
+    "message": "Duelo en Afrofactcheck: {a} a {b}. ¿Y tú, a quién retas?",
+    "changer": "Cambiar de jugadores"
+  },
+  "lancer": {
+    "avancee": "Paso {n} de 5",
+    "etapes": {
+      "1": "Tu tema",
+      "2": "La forma de jugar",
+      "3": "Tu respuesta",
+      "4": "Los invitados"
+    },
+    "phrase": "La frase que se repite",
+    "phrase_aide": "Escríbela tal como te la dijeron.",
+    "minimum": "Al menos 10 caracteres",
+    "compte": "{n} de 200",
+    "deja": "¿Ya verificado? Ver la respuesta",
+    "de_qui": "¿De quién habla?",
+    "portee": {
+      "continent": "África",
+      "pays": "Un país",
+      "afrodescendants": "Los afrodescendientes"
+    },
+    "quel_pays": "¿Qué país?",
+    "pays_afro": "¿En qué país? (opcional)",
+    "pays_aide": "Escribe o elige un país",
+    "theme": "El tema",
+    "facon": "¿Cómo van a desmontarla los demás?",
+    "bonne_reponse": "¿Cuál es la respuesta correcta?",
+    "mot_faux_seul": "En «La palabra que miente», la frase es siempre falsa.",
+    "mot_faux": "La palabra que miente",
+    "mot_juste": "La palabra correcta",
+    "mot_absent": "Esa palabra no está en tu frase.",
+    "expliquez": "Explica en una frase",
+    "source": "El enlace de tu fuente",
+    "source_aide": "Sin fuente, tu tema esperará la revisión del equipo.",
+    "invites": "¿A quién invitas?",
+    "cible": {
+      "tous": {
+        "nom": "Todo AfricanS",
+        "texte": "Todos los miembros pueden desmontarlo."
+      },
+      "amis": {
+        "nom": "Mis amigos",
+        "texte": "Solo tus amigos ven el tema."
+      },
+      "groupe": {
+        "nom": "Un grupo",
+        "texte": "Tu clase, tu asociación, tu familia."
+      }
+    },
+    "quel_groupe": "¿Qué grupo?",
+    "sans_groupe": "Aún no tienes ningún grupo. Crea uno desde «Publicar», en el inicio.",
+    "controle_aide": "Tu respuesta queda oculta. Antes de publicarla, el agente de IA de AfricanS la compara con fuentes fiables. En caso de duda, decide una persona del equipo.",
+    "en_cours": "Comprobando…",
+    "controle": "Control del agente de IA",
+    "votre_reponse": "Tu respuesta:",
+    "votre_source": "Tu fuente:",
+    "source_recue": "recibida.",
+    "source_absente": "ningún enlace.",
+    "comparaison": "Comparación:",
+    "jumeau_dit": "un tema ya verificado dice «{verdict}».",
+    "source_trouvee": "Fuente encontrada:",
+    "corriger": "Corregir mi respuesta",
+    "relecture": "Pedir una revisión",
+    "relecture_envoyee": "Solicitud enviada",
+    "inviter": "Compartir la invitación",
+    "message": "«{phrase}» ¿Verdadero o falso? Ven a desmontar mi tema en AfricanS.",
+    "voir": "Ver mi tema",
+    "fin": {
+      "vert": {
+        "titre": "¡Tu tema está lanzado!",
+        "avis": "Tu respuesta está confirmada",
+        "comparaison": "un tema ya verificado dice lo mismo.",
+        "vote": "La votación está abierta 24 horas. Después, la verdad aparece con su fuente.",
+        "pret": "Tus invitados pueden dar sus argumentos."
+      },
+      "orange": {
+        "titre": "Hemos recibido tu tema",
+        "avis": "Lo revisará una persona",
+        "comparaison": "ningún tema verificado permite decidir.",
+        "aide": "Una persona del equipo revisa tu respuesta. Mientras tanto, solo tú ves el tema, marcado «En verificación»."
+      },
+      "rouge": {
+        "titre": "Un punto por corregir",
+        "avis": "Tu respuesta contradice una fuente segura",
+        "comparaison": "un tema ya verificado dice lo contrario.",
+        "aide": "Tu tema no se publica por ahora."
+      }
+    }
+  }
+}

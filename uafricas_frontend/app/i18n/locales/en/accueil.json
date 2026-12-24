@@ -863,7 +863,7 @@
     "verite": {
       "nom": "Correct a misconception",
       "bouton": "Submit",
-      "apres": "It appears in FactCheck and in the feed.",
+      "apres": "It appears in Afrofactcheck and in the feed.",
       "texte": {
         "question": "What do people say?",
         "exemple": "Pyramids only exist in Egypt."

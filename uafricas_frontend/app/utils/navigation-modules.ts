@@ -87,7 +87,7 @@ export const MODULES_AFRICANS: ModuleAfricans[] = [
     icon: 'fa-solid fa-landmark',
     image: '/images/bonne_gouvernance.png',
     items: [
-      { id: 'factcheck', label: 'Factcheck', cle: 'menu.apps.factcheck', to: '/universite/gouvernance/factcheck', icone: 'shield-check', icon: 'fa-solid fa-scale-balanced', motsCles: 'fact check désinformation vérification' },
+      { id: 'factcheck', label: 'Afrofactcheck', cle: 'menu.apps.factcheck', to: '/universite/gouvernance/factcheck', icone: 'shield-check', icon: 'fa-solid fa-scale-balanced', motsCles: 'fact check désinformation vérification' },
       { id: 'ideaforces', label: 'Ideaforces', cle: 'menu.apps.ideaforces', to: '/universite/gouvernance/ideaforces', icone: 'message-bolt', icon: 'fa-solid fa-lightbulb', motsCles: 'idées citoyennes' },
       { id: 'goodways', label: 'Goodways', cle: 'menu.apps.goodways', to: '/universite/gouvernance/goodways', icone: 'thumb-up', icon: 'fa-solid fa-thumbs-up', anciensNoms: ['Goodhabits', 'BadGoodhabits'], motsCles: 'bonnes pratiques' },
     ],
