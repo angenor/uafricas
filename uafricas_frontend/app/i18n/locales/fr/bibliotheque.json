@@ -249,7 +249,7 @@
     "votre_reponse": "Votre réponse",
     "son_mot": "Sa réponse",
     "recit_statut": {
-      "en_attente": "Écoute par la modération",
+      "en_attente": "En cours d'écoute",
       "valide": "Dans Librafrica",
       "refuse": "Refusé"
     },
@@ -259,6 +259,11 @@
     "confirmer_retirer": "Confirmer : retirer et effacer le fichier",
     "erreur": "Une erreur est survenue. Réessayez.",
     "envoye": "C’est fait. La personne est prévenue.",
-    "retire": "Récit retiré, son fichier est effacé."
+    "retire": "Récit retiré, son fichier est effacé.",
+    "salle": {
+      "annonce": "En ligne : la salle de visio s’ouvre ici 10 minutes avant. Un rappel part la veille et 15 minutes avant.",
+      "ouverte": "La salle de visio est ouverte.",
+      "rejoindre": "Rejoindre la salle"
+    }
   }
 }

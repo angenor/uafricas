@@ -335,7 +335,9 @@ BEGIN
          8, 4.8, NULL,
          ARRAY['recherche_emploi', 'consultance']::iam.situation_professionnelle[],
          'valide', '2023-09-18'::timestamptz, '2024-11-12'::timestamptz)
-    ON CONFLICT (utilisateur_id) DO NOTHING;
+    -- L'unicité est un index partiel (04b, « une demande active par membre ») :
+    -- ON CONFLICT doit en répéter la condition.
+    ON CONFLICT (utilisateur_id) WHERE deleted_at IS NULL DO NOTHING;
 
     RAISE NOTICE 'Seed experts : 12 profils experts créés avec succès';
 

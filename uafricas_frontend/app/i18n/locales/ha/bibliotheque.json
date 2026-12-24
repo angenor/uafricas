@@ -259,6 +259,11 @@
     "confirmer_retirer": "Tabbatar: cire kuma share fayil ɗin",
     "erreur": "An sami matsala. Sake gwadawa.",
     "envoye": "An gama. An sanar da ɗayan.",
-    "retire": "An cire labarin, an share fayil ɗinsa."
+    "retire": "An cire labarin, an share fayil ɗinsa.",
+    "salle": {
+      "annonce": "Ta intanet: ɗakin bidiyo yana buɗewa a nan minti 10 kafin lokaci. Ana aika tunatarwa a ranar da ta gabata da minti 15 kafin lokaci.",
+      "ouverte": "Ɗakin bidiyo a buɗe yake.",
+      "rejoindre": "Shiga ɗakin"
+    }
   }
 }

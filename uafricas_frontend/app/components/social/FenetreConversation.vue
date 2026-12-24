@@ -425,7 +425,7 @@ const direRapide = async (texte: string) => {
                   <a :href="urlFichier(m)" target="_blank" rel="noopener" class="-mx-2 -mt-1 mb-1 block overflow-hidden rounded">
                     <img :src="urlFichier(m)" :alt="t('social.messagerie.photo')" class="max-h-64 w-full max-w-60 object-cover" loading="lazy">
                   </a>
-                  <span v-if="m.contenu">{{ m.contenu }}</span>
+                  <SocialTexteMessage v-if="m.contenu" :texte="m.contenu" />
                 </template>
                 <template v-else-if="m.genre === 'voix'">
                   <span class="flex min-w-48 items-center gap-2">
@@ -457,7 +457,7 @@ const direRapide = async (texte: string) => {
                   <span v-if="m.africanite" class="mb-1 block border-s-2 border-current ps-2 text-[12px] opacity-80">
                     {{ m.africanite.defi ? t('social.messagerie.reponse_statut_defi', { defi: t(`accueil.africanite.defis.${m.africanite.defi}.titre`) }) : t('social.messagerie.reponse_statut') }}
                   </span>
-                  <span dir="auto">{{ montreTraduit[m.id] ? traductions[m.id]?.traduction : m.contenu }}</span>
+                  <SocialTexteMessage :texte="(montreTraduit[m.id] ? traductions[m.id]?.traduction : m.contenu) ?? ''" />
                 </template>
                 <span
                   class="block text-[10px] mt-0.5 text-end"

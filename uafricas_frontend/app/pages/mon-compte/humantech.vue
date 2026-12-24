@@ -8,7 +8,11 @@
  * - L'auteur d'un récit l'écoute, suit sa relecture et peut le retirer à tout
  *   moment : il quitte Librafrica et son fichier est effacé.
  *
- * Les notifications `humantech.rencontre*` mènent ici.
+ * - Une rencontre en ligne acceptée (« En visio », « Veillée en direct ») a sa
+ *   salle de visio à deux, ouverte 10 minutes avant le début et jusqu'à
+ *   30 minutes après la fin prévue (même salle que les rendez-vous).
+ *
+ * Les notifications `humantech.rencontre*` (rappels compris) mènent ici.
  */
 import {
   useEspaceHumantech,
@@ -21,7 +25,7 @@ definePageMeta({ middleware: 'auth', layout: false })
 
 const { t } = useI18n()
 const { formaterDate } = useFormatLocale()
-const { listerRencontres, repondre, listerRecits, retirerRecit, messageErreur } = useEspaceHumantech()
+const { listerRencontres, repondre, listerRecits, retirerRecit, obtenirSalle, messageErreur } = useEspaceHumantech()
 
 useHead({ title: () => t('bibliotheque.espace_humantech.meta_titre') })
 
@@ -104,9 +108,41 @@ async function retirer(recit: MonRecitHumantech) {
   }
 }
 
-/** Une rencontre passée garde son statut, mais on la dit passée. */
+// La salle s'ouvre et se ferme à l'heure, sans recharger la page (le serveur
+// refait le contrôle quand on y entre).
+const SALLE_AVANT_MS = 10 * 60_000
+const SALLE_APRES_MS = 30 * 60_000
+const maintenant = ref(Date.now())
+let horloge: ReturnType<typeof setInterval> | null = null
+onMounted(() => { horloge = setInterval(() => { maintenant.value = Date.now() }, 30_000) })
+onBeforeUnmount(() => { if (horloge) clearInterval(horloge) })
+
+const aUneSalle = (r: RencontreHumantech) => r.enLigne && r.statut === 'acceptee'
+const salleOuverte = (r: RencontreHumantech) => {
+  if (!aUneSalle(r)) return false
+  const debut = new Date(r.debut).getTime()
+  return maintenant.value >= debut - SALLE_AVANT_MS && maintenant.value <= debut + r.dureeMin * 60_000 + SALLE_APRES_MS
+}
+const enSalle = ref<RencontreHumantech | null>(null)
+/** Ce que la salle affiche : le sujet et la personne en face. */
+const rdvSalle = computed(() => enSalle.value && {
+  id: enSalle.value.id,
+  sujet: enSalle.value.sujet,
+  autre: {
+    id: enSalle.value.personneId,
+    prenom: enSalle.value.personne,
+    nom: '',
+    slug: null,
+    photoUrl: enSalle.value.photo,
+    fonction: null,
+    pays: null,
+  },
+})
+
+/** Une rencontre passée garde son statut, mais on la dit passée (sauf pendant
+ *  qu'elle se tient dans sa salle). */
 const cleStatut = (r: RencontreHumantech) =>
-  r.passee && (r.statut === 'demandee' || r.statut === 'acceptee') ? 'passee' : r.statut
+  r.passee && !salleOuverte(r) && (r.statut === 'demandee' || r.statut === 'acceptee') ? 'passee' : r.statut
 
 const STYLES_STATUT: Record<string, string> = {
   demandee: 'bg-af-chocolat/10 text-af-chocolat',
@@ -178,6 +214,14 @@ const minutes = (s: number) => Math.max(1, Math.round(s / 60))
             </div>
             <blockquote v-if="r.mot" class="mt-3 border-s-2 border-af-bordure ps-3 text-sm text-af-corps whitespace-pre-line">{{ r.mot }}</blockquote>
             <p v-if="r.reponse" class="mt-3 text-sm text-af-corps"><span class="font-semibold text-af-encre">{{ t('bibliotheque.espace_humantech.votre_reponse') }} :</span> {{ r.reponse }}</p>
+            <div v-if="aUneSalle(r) && (salleOuverte(r) || !r.passee)" class="mt-4 flex flex-wrap items-center gap-3 border-t border-af-bordure pt-4">
+              <button v-if="salleOuverte(r)" type="button" class="cursor-pointer rounded bg-af-chocolat px-5 py-2 text-sm font-semibold text-af-surface" @click="enSalle = r">
+                {{ t('bibliotheque.espace_humantech.salle.rejoindre') }}
+              </button>
+              <p class="text-sm text-af-corps">
+                {{ salleOuverte(r) ? t('bibliotheque.espace_humantech.salle.ouverte') : t('bibliotheque.espace_humantech.salle.annonce') }}
+              </p>
+            </div>
 
             <div v-if="peutRepondre(r)" class="mt-4 flex flex-col gap-3">
               <label class="flex flex-col gap-1 text-sm text-af-corps">
@@ -212,6 +256,14 @@ const minutes = (s: number) => Math.max(1, Math.round(s / 60))
               </span>
             </div>
             <p v-if="r.reponse" class="mt-3 text-sm text-af-corps"><span class="font-semibold text-af-encre">{{ t('bibliotheque.espace_humantech.son_mot') }} :</span> {{ r.reponse }}</p>
+            <div v-if="aUneSalle(r) && (salleOuverte(r) || !r.passee)" class="mt-4 flex flex-wrap items-center gap-3 border-t border-af-bordure pt-4">
+              <button v-if="salleOuverte(r)" type="button" class="cursor-pointer rounded bg-af-chocolat px-5 py-2 text-sm font-semibold text-af-surface" @click="enSalle = r">
+                {{ t('bibliotheque.espace_humantech.salle.rejoindre') }}
+              </button>
+              <p class="text-sm text-af-corps">
+                {{ salleOuverte(r) ? t('bibliotheque.espace_humantech.salle.ouverte') : t('bibliotheque.espace_humantech.salle.annonce') }}
+              </p>
+            </div>
             <div v-if="peutAnnuler(r)" class="mt-4 flex flex-wrap items-center gap-3">
               <button type="button" class="cursor-pointer text-sm font-semibold text-af-chocolat hover:underline disabled:cursor-not-allowed disabled:opacity-50" :disabled="enCours === r.id" @click="decider(r, 'annuler')">
                 {{ aConfirmer === r.id ? t('bibliotheque.espace_humantech.confirmer_annuler') : t('bibliotheque.espace_humantech.annuler') }}
@@ -252,5 +304,12 @@ const minutes = (s: number) => Math.max(1, Math.round(s / 60))
         </section>
       </template>
     </div>
+
+    <!-- La salle, au-dessus de la barre du bas et de la messagerie. -->
+    <Teleport to="body">
+      <div v-if="rdvSalle" class="fixed inset-0 z-[990]">
+        <SocialRendezVousSalle :rdv="rdvSalle" :charger="obtenirSalle" @fermer="enSalle = null" />
+      </div>
+    </Teleport>
   </NuxtLayout>
 </template>

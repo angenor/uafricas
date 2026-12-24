@@ -9,7 +9,7 @@
  */
 import {
   LIBELLES_ETAT_MEDIA,
-  LIBELLES_MOTIF_SIGNALEMENT,
+  LIBELLES_MOTIF_SIGNALEMENT_MEDIA,
   type ContenuSignaleAPI,
   type EtatModerationMedia,
   type SignalementDetailAPI,
@@ -233,7 +233,7 @@ const auteurNom = (s: SignalementDetailAPI) =>
           >
             <div class="flex items-start justify-between gap-3">
               <span class="badge badge-sm badge-warning">
-                {{ LIBELLES_MOTIF_SIGNALEMENT[s.motif ?? ''] ?? s.motif ?? 'Non précisé' }}
+                {{ LIBELLES_MOTIF_SIGNALEMENT_MEDIA[s.motif ?? ''] ?? s.motif ?? 'Non précisé' }}
               </span>
               <span class="text-xs opacity-60 whitespace-nowrap">{{ dateFormatee(s.created_at) }}</span>
             </div>

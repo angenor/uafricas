@@ -259,6 +259,11 @@
     "confirmer_retirer": "Dëggal: far te far fiseb bi",
     "erreur": "Njuumte am na. Jéemaatal.",
     "envoye": "Jeex na. Xamal nañu keneen ki.",
-    "retire": "Far nañu léeb bi, far nañu fiseb bi."
+    "retire": "Far nañu léeb bi, far nañu fiseb bi.",
+    "salle": {
+      "annonce": "Ci internet: néegu widewo bi dina ubbiku fii 10 simili laata. Dinañu yónne ab fàttali bés bi ko jiitu ak 15 simili laata.",
+      "ouverte": "Néegu widewo bi ubbiku na.",
+      "rejoindre": "Dugg ci néeg bi"
+    }
   }
 }

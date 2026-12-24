@@ -3,6 +3,15 @@
 -- ════════════════════════════════════════════════════════════════════════════
 
 
+-- Lomé, Antananarivo et Tunis visent le Togo, Madagascar et la Tunisie, que seul
+-- 28_seed_groupes_ethniques.sql crée, après ce fichier : on les pose ici de
+-- la même façon (sans doublon), sinon ces écoles et leurs facultés tombent.
+INSERT INTO shared.pays (nom, code_iso2, continent, actif) VALUES
+    ('Madagascar', 'MG', 'Afrique', TRUE),
+    ('Togo',       'TG', 'Afrique', TRUE),
+    ('Tunisie',    'TN', 'Afrique', TRUE)
+ON CONFLICT (code_iso2) DO NOTHING;
+
 -- Écoles partenaires
 INSERT INTO exchange.ecole_partenaire (id, nom, ville, pays_id, type, site_web, email_contact, telephone_contact) VALUES
 (

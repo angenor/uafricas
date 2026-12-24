@@ -8,7 +8,7 @@
       - les gouttières y valent 73 et 26 px → une seule valeur de 40 px, qui
         redonne 739 px à la colonne principale, à 6 px du 733 d'origine.
   -->
-  <div class="flex min-h-screen flex-col bg-af-fond pb-16 font-af text-af-encre antialiased md:pb-0">
+  <div class="flex min-h-screen flex-col bg-af-fond pb-16 font-af text-af-encre antialiased [--af-reserve-bas:4rem] md:pb-0">
     <AfricansBarreSuperieure />
     <AfricansOngletsApplications />
 

@@ -259,6 +259,11 @@
     "confirmer_retirer": "Jẹ́rìí: yọ kúrò kí o sì pa fáìlì rẹ́",
     "erreur": "Àṣìṣe kan ṣẹlẹ̀. Gbìyànjú lẹ́ẹ̀kan sí i.",
     "envoye": "Ó ti parí. A ti sọ fún ẹnìkejì.",
-    "retire": "A ti yọ ìtàn náà, a sì ti pa fáìlì rẹ̀ rẹ́."
+    "retire": "A ti yọ ìtàn náà, a sì ti pa fáìlì rẹ̀ rẹ́.",
+    "salle": {
+      "annonce": "Lórí ayélujára: yàrá fídíò yóò ṣí síbí ní ìṣẹ́jú 10 ṣáájú. A ó fi ìrántí ránṣẹ́ ní ọjọ́ tí ó ṣáájú àti ní ìṣẹ́jú 15 ṣáájú.",
+      "ouverte": "Yàrá fídíò ti ṣí.",
+      "rejoindre": "Wọ inú yàrá"
+    }
   }
 }

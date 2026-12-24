@@ -5,7 +5,8 @@
 CREATE TABLE IF NOT EXISTS arbre_genealogique.notifications (
     id                  UUID DEFAULT gen_random_uuid() PRIMARY KEY,
     destinataire_id     UUID NOT NULL REFERENCES iam.utilisateur(id),
-    type                VARCHAR(30) NOT NULL,
+    -- 80 et non 30 : voir 09j (les types des médias, d'Humantech… dépassent 30).
+    type                VARCHAR(80) NOT NULL,
     message             TEXT NOT NULL,
     lien_action         VARCHAR(500),
     lu                  BOOLEAN NOT NULL DEFAULT FALSE,

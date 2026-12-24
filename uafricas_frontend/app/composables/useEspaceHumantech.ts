@@ -3,8 +3,10 @@
  * rencontre et suivre ses récits. La maquette de Humantech ne dessine pas ces
  * écrans ; les routes sont `GET /api/humantech/rencontres/moi`,
  * `POST /api/humantech/rencontres/{id}/{accepter|decliner|annuler}`,
- * `GET /api/humantech/recits/moi` et `DELETE /api/humantech/recits/{id}`.
+ * `GET /api/humantech/recits/moi`, `DELETE /api/humantech/recits/{id}` et
+ * `GET /api/humantech/rencontres/{id}/salle` (visio à deux, comme les rendez-vous).
  */
+import type { SalleAPI } from '~/composables/useRendezVous'
 import { useUserStore } from '~/stores/user'
 
 export type StatutRencontre = 'demandee' | 'acceptee' | 'refusee' | 'annulee'
@@ -28,6 +30,9 @@ export interface RencontreHumantech {
   statut: StatutRencontre
   reponduLe: string | null
   passee: boolean
+  /** « En visio » ou « Veillée en direct » : la rencontre a sa salle de visio. */
+  enLigne: boolean
+  dureeMin: number
 }
 
 export interface MonRecitHumantech {
@@ -81,6 +86,19 @@ export function useEspaceHumantech() {
 
   const retirerRecit = (id: string) => appeler<{ id: string }>('DELETE', `/recits/${id}`)
 
+  /** La configuration de la salle ; le serveur refait tous les contrôles. */
+  const obtenirSalle = async (id: string): Promise<SalleAPI> => {
+    try {
+      return await appeler<SalleAPI>('GET', `/rencontres/${id}/salle`)
+    }
+    catch (e) {
+      // Sans message du serveur, la salle affiche son propre texte traduit
+      // (elle ne lit le message que d'une Error).
+      const message = messageErreur(e)
+      throw message ? new Error(message) : { indisponible: true }
+    }
+  }
+
   /** Le message du serveur pour une demande refusée (déjà rédigé pour le membre), sinon rien. */
   function messageErreur(e: unknown): string | null {
     const erreur = e as { statusCode?: number, data?: { error?: string } }
@@ -90,5 +108,5 @@ export function useEspaceHumantech() {
     return texte ? texte.replace(/^[A-Z][a-z ]+: /, '') : null
   }
 
-  return { listerRencontres, repondre, listerRecits, retirerRecit, messageErreur }
+  return { listerRencontres, repondre, listerRecits, retirerRecit, obtenirSalle, messageErreur }
 }

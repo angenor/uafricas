@@ -224,13 +224,8 @@ ALTER TABLE culture.codimoi_reaction
     FOREIGN KEY (utilisateur_id) REFERENCES iam.utilisateur(id) ON DELETE CASCADE;
 
 -- ── media_content → shared & iam ────────────────────────────────────────
-ALTER TABLE media_content.programme_radio_tele
-    ADD CONSTRAINT fk_radio_tele_pays
-    FOREIGN KEY (pays_id) REFERENCES shared.pays(id) ON DELETE SET NULL;
-
-ALTER TABLE media_content.programme_radio_tele
-    ADD CONSTRAINT fk_radio_tele_cree_par
-    FOREIGN KEY (cree_par) REFERENCES iam.utilisateur(id) ON DELETE RESTRICT;
+-- media_content.programme_radio_tele : scindée par 09g puis supprimée par 09q
+-- (émissions et épisodes), avant ce fichier ; ses deux clés n'ont plus d'objet.
 
 ALTER TABLE media_content.evenement
     ADD CONSTRAINT fk_evenement_pays
@@ -315,9 +310,8 @@ ALTER TABLE country_profile.lien_interethnique
     FOREIGN KEY (pays_lie_id) REFERENCES shared.pays(id) ON DELETE SET NULL;
 
 -- ── chaine_tv → shared & iam ──────────────────────────────────────────
-ALTER TABLE media_content.chaine_tv
-    ADD CONSTRAINT fk_chaine_tv_pays
-    FOREIGN KEY (pays_id) REFERENCES shared.pays(id) ON DELETE SET NULL;
+-- chaine_tv.pays_id : supprimée par 09v (la couverture vit dans
+-- support_territoire).
 
 ALTER TABLE media_content.chaine_tv
     ADD CONSTRAINT fk_chaine_tv_cree_par

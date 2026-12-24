@@ -43,6 +43,7 @@ pub mod messagerie_sse;
 pub mod messagerie_directe;
 /// Récits enregistrés de Humantech : contrôle et nettoyage du fichier.
 pub mod humantech_recit;
+pub mod humantech_rappels;
 /// Prestataire de paiement : **unique point de bascule vers CinetPay** (SC-012).
 /// Le basculement vers l'encaissement réel ne doit toucher que ce fichier.
 pub mod paiement;

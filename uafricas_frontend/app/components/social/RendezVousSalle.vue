@@ -2,7 +2,12 @@
 import type { Peer, MediaConnection } from 'peerjs'
 import type { RendezVousAPI, SalleAPI } from '~/composables/useRendezVous'
 
-const props = defineProps<{ rdv: RendezVousAPI }>()
+// `charger` : d'où vient la configuration de la salle. Par défaut celle d'un
+// rendez-vous ; une rencontre Humantech passe la sienne (même appel à deux).
+const props = defineProps<{
+  rdv: Pick<RendezVousAPI, 'id' | 'sujet' | 'autre'>
+  charger?: (id: string) => Promise<SalleAPI>
+}>()
 const emit = defineEmits<{ (e: 'fermer'): void }>()
 
 const { obtenirSalle } = useRendezVous()
@@ -59,7 +64,7 @@ const gererAppel = (call: MediaConnection) => {
 const demarrer = async () => {
   // 1. Configuration de la salle (le serveur revérifie fenêtre + amitié/blocage).
   try {
-    salle = await obtenirSalle(props.rdv.id)
+    salle = await (props.charger ?? obtenirSalle)(props.rdv.id)
   }
   catch (e) {
     etat.value = 'echec'

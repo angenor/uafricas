@@ -297,5 +297,13 @@ ON CONFLICT DO NOTHING;
 -- feature (proposition_media_validee, media_codetenteur_ajoute…) débordent
 -- franchement. Élargissement sans perte, rejouable sans effet.
 
-ALTER TABLE arbre_genealogique.notifications
-    ALTER COLUMN type TYPE VARCHAR(80);
+-- Sur une base neuve, la table n'existe pas encore (elle naît dans
+-- 26_notifications.sql, qui la crée directement en VARCHAR(80)) : on
+-- n'élargit que si elle est déjà là.
+DO $$
+BEGIN
+    IF to_regclass('arbre_genealogique.notifications') IS NOT NULL THEN
+        ALTER TABLE arbre_genealogique.notifications
+            ALTER COLUMN type TYPE VARCHAR(80);
+    END IF;
+END $$;
