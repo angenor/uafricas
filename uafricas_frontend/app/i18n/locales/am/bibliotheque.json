@@ -218,5 +218,47 @@
     "authentification": "ማረጋገጫ ያስፈልጋል",
     "chargement_specialites": "ልዩ ሙያዎችን በመጫን ላይ ስህተት ተፈጥሯል",
     "generique": "ስህተት"
+  },
+  "espace_humantech": {
+    "meta_titre": "የእኔ Humantech ቦታ",
+    "fil": "Humantech",
+    "titre": "የእኔ Humantech ቦታ",
+    "sous_titre": "ከሕያው ቤተ መጻሕፍት ጋር ያሉዎት ግንኙነቶችና የተቀዱ ታሪኮችዎ።",
+    "recues": "የሚጠየቁዎት ግንኙነቶች",
+    "envoyees": "የጠየቋቸው ግንኙነቶች",
+    "recits": "ታሪኮቼ",
+    "vide": "እስካሁን ምንም የለም።",
+    "vide_aide": "ግንኙነት ለመጠየቅ ሕያው ቤተ መጻሕፍት ይፈልጉ።",
+    "trouver": "ሕያው ቤተ መጻሕፍት ይፈልጉ",
+    "enregistrer": "ታሪክ ይቅረጹ",
+    "aucun_recit": "የተቀዳ ታሪክ የለም።",
+    "quand": "{jour} በ{heure} ({fuseau})",
+    "statut": {
+      "demandee": "በመጠባበቅ ላይ",
+      "acceptee": "ተቀብሏል",
+      "refusee": "ውድቅ ተደርጓል",
+      "annulee": "ተሰርዟል",
+      "passee": "አልፏል"
+    },
+    "mot_label": "ለ{nom} መልእክት (አማራጭ)",
+    "accepter": "ተቀበል",
+    "decliner": "ውድቅ አድርግ",
+    "annuler": "ግንኙነቱን ሰርዝ",
+    "confirmer_annuler": "መሰረዙን አረጋግጥ",
+    "ecrire": "ጻፍ",
+    "votre_reponse": "የእርስዎ መልስ",
+    "son_mot": "የእሳቸው መልስ",
+    "recit_statut": {
+      "en_attente": "በአወያዮች እየተገመገመ",
+      "valide": "በLibrafrica ውስጥ",
+      "refuse": "ውድቅ ተደርጓል"
+    },
+    "motif": "ምክንያት፦ {motif}",
+    "minutes": "{n} ደቂቃ",
+    "retirer": "አስወግድ",
+    "confirmer_retirer": "አረጋግጥ፦ አስወግድና ፋይሉን ሰርዝ",
+    "erreur": "ስህተት ተፈጥሯል። እንደገና ይሞክሩ።",
+    "envoye": "ተጠናቋል። ሌላኛው ሰው ተነግሯል።",
+    "retire": "ታሪኩ ተወግዷል፣ ፋይሉ ተሰርዟል።"
   }
 }

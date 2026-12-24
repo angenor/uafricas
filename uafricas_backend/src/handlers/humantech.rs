@@ -11,6 +11,9 @@
 //!   GET  /recits/moi                     mes récits et leur état
 //!   GET  /recits                         les récits validés (Librafrica)
 //!   GET  /recits/{id}/fichier            le fichier d'un récit
+//!   DELETE /recits/{id}                  l'auteur retire son récit
+//!   GET  /rencontres/moi                 mes rencontres (reçues, demandées)
+//!   POST /rencontres/{id}/{accepter|decliner|annuler}
 //!
 //! La fiche d'une bibliothèque vivante reste `iam.demande_biblio_humaine`
 //! (`handlers/bibliotheques_humaines.rs`) ; son identifiant public est celui du
@@ -462,6 +465,7 @@ pub async fn demander_rencontre(
     if !mot.is_empty() {
         texte.push_str(&format!("\n\n{mot}"));
     }
+    texte.push_str(&format!("\n\nAccepter ou décliner : {ESPACE_MEMBRE}"));
     let conversation = ecrire(pool, sse.get_ref(), uid, biblio, &texte).await?;
     sqlx::query("UPDATE iam.humantech_rencontre SET conversation_id = $2 WHERE id = $1")
         .bind(id)
@@ -473,7 +477,7 @@ pub async fn demander_rencontre(
         .fetch_one(pool)
         .await?;
     let avis = format!("{nom} demande une rencontre sur « {sujet} ».");
-    notification::creer_notification_de(pool, biblio, uid, "humantech.rencontre", &avis, Some("/messagerie")).await;
+    notification::creer_notification_de(pool, biblio, uid, "humantech.rencontre", &avis, Some(ESPACE_MEMBRE)).await;
     Ok(cree(json!({ "id": id })))
 }
 
@@ -592,13 +596,31 @@ pub async fn mes_recits(pool: web::Data<PgPool>, req: HttpRequest) -> Result<Htt
     let uid = extraire_utilisateur_id(&req).ok_or_else(|| ApiErreur::NonAutorise("Connectez-vous pour continuer.".into()))?;
     let lignes: Vec<Value> = sqlx::query_scalar(
         "SELECT json_build_object('id', id, 'titre', titre, 'type', type, 'duree', duree_s, 'statut', statut,
-                                  'motif', motif_refus, 'date', created_at)
+                                  'motif', motif_refus, 'date', created_at, 'sujet', sujet, 'langue', langue,
+                                  'fichier', fichier)
            FROM iam.humantech_recit WHERE auteur_id = $1 AND deleted_at IS NULL
           ORDER BY created_at DESC LIMIT 100",
     )
     .bind(uid)
     .fetch_all(pool.get_ref())
     .await?;
+    // Le nom du fichier ne sort pas : il devient l'adresse pour l'écouter.
+    let lignes = lignes
+        .into_iter()
+        .map(|mut l| {
+            let nom = l.get("fichier").and_then(Value::as_str).map(str::to_string);
+            let id = l.get("id").and_then(Value::as_str).and_then(|s| Uuid::parse_str(s).ok());
+            if let Some(o) = l.as_object_mut() {
+                o.remove("fichier");
+                let adresse = match (nom, id) {
+                    (Some(nom), Some(id)) => Value::String(adresse_signee(id, &nom, uid)),
+                    _ => Value::Null,
+                };
+                o.insert("adresse".into(), adresse);
+            }
+            l
+        })
+        .collect();
     Ok(ok(Value::Array(lignes)))
 }
 
@@ -697,4 +719,198 @@ pub async fn fichier_recit(
         actix_web::http::header::HeaderValue::from_static("nosniff"),
     );
     Ok(reponse)
+}
+
+// ── Mon espace Humantech : répondre aux rencontres, retirer un récit ────────
+//
+// La maquette ne dessine pas la réponse à une demande de rencontre : elle se
+// fait sur `/mon-compte/humantech`. La bibliothèque vivante accepte ou décline
+// (avec un mot si elle veut) ; le demandeur annule tant que la rencontre n'a
+// pas commencé. Chaque réponse part dans la conversation et dans la cloche.
+
+/// Adresse de l'écran, posée dans les notifications et les messages.
+pub const ESPACE_MEMBRE: &str = "/mon-compte/humantech";
+
+/// Les rencontres reçues (comme bibliothèque vivante) et demandées.
+pub async fn mes_rencontres(pool: web::Data<PgPool>, req: HttpRequest) -> Result<HttpResponse, ApiErreur> {
+    let uid = extraire_utilisateur_id(&req).ok_or_else(|| ApiErreur::NonAutorise("Connectez-vous pour continuer.".into()))?;
+    let lignes: Vec<Value> = sqlx::query_scalar(
+        "SELECT json_build_object(
+                'id', r.id, 'sens', CASE WHEN r.bibliotheque_id = $1 THEN 'recue' ELSE 'envoyee' END,
+                'personne', btrim(COALESCE(u.prenom, '') || ' ' || COALESCE(u.nom, '')),
+                'personneId', u.id, 'photo', u.photo_url,
+                'sujet', r.sujet, 'format', r.format, 'duree', r.duree,
+                'jour', r.jour, 'heure', to_char(r.heure, 'HH24:MI'), 'fuseau', r.fuseau, 'debut', r.debut_at,
+                'mot', r.mot, 'reponse', r.reponse, 'statut', r.statut, 'reponduLe', r.repondue_le,
+                'passee', r.debut_at < NOW(), 'conversation', r.conversation_id)
+           FROM iam.humantech_rencontre r
+           JOIN iam.utilisateur u ON u.id = CASE WHEN r.bibliotheque_id = $1 THEN r.demandeur_id ELSE r.bibliotheque_id END
+          WHERE $1 IN (r.bibliotheque_id, r.demandeur_id)
+          ORDER BY (r.statut IN ('demandee', 'acceptee') AND r.debut_at >= NOW()) DESC, r.debut_at DESC
+          LIMIT 200",
+    )
+    .bind(uid)
+    .fetch_all(pool.get_ref())
+    .await?;
+    Ok(ok(Value::Array(lignes)))
+}
+
+#[derive(Debug, Deserialize, Default)]
+#[serde(default)]
+pub struct ReponseRencontre {
+    pub mot: String,
+}
+
+/// Une rencontre lue pour y répondre : qui, quoi, quand, où en est-elle.
+struct RencontreLue {
+    bibliotheque_id: Uuid,
+    demandeur_id: Uuid,
+    sujet: String,
+    statut: String,
+    debut_at: DateTime<Utc>,
+}
+
+async fn lire_rencontre(pool: &PgPool, id: Uuid, uid: Uuid) -> Result<RencontreLue, ApiErreur> {
+    let ligne: Option<(Uuid, Uuid, String, String, DateTime<Utc>)> = sqlx::query_as(
+        "SELECT bibliotheque_id, demandeur_id, sujet, statut, debut_at
+           FROM iam.humantech_rencontre WHERE id = $1 AND $2 IN (bibliotheque_id, demandeur_id)",
+    )
+    .bind(id)
+    .bind(uid)
+    .fetch_optional(pool)
+    .await?;
+    let (bibliotheque_id, demandeur_id, sujet, statut, debut_at) =
+        ligne.ok_or_else(|| ApiErreur::NonTrouve("Cette rencontre n’existe pas.".into()))?;
+    Ok(RencontreLue { bibliotheque_id, demandeur_id, sujet, statut, debut_at })
+}
+
+/// Pose la réponse, écrit à l'autre personne et la prévient.
+async fn repondre_rencontre(
+    pool: &PgPool,
+    sse: &RegistreSse,
+    id: Uuid,
+    uid: Uuid,
+    decision: &str,
+    mot: &str,
+) -> Result<HttpResponse, ApiErreur> {
+    let r = lire_rencontre(pool, id, uid).await?;
+    let est_biblio = r.bibliotheque_id == uid;
+    // accepter / décliner : la bibliothèque vivante, sur une demande en cours ;
+    // annuler : le demandeur, sur une demande en cours ou acceptée.
+    let (permis, etats): (bool, &[&str]) = match decision {
+        "acceptee" | "refusee" => (est_biblio, &["demandee"]),
+        _ => (!est_biblio, &["demandee", "acceptee"]),
+    };
+    if !permis {
+        return Err(ApiErreur::AccesInterdit("Cette réponse revient à l’autre personne.".into()));
+    }
+    if !etats.contains(&r.statut.as_str()) {
+        return Err(invalide("Cette rencontre a déjà reçu une réponse."));
+    }
+    if r.debut_at < Utc::now() {
+        return Err(invalide("L’heure de cette rencontre est passée."));
+    }
+    let mot = paragraphe(mot);
+    if mot.chars().count() > 500 {
+        return Err(invalide("Votre mot : 500 caractères au plus."));
+    }
+    // Une seule réponse, même si deux onglets répondent en même temps.
+    let pose = sqlx::query(
+        "UPDATE iam.humantech_rencontre SET statut = $2, reponse = NULLIF($3, ''), repondue_le = NOW()
+          WHERE id = $1 AND statut = ANY($4)",
+    )
+    .bind(id)
+    .bind(decision)
+    .bind(&mot)
+    .bind(etats.iter().map(|s| s.to_string()).collect::<Vec<_>>())
+    .execute(pool)
+    .await?;
+    if pose.rows_affected() == 0 {
+        return Err(invalide("Cette rencontre a déjà reçu une réponse."));
+    }
+
+    let autre = if est_biblio { r.demandeur_id } else { r.bibliotheque_id };
+    let (titre, avis) = match decision {
+        "acceptee" => ("Humantech · rencontre acceptée", "a accepté votre rencontre"),
+        "refusee" => ("Humantech · rencontre déclinée", "a décliné votre rencontre"),
+        _ => ("Humantech · rencontre annulée", "a annulé la rencontre"),
+    };
+    let mut texte = format!("{titre}\n\nSujet : {}", r.sujet);
+    if !mot.is_empty() {
+        texte.push_str(&format!("\n\n{mot}"));
+    }
+    texte.push_str(&format!("\n\nVos rencontres : {ESPACE_MEMBRE}"));
+    // Le message est un plus : la réponse est posée même s'il ne part pas
+    // (blocage posé entre-temps, par exemple).
+    if !bloques(pool, uid, autre).await? {
+        if let Err(e) = ecrire(pool, sse, uid, autre, &texte).await {
+            log::warn!("humantech : message de réponse à la rencontre {id} non envoyé : {e:?}");
+        }
+    }
+    let nom: String = sqlx::query_scalar("SELECT btrim(COALESCE(prenom, '') || ' ' || COALESCE(nom, '')) FROM iam.utilisateur WHERE id = $1")
+        .bind(uid)
+        .fetch_one(pool)
+        .await?;
+    let avis = format!("{nom} {avis} sur « {} ».", r.sujet);
+    notification::creer_notification_de(pool, autre, uid, &format!("humantech.rencontre_{decision}"), &avis, Some(ESPACE_MEMBRE)).await;
+    Ok(ok(json!({ "id": id, "statut": decision })))
+}
+
+pub async fn accepter_rencontre(
+    pool: web::Data<PgPool>,
+    sse: web::Data<RegistreSse>,
+    req: HttpRequest,
+    chemin: web::Path<Uuid>,
+    corps: Option<web::Json<ReponseRencontre>>,
+) -> Result<HttpResponse, ApiErreur> {
+    let uid = membre_actif(pool.get_ref(), &req).await?;
+    let mot = corps.map(|c| c.into_inner().mot).unwrap_or_default();
+    repondre_rencontre(pool.get_ref(), sse.get_ref(), chemin.into_inner(), uid, "acceptee", &mot).await
+}
+
+pub async fn decliner_rencontre(
+    pool: web::Data<PgPool>,
+    sse: web::Data<RegistreSse>,
+    req: HttpRequest,
+    chemin: web::Path<Uuid>,
+    corps: Option<web::Json<ReponseRencontre>>,
+) -> Result<HttpResponse, ApiErreur> {
+    let uid = membre_actif(pool.get_ref(), &req).await?;
+    let mot = corps.map(|c| c.into_inner().mot).unwrap_or_default();
+    repondre_rencontre(pool.get_ref(), sse.get_ref(), chemin.into_inner(), uid, "refusee", &mot).await
+}
+
+pub async fn annuler_rencontre(
+    pool: web::Data<PgPool>,
+    sse: web::Data<RegistreSse>,
+    req: HttpRequest,
+    chemin: web::Path<Uuid>,
+    corps: Option<web::Json<ReponseRencontre>>,
+) -> Result<HttpResponse, ApiErreur> {
+    let uid = membre_actif(pool.get_ref(), &req).await?;
+    let mot = corps.map(|c| c.into_inner().mot).unwrap_or_default();
+    repondre_rencontre(pool.get_ref(), sse.get_ref(), chemin.into_inner(), uid, "annulee", &mot).await
+}
+
+/// L'auteur retire son récit, à tout moment : il quitte Librafrica et son
+/// fichier est effacé. La ligne reste (retirée) pour l'historique de la
+/// modération.
+pub async fn retirer_recit(pool: web::Data<PgPool>, req: HttpRequest, chemin: web::Path<Uuid>) -> Result<HttpResponse, ApiErreur> {
+    let uid = extraire_utilisateur_id(&req).ok_or_else(|| ApiErreur::NonAutorise("Connectez-vous pour continuer.".into()))?;
+    let id = chemin.into_inner();
+    let fichier: Option<Option<String>> = sqlx::query_scalar(
+        "UPDATE iam.humantech_recit r SET deleted_at = NOW(), fichier = NULL
+           FROM iam.humantech_recit avant
+          WHERE r.id = $1 AND avant.id = r.id AND r.auteur_id = $2 AND r.deleted_at IS NULL
+          RETURNING avant.fichier",
+    )
+    .bind(id)
+    .bind(uid)
+    .fetch_optional(pool.get_ref())
+    .await?;
+    let fichier = fichier.ok_or_else(|| ApiErreur::NonTrouve("Ce récit n’existe pas.".into()))?;
+    if let Some(nom) = fichier {
+        humantech_recit::effacer(&nom);
+    }
+    Ok(ok(json!({ "id": id, "retire": true })))
 }

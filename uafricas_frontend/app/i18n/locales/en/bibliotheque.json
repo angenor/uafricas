@@ -218,5 +218,47 @@
     "authentification": "Authentication required",
     "chargement_specialites": "Error while loading specialties",
     "generique": "Error"
+  },
+  "espace_humantech": {
+    "meta_titre": "My Humantech space",
+    "fil": "Humantech",
+    "titre": "My Humantech space",
+    "sous_titre": "Your meetings with living libraries and your recorded stories.",
+    "recues": "Meetings you are asked for",
+    "envoyees": "Meetings you requested",
+    "recits": "My stories",
+    "vide": "Nothing yet.",
+    "vide_aide": "Find a living library to request a meeting.",
+    "trouver": "Find a living library",
+    "enregistrer": "Record a story",
+    "aucun_recit": "No story recorded.",
+    "quand": "{jour} at {heure} ({fuseau})",
+    "statut": {
+      "demandee": "Pending",
+      "acceptee": "Accepted",
+      "refusee": "Declined",
+      "annulee": "Cancelled",
+      "passee": "Past"
+    },
+    "mot_label": "A word for {nom} (optional)",
+    "accepter": "Accept",
+    "decliner": "Decline",
+    "annuler": "Cancel the meeting",
+    "confirmer_annuler": "Confirm cancellation",
+    "ecrire": "Write",
+    "votre_reponse": "Your reply",
+    "son_mot": "Their reply",
+    "recit_statut": {
+      "en_attente": "Being reviewed by moderation",
+      "valide": "In Librafrica",
+      "refuse": "Rejected"
+    },
+    "motif": "Reason: {motif}",
+    "minutes": "{n} min",
+    "retirer": "Remove",
+    "confirmer_retirer": "Confirm: remove and delete the file",
+    "erreur": "Something went wrong. Please try again.",
+    "envoye": "Done. The other person has been notified.",
+    "retire": "Story removed, its file has been deleted."
   }
 }

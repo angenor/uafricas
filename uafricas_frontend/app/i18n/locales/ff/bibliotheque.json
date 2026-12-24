@@ -218,5 +218,47 @@
     "authentification": "Naatgol ina waɗi",
     "chargement_specialites": "Juumre waɗii e loowgol fannuuji ganndal",
     "generique": "Juumre"
+  },
+  "espace_humantech": {
+    "meta_titre": "Nokku am Humantech",
+    "fil": "Humantech",
+    "titre": "Nokku am Humantech",
+    "sous_titre": "Kawrite maa e defte-galle wuurɗe e taariihi maa winndaaɗi.",
+    "recues": "Kawrite ɗe ɗaɓɓetee e maa",
+    "envoyees": "Kawrite ɗe ɗaɓɓuɗaa",
+    "recits": "Taariihi am",
+    "vide": "Alaa hay huunde jooni.",
+    "vide_aide": "Yiylo defte-galle wuurɗo ngam ɗaɓɓude kawrital.",
+    "trouver": "Yiylo defte-galle wuurɗo",
+    "enregistrer": "Winndu taariika",
+    "aucun_recit": "Alaa taariika winndaaɗo.",
+    "quand": "{jour} e waktu {heure} ({fuseau})",
+    "statut": {
+      "demandee": "Ina habba",
+      "acceptee": "Jaɓaama",
+      "refusee": "Salaama",
+      "annulee": "Haaytinaama",
+      "passee": "Feƴƴii"
+    },
+    "mot_label": "Konngol ngam {nom} (wonaa farilla)",
+    "accepter": "Jaɓu",
+    "decliner": "Salo",
+    "annuler": "Haaytin kawrital ngal",
+    "confirmer_annuler": "Teeŋtin haaytinde",
+    "ecrire": "Winndu",
+    "votre_reponse": "Jaabawol maa",
+    "son_mot": "Jaabawol makko",
+    "recit_statut": {
+      "en_attente": "Kalfinaaɓe ina heɗoo ɗum",
+      "valide": "Nder Librafrica",
+      "refuse": "Salaama"
+    },
+    "motif": "Sabaabu: {motif}",
+    "minutes": "hojomaaji {n}",
+    "retirer": "Itt",
+    "confirmer_retirer": "Teeŋtin: itt e momtu fiise oo",
+    "erreur": "Juumre waɗii. Fuɗɗito.",
+    "envoye": "Gasii. Goɗɗo oo humpitaama.",
+    "retire": "Taariika oo ittaama, fiise mum momtaama."
   }
 }

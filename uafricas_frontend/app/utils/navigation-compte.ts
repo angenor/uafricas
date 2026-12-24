@@ -32,4 +32,5 @@ export const NAV_COMPTE: EntreeCompte[] = [
   { libelle: 'Invitations médias', cle: 'coquille.compte.invitations_medias', vers: '/mon-compte/invitations-medias', icone: 'fa-solid fa-envelope' },
   { libelle: 'Propositions médias', cle: 'coquille.compte.propositions_medias', vers: '/mon-compte/propositions-medias', icone: 'fa-solid fa-paper-plane' },
   { libelle: 'Recommandations', cle: 'coquille.compte.recommandations', vers: '/mon-compte/recommandations-accompagnateur', icone: 'fa-solid fa-handshake' },
+  { libelle: 'Mon espace Humantech', cle: 'coquille.compte.humantech', vers: '/mon-compte/humantech', icone: 'fa-solid fa-microphone' },
 ]

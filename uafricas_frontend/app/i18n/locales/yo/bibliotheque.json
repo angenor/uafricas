@@ -218,5 +218,47 @@
     "authentification": "Ìjẹ́rìísí ìdánimọ̀ jẹ́ dandan",
     "chargement_specialites": "Àṣìṣe nígbà gbígbé àwọn àkànṣe ìmọ̀ wọlé",
     "generique": "Àṣìṣe"
+  },
+  "espace_humantech": {
+    "meta_titre": "Ààyè Humantech mi",
+    "fil": "Humantech",
+    "titre": "Ààyè Humantech mi",
+    "sous_titre": "Àwọn ìpàdé rẹ pẹ̀lú àwọn ilé-ìkàwé alààyè àti àwọn ìtàn tí o gbà sílẹ̀.",
+    "recues": "Àwọn ìpàdé tí wọ́n ń béèrè lọ́wọ́ rẹ",
+    "envoyees": "Àwọn ìpàdé tí o béèrè",
+    "recits": "Àwọn ìtàn mi",
+    "vide": "Kò sí nǹkan kan síbẹ̀.",
+    "vide_aide": "Wá ilé-ìkàwé alààyè kan láti béèrè ìpàdé.",
+    "trouver": "Wá ilé-ìkàwé alààyè kan",
+    "enregistrer": "Gba ìtàn sílẹ̀",
+    "aucun_recit": "Kò sí ìtàn tí a gbà sílẹ̀.",
+    "quand": "{jour} ní {heure} ({fuseau})",
+    "statut": {
+      "demandee": "Ó ń dúró",
+      "acceptee": "A ti gbà á",
+      "refusee": "A ti kọ̀ ọ́",
+      "annulee": "A ti fagilé e",
+      "passee": "Ó ti kọjá"
+    },
+    "mot_label": "Ọ̀rọ̀ fún {nom} (kò pọn dandan)",
+    "accepter": "Gbà",
+    "decliner": "Kọ̀",
+    "annuler": "Fagilé ìpàdé náà",
+    "confirmer_annuler": "Jẹ́rìí ìfagilé",
+    "ecrire": "Kọ̀wé",
+    "votre_reponse": "Èsì rẹ",
+    "son_mot": "Èsì rẹ̀",
+    "recit_statut": {
+      "en_attente": "Àwọn alábòójútó ń tẹ́tí sí i",
+      "valide": "Nínú Librafrica",
+      "refuse": "A ti kọ̀ ọ́"
+    },
+    "motif": "Ìdí: {motif}",
+    "minutes": "ìṣẹ́jú {n}",
+    "retirer": "Yọ kúrò",
+    "confirmer_retirer": "Jẹ́rìí: yọ kúrò kí o sì pa fáìlì rẹ́",
+    "erreur": "Àṣìṣe kan ṣẹlẹ̀. Gbìyànjú lẹ́ẹ̀kan sí i.",
+    "envoye": "Ó ti parí. A ti sọ fún ẹnìkejì.",
+    "retire": "A ti yọ ìtàn náà, a sì ti pa fáìlì rẹ̀ rẹ́."
   }
 }

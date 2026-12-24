@@ -410,6 +410,14 @@ CREATE TABLE IF NOT EXISTS iam.humantech_rencontre (
     -- Librafrica sans l'accord écrit de la bibliothèque vivante.
     CONSTRAINT ck_humantech_rencontre_accord CHECK (format NOT IN ('En personne', 'Récit enregistré') OR accord)
 );
+-- La réponse de la bibliothèque vivante (ou l'annulation du demandeur), posée
+-- depuis « Mon espace Humantech » : un mot facultatif et sa date.
+ALTER TABLE iam.humantech_rencontre ADD COLUMN IF NOT EXISTS reponse TEXT;
+ALTER TABLE iam.humantech_rencontre ADD COLUMN IF NOT EXISTS repondue_le TIMESTAMPTZ;
+ALTER TABLE iam.humantech_rencontre DROP CONSTRAINT IF EXISTS ck_humantech_rencontre_reponse;
+ALTER TABLE iam.humantech_rencontre ADD CONSTRAINT ck_humantech_rencontre_reponse
+    CHECK (reponse IS NULL OR char_length(reponse) <= 500);
+
 CREATE INDEX IF NOT EXISTS idx_humantech_rencontre_demandeur ON iam.humantech_rencontre (demandeur_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_humantech_rencontre_bibliotheque ON iam.humantech_rencontre (bibliotheque_id);
 
@@ -436,8 +444,13 @@ CREATE TABLE IF NOT EXISTS iam.humantech_recit (
     created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     deleted_at    TIMESTAMPTZ,
     CONSTRAINT ck_humantech_recit_refus CHECK (statut <> 'refuse' OR btrim(COALESCE(motif_refus, '')) <> ''),
-    CONSTRAINT ck_humantech_recit_fichier CHECK (statut = 'refuse' OR fichier IS NOT NULL)
+    -- Refusé ou retiré par son auteur : le fichier est effacé.
+    CONSTRAINT ck_humantech_recit_fichier CHECK (statut = 'refuse' OR deleted_at IS NOT NULL OR fichier IS NOT NULL)
 );
+-- Rejouable sur une base où la table existait sans le retrait par l'auteur.
+ALTER TABLE iam.humantech_recit DROP CONSTRAINT IF EXISTS ck_humantech_recit_fichier;
+ALTER TABLE iam.humantech_recit ADD CONSTRAINT ck_humantech_recit_fichier
+    CHECK (statut = 'refuse' OR deleted_at IS NOT NULL OR fichier IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_humantech_recit_auteur ON iam.humantech_recit (auteur_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_humantech_recit_attente
     ON iam.humantech_recit (created_at) WHERE statut = 'en_attente' AND deleted_at IS NULL;

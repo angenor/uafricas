@@ -218,5 +218,47 @@
     "authentification": "War nga dugg",
     "chargement_specialites": "Njuumte am na bi ñuy yeb xeeti xam-xam yi",
     "generique": "Njuumte"
+  },
+  "espace_humantech": {
+    "meta_titre": "Sama barab Humantech",
+    "fil": "Humantech",
+    "titre": "Sama barab Humantech",
+    "sous_titre": "Say ndaje ak bibliyoteek yu dund yi ak say léeb yu ñu dencc.",
+    "recues": "Ndaje yi ñu la laaj",
+    "envoyees": "Ndaje yi nga laaj",
+    "recits": "Samay léeb",
+    "vide": "Dara amul ba leegi.",
+    "vide_aide": "Wutal bibliyoteek bu dund ngir laaj ndaje.",
+    "trouver": "Wut bibliyoteek bu dund",
+    "enregistrer": "Dencc léeb",
+    "aucun_recit": "Amul benn léeb bu ñu dencc.",
+    "quand": "{jour} ci {heure} ({fuseau})",
+    "statut": {
+      "demandee": "Mi ngi xaar",
+      "acceptee": "Nangu nañu ko",
+      "refusee": "Bañ nañu ko",
+      "annulee": "Neenal nañu ko",
+      "passee": "Weesu na"
+    },
+    "mot_label": "Baat ngir {nom} (du lu war)",
+    "accepter": "Nangu",
+    "decliner": "Bañ",
+    "annuler": "Neenal ndaje mi",
+    "confirmer_annuler": "Dëggal neenal gi",
+    "ecrire": "Bind",
+    "votre_reponse": "Sa tontu",
+    "son_mot": "Tontoom",
+    "recit_statut": {
+      "en_attente": "Ñiy saytu ñu ngi koy déglu",
+      "valide": "Ci Librafrica",
+      "refuse": "Bañ nañu ko"
+    },
+    "motif": "Lu tax: {motif}",
+    "minutes": "{n} simili",
+    "retirer": "Far",
+    "confirmer_retirer": "Dëggal: far te far fiseb bi",
+    "erreur": "Njuumte am na. Jéemaatal.",
+    "envoye": "Jeex na. Xamal nañu keneen ki.",
+    "retire": "Far nañu léeb bi, far nañu fiseb bi."
   }
 }

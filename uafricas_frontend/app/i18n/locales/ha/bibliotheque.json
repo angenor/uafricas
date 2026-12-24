@@ -218,5 +218,47 @@
     "authentification": "Ana buƙatar shiga",
     "chargement_specialites": "Kuskure yayin lodawar fannoni",
     "generique": "Kuskure"
+  },
+  "espace_humantech": {
+    "meta_titre": "Wurina na Humantech",
+    "fil": "Humantech",
+    "titre": "Wurina na Humantech",
+    "sous_titre": "Haɗuwarku da ɗakunan karatu masu rai da labaranku da aka naɗa.",
+    "recues": "Haɗuwar da ake nema daga gare ku",
+    "envoyees": "Haɗuwar da kuka nema",
+    "recits": "Labaraina",
+    "vide": "Babu komai tukuna.",
+    "vide_aide": "Nemi ɗakin karatu mai rai don neman haɗuwa.",
+    "trouver": "Nemi ɗakin karatu mai rai",
+    "enregistrer": "Naɗa labari",
+    "aucun_recit": "Babu labarin da aka naɗa.",
+    "quand": "{jour} da ƙarfe {heure} ({fuseau})",
+    "statut": {
+      "demandee": "Ana jira",
+      "acceptee": "An karɓa",
+      "refusee": "An ƙi",
+      "annulee": "An soke",
+      "passee": "Ya wuce"
+    },
+    "mot_label": "Saƙo ga {nom} (ba dole ba)",
+    "accepter": "Karɓa",
+    "decliner": "Ƙi",
+    "annuler": "Soke haɗuwar",
+    "confirmer_annuler": "Tabbatar da sokewa",
+    "ecrire": "Rubuta",
+    "votre_reponse": "Amsarku",
+    "son_mot": "Amsarsa",
+    "recit_statut": {
+      "en_attente": "Masu kula suna saurara",
+      "valide": "A cikin Librafrica",
+      "refuse": "An ƙi"
+    },
+    "motif": "Dalili: {motif}",
+    "minutes": "minti {n}",
+    "retirer": "Cire",
+    "confirmer_retirer": "Tabbatar: cire kuma share fayil ɗin",
+    "erreur": "An sami matsala. Sake gwadawa.",
+    "envoye": "An gama. An sanar da ɗayan.",
+    "retire": "An cire labarin, an share fayil ɗinsa."
   }
 }

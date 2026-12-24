@@ -218,5 +218,47 @@
     "authentification": "Esengeli kokota",
     "chargement_specialites": "Libunga ntango ya koyeisa mayele ya sikisiki",
     "generique": "Libunga"
+  },
+  "espace_humantech": {
+    "meta_titre": "Esika na ngai ya Humantech",
+    "fil": "Humantech",
+    "titre": "Esika na ngai ya Humantech",
+    "sous_titre": "Bokutani na yo na babiblioteke ya bomoi mpe masolo na yo oyo ekangami.",
+    "recues": "Bokutani oyo basengi yo",
+    "envoyees": "Bokutani oyo osengaki",
+    "recits": "Masolo na ngai",
+    "vide": "Eloko te mpo na sikoyo.",
+    "vide_aide": "Luka biblioteke ya bomoi mpo na kosenga bokutani.",
+    "trouver": "Luka biblioteke ya bomoi",
+    "enregistrer": "Kanga lisolo",
+    "aucun_recit": "Lisolo moko te ekangami.",
+    "quand": "{jour} na ngonga {heure} ({fuseau})",
+    "statut": {
+      "demandee": "Ezali kozela",
+      "acceptee": "Endimami",
+      "refusee": "Eboyami",
+      "annulee": "Elongolami",
+      "passee": "Eleki"
+    },
+    "mot_label": "Liloba mpo na {nom} (ezali na makambo te)",
+    "accepter": "Ndima",
+    "decliner": "Boya",
+    "annuler": "Longola bokutani",
+    "confirmer_annuler": "Ndimisa kolongola",
+    "ecrire": "Komela",
+    "votre_reponse": "Eyano na yo",
+    "son_mot": "Eyano na ye",
+    "recit_statut": {
+      "en_attente": "Bakengeli bazali koyoka yango",
+      "valide": "Na Librafrica",
+      "refuse": "Eboyami"
+    },
+    "motif": "Ntina: {motif}",
+    "minutes": "miniti {n}",
+    "retirer": "Longola",
+    "confirmer_retirer": "Ndimisa: longola mpe kolimwisa fisye",
+    "erreur": "Libunga moko esalemi. Meka lisusu.",
+    "envoye": "Esili. Moto mosusu ayebisami.",
+    "retire": "Lisolo elongolami, fisye na yango elimwisami."
   }
 }

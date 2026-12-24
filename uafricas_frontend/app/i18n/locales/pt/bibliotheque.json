@@ -218,5 +218,47 @@
     "authentification": "Autenticação obrigatória",
     "chargement_specialites": "Erro ao carregar as especialidades",
     "generique": "Erro"
+  },
+  "espace_humantech": {
+    "meta_titre": "O meu espaço Humantech",
+    "fil": "Humantech",
+    "titre": "O meu espaço Humantech",
+    "sous_titre": "Os seus encontros com as bibliotecas vivas e os seus relatos gravados.",
+    "recues": "Encontros que lhe pedem",
+    "envoyees": "Encontros que pediu",
+    "recits": "Os meus relatos",
+    "vide": "Nada por agora.",
+    "vide_aide": "Encontre uma biblioteca viva para pedir um encontro.",
+    "trouver": "Encontrar uma biblioteca viva",
+    "enregistrer": "Gravar um relato",
+    "aucun_recit": "Nenhum relato gravado.",
+    "quand": "{jour} às {heure} ({fuseau})",
+    "statut": {
+      "demandee": "Pendente",
+      "acceptee": "Aceite",
+      "refusee": "Recusado",
+      "annulee": "Cancelado",
+      "passee": "Passado"
+    },
+    "mot_label": "Uma palavra para {nom} (facultativo)",
+    "accepter": "Aceitar",
+    "decliner": "Recusar",
+    "annuler": "Cancelar o encontro",
+    "confirmer_annuler": "Confirmar o cancelamento",
+    "ecrire": "Escrever",
+    "votre_reponse": "A sua resposta",
+    "son_mot": "A resposta",
+    "recit_statut": {
+      "en_attente": "Em revisão pela moderação",
+      "valide": "Na Librafrica",
+      "refuse": "Recusado"
+    },
+    "motif": "Motivo: {motif}",
+    "minutes": "{n} min",
+    "retirer": "Retirar",
+    "confirmer_retirer": "Confirmar: retirar e apagar o ficheiro",
+    "erreur": "Ocorreu um erro. Tente novamente.",
+    "envoye": "Feito. A outra pessoa foi avisada.",
+    "retire": "Relato retirado, o ficheiro foi apagado."
   }
 }

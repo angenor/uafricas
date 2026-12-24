@@ -218,5 +218,47 @@
     "authentification": "المصادقة مطلوبة",
     "chargement_specialites": "خطأ أثناء تحميل التخصصات",
     "generique": "خطأ"
+  },
+  "espace_humantech": {
+    "meta_titre": "مساحتي في Humantech",
+    "fil": "Humantech",
+    "titre": "مساحتي في Humantech",
+    "sous_titre": "لقاءاتك مع المكتبات الحيّة وحكاياتك المسجّلة.",
+    "recues": "لقاءات تُطلب منك",
+    "envoyees": "لقاءات طلبتها",
+    "recits": "حكاياتي",
+    "vide": "لا شيء حتى الآن.",
+    "vide_aide": "ابحث عن مكتبة حيّة لطلب لقاء.",
+    "trouver": "ابحث عن مكتبة حيّة",
+    "enregistrer": "سجّل حكاية",
+    "aucun_recit": "لا توجد حكاية مسجّلة.",
+    "quand": "{jour} الساعة {heure} ({fuseau})",
+    "statut": {
+      "demandee": "قيد الانتظار",
+      "acceptee": "مقبول",
+      "refusee": "مرفوض",
+      "annulee": "ملغى",
+      "passee": "انتهى"
+    },
+    "mot_label": "كلمة إلى {nom} (اختياري)",
+    "accepter": "قبول",
+    "decliner": "رفض",
+    "annuler": "إلغاء اللقاء",
+    "confirmer_annuler": "تأكيد الإلغاء",
+    "ecrire": "مراسلة",
+    "votre_reponse": "ردّك",
+    "son_mot": "ردّه",
+    "recit_statut": {
+      "en_attente": "قيد المراجعة من الإشراف",
+      "valide": "في Librafrica",
+      "refuse": "مرفوض"
+    },
+    "motif": "السبب: {motif}",
+    "minutes": "{n} دقيقة",
+    "retirer": "سحب",
+    "confirmer_retirer": "تأكيد: السحب وحذف الملف",
+    "erreur": "حدث خطأ. حاول مرة أخرى.",
+    "envoye": "تم. أُبلغ الطرف الآخر.",
+    "retire": "سُحبت الحكاية وحُذف ملفها."
   }
 }

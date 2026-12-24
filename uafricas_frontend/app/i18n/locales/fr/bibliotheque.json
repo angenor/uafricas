@@ -218,5 +218,47 @@
     "authentification": "Authentification requise",
     "chargement_specialites": "Erreur lors du chargement des spécialités",
     "generique": "Erreur"
+  },
+  "espace_humantech": {
+    "meta_titre": "Mon espace Humantech",
+    "fil": "Humantech",
+    "titre": "Mon espace Humantech",
+    "sous_titre": "Vos rencontres avec les bibliothèques vivantes et vos récits enregistrés.",
+    "recues": "Rencontres qu’on vous demande",
+    "envoyees": "Rencontres que vous avez demandées",
+    "recits": "Mes récits",
+    "vide": "Rien pour l’instant.",
+    "vide_aide": "Trouvez une bibliothèque vivante pour demander une rencontre.",
+    "trouver": "Trouver une bibliothèque vivante",
+    "enregistrer": "Enregistrer un récit",
+    "aucun_recit": "Aucun récit enregistré.",
+    "quand": "{jour} à {heure} ({fuseau})",
+    "statut": {
+      "demandee": "En attente",
+      "acceptee": "Acceptée",
+      "refusee": "Déclinée",
+      "annulee": "Annulée",
+      "passee": "Passée"
+    },
+    "mot_label": "Un mot pour {nom} (facultatif)",
+    "accepter": "Accepter",
+    "decliner": "Décliner",
+    "annuler": "Annuler la rencontre",
+    "confirmer_annuler": "Confirmer l’annulation",
+    "ecrire": "Écrire",
+    "votre_reponse": "Votre réponse",
+    "son_mot": "Sa réponse",
+    "recit_statut": {
+      "en_attente": "Écoute par la modération",
+      "valide": "Dans Librafrica",
+      "refuse": "Refusé"
+    },
+    "motif": "Motif : {motif}",
+    "minutes": "{n} min",
+    "retirer": "Retirer",
+    "confirmer_retirer": "Confirmer : retirer et effacer le fichier",
+    "erreur": "Une erreur est survenue. Réessayez.",
+    "envoye": "C’est fait. La personne est prévenue.",
+    "retire": "Récit retiré, son fichier est effacé."
   }
 }

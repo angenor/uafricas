@@ -218,5 +218,47 @@
     "authentification": "Kudingeka ukuqinisekiswa",
     "chargement_specialites": "Iphutha ekulayisheni imikhakha ekhethekile",
     "generique": "Iphutha"
+  },
+  "espace_humantech": {
+    "meta_titre": "Indawo yami ye-Humantech",
+    "fil": "Humantech",
+    "titre": "Indawo yami ye-Humantech",
+    "sous_titre": "Imihlangano yakho nemitapo yolwazi ephilayo nezindaba zakho eziqoshiwe.",
+    "recues": "Imihlangano oyicelwayo",
+    "envoyees": "Imihlangano oyicelile",
+    "recits": "Izindaba zami",
+    "vide": "Akukho okwamanje.",
+    "vide_aide": "Thola umtapo wolwazi ophilayo ukuze ucele umhlangano.",
+    "trouver": "Thola umtapo wolwazi ophilayo",
+    "enregistrer": "Qopha indaba",
+    "aucun_recit": "Ayikho indaba eqoshiwe.",
+    "quand": "{jour} ngo-{heure} ({fuseau})",
+    "statut": {
+      "demandee": "Kulindiwe",
+      "acceptee": "Kwamukelwe",
+      "refusee": "Kwenqatshiwe",
+      "annulee": "Kukhanseliwe",
+      "passee": "Sekudlulile"
+    },
+    "mot_label": "Igama ku-{nom} (akuphoqelekile)",
+    "accepter": "Yamukela",
+    "decliner": "Yenqaba",
+    "annuler": "Khansela umhlangano",
+    "confirmer_annuler": "Qinisekisa ukukhansela",
+    "ecrire": "Bhala",
+    "votre_reponse": "Impendulo yakho",
+    "son_mot": "Impendulo yakhe",
+    "recit_statut": {
+      "en_attente": "Kubuyekezwa abaqaphi",
+      "valide": "Ku-Librafrica",
+      "refuse": "Kwenqatshiwe"
+    },
+    "motif": "Isizathu: {motif}",
+    "minutes": "imizuzu engu-{n}",
+    "retirer": "Susa",
+    "confirmer_retirer": "Qinisekisa: susa futhi usule ifayela",
+    "erreur": "Kuvele iphutha. Zama futhi.",
+    "envoye": "Kwenziwe. Omunye umuntu waziswe.",
+    "retire": "Indaba isusiwe, ifayela layo lisuliwe."
   }
 }

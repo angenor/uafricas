@@ -218,5 +218,47 @@
     "authentification": "Ilaina ny fanamarinana ny maha-izy anao",
     "chargement_specialites": "Nisy hadisoana nandritra ny fakana ny sehatra manokana",
     "generique": "Hadisoana"
+  },
+  "espace_humantech": {
+    "meta_titre": "Ny toerako Humantech",
+    "fil": "Humantech",
+    "titre": "Ny toerako Humantech",
+    "sous_titre": "Ny fihaonanao amin’ireo tranomboky velona sy ny tantaranao voarakitra.",
+    "recues": "Fihaonana angatahina aminao",
+    "envoyees": "Fihaonana nangatahinao",
+    "recits": "Ny tantarako",
+    "vide": "Tsy misy aloha.",
+    "vide_aide": "Mitadiava tranomboky velona hangatahana fihaonana.",
+    "trouver": "Hitady tranomboky velona",
+    "enregistrer": "Handrakitra tantara",
+    "aucun_recit": "Tsy misy tantara voarakitra.",
+    "quand": "{jour} amin’ny {heure} ({fuseau})",
+    "statut": {
+      "demandee": "Miandry",
+      "acceptee": "Nekena",
+      "refusee": "Nolavina",
+      "annulee": "Nofoanana",
+      "passee": "Lasa"
+    },
+    "mot_label": "Teny ho an’i {nom} (tsy voatery)",
+    "accepter": "Hanaiky",
+    "decliner": "Handà",
+    "annuler": "Hanafoana ny fihaonana",
+    "confirmer_annuler": "Hanamafy ny fanafoanana",
+    "ecrire": "Hanoratra",
+    "votre_reponse": "Ny valinteninao",
+    "son_mot": "Ny valinteniny",
+    "recit_statut": {
+      "en_attente": "Henoin’ny mpandrindra",
+      "valide": "Ao amin’ny Librafrica",
+      "refuse": "Nolavina"
+    },
+    "motif": "Antony: {motif}",
+    "minutes": "{n} minitra",
+    "retirer": "Hanala",
+    "confirmer_retirer": "Hamafiso: hanala sy hamafa ny rakitra",
+    "erreur": "Nisy olana. Andramo indray.",
+    "envoye": "Vita. Nampahafantarina ilay olona.",
+    "retire": "Nesorina ny tantara, voafafa ny rakitra."
   }
 }

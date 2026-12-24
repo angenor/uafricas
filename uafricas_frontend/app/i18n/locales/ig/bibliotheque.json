@@ -218,5 +218,47 @@
     "authentification": "Ịbanye dị mkpa",
     "chargement_specialites": "Njehie mere mgbe a na-ebu ngalaba ọkachamara",
     "generique": "Njehie"
+  },
+  "espace_humantech": {
+    "meta_titre": "Ohere Humantech m",
+    "fil": "Humantech",
+    "titre": "Ohere Humantech m",
+    "sous_titre": "Nzukọ gị na ọbá akwụkwọ ndị dị ndụ na akụkọ gị ndị e dekọrọ.",
+    "recues": "Nzukọ a na-arịọ gị",
+    "envoyees": "Nzukọ ị rịọrọ",
+    "recits": "Akụkọ m",
+    "vide": "Ọ dịbeghị ihe ọ bụla.",
+    "vide_aide": "Chọta ọbá akwụkwọ dị ndụ iji rịọ nzukọ.",
+    "trouver": "Chọta ọbá akwụkwọ dị ndụ",
+    "enregistrer": "Dekọọ akụkọ",
+    "aucun_recit": "Enweghị akụkọ e dekọrọ.",
+    "quand": "{jour} n’elekere {heure} ({fuseau})",
+    "statut": {
+      "demandee": "Na-eche",
+      "acceptee": "Anabatara",
+      "refusee": "Ajụrụ",
+      "annulee": "Kagburu",
+      "passee": "Agafeela"
+    },
+    "mot_label": "Okwu nye {nom} (ọ bụghị iwu)",
+    "accepter": "Nabata",
+    "decliner": "Jụ",
+    "annuler": "Kagbuo nzukọ ahụ",
+    "confirmer_annuler": "Kwado ịkagbu",
+    "ecrire": "Dee ozi",
+    "votre_reponse": "Azịza gị",
+    "son_mot": "Azịza ya",
+    "recit_statut": {
+      "en_attente": "Ndị nlekọta na-ege ya ntị",
+      "valide": "Na Librafrica",
+      "refuse": "Ajụrụ"
+    },
+    "motif": "Ihe kpatara ya: {motif}",
+    "minutes": "nkeji {n}",
+    "retirer": "Wepụ",
+    "confirmer_retirer": "Kwado: wepụ ma hichapụ faịlụ ahụ",
+    "erreur": "Nsogbu mere. Nwaa ọzọ.",
+    "envoye": "Emechaala. A gwala onye nke ọzọ.",
+    "retire": "E wepụla akụkọ ahụ, e hichapụla faịlụ ya."
   }
 }

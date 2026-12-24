@@ -301,7 +301,9 @@ pub async fn inscrire_biblio(
 
     if demande_active {
         return Err(ApiErreur::Conflit(
-            "Vous avez deja une demande active (en attente ou validee)".to_string(),
+            // Une fiche par compte : l'adresse publique de la fiche est celle du
+            // compte, et la vérification par appel vidéo porte sur une personne.
+            "Ce compte porte déjà une fiche, en attente ou validée. Pour inscrire un autre aîné, ouvrez-lui un compte à son nom.".to_string(),
         ));
     }
 
