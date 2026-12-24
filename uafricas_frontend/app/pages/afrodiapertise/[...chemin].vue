@@ -95,6 +95,42 @@ useHead({
   --indigo: var(--color-af-indigo);
   --haut-site: var(--spacing-af-barre);
 }
+/* Filtre des pays (raccord 6 de `scripts/afrodiapertise-integrer.mjs`) : même
+   bouton que celui des domaines ; panneau sur toute la largeur de la barre de
+   filtres, pays rangés par région, drapeau, nombre de résultats. */
+.diapertise .choix-pays { position: static; }
+.diapertise .choix-pays summary { justify-content: flex-start; gap: 10px; padding: 4px 14px; border: 1px solid var(--color-af-bordure); border-radius: 8px; background: var(--color-af-surface); cursor: pointer; font-weight: 400; }
+.diapertise .choix-pays summary span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.diapertise .choix-pays summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 auto; border: solid var(--brun); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 150ms ease-out; }
+.diapertise .choix-pays[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.diapertise .choix-pays .drapeau { flex: none; width: 26px; height: 18px; border-radius: 2px; object-fit: cover; box-shadow: 0 0 0 1px rgb(0 0 0 / .12); }
+.diapertise .panneau-pays { position: absolute; z-index: 7; top: calc(100% + 8px); left: 0; right: 0; display: flex; flex-direction: column; max-height: min(62vh, 540px); border-radius: 8px; background: var(--color-af-surface); box-shadow: 0 12px 32px -12px rgb(60 30 10 / .35), 0 0 0 1px var(--bord); overflow: hidden; }
+.diapertise .tete-pays { display: flex; gap: 8px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--bord); }
+.diapertise .cherche-pays { display: flex; flex: 1; align-items: center; gap: 8px; min-height: 42px; padding: 0 12px; border: 1px solid var(--bord); border-radius: 8px; background: var(--fond); color: var(--brun); }
+.diapertise .cherche-pays input { flex: 1; min-width: 0; min-height: 40px; padding: 0; border: 0; box-shadow: none; background: none; color: var(--terre); font-size: 15px; outline: none; }
+.diapertise .tous-pays { display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 14px; border: 1px solid var(--terre); border-radius: 8px; background: none; color: var(--terre); font-weight: 600; white-space: nowrap; }
+.diapertise .tous-pays[aria-pressed=true] { border-color: var(--brun); background: var(--brun); color: var(--color-af-surface); }
+.diapertise .regions-pays { overflow-y: auto; padding: 6px 14px 14px; overscroll-behavior: contain; }
+.diapertise .regions-pays h3 { position: sticky; top: -6px; z-index: 1; margin: 0; padding: 10px 0 6px; background: var(--color-af-surface); color: var(--brun); font-size: 15px; }
+.diapertise .liste-pays { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 8px; }
+.diapertise .liste-pays button { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 10px 4px 6px; border: 0; border-radius: 4px; background: none; color: var(--terre); font-size: 15px; font-weight: 600; text-align: start; transition: background-color 150ms ease-out; }
+.diapertise .liste-pays button:hover { background: var(--fond); }
+.diapertise .liste-pays button[aria-pressed=true] { background: var(--brun); color: var(--color-af-surface); }
+.diapertise .liste-pays button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.diapertise .liste-pays small { margin-inline-start: auto; padding: 0 7px; border-radius: 999px; background: var(--fond); color: var(--brun); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.diapertise .liste-pays button[aria-pressed=true] small { background: var(--color-af-surface); }
+.diapertise .liste-pays .rien { color: var(--gris); font-weight: 400; }
+.diapertise .liste-pays .rien .drapeau { opacity: .6; }
+.diapertise .aucun-pays { margin: 0; padding: 18px 4px; color: var(--gris); }
+@media (max-width: 600px) {
+  .diapertise .tete-pays { flex-wrap: wrap; padding: 10px; }
+  .diapertise .cherche-pays { flex-basis: 100%; }
+  .diapertise .tous-pays { flex: 1; justify-content: center; }
+  .diapertise .regions-pays { padding-inline: 10px; }
+  .diapertise .liste-pays { grid-template-columns: 1fr 1fr; gap: 0 4px; }
+  .diapertise .liste-pays button { gap: 7px; padding-inline: 4px; font-size: 14px; }
+}
+
 /* Sur ordinateur, la maquette cale la page sur la hauteur de l'écran : au-delà
    de 1 200 px (moniteur vertical), la page garde cette hauteur. */
 @media (min-width: 1024px) and (min-height: 1300px) {
