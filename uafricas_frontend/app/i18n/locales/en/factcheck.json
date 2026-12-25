@@ -19,6 +19,12 @@
     "reessayer": "Try again",
     "sujets": "No topics | {n} topic | {n} topics"
   },
+  "decouverte": {
+    "jouer": "Say whether a statement is true or false. No account needed.",
+    "preuve": "The right answer always appears, with its source.",
+    "duel": "Challenge someone: up to ten topics, the same for both of you.",
+    "lancer": "Suggest a received idea. Once accepted, members vote for 24 hours."
+  },
   "verdict": {
     "vrai": "True",
     "faux": "False",

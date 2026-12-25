@@ -4,6 +4,7 @@ import type { PorteeFactcheck } from '~/composables/useAfrofactcheck'
 import { PAYS_AFRICAINS_ISO2 } from '~/constants/afripulsePaysAutorises'
 
 const { t, locale } = useI18n()
+const { localeIntl } = useFormatLocale()
 const api = useAfrofactcheck()
 const { pays, theme, portee, aller, nom, lieu } = useEcranFactcheck()
 const { data } = await useAsyncData('factcheck-reperes', () => api.reperes(theme.value), { watch: [theme] })
@@ -41,7 +42,7 @@ const boite = ref<HTMLElement | null>(null)
 const sansAccent = (x: string) => x.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
 const lignes = (isos: readonly string[]) => isos.map(iso => ({ iso, nom: nom(iso), n: nombre(iso) }))
   .filter(p => sansAccent(p.nom).includes(sansAccent(q.value.trim())))
-  .sort((a, b) => a.nom.localeCompare(b.nom, locale.value))
+  .sort((a, b) => a.nom.localeCompare(b.nom, localeIntl.value))
 const groupes = computed(() => {
   const afrique = lignes(PAYS_AFRICAINS_ISO2)
   return [

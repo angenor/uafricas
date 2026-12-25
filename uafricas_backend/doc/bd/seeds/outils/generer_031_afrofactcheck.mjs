@@ -55,7 +55,7 @@ writeFileSync(join(ICI, '../031_afrofactcheck.sql'), `-- ═══════�
 -- GÉNÉRÉ par seeds/outils/generer_031_afrofactcheck.mjs depuis
 -- afrofactcheck.json : ne pas modifier à la main.
 --
--- ${verifies} jeux vérifiés le 23/12/2026 naissent publiés ; les ${jeux.length - verifies} autres restent
+-- ${verifies} jeux vérifiés sur leur source (le 23 puis le 24/12/2026) naissent publiés ; les ${jeux.length - verifies} autres restent
 -- « brouillon », invisibles du public, jusqu'à leur vérification sur
 -- /admin/factcheck/sujets.
 --

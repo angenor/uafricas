@@ -99,7 +99,8 @@ import { DEFIS_AFRICANITE, type DefiAfricanite } from '~/utils/defisAfricanite'
 const props = defineProps<{ modelValue: boolean, defi: DefiAfricanite | null }>()
 const emit = defineEmits<{ 'update:modelValue': [boolean], lance: [message: string] }>()
 
-const { t, locale } = useI18n()
+const { t } = useI18n()
+const { localeIntl } = useFormatLocale()
 const { lancerDuel, resoudreMedia, messageDe } = useAfricanite()
 const { amis: chercherAmis } = usePublications()
 
@@ -118,7 +119,7 @@ const enCours = ref(false)
 const erreur = ref('')
 
 const nomDe = (a: Ami) => `${a.prenom ?? ''} ${a.nom ?? ''}`.trim()
-const formaterHeure = (h: number) => new Intl.DateTimeFormat(locale.value, { hour: 'numeric' }).format(new Date(2000, 0, 1, h))
+const formaterHeure = (h: number) => new Intl.DateTimeFormat(localeIntl.value, { hour: 'numeric' }).format(new Date(2000, 0, 1, h))
 const quand = computed<Date | null>(() => {
   if (quandMode.value !== 'jour' || !date.value) return null
   const [a, m, j] = date.value.split('-').map(Number)
@@ -129,7 +130,7 @@ const resume = computed(() => {
   if (!ami.value) return t('accueil.duel.choisir_ami')
   const titre = t(`accueil.africanite.defis.${defi.value}.titre`)
   const jour = quand.value
-    ? new Intl.DateTimeFormat(locale.value, { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric' }).format(quand.value)
+    ? new Intl.DateTimeFormat(localeIntl.value, { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric' }).format(quand.value)
     : t('accueil.duel.des_accepte').toLowerCase()
   return ami.value === 'tous'
     ? t('accueil.duel.resume_tous', { defi: titre, quand: jour })

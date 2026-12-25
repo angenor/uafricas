@@ -19,7 +19,7 @@ defineEmits<{ (e: 'retour'): void }>()
 
 const userStore = useUserStore()
 const { t, locale } = useI18n()
-const { formaterHeure, formaterDateCourte } = useFormatLocale()
+const { localeIntl, formaterHeure, formaterDateCourte } = useFormatLocale()
 const nomTerritoire = useNomTerritoire()
 const { appeler } = useAppels()
 
@@ -40,7 +40,7 @@ const statut = computed(() => {
 })
 const heureLa = computed(() => {
   void maintenant.value
-  const h = heureDansPays(props.iso2, locale.value)
+  const h = heureDansPays(props.iso2, localeIntl.value)
   return h ? `${h}, ${nomTerritoire(props.iso2 ?? '', props.iso2)}` : null
 })
 const { conversations, messages, chargementMessages, ouvrirConversation, fermerConversation, envoyerMessage, supprimerMessage, reagirMessage, envoyerAnimal, envoyerMedia, ecritPar, signalerEcriture, traductionOuverte, chargerEtatTraduction, traduireMessage } = useMessagerie()

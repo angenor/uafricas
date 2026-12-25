@@ -189,7 +189,8 @@ const props = defineProps<{
 /** Après coup, la carte propose les deux suivis à distance (maquette, capture 08). */
 const CHOIX_APRES_COUP = ['africalive', 'page'] as const
 
-const { t, locale } = useI18n()
+const { t } = useI18n()
+const { localeIntl } = useFormatLocale()
 const route = useRoute()
 const userStore = useUserStore()
 const { libelleFormat } = useLibellesEvenement()
@@ -230,9 +231,9 @@ const lieu = computed(() =>
   [props.evenement.ville, props.evenement.pays ? nomTerritoire(props.evenement.pays) : null].filter(Boolean).join(', '))
 const lieuPrecis = computed(() => props.evenement.ville || (props.evenement.pays ? nomTerritoire(props.evenement.pays) : ''))
 const date = computed(() => new Date(props.evenement.date_heure_debut))
-const jour = computed(() => new Intl.DateTimeFormat(locale.value, { day: 'numeric' }).format(date.value))
-const mois = computed(() => new Intl.DateTimeFormat(locale.value, { month: 'short' }).format(date.value))
-const heure = computed(() => new Intl.DateTimeFormat(locale.value, { hour: '2-digit', minute: '2-digit' }).format(date.value))
+const jour = computed(() => new Intl.DateTimeFormat(localeIntl.value, { day: 'numeric' }).format(date.value))
+const mois = computed(() => new Intl.DateTimeFormat(localeIntl.value, { month: 'short' }).format(date.value))
+const heure = computed(() => new Intl.DateTimeFormat(localeIntl.value, { hour: '2-digit', minute: '2-digit' }).format(date.value))
 const texteDescription = computed(() => (props.evenement.description ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())
 
 const libellePage = computed(() => {

@@ -98,7 +98,8 @@ import { animalDuDefi } from '~/utils/defisAfricanite'
 
 const emit = defineEmits<{ relever: [defi: DefiDuJourAPI['defi']], duel: [defi: DefiDuJourAPI['defi']], photo: [duel: DuelAPI], message: [texte: string] }>()
 
-const { t, locale } = useI18n()
+const { t } = useI18n()
+const { localeIntl } = useFormatLocale()
 const userStore = useUserStore()
 const { defiDuJour, duels, deciderDuel, voterDuel, resoudreMedia, messageDe } = useAfricanite()
 
@@ -126,7 +127,7 @@ const titre = (d: DuelAPI) => d.ouvert_a_tous && d.mon_role === 'lanceur'
 
 const jourDe = (d: DuelAPI) => {
   const q = d.debut_at ?? d.quand
-  return q ? new Intl.DateTimeFormat(locale.value, { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric' }).format(new Date(q)) : ''
+  return q ? new Intl.DateTimeFormat(localeIntl.value, { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric' }).format(new Date(q)) : ''
 }
 
 function etat(d: DuelAPI): string {
