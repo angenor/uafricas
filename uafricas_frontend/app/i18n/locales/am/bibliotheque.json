@@ -241,11 +241,11 @@
       "passee": "አልፏል"
     },
     "mot_label": "ለ{nom} መልእክት (አማራጭ)",
-    "accepter": "ተቀበል",
-    "decliner": "ውድቅ አድርግ",
-    "annuler": "ግንኙነቱን ሰርዝ",
-    "confirmer_annuler": "መሰረዙን አረጋግጥ",
-    "ecrire": "ጻፍ",
+    "accepter": "ይቀበሉ",
+    "decliner": "ውድቅ ያድርጉ",
+    "annuler": "ግንኙነቱን ይሰርዙ",
+    "confirmer_annuler": "መሰረዙን ያረጋግጡ",
+    "ecrire": "መልእክት ይጻፉ",
     "votre_reponse": "የእርስዎ መልስ",
     "son_mot": "የእሳቸው መልስ",
     "recit_statut": {
@@ -255,15 +255,15 @@
     },
     "motif": "ምክንያት፦ {motif}",
     "minutes": "{n} ደቂቃ",
-    "retirer": "አስወግድ",
-    "confirmer_retirer": "አረጋግጥ፦ አስወግድና ፋይሉን ሰርዝ",
+    "retirer": "ያስወግዱ",
+    "confirmer_retirer": "ያረጋግጡ፦ ያስወግዱና ፋይሉን ይሰርዙ",
     "erreur": "ስህተት ተፈጥሯል። እንደገና ይሞክሩ።",
     "envoye": "ተጠናቋል። ሌላኛው ሰው ተነግሯል።",
     "retire": "ታሪኩ ተወግዷል፣ ፋይሉ ተሰርዟል።",
     "salle": {
       "annonce": "በመስመር ላይ፦ የቪዲዮ ክፍሉ ከ10 ደቂቃ በፊት እዚህ ይከፈታል። ማስታወሻ ከአንድ ቀን በፊት እና ከ15 ደቂቃ በፊት ይላካል።",
       "ouverte": "የቪዲዮ ክፍሉ ክፍት ነው።",
-      "rejoindre": "ወደ ክፍሉ ግባ"
+      "rejoindre": "ወደ ክፍሉ ይግቡ"
     }
   }
 }

@@ -224,7 +224,7 @@
     "fil": "Humantech",
     "titre": "O meu espaço Humantech",
     "sous_titre": "Os seus encontros com as bibliotecas vivas e os seus relatos gravados.",
-    "recues": "Encontros que lhe pedem",
+    "recues": "Pedidos de encontro recebidos",
     "envoyees": "Encontros que pediu",
     "recits": "Os meus relatos",
     "vide": "Nada por agora.",
@@ -247,7 +247,7 @@
     "confirmer_annuler": "Confirmar o cancelamento",
     "ecrire": "Escrever",
     "votre_reponse": "A sua resposta",
-    "son_mot": "A resposta",
+    "son_mot": "Resposta recebida",
     "recit_statut": {
       "en_attente": "Em revisão pela moderação",
       "valide": "Na Librafrica",

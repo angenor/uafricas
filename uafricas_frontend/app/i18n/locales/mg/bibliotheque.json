@@ -256,12 +256,12 @@
     "motif": "Antony: {motif}",
     "minutes": "{n} minitra",
     "retirer": "Hanala",
-    "confirmer_retirer": "Hamafiso: hanala sy hamafa ny rakitra",
+    "confirmer_retirer": "Hanamafy: hanala sy hamafa ny rakitra",
     "erreur": "Nisy olana. Andramo indray.",
     "envoye": "Vita. Nampahafantarina ilay olona.",
     "retire": "Nesorina ny tantara, voafafa ny rakitra.",
     "salle": {
-      "annonce": "An-tserasera: misokatra eto 10 minitra mialoha ny efitrano video. Misy fampahatsiahivana alefa ny alin’iny sy 15 minitra mialoha.",
+      "annonce": "An-tserasera: misokatra eto ny efitrano video 10 minitra mialoha. Misy fampahatsiahivana alefa ny andro mialoha sy 15 minitra mialoha.",
       "ouverte": "Misokatra ny efitrano video.",
       "rejoindre": "Hiditra ao amin’ny efitrano"
     }

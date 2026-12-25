@@ -47,7 +47,7 @@
       "titre": "Stories from living libraries",
       "texte": "The voices of those who carry memory, recorded with their consent on Humantech.",
       "lien": "Meet a living library",
-      "voix": "Voice",
+      "voix": "Audio",
       "video": "Video",
       "plus": "See more stories"
     }
@@ -224,7 +224,7 @@
     "fil": "Humantech",
     "titre": "My Humantech space",
     "sous_titre": "Your meetings with living libraries and your recorded stories.",
-    "recues": "Meetings you are asked for",
+    "recues": "Meeting requests you received",
     "envoyees": "Meetings you requested",
     "recits": "My stories",
     "vide": "Nothing yet.",
@@ -240,16 +240,16 @@
       "annulee": "Cancelled",
       "passee": "Past"
     },
-    "mot_label": "A word for {nom} (optional)",
+    "mot_label": "A note for {nom} (optional)",
     "accepter": "Accept",
     "decliner": "Decline",
     "annuler": "Cancel the meeting",
     "confirmer_annuler": "Confirm cancellation",
-    "ecrire": "Write",
+    "ecrire": "Send a message",
     "votre_reponse": "Your reply",
     "son_mot": "Their reply",
     "recit_statut": {
-      "en_attente": "Being reviewed by moderation",
+      "en_attente": "Being listened to",
       "valide": "In Librafrica",
       "refuse": "Rejected"
     },

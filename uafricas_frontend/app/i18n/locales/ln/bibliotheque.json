@@ -240,7 +240,7 @@
       "annulee": "Elongolami",
       "passee": "Eleki"
     },
-    "mot_label": "Liloba mpo na {nom} (ezali na makambo te)",
+    "mot_label": "Liloba mpo na {nom} (soki olingi)",
     "accepter": "Ndima",
     "decliner": "Boya",
     "annuler": "Longola bokutani",
@@ -261,9 +261,9 @@
     "envoye": "Esili. Moto mosusu ayebisami.",
     "retire": "Lisolo elongolami, fisye na yango elimwisami.",
     "salle": {
-      "annonce": "Na internet: shambre ya vidéo ekofungwama awa miniti 10 liboso. Bakotinda bokundoli mokolo liboso mpe miniti 15 liboso.",
-      "ouverte": "Shambre ya vidéo efungwami.",
-      "rejoindre": "Kokɔta na shambre"
+      "annonce": "Na internet: esika ya video ekofungwama awa miniti 10 liboso. Bakotinda bokundoli mokolo liboso mpe miniti 15 liboso.",
+      "ouverte": "Esika ya video efungwami.",
+      "rejoindre": "Kɔta na esika ya video"
     }
   }
 }

@@ -13,7 +13,7 @@
   "bibliotheque.espace_humantech.fil": "Humantech",
   "bibliotheque.espace_humantech.meta_titre": "Indawo yami ye-Humantech",
   "bibliotheque.espace_humantech.minutes": "imizuzu engu-{n}",
-  "bibliotheque.espace_humantech.mot_label": "Igama ku-{nom} (akuphoqelekile)",
+  "bibliotheque.espace_humantech.mot_label": "Umlayezo oya ku-{nom} (akuphoqelekile)",
   "bibliotheque.espace_humantech.motif": "Isizathu: {motif}",
   "bibliotheque.espace_humantech.quand": "{jour} ngo-{heure} ({fuseau})",
   "bibliotheque.espace_humantech.recit_statut.en_attente": "Kubuyekezwa abaqaphi",
