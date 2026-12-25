@@ -9,7 +9,8 @@ import { PAYS_AFRICAINS_ISO2 } from '~/constants/afripulsePaysAutorises'
 
 const props = defineProps<{ depart?: DepartSujet, corrige?: Sujet | null }>()
 const emit = defineEmits<{ close: [], voir: [id: string] }>()
-const { t, locale } = useI18n()
+const { t } = useI18n()
+const { localeIntl } = useFormatLocale()
 const api = useAfrofactcheck()
 const { nom } = useEcranFactcheck()
 const { exigerCompte, ouvrirFiche } = useContexteFactcheck()
@@ -61,7 +62,7 @@ const suggestions = computed(() => {
   const q = sansAccent(qPays.value.trim())
   return candidats.value.map(iso => ({ iso, nom: nom(iso) }))
     .filter(p => p.iso !== f.pays && (!q || (f.pays && nom(f.pays) === qPays.value) || sansAccent(p.nom).includes(q)))
-    .sort((a, b) => a.nom.localeCompare(b.nom, locale.value)).slice(0, 6)
+    .sort((a, b) => a.nom.localeCompare(b.nom, localeIntl.value)).slice(0, 6)
 })
 const choisirPays = (iso: string) => { f.pays = iso; qPays.value = nom(iso) }
 watch(qPays, (q) => {

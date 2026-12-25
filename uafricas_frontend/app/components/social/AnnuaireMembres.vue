@@ -11,7 +11,8 @@ const { obtenirEtatsRelationLot, listerAmis } = useAmis()
 const { appeler, erreurAppel } = useAppels()
 const { demanderOuverture } = useMessagerie()
 const userStore = useUserStore()
-const { t, te, locale } = useI18n()
+const { t, te } = useI18n()
+const { localeIntl } = useFormatLocale()
 
 const config = useRuntimeConfig()
 const apiBase = config.public.apiBaseUrl as string
@@ -37,7 +38,7 @@ const amisFiltres = computed<MembreLightAPI[]>(() => {
     ? liste.filter(u => `${u.prenom} ${u.nom}`.toLowerCase().includes(q))
     : liste
   return [...filtres].sort((a, b) =>
-    `${a.prenom} ${a.nom}`.localeCompare(`${b.prenom} ${b.nom}`, locale.value))
+    `${a.prenom} ${a.nom}`.localeCompare(`${b.prenom} ${b.nom}`, localeIntl.value))
 })
 
 // Annuaire général sans les amis (ils figurent déjà dans « Mes amis »).

@@ -120,7 +120,7 @@
             <p class="mt-1 text-center text-[11px] text-af-atone">{{ t('accueil.partie.credit_carte') }}</p>
           </div>
           <p v-if="dernierEssai && !correctionMystere" class="mt-2 text-[14px] font-semibold text-af-corps" role="status">
-            {{ t('accueil.partie.mystere_essai', { nom: nomTerritoire(dernierEssai.pays), km: dernierEssai.distance_km.toLocaleString(locale), direction: dernierEssai.direction, n: dernierEssai.essais_restants }) }}
+            {{ t('accueil.partie.mystere_essai', { nom: nomTerritoire(dernierEssai.pays), km: dernierEssai.distance_km.toLocaleString(localeIntl), direction: dernierEssai.direction, n: dernierEssai.essais_restants }) }}
           </p>
           <p v-if="correctionMystere" class="mt-3 border-t border-af-bordure pt-3 text-[18px]/[1.3]" :class="correctionMystere.issue === 'bonne' ? 'text-af-vert' : 'text-af-faux'" role="status">
             {{ correctionMystere.issue === 'bonne' ? t('accueil.partie.mystere_trouve', { nom: correctionMystere.bon_pays?.nom }) : t('accueil.partie.mystere_c_etait', { nom: correctionMystere.bon_pays?.nom }) }}
@@ -169,7 +169,8 @@ const VERT = '#1C8C1C', FAUX = '#B3261E', CHOCOLAT = '#A74916', OR = '#FFC24B', 
 
 const props = defineProps<{ carte: { jeu: Jeu } }>()
 
-const { t, locale } = useI18n()
+const { t } = useI18n()
+const { localeIntl } = useFormatLocale()
 const route = useRoute()
 const userStore = useUserStore()
 const nomTerritoire = useNomTerritoire()

@@ -22,10 +22,15 @@ export type DateEntree = Date | string | number | null | undefined
  * sur le continent), `pt` → `pt-PT` (norme européenne/africaine, comme les
  * textes ; `pt` seul vaut `pt-BR` pour `Intl`), `ar` → chiffres latins (les
  * nombres de l'interface restent lisibles d'un bout à l'autre du continent),
- * `ff` → `ff-Latn-NE` (fulfulde du Niger, cf. 39c) ; toute autre langue passe
- * telle quelle à `Intl`.
+ * toute autre langue passe telle quelle à `Intl`.
+ *
+ * Haoussa, zoulou, yoruba, malgache, igbo, wolof, lingala et fulfulde → français,
+ * langue de repli du site : Node connaît leurs dates, Chrome non (il prendrait la
+ * langue du navigateur). Le serveur écrivait donc un texte et le navigateur un
+ * autre, et l'hydratation échouait. Ne les rendre à `Intl` que le jour où
+ * `Intl.DateTimeFormat.supportedLocalesOf` les accepte dans Chrome.
  */
-const ETIQUETTES_INTL: Record<string, string> = { fr: 'fr-FR', en: 'en-GB', pt: 'pt-PT', ar: 'ar-u-nu-latn', ff: 'ff-Latn-NE' }
+const ETIQUETTES_INTL: Record<string, string> = { fr: 'fr-FR', en: 'en-GB', pt: 'pt-PT', ar: 'ar-u-nu-latn', ha: 'fr-FR', zu: 'fr-FR', yo: 'fr-FR', mg: 'fr-FR', ig: 'fr-FR', wo: 'fr-FR', ln: 'fr-FR', ff: 'fr-FR' }
 /** Locales date-fns embarquées ; les autres langues n'en ont pas (`undefined`). */
 const LOCALES_DATE_FNS: Record<string, Locale> = { fr, en: enGB, es, pt }
 

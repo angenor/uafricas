@@ -105,9 +105,14 @@ const premiereAfricaine = computed(() => {
   const i = langues.value.findIndex(l => !INTERNATIONALES.has(l.code.split('-')[0]!))
   return i > 0 ? i : -1
 })
-/** Nom de la langue dans la langue de la page, quand il diffère du nom natif. */
+/** Nom de la langue dans la langue de la page, quand il diffère du nom natif.
+ *  Vide jusqu'à la première ouverture : Node et le navigateur ne connaissent pas
+ *  les mêmes langues (« peul » n'existe pas dans Chrome), et un nom écrit par le
+ *  serveur seul faisait échouer l'hydratation de toutes les pages. */
 const { localeIntl } = useFormatLocale()
+const dejaOuvert = ref(false)
 const nomTraduit = (l: { code: string, libelle_natif: string }) => {
+  if (!dejaOuvert.value) return ''
   try {
     const nom = new Intl.DisplayNames([localeIntl.value], { type: 'language' }).of(l.code)
     return nom && nom.toLowerCase() !== l.libelle_natif.toLowerCase() && nom.toLowerCase() !== l.code.toLowerCase() ? nom : ''
@@ -117,6 +122,7 @@ const nomTraduit = (l: { code: string, libelle_natif: string }) => {
 
 async function ouvrir() {
   indexActif.value = Math.max(0, langues.value.findIndex(l => l.code === languePreferee.value))
+  dejaOuvert.value = true
   ouvert.value = true
   await nextTick()
   liste.value?.focus()
