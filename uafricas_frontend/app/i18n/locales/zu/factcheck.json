@@ -19,6 +19,12 @@
     "reessayer": "Zama futhi",
     "sujets": "Aucun sujet | {n} sujet | {n} sujets"
   },
+  "decouverte": {
+    "jouer": "Dites si une phrase est vraie ou fausse. Pas besoin de compte.",
+    "preuve": "La bonne réponse s’affiche toujours, avec sa source.",
+    "duel": "Défiez une personne : jusqu’à dix sujets, les mêmes pour vous deux.",
+    "lancer": "Proposez une idée reçue. Une fois acceptée, les membres votent pendant 24 h."
+  },
   "verdict": {
     "vrai": "Iqiniso",
     "faux": "Amanga",

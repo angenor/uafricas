@@ -19,6 +19,12 @@
     "reessayer": "Tentar de novo",
     "sujets": "Nenhum tema | {n} tema | {n} temas"
   },
+  "decouverte": {
+    "jouer": "Diga se uma frase é verdadeira ou falsa. Não precisa de conta.",
+    "preuve": "A resposta certa aparece sempre, com a sua fonte.",
+    "duel": "Desafie alguém: até dez temas, os mesmos para ambos.",
+    "lancer": "Proponha uma ideia feita. Depois de aceite, os membros votam durante 24 h."
+  },
   "verdict": {
     "vrai": "Verdadeiro",
     "faux": "Falso",
