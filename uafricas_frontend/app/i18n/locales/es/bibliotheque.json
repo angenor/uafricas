@@ -259,6 +259,11 @@
     "confirmer_retirer": "Confirmar: retirar y borrar el archivo",
     "erreur": "Se produjo un error. Inténtelo de nuevo.",
     "envoye": "Hecho. La otra persona ha sido avisada.",
-    "retire": "Relato retirado, su archivo ha sido borrado."
+    "retire": "Relato retirado, su archivo ha sido borrado.",
+    "salle": {
+      "annonce": "En línea: la sala de videollamada se abre aquí 10 minutos antes. Se envía un recordatorio la víspera y 15 minutos antes.",
+      "ouverte": "La sala de videollamada está abierta.",
+      "rejoindre": "Entrar en la sala"
+    }
   }
 }

@@ -259,6 +259,11 @@
     "confirmer_retirer": "Ndimisa: longola mpe kolimwisa fisye",
     "erreur": "Libunga moko esalemi. Meka lisusu.",
     "envoye": "Esili. Moto mosusu ayebisami.",
-    "retire": "Lisolo elongolami, fisye na yango elimwisami."
+    "retire": "Lisolo elongolami, fisye na yango elimwisami.",
+    "salle": {
+      "annonce": "Na internet: shambre ya vidéo ekofungwama awa miniti 10 liboso. Bakotinda bokundoli mokolo liboso mpe miniti 15 liboso.",
+      "ouverte": "Shambre ya vidéo efungwami.",
+      "rejoindre": "Kokɔta na shambre"
+    }
   }
 }

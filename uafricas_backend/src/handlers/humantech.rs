@@ -36,6 +36,9 @@ use crate::handlers::fiche_pays_social::extraire_utilisateur_id;
 use crate::models::notification;
 use crate::services::messagerie_directe::{bloques, ecrire};
 use crate::services::messagerie_sse::RegistreSse;
+use crate::models::amitie::obtenir_membre_light;
+use crate::models::rendez_vous::peer_id;
+use crate::services::humantech_rappels::{FORMATS_EN_LIGNE, SALLE_APRES_MINUTES, SALLE_AVANT_MINUTES};
 use crate::services::{humantech_recit, publication};
 use crate::ApiResponse;
 
@@ -742,7 +745,11 @@ pub async fn mes_rencontres(pool: web::Data<PgPool>, req: HttpRequest) -> Result
                 'sujet', r.sujet, 'format', r.format, 'duree', r.duree,
                 'jour', r.jour, 'heure', to_char(r.heure, 'HH24:MI'), 'fuseau', r.fuseau, 'debut', r.debut_at,
                 'mot', r.mot, 'reponse', r.reponse, 'statut', r.statut, 'reponduLe', r.repondue_le,
-                'passee', r.debut_at < NOW(), 'conversation', r.conversation_id)
+                'passee', r.debut_at < NOW(), 'conversation', r.conversation_id,
+                'enLigne', r.format = ANY($2), 'dureeMin', iam.humantech_duree_minutes(r.duree),
+                'salleOuverte', r.statut = 'acceptee' AND r.format = ANY($2)
+                    AND NOW() BETWEEN r.debut_at - make_interval(mins => $3)
+                                  AND r.debut_at + make_interval(mins => iam.humantech_duree_minutes(r.duree) + $4))
            FROM iam.humantech_rencontre r
            JOIN iam.utilisateur u ON u.id = CASE WHEN r.bibliotheque_id = $1 THEN r.demandeur_id ELSE r.bibliotheque_id END
           WHERE $1 IN (r.bibliotheque_id, r.demandeur_id)
@@ -750,6 +757,9 @@ pub async fn mes_rencontres(pool: web::Data<PgPool>, req: HttpRequest) -> Result
           LIMIT 200",
     )
     .bind(uid)
+    .bind(FORMATS_EN_LIGNE.iter().map(|f| f.to_string()).collect::<Vec<_>>())
+    .bind(SALLE_AVANT_MINUTES as i32)
+    .bind(SALLE_APRES_MINUTES as i32)
     .fetch_all(pool.get_ref())
     .await?;
     Ok(ok(Value::Array(lignes)))
@@ -766,22 +776,23 @@ struct RencontreLue {
     bibliotheque_id: Uuid,
     demandeur_id: Uuid,
     sujet: String,
+    format: String,
     statut: String,
     debut_at: DateTime<Utc>,
 }
 
 async fn lire_rencontre(pool: &PgPool, id: Uuid, uid: Uuid) -> Result<RencontreLue, ApiErreur> {
-    let ligne: Option<(Uuid, Uuid, String, String, DateTime<Utc>)> = sqlx::query_as(
-        "SELECT bibliotheque_id, demandeur_id, sujet, statut, debut_at
+    let ligne: Option<(Uuid, Uuid, String, String, String, DateTime<Utc>)> = sqlx::query_as(
+        "SELECT bibliotheque_id, demandeur_id, sujet, format, statut, debut_at
            FROM iam.humantech_rencontre WHERE id = $1 AND $2 IN (bibliotheque_id, demandeur_id)",
     )
     .bind(id)
     .bind(uid)
     .fetch_optional(pool)
     .await?;
-    let (bibliotheque_id, demandeur_id, sujet, statut, debut_at) =
+    let (bibliotheque_id, demandeur_id, sujet, format, statut, debut_at) =
         ligne.ok_or_else(|| ApiErreur::NonTrouve("Cette rencontre n’existe pas.".into()))?;
-    Ok(RencontreLue { bibliotheque_id, demandeur_id, sujet, statut, debut_at })
+    Ok(RencontreLue { bibliotheque_id, demandeur_id, sujet, format, statut, debut_at })
 }
 
 /// Pose la réponse, écrit à l'autre personne et la prévient.
@@ -839,6 +850,9 @@ async fn repondre_rencontre(
     if !mot.is_empty() {
         texte.push_str(&format!("\n\n{mot}"));
     }
+    if decision == "acceptee" && FORMATS_EN_LIGNE.contains(&r.format.as_str()) {
+        texte.push_str("\n\nLe jour venu, la salle de visio s'ouvre 10 minutes avant, depuis Mon espace Humantech. Un rappel part la veille et 15 minutes avant.");
+    }
     texte.push_str(&format!("\n\nVos rencontres : {ESPACE_MEMBRE}"));
     // Le message est un plus : la réponse est posée même s'il ne part pas
     // (blocage posé entre-temps, par exemple).
@@ -890,6 +904,47 @@ pub async fn annuler_rencontre(
     let uid = membre_actif(pool.get_ref(), &req).await?;
     let mot = corps.map(|c| c.into_inner().mot).unwrap_or_default();
     repondre_rencontre(pool.get_ref(), sse.get_ref(), chemin.into_inner(), uid, "annulee", &mot).await
+}
+
+/// La salle de visio d'une rencontre « En visio » ou « Veillée en direct »
+/// acceptée : la configuration de l'appel à deux (PeerJS, comme les
+/// rendez-vous). Seulement pour les deux personnes, sans blocage entre
+/// elles, de 10 minutes avant le début à 30 minutes après la fin prévue.
+pub async fn salle_rencontre(pool: web::Data<PgPool>, req: HttpRequest, chemin: web::Path<Uuid>) -> Result<HttpResponse, ApiErreur> {
+    let uid = membre_actif(pool.get_ref(), &req).await?;
+    let id = chemin.into_inner();
+    let r = lire_rencontre(pool.get_ref(), id, uid).await?;
+    if r.statut != "acceptee" || !FORMATS_EN_LIGNE.contains(&r.format.as_str()) {
+        return Err(ApiErreur::Conflit("Cette rencontre n’a pas de salle de visio.".into()));
+    }
+    let autre = if r.bibliotheque_id == uid { r.demandeur_id } else { r.bibliotheque_id };
+    if bloques(pool.get_ref(), uid, autre).await? {
+        return Err(ApiErreur::NonTrouve("Cette rencontre n’existe pas.".into()));
+    }
+    let ouverte: bool = sqlx::query_scalar(
+        "SELECT NOW() BETWEEN debut_at - make_interval(mins => $2)
+                          AND debut_at + make_interval(mins => iam.humantech_duree_minutes(duree) + $3)
+           FROM iam.humantech_rencontre WHERE id = $1",
+    )
+    .bind(id)
+    .bind(SALLE_AVANT_MINUTES as i32)
+    .bind(SALLE_APRES_MINUTES as i32)
+    .fetch_one(pool.get_ref())
+    .await?;
+    if !ouverte {
+        return Err(ApiErreur::Conflit("La salle ouvre 10 minutes avant la rencontre et ferme 30 minutes après la fin.".into()));
+    }
+    let personne = obtenir_membre_light(pool.get_ref(), autre)
+        .await?
+        .ok_or_else(|| ApiErreur::NonTrouve("Cette rencontre n’existe pas.".into()))?;
+    Ok(ok(json!({
+        "rendez_vous_id": id,
+        "mon_peer_id": peer_id(id, uid),
+        "pair_peer_id": peer_id(id, autre),
+        // Anti-collision : le plus petit identifiant appelle (comme les rendez-vous).
+        "suis_appelant": uid < autre,
+        "autre": personne,
+    })))
 }
 
 /// L'auteur retire son récit, à tout moment : il quitte Librafrica et son

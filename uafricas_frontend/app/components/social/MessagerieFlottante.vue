@@ -218,6 +218,16 @@ const libelleEnLigne = computed(() => t('social.messagerie.amis_en_ligne', { n: 
     <SocialFenetreProfil />
 
     <template v-if="!sansDock">
+      <!-- La bulle flotte au-dessus du bas de page : sans cet espace, la fin de
+           chaque page restait cachée dessous. Il vaut le haut de la bulle
+           (80 + 54 px, ou 144 + 54 px avec la barre de lecture) moins ce que le
+           gabarit réserve déjà pour sa barre du bas (`--af-reserve-bas`). -->
+      <div
+        v-if="!ouvert"
+        class="min-[761px]:hidden"
+        :class="lectureMediaActive ? 'h-[calc(198px-var(--af-reserve-bas,0px))]' : 'h-[calc(134px-var(--af-reserve-bas,0px))]'"
+        aria-hidden="true"
+      />
       <!-- ── Fermée, téléphone : la bulle ── -->
       <button
         v-if="!ouvert"

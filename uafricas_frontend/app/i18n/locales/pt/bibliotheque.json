@@ -259,6 +259,11 @@
     "confirmer_retirer": "Confirmar: retirar e apagar o ficheiro",
     "erreur": "Ocorreu um erro. Tente novamente.",
     "envoye": "Feito. A outra pessoa foi avisada.",
-    "retire": "Relato retirado, o ficheiro foi apagado."
+    "retire": "Relato retirado, o ficheiro foi apagado.",
+    "salle": {
+      "annonce": "Em linha: a sala de videochamada abre aqui 10 minutos antes. É enviado um lembrete na véspera e 15 minutos antes.",
+      "ouverte": "A sala de videochamada está aberta.",
+      "rejoindre": "Entrar na sala"
+    }
   }
 }

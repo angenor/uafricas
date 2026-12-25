@@ -259,6 +259,11 @@
     "confirmer_retirer": "Teeŋtin: itt e momtu fiise oo",
     "erreur": "Juumre waɗii. Fuɗɗito.",
     "envoye": "Gasii. Goɗɗo oo humpitaama.",
-    "retire": "Taariika oo ittaama, fiise mum momtaama."
+    "retire": "Taariika oo ittaama, fiise mum momtaama.",
+    "salle": {
+      "annonce": "E enternet: suudu widewo ndu udditoto ɗoo hojomaaji 10 ado. Ciftinol neldetee ñalnde ado mun e hojomaaji 15 ado.",
+      "ouverte": "Suudu widewo ndu udditaama.",
+      "rejoindre": "Naatu e suudu ndu"
+    }
   }
 }

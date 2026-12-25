@@ -53,7 +53,7 @@ export const LIBELLES_ETAT_MEDIA: Record<string, string> = {
   supprime: 'Supprimé',
 }
 
-export const LIBELLES_MOTIF_SIGNALEMENT: Record<string, string> = {
+export const LIBELLES_MOTIF_SIGNALEMENT_MEDIA: Record<string, string> = {
   violence: 'Incitation à la violence',
   racisme: 'Racisme ou xénophobie',
   discrimination: 'Discrimination',

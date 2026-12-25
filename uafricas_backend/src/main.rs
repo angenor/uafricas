@@ -127,6 +127,7 @@ async fn main() -> std::io::Result<()> {
     // choisie pour pouvoir écrire par e-mail à un membre qui ne revient pas.
     services::jeu_notifications::demarrer(pool.clone(), smtp_config.clone());
     services::evenement_rappels::demarrer(pool.clone(), smtp_config.clone());
+    services::humantech_rappels::demarrer(pool.clone(), smtp_config.clone());
     // Duels échus et votes terminés (migration 97).
     services::factcheck::demarrer(pool.clone());
 

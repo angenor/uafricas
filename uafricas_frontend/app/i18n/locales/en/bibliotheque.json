@@ -259,6 +259,11 @@
     "confirmer_retirer": "Confirm: remove and delete the file",
     "erreur": "Something went wrong. Please try again.",
     "envoye": "Done. The other person has been notified.",
-    "retire": "Story removed, its file has been deleted."
+    "retire": "Story removed, its file has been deleted.",
+    "salle": {
+      "annonce": "Online: the video room opens here 10 minutes before. A reminder is sent the day before and 15 minutes before.",
+      "ouverte": "The video room is open.",
+      "rejoindre": "Join the room"
+    }
   }
 }

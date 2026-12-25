@@ -1,0 +1,2 @@
+# Scripts shell : fins de ligne Unix, sinon sh échoue sous Windows comme sur le VPS.
+*.sh text eol=lf

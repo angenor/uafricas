@@ -259,6 +259,11 @@
     "confirmer_retirer": "Qinisekisa: susa futhi usule ifayela",
     "erreur": "Kuvele iphutha. Zama futhi.",
     "envoye": "Kwenziwe. Omunye umuntu waziswe.",
-    "retire": "Indaba isusiwe, ifayela layo lisuliwe."
+    "retire": "Indaba isusiwe, ifayela layo lisuliwe.",
+    "salle": {
+      "annonce": "Ku-inthanethi: igumbi levidiyo livuleka lapha ngemizuzu eyi-10 ngaphambili. Isikhumbuzo sithunyelwa ngosuku olwandulelayo nangemizuzu eyi-15 ngaphambili.",
+      "ouverte": "Igumbi levidiyo livuliwe.",
+      "rejoindre": "Ngena egumbini"
+    }
   }
 }

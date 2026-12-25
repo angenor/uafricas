@@ -1391,6 +1391,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/rencontres/{id}/accepter", web::post().to(humantech::accepter_rencontre))
                     .route("/rencontres/{id}/decliner", web::post().to(humantech::decliner_rencontre))
                     .route("/rencontres/{id}/annuler", web::post().to(humantech::annuler_rencontre))
+                    .route("/rencontres/{id}/salle", web::get().to(humantech::salle_rencontre))
                     .route("/recits", web::get().to(humantech::lister_recits))
                     .route("/recits", web::post().to(humantech::envoyer_recit))
                     .route("/recits/moi", web::get().to(humantech::mes_recits))

@@ -259,6 +259,11 @@
     "confirmer_retirer": "Kwado: wepụ ma hichapụ faịlụ ahụ",
     "erreur": "Nsogbu mere. Nwaa ọzọ.",
     "envoye": "Emechaala. A gwala onye nke ọzọ.",
-    "retire": "E wepụla akụkọ ahụ, e hichapụla faịlụ ya."
+    "retire": "E wepụla akụkọ ahụ, e hichapụla faịlụ ya.",
+    "salle": {
+      "annonce": "N’ịntanetị: ime ụlọ vidiyo na-emeghe ebe a nkeji 10 tupu oge. A na-eziga ncheta n’ụbọchị bu ụzọ na nkeji 15 tupu oge.",
+      "ouverte": "Ime ụlọ vidiyo meghere.",
+      "rejoindre": "Banye n’ime ụlọ"
+    }
   }
 }
