@@ -118,7 +118,7 @@ WITH
       COUNT(*) FILTER (WHERE verdict::text = 'partiellement_vrai') as partiellement_vrai,
       COUNT(*) FILTER (WHERE verdict::text = 'trompeur') as trompeur,
       COUNT(*) FILTER (WHERE verdict::text = 'non_verifie') as non_verifie
-    FROM governance.factcheck WHERE deleted_at IS NULL
+    FROM governance.factcheck WHERE deleted_at IS NULL AND NOT (origine = 'africans' AND etat = 'brouillon')
   ),
   bh_stats AS (
     SELECT
@@ -418,6 +418,8 @@ SELECT cle, nombre, plus_ancien FROM (
     FROM exchange.candidature WHERE statut::text IN ('soumise', 'en_revue')
   UNION ALL SELECT 'factcheck_signales', COUNT(*), MIN(updated_at)
     FROM governance.factcheck WHERE etat = 'suspendu' AND nombre_signalements > 0
+  UNION ALL SELECT 'sujets_factcheck', COUNT(*), MIN(updated_at)
+    FROM governance.factcheck WHERE origine = 'membre' AND relecture = 'en_attente' AND deleted_at IS NULL
   UNION ALL SELECT 'signalements_retrouve_amis', COUNT(*), MIN(created_at)
     FROM retrouve_amis.signalement WHERE etat::text = 'en_attente'
   UNION ALL SELECT 'publications_fil', COUNT(*), MIN(created_at)
@@ -445,7 +447,7 @@ fn permissions_de_la_file(cle: &str) -> &'static [(&'static str, &'static str)] 
         "candidatures" => &[("programme", "voir")],
         // Même règle que `afrodiapertise::peut_verifier`.
         "afrodiapertise_envois" | "afrodiapertise_signalements" => &[("expertise", "valider"), ("programme", "modifier")],
-        "factcheck_signales" => &[("gouvernance", "voir")],
+        "factcheck_signales" | "sujets_factcheck" => &[("gouvernance", "voir")],
         "signalements_retrouve_amis" => &[("retrouve_amis", "voir")],
         "publications_fil" => &[("publication", "moderer")],
         _ => &[],
@@ -482,7 +484,7 @@ SELECT
   (SELECT COUNT(*) FROM jeu.partie
     WHERE created_at >= NOW() - INTERVAL '7 days') AS parties,
   (SELECT COUNT(*) FROM governance.factcheck
-    WHERE deleted_at IS NULL AND etat = 'publie'
+    WHERE deleted_at IS NULL AND etat = 'publie' AND origine <> 'africans'
       AND created_at >= NOW() - INTERVAL '7 days') AS factchecks_publies";
 
 /// Rendez-vous des 14 prochains jours. La journée d'un pays se tient le jour

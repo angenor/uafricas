@@ -362,9 +362,9 @@
       "signalement": "Could not send the report"
     },
     "factcheck": {
-      "aide": "What is Factcheck?",
+      "aide": "What is Afrofactcheck?",
       "meta_description": "Check together the preconceptions and false information circulating about Africa.",
-      "meta_titre": "Factcheck: Citizen governance | AfricanS",
+      "meta_titre": "Afrofactcheck: Citizen governance | AfricanS",
       "prejuge": "Prejudice",
       "preuve_pdf": "Evidence (PDF)",
       "preuve_photo": "View the evidence (photo)",
@@ -487,7 +487,7 @@
     },
     "modale_factcheck": {
       "caracteres": "{n} characters (minimum 10)",
-      "contenu": "Factcheck content",
+      "contenu": "Afrofactcheck content",
       "contenu_placeholder": "Describe the preconception to check and give your factual analysis…",
       "contenu_trop_court": "The factcheck content must be at least 10 characters long.",
       "etapes": {
@@ -497,7 +497,7 @@
       "sinon_sans_preuve": "Otherwise, “No evidence” will be shown.",
       "source": "Source",
       "sous_titre": "Check a preconception about Africa",
-      "titre": "Publish a FactCheck",
+      "titre": "Publish a Afrofactcheck",
       "titre_prejuge": "Prejudice title",
       "titre_realite": "Reality title",
       "type": "Type",

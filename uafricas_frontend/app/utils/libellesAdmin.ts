@@ -52,7 +52,7 @@ const LIBELLES_RESSOURCE: Record<string, string> = {
   expertise: 'Expertises',
   fiche_pays: 'Profils pays',
   profil_pays: 'Profils pays',
-  factcheck: 'FactCheck',
+  factcheck: 'Afrofactcheck',
   idea_force: 'Idées forces',
   identite: "Pièces d'identité",
   innovation: 'Innovations',

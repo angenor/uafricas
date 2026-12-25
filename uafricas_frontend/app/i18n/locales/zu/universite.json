@@ -362,9 +362,9 @@
       "signalement": "Iphutha ekubikeni"
     },
     "factcheck": {
-      "aide": "Yini i-Factcheck?",
+      "aide": "Yini i-Afrofactcheck?",
       "meta_description": "Qinisekisa ndawonye imibono engelona iqiniso nolwazi olungamanga olusakazekayo nge-Afrika.",
-      "meta_titre": "Factcheck: Ukubusa kwezakhamuzi | AfricanS",
+      "meta_titre": "Afrofactcheck: Ukubusa kwezakhamuzi | AfricanS",
       "prejuge": "Ukubandlulula",
       "preuve_pdf": "Ubufakazi (PDF)",
       "preuve_photo": "Bona ubufakazi (isithombe)",
@@ -497,7 +497,7 @@
       "sinon_sans_preuve": "Uma kungenjalo, kuzoboniswa « Abukho ubufakazi ».",
       "source": "Umthombo",
       "sous_titre": "Qinisekisa umbono ongelona iqiniso nge-Afrika",
-      "titre": "Shicilela i-FactCheck",
+      "titre": "Shicilela i-Afrofactcheck",
       "titre_prejuge": "Isihloko sokubandlulula",
       "titre_realite": "Isihloko seqiniso",
       "type": "Uhlobo",

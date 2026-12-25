@@ -33,7 +33,7 @@ const dernieresContributions = ref<ContributionCitoyenne[]>([])
 /** Les trois espaces citoyens. Le compteur est celui du même espace. `description` porte une CLÉ de traduction. */
 const ESPACES = [
   {
-    titre: 'Factcheck',
+    titre: 'Afrofactcheck',
     description: 'menu.apps.factcheck.description',
     icone: 'fa-solid fa-scale-balanced',
     vers: '/universite/gouvernance/factcheck',

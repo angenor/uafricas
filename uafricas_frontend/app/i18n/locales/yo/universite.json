@@ -362,9 +362,9 @@
       "signalement": "Àṣìṣe nígbà ìjábọ̀"
     },
     "factcheck": {
-      "aide": "Kí ni Factcheck ?",
+      "aide": "Kí ni Afrofactcheck ?",
       "meta_description": "Ṣíṣàyẹ̀wò papọ̀ àwọn èrò àtijọ́ àti ìròyìn èké tó ń lọ káàkiri nípa Áfíríkà.",
-      "meta_titre": "Factcheck : Ìjọba aráàlú | AfricanS",
+      "meta_titre": "Afrofactcheck : Ìjọba aráàlú | AfricanS",
       "prejuge": "Ẹ̀tanú",
       "preuve_pdf": "Ẹ̀rí (PDF)",
       "preuve_photo": "Wo ẹ̀rí (fọ́tò)",
@@ -497,7 +497,7 @@
       "sinon_sans_preuve": "Bí bẹ́ẹ̀ kọ́, « Kò sí ẹ̀rí » ni yóò hàn.",
       "source": "Orísun",
       "sous_titre": "Ṣàyẹ̀wò èrò àtijọ́ kan nípa Áfíríkà",
-      "titre": "Tẹ FactCheck jáde",
+      "titre": "Tẹ Afrofactcheck jáde",
       "titre_prejuge": "Àkọlé ẹ̀tanú",
       "titre_realite": "Àkọlé òtítọ́",
       "type": "Irú",

@@ -109,7 +109,7 @@ defineProps<{
 
 const getTypeLabel = (type: string) => {
   const labels: Record<string, string> = {
-    factcheck: 'FactCheck',
+    factcheck: 'Afrofactcheck',
     goodhabits: 'Goodways',
     ideaforces: 'IdeaForces'
   }

@@ -29,7 +29,7 @@ const STYLES: Record<TypeContribution, {
   path: string
 }> = {
   factcheck: {
-    label: 'FactCheck',
+    label: 'Afrofactcheck',
     icon: ['fas', 'magnifying-glass'],
     bande: 'from-af-indigo to-af-indigo',
     badge: 'bg-af-indigo/10 text-af-indigo',

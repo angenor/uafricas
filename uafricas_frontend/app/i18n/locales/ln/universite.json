@@ -362,9 +362,9 @@
       "signalement": "Libunga na ntango ya kofunda"
     },
     "factcheck": {
-      "aide": "Factcheck ezali nini ?",
+      "aide": "Afrofactcheck ezali nini ?",
       "meta_description": "Kotalela elongo makanisi ya kala mpe nsango ya lokuta oyo ezali kotambola na ntina ya Afrika.",
-      "meta_titre": "Factcheck : Boyangeli ya bana mboka | AfricanS",
+      "meta_titre": "Afrofactcheck : Boyangeli ya bana mboka | AfricanS",
       "prejuge": "Likanisi ya mabe",
       "preuve_pdf": "Elembeteli (PDF)",
       "preuve_photo": "Komona elembeteli (foto)",
@@ -497,7 +497,7 @@
       "sinon_sans_preuve": "Soki te, « Elembeteli ezali te » ekomonisama.",
       "source": "Esika euti",
       "sous_titre": "Kotalela likanisi ya kala na ntina ya Afrika",
-      "titre": "Kopanza FactCheck",
+      "titre": "Kopanza Afrofactcheck",
       "titre_prejuge": "Kombo ya likanisi ya mabe",
       "titre_realite": "Kombo ya solo",
       "type": "Lolenge",

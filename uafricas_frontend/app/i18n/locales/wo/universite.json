@@ -362,9 +362,9 @@
       "signalement": "Njuumte ci yégle gi"
     },
     "factcheck": {
-      "aide": "Lan mooy Factcheck ?",
+      "aide": "Lan mooy Afrofactcheck ?",
       "meta_description": "Seetlu ñoom ñépp xalaat yu jiitu ak xibaar yu dul dëgg yuy wër ci Afrig.",
-      "meta_titre": "Factcheck : Yorinu réew ak askan wi | AfricanS",
+      "meta_titre": "Afrofactcheck : Yorinu réew ak askan wi | AfricanS",
       "prejuge": "Xalaat bu jiitu",
       "preuve_pdf": "Firnde (PDF)",
       "preuve_photo": "Gis firnde bi (nataal)",
@@ -489,7 +489,7 @@
       "caracteres": "{n} araf (10 lu néew)",
       "contenu": "Li nekk ci factcheck bi",
       "contenu_placeholder": "Waxal xalaat bu jiitu bi ñuy seetlu te indil sa seetlu ci mbir yi…",
-      "contenu_trop_court": "Factcheck bi war na am lu néew-néew 10 araf.",
+      "contenu_trop_court": "Afrofactcheck bi war na am lu néew-néew 10 araf.",
       "etapes": {
         "affirmation": "Li ñu wax",
         "analyse": "Seetlu gi"
@@ -497,7 +497,7 @@
       "sinon_sans_preuve": "Lu ko moy, « Amul firnde » dina feeñ.",
       "source": "Cosaan",
       "sous_titre": "Seetlul ab xalaat bu jiitu ci Afrig",
-      "titre": "Siiwalal ab FactCheck",
+      "titre": "Siiwalal ab Afrofactcheck",
       "titre_prejuge": "Turu xalaat bu jiitu bi",
       "titre_realite": "Turu dëgg gi",
       "type": "Xeet",

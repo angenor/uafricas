@@ -117,6 +117,8 @@ async fn main() -> std::io::Result<()> {
     let registre_fil = handlers::fil::RegistreFil::new();
     // Traduction des messages (API Claude), fermée sans ANTHROPIC_API_KEY.
     let traducteur = services::traduction::Traducteur::depuis_env();
+    // Contrôle des sujets Afrofactcheck : comparaison seule sans ANTHROPIC_API_KEY.
+    let controleur = services::controle_sujet::Controleur::depuis_env();
 
     // Envois du formulaire de contact, comptés par adresse IP (éphémère, mono-instance)
     let limite_contact = handlers::contact::LimiteContact::new();
@@ -126,6 +128,8 @@ async fn main() -> std::io::Result<()> {
     services::jeu_notifications::demarrer(pool.clone(), smtp_config.clone());
     services::evenement_rappels::demarrer(pool.clone(), smtp_config.clone());
     services::humantech_rappels::demarrer(pool.clone(), smtp_config.clone());
+    // Duels échus et votes terminés (migration 97).
+    services::factcheck::demarrer(pool.clone());
 
     // Vidéos d'Africalive dont la conversion a été coupée par un arrêt.
     tokio::spawn(services::videos_africalive::reprendre(pool.clone(), upload_dir.clone()));
@@ -163,6 +167,7 @@ async fn main() -> std::io::Result<()> {
             .app_data(web::Data::new(registre_appels.clone()))
             .app_data(web::Data::new(registre_fil.clone()))
             .app_data(web::Data::new(traducteur.clone()))
+            .app_data(web::Data::new(controleur.clone()))
             .app_data(web::Data::new(limite_contact.clone()))
             .app_data(web::PayloadConfig::new(50 * 1024 * 1024))
             .configure(routes::configurer_routes)

@@ -45,6 +45,7 @@ pub mod retrouve_amis;
 pub mod evenements;
 pub mod bibliotheques_humaines;
 pub mod humantech;
+pub mod factcheck_sujets;
 pub mod mooc;
 pub mod formation_contenu;
 pub mod livres;

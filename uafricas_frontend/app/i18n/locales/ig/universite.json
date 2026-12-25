@@ -362,9 +362,9 @@
       "signalement": "Njehie mgbe a na-akọ"
     },
     "factcheck": {
-      "aide": "Gịnị bụ Factcheck?",
+      "aide": "Gịnị bụ Afrofactcheck?",
       "meta_description": "Nyochaa ọnụ echiche ajọ na ozi ụgha na-agbasa banyere Afrịka.",
-      "meta_titre": "Factcheck: Ọchịchị ụmụ amaala | AfricanS",
+      "meta_titre": "Afrofactcheck: Ọchịchị ụmụ amaala | AfricanS",
       "prejuge": "Echiche ajọ",
       "preuve_pdf": "Ihe akaebe (PDF)",
       "preuve_photo": "Hụ ihe akaebe (foto)",
@@ -497,7 +497,7 @@
       "sinon_sans_preuve": "Ma ọ bụghị ya, a ga-egosi “Enweghị ihe akaebe”.",
       "source": "Isi iyi",
       "sous_titre": "Nyochaa echiche ajọ banyere Afrịka",
-      "titre": "Bipụta FactCheck",
+      "titre": "Bipụta Afrofactcheck",
       "titre_prejuge": "Isiokwu echiche ajọ",
       "titre_realite": "Isiokwu eziokwu",
       "type": "Ụdị",
