@@ -901,26 +901,30 @@
       }
     },
     "pratique": {
-      "nom": "Saluer un bon geste",
-      "bouton": "Saluer ce geste",
-      "apres": "Il paraît dans Goodways et dans le fil.",
-      "titre": {
-        "question": "Quel geste, en quelques mots ?",
-        "exemple": "Toute la ville au crépissage"
+      "nom": "Yebisa ezaleli ya malamu",
+      "bouton": "Tinda",
+      "apres": "Ekipe etalaka elembeteli, na nsima ezaleli na bino ebimaka na Goodways mpe na lokasa ya nsango.",
+      "recit": {
+        "question": "Ezaleli nini ya malamu bomonaki?",
+        "exemple": "Na kartye na ngai, mikóló batángelaka bana mike buku mokolo nyonso ya mpɔsɔ."
       },
-      "texte": {
-        "question": "Qu’avez-vous vu de bien ?",
-        "exemple": "Une fois par an, chacun apporte sa part de terre."
+      "effet": {
+        "question": "Nini ebongwanaki?",
+        "exemple": "Bana 20 bayaka pɔsɔ nyonso."
       },
-      "refaire": {
-        "question": "Comment le refaire ailleurs ?",
-        "exemple": "Fixer une date, prévenir les familles, partager les outils."
+      "portee": {
+        "question": "Kino wapi?"
       },
-      "categorie": {
-        "question": "De quel genre ?"
+      "ville": {
+        "question": "Na engumba nini?",
+        "exemple": "Thiès"
       },
       "pays": {
         "question": "Dans quel pays ?"
+      },
+      "lien": {
+        "question": "Lien nini elakisi yango?",
+        "exemple": "https://"
       }
     }
   },

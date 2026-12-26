@@ -1,5 +1,5 @@
 import type { SorteFil } from '~/utils/teteFil'
-import { CATEGORIES_BONNE_PRATIQUE, cleCategorieBonnePratique } from '~/composables/useGouvernance'
+import { lienPreuve } from '~/utils/goodways'
 
 /**
  * Les formulaires du fil (maquette v2, FORMULAIRES) : une question à la fois,
@@ -18,6 +18,8 @@ export interface ChampFil {
   max?: number
   /** Le champ a une phrase d'exemple (`<id>_exemple`). */
   exemple?: boolean
+  /** Une adresse `https://` : la preuve d'une bonne pratique. */
+  lien?: boolean
   /** Choix : valeur et clé i18n du libellé. */
   options?: Array<{ valeur: string, cle: string }>
 }
@@ -87,11 +89,13 @@ export const FORMULAIRES_FIL: Record<SorteFormulaire, FormulaireFil> = {
     application: 'goodways',
     complet: '/universite/gouvernance/goodways?proposer=1',
     champs: [
-      { id: 'titre', type: 'court', obligatoire: true, min: 5, max: 150, exemple: true },
-      { id: 'texte', type: 'long', obligatoire: true, min: 15, max: 1500, exemple: true },
-      { id: 'refaire', type: 'long', obligatoire: true, min: 10, max: 1500, exemple: true },
-      { id: 'categorie', type: 'choix', obligatoire: true, options: CATEGORIES_BONNE_PRATIQUE.map(v => ({ valeur: v, cle: cleCategorieBonnePratique(v) })) },
+      { id: 'recit', type: 'long', obligatoire: true, min: 15, max: 500, exemple: true },
+      { id: 'effet', type: 'court', obligatoire: true, min: 2, max: 200, exemple: true },
+      { id: 'portee', type: 'choix', obligatoire: true, options: (['modeste', 'fort', 'exemplaire'] as const).map(v => ({ valeur: v, cle: `goodways.portee.${v}` })) },
+      { id: 'ville', type: 'court', obligatoire: true, min: 2, max: 80, exemple: true },
       { id: 'pays', type: 'pays', obligatoire: true },
+      // Une photo ou un document s'ajoutent dans le formulaire complet.
+      { id: 'lien', type: 'court', obligatoire: true, max: 500, exemple: true, lien: true },
     ],
   },
 }
@@ -102,6 +106,7 @@ export const verifierChampFil = (c: ChampFil, v: string | undefined): { cle: str
   if (!s) return c.obligatoire ? { cle: 'accueil.formulaires.erreurs.vide' } : null
   if (c.min && s.length < c.min) return { cle: 'accueil.formulaires.erreurs.court', n: c.min }
   if (c.max && s.length > c.max) return { cle: 'accueil.formulaires.erreurs.long', n: c.max }
+  if (c.lien && !lienPreuve(s)) return { cle: 'goodways.controle.suffit' }
   return null
 }
 

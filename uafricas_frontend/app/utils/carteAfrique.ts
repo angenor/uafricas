@@ -31,8 +31,10 @@ const displayNamesParLocale = new Map<string, Intl.DisplayNames | null>()
  * `locale` : `useFormatLocale().localeIntl.value` (ex. `en-GB`).
  */
 export const nomTerritoireLocalise = (code: string, locale: string, nomFr?: string): string => {
-  const repli = nomFr ?? NOMS_PAYS_FR[code.toLowerCase()] ?? code.toUpperCase()
-  if (!locale || locale.toLowerCase().startsWith('fr')) return repli
+  const connu = nomFr ?? NOMS_PAYS_FR[code.toLowerCase()]
+  const repli = connu ?? code.toUpperCase()
+  // Hors d'Afrique, la table n'a pas le nom français : Intl le donne.
+  if (!locale || (connu && locale.toLowerCase().startsWith('fr'))) return repli
   if (!displayNamesParLocale.has(locale)) {
     try {
       displayNamesParLocale.set(locale, new Intl.DisplayNames([locale], { type: 'region' }))

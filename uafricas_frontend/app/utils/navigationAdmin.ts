@@ -46,6 +46,7 @@ export type CleFileAdmin =
   | 'candidatures'
   | 'factcheck_signales'
   | 'sujets_factcheck'
+  | 'goodways'
   | 'signalements_retrouve_amis'
   | 'publications_fil'
 
@@ -127,7 +128,7 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
         entrees: [
           { libelle: 'Afrofactcheck', icone: 'circle-check', route: '/admin/factcheck', file: 'factcheck_signales', filtre: { etat: 'suspendu' }, attente: ['publication Afrofactcheck suspendue par ses signalements', 'publications Afrofactcheck suspendues par leurs signalements'], motsCles: ['préjugés', 'vérification'] },
           { libelle: 'Afrofactcheck : sujets et jeux', icone: 'clipboard-check', route: '/admin/factcheck/sujets', file: 'sujets_factcheck', attente: ['sujet Afrofactcheck à relire', 'sujets Afrofactcheck à relire'], motsCles: ['idées reçues', 'factcheck', 'vote', 'duel', 'pagne', 'agent IA'] },
-          { libelle: 'Bonnes pratiques', icone: 'thumbs-up', route: '/admin/goodhabits' },
+          { libelle: 'Goodways : bonnes pratiques', icone: 'thumbs-up', route: '/admin/goodways', file: 'goodways', attente: ['récit Goodways à vérifier', 'récits Goodways à vérifier'], motsCles: ['bonnes pratiques', 'goodhabits', 'preuve', 'limite', 'reprises'] },
           { libelle: 'Idées forces', icone: 'star', route: '/admin/idea-forces' },
         ],
       },

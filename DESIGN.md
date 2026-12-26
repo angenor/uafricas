@@ -40,12 +40,12 @@ Mode sombre : non pour le carnet. Le Musée de nuit reste possible plus tard pou
 
 ## Espacements, rayons, ombres
 - Espacement : échelle Tailwind (base 4 px).
-- Rayons : **2 valeurs**. `rounded-sm`/`rounded` (2–4 px) pour tuiles, boutons, tirages ; `rounded-lg` (8 px) pour feuilles et modales. Pas de `rounded-2xl`/`3xl`. Les pastilles rondes (`rounded-full`) restent pour avatars et compteurs.
+- Rayons : **2 valeurs**. `rounded-sm`/`rounded` (2–4 px) pour tuiles et tirages ; `rounded-lg` (8 px) pour boutons, feuilles et modales (boutons à 8 px depuis Goodways, 2026-12-25 ; les anciens se corrigent quand on les touche). Pas de `rounded-2xl`/`3xl`. Les pastilles rondes (`rounded-full`) restent pour avatars et compteurs.
 - Ombres : aucune sur une carte posée. `shadow-sm` pour un tirage photo, `shadow-md` pour ce qui flotte (modale, feuille de correction). Jamais ombre + bordure épaisse sur le même bloc.
 
 ## Composants
 - Kit : composants `components/jeu/**` existants, restylés par les jetons.
-- Bouton primaire : aplat chocolat, texte crème, `rounded`. Secondaire : filet encre 1 px. Fantôme : texte chocolat souligné au survol.
+- Bouton primaire : aplat chocolat, texte crème, `rounded-lg`. Secondaire : filet encre 1 px. Fantôme : texte chocolat souligné au survol.
 - Icônes : FontAwesome (déjà global), style plein, une seule taille par contexte.
 - Tampon : SVG (cercle double, nom du pays en Oswald capitales, date) en `af-tampon`, posé de travers (−8° à −14°).
 

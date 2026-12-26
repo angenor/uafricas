@@ -329,25 +329,6 @@ export interface PartageContributionListeAPI {
   total_pages: number
 }
 
-export interface CreerBonnePratiquePayload {
-  titre: string
-  description_generale: string
-  /** Modalités pratiques de reproductibilité, une par ligne */
-  modalites: string
-  categorie: CategorieBonnePratique
-  categorie_detail?: string
-  impact?: 'faible' | 'fort' | 'exemplaire'
-  preuves_temoignages?: string
-  reproductibilite?: string
-  publication_anonyme?: boolean
-  pays_id: string
-  region?: string
-  ville_quartier_zone?: string
-  medias_urls?: string[]
-  /** Preuves (images ou PDF) : URLs relatives uploadées, 5 au plus */
-  preuves_photos?: string[]
-}
-
 export interface PaysPublic {
   id: string
   nom: string
@@ -480,59 +461,6 @@ export function useGouvernance() {
     try {
       const reponse = await $fetch<ApiResponse<{ id: string }>>(
         `${apiBase}/gouvernance/factcheck`,
-        {
-          method: 'POST',
-          headers: authHeaders(),
-          body: payload,
-        },
-      )
-      if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la publication')
-      }
-      return reponse.data.id
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Erreur inconnue'
-      error.value = message
-      throw err
-    } finally {
-      loading.value = false
-    }
-  }
-
-  /**
-   * Uploader une preuve (photo ou PDF) pour un fait vécu.
-   * Retourne l'URL relative et le type détecté par le backend.
-   */
-  async function uploaderPreuve(fichier: File): Promise<{ url: string; preuveType: TypePreuve }> {
-    if (!userStore.accessToken) {
-      throw new Error('Authentification requise pour téléverser une preuve')
-    }
-    const formData = new FormData()
-    formData.append('fichier', fichier)
-    const reponse = await $fetch<ApiResponse<{ url: string; preuve_type: TypePreuve }>>(
-      `${apiBase}/gouvernance/factcheck/upload-preuve`,
-      {
-        method: 'POST',
-        headers: authHeaders(),
-        body: formData,
-      },
-    )
-    if (!reponse.success || !reponse.data) {
-      throw new Error(reponse.error || 'Erreur lors du téléversement de la preuve')
-    }
-    return { url: reponse.data.url, preuveType: reponse.data.preuve_type }
-  }
-
-  /** Publier une bonne pratique (Goodways) */
-  async function creerBonnePratique(payload: CreerBonnePratiquePayload): Promise<string> {
-    if (!userStore.accessToken) {
-      throw new Error('Authentification requise pour publier')
-    }
-    loading.value = true
-    error.value = null
-    try {
-      const reponse = await $fetch<ApiResponse<{ id: string }>>(
-        `${apiBase}/gouvernance/goodhabits`,
         {
           method: 'POST',
           headers: authHeaders(),
@@ -707,10 +635,8 @@ export function useGouvernance() {
     getContributions,
     getPays,
     creerFactcheck,
-    uploaderPreuve,
     partagerContribution,
     listerPartagesContributions,
-    creerBonnePratique,
     creerIdeaForce,
     reagir,
     signaler,

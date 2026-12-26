@@ -901,26 +901,30 @@
       }
     },
     "pratique": {
-      "nom": "Saluer un bon geste",
-      "bouton": "Saluer ce geste",
-      "apres": "Il paraît dans Goodways et dans le fil.",
-      "titre": {
-        "question": "Quel geste, en quelques mots ?",
-        "exemple": "Toute la ville au crépissage"
+      "nom": "Haalu golle moƴƴe",
+      "bouton": "Neldu",
+      "apres": "Kawral ngal ndaaray seedee, ɓaawo golle mon peeña e Goodways e nder hello kabaaruuji.",
+      "recit": {
+        "question": "Golle moƴƴe ɗeye nji’uɗon?",
+        "exemple": "Nder leegal am, mawɓe njaŋganay sukaaɓe asewe fuu."
       },
-      "texte": {
-        "question": "Qu’avez-vous vu de bien ?",
-        "exemple": "Une fois par an, chacun apporte sa part de terre."
+      "effet": {
+        "question": "Ɗume waylii?",
+        "exemple": "Sukaaɓe 20 ngarata yontere fuu."
       },
-      "refaire": {
-        "question": "Comment le refaire ailleurs ?",
-        "exemple": "Fixer une date, prévenir les familles, partager les outils."
+      "portee": {
+        "question": "Haa toy?"
       },
-      "categorie": {
-        "question": "De quel genre ?"
+      "ville": {
+        "question": "Nder wuro ngoye?",
+        "exemple": "Thiès"
       },
       "pays": {
         "question": "Dans quel pays ?"
+      },
+      "lien": {
+        "question": "Jokkol ngole seedii ɗum?",
+        "exemple": "https://"
       }
     }
   },

@@ -225,7 +225,7 @@ fn build_contributions_query(filtre_type: Option<&str>) -> String {
                     NULL::VARCHAR AS realite_titre, NULL::TEXT AS realite_description, 0 AS realite_likes,
                     0 AS nombre_coeur, 0 AS nombre_pouce, 0 AS nombre_rire, 0 AS nombre_jaime_pas
              FROM governance.bad_habit b
-             WHERE b.deleted_at IS NULL AND b.etat = 'publie' AND b.type_pratique = 'bonne'"
+             WHERE b.deleted_at IS NULL AND b.etat = 'publie' AND b.type_pratique = 'bonne' AND b.origine = 'membre'"
                 .to_string(),
         );
     }
@@ -332,7 +332,7 @@ const PARTAGE_CONTRIBUTION_SELECT: &str = "SELECT
         COALESCE(LEFT(f.contenu, 200), b.titre, i.titre) AS titre,
         COALESCE(f.contenu, b.description_generale, i.description_generale) AS description,
         COALESCE(b.categorie_probleme::TEXT, i.categorie_proposition::TEXT) AS categorie,
-        f.image_couverture_url AS image_couverture_url,
+        COALESCE(f.image_couverture_url, b.photo) AS image_couverture_url,
         u.id AS auteur_id,
         CASE WHEN u.deleted_at IS NULL THEN u.nom ELSE 'Membre' END AS auteur_nom,
         CASE WHEN u.deleted_at IS NULL THEN u.prenom ELSE 'retiré' END AS auteur_prenom,
@@ -1132,14 +1132,6 @@ pub async fn uploader_preuve_factcheck(
     }))
 }
 
-// ──────────────────────────────────────────────────────────────
-// POST /api/gouvernance/goodhabits : Publier une bonne pratique
-// ──────────────────────────────────────────────────────────────
-//
-// Les signalements (« Badhabits ») ne sont plus acceptés : la table ne peut
-// plus en publier (migration 72), et cette route n'écrit que des bonnes
-// pratiques, quel que soit le corps reçu.
-
 /// Catégories d'une bonne pratique, les mêmes que le CHECK de la migration 72
 pub const CATEGORIES_BONNE_PRATIQUE: &[&str] = &[
     "civisme",
@@ -1180,144 +1172,6 @@ pub fn valider_bonne_pratique(
         }
     }
     Ok(())
-}
-
-#[derive(Debug, Deserialize)]
-pub struct CreerBonnePratiquePublicRequest {
-    pub titre: String,
-    pub description_generale: String,
-    /// Modalités pratiques pour reproduire l'action, une par ligne
-    pub modalites: String,
-    pub categorie: String,
-    pub categorie_detail: Option<String>,
-    pub impact: Option<String>,
-    pub preuves_temoignages: Option<String>,
-    pub reproductibilite: Option<String>,
-    pub publication_anonyme: Option<bool>,
-    pub pays_id: Option<Uuid>,
-    pub region: Option<String>,
-    pub ville_quartier_zone: Option<String>,
-    pub medias_urls: Option<Vec<String>>,
-    /// Preuves (images ou PDF) : URLs relatives uploadées, 5 au plus
-    pub preuves_photos: Option<Vec<String>>,
-}
-
-pub async fn creer_bonne_pratique_public(
-    req: HttpRequest,
-    pool: web::Data<PgPool>,
-    body: web::Json<CreerBonnePratiquePublicRequest>,
-) -> Result<HttpResponse, ApiErreur> {
-    let auteur_id = exiger_utilisateur_id(&req)?;
-
-    let titre = body.titre.trim();
-    if titre.is_empty() {
-        return Err(ApiErreur::Validation("Le titre est requis".into()));
-    }
-    let description = body.description_generale.trim();
-    if description.is_empty() {
-        return Err(ApiErreur::Validation("La description est requise".into()));
-    }
-    let modalites = body.modalites.trim();
-    if modalites.is_empty() {
-        return Err(ApiErreur::Validation(
-            "Ajoutez au moins une modalité de reproductibilité".into(),
-        ));
-    }
-    if body.pays_id.is_none() {
-        return Err(ApiErreur::Validation("Le territoire est requis".into()));
-    }
-    let impact = body.impact.as_deref().unwrap_or("fort");
-    valider_bonne_pratique(Some(body.categorie.as_str()), Some(impact))?;
-
-    let nettoyer = |o: &Option<String>| -> Option<String> {
-        o.as_deref().map(str::trim).filter(|s| !s.is_empty()).map(str::to_string)
-    };
-    let preuves_photos = body
-        .preuves_photos
-        .as_ref()
-        .map(|v| {
-            v.iter()
-                .map(|s| s.trim().to_string())
-                .filter(|s| !s.is_empty())
-                .take(5)
-                .collect::<Vec<_>>()
-        })
-        .filter(|v| !v.is_empty());
-
-    let id = Uuid::new_v4();
-    let slug = format!("{}-{}", generer_slug(titre), &id.to_string()[..8]);
-
-    sqlx::query(
-        "INSERT INTO governance.bad_habit
-         (id, type_pratique, titre, slug, description_generale, details_problematique,
-          categorie_probleme, categorie_probleme_detail, impact,
-          preuves_temoignages, solutions_proposees, publication_anonyme,
-          pays_id, region, ville_quartier_zone, preuves_photos, etat, cree_par)
-         VALUES ($1, 'bonne', $2, $3, $4, $5, $6, $7, $8, $9, $10, $11,
-                 $12, $13, $14, $15, 'publie', $16)",
-    )
-    .bind(id)
-    .bind(titre)
-    .bind(&slug)
-    .bind(description)
-    .bind(modalites)
-    .bind(&body.categorie)
-    .bind(nettoyer(&body.categorie_detail))
-    .bind(impact)
-    .bind(nettoyer(&body.preuves_temoignages))
-    .bind(nettoyer(&body.reproductibilite))
-    .bind(body.publication_anonyme.unwrap_or(false))
-    .bind(body.pays_id)
-    .bind(nettoyer(&body.region))
-    .bind(nettoyer(&body.ville_quartier_zone))
-    .bind(preuves_photos.as_deref())
-    .bind(auteur_id)
-    .execute(pool.get_ref())
-    .await?;
-
-    // Inserer les medias optionnels (URLs)
-    if let Some(medias) = &body.medias_urls {
-        for (ordre, url) in medias.iter().enumerate() {
-            let url_clean = url.trim();
-            if url_clean.is_empty() {
-                continue;
-            }
-            sqlx::query(
-                "INSERT INTO governance.bad_habit_media (id, bad_habit_id, media_url, ordre)
-                 VALUES ($1, $2, $3, $4)",
-            )
-            .bind(Uuid::new_v4())
-            .bind(id)
-            .bind(url_clean)
-            .bind(ordre as i32)
-            .execute(pool.get_ref())
-            .await?;
-        }
-    }
-
-    log::info!("Utilisateur {} a publie la bonne pratique {} ({})", auteur_id, titre, id);
-
-    let ip = audit::extraire_ip(&req);
-    let ua = audit::extraire_user_agent(&req);
-    audit::log_action(
-        pool.get_ref(),
-        Some(auteur_id),
-        "CREATE",
-        "governance",
-        "bonne_pratique",
-        Some(id),
-        None,
-        None,
-        ip.as_deref(),
-        ua.as_deref(),
-    )
-    .await;
-
-    Ok(HttpResponse::Created().json(ApiResponse {
-        success: true,
-        data: Some(serde_json::json!({ "id": id })),
-        error: None,
-    }))
 }
 
 // ──────────────────────────────────────────────────────────────

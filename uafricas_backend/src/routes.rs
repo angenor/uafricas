@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrodiapertise, humantech, factcheck, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, fil_jeux, guide, aujourdhui, cloche, reactions, publications, coffre, i18n, identite, contact};
+use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrodiapertise, humantech, factcheck, goodways, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, fil_jeux, guide, aujourdhui, cloche, reactions, publications, coffre, i18n, identite, contact};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -534,6 +534,15 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/factcheck/{id}/commentaires", web::get().to(admin::gouvernance::lister_commentaires_factcheck))
                     .route("/factcheck/{id}/commentaires/{commentaire_id}", web::delete().to(admin::gouvernance::supprimer_commentaire_factcheck))
                     .route("/factcheck/{id}/reactions", web::get().to(admin::gouvernance::obtenir_reactions_factcheck))
+                    // Gouvernance - Goodways : relecture (migration 101)
+                    .route("/goodways", web::get().to(admin::goodways::lister))
+                    .route("/goodways/raisons/{id}/masquer", web::post().to(admin::goodways::masquer_raison))
+                    .route("/goodways/{id}", web::put().to(admin::goodways::modifier))
+                    .route("/goodways/{id}/publier", web::post().to(admin::goodways::publier))
+                    .route("/goodways/{id}/refuser", web::post().to(admin::goodways::refuser))
+                    .route("/goodways/{id}/demander-preuve", web::post().to(admin::goodways::demander_preuve))
+                    .route("/goodways/{id}/preuve", web::post().to(admin::goodways::trancher_preuve))
+                    .route("/goodways/{id}/retirer-photo", web::post().to(admin::goodways::retirer_photo))
                     // Gouvernance - Mauvaises pratiques
                     .route("/goodhabits", web::get().to(admin::gouvernance::lister_bonnes_pratiques))
                     .route("/goodhabits", web::post().to(admin::gouvernance::creer_bonne_pratique))
@@ -807,7 +816,6 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/factcheck/upload-preuve", web::post().to(gouvernance::uploader_preuve_factcheck))
                     .route("/factcheck/{id}/reaction", web::post().to(gouvernance::reagir_factcheck))
                     .route("/factcheck/{id}/signalement", web::post().to(gouvernance::signaler_factcheck))
-                    .route("/goodhabits", web::post().to(gouvernance::creer_bonne_pratique_public))
                     .route("/idea-forces", web::post().to(gouvernance::creer_idea_force_public)),
             )
             // Liste publique des pays pour selecteurs
@@ -1374,6 +1382,28 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/duels/{id}/reponses", web::post().to(factcheck::repondre_duel))
                     .route("/invitations/{jeton}", web::get().to(factcheck::lire_invitation))
                     .route("/invitations/{jeton}/accepter", web::post().to(factcheck::accepter_invitation)),
+            )
+            // Goodways (migration 101) : pratiques, reprises, nouvelles, bravos, gestes, trocs.
+            .service(
+                web::scope("/goodways")
+                    .route("", web::get().to(goodways::lister))
+                    .route("/moi", web::get().to(goodways::moi))
+                    .route("/recits", web::post().to(goodways::raconter))
+                    .route("/recits/{id}/preuve", web::post().to(goodways::ajouter_preuve))
+                    .route("/reprises/{id}", web::put().to(goodways::noter_semaines))
+                    .route("/reprises/{id}", web::delete().to(goodways::retirer_reprise))
+                    .route("/nouvelles/{id}", web::get().to(goodways::lire_nouvelle))
+                    .route("/nouvelles/{id}", web::post().to(goodways::repondre_nouvelle))
+                    .route("/nouvelles/{id}/raison", web::post().to(goodways::donner_raison))
+                    .route("/nouvelles/{id}/arret", web::post().to(goodways::arreter_courriels))
+                    .route("/gestes", web::post().to(goodways::noter_geste))
+                    .route("/trocs", web::get().to(goodways::lister_trocs))
+                    .route("/trocs", web::post().to(goodways::proposer_troc))
+                    .route("/trocs/{id}/oui", web::post().to(goodways::accepter_troc))
+                    .route("/trocs/{id}", web::delete().to(goodways::retirer_troc))
+                    .route("/pratiques/{ref}", web::get().to(goodways::lire))
+                    .route("/pratiques/{ref}/reprises", web::post().to(goodways::reprendre))
+                    .route("/pratiques/{ref}/bravo", web::post().to(goodways::dire_bravo)),
             )
             // Afrodiapertise : experts, congés sabbatiques et offres d'emploi
             // (migration 95). Membres et vérification dans le même scope :

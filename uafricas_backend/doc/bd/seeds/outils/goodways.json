@@ -1,0 +1,2815 @@
+[
+ {
+  "id": "ecoles",
+  "titre": "Afficher l’argent de l’école",
+  "pays": "ug",
+  "lieu": "Ouganda",
+  "afrodescendants": false,
+  "themes": [
+   "corruption",
+   "argent",
+   "ecole"
+  ],
+  "niveau_preuve": 3,
+  "niveau_nom": "Testé par des chercheurs",
+  "chiffre": "20 % → 80 %",
+  "legende": "de l’argent prévu arrive enfin aux écoles",
+  "recit": "Vers 1995, les écoles recevaient un cinquième de leur argent. L’État a publié les montants dans les journaux. Chaque parent pouvait vérifier. En 2001, quatre cinquièmes arrivaient.",
+  "etapes": [
+   "Demandez le montant exact prévu pour l’école.",
+   "Affichez-le à l’entrée, en grands chiffres.",
+   "Écrivez à côté ce qui est vraiment arrivé.",
+   "S’il manque de l’argent, demandez une réponse écrite."
+  ],
+  "limite": "La presse n’explique pas tout : l’État a aussi changé d’autres règles à la même époque.",
+  "source": "Banque mondiale, Reinikka et Svensson",
+  "lien": "https://openknowledge.worldbank.org/entities/publication/3c6c2c0f-faa9-59d2-b3ce-ac02cd8877d4",
+  "image_alt": "Des élèves ougandais avec leurs livres",
+  "image_credit": "Élèves en Ouganda. Photo : Nsamba Herman, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "ug",
+    "lieu": "Ouganda",
+    "date": "vers 1997"
+   }
+  ],
+  "jeu": {
+   "fuite": "L’argent de l’école disparaît en route.",
+   "solution": "L’afficher pour que tous les parents le voient"
+  },
+  "photo": "ouganda",
+  "photo_position": "50% 45%",
+  "voyage": "Une idée simple : l’argent que tout le monde voit se perd moins.",
+  "bravo_a": "aux parents d’élèves d’Ouganda",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné pour les parents d’élèves d’Ouganda."
+ },
+ {
+  "id": "integrite",
+  "titre": "Applaudir les fonctionnaires honnêtes",
+  "pays": "ml",
+  "lieu": "Mali, Liberia, Nigeria",
+  "afrodescendants": false,
+  "themes": [
+   "corruption",
+   "valeurs"
+  ],
+  "niveau_preuve": 1,
+  "niveau_nom": "Reconnu, à mesurer",
+  "chiffre": "3 011",
+  "legende": "candidats proposés par les Maliens en 2017",
+  "recit": "Au lieu de montrer du doigt les corrompus, on fête les honnêtes. Les habitants proposent un juge, un enseignant, une infirmière. Une équipe vérifie. Le pays vote.",
+  "etapes": [
+   "Demandez aux habitants : qui sert bien, sans rien demander ?",
+   "Vérifiez chaque nom auprès de plusieurs personnes.",
+   "Racontez leur travail en photo ou en vidéo, avec leur accord.",
+   "Remettez le prix en public, devant les jeunes."
+  ],
+  "limite": "L’idée est née au Népal en 2014. Son effet sur la corruption reste à mesurer.",
+  "source": "Accountability Lab",
+  "lien": "https://accountabilitylab.org/?p=21407",
+  "image_alt": "Une agente de santé soigne un bébé, au Mali",
+  "image_credit": "Une agente de santé au Mali. Photo : President’s Malaria Initiative, domaine public",
+  "arbre": [
+   {
+    "pays": "ml",
+    "lieu": "Mali",
+    "date": ""
+   },
+   {
+    "pays": "lr",
+    "lieu": "Liberia",
+    "date": ""
+   },
+   {
+    "pays": "ng",
+    "lieu": "Nigeria",
+    "date": ""
+   },
+   {
+    "pays": "za",
+    "lieu": "Afrique du Sud",
+    "date": ""
+   }
+  ],
+  "jeu": {
+   "fuite": "Au travail, les gens honnêtes se découragent.",
+   "solution": "Les fêter devant tout le pays"
+  },
+  "photo": "agente",
+  "photo_position": "60% 35%",
+  "voyage": "Le concours vit au Mali, au Liberia, au Nigeria et en Afrique du Sud.",
+  "bravo_a": "aux fonctionnaires honnêtes",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné pour les fonctionnaires honnêtes."
+ },
+ {
+  "id": "tracka",
+  "titre": "Les citoyens suivent les chantiers",
+  "pays": "ng",
+  "lieu": "Nigeria",
+  "afrodescendants": false,
+  "themes": [
+   "argent",
+   "corruption",
+   "numerique"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "17 811",
+  "legende": "projets publics suivis par les citoyens",
+  "recit": "Tracka explique le budget en mots simples et donne la liste des chantiers prévus. Les habitants vont voir, prennent des photos et demandent des comptes.",
+  "etapes": [
+   "Trouvez la liste des chantiers prévus dans votre commune.",
+   "Allez voir le premier, à deux ou trois.",
+   "Prenez une photo datée et notez l’avancement.",
+   "Envoyez-la à l’élu et demandez une date de fin."
+  ],
+  "limite": "Ce chiffre vient de l’organisation elle-même.",
+  "source": "BudgIT, programme Tracka",
+  "lien": "https://budgit.org/our_programs/tracka/",
+  "image_alt": "Un chantier de route près de Lagos",
+  "image_credit": "Chantier de route près de Lagos. Photo : Ayodele Adeniji, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "ng",
+    "lieu": "Nigeria",
+    "date": "2014"
+   },
+   {
+    "pays": "gh",
+    "lieu": "Ghana",
+    "date": ""
+   },
+   {
+    "pays": "sl",
+    "lieu": "Sierra Leone",
+    "date": ""
+   },
+   {
+    "pays": "lr",
+    "lieu": "Liberia",
+    "date": ""
+   },
+   {
+    "pays": "sn",
+    "lieu": "Sénégal",
+    "date": ""
+   }
+  ],
+  "jeu": {
+   "fuite": "Le chantier s’arrête, personne n’explique.",
+   "solution": "Y aller, prendre des photos, demander des comptes"
+  },
+  "photo": "tracka",
+  "photo_position": "50% 55%",
+  "voyage": "De 6 à 32 États au Nigeria, puis Ghana, Sierra Leone, Liberia et Sénégal.",
+  "bravo_a": "aux citoyens du Nigeria",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné pour les citoyens du Nigeria."
+ },
+ {
+  "id": "pula",
+  "titre": "Garder les diamants pour demain",
+  "pays": "bw",
+  "lieu": "Botswana",
+  "afrodescendants": false,
+  "themes": [
+   "argent"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "20 % du PIB",
+  "legende": "encore en épargne fin 2023",
+  "recit": "Les diamants ne dureront pas toujours. Depuis 1994, le Botswana met une part de cet argent de côté, pour ceux qui ne sont pas encore nés.",
+  "etapes": [
+   "Listez ce que votre commune gagne une seule fois : terrain, mine, forêt.",
+   "Décidez ensemble de la part à garder.",
+   "Écrivez une règle claire pour les retraits.",
+   "Publiez le montant de l’épargne chaque année."
+  ],
+  "limite": "L’épargne a beaucoup baissé depuis. Sans règle stricte, on puise dedans.",
+  "source": "Fonds monétaire international, 2024",
+  "lien": "https://www.imf.org/-/media/Files/Publications/CR/2024/English/1bwaea2024007-print-pdf.ashx",
+  "image_alt": "La mine de diamants d’Orapa vue de l’espace",
+  "image_credit": "La mine d’Orapa vue de l’espace. Photo : NASA, domaine public",
+  "arbre": [
+   {
+    "pays": "bw",
+    "lieu": "Botswana",
+    "date": "1994"
+   }
+  ],
+  "jeu": {
+   "fuite": "Les diamants ne dureront pas toujours.",
+   "solution": "Mettre de côté une part de l’argent"
+  },
+  "photo": "pula",
+  "photo_position": "50% 50%",
+  "voyage": "Une leçon pour chaque pays qui vend son pétrole, son or ou son gaz.",
+  "bravo_a": "au Botswana",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné pour le Botswana."
+ },
+ {
+  "id": "huduma",
+  "titre": "Tous les papiers sous un même toit",
+  "pays": "ke",
+  "lieu": "Kenya",
+  "afrodescendants": false,
+  "themes": [
+   "services"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "1 million",
+  "legende": "de personnes servies dès les premières années",
+  "recit": "Acte de naissance, carte d’identité, permis : les centres Huduma réunissent les guichets. Les prix sont connus, on fait la queue une seule fois.",
+  "etapes": [
+   "Listez les cinq papiers les plus demandés.",
+   "Réunissez leurs guichets dans une seule salle.",
+   "Affichez le prix et le délai de chaque papier.",
+   "Demandez une note à chaque personne qui sort."
+  ],
+  "limite": "Réunir les guichets ne suffit pas : chaque service doit aussi répondre à temps.",
+  "source": "Nations unies, prix du service public 2015",
+  "lien": "https://publicadministration.un.org/unpsa/database/Winners/2015-Winners/Huduma-Kenya-Program",
+  "image_alt": "L’entrée du centre Huduma de Nairobi",
+  "image_credit": "Centre Huduma, Nairobi. Photo : Gone Postal, CC SA 1.0",
+  "arbre": [
+   {
+    "pays": "ke",
+    "lieu": "Kenya",
+    "date": "2013"
+   }
+  ],
+  "jeu": {
+   "fuite": "Dix guichets pour un seul papier.",
+   "solution": "Réunir tous les guichets au même endroit"
+  },
+  "photo": "huduma",
+  "photo_position": "50% 60%",
+  "voyage": "Ouvert en 2013, primé par les Nations unies en 2015.",
+  "bravo_a": "aux agents du Kenya",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné pour les agents du Kenya."
+ },
+ {
+  "id": "gando",
+  "titre": "Une école en terre, bâtie par le village",
+  "pays": "bf",
+  "lieu": "Gando, Burkina Faso",
+  "afrodescendants": false,
+  "themes": [
+   "infra",
+   "ecole"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "−6 °C",
+  "legende": "jusqu’à six degrés de moins dans la classe",
+  "recit": "Francis Kéré n’avait pas d’école dans son village. Devenu architecte, il en a bâti une avec les habitants, en briques de terre et double toit. Elle reste fraîche sans climatiseur.",
+  "etapes": [
+   "Regardez d’abord les matériaux du lieu.",
+   "Dessinez avec ceux qui vont utiliser le bâtiment.",
+   "Formez les jeunes du village pendant le chantier.",
+   "Prévoyez qui entretient, et avec quel argent."
+  ],
+  "limite": "La terre demande un entretien régulier et un bon toit.",
+  "source": "Prix Aga Khan d’architecture, 2004",
+  "lien": "https://the.akdn/en/architecture/project/primary-school",
+  "image_alt": "L’école primaire de Gando et son grand toit",
+  "image_credit": "École de Gando. Photo : Schulbausteine, CC BY-SA 3.0",
+  "arbre": [
+   {
+    "pays": "bf",
+    "lieu": "Gando",
+    "date": "2001"
+   }
+  ],
+  "jeu": {
+   "fuite": "En classe, la chaleur empêche d’apprendre.",
+   "solution": "Bâtir en terre, avec un double toit"
+  },
+  "photo": "gando",
+  "photo_position": "50% 50%",
+  "voyage": "En 2022, son architecte a reçu le prix Pritzker, le plus grand prix d’architecture.",
+  "bravo_a": "aux bâtisseurs de Gando",
+  "bravo_pour": "Ils ont bâti leur école.",
+  "bravo_merci": "Votre tambour a résonné pour les bâtisseurs de Gando."
+ },
+ {
+  "id": "umuganda",
+  "titre": "Le samedi où tout le pays s’y met",
+  "pays": "rw",
+  "lieu": "Rwanda",
+  "afrodescendants": false,
+  "themes": [
+   "infra",
+   "dechets",
+   "valeurs"
+  ],
+  "niveau_preuve": 1,
+  "niveau_nom": "Reconnu, à mesurer",
+  "chiffre": "1 samedi",
+  "legende": "par mois pour nettoyer et réparer ensemble",
+  "recit": "Le dernier samedi du mois, les habitants sortent avec leurs outils. Ils nettoient, plantent, réparent un chemin. On l’appelle l’umuganda.",
+  "etapes": [
+   "Choisissez un matin fixe dans le mois.",
+   "Commencez par une seule rue.",
+   "Préparez les outils et l’eau à boire.",
+   "Terminez par un moment pour parler du quartier."
+  ],
+  "limite": "Au Rwanda, la loi oblige les adultes à participer. Chez vous, invitez, n’obligez pas.",
+  "source": "PNUD, 2023",
+  "lien": "https://www.undp.org/blog/umuganda-rwandas-audacity-hope-end-plastic-pollution",
+  "image_alt": "Des habitants travaillent ensemble dans un champ, au Rwanda",
+  "image_credit": "Photo : Masako Kato, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "rw",
+    "lieu": "Rwanda",
+    "date": "chaque mois"
+   }
+  ],
+  "jeu": {
+   "fuite": "La rue est sale, le chemin s’abîme.",
+   "solution": "Sortir tous ensemble un samedi par mois"
+  },
+  "photo": "umuganda",
+  "photo_position": "50% 60%",
+  "voyage": "Elle vit dans tout le Rwanda. Et dans votre rue ?",
+  "bravo_a": "aux habitants du Rwanda",
+  "bravo_pour": "Ils nettoient leur pays.",
+  "bravo_merci": "Votre tambour a résonné pour les quartiers du Rwanda."
+ },
+ {
+  "id": "djenne",
+  "titre": "Toute la ville au crépissage",
+  "pays": "ml",
+  "lieu": "Djenné, Mali",
+  "afrodescendants": false,
+  "themes": [
+   "infra",
+   "savoirs"
+  ],
+  "niveau_preuve": 1,
+  "niveau_nom": "Reconnu, à mesurer",
+  "chiffre": "1 fois par an",
+  "legende": "toute la ville entretient son monument",
+  "recit": "Chaque année, avant les pluies, toute la ville recrépit la Grande Mosquée de terre. C’est un travail, et c’est la fête. Le bâtiment tient parce que tous s’en occupent.",
+  "etapes": [
+   "Choisissez un lieu que tout le monde aime.",
+   "Fixez un jour, le même chaque année.",
+   "Donnez un rôle à chacun, petits et grands.",
+   "Finissez par un repas et de la musique."
+  ],
+  "limite": "La ville reste fragile : l’UNESCO l’a inscrite sur la liste du patrimoine en péril en 2016.",
+  "source": "UNESCO, villes anciennes de Djenné",
+  "lien": "https://whc.unesco.org/fr/atlas-patrimoine-urbain/djenne/",
+  "image_alt": "La Grande Mosquée de Djenné, en terre",
+  "image_credit": "Photo : Ruud Zwart, CC BY-SA 3.0",
+  "arbre": [
+   {
+    "pays": "ml",
+    "lieu": "Djenné",
+    "date": "chaque année"
+   }
+  ],
+  "jeu": {
+   "fuite": "Un beau bâtiment tombe en ruine.",
+   "solution": "Le réparer chaque année, en faisant la fête"
+  },
+  "photo": "djenne",
+  "photo_position": "50% 45%",
+  "voyage": "Elle n’a pas encore voyagé. Quel lieu entretenez-vous ensemble ?",
+  "bravo_a": "aux habitants de Djenné",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné pour les habitants de Djenné."
+ },
+ {
+  "id": "niveau",
+  "titre": "Une heure par jour, chacun à son niveau",
+  "pays": "zm",
+  "lieu": "Zambie",
+  "afrodescendants": false,
+  "themes": [
+   "ecole"
+  ],
+  "niveau_preuve": 3,
+  "niveau_nom": "Testé par des chercheurs",
+  "chiffre": "1 million",
+  "legende": "d’élèves aidés chaque année",
+  "recit": "Une partie de la journée, on oublie l’âge et la classe. Les enfants sont groupés selon ce qu’ils savent lire et compter. Les enseignants de l’État le font eux-mêmes.",
+  "etapes": [
+   "Testez chaque enfant en cinq minutes : lettres, mots, phrases.",
+   "Formez des groupes de niveau, sans regarder l’âge.",
+   "Donnez une heure par jour de lecture et de calcul.",
+   "Testez à nouveau après un mois et changez les groupes."
+  ],
+  "limite": "Les progrès sont réels mais modestes. La méthode est née en Inde.",
+  "source": "J-PAL, étude 2022 à 2024",
+  "lien": "https://www.povertyactionlab.org/evaluation/targeting-foundational-skills-improve-learning-scale-zambia",
+  "image_alt": "Des élèves devant leur école, en Zambie",
+  "image_credit": "Élèves en Zambie. Photo : DFID, CC BY-SA 2.0",
+  "arbre": [
+   {
+    "pays": "zm",
+    "lieu": "Zambie",
+    "date": "2016"
+   }
+  ],
+  "jeu": {
+   "fuite": "Des élèves vont en classe sans savoir lire.",
+   "solution": "Une heure par jour, les grouper par niveau"
+  },
+  "photo": "zambie",
+  "photo_position": "50% 45%",
+  "voyage": "Le programme « Catch Up » couvre toutes les provinces de Zambie.",
+  "bravo_a": "aux enseignants de Zambie",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné pour les enseignants de Zambie."
+ },
+ {
+  "id": "telephone",
+  "titre": "Le cours de calcul par téléphone",
+  "pays": "bw",
+  "lieu": "Botswana",
+  "afrodescendants": false,
+  "themes": [
+   "ecole",
+   "numerique"
+  ],
+  "niveau_preuve": 3,
+  "niveau_nom": "Testé par des chercheurs",
+  "chiffre": "5 pays",
+  "legende": "où la méthode a ensuite fait ses preuves",
+  "recit": "Écoles fermées, pas d’Internet : une association du Botswana a appelé les élèves. Un appel court chaque semaine, au bon niveau, avec un parent à côté.",
+  "etapes": [
+   "Choisissez un enfant et une heure fixe.",
+   "Posez une question pour connaître son niveau.",
+   "Appelez vingt minutes par semaine, un seul sujet.",
+   "Adaptez l’exercice à sa dernière réponse."
+  ],
+  "limite": "Les messages écrits seuls marchent moins bien que les appels.",
+  "source": "Revue Nature, 2026",
+  "lien": "https://www.csae.ox.ac.uk/articles/using-mobile-phones-build-resilient-education-systems-during-emergencies",
+  "image_alt": "Des élèves du Botswana avec leur drapeau",
+  "image_credit": "Élèves au Botswana. Photo : Mahyar Sheykhi, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "bw",
+    "lieu": "Botswana",
+    "date": "2020"
+   },
+   {
+    "pays": "ke",
+    "lieu": "Kenya",
+    "date": ""
+   },
+   {
+    "pays": "ug",
+    "lieu": "Ouganda",
+    "date": ""
+   }
+  ],
+  "jeu": {
+   "fuite": "L’école est fermée, il n’y a pas d’Internet.",
+   "solution": "Appeler chaque élève au téléphone"
+  },
+  "photo": "telbw",
+  "photo_position": "50% 60%",
+  "voyage": "Du Botswana au Kenya, à l’Ouganda, au Népal, à l’Inde et aux Philippines.",
+  "bravo_a": "aux enseignants du Botswana",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné pour les tuteurs du Botswana."
+ },
+ {
+  "id": "tostan",
+  "titre": "Le village décide, dans sa langue",
+  "pays": "sn",
+  "lieu": "Sénégal",
+  "afrodescendants": false,
+  "themes": [
+   "valeurs",
+   "ecole",
+   "femmes"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "22",
+  "legende": "langues africaines pour apprendre et débattre",
+  "recit": "Avec l’association Tostan, on apprend à lire, à gérer un budget, à connaître ses droits, dans sa langue. Puis le village décide lui-même d’abandonner l’excision ou le mariage d’enfants.",
+  "etapes": [
+   "Réunissez-vous chaque semaine, dans votre langue.",
+   "Commencez par vos rêves pour le village, pas par les reproches.",
+   "Apprenez ensemble : lire, compter, connaître ses droits.",
+   "Prenez une décision commune et annoncez-la en public."
+  ],
+  "limite": "Le changement prend des années, pas des semaines.",
+  "source": "UNFPA",
+  "lien": "https://www.unfpa.org/news/ending-harmful-practices-through-community-led-social-change-senegal",
+  "image_alt": "Le village de Keur Simbara, au Sénégal",
+  "image_credit": "Village de Keur Simbara, Sénégal. Photo : DFID, CC BY 2.0",
+  "arbre": [
+   {
+    "pays": "sn",
+    "lieu": "Sénégal",
+    "date": "1991"
+   },
+   {
+    "pays": "gm",
+    "lieu": "Gambie",
+    "date": ""
+   },
+   {
+    "pays": "gn",
+    "lieu": "Guinée",
+    "date": ""
+   },
+   {
+    "pays": "gw",
+    "lieu": "Guinée-Bissau",
+    "date": ""
+   },
+   {
+    "pays": "ml",
+    "lieu": "Mali",
+    "date": ""
+   }
+  ],
+  "jeu": {
+   "fuite": "On parle de droits dans une langue que le village ne parle pas.",
+   "solution": "Apprendre et débattre dans sa langue"
+  },
+  "photo": "tostan",
+  "photo_position": "50% 50%",
+  "voyage": "Du Sénégal à la Gambie, la Guinée, la Guinée-Bissau et le Mali.",
+  "bravo_a": "aux villages du Sénégal",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné pour les villages du Sénégal."
+ },
+ {
+  "id": "sasa",
+  "titre": "SASA! : les voisins contre la violence",
+  "pays": "ug",
+  "lieu": "Kampala, Ouganda",
+  "afrodescendants": false,
+  "themes": [
+   "valeurs",
+   "femmes"
+  ],
+  "niveau_preuve": 3,
+  "niveau_nom": "Testé par des chercheurs",
+  "chiffre": "−52 %",
+  "legende": "de violences physiques dans les couples",
+  "recit": "Des voisins formés parlent du pouvoir et du respect, au marché, au salon de coiffure, à la mosquée, à l’église. Peu à peu, tout le quartier refuse la violence.",
+  "etapes": [
+   "Trouvez cinq voisins que l’on écoute, hommes et femmes.",
+   "Formez-les à parler du respect sans accuser.",
+   "Lancez la discussion là où les gens sont déjà.",
+   "Affichez où trouver de l’aide en cas de danger."
+  ],
+  "limite": "Étude menée dans huit quartiers seulement : l’ampleur exacte reste incertaine.",
+  "source": "BMC Medicine, essai de 2007 à 2012",
+  "lien": "https://link.springer.com/article/10.1186/s12916-014-0122-5",
+  "image_alt": "Une rue animée de Kampala",
+  "image_credit": "Une rue de Kampala. Photo : Andrew Regan, CC BY-SA 3.0",
+  "arbre": [
+   {
+    "pays": "ug",
+    "lieu": "Kampala",
+    "date": "2007"
+   }
+  ],
+  "jeu": {
+   "fuite": "La violence dans les couples reste cachée.",
+   "solution": "En parler entre voisins, au marché, au salon de coiffure"
+  },
+  "photo": "kampala",
+  "photo_position": "50% 70%",
+  "voyage": "En 2014, l’approche était déjà reprise dans 15 pays.",
+  "bravo_a": "aux voisins de Kampala",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné pour les voisins de Kampala."
+ },
+ {
+  "id": "maris",
+  "titre": "L’école des maris",
+  "pays": "ne",
+  "lieu": "Zinder, Niger",
+  "afrodescendants": false,
+  "themes": [
+   "sante",
+   "femmes",
+   "valeurs"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "137",
+  "legende": "écoles ouvertes autour de Zinder en 2011",
+  "recit": "Des hommes respectés se réunissent deux fois par mois. Ils parlent de la santé de leurs femmes et de leurs enfants, trouvent des solutions, puis montrent l’exemple.",
+  "etapes": [
+   "Invitez huit à douze hommes respectés.",
+   "Fixez deux rencontres par mois.",
+   "Choisissez un problème de santé concret.",
+   "Agissez, puis racontez-le au village."
+  ],
+  "limite": "Ce chiffre compte les écoles ouvertes, pas les vies changées.",
+  "source": "UNFPA",
+  "lien": "https://www.unfpa.org/fr/news/une-ecole-des-maris-encourage-les-nigeriens-ameliorer-la-sante-de-leur-famille",
+  "image_alt": "Une assemblée de village au Niger",
+  "image_credit": "Assemblée de village au Niger. Photo : USAID, domaine public",
+  "arbre": [
+   {
+    "pays": "ne",
+    "lieu": "Zinder",
+    "date": "2007"
+   },
+   {
+    "pays": "bf",
+    "lieu": "Burkina Faso",
+    "date": ""
+   },
+   {
+    "pays": "cm",
+    "lieu": "Cameroun",
+    "date": ""
+   },
+   {
+    "pays": "ci",
+    "lieu": "Côte d’Ivoire",
+    "date": ""
+   }
+  ],
+  "jeu": {
+   "fuite": "La santé de la famille repose sur les femmes seules.",
+   "solution": "Ouvrir une école pour les maris"
+  },
+  "photo": "maris",
+  "photo_position": "50% 45%",
+  "voyage": "Le Burkina Faso, le Cameroun et la Côte d’Ivoire sont venus voir.",
+  "bravo_a": "aux maris de Zinder",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné pour les maris de Zinder."
+ },
+ {
+  "id": "benin",
+  "titre": "La nationalité pour les Afrodescendants",
+  "pays": "bj",
+  "lieu": "Bénin",
+  "afrodescendants": false,
+  "themes": [
+   "retour",
+   "afro"
+  ],
+  "niveau_preuve": 1,
+  "niveau_nom": "Reconnu, à mesurer",
+  "chiffre": "53",
+  "legende": "nouveaux citoyens le 24 octobre 2026",
+  "recit": "Une loi de 2024 ouvre la nationalité aux descendants d’Africains déportés. La demande se fait en ligne, avec un test ADN, des témoignages ou des papiers de famille.",
+  "etapes": [
+   "Rassemblez vos papiers de famille.",
+   "Écrivez l’histoire de vos grands-parents.",
+   "Faites un premier voyage, sans vous presser.",
+   "Trouvez sur place une famille ou une association d’accueil."
+  ],
+  "limite": "Le passeport ouvre la porte. Il reste le logement, le travail et l’école.",
+  "source": "Alwihda Info, 26 octobre 2026",
+  "lien": "https://www.alwihdainfo.com/citoyennete-beninoise-53-afro-descendants-officiellement-naturalises-a-cotonou/",
+  "image_alt": "La Porte du non-retour, à Ouidah",
+  "image_credit": "Porte du non-retour, Ouidah. Photo : MathieuC26, CC0",
+  "arbre": [
+   {
+    "pays": "bj",
+    "lieu": "Bénin",
+    "date": "2024"
+   },
+   {
+    "pays": "gh",
+    "lieu": "Ghana",
+    "date": ""
+   },
+   {
+    "pays": "sl",
+    "lieu": "Sierra Leone",
+    "date": ""
+   },
+   {
+    "pays": "gw",
+    "lieu": "Guinée-Bissau",
+    "date": ""
+   }
+  ],
+  "jeu": {
+   "fuite": "Des descendants de déportés cherchent leur place en Afrique.",
+   "solution": "Leur ouvrir la nationalité"
+  },
+  "photo": "benin",
+  "photo_position": "50% 60%",
+  "voyage": "Le Ghana, la Sierra Leone et la Guinée-Bissau ouvrent aussi cette porte.",
+  "bravo_a": "au Bénin",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné au Bénin."
+ },
+ {
+  "id": "ghana",
+  "titre": "L’Année du retour",
+  "pays": "gh",
+  "lieu": "Ghana",
+  "afrodescendants": false,
+  "themes": [
+   "retour",
+   "tourisme"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "+45 %",
+  "legende": "de visiteurs de janvier à septembre 2019",
+  "recit": "Quatre cents ans après les premiers déportés vers la Virginie, le Ghana a invité la diaspora à rentrer : cérémonies, festivals, visas, puis des citoyennetés.",
+  "etapes": [
+   "Choisissez une date qui a un sens pour votre histoire.",
+   "Préparez l’accueil : guides, prix justes, logements.",
+   "Réservez une place aux habitants dans la fête.",
+   "Gardez le contact avec chaque visiteur après son départ."
+  ],
+  "limite": "Certains ont attendu longtemps la citoyenneté promise.",
+  "source": "Diaspora for Development",
+  "lien": "https://diasporafordevelopment.eu/?p=15690",
+  "image_alt": "La place de l’Indépendance, à Accra",
+  "image_credit": "Place de l’Indépendance, Accra. Photo : George Appiah, CC BY 2.0",
+  "arbre": [
+   {
+    "pays": "gh",
+    "lieu": "Ghana",
+    "date": "2019"
+   }
+  ],
+  "jeu": {
+   "fuite": "La diaspora se sent loin du continent.",
+   "solution": "L’inviter à rentrer, toute une année"
+  },
+  "photo": "ghana",
+  "photo_position": "50% 60%",
+  "voyage": "En novembre 2024, 524 personnes de la diaspora sont devenues ghanéennes.",
+  "bravo_a": "au Ghana",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné à Accra."
+ },
+ {
+  "id": "parcs",
+  "titre": "Le village gagne quand le touriste paie",
+  "pays": "rw",
+  "lieu": "Rwanda",
+  "afrodescendants": false,
+  "themes": [
+   "tourisme",
+   "environnement"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "10 %",
+  "legende": "des revenus des parcs vont aux villages voisins",
+  "recit": "Depuis 2005, une part des entrées des parcs finance des écoles, des centres de santé et de l’eau autour des parcs. Près de 1 300 projets ont vu le jour.",
+  "etapes": [
+   "Fixez une part des entrées pour les habitants.",
+   "Laissez les villages choisir les projets.",
+   "Affichez l’argent reçu et dépensé.",
+   "Formez les jeunes du lieu à l’accueil et au guidage."
+  ],
+  "limite": "Une étude sur 15 ans voit un effet positif, avec encore des progrès à faire.",
+  "source": "The New Times, août 2026",
+  "lien": "https://www.newtimes.co.rw/article/38106/news/tourism/tourism-rwf23bn-to-be-injected-into-communities-around-parks",
+  "image_alt": "Des gorilles de montagne et une visiteuse, au Rwanda",
+  "image_credit": "Parc des volcans, Rwanda. Photo : Wolves201, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "rw",
+    "lieu": "Rwanda",
+    "date": "2005"
+   }
+  ],
+  "jeu": {
+   "fuite": "Les touristes paient, le village ne reçoit rien.",
+   "solution": "Donner aux voisins une part des entrées"
+  },
+  "photo": "gorille",
+  "photo_position": "40% 40%",
+  "voyage": "La part est passée de 5 % à 10 % en 2017.",
+  "bravo_a": "aux villages des volcans",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné autour des volcans."
+ },
+ {
+  "id": "caboverde",
+  "titre": "Payer l’école quand l’emploi suit",
+  "pays": "cv",
+  "lieu": "Cabo Verde",
+  "afrodescendants": false,
+  "themes": [
+   "emploi",
+   "tourisme",
+   "ecole"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "89 %",
+  "legende": "des jeunes formés au départ ont un emploi",
+  "recit": "Depuis 2012, un fonds public paie les formations en deux fois. La seconde part dépend en partie des emplois trouvés six mois plus tard. Chaque diplômé est rappelé.",
+  "etapes": [
+   "Demandez aux hôtels les métiers qui leur manquent.",
+   "Formez les jeunes du lieu, avec un vrai stage.",
+   "Rappelez chaque diplômé six mois après.",
+   "Payez une part à l’école selon les emplois trouvés."
+  ],
+  "limite": "Le chiffre couvre tous les métiers, pas seulement le tourisme. Toutes formations confondues, il est de 66 %.",
+  "source": "Banque mondiale, septembre 2026",
+  "lien": "https://blogs.worldbank.org/en/opendata/how-cabo-verde-uses-data-and-financing-to-turn-skills-training-i",
+  "image_alt": "Un hôtel au bord de la plage de Santa Maria, au Cabo Verde",
+  "image_credit": "Santa Maria, île de Sal. Photo : Cayambe, CC BY-SA 3.0",
+  "arbre": [
+   {
+    "pays": "cv",
+    "lieu": "Cabo Verde",
+    "date": "2012"
+   }
+  ],
+  "jeu": {
+   "fuite": "On forme des jeunes, puis ils restent sans emploi.",
+   "solution": "Payer l’école selon les emplois trouvés"
+  },
+  "photo": "caboverde",
+  "photo_position": "50% 55%",
+  "voyage": "Un pays de tourisme qui suit ses jeunes jusqu’à l’emploi.",
+  "bravo_a": "aux jeunes du Cabo Verde",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné jusqu’aux îles du Cabo Verde."
+ },
+ {
+  "id": "namibie",
+  "titre": "Les habitants gèrent la faune, et le lodge",
+  "pays": "na",
+  "lieu": "Namibie",
+  "afrodescendants": false,
+  "themes": [
+   "tourisme",
+   "environnement"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "86",
+  "legende": "zones gérées par les habitants",
+  "recit": "Depuis 1996, la loi donne aux habitants des droits sur la faune de leurs terres. Ils surveillent, accueillent, signent avec les lodges. Leurs revenus dépassaient 5 millions de dollars en 2019.",
+  "etapes": [
+   "Réunissez les habitants et fixez les limites de la zone.",
+   "Écrivez les droits et les devoirs de chacun.",
+   "Signez un contrat clair avec l’hôtel ou le lodge.",
+   "Décidez en assemblée de l’usage des revenus."
+  ],
+  "limite": "Une partie des revenus vient de la chasse, et toutes les zones n’en gagnent pas.",
+  "source": "WWF, 2023",
+  "lien": "https://www.worldwildlife.org/news/magazine/summer-2023/community-fueled-conservation/",
+  "image_alt": "Des éléphants du désert, en Namibie",
+  "image_credit": "Éléphants du désert. Photo : Giles Laurent, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "na",
+    "lieu": "Namibie",
+    "date": "1998"
+   }
+  ],
+  "jeu": {
+   "fuite": "Les animaux sauvages disparaissent.",
+   "solution": "Confier la garde des animaux aux habitants"
+  },
+  "photo": "namibie",
+  "photo_position": "50% 40%",
+  "voyage": "De 4 zones en 1998 à 86 en 2021, soit un cinquième du pays.",
+  "bravo_a": "aux gardiens de Namibie",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné dans le désert de Namibie."
+ },
+ {
+  "id": "bresil",
+  "titre": "Des places réservées à l’université",
+  "pays": "br",
+  "lieu": "Brésil",
+  "afrodescendants": true,
+  "themes": [
+   "afro",
+   "ecole"
+  ],
+  "niveau_preuve": 3,
+  "niveau_nom": "Testé par des chercheurs",
+  "chiffre": "1 sur 2",
+  "legende": "place réservée aux élèves de l’école publique",
+  "recit": "Depuis 2012, les universités fédérales gardent la moitié de leurs places pour l’école publique, dont une part pour les étudiants noirs et autochtones. Leur nombre a augmenté.",
+  "etapes": [
+   "Mesurez qui entre, et qui n’entre pas.",
+   "Fixez un objectif clair et une durée.",
+   "Ajoutez une bourse et un tuteur.",
+   "Publiez les résultats chaque année."
+  ],
+  "limite": "Les quotas ouvrent la porte. Ils n’effacent pas seuls les écarts de niveau.",
+  "source": "Étude de synthèse, 2023",
+  "lien": "https://www.arxiv.org/pdf/2304.13936",
+  "image_alt": "Le quartier du Pelourinho, à Salvador de Bahia",
+  "image_credit": "Salvador de Bahia. Photo : Paul R. Burley, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "br",
+    "lieu": "Brésil",
+    "date": "2012"
+   }
+  ],
+  "jeu": {
+   "fuite": "L’université reste loin des élèves de l’école publique.",
+   "solution": "Leur garder une place sur deux"
+  },
+  "photo": "salvador",
+  "photo_position": "50% 45%",
+  "voyage": "Une loi étudiée par des chercheurs du monde entier.",
+  "bravo_a": "aux étudiants du Brésil",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné à Salvador de Bahia."
+ },
+ {
+  "id": "colombie",
+  "titre": "La terre rendue aux communautés",
+  "pays": "co",
+  "lieu": "Côte pacifique, Colombie",
+  "afrodescendants": true,
+  "themes": [
+   "afro",
+   "environnement"
+  ],
+  "niveau_preuve": 3,
+  "niveau_nom": "Testé par des chercheurs",
+  "chiffre": "5 millions",
+  "legende": "d’hectares reconnus aux Afro-Colombiens",
+  "recit": "La loi 70 de 1993 donne aux communautés noires du Pacifique un titre commun sur leurs terres. Elles peuvent mieux refuser les entreprises qui coupent la forêt.",
+  "etapes": [
+   "Écrivez l’histoire de votre terre avec les anciens.",
+   "Dessinez-en la carte ensemble.",
+   "Formez un conseil qui parle pour tous.",
+   "Demandez de l’aide à une université ou à un juriste."
+  ],
+  "limite": "La forêt est mieux protégée en moyenne, mais pas dans toutes les régions.",
+  "source": "World Development, 2020",
+  "lien": "https://www.efdinitiative.org/publications/collective-titling-enough-protect-forests-evidence-afro-descendant-communities",
+  "image_alt": "La côte de Nuquí, en Colombie",
+  "image_credit": "Nuquí, Colombie. Photo : Diferoch, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "co",
+    "lieu": "Colombie",
+    "date": "1993"
+   }
+  ],
+  "jeu": {
+   "fuite": "Des entreprises coupent la forêt.",
+   "solution": "Donner à la communauté un titre sur sa terre"
+  },
+  "photo": "colombie",
+  "photo_position": "50% 45%",
+  "voyage": "Six pays d’Amérique latine ont maintenant une loi de ce type.",
+  "bravo_a": "aux communautés du Pacifique",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné sur la côte pacifique."
+ },
+ {
+  "id": "banc",
+  "titre": "Un banc, une grand‑mère, une oreille",
+  "pays": "zw",
+  "lieu": "Harare, Zimbabwe",
+  "afrodescendants": false,
+  "themes": [
+   "sante",
+   "savoirs"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "9 pays",
+  "legende": "ont repris le banc de Harare",
+  "recit": "Le pays manque de psychiatres. Depuis 2006, des grands-mères formées reçoivent sur un banc ceux qui ont le cœur lourd.",
+  "etapes": [
+   "Trouvez deux ou trois aînés que tout le quartier respecte.",
+   "Formez-les à écouter, avec un soignant.",
+   "Installez le banc dans un lieu calme et connu.",
+   "Gardez le contact d’un professionnel pour les cas graves."
+  ],
+  "limite": "Le banc aide à parler. Il ne remplace pas un médecin.",
+  "source": "Christian Science Monitor, 2025",
+  "lien": "https://csmonitor.com/World/Africa/2025/0221/usaid-zimbabwe-washington-therapy-grandmothers",
+  "image_alt": "Une grand-mère écoute une femme sur un banc en bois, à Harare",
+  "image_credit": "Photo : Costa Juta, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "zw",
+    "lieu": "Harare",
+    "date": "2006"
+   },
+   {
+    "pays": "mw",
+    "lieu": "Malawi",
+    "date": ""
+   },
+   {
+    "pays": "tz",
+    "lieu": "Tanzanie",
+    "date": ""
+   },
+   {
+    "pays": "ke",
+    "lieu": "Kenya",
+    "date": ""
+   },
+   {
+    "pays": "us",
+    "lieu": "Washington",
+    "date": "2024"
+   }
+  ],
+  "jeu": {
+   "fuite": "Beaucoup de cœurs lourds, très peu de médecins.",
+   "solution": "Un banc, et une grand-mère qui écoute"
+  },
+  "photo": "banc",
+  "photo_position": "50% 40%",
+  "voyage": "Parti de Harare en 2006, le banc est aujourd’hui dans 9 pays.",
+  "bravo_a": "aux grands-mères de Harare",
+  "bravo_pour": "Elles écoutent ceux qui vont mal.",
+  "bravo_merci": "Votre tambour a résonné pour les grands-mères de Harare."
+ },
+ {
+  "id": "caisse",
+  "titre": "La caisse aux trois cadenas",
+  "pays": "ne",
+  "lieu": "Maradi, Niger",
+  "afrodescendants": false,
+  "themes": [
+   "emploi",
+   "femmes",
+   "savoirs"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "67 pays",
+  "legende": "épargnent avec cette méthode",
+  "recit": "En 1991, des femmes du Niger mettent leur épargne dans une même caisse. Trois cadenas, trois gardiennes. Chacune peut emprunter, puis le groupe partage les gains.",
+  "etapes": [
+   "Réunissez 15 à 30 personnes qui se font confiance.",
+   "Fixez une petite somme, à verser à chaque réunion.",
+   "Fermez la caisse avec trois cadenas et trois gardiennes.",
+   "Au bout de 9 à 12 mois, partagez l’épargne et les gains."
+  ],
+  "limite": "Chiffre de CARE, qui porte la méthode. La caisse aide à épargner, elle ne remplace pas un revenu.",
+  "source": "CARE, rapport 2024",
+  "lien": "https://care.org/wp-content/uploads/2024/10/FY24-VSLA-Annual-Report-Snapshot.pdf",
+  "image_alt": "Des femmes réunies pour un groupe d’entraide, au Kenya",
+  "image_credit": "Groupe d’entraide au Kenya. Photo : McKay Savage, CC BY 2.0",
+  "arbre": [
+   {
+    "pays": "ne",
+    "lieu": "Niger",
+    "date": "1991"
+   },
+   {
+    "pays": "ke",
+    "lieu": "Kenya",
+    "date": ""
+   },
+   {
+    "pays": "tz",
+    "lieu": "Tanzanie",
+    "date": ""
+   }
+  ],
+  "jeu": {
+   "fuite": "Au village, pas de banque pour épargner.",
+   "solution": "Une caisse, trois cadenas, trois gardiennes"
+  },
+  "photo": "caisse",
+  "photo_position": "60% 30%",
+  "voyage": "Née au Niger en 1991, la caisse existe dans 67 pays.",
+  "bravo_a": "aux femmes de Maradi",
+  "bravo_pour": "Elles épargnent ensemble.",
+  "bravo_merci": "Votre tambour a résonné pour les femmes de Maradi."
+ },
+ {
+  "id": "zai",
+  "titre": "Le zaï, des trous qui font reverdir",
+  "pays": "bf",
+  "lieu": "Yatenga, Burkina Faso",
+  "afrodescendants": false,
+  "themes": [
+   "agri",
+   "savoirs",
+   "environnement"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "× 2",
+  "legende": "les récoltes peuvent doubler, selon l’ONU",
+  "recit": "Au début des années 1980, la sécheresse vide les villages. Yacouba Sawadogo reste. Il améliore une technique ancienne : creuser, mettre du fumier, attendre la pluie. La terre repart.",
+  "etapes": [
+   "Creusez de petits trous avant la saison des pluies.",
+   "Mettez du fumier ou du compost au fond.",
+   "Semez dans les trous dès les premières pluies.",
+   "Gardez les jeunes arbres qui poussent avec les cultures."
+  ],
+  "limite": "Le travail est dur : il se fait mieux à plusieurs.",
+  "source": "ONU Environnement",
+  "lien": "https://www.unep.org/championsofearth/fr/node/1725",
+  "image_alt": "Yacouba Sawadogo, agriculteur du Burkina Faso",
+  "image_credit": "Yacouba Sawadogo. Photo : EKokou, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "bf",
+    "lieu": "Yatenga",
+    "date": "années 1980"
+   },
+   {
+    "pays": "ne",
+    "lieu": "Tahoua, Niger",
+    "date": "1989"
+   }
+  ],
+  "jeu": {
+   "fuite": "La terre est si dure que rien ne pousse.",
+   "solution": "Creuser de petits trous, y mettre du fumier"
+  },
+  "photo": "zai",
+  "photo_position": "50% 9%",
+  "voyage": "En 1989, treize agriculteurs du Niger viennent apprendre, puis l’appliquent chez eux.",
+  "bravo_a": "aux paysans du Yatenga",
+  "bravo_pour": "Ils font reverdir la terre.",
+  "bravo_merci": "Votre tambour a résonné pour les paysans du Yatenga."
+ },
+ {
+  "id": "brouillard",
+  "titre": "Boire l’eau du brouillard",
+  "pays": "ma",
+  "lieu": "Sidi Ifni, Maroc",
+  "afrodescendants": false,
+  "themes": [
+   "eau",
+   "environnement"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "16 villages",
+  "legende": "reçoivent l’eau du brouillard",
+  "recit": "Dans l’Anti-Atlas, des femmes marchaient plus de trois heures par jour pour l’eau. L’association Dar Si Hmad a tendu des filets au sommet. Le brouillard y devient de l’eau potable.",
+  "etapes": [
+   "Observez : y a-t-il souvent du brouillard ?",
+   "Testez un petit filet pendant plusieurs mois.",
+   "Mesurez l’eau et faites-la analyser.",
+   "Décidez avec les habitants qui entretient les filets."
+  ],
+  "limite": "Il faut de longs essais avant de s’équiper.",
+  "source": "Stanford Social Innovation Review",
+  "lien": "https://ssir.org/articles/entry/conjuring_liquid_gold_from_air",
+  "image_alt": "Un village et des palmiers dans l’Anti-Atlas marocain",
+  "image_credit": "Anti-Atlas, Maroc. Photo : Sebastian Lapostol, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "ma",
+    "lieu": "Mont Boutmezguida",
+    "date": "16 villages"
+   }
+  ],
+  "jeu": {
+   "fuite": "Trois heures de marche pour trouver de l’eau.",
+   "solution": "Tendre des filets sur la montagne"
+  },
+  "photo": "brouillard",
+  "photo_position": "50% 60%",
+  "voyage": "Prix des Nations unies pour le climat en 2016.",
+  "bravo_a": "aux femmes de Sidi Ifni",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné pour les femmes de l’Anti-Atlas."
+ },
+ {
+  "id": "sousou",
+  "titre": "Le sou-sou, chacun son tour",
+  "pays": "tt",
+  "lieu": "Caraïbe",
+  "afrodescendants": true,
+  "themes": [
+   "emploi",
+   "afro",
+   "savoirs"
+  ],
+  "niveau_preuve": 1,
+  "niveau_nom": "Reconnu, à mesurer",
+  "chiffre": "2 rives",
+  "legende": "de l’Atlantique, une même façon d’épargner",
+  "recit": "Le mot vient du yoruba « esusu ». Des Africains réduits en esclavage ont emporté cette façon d’épargner. Leurs descendants la font vivre dans toute la Caraïbe, et bien au-delà.",
+  "etapes": [
+   "Réunissez des personnes que vous connaissez bien.",
+   "Fixez la somme et le rythme : semaine ou mois.",
+   "Tirez l’ordre au sort et écrivez-le.",
+   "Commencez petit : une seule tournée."
+  ],
+  "limite": "Tout repose sur la confiance. Méfiez-vous des faux sou-sou qui promettent des gains.",
+  "source": "E. S. Maynard, Dialectical Anthropology, 1996",
+  "lien": "https://link.springer.com/doi/10.1007/BF00244379",
+  "image_alt": "Le marché de Castries, à Sainte-Lucie",
+  "image_credit": "Marché de Castries, Sainte-Lucie. Photo : David Stanley, CC BY 2.0",
+  "arbre": [
+   {
+    "pays": "ng",
+    "lieu": "Pays yoruba",
+    "date": "esusu"
+   },
+   {
+    "pays": "tt",
+    "lieu": "Trinité",
+    "date": "sou-sou"
+   },
+   {
+    "pays": "jm",
+    "lieu": "Jamaïque",
+    "date": "partner"
+   },
+   {
+    "pays": "ca",
+    "lieu": "Canada",
+    "date": ""
+   }
+  ],
+  "jeu": {
+   "fuite": "Il faut une grosse somme, personne ne l’a seul.",
+   "solution": "Chacun verse, chacun reçoit à son tour"
+  },
+  "photo": "sousou",
+  "photo_position": "50% 60%",
+  "voyage": "D’Afrique de l’Ouest à la Caraïbe, puis au Canada et aux États-Unis.",
+  "bravo_a": "aux épargnants de la Caraïbe",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné pour les familles de la Caraïbe."
+ },
+ {
+  "id": "konbit",
+  "titre": "Le konbit : aujourd’hui ton champ, demain le mien",
+  "pays": "ht",
+  "lieu": "Haïti",
+  "afrodescendants": true,
+  "themes": [
+   "agri",
+   "valeurs",
+   "savoirs"
+  ],
+  "niveau_preuve": 1,
+  "niveau_nom": "Reconnu, à mesurer",
+  "chiffre": "1 pour tous",
+  "legende": "les voisins cultivent un champ, puis le suivant",
+  "recit": "En Haïti, on appelle les voisins pour un grand travail aux champs. On travaille, on chante, on mange ensemble. La fois suivante, c’est au tour d’un autre.",
+  "etapes": [
+   "Choisissez une tâche trop grande pour une personne.",
+   "Appelez les voisins, avec une date claire.",
+   "Offrez le repas.",
+   "Notez à qui le tour, la prochaine fois."
+  ],
+  "limite": "On en connaît l’esprit, mais son effet n’a pas été mesuré.",
+  "source": "United States Institute of Peace",
+  "lien": "https://www.usip.org/node/99916",
+  "image_alt": "Un agriculteur haïtien dans son champ",
+  "image_credit": "Agriculteur en Haïti. Photo : Ben Edwards, USAID, domaine public",
+  "arbre": [
+   {
+    "pays": "ht",
+    "lieu": "Haïti",
+    "date": ""
+   }
+  ],
+  "jeu": {
+   "fuite": "Un champ trop grand pour une seule famille.",
+   "solution": "Les voisins le cultivent, puis on change de champ"
+  },
+  "photo": "konbit",
+  "photo_position": "30% 40%",
+  "voyage": "Ses racines sont souvent rattachées à des travaux collectifs d’Afrique.",
+  "bravo_a": "aux paysans d’Haïti",
+  "bravo_pour": "Ils cultivent ensemble.",
+  "bravo_merci": "Votre tambour a résonné pour les paysans d’Haïti."
+ },
+ {
+  "id": "arbres",
+  "titre": "Les femmes qui replantent le pays",
+  "pays": "ke",
+  "lieu": "Kenya",
+  "afrodescendants": false,
+  "themes": [
+   "environnement",
+   "femmes"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "51 millions",
+  "legende": "d’arbres plantés depuis 1977",
+  "recit": "Wangari Maathai commence avec sept jeunes arbres. Les femmes des villages élèvent les plants, les mettent en terre et touchent un revenu. Elle reçoit le prix Nobel de la paix en 2004.",
+  "etapes": [
+   "Choisissez des arbres du pays, utiles aux familles.",
+   "Ouvrez une petite pépinière près de l’eau.",
+   "Payez chaque plant qui survit, pas chaque plant posé.",
+   "Revenez compter un an après."
+  ],
+  "limite": "Le chiffre compte les arbres plantés, pas ceux qui ont survécu.",
+  "source": "London School of Economics",
+  "lien": "https://www.lse.ac.uk/africa/hub-for-african-thought/Thinkers/Wangari-Maathai",
+  "image_alt": "Des femmes kényanes autour de jeunes plants",
+  "image_credit": "Plantation au Kenya. Photo : Caroletravis, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "ke",
+    "lieu": "Kenya",
+    "date": "1977"
+   }
+  ],
+  "jeu": {
+   "fuite": "La forêt recule, les sources se vident.",
+   "solution": "Payer les femmes du village pour planter"
+  },
+  "photo": "arbres",
+  "photo_position": "50% 55%",
+  "voyage": "Sept arbres, puis des millions.",
+  "bravo_a": "aux planteuses du Kenya",
+  "bravo_pour": "Elles ont replanté le pays.",
+  "bravo_merci": "Votre tambour a résonné pour les planteuses du Kenya."
+ },
+ {
+  "id": "rna",
+  "titre": "Laisser repousser les arbres",
+  "pays": "ne",
+  "lieu": "Niger",
+  "afrodescendants": false,
+  "themes": [
+   "environnement",
+   "agri"
+  ],
+  "niveau_preuve": 3,
+  "niveau_nom": "Testé par des chercheurs",
+  "chiffre": "200 millions",
+  "legende": "d’arbres revenus dans les champs",
+  "recit": "Au lieu de tout couper, les paysans gardent les pousses qui sortent des vieilles souches. L’arbre nourrit le sol et protège le mil. L’idée passe de champ en champ, presque sans argent.",
+  "etapes": [
+   "Repérez les souches encore vivantes dans le champ.",
+   "Gardez trois ou quatre tiges par souche.",
+   "Taillez-les, ne les coupez pas.",
+   "Décidez au village qui a le droit d’y toucher."
+  ],
+  "limite": "Selon les études, cela couvre de cinq à sept millions d’hectares.",
+  "source": "PNAS, 2020",
+  "lien": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7060740",
+  "image_alt": "Un champ de mil dans la région de Tahoua",
+  "image_credit": "Champ de mil, région de Tahoua. Photo : Habibou Souley Hajara, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "ne",
+    "lieu": "Niger",
+    "date": "années 1980"
+   },
+   {
+    "pays": "ml",
+    "lieu": "Mali",
+    "date": ""
+   },
+   {
+    "pays": "et",
+    "lieu": "Éthiopie",
+    "date": ""
+   }
+  ],
+  "jeu": {
+   "fuite": "Les champs perdent leurs arbres et leur sol.",
+   "solution": "Garder les pousses des vieilles souches"
+  },
+  "photo": "rna",
+  "photo_position": "50% 60%",
+  "voyage": "Personne n’a planté : on a laissé vivre.",
+  "bravo_a": "aux paysans du Niger",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné dans les champs du Niger."
+ },
+ {
+  "id": "kigali",
+  "titre": "Un pays sans sacs plastiques",
+  "pays": "rw",
+  "lieu": "Rwanda",
+  "afrodescendants": false,
+  "themes": [
+   "dechets",
+   "environnement"
+  ],
+  "niveau_preuve": 1,
+  "niveau_nom": "Reconnu, à mesurer",
+  "chiffre": "2008",
+  "legende": "l’année où le sac plastique est interdit",
+  "recit": "Le Rwanda interdit de fabriquer, d’importer et d’utiliser les sacs plastiques. On explique d’abord, on ramasse ensemble, puis on contrôle. En 2019, la règle s’étend aux objets à usage unique.",
+  "etapes": [
+   "Commencez par un marché ou une école.",
+   "Proposez un autre sac avant d’interdire.",
+   "Ramassez ensemble ce qui traîne déjà.",
+   "Appliquez la même règle à tout le monde."
+  ],
+  "limite": "Des sacs passent encore en fraude, et certains commerçants manquent d’autres emballages.",
+  "source": "Banque mondiale, 2022",
+  "lien": "https://openknowledge.worldbank.org/entities/publication/2f51d4ab-064e-55f5-90b8-92eafff608af",
+  "image_alt": "Une rue propre de Kigali",
+  "image_credit": "Kigali, 2016. Photo : ITU, CC BY 2.0",
+  "arbre": [
+   {
+    "pays": "rw",
+    "lieu": "Rwanda",
+    "date": "2008"
+   }
+  ],
+  "jeu": {
+   "fuite": "Les sacs plastiques bouchent les caniveaux.",
+   "solution": "Expliquer, puis interdire les sacs"
+  },
+  "photo": "kigali",
+  "photo_position": "50% 60%",
+  "voyage": "Expliquer, ramasser, puis interdire.",
+  "bravo_a": "aux habitants de Kigali",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné dans les rues de Kigali."
+ },
+ {
+  "id": "caire",
+  "titre": "Les trieurs du Caire",
+  "pays": "eg",
+  "lieu": "Le Caire, Égypte",
+  "afrodescendants": false,
+  "themes": [
+   "dechets",
+   "emploi"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "80 %",
+  "legende": "de ce qu’ils ramassent est recyclé",
+  "recit": "Les Zabbalin passent de porte en porte, trient à la main et revendent le métal, le papier, le tissu et le plastique. Des entreprises étrangères ont essayé de les remplacer. La ville a encore besoin d’eux.",
+  "etapes": [
+   "Repérez les ramasseurs déjà au travail.",
+   "Donnez-leur un contrat, des gants et des soins.",
+   "Demandez aux familles de séparer les restes de repas.",
+   "Installez les ateliers près du tri."
+  ],
+  "limite": "Le travail reste dur, dangereux et mal payé. Copiez le tri, pas les conditions.",
+  "source": "African Arguments, 2025",
+  "lien": "https://africanarguments.org/2025/02/how-cairo-garbage-city-zabbaleen-became-the-envy-of-the-world/",
+  "image_alt": "Des ballots de déchets triés à Manshiyat Naser",
+  "image_credit": "Manshiyat Naser, Le Caire. Photo : Diego Delso, CC BY-SA 3.0",
+  "arbre": [
+   {
+    "pays": "eg",
+    "lieu": "Le Caire",
+    "date": "depuis 70 ans"
+   }
+  ],
+  "jeu": {
+   "fuite": "La grande ville croule sous les ordures.",
+   "solution": "Trier à la main, de porte en porte"
+  },
+  "photo": "caire",
+  "photo_position": "50% 65%",
+  "voyage": "Un métier de famille, depuis plus de 70 ans.",
+  "bravo_a": "aux trieurs du Caire",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné pour les trieurs du Caire."
+ },
+ {
+  "id": "wecyclers",
+  "titre": "Des points contre du plastique",
+  "pays": "ng",
+  "lieu": "Lagos, Nigeria",
+  "afrodescendants": false,
+  "themes": [
+   "dechets",
+   "emploi"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "5 000 tonnes",
+  "legende": "de déchets ramassés en quelques années",
+  "recit": "À Lagos, Wecyclers passe chercher les bouteilles et les canettes. Chaque kilo donne des points. Les familles les échangent contre de la nourriture, du crédit téléphonique ou de l’argent.",
+  "etapes": [
+   "Trouvez d’abord qui achète le plastique.",
+   "Pesez devant la famille, à jour fixe.",
+   "Donnez des points simples : un kilo, un nombre.",
+   "Payez vite, même de petites sommes."
+  ],
+  "limite": "Ce chiffre vient de l’entreprise elle-même.",
+  "source": "Fondation Roi Baudouin et presse, 2019",
+  "lien": "https://issuu.com/landmarine/docs/flyafrica-issue4/s/97283",
+  "image_alt": "L’équipe de Wecyclers parmi les bouteilles à recycler",
+  "image_credit": "Lagos. Photo : Nyancho Nwanri, Fondation Roi Baudouin, CC BY 2.0",
+  "arbre": [
+   {
+    "pays": "ng",
+    "lieu": "Lagos",
+    "date": "2012"
+   }
+  ],
+  "jeu": {
+   "fuite": "Personne ne trie ses bouteilles.",
+   "solution": "Donner des points pour chaque kilo"
+  },
+  "photo": "wecyclers",
+  "photo_position": "50% 40%",
+  "voyage": "Commencé à vélo, en 2012.",
+  "bravo_a": "à l’équipe de Lagos",
+  "bravo_pour": "Elle transforme les bouteilles en argent.",
+  "bravo_merci": "Votre tambour a résonné pour l’équipe de Lagos."
+ },
+ {
+  "id": "briques",
+  "titre": "Des classes en plastique recyclé",
+  "pays": "ci",
+  "lieu": "Côte d’Ivoire",
+  "afrodescendants": false,
+  "themes": [
+   "dechets",
+   "ecole",
+   "infra"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "262",
+  "legende": "salles de classe construites",
+  "recit": "Des femmes ramassent et vendent le plastique. Une usine d’Abidjan en fait des briques qui s’emboîtent. L’UNICEF et une entreprise colombienne ont lancé le projet ; une classe se monte en trois semaines.",
+  "etapes": [
+   "Comptez les classes qui manquent.",
+   "Organisez l’achat du plastique aux ramasseuses.",
+   "Faites tester la solidité et la résistance au feu.",
+   "Construisez une première classe témoin."
+  ],
+  "limite": "Les premières briques venaient de Colombie. Le projet dépend encore de l’aide.",
+  "source": "UNICEF Côte d’Ivoire",
+  "lien": "https://www.unicef.org/cotedivoire/b%C3%A2tir-un-avenir-pour-chaque-enfant-en-luttant-contre-la-pollution-plastique",
+  "image_alt": "Des femmes et des élèves en Côte d’Ivoire",
+  "image_credit": "Femmes et élèves de Doumorossi. Photo : Kouamé Daniel, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "co",
+    "lieu": "Colombie",
+    "date": ""
+   },
+   {
+    "pays": "ci",
+    "lieu": "Abidjan",
+    "date": "2018"
+   }
+  ],
+  "jeu": {
+   "fuite": "Trop de plastique, pas assez de classes.",
+   "solution": "Faire des briques avec le plastique"
+  },
+  "photo": "briques",
+  "photo_position": "50% 40%",
+  "voyage": "Une idée venue de Colombie, fabriquée à Abidjan.",
+  "bravo_a": "aux ramasseuses d’Abidjan",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné pour les ramasseuses d’Abidjan."
+ },
+ {
+  "id": "songhai",
+  "titre": "La ferme où rien ne se perd",
+  "pays": "bj",
+  "lieu": "Porto-Novo, Bénin",
+  "afrodescendants": false,
+  "themes": [
+   "alim",
+   "agri",
+   "dechets",
+   "emploi"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "2 000",
+  "legende": "jeunes formés, au moins",
+  "recit": "Au centre Songhaï, les restes d’un atelier nourrissent le suivant : la ferme, les poissons, l’engrais, l’énergie. Les jeunes apprennent en travaillant, puis ouvrent leur propre ferme.",
+  "etapes": [
+   "Dessinez ce qui entre et ce qui sort de la ferme.",
+   "Reliez deux ateliers : les restes de l’un servent à l’autre.",
+   "Formez les jeunes sur place, pas seulement en classe.",
+   "Suivez-les quand ils s’installent."
+  ],
+  "limite": "Le centre s’est construit sur près de quarante ans. Commencez petit.",
+  "source": "Nations unies, coopération Sud-Sud",
+  "lien": "https://unsouthsouth.org/?p=2393",
+  "image_alt": "Une serre du centre Songhaï",
+  "image_credit": "Centre Songhaï. Photo : Lovelyn Obiakor, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "bj",
+    "lieu": "Porto-Novo",
+    "date": "1985"
+   },
+   {
+    "pays": "ng",
+    "lieu": "Nigeria",
+    "date": ""
+   }
+  ],
+  "jeu": {
+   "fuite": "La ferme jette ses restes et achète son engrais.",
+   "solution": "Les restes d’un atelier nourrissent l’autre"
+  },
+  "photo": "songhai",
+  "photo_position": "50% 50%",
+  "voyage": "Un seul centre en 1985, un modèle étudié dans toute la région.",
+  "bravo_a": "aux jeunes de Songhaï",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné à Porto-Novo."
+ },
+ {
+  "id": "setsetal",
+  "titre": "Set-Setal : les jeunes lavent la ville",
+  "pays": "sn",
+  "lieu": "Dakar, Sénégal",
+  "afrodescendants": false,
+  "themes": [
+   "dechets",
+   "valeurs"
+  ],
+  "niveau_preuve": 1,
+  "niveau_nom": "Reconnu, à mesurer",
+  "chiffre": "1989",
+  "legende": "les quartiers de Dakar s’y mettent",
+  "recit": "« Set », c’est propre en wolof. À la fin des années 1980, les jeunes nettoient leurs quartiers et peignent les murs. Une ville propre, pour eux, c’est aussi une politique propre.",
+  "etapes": [
+   "Choisissez une rue, une seule.",
+   "Nettoyez avec les voisins, en musique.",
+   "Peignez un mur, avec l’accord du propriétaire.",
+   "Fixez déjà la date suivante."
+  ],
+  "limite": "L’élan est retombé : sans ramassage régulier, la saleté revient.",
+  "source": "Mamadou Diouf, Politique africaine, 1992 ; musée Dapper",
+  "lien": "https://dapper.fr/wp-content/uploads/2020/05/dapper-graffiti-2020-version-smartphones-tablettes.pdf",
+  "image_alt": "Des murs peints à Ngor, Dakar",
+  "image_credit": "Murs peints à Ngor, Dakar. Photo : Tbo47, domaine public",
+  "arbre": [
+   {
+    "pays": "sn",
+    "lieu": "Dakar",
+    "date": "1989"
+   }
+  ],
+  "jeu": {
+   "fuite": "Le quartier est sale, les jeunes s’ennuient.",
+   "solution": "Leur donner des balais et des pinceaux"
+  },
+  "photo": "setsetal",
+  "photo_position": "60% 45%",
+  "voyage": "Un balai, un pinceau, et tout un quartier.",
+  "bravo_a": "aux jeunes de Dakar",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné dans les quartiers de Dakar."
+ },
+ {
+  "id": "mpesa",
+  "titre": "L’argent dans le téléphone",
+  "pays": "ke",
+  "lieu": "Kenya",
+  "afrodescendants": false,
+  "themes": [
+   "numerique",
+   "emploi",
+   "services"
+  ],
+  "niveau_preuve": 3,
+  "niveau_nom": "Testé par des chercheurs",
+  "chiffre": "194 000",
+  "legende": "familles sorties de la grande pauvreté",
+  "recit": "Depuis 2007, on envoie et on garde son argent avec un simple téléphone, sans banque. Quand un malheur arrive, la famille aide le jour même. Les femmes en ont le plus profité.",
+  "etapes": [
+   "Faites payer les services publics par téléphone, avec un reçu.",
+   "Affichez les frais en grand.",
+   "Apprenez aux aînés à garder leur code secret.",
+   "Prévoyez un guichet pour ceux qui n’ont pas de téléphone."
+  ],
+  "limite": "C’est une entreprise : surveillez les frais et les arnaques.",
+  "source": "Suri et Jack, Science, 2016",
+  "lien": "https://ui.adsabs.harvard.edu/abs/2016Sci...354.1288S",
+  "image_alt": "Une boutique M-Pesa à Nairobi",
+  "image_credit": "Nairobi. Photo : Fiona Graham, CC BY-SA 2.0",
+  "arbre": [
+   {
+    "pays": "ke",
+    "lieu": "Kenya",
+    "date": "2007"
+   },
+   {
+    "pays": "tz",
+    "lieu": "Tanzanie",
+    "date": ""
+   },
+   {
+    "pays": "cd",
+    "lieu": "RD Congo",
+    "date": ""
+   }
+  ],
+  "jeu": {
+   "fuite": "La banque est loin, la famille attend l’argent.",
+   "solution": "L’envoyer avec un simple téléphone"
+  },
+  "photo": "mpesa",
+  "photo_position": "35% 45%",
+  "voyage": "Aujourd’hui, le téléphone sert de banque dans une grande partie de l’Afrique.",
+  "bravo_a": "aux agents du Kenya",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné au Kenya."
+ },
+ {
+  "id": "drone",
+  "titre": "Le sang arrive par le ciel",
+  "pays": "rw",
+  "lieu": "Rwanda",
+  "afrodescendants": false,
+  "themes": [
+   "sante",
+   "numerique"
+  ],
+  "niveau_preuve": 3,
+  "niveau_nom": "Testé par des chercheurs",
+  "chiffre": "−51 %",
+  "legende": "de décès de mères par hémorragie, à l’hôpital",
+  "recit": "Les collines rendent la route longue. Depuis 2016, l’hôpital envoie un message et un petit avion sans pilote livre le sang. Moins d’attente, moins de poches jetées, plus de mères sauvées.",
+  "etapes": [
+   "Cherchez le produit qui sauve et qui arrive trop tard.",
+   "Mesurez le temps de livraison aujourd’hui.",
+   "Testez avec quelques hôpitaux d’abord.",
+   "Gardez dans l’État le contrôle et les données."
+  ],
+  "limite": "Le service appartient à une entreprise étrangère. Son coût compte.",
+  "source": "Wharton, université de Pennsylvanie",
+  "lien": "https://knowledge.wharton.upenn.edu/article/how-rwanda-is-using-drones-to-improve-health-care/",
+  "image_alt": "Un drone de livraison qui se pose sous la pluie, au Rwanda",
+  "image_credit": "Rwanda. Photo : Roksenhorn, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "rw",
+    "lieu": "Rwanda",
+    "date": "2016"
+   },
+   {
+    "pays": "gh",
+    "lieu": "Ghana",
+    "date": ""
+   }
+  ],
+  "jeu": {
+   "fuite": "Le sang arrive trop tard à l’hôpital.",
+   "solution": "Le livrer par les airs"
+  },
+  "photo": "drone",
+  "photo_position": "55% 45%",
+  "voyage": "L’État choisit, une entreprise américaine vole.",
+  "bravo_a": "aux soignants du Rwanda",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné sur les collines du Rwanda."
+ },
+ {
+  "id": "soil",
+  "titre": "Des toilettes qui nourrissent la terre",
+  "pays": "ht",
+  "lieu": "Cap-Haïtien, Haïti",
+  "afrodescendants": true,
+  "themes": [
+   "dechets",
+   "sante",
+   "agri"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "200 tonnes",
+  "legende": "de compost chaque année",
+  "recit": "SOIL installe des toilettes sans eau dans les maisons et passe chaque semaine. Tout est traité, puis devient un engrais sain. Moins de maladies, une terre plus riche.",
+  "etapes": [
+   "Parlez-en d’abord avec les familles, sans gêne.",
+   "Organisez un ramassage chaque semaine.",
+   "Faites contrôler le traitement : la santé passe avant.",
+   "Vendez le compost aux paysans."
+  ],
+  "limite": "Chiffres de l’association. Un compost mal traité rend malade : ne l’improvisez pas.",
+  "source": "SOIL, impact",
+  "lien": "https://www.oursoil.org/impact",
+  "image_alt": "Des toilettes sèches peintes près de Milot, en Haïti",
+  "image_credit": "Près de Milot, Haïti. Photo : SOIL, CC BY-SA 3.0",
+  "arbre": [
+   {
+    "pays": "ht",
+    "lieu": "Cap-Haïtien",
+    "date": "2006"
+   }
+  ],
+  "jeu": {
+   "fuite": "Pas de toilettes, et la terre est pauvre.",
+   "solution": "Des toilettes sèches qui font du compost"
+  },
+  "photo": "soil",
+  "photo_position": "50% 45%",
+  "voyage": "De la maison au champ, sans une goutte d’eau.",
+  "bravo_a": "à l’équipe de Cap-Haïtien",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné à Cap-Haïtien."
+ },
+ {
+  "id": "soignantes",
+  "titre": "Une soignante dans chaque village",
+  "pays": "et",
+  "lieu": "Éthiopie",
+  "afrodescendants": false,
+  "themes": [
+   "sante",
+   "services",
+   "femmes"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "40 000",
+  "legende": "soignantes formées et payées par l’État",
+  "recit": "On choisit des jeunes femmes du lieu et on les forme un an. Elles vaccinent, conseillent les mères et repèrent les malades, de maison en maison. La mort des petits enfants a baissé des deux tiers entre 1990 et 2012.",
+  "etapes": [
+   "Choisissez les soignantes avec les habitants.",
+   "Formez-les un an, puis payez-les chaque mois.",
+   "Donnez un vélo, un carnet et des remèdes de base.",
+   "Regardez les résultats ensemble, village par village."
+  ],
+  "limite": "D’autres progrès ont joué aussi. Une étude dans une région n’a pas trouvé d’effet net.",
+  "source": "Organisation mondiale de la santé, Bulletin, 2015",
+  "lien": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4622164",
+  "image_alt": "Une soignante éthiopienne et son vélo",
+  "image_credit": "Soignante de village. Photo : USAID Éthiopie, CC BY 2.0",
+  "arbre": [
+   {
+    "pays": "et",
+    "lieu": "Éthiopie",
+    "date": "2003"
+   }
+  ],
+  "jeu": {
+   "fuite": "Le médecin est à une journée de marche.",
+   "solution": "Former et payer une soignante par village"
+  },
+  "photo": "soignantes",
+  "photo_position": "50% 35%",
+  "voyage": "Payer celles qui marchent jusqu’aux malades.",
+  "bravo_a": "aux soignantes d’Éthiopie",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné pour les soignantes d’Éthiopie."
+ },
+ {
+  "id": "ngitili",
+  "titre": "L’enclos des anciens reverdit la terre",
+  "pays": "tz",
+  "lieu": "Shinyanga, Tanzanie",
+  "afrodescendants": false,
+  "themes": [
+   "environnement",
+   "savoirs",
+   "agri"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "300 000",
+  "legende": "hectares revenus à la vie",
+  "recit": "On appelait Shinyanga « le désert de Tanzanie ». Les Sukuma ont repris le ngitili : fermer une parcelle, laisser pousser l’herbe et les arbres, puis l’ouvrir en saison sèche.",
+  "etapes": [
+   "Demandez aux anciens comment on protégeait la terre.",
+   "Fermez une petite parcelle, d’un commun accord.",
+   "Écrivez qui y entre, et quand.",
+   "Partagez l’herbe et le bois en saison sèche."
+  ],
+  "limite": "Ces gains restent fragiles : sans règle respectée, le bétail revient trop tôt.",
+  "source": "Edmund Barrow, S.A.P.I.EN.S, 2014",
+  "lien": "https://journals.openedition.org/sapiens/1542",
+  "image_alt": "Un champ vert dans la région de Shinyanga",
+  "image_credit": "Région de Shinyanga. Photo : Mamatimo, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "tz",
+    "lieu": "Shinyanga",
+    "date": "1986"
+   }
+  ],
+  "jeu": {
+   "fuite": "Le bétail a tout mangé, la terre est nue.",
+   "solution": "Fermer une parcelle et la laisser repousser"
+  },
+  "photo": "ngitili",
+  "photo_position": "50% 60%",
+  "voyage": "Un savoir ancien, relancé en 1986.",
+  "bravo_a": "aux éleveurs de Shinyanga",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné à Shinyanga."
+ },
+ {
+  "id": "mentors",
+  "titre": "Une mère aide une autre mère",
+  "pays": "za",
+  "lieu": "Le Cap, Afrique du Sud",
+  "afrodescendants": false,
+  "themes": [
+   "sante",
+   "femmes",
+   "emploi"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "1,3 %",
+  "legende": "des bébés suivis ont reçu le virus en 2018",
+  "recit": "Des mères qui vivent avec le VIH sont formées, puis payées, pour accompagner les femmes enceintes. Elles savent de quoi elles parlent. L’idée née au Cap travaille dans plusieurs pays d’Afrique.",
+  "etapes": [
+   "Demandez à d’anciennes patientes si elles veulent aider.",
+   "Formez-les et payez-les : c’est un métier.",
+   "Donnez-leur une place dans le centre de santé.",
+   "Protégez le secret de chacune."
+  ],
+  "limite": "Chiffre de l’association. Le traitement du médecin reste indispensable.",
+  "source": "mothers2mothers, évaluation 2018",
+  "lien": "https://m2m.org/2019/07/15/quality-and-impact-at-scale-m2ms-2018-programme-evaluation-released/",
+  "image_alt": "Khayelitsha, au Cap",
+  "image_credit": "Khayelitsha, Le Cap. Photo : Olga Ernst, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "za",
+    "lieu": "Le Cap",
+    "date": "2001"
+   },
+   {
+    "pays": "ls",
+    "lieu": "Lesotho",
+    "date": ""
+   },
+   {
+    "pays": "mw",
+    "lieu": "Malawi",
+    "date": ""
+   },
+   {
+    "pays": "ug",
+    "lieu": "Ouganda",
+    "date": ""
+   }
+  ],
+  "jeu": {
+   "fuite": "La future maman est malade, et elle a honte.",
+   "solution": "Une mère qui a vécu cela l’accompagne"
+  },
+  "photo": "mentors",
+  "photo_position": "50% 60%",
+  "voyage": "De patiente à collègue.",
+  "bravo_a": "aux mères du Cap",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné pour les mères du Cap."
+ },
+ {
+  "id": "poulpes",
+  "titre": "Fermer la mer pour mieux pêcher",
+  "pays": "mg",
+  "lieu": "Andavadoaka, Madagascar",
+  "afrodescendants": false,
+  "themes": [
+   "agri",
+   "environnement"
+  ],
+  "niveau_preuve": 3,
+  "niveau_nom": "Testé par des chercheurs",
+  "chiffre": "× 2",
+  "legende": "de revenu à la réouverture",
+  "recit": "Le village ferme un cinquième de sa zone de pêche pendant deux à sept mois. Les poulpes grandissent. À la réouverture, les pêcheurs, souvent des femmes, gagnent deux fois plus.",
+  "etapes": [
+   "Choisissez ensemble une petite zone à fermer.",
+   "Fixez la date de réouverture, à voix haute.",
+   "Faites garder la zone par le village.",
+   "Pesez les prises avant et après."
+  ],
+  "limite": "Le gain est réel mais court. Une étude de 2024 montre que la pêche baisse quand même sur la durée.",
+  "source": "PLOS ONE, 2015",
+  "lien": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4471298/",
+  "image_alt": "Le village d’Andavadoaka sous un arc-en-ciel",
+  "image_credit": "Andavadoaka. Photo : Dennis Tang, CC BY-SA 2.0",
+  "arbre": [
+   {
+    "pays": "mg",
+    "lieu": "Andavadoaka",
+    "date": "2004"
+   },
+   {
+    "pays": "km",
+    "lieu": "Comores",
+    "date": ""
+   }
+  ],
+  "jeu": {
+   "fuite": "On pêche chaque jour, et le panier reste vide.",
+   "solution": "Fermer un coin de mer quelques mois"
+  },
+  "photo": "poulpes",
+  "photo_position": "50% 70%",
+  "voyage": "Attendre un peu, gagner plus.",
+  "bravo_a": "aux pêcheuses d’Andavadoaka",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné sur la plage d’Andavadoaka."
+ },
+ {
+  "id": "jemna",
+  "titre": "L’oasis qui paie son école",
+  "pays": "tn",
+  "lieu": "Jemna, Tunisie",
+  "afrodescendants": false,
+  "themes": [
+   "agri",
+   "argent",
+   "emploi"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "185",
+  "legende": "hectares gérés par les habitants",
+  "recit": "En 2011, les habitants reprennent la palmeraie. Une association vend les dattes et rend ses comptes. L’argent a payé des salles de classe, le toit du marché et une ambulance.",
+  "etapes": [
+   "Créez une association où chacun peut lire les comptes.",
+   "Vendez la récolte aux enchères, en public.",
+   "Décidez des dépenses en assemblée.",
+   "Commencez par un besoin que tout le monde voit."
+  ],
+  "limite": "La terre appartient à l’État, et l’accord reste disputé.",
+  "source": "The Christian Science Monitor, 2020",
+  "lien": "https://www.csmonitor.com/World/Africa/2020/1217/Local-Tunisian-date-farm-grows-progress-for-its-community",
+  "image_alt": "Une route dans une oasis de Kébili",
+  "image_credit": "Oasis de Kébili. Photo : Madhif, CC BY 3.0",
+  "arbre": [
+   {
+    "pays": "tn",
+    "lieu": "Jemna",
+    "date": "2011"
+   }
+  ],
+  "jeu": {
+   "fuite": "L’oasis rapporte, mais pas au village.",
+   "solution": "Vendre les dattes ensemble, publier les comptes"
+  },
+  "photo": "jemna",
+  "photo_position": "50% 40%",
+  "voyage": "Les dattes de tous, pour tous.",
+  "bravo_a": "aux habitants de Jemna",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné dans les palmiers de Jemna."
+ },
+ {
+  "id": "budget",
+  "titre": "Le quartier vote le budget",
+  "pays": "cm",
+  "lieu": "Yaoundé, Cameroun",
+  "afrodescendants": false,
+  "themes": [
+   "argent",
+   "services"
+  ],
+  "niveau_preuve": 1,
+  "niveau_nom": "Reconnu, à mesurer",
+  "chiffre": "50 000",
+  "legende": "habitants prévenus par message",
+  "recit": "À Yaoundé, des communes invitent les quartiers à choisir une partie des travaux : une borne d’eau, une piste, des lampes. En 2012, des messages sur téléphone rappellent la date des réunions.",
+  "etapes": [
+   "Annoncez la somme : même petite, elle doit être vraie.",
+   "Réunissez chaque quartier, à une heure où les femmes peuvent venir.",
+   "Faites voter, et affichez le résultat.",
+   "Montrez les travaux, avec le prix payé."
+  ],
+  "limite": "La part votée est souvent petite, et tout dépend du maire.",
+  "source": "Africa Research Institute, 2014",
+  "lien": "https://africaresearchinstitute.org/wordpress/wp-content/uploads/2014/05/French-Cameroon-Counterpoint-LR.pdf",
+  "image_alt": "Le marché central de Yaoundé",
+  "image_credit": "Marché central de Yaoundé. Photo : Bdx, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "br",
+    "lieu": "Porto Alegre",
+    "date": "1989"
+   },
+   {
+    "pays": "cm",
+    "lieu": "Batcham",
+    "date": "2004"
+   },
+   {
+    "pays": "cm",
+    "lieu": "Yaoundé",
+    "date": "2006"
+   }
+  ],
+  "jeu": {
+   "fuite": "On décide des travaux sans les habitants.",
+   "solution": "Laisser le quartier voter une part du budget"
+  },
+  "photo": "budget",
+  "photo_position": "50% 40%",
+  "voyage": "Une idée du Brésil, adoptée au Cameroun.",
+  "bravo_a": "aux quartiers de Yaoundé",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné dans les quartiers de Yaoundé."
+ },
+ {
+  "id": "panzi",
+  "titre": "Soigner, défendre, relever",
+  "pays": "cd",
+  "lieu": "Bukavu, RD Congo",
+  "afrodescendants": false,
+  "themes": [
+   "sante",
+   "femmes",
+   "paix"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "80 000",
+  "legende": "survivantes accompagnées depuis 1999",
+  "recit": "À l’hôpital de Panzi, fondé par le docteur Denis Mukwege, une femme blessée par la guerre trouve au même endroit le soin, l’écoute, un avocat et un métier. Il a reçu le prix Nobel de la paix en 2018.",
+  "etapes": [
+   "Réunissez le soin, l’écoute et le droit au même endroit.",
+   "Laissez la femme décider du rythme.",
+   "Protégez son nom et son dossier.",
+   "Prévoyez l’après : un métier, un logement."
+  ],
+  "limite": "Soigner ne suffit pas : la guerre continue de blesser.",
+  "source": "Bulletin de l’OMS, entretien avec le Dr Mukwege, 2024",
+  "lien": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10898282",
+  "image_alt": "La ville de Bukavu au bord du lac Kivu",
+  "image_credit": "Bukavu. Photo : Edwin Alden, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "cd",
+    "lieu": "Bukavu",
+    "date": "1999"
+   }
+  ],
+  "jeu": {
+   "fuite": "Une femme blessée doit frapper à dix portes.",
+   "solution": "Le soin, l’écoute, l’avocat et le métier ensemble"
+  },
+  "photo": "panzi",
+  "photo_position": "50% 50%",
+  "voyage": "Quatre aides, une seule porte.",
+  "bravo_a": "à l’équipe de Panzi",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné pour l’équipe de Panzi."
+ },
+ {
+  "id": "fambul",
+  "titre": "Se parler autour du feu",
+  "pays": "sl",
+  "lieu": "Sierra Leone",
+  "afrodescendants": false,
+  "themes": [
+   "paix",
+   "valeurs"
+  ],
+  "niveau_preuve": 3,
+  "niveau_nom": "Testé par des chercheurs",
+  "chiffre": "200",
+  "legende": "villages étudiés par des chercheurs",
+  "recit": "Après la guerre, Fambul Tok, « parler en famille » en krio, réunit victimes et coupables, le soir, devant le village. On raconte, on demande pardon. Les villages pardonnent plus et s’entraident davantage.",
+  "etapes": [
+   "Demandez d’abord aux victimes si elles le veulent.",
+   "Préparez chacun pendant des semaines.",
+   "Parlez dans la langue du village, sans juge ni caméra.",
+   "Prévoyez une aide pour ceux que cela remue."
+  ],
+  "limite": "Attention : l’étude montre aussi plus d’angoisse et de tristesse chez ceux qui ont parlé. Il faut un vrai suivi.",
+  "source": "Science, 2016 ; J-PAL",
+  "lien": "https://www.povertyactionlab.org/print/pdf/node/1973?lang=en",
+  "image_alt": "Un village au pied des collines, en Sierra Leone",
+  "image_credit": "Nord de la Sierra Leone, vers 1968. Photo : John Atherton, CC BY-SA 2.0",
+  "arbre": [
+   {
+    "pays": "sl",
+    "lieu": "Sierra Leone",
+    "date": "2007"
+   }
+  ],
+  "jeu": {
+   "fuite": "Après la guerre, les voisins ne se parlent plus.",
+   "solution": "Se réunir le soir, raconter, demander pardon"
+  },
+  "photo": "fambul",
+  "photo_position": "50% 50%",
+  "voyage": "Le feu du soir comme tribunal du cœur.",
+  "bravo_a": "aux villages de Sierra Leone",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné en Sierra Leone."
+ },
+ {
+  "id": "cheffe",
+  "titre": "La cheffe qui renvoie les filles à l’école",
+  "pays": "mw",
+  "lieu": "Dedza, Malawi",
+  "afrodescendants": false,
+  "themes": [
+   "femmes",
+   "ecole",
+   "valeurs"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "3 500",
+  "legende": "mariages d’enfants annulés",
+  "recit": "Theresa Kachindamoto était cheffe coutumière. Elle a annulé les mariages d’enfants, suspendu les chefs qui les laissaient faire et trouvé de quoi payer l’école. Elle est morte en 2025. Son exemple reste.",
+  "etapes": [
+   "Mettez les chefs coutumiers de votre côté en premier.",
+   "Écrivez la règle et lisez-la en public.",
+   "Cherchez qui paiera l’école avant d’annuler un mariage.",
+   "Vérifiez trois mois après que la fille est en classe."
+  ],
+  "limite": "Annuler ne suffit pas : sans argent pour l’école, le mariage revient.",
+  "source": "Nations unies au Malawi, 2025",
+  "lien": "https://malawi.un.org/en/300228-un-malawi-statement-passing-senior-chief-theresa-kachindamoto",
+  "image_alt": "Des lycéennes du Malawi écoutent une enseignante",
+  "image_credit": "Lycée d’Ekwendeni. Photo : Scotland Malawi Partnership, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "mw",
+    "lieu": "Dedza",
+    "date": "2003"
+   }
+  ],
+  "jeu": {
+   "fuite": "Des filles se marient au lieu d’aller en classe.",
+   "solution": "La cheffe annule le mariage et cherche l’argent de l’école"
+  },
+  "photo": "cheffe",
+  "photo_position": "40% 45%",
+  "voyage": "La tradition peut aussi protéger.",
+  "bravo_a": "aux filles de Dedza",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné à Dedza."
+ },
+ {
+  "id": "ocean",
+  "titre": "Une dette contre un océan",
+  "pays": "sc",
+  "lieu": "Seychelles",
+  "afrodescendants": false,
+  "themes": [
+   "environnement",
+   "tourisme",
+   "argent"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "30 %",
+  "legende": "de la mer protégée",
+  "recit": "Le pays devait beaucoup d’argent. Une partie de la dette a été rachetée, contre une promesse : protéger la mer. En 2020, la promesse est tenue. Des pêcheurs et des associations reçoivent des aides.",
+  "etapes": [
+   "Écrivez ce que vous protégez, et sur quelle carte.",
+   "Discutez avec les pêcheurs avant de signer.",
+   "Placez l’argent dans un fonds public et contrôlé.",
+   "Publiez chaque année ce qui a été payé."
+  ],
+  "limite": "Un partenaire étranger a beaucoup pesé. Surveiller une si grande mer coûte cher.",
+  "source": "The Nature Conservancy ; ONU Environnement",
+  "lien": "https://www.nature.org/en-us/about-us/where-we-work/africa/stories-in-africa/seychelles-conservation-commitment-comes-to-life/",
+  "image_alt": "Le lagon d’Aldabra, aux Seychelles",
+  "image_credit": "Aldabra. Photo : David Stanley, CC BY 2.0",
+  "arbre": [
+   {
+    "pays": "sc",
+    "lieu": "Seychelles",
+    "date": "2016"
+   },
+   {
+    "pays": "ga",
+    "lieu": "Gabon",
+    "date": ""
+   }
+  ],
+  "jeu": {
+   "fuite": "Le pays est endetté, et sa mer se vide.",
+   "solution": "Alléger la dette contre une mer protégée"
+  },
+  "photo": "ocean",
+  "photo_position": "50% 50%",
+  "voyage": "Une première mondiale, venue d’un petit pays.",
+  "bravo_a": "aux Seychelles",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné jusqu’à Aldabra."
+ },
+ {
+  "id": "novissi",
+  "titre": "L’aide arrive par téléphone",
+  "pays": "tg",
+  "lieu": "Togo",
+  "afrodescendants": false,
+  "themes": [
+   "numerique",
+   "services"
+  ],
+  "niveau_preuve": 3,
+  "niveau_nom": "Testé par des chercheurs",
+  "chiffre": "8 620 F",
+  "legende": "par mois pour une femme, un peu moins pour un homme",
+  "recit": "En avril 2020, le confinement coupe les revenus. Le Togo crée Novissi : on s’inscrit au téléphone, l’argent arrive au téléphone. Des chercheurs ont mesuré : les familles aidées mangeaient mieux.",
+  "etapes": [
+   "Préparez la liste avant la crise, pas pendant.",
+   "Faites une inscription simple, même sur un vieux téléphone.",
+   "Donnez un peu plus aux femmes, qui nourrissent la maison.",
+   "Ouvrez un recours pour ceux que la liste oublie."
+  ],
+  "limite": "Un ordinateur choisissait une partie des familles aidées. Ceux qui n’ont pas de téléphone sont oubliés.",
+  "source": "J-PAL, étude au Togo, 2020-2021",
+  "lien": "https://www.povertyactionlab.org/print/pdf/node/8122687",
+  "image_alt": "Des vendeuses dans une rue de Lomé",
+  "image_credit": "Vendeuses au Togo. Photo : Step may, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "tg",
+    "lieu": "Togo",
+    "date": "2020"
+   },
+   {
+    "pays": "cd",
+    "lieu": "RD Congo",
+    "date": ""
+   }
+  ],
+  "jeu": {
+   "fuite": "La crise arrive, l’aide met des mois.",
+   "solution": "S’inscrire et être payé par téléphone"
+  },
+  "photo": "novissi",
+  "photo_position": "50% 50%",
+  "voyage": "« Novissi », la solidarité en éwé.",
+  "bravo_a": "aux familles du Togo",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné à Lomé."
+ },
+ {
+  "id": "foggara",
+  "titre": "L’eau partagée au millimètre",
+  "pays": "dz",
+  "lieu": "Touat et Tidikelt, Algérie",
+  "afrodescendants": false,
+  "themes": [
+   "eau",
+   "savoirs"
+  ],
+  "niveau_preuve": 1,
+  "niveau_nom": "Reconnu, à mesurer",
+  "chiffre": "2018",
+  "legende": "ce savoir entre à l’UNESCO, à sauver d’urgence",
+  "recit": "Dans le Sahara, de longues galeries amènent l’eau sans pompe. Un mesureur calcule la part de chaque jardin et la fait passer par un peigne de pierre. Tout le village fait confiance à son calcul.",
+  "etapes": [
+   "Mesurez l’eau devant tout le monde.",
+   "Écrivez la part de chacun dans un registre.",
+   "Nommez une personne que tous respectent.",
+   "Payez un jeune pour apprendre auprès d’elle."
+  ],
+  "limite": "Les jeunes apprennent moins ce métier, et les pompes font baisser l’eau.",
+  "source": "UNESCO, patrimoine immatériel",
+  "lien": "https://ich.unesco.org/en/USL/knowledge-and-skills-of-the-water-measurers-of-the-foggaras-or-water-bailiffs-of-touat-and-tidikelt-01274",
+  "image_alt": "La ville de Timimoun, en Algérie",
+  "image_credit": "Timimoun. Photo : Bernard Gagnon, CC BY 4.0",
+  "arbre": [
+   {
+    "pays": "dz",
+    "lieu": "Touat",
+    "date": "depuis des siècles"
+   }
+  ],
+  "jeu": {
+   "fuite": "Au désert, on se dispute pour l’eau.",
+   "solution": "Un mesureur donne à chaque jardin sa part"
+  },
+  "photo": "foggara",
+  "photo_position": "50% 45%",
+  "voyage": "Pas de moteur, pas de dispute.",
+  "bravo_a": "aux mesureurs d’eau du Touat",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné dans les jardins du Touat."
+ },
+ {
+  "id": "jamaique",
+  "titre": "Une heure de jeu par semaine",
+  "pays": "jm",
+  "lieu": "Kingston, Jamaïque",
+  "afrodescendants": true,
+  "themes": [
+   "ecole",
+   "sante",
+   "afro"
+  ],
+  "niveau_preuve": 3,
+  "niveau_nom": "Testé par des chercheurs",
+  "chiffre": "+25 %",
+  "legende": "de salaire, vingt ans plus tard",
+  "recit": "En 1986, des agentes de santé rendent visite à des mères pauvres de Kingston. Une heure par semaine, elles montrent comment parler et jouer avec un tout-petit. Vingt ans après, ces enfants gagnent un quart de plus.",
+  "etapes": [
+   "Formez des agentes du quartier.",
+   "Passez chaque semaine, pendant deux ans.",
+   "Fabriquez les jouets avec ce qu’il y a à la maison.",
+   "Félicitez la mère autant que l’enfant."
+  ],
+  "limite": "L’étude suit un peu plus de cent personnes : c’est solide, mais petit.",
+  "source": "Science, 2014",
+  "lien": "https://conference.nber.org/conf_papers/f74367/f74367.pdf",
+  "image_alt": "King Street, à Kingston, en 1988",
+  "image_credit": "Kingston, 1988. Photo : De Geo, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "jm",
+    "lieu": "Kingston",
+    "date": "1986"
+   }
+  ],
+  "jeu": {
+   "fuite": "Le tout-petit grandit sans jeux ni mots.",
+   "solution": "Une visite par semaine pour jouer avec lui"
+  },
+  "photo": "jamaique",
+  "photo_position": "60% 50%",
+  "voyage": "Des jouets faits maison, une vie changée.",
+  "bravo_a": "aux agentes de Kingston",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné à Kingston."
+ },
+ {
+  "id": "barbiers",
+  "titre": "Le coiffeur prend la tension",
+  "pays": "us",
+  "lieu": "Los Angeles, États-Unis",
+  "afrodescendants": true,
+  "themes": [
+   "sante",
+   "afro"
+  ],
+  "niveau_preuve": 3,
+  "niveau_nom": "Testé par des chercheurs",
+  "chiffre": "−27",
+  "legende": "points de tension en six mois",
+  "recit": "Dans 52 salons de coiffure noirs de Los Angeles, le barbier parle santé et une pharmacienne ou un pharmacien suit le client sur place. La tension baisse trois fois plus que dans l’autre groupe.",
+  "etapes": [
+   "Choisissez un lieu où l’on revient souvent.",
+   "Formez le coiffeur à mesurer la tension et à parler sans faire peur.",
+   "Faites venir un vrai soignant sur place.",
+   "Gardez les chiffres de chacun secrets."
+  ],
+  "limite": "C’est le soignant qui choisit le traitement, jamais le coiffeur.",
+  "source": "New England Journal of Medicine, 2018",
+  "lien": "https://www.acc.org/latest-in-cardiology/clinical-trials/2018/03/11/14/14/blood-pressure-reduction-in-black-barbershops",
+  "image_alt": "Un salon de coiffure de Washington, en 1942",
+  "image_credit": "Washington, 1942. Photo : Marjory Collins, domaine public",
+  "arbre": [
+   {
+    "pays": "us",
+    "lieu": "Los Angeles",
+    "date": "2018"
+   }
+  ],
+  "jeu": {
+   "fuite": "Les hommes ne vont pas chez le médecin.",
+   "solution": "Prendre la tension chez le coiffeur"
+  },
+  "photo": "barbiers",
+  "photo_position": "50% 40%",
+  "voyage": "Soigner là où l’on se sent chez soi.",
+  "bravo_a": "aux barbiers de Los Angeles",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné dans les salons de Los Angeles."
+ },
+ {
+  "id": "hbcu",
+  "titre": "Les universités noires tiennent la porte",
+  "pays": "us",
+  "lieu": "États-Unis",
+  "afrodescendants": true,
+  "themes": [
+   "ecole",
+   "afro"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "1 sur 5",
+  "legende": "diplômé noir vient de ces universités",
+  "recit": "Quand on leur fermait les universités, les Noirs américains ont bâti les leurs. Elles ne sont que 3 % des établissements du pays, et forment près d’un cinquième des diplômés noirs.",
+  "etapes": [
+   "Créez un lieu où l’élève n’est jamais le seul.",
+   "Entourez-le d’anciens qui ont réussi.",
+   "Cherchez des bourses avant de chercher des murs.",
+   "Suivez chaque élève jusqu’au diplôme."
+  ],
+  "limite": "Ces universités reçoivent moins d’argent que les autres. Le chiffre varie selon les années.",
+  "source": "UNCF",
+  "lien": "https://uncf.org/?p=9167",
+  "image_alt": "La bibliothèque de l’université Howard, à Washington",
+  "image_credit": "Université Howard. Photo : Derek E. Morton, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "us",
+    "lieu": "États-Unis",
+    "date": "depuis 1837"
+   }
+  ],
+  "jeu": {
+   "fuite": "Les grandes universités ferment leurs portes.",
+   "solution": "Bâtir ses propres universités"
+  },
+  "photo": "hbcu",
+  "photo_position": "50% 45%",
+  "voyage": "Si la porte est fermée, on en construit une autre.",
+  "bravo_a": "aux universités noires",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné sur les campus."
+ },
+ {
+  "id": "jardin",
+  "titre": "Le jardin créole",
+  "pays": "mq",
+  "lieu": "Martinique, Guadeloupe, Haïti",
+  "afrodescendants": true,
+  "themes": [
+   "alim",
+   "agri",
+   "savoirs",
+   "afro"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "69",
+  "legende": "plantes utiles relevées en Haïti",
+  "recit": "Sur une petite terre, on mêle l’igname, la banane, les herbes qui soignent et les arbres. Ce savoir vient des peuples amérindiens et des Africains mis en esclavage. Les chercheurs s’en inspirent aujourd’hui.",
+  "etapes": [
+   "Plantez haut, moyen et bas sur la même terre.",
+   "Gardez les herbes qui soignent près de la maison.",
+   "Échangez vos plants avec les voisins.",
+   "Notez les noms donnés par les anciens."
+  ],
+  "limite": "Dans les Antilles, certaines terres sont polluées par le chlordécone : faites analyser le sol.",
+  "source": "CIRAD, Bois et forêts des tropiques",
+  "lien": "https://revues.cirad.fr/index.php/BFT/article/view/31213/30968",
+  "image_alt": "Des cases et un jardin créole en Martinique",
+  "image_credit": "La Savane des Esclaves, Martinique. Photo : Thérèse Gaigé, domaine public",
+  "arbre": [
+   {
+    "pays": "mq",
+    "lieu": "Martinique",
+    "date": ""
+   },
+   {
+    "pays": "gp",
+    "lieu": "Guadeloupe",
+    "date": ""
+   },
+   {
+    "pays": "ht",
+    "lieu": "Haïti",
+    "date": ""
+   }
+  ],
+  "jeu": {
+   "fuite": "Trop peu de terre pour nourrir la maison.",
+   "solution": "Mêler arbres, légumes et herbes qui soignent"
+  },
+  "photo": "jardin",
+  "photo_position": "50% 60%",
+  "voyage": "Le jardin de la survie, devenu modèle.",
+  "bravo_a": "aux jardiniers des Antilles",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné dans les jardins des Antilles."
+ },
+ {
+  "id": "titres",
+  "titre": "Rendre les titres de propriété",
+  "pays": "ca",
+  "lieu": "Nouvelle-Écosse, Canada",
+  "afrodescendants": true,
+  "themes": [
+   "afro",
+   "services"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "421",
+  "legende": "terres enfin enregistrées",
+  "recit": "Des familles noires de Nouvelle-Écosse vivent sur leur terre depuis deux siècles, souvent sans papier. Depuis 2017, la province paie l’avocat et le géomètre. Un comité d’habitants suit le travail.",
+  "etapes": [
+   "Faites la liste des familles sans titre.",
+   "Offrez l’avocat et le géomètre.",
+   "Nommez un guide que les familles connaissent.",
+   "Affichez chaque mois le nombre de titres rendus."
+  ],
+  "limite": "C’est lent : des centaines de familles attendent encore.",
+  "source": "Gouvernement de la Nouvelle-Écosse, mai 2025",
+  "lien": "https://news.novascotia.ca/en/2025/05/16/more-african-nova-scotians-now-eligible-land-title-support",
+  "image_alt": "Le panneau d’entrée de North Preston",
+  "image_credit": "North Preston. Photo : EastCoastHistory, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "ca",
+    "lieu": "Preston",
+    "date": "2017"
+   }
+  ],
+  "jeu": {
+   "fuite": "La famille vit là depuis 200 ans, sans papier.",
+   "solution": "Payer l’avocat et le géomètre pour elle"
+  },
+  "photo": "titres",
+  "photo_position": "50% 35%",
+  "voyage": "Le papier qui manquait depuis deux cents ans.",
+  "bravo_a": "aux familles de Preston",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné à Preston."
+ },
+ {
+  "id": "patate",
+  "titre": "La patate douce qui protège les yeux",
+  "pays": "mz",
+  "lieu": "Mozambique, Ouganda",
+  "afrodescendants": false,
+  "themes": [
+   "alim",
+   "sante",
+   "agri"
+  ],
+  "niveau_preuve": 3,
+  "niveau_nom": "Testé par des chercheurs",
+  "chiffre": "× 2",
+  "legende": "presque deux fois plus de vitamine A pour les enfants",
+  "recit": "La patate douce blanche n’a presque pas de vitamine A. L’orange en est pleine. On a donné des plants aux familles, avec des conseils de cuisine. Deux sur trois l’ont adoptée.",
+  "etapes": [
+   "Trouvez des plants auprès du service agricole.",
+   "Plantez-en un carré à côté de la variété habituelle.",
+   "Faites goûter aux enfants, en purée ou en beignet.",
+   "Donnez des plants à trois voisins."
+  ],
+  "limite": "C’est une bonne nourriture, pas un certificat bio. Il faut garder des plants pendant la saison sèche.",
+  "source": "De Brauw et autres, American Journal of Agricultural Economics, 2018",
+  "lien": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7053385",
+  "image_alt": "Des patates douces orange sur une table",
+  "image_credit": "Patate douce orange, Ghana. Photo : USAID, domaine public",
+  "arbre": [
+   {
+    "pays": "mz",
+    "lieu": "Mozambique",
+    "date": "2006"
+   },
+   {
+    "pays": "ug",
+    "lieu": "Ouganda",
+    "date": "2007"
+   }
+  ],
+  "jeu": {
+   "fuite": "L’enfant mange à sa faim, mais voit mal le soir.",
+   "solution": "Planter la patate douce orange"
+  },
+  "photo": "patate",
+  "photo_position": "50% 40%",
+  "voyage": "Le remède est dans l’assiette.",
+  "bravo_a": "aux familles du Mozambique",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné dans les champs du Mozambique."
+ },
+ {
+  "id": "sekem",
+  "titre": "Une ferme bio née dans le sable",
+  "pays": "eg",
+  "lieu": "Nord-est du Caire, Égypte",
+  "afrodescendants": false,
+  "themes": [
+   "alim",
+   "agri",
+   "environnement"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "1977",
+  "legende": "l’année où la première tente est plantée",
+  "recit": "Ibrahim Abouleish s’installe dans le désert. Avec du compost et sans produit chimique, le sable devient terre. Sekem dit avoir aidé 15 000 paysans à changer de méthode entre 2022 et 2024.",
+  "etapes": [
+   "Commencez par faire du compost, avant de semer.",
+   "Essayez sans produit chimique sur une seule parcelle.",
+   "Notez les récoltes et les dépenses pendant deux saisons.",
+   "Vendez ensemble, avec un nom que l’on reconnaît."
+  ],
+  "limite": "Le nombre de paysans vient de Sekem. Changer de méthode prend des années et coûte cher au début.",
+  "source": "ONU Environnement, Champions de la Terre 2024",
+  "lien": "https://www.unep.org/championsofearth/laureates/2024/sekem",
+  "image_alt": "Des champs dans le désert égyptien",
+  "image_credit": "Oasis de Dakhla, Égypte. Photo : Hesham Farouk Ragab, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "eg",
+    "lieu": "Sekem",
+    "date": "1977"
+   }
+  ],
+  "jeu": {
+   "fuite": "Les produits chimiques fatiguent la terre.",
+   "solution": "Faire du compost et cultiver en bio"
+  },
+  "photo": "sekem",
+  "photo_position": "30% 70%",
+  "voyage": "Nourrir la terre avant la plante.",
+  "bravo_a": "aux paysans de Sekem",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné jusqu’à Sekem."
+ },
+ {
+  "id": "olivier",
+  "titre": "Le pays de l’olive bio",
+  "pays": "tn",
+  "lieu": "Tunisie",
+  "afrodescendants": false,
+  "themes": [
+   "alim",
+   "agri",
+   "emploi"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "144 000",
+  "legende": "hectares d’oliviers bio, la première surface du monde",
+  "recit": "La Tunisie a fait du bio une affaire de pays, avec une direction du bio au ministère et un but pour 2030. Ses oliviers bio couvrent la plus grande surface au monde.",
+  "etapes": [
+   "Choisissez une culture qui pousse déjà sans produit.",
+   "Demandez les règles du bio avant de commencer.",
+   "Groupez-vous pour partager le prix du contrôle.",
+   "Gardez une part de la récolte pour le marché d’ici."
+  ],
+  "limite": "Chiffre du ministère. Une grande part de cette huile part à l’étranger.",
+  "source": "La Presse de Tunisie, mars 2026",
+  "lien": "https://www.lapresse.tn/2026/03/22/production-dolives-bio-la-tunisie-occupe-la-premiere-place-a-lechelle-mondiale/",
+  "image_alt": "Une cueillette d’olives en Tunisie",
+  "image_credit": "Cueillette en Tunisie. Photo : Mohamed Benmahjoub, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "tn",
+    "lieu": "Tunisie",
+    "date": ""
+   }
+  ],
+  "jeu": {
+   "fuite": "On vend son huile sans nom, au prix le plus bas.",
+   "solution": "La certifier bio et le faire savoir"
+  },
+  "photo": "olivier",
+  "photo_position": "50% 50%",
+  "voyage": "Un vieil arbre, une nouvelle valeur.",
+  "bravo_a": "aux cueilleurs de Tunisie",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné sous les oliviers de Tunisie."
+ },
+ {
+  "id": "dtown",
+  "titre": "De la ferme de quartier à l’épicerie",
+  "pays": "us",
+  "lieu": "Détroit, États-Unis",
+  "afrodescendants": true,
+  "themes": [
+   "alim",
+   "agri",
+   "afro"
+  ],
+  "niveau_preuve": 2,
+  "niveau_nom": "Résultats mesurés",
+  "chiffre": "3 900",
+  "legende": "membres dans l’épicerie coopérative",
+  "recit": "À Détroit, les supermarchés étaient partis. Des habitants noirs cultivent depuis 2008 une ferme bio de près de trois hectares dans un parc. En 2024, une épicerie coopérative portée par le même réseau a ouvert.",
+  "etapes": [
+   "Demandez à la mairie un terrain vide.",
+   "Cultivez ensemble et vendez dans le quartier.",
+   "Comptez ceux qui veulent une épicerie, et leurs parts.",
+   "Ouvrez petit, avec des produits d’ici."
+  ],
+  "limite": "L’épicerie et son bâtiment ont coûté 21 millions de dollars : c’est un très gros projet.",
+  "source": "PBS Détroit, 2024 ; DBCFSN",
+  "lien": "https://www.pbs.org/video/detroit-peoples-food-co-op-broadens-healthy-food-access-2kyrlk",
+  "image_alt": "Un carré de légumes à D-Town Farm",
+  "image_credit": "D-Town Farm, 2011. Photo : Michael Barera, CC BY-SA 4.0",
+  "arbre": [
+   {
+    "pays": "us",
+    "lieu": "Détroit",
+    "date": "2008"
+   }
+  ],
+  "jeu": {
+   "fuite": "Le quartier n’a plus de légumes frais.",
+   "solution": "Une ferme de quartier et une épicerie à soi"
+  },
+  "photo": "dtown",
+  "photo_position": "50% 55%",
+  "voyage": "Décider soi-même de ce que l’on mange.",
+  "bravo_a": "aux fermiers de Détroit",
+  "bravo_pour": null,
+  "bravo_merci": "Votre tambour a résonné à Détroit."
+ }
+]

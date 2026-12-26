@@ -1,0 +1,182 @@
+{
+  "sante": {
+    "probleme": "Le médecin est loin, le remède coûte cher, et l’on se soigne trop tard.",
+    "gestes": [
+      "Accompagnez un voisin âgé à son prochain rendez-vous.",
+      "Affichez à l’entrée du centre les prix, les horaires et les remèdes disponibles.",
+      "Invitez une infirmière à parler en classe, une fois par trimestre.",
+      "Financez le transport vers l’hôpital plutôt qu’une machine sans technicien."
+    ]
+  },
+  "ecole": {
+    "probleme": "Les enfants vont à l’école, mais beaucoup la quittent sans savoir bien lire.",
+    "gestes": [
+      "Lisez vingt minutes par jour avec un enfant de votre quartier.",
+      "Donnez une heure par jour aux bases, selon le niveau et non l’âge.",
+      "Testez chaque élève en cinq minutes, puis formez des groupes de niveau.",
+      "Appelez un élève chaque semaine pour vingt minutes de calcul."
+    ]
+  },
+  "alim": {
+    "probleme": "Le bon produit d’ici coûte plus cher que le sachet venu de loin. Et l’on ne sait plus ce qu’il y a dedans.",
+    "gestes": [
+      "Remplacez cette semaine un produit en sachet par un produit frais d’ici.",
+      "Servez les légumes des paysans du lieu à la cantine.",
+      "Faites goûter en classe un aliment ancien du pays.",
+      "Aidez un groupe de paysans à payer son certificat bio."
+    ]
+  },
+  "agri": {
+    "probleme": "La terre et la mer nourrissent tout le monde, et ceux qui y travaillent vivent mal.",
+    "gestes": [
+      "Achetez cette semaine à un producteur d’ici et demandez-lui son prix.",
+      "Réparez la piste qui mène au marché avant la récolte.",
+      "Ouvrez un petit jardin d’école, avec un paysan comme maître.",
+      "Aidez un groupe à vendre ensemble, et pas chacun seul."
+    ]
+  },
+  "eau": {
+    "probleme": "Des femmes et des enfants marchent des heures. Le puits réparé retombe en panne.",
+    "gestes": [
+      "Repérez le point d’eau en panne et le nom de celui qui doit le réparer.",
+      "Formez deux réparateurs par village et gardez des pièces de rechange.",
+      "Récupérez l’eau de pluie du toit de l’école.",
+      "Payez l’entretien d’une pompe, pas une pompe de plus."
+    ]
+  },
+  "corruption": {
+    "probleme": "L’argent prévu pour tous se perd en route, et ceux qui restent honnêtes se sentent seuls.",
+    "gestes": [
+      "Demandez le montant reçu par l’école ou le centre de santé, puis affichez-le.",
+      "Publiez chaque trimestre ce que votre service a reçu et dépensé.",
+      "Faites calculer le budget de l’école par les élèves, en classe.",
+      "Avant de financer un projet, demandez un compte public, photos à l’appui."
+    ]
+  },
+  "argent": {
+    "probleme": "On vote un budget, puis on n’en entend plus parler. Le chantier s’arrête, personne n’explique.",
+    "gestes": [
+      "Choisissez un chantier près de chez vous et photographiez-le chaque mois.",
+      "Mettez un panneau sur chaque chantier : montant, entreprise, date de fin.",
+      "Invitez un élu à expliquer le budget de la commune aux élèves.",
+      "Traduisez le budget de votre commune d’origine en mots simples."
+    ]
+  },
+  "services": {
+    "probleme": "Pour un seul papier, il faut dix guichets, des journées perdues, parfois un billet glissé.",
+    "gestes": [
+      "Notez le temps et le prix réel de votre dernière démarche, puis partagez-les.",
+      "Regroupez deux services sous le même toit, avec les prix affichés.",
+      "Aidez les familles à obtenir les actes de naissance des élèves.",
+      "Partagez ce qui marche dans l’administration de votre pays d’accueil."
+    ]
+  },
+  "paix": {
+    "probleme": "Après la guerre ou la dispute, on vit côte à côte sans se parler.",
+    "gestes": [
+      "Invitez deux familles brouillées à la même table, avec un ancien.",
+      "Tenez une audience publique par mois, dans la langue du lieu.",
+      "Formez des élèves à calmer les disputes de la cour.",
+      "Soutenez ceux qui parlent aux deux côtés."
+    ]
+  },
+  "infra": {
+    "probleme": "On construit, on inaugure, on n’entretient pas. Dix ans plus tard, tout est à refaire.",
+    "gestes": [
+      "Formez un petit groupe d’entretien pour une rue, un puits ou une école.",
+      "Réservez une part du budget à l’entretien avant de signer un chantier.",
+      "Confiez à chaque classe un coin de l’école à garder en bon état.",
+      "Financez l’entretien pendant cinq ans, pas seulement la construction."
+    ]
+  },
+  "environnement": {
+    "probleme": "Les arbres reculent, la terre sèche, l’eau manque. Les villages le paient en premier.",
+    "gestes": [
+      "Laissez repousser un arbre dans votre cour ou votre champ, et protégez-le.",
+      "Plantez avec les habitants, puis comptez ce qui vit encore un an après.",
+      "Faites suivre un arbre par chaque classe, de la graine à l’ombre.",
+      "Financez une pépinière de village, avec un salaire pour celle qui arrose."
+    ]
+  },
+  "dechets": {
+    "probleme": "Le plastique bouche les caniveaux, l’eau monte, les maladies suivent. Pourtant, un déchet trié se vend.",
+    "gestes": [
+      "Triez le plastique à part cette semaine et trouvez qui le rachète.",
+      "Payez les ramasseurs au poids et donnez-leur des gants et une carte.",
+      "Pesez les déchets de l’école un vendredi par mois, et affichez le chiffre.",
+      "Aidez un atelier de recyclage à acheter sa première machine."
+    ]
+  },
+  "emploi": {
+    "probleme": "Les jeunes sont formés, courageux, et sans travail.",
+    "gestes": [
+      "Prenez un jeune avec vous une journée, pour lui montrer votre métier.",
+      "Réservez une part des petits marchés publics aux artisans du lieu.",
+      "Faites venir trois anciens élèves qui ont créé leur activité.",
+      "Commandez à un atelier du pays et payez à temps."
+    ]
+  },
+  "numerique": {
+    "probleme": "Le téléphone est partout. Les services, eux, restent au guichet.",
+    "gestes": [
+      "Apprenez à un aîné à protéger son code secret.",
+      "Mettez une seule démarche en ligne, et qu’elle marche vraiment.",
+      "Prêtez la salle informatique au quartier le samedi.",
+      "Donnez deux heures par mois pour former quelqu’un à distance."
+    ]
+  },
+  "valeurs": {
+    "probleme": "Violences, abus, repères qui se perdent. On accuse les jeunes, mais on parle peu ensemble.",
+    "gestes": [
+      "Réunissez dix personnes de tous âges et choisissez une règle commune.",
+      "Donnez la parole aux femmes et aux jeunes en premier.",
+      "Ouvrez un cercle de parole par mois, en langue locale.",
+      "Soyez le parrain ou la marraine d’un jeune, par appel régulier."
+    ]
+  },
+  "femmes": {
+    "probleme": "Elles portent la maison, le champ et le marché. On les écoute en dernier.",
+    "gestes": [
+      "Demandez à une femme de présider la prochaine réunion.",
+      "Comptez combien de femmes décident dans votre conseil, et affichez-le.",
+      "Repérez les filles absentes depuis un mois et allez voir leur famille.",
+      "Prêtez à un groupe de femmes, à un taux juste et écrit."
+    ]
+  },
+  "savoirs": {
+    "probleme": "Nos solutions existent depuis longtemps. On les copie ailleurs, on les oublie ici.",
+    "gestes": [
+      "Filmez un ancien qui explique un savoir-faire, avec son accord.",
+      "Donnez une place aux savoirs locaux dans vos projets.",
+      "Invitez un artisan ou un agriculteur en classe.",
+      "Faites connaître une pratique de votre région là où vous vivez."
+    ]
+  },
+  "tourisme": {
+    "probleme": "Les lieux sont magnifiques. L’accueil, la propreté et les revenus des habitants ne suivent pas.",
+    "gestes": [
+      "Notez avec respect trois choses à améliorer sur un site, et proposez votre aide.",
+      "Reversez une part fixe des entrées aux villages voisins, et publiez-la.",
+      "Formez les élèves à raconter l’histoire de leur lieu aux visiteurs.",
+      "Réservez chez des hôtes locaux et laissez un avis précis."
+    ]
+  },
+  "retour": {
+    "probleme": "Beaucoup veulent rentrer. Papiers, logement, travail, accueil : rien n’est prêt.",
+    "gestes": [
+      "Accueillez une famille qui rentre : trois adresses utiles, un repas.",
+      "Ouvrez un guichet unique du retour, avec une personne nommée.",
+      "Préparez l’arrivée d’un élève qui ne parle pas la langue locale.",
+      "Faites un premier séjour de trois mois avant de vous installer."
+    ]
+  },
+  "afro": {
+    "probleme": "Accès aux études, à la terre, à la mémoire : les droits existent sur le papier, moins dans la vie.",
+    "gestes": [
+      "Apprenez vos droits et aidez une personne à remplir son dossier.",
+      "Mesurez les écarts dans votre ville et publiez-les.",
+      "Enseignez l’histoire des Afrodescendants toute l’année, pas un seul mois.",
+      "Offrez un tutorat aux futurs étudiants de votre communauté."
+    ]
+  }
+}

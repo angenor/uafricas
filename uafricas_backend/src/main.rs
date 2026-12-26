@@ -130,6 +130,8 @@ async fn main() -> std::io::Result<()> {
     services::humantech_rappels::demarrer(pool.clone(), smtp_config.clone());
     // Duels échus et votes terminés (migration 97).
     services::factcheck::demarrer(pool.clone());
+    // Goodways : nouvelles à 30, 90 et 365 jours (migration 101).
+    services::goodways::demarrer(pool.clone(), smtp_config.clone());
 
     // Vidéos d'Africalive dont la conversion a été coupée par un arrêt.
     tokio::spawn(services::videos_africalive::reprendre(pool.clone(), upload_dir.clone()));

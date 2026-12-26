@@ -16,7 +16,8 @@ import { estPaysAfricain } from '~/constants/afripulsePaysAutorises'
 const { t } = useI18n()
 const { formulaire } = useFormulaireFil()
 const { creerPost } = useCodiMoi()
-const { creerFactcheck, creerIdeaForce, creerBonnePratique, getPays } = useGouvernance()
+const { creerFactcheck, creerIdeaForce, getPays } = useGouvernance()
+const { raconter } = useGoodways()
 const { proposer } = useLexique()
 const { listerLangues } = useAfrolang()
 
@@ -121,9 +122,13 @@ async function envoyer() {
       case 'idee':
         await creerIdeaForce({ titre: v('titre')!, description_generale: v('probleme')!, details_proposition: v('comment')!, categorie_proposition: valeurs.theme as never, pays_id: valeurs.pays })
         break
-      case 'pratique':
-        await creerBonnePratique({ titre: v('titre')!, description_generale: v('texte')!, modalites: v('refaire')!, categorie: valeurs.categorie as never, pays_id: valeurs.pays! })
+      case 'pratique': {
+        const recit = new FormData()
+        for (const k of ['recit', 'effet', 'portee', 'ville', 'lien']) recit.append(k, v(k) ?? '')
+        recit.append('pays', pays.value.find(p => p.id === valeurs.pays)?.code_iso2?.toLowerCase() ?? '')
+        await raconter(recit)
         break
+      }
     }
     envoye.value = true
   }

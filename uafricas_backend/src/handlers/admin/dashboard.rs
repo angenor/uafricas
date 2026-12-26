@@ -420,6 +420,9 @@ SELECT cle, nombre, plus_ancien FROM (
     FROM governance.factcheck WHERE etat = 'suspendu' AND nombre_signalements > 0
   UNION ALL SELECT 'sujets_factcheck', COUNT(*), MIN(updated_at)
     FROM governance.factcheck WHERE origine = 'membre' AND relecture = 'en_attente' AND deleted_at IS NULL
+  UNION ALL SELECT 'goodways', COUNT(*), MIN(COALESCE((preuve_proposee->>'le')::TIMESTAMPTZ, created_at))
+    FROM governance.bad_habit
+   WHERE origine = 'membre' AND type_pratique = 'bonne' AND deleted_at IS NULL AND (etat = 'en_attente' OR preuve_proposee IS NOT NULL)
   UNION ALL SELECT 'signalements_retrouve_amis', COUNT(*), MIN(created_at)
     FROM retrouve_amis.signalement WHERE etat::text = 'en_attente'
   UNION ALL SELECT 'publications_fil', COUNT(*), MIN(created_at)
@@ -447,7 +450,7 @@ fn permissions_de_la_file(cle: &str) -> &'static [(&'static str, &'static str)] 
         "candidatures" => &[("programme", "voir")],
         // Même règle que `afrodiapertise::peut_verifier`.
         "afrodiapertise_envois" | "afrodiapertise_signalements" => &[("expertise", "valider"), ("programme", "modifier")],
-        "factcheck_signales" | "sujets_factcheck" => &[("gouvernance", "voir")],
+        "factcheck_signales" | "sujets_factcheck" | "goodways" => &[("gouvernance", "voir")],
         "signalements_retrouve_amis" => &[("retrouve_amis", "voir")],
         "publications_fil" => &[("publication", "moderer")],
         _ => &[],

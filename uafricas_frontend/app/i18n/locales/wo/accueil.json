@@ -901,26 +901,30 @@
       }
     },
     "pratique": {
-      "nom": "Saluer un bon geste",
-      "bouton": "Saluer ce geste",
-      "apres": "Il paraît dans Goodways et dans le fil.",
-      "titre": {
-        "question": "Quel geste, en quelques mots ?",
-        "exemple": "Toute la ville au crépissage"
+      "nom": "Nettali jëf ju baax",
+      "bouton": "Yónnee",
+      "apres": "Kurél gi day seet firnde bi, ba noppi seen jëf feeñ ci Goodways ak ci xët wi.",
+      "recit": {
+        "question": "Ban jëf ju baax ngeen gis?",
+        "exemple": "Ci sama gox, mag ñi dañuy jàngal ndaw ñi téere gaawu bu nekk."
       },
-      "texte": {
-        "question": "Qu’avez-vous vu de bien ?",
-        "exemple": "Une fois par an, chacun apporte sa part de terre."
+      "effet": {
+        "question": "Lan moo soppeeku?",
+        "exemple": "20 xale dañuy ñëw ayu-bés bu nekk."
       },
-      "refaire": {
-        "question": "Comment le refaire ailleurs ?",
-        "exemple": "Fixer une date, prévenir les familles, partager les outils."
+      "portee": {
+        "question": "Ba fan?"
       },
-      "categorie": {
-        "question": "De quel genre ?"
+      "ville": {
+        "question": "Ci ban dëkk?",
+        "exemple": "Thiès"
       },
       "pays": {
         "question": "Dans quel pays ?"
+      },
+      "lien": {
+        "question": "Ban lien moo koy firndeel?",
+        "exemple": "https://"
       }
     }
   },

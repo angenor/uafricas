@@ -901,26 +901,30 @@
       }
     },
     "pratique": {
-      "nom": "Saluer un bon geste",
-      "bouton": "Saluer ce geste",
-      "apres": "Il paraît dans Goodways et dans le fil.",
-      "titre": {
-        "question": "Quel geste, en quelques mots ?",
-        "exemple": "Toute la ville au crépissage"
+      "nom": "Contar una buena práctica",
+      "bouton": "Enviar",
+      "apres": "El equipo revisa la prueba y luego su práctica aparece en Goodways y en el muro.",
+      "recit": {
+        "question": "¿Qué buena práctica ha visto?",
+        "exemple": "En mi barrio, los mayores leen a los pequeños cada sábado."
       },
-      "texte": {
-        "question": "Qu’avez-vous vu de bien ?",
-        "exemple": "Une fois par an, chacun apporte sa part de terre."
+      "effet": {
+        "question": "¿Qué ha cambiado?",
+        "exemple": "20 niños vienen cada semana."
       },
-      "refaire": {
-        "question": "Comment le refaire ailleurs ?",
-        "exemple": "Fixer une date, prévenir les familles, partager les outils."
+      "portee": {
+        "question": "¿Hasta dónde?"
       },
-      "categorie": {
-        "question": "De quel genre ?"
+      "ville": {
+        "question": "¿En qué ciudad?",
+        "exemple": "Thiès"
       },
       "pays": {
         "question": "Dans quel pays ?"
+      },
+      "lien": {
+        "question": "¿Qué enlace lo demuestra?",
+        "exemple": "https://"
       }
     }
   },

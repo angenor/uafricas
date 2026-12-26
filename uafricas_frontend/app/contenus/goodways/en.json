@@ -1,0 +1,182 @@
+{
+  "sante": {
+    "probleme": "The doctor is far away, medicine is expensive, and people seek care too late.",
+    "gestes": [
+      "Go with an elderly neighbour to their next appointment.",
+      "Post prices, opening hours and available medicines at the entrance of the health centre.",
+      "Invite a nurse to speak in class once a term.",
+      "Pay for transport to the hospital rather than a machine with no technician."
+    ]
+  },
+  "ecole": {
+    "probleme": "Children go to school, but many leave without being able to read well.",
+    "gestes": [
+      "Read twenty minutes a day with a child in your neighbourhood.",
+      "Give one hour a day to the basics, by level and not by age.",
+      "Test each pupil in five minutes, then form groups by level.",
+      "Call a pupil every week for twenty minutes of arithmetic."
+    ]
+  },
+  "alim": {
+    "probleme": "Good local food costs more than the packet that came from far away. And nobody knows what is in it any more.",
+    "gestes": [
+      "This week, replace one packaged product with a fresh local one.",
+      "Serve vegetables from local farmers in the canteen.",
+      "Let the class taste an old food of the country.",
+      "Help a group of farmers pay for its organic certificate."
+    ]
+  },
+  "agri": {
+    "probleme": "Land and sea feed everyone, and those who work them live badly.",
+    "gestes": [
+      "Buy from a local producer this week and ask them their price.",
+      "Repair the track to the market before the harvest.",
+      "Start a small school garden, with a farmer as teacher.",
+      "Help a group sell together, not each one alone."
+    ]
+  },
+  "eau": {
+    "probleme": "Women and children walk for hours. The repaired well breaks down again.",
+    "gestes": [
+      "Find the broken water point and the name of the person who must repair it.",
+      "Train two repairers per village and keep spare parts.",
+      "Collect rainwater from the school roof.",
+      "Pay for the upkeep of a pump, not for one more pump."
+    ]
+  },
+  "corruption": {
+    "probleme": "Money meant for everyone gets lost on the way, and those who stay honest feel alone.",
+    "gestes": [
+      "Ask how much the school or health centre received, then post the amount.",
+      "Publish every quarter what your service received and spent.",
+      "Have pupils work out the school budget in class.",
+      "Before funding a project, ask for public accounts with photos."
+    ]
+  },
+  "argent": {
+    "probleme": "A budget is voted, then nobody hears about it. The building site stops, and no one explains.",
+    "gestes": [
+      "Choose a building site near you and photograph it every month.",
+      "Put a sign on every site: amount, company, end date.",
+      "Invite an elected official to explain the town budget to pupils.",
+      "Translate the budget of your home town into simple words."
+    ]
+  },
+  "services": {
+    "probleme": "One single paper takes ten counters, lost days, sometimes a slipped banknote.",
+    "gestes": [
+      "Note the real time and price of your last procedure, then share them.",
+      "Bring two services under the same roof, with prices on display.",
+      "Help families obtain birth certificates for the pupils.",
+      "Share what works in the administration of your host country."
+    ]
+  },
+  "paix": {
+    "probleme": "After war or a quarrel, people live side by side without speaking.",
+    "gestes": [
+      "Invite two families who have fallen out to the same table, with an elder.",
+      "Hold one public hearing a month, in the local language.",
+      "Train pupils to calm quarrels in the playground.",
+      "Support those who speak to both sides."
+    ]
+  },
+  "infra": {
+    "probleme": "We build, we inaugurate, we do not maintain. Ten years later, everything has to be redone.",
+    "gestes": [
+      "Form a small upkeep group for a street, a well or a school.",
+      "Set aside part of the budget for upkeep before signing a building contract.",
+      "Give each class a corner of the school to keep in good condition.",
+      "Fund upkeep for five years, not only construction."
+    ]
+  },
+  "environnement": {
+    "probleme": "Trees are retreating, the land is drying, water is short. Villages pay first.",
+    "gestes": [
+      "Let a tree grow back in your yard or field, and protect it.",
+      "Plant with the residents, then count what is still alive a year later.",
+      "Have each class follow a tree, from seed to shade.",
+      "Fund a village nursery, with a wage for the woman who waters it."
+    ]
+  },
+  "dechets": {
+    "probleme": "Plastic blocks the drains, water rises, disease follows. Yet sorted waste can be sold.",
+    "gestes": [
+      "Sort plastic separately this week and find out who buys it.",
+      "Pay collectors by weight and give them gloves and a card.",
+      "Weigh the school’s waste one Friday a month, and post the figure.",
+      "Help a recycling workshop buy its first machine."
+    ]
+  },
+  "emploi": {
+    "probleme": "Young people are trained, brave, and out of work.",
+    "gestes": [
+      "Take a young person with you for a day, to show them your trade.",
+      "Reserve a share of small public contracts for local craftspeople.",
+      "Bring in three former pupils who started their own business.",
+      "Order from a workshop in the country and pay on time."
+    ]
+  },
+  "numerique": {
+    "probleme": "Phones are everywhere. Services, though, stay at the counter.",
+    "gestes": [
+      "Teach an elder to protect their secret code.",
+      "Put a single procedure online, and make it really work.",
+      "Lend the computer room to the neighbourhood on Saturdays.",
+      "Give two hours a month to train someone remotely."
+    ]
+  },
+  "valeurs": {
+    "probleme": "Violence, abuse, lost bearings. Young people are blamed, but we rarely talk together.",
+    "gestes": [
+      "Bring together ten people of all ages and choose one shared rule.",
+      "Let women and young people speak first.",
+      "Open one talking circle a month, in the local language.",
+      "Be a mentor to a young person, with regular calls."
+    ]
+  },
+  "femmes": {
+    "probleme": "They carry the home, the field and the market. They are listened to last.",
+    "gestes": [
+      "Ask a woman to chair the next meeting.",
+      "Count how many women decide on your council, and post the number.",
+      "Spot the girls absent for a month and go and see their families.",
+      "Lend to a women’s group, at a fair, written rate."
+    ]
+  },
+  "savoirs": {
+    "probleme": "Our solutions have existed for a long time. They are copied elsewhere and forgotten here.",
+    "gestes": [
+      "Film an elder explaining a skill, with their consent.",
+      "Give local knowledge a place in your projects.",
+      "Invite a craftsperson or a farmer to class.",
+      "Make a practice from your region known where you live."
+    ]
+  },
+  "tourisme": {
+    "probleme": "The places are magnificent. Welcome, cleanliness and residents’ income do not keep up.",
+    "gestes": [
+      "Respectfully note three things to improve at a site, and offer your help.",
+      "Pay a fixed share of entrance fees to nearby villages, and publish it.",
+      "Train pupils to tell visitors the story of their place.",
+      "Book with local hosts and leave a precise review."
+    ]
+  },
+  "retour": {
+    "probleme": "Many want to come home. Papers, housing, work, welcome: nothing is ready.",
+    "gestes": [
+      "Welcome a returning family: three useful addresses, one meal.",
+      "Open a single counter for return, with a named person.",
+      "Prepare for the arrival of a pupil who does not speak the local language.",
+      "Make a first stay of three months before settling."
+    ]
+  },
+  "afro": {
+    "probleme": "Access to education, to land, to memory: the rights exist on paper, less so in life.",
+    "gestes": [
+      "Learn your rights and help one person fill in their application.",
+      "Measure the gaps in your city and publish them.",
+      "Teach the history of people of African descent all year, not for one month only.",
+      "Offer tutoring to future students in your community."
+    ]
+  }
+}

@@ -901,26 +901,30 @@
       }
     },
     "pratique": {
-      "nom": "Praise a good deed",
-      "bouton": "Praise this deed",
-      "apres": "It appears in Goodways and in the feed.",
-      "titre": {
-        "question": "Which deed, in a few words?",
-        "exemple": "The whole town at the replastering"
+      "nom": "Tell a good practice",
+      "bouton": "Send",
+      "apres": "The team checks the proof, then your practice appears on Goodways and in the feed.",
+      "recit": {
+        "question": "What good practice have you seen?",
+        "exemple": "In my neighbourhood, older children read to little ones every Saturday."
       },
-      "texte": {
-        "question": "What good thing did you see?",
-        "exemple": "Once a year, everyone brings their share of earth."
+      "effet": {
+        "question": "What changed?",
+        "exemple": "20 children come every week."
       },
-      "refaire": {
-        "question": "How could it be done elsewhere?",
-        "exemple": "Set a date, tell families, share the tools."
+      "portee": {
+        "question": "How far?"
       },
-      "categorie": {
-        "question": "What kind?"
+      "ville": {
+        "question": "In which town?",
+        "exemple": "Thiès"
       },
       "pays": {
         "question": "In which country?"
+      },
+      "lien": {
+        "question": "Which link proves it?",
+        "exemple": "https://"
       }
     }
   },

@@ -340,6 +340,7 @@
 \ir schemas/97_afrofactcheck.sql
 \ir schemas/98_i18n_afrofactcheck.sql
 \ir schemas/99_i18n_humantech_revision.sql
+\ir schemas/101_goodways.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

@@ -45,6 +45,7 @@ pub mod messagerie_directe;
 pub mod humantech_recit;
 pub mod humantech_rappels;
 pub mod factcheck;
+pub mod goodways;
 pub mod controle_sujet;
 /// Prestataire de paiement : **unique point de bascule vers CinetPay** (SC-012).
 /// Le basculement vers l'encaissement réel ne doit toucher que ce fichier.

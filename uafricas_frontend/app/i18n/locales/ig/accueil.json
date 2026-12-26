@@ -901,26 +901,30 @@
       }
     },
     "pratique": {
-      "nom": "Saluer un bon geste",
-      "bouton": "Saluer ce geste",
-      "apres": "Il paraît dans Goodways et dans le fil.",
-      "titre": {
-        "question": "Quel geste, en quelques mots ?",
-        "exemple": "Toute la ville au crépissage"
+      "nom": "Kọọ omume ọma",
+      "bouton": "Ziga",
+      "apres": "Ndị otu na-enyocha ihe akaebe, emesịa omume gị apụta na Goodways na n’ibe akụkọ.",
+      "recit": {
+        "question": "Kedu omume ọma ị hụrụ?",
+        "exemple": "Na mpaghara m, ndị toro eto na-agụrụ ụmụntakịrị akwụkwọ kwa Satọdee."
       },
-      "texte": {
-        "question": "Qu’avez-vous vu de bien ?",
-        "exemple": "Une fois par an, chacun apporte sa part de terre."
+      "effet": {
+        "question": "Gịnị gbanwere?",
+        "exemple": "Ụmụaka 20 na-abịa kwa izu."
       },
-      "refaire": {
-        "question": "Comment le refaire ailleurs ?",
-        "exemple": "Fixer une date, prévenir les familles, partager les outils."
+      "portee": {
+        "question": "Ruo ebee?"
       },
-      "categorie": {
-        "question": "De quel genre ?"
+      "ville": {
+        "question": "N’obodo ole?",
+        "exemple": "Thiès"
       },
       "pays": {
         "question": "Dans quel pays ?"
+      },
+      "lien": {
+        "question": "Kedu njikọ gosiri ya?",
+        "exemple": "https://"
       }
     }
   },

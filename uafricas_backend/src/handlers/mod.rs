@@ -5,6 +5,7 @@ pub mod afrodiapertise;
 /// Humantech, les bibliothèques vivantes (migration 96).
 pub mod humantech;
 pub mod factcheck;
+pub mod goodways;
 pub mod afripulse_public;
 pub mod arbre_genealogique;
 pub mod africantives;
