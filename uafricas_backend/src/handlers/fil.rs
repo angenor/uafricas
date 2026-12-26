@@ -642,7 +642,10 @@ async fn collecter(
         programmes, experts_, evenements_, contenus, publicites, cartes_jeu, mots, publications_,
     ) = tokio::join!(
         async { donnee(codimoi::lister_posts(pool.clone(), req.clone(), q()?).await).await },
-        async { donnee(gouvernance::lister_contributions(req.clone(), pool.clone(), q()?).await).await },
+        async { 
+            let choix = web::Query::from_query(&format!("{PAR_SOURCE}&fil=true")).ok()?;
+            donnee(gouvernance::lister_contributions(req.clone(), pool.clone(), choix).await).await
+        },
         async { donnee(fiche_pays_social::lister_partages(pool.clone(), q()?).await).await },
         async { donnee(element_social::lister_partages_elements(pool.clone(), q()?).await).await },
         async { donnee(profil_social::lister_partages_profils(pool.clone(), q()?).await).await },

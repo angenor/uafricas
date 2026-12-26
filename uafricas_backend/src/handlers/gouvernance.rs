@@ -136,7 +136,7 @@ pub async fn lister_contributions(
     // Utilisateur courant (optionnel) pour resoudre son etat de reaction par cible
     let utilisateur_id = extraire_utilisateur_id_opt(&req).unwrap_or(Uuid::nil());
 
-    let query = build_contributions_query(filtre_type);
+    let query = build_contributions_query(filtre_type, params.fil.unwrap_or(false));
 
     // Recherche facultative : « %terme% » en minuscules, ou NULL (aucun filtre).
     let recherche = params
@@ -179,7 +179,7 @@ pub async fn lister_contributions(
 }
 
 /// Construit la requete UNION ALL pour les 3 types de contributions
-fn build_contributions_query(filtre_type: Option<&str>) -> String {
+fn build_contributions_query(filtre_type: Option<&str>, pour_le_fil: bool) -> String {
     let mut sous_requetes = Vec::new();
 
     let inclure_factcheck = filtre_type.is_none() || filtre_type == Some("factcheck");
@@ -238,7 +238,8 @@ fn build_contributions_query(filtre_type: Option<&str>) -> String {
                     0 AS nombre_likes, i.nombre_soutiens,
                     i.etat AS statut,
                     i.cree_par, i.pays_id, i.created_at,
-                    i.region, i.ville_quartier_zone AS ville,
+                    COALESCE(i.region, CASE WHEN i.pays_id IS NULL THEN i.territoire END) AS region,
+                    i.ville_quartier_zone AS ville,
                     i.categorie_proposition::TEXT AS categorie,
                     i.urgence::TEXT AS gravite,
                     NULL::VARCHAR AS type_publication, NULL::VARCHAR AS preuve_url, NULL::VARCHAR AS preuve_type, NULL::VARCHAR AS image_couverture_url,
@@ -248,7 +249,8 @@ fn build_contributions_query(filtre_type: Option<&str>) -> String {
                     0 AS nombre_coeur, 0 AS nombre_pouce, 0 AS nombre_rire, 0 AS nombre_jaime_pas
              FROM governance.idea_force i
              WHERE i.deleted_at IS NULL AND i.etat = 'publie'"
-                .to_string(),
+                .to_string()
+                + if pour_le_fil { " AND i.sur_fil" } else { "" },
         );
     }
 

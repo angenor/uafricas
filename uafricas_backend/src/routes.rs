@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrodiapertise, humantech, factcheck, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, fil_jeux, guide, aujourdhui, cloche, reactions, publications, coffre, i18n, identite, contact};
+use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrodiapertise, humantech, factcheck, ideaforces, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, fil_jeux, guide, aujourdhui, cloche, reactions, publications, coffre, i18n, identite, contact};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -723,6 +723,16 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/humantech/signalements", web::get().to(admin::humantech::lister_signalements))
                     .route("/humantech/demandes/{id}/garder", web::post().to(admin::humantech::garder_demande))
                     .route("/humantech/demandes/{id}/retirer", web::post().to(admin::humantech::retirer_demande))
+                    // Ideaforces (migration 100) : rendez-vous, documents, signalements, récompenses
+                    .route("/ideaforces/rendez-vous", web::get().to(admin::ideaforces::lister_rendez_vous))
+                    .route("/ideaforces/rendez-vous", web::post().to(admin::ideaforces::creer_rendez_vous))
+                    .route("/ideaforces/rendez-vous/{id}", web::put().to(admin::ideaforces::modifier_rendez_vous))
+                    .route("/ideaforces/rendez-vous/{id}", web::delete().to(admin::ideaforces::supprimer_rendez_vous))
+                    .route("/ideaforces/documents", web::get().to(admin::ideaforces::lister_documents))
+                    .route("/ideaforces/signalements", web::get().to(admin::ideaforces::lister_signalements))
+                    .route("/ideaforces/contenus/{type}/{id}", web::post().to(admin::ideaforces::cacher_contenu))
+                    .route("/ideaforces/recompenses", web::get().to(admin::ideaforces::lister_recompenses))
+                    .route("/ideaforces/recompenses/{id}/retirer", web::post().to(admin::ideaforces::retirer_recompense))
                     // Demandes d'expertise admin (US2)
                     .route("/experts", web::get().to(admin::expertise::lister_demandes))
                     .route("/experts/{id}", web::get().to(admin::expertise::obtenir_demande))
@@ -1374,6 +1384,43 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/duels/{id}/reponses", web::post().to(factcheck::repondre_duel))
                     .route("/invitations/{jeton}", web::get().to(factcheck::lire_invitation))
                     .route("/invitations/{jeton}/accepter", web::post().to(factcheck::accepter_invitation)),
+            )
+            // Ideaforces et l'Observatoire (migration 100). Chaque handler pose sa garde.
+            .service(
+                web::scope("/ideaforces")
+                    // Une photo part dans le JSON : deux mégaoctets n'y suffiraient pas.
+                    .app_data(web::JsonConfig::default().limit(12 * 1024 * 1024))
+                    .route("", web::get().to(ideaforces::contenu))
+                    .route("/moi", web::get().to(ideaforces::moi))
+                    .route("/idees", web::post().to(ideaforces::publier))
+                    .route("/idees/preparer", web::post().to(ideaforces::preparer))
+                    .route("/idees/{id}/apercu", web::get().to(ideaforces::apercu))
+                    .route("/idees/{id}/commentaires", web::post().to(ideaforces::commenter))
+                    .route("/idees/{id}/synthese", web::post().to(ideaforces::ouvrir_synthese))
+                    .route("/idees/{id}/cacher", web::post().to(ideaforces::cacher))
+                    .route("/idees/{id}/institution", web::post().to(ideaforces::confirmer_institution_idee))
+                    .route("/idees/{id}/verification", web::post().to(ideaforces::refuser_photo))
+                    .route("/reactions", web::post().to(ideaforces::soutenir))
+                    .route("/reactions/{id}", web::put().to(ideaforces::reagir))
+                    .route("/reactions/{id}", web::delete().to(ideaforces::retirer_reaction))
+                    .route("/fil", web::post().to(ideaforces::relayer))
+                    .route("/signalements", web::post().to(ideaforces::signaler))
+                    .route("/avis", web::put().to(ideaforces::donner_avis))
+                    .route("/barometre", web::put().to(ideaforces::repondre_barometre))
+                    .route("/observatoire/notes", web::put().to(ideaforces::noter_pays))
+                    .route("/observatoire/notes", web::delete().to(ideaforces::retirer_note))
+                    .route("/etudes/contributions", web::post().to(ideaforces::contribuer))
+                    .route("/suivis", web::post().to(ideaforces::suivre))
+                    .route("/sponsors", web::post().to(ideaforces::offrir))
+                    .route("/sponsors/{id}/recu", web::post().to(ideaforces::confirmer_recu))
+                    .route("/recompenses/moi", web::get().to(ideaforces::mes_recompenses))
+                    .route("/institutions/code", web::post().to(ideaforces::envoyer_code))
+                    .route("/institutions/confirmer", web::post().to(ideaforces::confirmer_code))
+                    .route("/institutions/moi", web::delete().to(ideaforces::quitter_institution))
+                    .route("/indices/{pays}", web::put().to(ideaforces::enregistrer_indices))
+                    .route("/documents", web::post().to(ideaforces::ajouter_document))
+                    .route("/documents/{id}", web::delete().to(ideaforces::retirer_document))
+                    .route("/comite", web::put().to(ideaforces::enregistrer_comite)),
             )
             // Afrodiapertise : experts, congés sabbatiques et offres d'emploi
             // (migration 95). Membres et vérification dans le même scope :

@@ -119,6 +119,8 @@ async fn main() -> std::io::Result<()> {
     let traducteur = services::traduction::Traducteur::depuis_env();
     // Contrôle des sujets Afrofactcheck : comparaison seule sans ANTHROPIC_API_KEY.
     let controleur = services::controle_sujet::Controleur::depuis_env();
+    // Agent d'Ideaforces : fermé sans ANTHROPIC_API_KEY.
+    let preparateur = services::ideaforces_agent::Preparateur::depuis_env();
 
     // Envois du formulaire de contact, comptés par adresse IP (éphémère, mono-instance)
     let limite_contact = handlers::contact::LimiteContact::new();
@@ -130,6 +132,8 @@ async fn main() -> std::io::Result<()> {
     services::humantech_rappels::demarrer(pool.clone(), smtp_config.clone());
     // Duels échus et votes terminés (migration 97).
     services::factcheck::demarrer(pool.clone());
+    // Ideaforces : synthèses, gagnants des récompenses, baromètre du mois (migration 100).
+    services::ideaforces::demarrer(pool.clone());
 
     // Vidéos d'Africalive dont la conversion a été coupée par un arrêt.
     tokio::spawn(services::videos_africalive::reprendre(pool.clone(), upload_dir.clone()));
@@ -168,6 +172,7 @@ async fn main() -> std::io::Result<()> {
             .app_data(web::Data::new(registre_fil.clone()))
             .app_data(web::Data::new(traducteur.clone()))
             .app_data(web::Data::new(controleur.clone()))
+            .app_data(web::Data::new(preparateur.clone()))
             .app_data(web::Data::new(limite_contact.clone()))
             .app_data(web::PayloadConfig::new(50 * 1024 * 1024))
             .configure(routes::configurer_routes)

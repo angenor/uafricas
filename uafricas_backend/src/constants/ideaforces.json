@@ -1,0 +1,2460 @@
+{
+ "themes": [
+  {
+   "id": "police",
+   "nom": "Intégrité de la police et corruption du quotidien"
+  },
+  {
+   "id": "finances",
+   "nom": "Deniers publics et finances de l’État"
+  },
+  {
+   "id": "communes",
+   "nom": "Communes et gouvernance locale"
+  },
+  {
+   "id": "administration",
+   "nom": "Efficacité de l’administration, célérité des services publics et justice"
+  },
+  {
+   "id": "citoyennete",
+   "nom": "Citoyenneté, participation et valeurs"
+  },
+  {
+   "id": "papiers",
+   "nom": "Papiers, état civil et documents administratifs"
+  },
+  {
+   "id": "paix",
+   "nom": "Paix, sécurité et réconciliation"
+  },
+  {
+   "id": "unite",
+   "nom": "Unité africaine et souveraineté"
+  },
+  {
+   "id": "sante",
+   "nom": "Santé publique"
+  },
+  {
+   "id": "eau",
+   "nom": "Eau et énergie"
+  },
+  {
+   "id": "education",
+   "nom": "Éducation et jeunesse"
+  },
+  {
+   "id": "femmes",
+   "nom": "Femmes, enfants et familles"
+  },
+  {
+   "id": "numerique",
+   "nom": "Numérique : services et paiements"
+  },
+  {
+   "id": "sciences",
+   "nom": "Sciences, recherche et inventions"
+  },
+  {
+   "id": "vie",
+   "nom": "Retraite, protection sociale et conditions de vie"
+  },
+  {
+   "id": "foncier",
+   "nom": "Terrains, titres fonciers et logement"
+  },
+  {
+   "id": "infrastructures",
+   "nom": "Infrastructures publiques et leur entretien"
+  },
+  {
+   "id": "environnement",
+   "nom": "Déchets et environnement"
+  },
+  {
+   "id": "agriculture",
+   "nom": "Agriculture et alimentation"
+  },
+  {
+   "id": "transport",
+   "nom": "Transport et sécurité routière"
+  },
+  {
+   "id": "ressources",
+   "nom": "Ressources naturelles"
+  },
+  {
+   "id": "economie",
+   "nom": "Économie, emploi et ZLECAf"
+  },
+  {
+   "id": "travail",
+   "nom": "Travail, emploi et départs"
+  },
+  {
+   "id": "circulation",
+   "nom": "Circulation des personnes et des biens : les freins précis"
+  },
+  {
+   "id": "tourisme",
+   "nom": "Tourisme"
+  },
+  {
+   "id": "diasporas",
+   "nom": "Retour et installation des diasporas et des afrodescendants"
+  },
+  {
+   "id": "image",
+   "nom": "Image et récits de l’Afrique et des Afrodescendants"
+  },
+  {
+   "id": "ambassadeurs",
+   "nom": "Artistes, sportifs et influenceurs, ambassadeurs de l’Afrique"
+  },
+  {
+   "id": "culture",
+   "nom": "Culture, création et patrimoine"
+  },
+  {
+   "id": "autres",
+   "nom": "Les défis que vous proposez"
+  }
+ ],
+ "defis": [
+  {
+   "titre": "Les rackets aux postes de contrôle routiers",
+   "theme": "police"
+  },
+  {
+   "titre": "Le nombre et l’emplacement des postes de contrôle",
+   "theme": "police"
+  },
+  {
+   "titre": "Les amendes payées sans reçu",
+   "theme": "police"
+  },
+  {
+   "titre": "Les relations entre la police et les citoyens",
+   "theme": "police"
+  },
+  {
+   "titre": "Le contrôle interne des forces de l’ordre",
+   "theme": "police"
+  },
+  {
+   "titre": "La rémunération et les conditions de travail des agents",
+   "theme": "police"
+  },
+  {
+   "titre": "La protection des lanceurs d’alerte",
+   "theme": "police"
+  },
+  {
+   "titre": "L’éducation à l’intégrité dès l’école",
+   "theme": "police"
+  },
+  {
+   "titre": "Les arrestations arbitraires pour obtenir de l’argent",
+   "theme": "police"
+  },
+  {
+   "titre": "Les paiements pour obtenir un document officiel",
+   "theme": "police"
+  },
+  {
+   "titre": "Le permis de conduire obtenu sans examen réel",
+   "theme": "police"
+  },
+  {
+   "titre": "Les recrutements dans la fonction publique contre paiement",
+   "theme": "police"
+  },
+  {
+   "titre": "Les « frais de dossier » illégaux dans les administrations",
+   "theme": "police"
+  },
+  {
+   "titre": "Les prélèvements sur les petits commerçants",
+   "theme": "police"
+  },
+  {
+   "titre": "La corruption dans les aéroports",
+   "theme": "police"
+  },
+  {
+   "titre": "Les détournements de deniers publics dans la fonction publique",
+   "theme": "finances"
+  },
+  {
+   "titre": "Les agents fictifs et les doublons dans les fichiers de paie",
+   "theme": "finances"
+  },
+  {
+   "titre": "L’orientation prioritaire du budget de l’État vers l’investissement",
+   "theme": "finances"
+  },
+  {
+   "titre": "Le train de vie de l’État",
+   "theme": "finances"
+  },
+  {
+   "titre": "La transparence du budget pour les citoyens",
+   "theme": "finances"
+  },
+  {
+   "titre": "Le recouvrement de l’impôt et l’élargissement de l’assiette fiscale",
+   "theme": "finances"
+  },
+  {
+   "titre": "Les exonérations fiscales accordées sans évaluation",
+   "theme": "finances"
+  },
+  {
+   "titre": "L’endettement public et l’usage des emprunts",
+   "theme": "finances"
+  },
+  {
+   "titre": "Les flux financiers illicites et l’évasion fiscale",
+   "theme": "finances"
+  },
+  {
+   "titre": "Les retards de paiement de l’État envers les entreprises",
+   "theme": "finances"
+  },
+  {
+   "titre": "Le contrôle des comptes publics",
+   "theme": "finances"
+  },
+  {
+   "titre": "La récupération des biens mal acquis",
+   "theme": "finances"
+  },
+  {
+   "titre": "Les fonds spéciaux et les caisses non contrôlées",
+   "theme": "finances"
+  },
+  {
+   "titre": "Les marchés passés de gré à gré",
+   "theme": "finances"
+  },
+  {
+   "titre": "Les surfacturations dans les achats publics",
+   "theme": "finances"
+  },
+  {
+   "titre": "L’enrichissement illicite et la déclaration de patrimoine",
+   "theme": "finances"
+  },
+  {
+   "titre": "Les avantages des anciens dirigeants",
+   "theme": "finances"
+  },
+  {
+   "titre": "Les entreprises publiques déficitaires",
+   "theme": "finances"
+  },
+  {
+   "titre": "Les salaires des agents publics payés en retard",
+   "theme": "finances"
+  },
+  {
+   "titre": "L’usage de l’argent public en période électorale",
+   "theme": "finances"
+  },
+  {
+   "titre": "Les détournements de matériels et de médicaments dans les services publics de santé",
+   "theme": "sante"
+  },
+  {
+   "titre": "Les ruptures de stock de médicaments essentiels",
+   "theme": "sante"
+  },
+  {
+   "titre": "Les médicaments contrefaits et la vente de rue",
+   "theme": "sante"
+  },
+  {
+   "titre": "Les paiements informels exigés aux patients",
+   "theme": "sante"
+  },
+  {
+   "titre": "L’absentéisme et la double activité des soignants",
+   "theme": "sante"
+  },
+  {
+   "titre": "L’entretien des équipements médicaux",
+   "theme": "sante"
+  },
+  {
+   "titre": "Le financement de la santé et la couverture maladie",
+   "theme": "sante"
+  },
+  {
+   "titre": "Les soins à l’étranger des dirigeants",
+   "theme": "sante"
+  },
+  {
+   "titre": "L’hygiène hospitalière et les déchets biomédicaux",
+   "theme": "sante"
+  },
+  {
+   "titre": "L’accès aux soins en zone rurale",
+   "theme": "sante"
+  },
+  {
+   "titre": "Le départ des médecins et des infirmiers",
+   "theme": "sante"
+  },
+  {
+   "titre": "Le paiement exigé avant les soins d’urgence",
+   "theme": "sante"
+  },
+  {
+   "titre": "La rétention des patients ou des corps pour impayés",
+   "theme": "sante"
+  },
+  {
+   "titre": "La santé mentale",
+   "theme": "sante"
+  },
+  {
+   "titre": "Les moustiquaires et les produits de prévention revendus",
+   "theme": "sante"
+  },
+  {
+   "titre": "Le manque de sang dans les hôpitaux",
+   "theme": "sante"
+  },
+  {
+   "titre": "Les maladies chroniques",
+   "theme": "sante"
+  },
+  {
+   "titre": "Les certificats médicaux de complaisance",
+   "theme": "sante"
+  },
+  {
+   "titre": "L’entretien des infrastructures publiques",
+   "theme": "infrastructures"
+  },
+  {
+   "titre": "L’entretien des infrastructures routières",
+   "theme": "infrastructures"
+  },
+  {
+   "titre": "Le financement durable de l’entretien routier",
+   "theme": "infrastructures"
+  },
+  {
+   "titre": "La surcharge des camions",
+   "theme": "infrastructures"
+  },
+  {
+   "titre": "Les chantiers inachevés ou abandonnés",
+   "theme": "infrastructures"
+  },
+  {
+   "titre": "La qualité des travaux publics",
+   "theme": "infrastructures"
+  },
+  {
+   "titre": "Le suivi citoyen des chantiers",
+   "theme": "infrastructures"
+  },
+  {
+   "titre": "L’éclairage public",
+   "theme": "infrastructures"
+  },
+  {
+   "titre": "Les caniveaux et l’évacuation des eaux de pluie",
+   "theme": "infrastructures"
+  },
+  {
+   "titre": "Les pistes rurales",
+   "theme": "infrastructures"
+  },
+  {
+   "titre": "Le vol et le vandalisme des équipements publics",
+   "theme": "infrastructures"
+  },
+  {
+   "titre": "Les bâtiments qui s’effondrent",
+   "theme": "infrastructures"
+  },
+  {
+   "titre": "L’inspection des ponts et des ouvrages",
+   "theme": "infrastructures"
+  },
+  {
+   "titre": "La sécurité incendie des marchés",
+   "theme": "infrastructures"
+  },
+  {
+   "titre": "Les toilettes publiques",
+   "theme": "infrastructures"
+  },
+  {
+   "titre": "Les feux de signalisation en panne",
+   "theme": "infrastructures"
+  },
+  {
+   "titre": "Le financement des communes",
+   "theme": "communes"
+  },
+  {
+   "titre": "Les compétences transférées sans les moyens",
+   "theme": "communes"
+  },
+  {
+   "titre": "La fiscalité locale et son recouvrement",
+   "theme": "communes"
+  },
+  {
+   "titre": "Le budget participatif",
+   "theme": "communes"
+  },
+  {
+   "titre": "La transparence des comptes communaux",
+   "theme": "communes"
+  },
+  {
+   "titre": "La gestion des marchés municipaux et des gares routières",
+   "theme": "communes"
+  },
+  {
+   "titre": "Le rôle des autorités traditionnelles",
+   "theme": "communes"
+  },
+  {
+   "titre": "La coopération entre communes",
+   "theme": "communes"
+  },
+  {
+   "titre": "La formation des élus et des agents locaux",
+   "theme": "communes"
+  },
+  {
+   "titre": "Les taxes municipales perçues sans reçu",
+   "theme": "communes"
+  },
+  {
+   "titre": "L’adressage des rues",
+   "theme": "communes"
+  },
+  {
+   "titre": "Les cimetières saturés",
+   "theme": "communes"
+  },
+  {
+   "titre": "La gestion des déchets plastiques",
+   "theme": "environnement"
+  },
+  {
+   "titre": "L’application des interdictions de sacs plastiques",
+   "theme": "environnement"
+  },
+  {
+   "titre": "La collecte des ordures ménagères",
+   "theme": "environnement"
+  },
+  {
+   "titre": "Les dépôts sauvages et le brûlage à l’air libre",
+   "theme": "environnement"
+  },
+  {
+   "titre": "Le recyclage et l’économie circulaire",
+   "theme": "environnement"
+  },
+  {
+   "titre": "Les déchets électroniques",
+   "theme": "environnement"
+  },
+  {
+   "titre": "La responsabilité des producteurs d’emballages",
+   "theme": "environnement"
+  },
+  {
+   "titre": "La pollution de l’air dans les grandes villes",
+   "theme": "environnement"
+  },
+  {
+   "titre": "La déforestation et le charbon de bois",
+   "theme": "environnement"
+  },
+  {
+   "titre": "L’érosion côtière",
+   "theme": "environnement"
+  },
+  {
+   "titre": "Les inondations urbaines",
+   "theme": "environnement"
+  },
+  {
+   "titre": "La pollution des cours d’eau",
+   "theme": "environnement"
+  },
+  {
+   "titre": "Les sachets d’eau en plastique",
+   "theme": "environnement"
+  },
+  {
+   "titre": "La vidange des fosses septiques et les eaux usées",
+   "theme": "environnement"
+  },
+  {
+   "titre": "Les pesticides interdits et dangereux",
+   "theme": "environnement"
+  },
+  {
+   "titre": "L’extraction de sable sur les plages et dans les rivières",
+   "theme": "environnement"
+  },
+  {
+   "titre": "Les feux de brousse",
+   "theme": "environnement"
+  },
+  {
+   "titre": "La pollution sonore",
+   "theme": "environnement"
+  },
+  {
+   "titre": "L’accès à l’eau potable",
+   "theme": "eau"
+  },
+  {
+   "titre": "Les forages en panne",
+   "theme": "eau"
+  },
+  {
+   "titre": "Les coupures d’électricité",
+   "theme": "eau"
+  },
+  {
+   "titre": "Les branchements illégaux et les pertes sur le réseau",
+   "theme": "eau"
+  },
+  {
+   "titre": "L’énergie solaire décentralisée",
+   "theme": "eau"
+  },
+  {
+   "titre": "La cuisson propre",
+   "theme": "eau"
+  },
+  {
+   "titre": "La tarification sociale de l’eau et de l’électricité",
+   "theme": "eau"
+  },
+  {
+   "titre": "Les factures d’électricité estimées",
+   "theme": "eau"
+  },
+  {
+   "titre": "Les subventions aux carburants",
+   "theme": "eau"
+  },
+  {
+   "titre": "Le carburant de contrebande",
+   "theme": "eau"
+  },
+  {
+   "titre": "Le prix de l’eau vendue par les revendeurs",
+   "theme": "eau"
+  },
+  {
+   "titre": "L’absentéisme des enseignants et les classes surchargées",
+   "theme": "education"
+  },
+  {
+   "titre": "Les frais illégaux dans les écoles publiques",
+   "theme": "education"
+  },
+  {
+   "titre": "Les fraudes et les fuites aux examens",
+   "theme": "education"
+  },
+  {
+   "titre": "L’adéquation entre formation et emploi",
+   "theme": "education"
+  },
+  {
+   "titre": "La formation professionnelle et l’apprentissage",
+   "theme": "education"
+  },
+  {
+   "titre": "Les cantines scolaires",
+   "theme": "education"
+  },
+  {
+   "titre": "La scolarisation et le maintien des filles à l’école",
+   "theme": "education"
+  },
+  {
+   "titre": "Les langues africaines à l’école",
+   "theme": "education"
+  },
+  {
+   "titre": "L’état des bâtiments scolaires",
+   "theme": "education"
+  },
+  {
+   "titre": "La recherche et l’enseignement supérieur",
+   "theme": "education"
+  },
+  {
+   "titre": "Les écoles privées non agréées",
+   "theme": "education"
+  },
+  {
+   "titre": "Le harcèlement sexuel dans les écoles et les universités",
+   "theme": "education"
+  },
+  {
+   "titre": "Les années universitaires perturbées",
+   "theme": "education"
+  },
+  {
+   "titre": "Les manuels scolaires",
+   "theme": "education"
+  },
+  {
+   "titre": "Les enfants mendiants et les enfants des rues",
+   "theme": "education"
+  },
+  {
+   "titre": "L’accès à Internet pour apprendre",
+   "theme": "education"
+  },
+  {
+   "titre": "La fuite des cerveaux",
+   "theme": "education"
+  },
+  {
+   "titre": "La répartition des agents publics",
+   "theme": "administration"
+  },
+  {
+   "titre": "Les promotions à l’ancienneté plutôt qu’au mérite",
+   "theme": "administration"
+  },
+  {
+   "titre": "Les objectifs et les résultats des administrations",
+   "theme": "administration"
+  },
+  {
+   "titre": "La formation continue des agents",
+   "theme": "administration"
+  },
+  {
+   "titre": "Les moyens de travail des agents",
+   "theme": "administration"
+  },
+  {
+   "titre": "La ponctualité et la présence au poste",
+   "theme": "administration"
+  },
+  {
+   "titre": "Les doublons entre administrations",
+   "theme": "administration"
+  },
+  {
+   "titre": "Les procédures et les textes dépassés",
+   "theme": "administration"
+  },
+  {
+   "titre": "La coordination entre ministères",
+   "theme": "administration"
+  },
+  {
+   "titre": "Les nominations politiques dans l’administration",
+   "theme": "administration"
+  },
+  {
+   "titre": "Les délais de traitement des dossiers",
+   "theme": "administration"
+  },
+  {
+   "titre": "Le silence de l’administration",
+   "theme": "administration"
+  },
+  {
+   "titre": "Les circuits de signature trop longs",
+   "theme": "administration"
+  },
+  {
+   "titre": "L’absence des responsables qui doivent signer",
+   "theme": "administration"
+  },
+  {
+   "titre": "Les files d’attente",
+   "theme": "administration"
+  },
+  {
+   "titre": "Le suivi de son dossier",
+   "theme": "administration"
+  },
+  {
+   "titre": "Les réclamations des usagers",
+   "theme": "administration"
+  },
+  {
+   "titre": "L’évaluation des services publics par les usagers",
+   "theme": "administration"
+  },
+  {
+   "titre": "La lenteur des procédures judiciaires",
+   "theme": "administration"
+  },
+  {
+   "titre": "La détention préventive prolongée",
+   "theme": "administration"
+  },
+  {
+   "titre": "L’accès au droit pour les plus modestes",
+   "theme": "administration"
+  },
+  {
+   "titre": "Les conflits entre agriculteurs et éleveurs",
+   "theme": "administration"
+  },
+  {
+   "titre": "L’accueil des usagers dans les administrations",
+   "theme": "administration"
+  },
+  {
+   "titre": "La sécurité de proximité",
+   "theme": "administration"
+  },
+  {
+   "titre": "L’exécution des décisions de justice",
+   "theme": "administration"
+  },
+  {
+   "titre": "Les conditions de détention",
+   "theme": "administration"
+  },
+  {
+   "titre": "La justice populaire",
+   "theme": "administration"
+  },
+  {
+   "titre": "L’éloignement des tribunaux",
+   "theme": "administration"
+  },
+  {
+   "titre": "La dématérialisation des démarches administratives",
+   "theme": "numerique"
+  },
+  {
+   "titre": "L’identité numérique",
+   "theme": "numerique"
+  },
+  {
+   "titre": "La numérisation de l’état civil et du cadastre",
+   "theme": "numerique"
+  },
+  {
+   "titre": "Le guichet unique numérique",
+   "theme": "numerique"
+  },
+  {
+   "titre": "Le paiement numérique des impôts, taxes et amendes",
+   "theme": "numerique"
+  },
+  {
+   "titre": "Le versement numérique des salaires et des aides",
+   "theme": "numerique"
+  },
+  {
+   "titre": "L’interopérabilité du paiement mobile",
+   "theme": "numerique"
+  },
+  {
+   "titre": "La fiscalité du paiement mobile",
+   "theme": "numerique"
+  },
+  {
+   "titre": "Les fraudes et escroqueries au paiement mobile",
+   "theme": "numerique"
+  },
+  {
+   "titre": "L’acceptation des paiements numériques par les commerçants",
+   "theme": "numerique"
+  },
+  {
+   "titre": "Le coût d’Internet",
+   "theme": "numerique"
+  },
+  {
+   "titre": "La couverture réseau en zone rurale",
+   "theme": "numerique"
+  },
+  {
+   "titre": "L’inclusion numérique",
+   "theme": "numerique"
+  },
+  {
+   "titre": "La protection des données personnelles",
+   "theme": "numerique"
+  },
+  {
+   "titre": "La cybersécurité des services publics",
+   "theme": "numerique"
+  },
+  {
+   "titre": "Le commerce en ligne et la livraison",
+   "theme": "numerique"
+  },
+  {
+   "titre": "L’économie informelle",
+   "theme": "economie"
+  },
+  {
+   "titre": "L’accès au crédit des PME",
+   "theme": "economie"
+  },
+  {
+   "titre": "La place des entreprises locales dans les marchés publics",
+   "theme": "economie"
+  },
+  {
+   "titre": "La transformation locale des matières premières",
+   "theme": "economie"
+  },
+  {
+   "titre": "La création d’entreprise",
+   "theme": "economie"
+  },
+  {
+   "titre": "Le contenu local dans les grands projets",
+   "theme": "economie"
+  },
+  {
+   "titre": "La vie chère",
+   "theme": "economie"
+  },
+  {
+   "titre": "Le harcèlement des vendeurs ambulants",
+   "theme": "economie"
+  },
+  {
+   "titre": "Les produits contrefaits et de mauvaise qualité",
+   "theme": "economie"
+  },
+  {
+   "titre": "L’accès des femmes au crédit et à la propriété",
+   "theme": "economie"
+  },
+  {
+   "titre": "Les visas entre pays africains",
+   "theme": "circulation"
+  },
+  {
+   "titre": "Le passeport africain et les documents de voyage",
+   "theme": "circulation"
+  },
+  {
+   "titre": "Les délais et les paiements informels aux postes-frontières",
+   "theme": "circulation"
+  },
+  {
+   "titre": "Les horaires et l’organisation des postes-frontières",
+   "theme": "circulation"
+  },
+  {
+   "titre": "La multiplicité des documents pour les marchandises",
+   "theme": "circulation"
+  },
+  {
+   "titre": "Les règles d’origine de la ZLECAf",
+   "theme": "circulation"
+  },
+  {
+   "titre": "Les normes et les certifications non reconnues entre pays",
+   "theme": "circulation"
+  },
+  {
+   "titre": "Le transit des marchandises",
+   "theme": "circulation"
+  },
+  {
+   "titre": "Les coûts et les délais dans les ports",
+   "theme": "circulation"
+  },
+  {
+   "titre": "Les interdictions soudaines d’exporter et les fermetures de frontières",
+   "theme": "circulation"
+  },
+  {
+   "titre": "La circulation des véhicules et l’assurance",
+   "theme": "circulation"
+  },
+  {
+   "titre": "Le coût et la rareté des liaisons aériennes entre pays africains",
+   "theme": "circulation"
+  },
+  {
+   "titre": "Les liaisons routières et ferroviaires entre pays",
+   "theme": "circulation"
+  },
+  {
+   "titre": "Les paiements entre pays africains",
+   "theme": "circulation"
+  },
+  {
+   "titre": "Le coût des transferts d’argent",
+   "theme": "circulation"
+  },
+  {
+   "titre": "Les frais de téléphone et de données à l’étranger",
+   "theme": "circulation"
+  },
+  {
+   "titre": "Le droit de séjour, de travail et d’établissement",
+   "theme": "circulation"
+  },
+  {
+   "titre": "Le signalement des barrières non tarifaires",
+   "theme": "circulation"
+  },
+  {
+   "titre": "Les restrictions de change aux frontières",
+   "theme": "circulation"
+  },
+  {
+   "titre": "Les produits vivriers bloqués aux frontières",
+   "theme": "circulation"
+  },
+  {
+   "titre": "Les franchises de bagages des voyageurs",
+   "theme": "circulation"
+  },
+  {
+   "titre": "Le fret ferroviaire entre pays",
+   "theme": "circulation"
+  },
+  {
+   "titre": "La reconnaissance des cartes grises et des plaques",
+   "theme": "circulation"
+  },
+  {
+   "titre": "Les visas et les formalités pour les touristes",
+   "theme": "tourisme"
+  },
+  {
+   "titre": "Le tourisme des Africains en Afrique",
+   "theme": "tourisme"
+  },
+  {
+   "titre": "Le tourisme de mémoire et des racines",
+   "theme": "tourisme"
+  },
+  {
+   "titre": "L’entretien et la mise en valeur des sites touristiques",
+   "theme": "tourisme"
+  },
+  {
+   "titre": "La qualité de l’accueil et des services",
+   "theme": "tourisme"
+  },
+  {
+   "titre": "Les prix « spécial étrangers » et le harcèlement des visiteurs",
+   "theme": "tourisme"
+  },
+  {
+   "titre": "La sécurité et l’image des destinations",
+   "theme": "tourisme"
+  },
+  {
+   "titre": "Le paiement des touristes",
+   "theme": "tourisme"
+  },
+  {
+   "titre": "Les taxes sur les billets et les nuitées",
+   "theme": "tourisme"
+  },
+  {
+   "titre": "Le tourisme communautaire",
+   "theme": "tourisme"
+  },
+  {
+   "titre": "Les données sur le tourisme",
+   "theme": "tourisme"
+  },
+  {
+   "titre": "Les hébergements sans normes",
+   "theme": "tourisme"
+  },
+  {
+   "titre": "Les guides touristiques non formés",
+   "theme": "tourisme"
+  },
+  {
+   "titre": "Les déplacements des touristes sur place",
+   "theme": "tourisme"
+  },
+  {
+   "titre": "L’exploitation des enfants liée au tourisme",
+   "theme": "tourisme"
+  },
+  {
+   "titre": "Les festivals et les événements culturels",
+   "theme": "tourisme"
+  },
+  {
+   "titre": "Les pertes après récolte",
+   "theme": "agriculture"
+  },
+  {
+   "titre": "Les intrants agricoles subventionnés",
+   "theme": "agriculture"
+  },
+  {
+   "titre": "Le prix payé aux producteurs",
+   "theme": "agriculture"
+  },
+  {
+   "titre": "L’accès des femmes et des jeunes à la terre",
+   "theme": "agriculture"
+  },
+  {
+   "titre": "Les semences paysannes",
+   "theme": "agriculture"
+  },
+  {
+   "titre": "L’irrigation et la maîtrise de l’eau",
+   "theme": "agriculture"
+  },
+  {
+   "titre": "La dépendance aux importations alimentaires",
+   "theme": "agriculture"
+  },
+  {
+   "titre": "Le vol de bétail",
+   "theme": "agriculture"
+  },
+  {
+   "titre": "L’accaparement des terres agricoles",
+   "theme": "agriculture"
+  },
+  {
+   "titre": "Les ravageurs et les maladies des cultures",
+   "theme": "agriculture"
+  },
+  {
+   "titre": "L’assurance des récoltes",
+   "theme": "agriculture"
+  },
+  {
+   "titre": "Le conseil agricole",
+   "theme": "agriculture"
+  },
+  {
+   "titre": "Les accidents de la route",
+   "theme": "transport"
+  },
+  {
+   "titre": "Le contrôle technique des véhicules",
+   "theme": "transport"
+  },
+  {
+   "titre": "Les transports urbains",
+   "theme": "transport"
+  },
+  {
+   "titre": "Les motos-taxis",
+   "theme": "transport"
+  },
+  {
+   "titre": "Les véhicules d’occasion importés",
+   "theme": "transport"
+  },
+  {
+   "titre": "La surcharge des véhicules de transport de passagers",
+   "theme": "transport"
+  },
+  {
+   "titre": "Les gares routières désorganisées",
+   "theme": "transport"
+  },
+  {
+   "titre": "La sécurité des piétons",
+   "theme": "transport"
+  },
+  {
+   "titre": "La fatigue des chauffeurs",
+   "theme": "transport"
+  },
+  {
+   "titre": "La transparence des contrats miniers et pétroliers",
+   "theme": "ressources"
+  },
+  {
+   "titre": "Le partage des revenus avec les communautés locales",
+   "theme": "ressources"
+  },
+  {
+   "titre": "L’orpaillage artisanal",
+   "theme": "ressources"
+  },
+  {
+   "titre": "La pêche illégale",
+   "theme": "ressources"
+  },
+  {
+   "titre": "La protection de la faune et des aires protégées",
+   "theme": "ressources"
+  },
+  {
+   "titre": "L’exploitation illégale du bois",
+   "theme": "ressources"
+  },
+  {
+   "titre": "Le trafic d’espèces sauvages",
+   "theme": "ressources"
+  },
+  {
+   "titre": "La traçabilité des minerais",
+   "theme": "ressources"
+  },
+  {
+   "titre": "Les pensions de retraite trop faibles",
+   "theme": "vie"
+  },
+  {
+   "titre": "Les pensions payées en retard",
+   "theme": "vie"
+  },
+  {
+   "titre": "La gestion des caisses de retraite",
+   "theme": "vie"
+  },
+  {
+   "titre": "Les démarches imposées aux retraités",
+   "theme": "vie"
+  },
+  {
+   "titre": "L’absence de retraite pour les travailleurs de l’informel",
+   "theme": "vie"
+  },
+  {
+   "titre": "Les retraités contraints de continuer à travailler",
+   "theme": "vie"
+  },
+  {
+   "titre": "La prise en charge des personnes âgées",
+   "theme": "vie"
+  },
+  {
+   "titre": "La dégradation du pouvoir d’achat",
+   "theme": "vie"
+  },
+  {
+   "titre": "L’insécurité alimentaire des ménages",
+   "theme": "vie"
+  },
+  {
+   "titre": "Les filets sociaux pour les plus pauvres",
+   "theme": "vie"
+  },
+  {
+   "titre": "L’isolement des personnes âgées",
+   "theme": "vie"
+  },
+  {
+   "titre": "La redevabilité des élus",
+   "theme": "citoyennete"
+  },
+  {
+   "titre": "L’accès à l’information publique",
+   "theme": "citoyennete"
+  },
+  {
+   "titre": "La désinformation",
+   "theme": "citoyennete"
+  },
+  {
+   "titre": "Le civisme au quotidien",
+   "theme": "citoyennete"
+  },
+  {
+   "titre": "La participation des femmes à la décision publique",
+   "theme": "citoyennete"
+  },
+  {
+   "titre": "Les valeurs africaines au service du développement",
+   "theme": "citoyennete"
+  },
+  {
+   "titre": "La transmission des savoirs des anciens",
+   "theme": "citoyennete"
+  },
+  {
+   "titre": "Les consultations citoyennes",
+   "theme": "citoyennete"
+  },
+  {
+   "titre": "L’inclusion des personnes handicapées",
+   "theme": "citoyennete"
+  },
+  {
+   "titre": "Le tribalisme dans la vie publique",
+   "theme": "citoyennete"
+  },
+  {
+   "titre": "Les discours de haine en ligne",
+   "theme": "citoyennete"
+  },
+  {
+   "titre": "Le travail des enfants",
+   "theme": "citoyennete"
+  },
+  {
+   "titre": "Les mariages précoces",
+   "theme": "citoyennete"
+  },
+  {
+   "titre": "La sécurité des journalistes",
+   "theme": "citoyennete"
+  },
+  {
+   "titre": "L’information avant le retour",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "L’accès à la nationalité pour les afrodescendants",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "La double nationalité",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "Les titres de séjour de longue durée",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "L’achat de terrain et la sécurité foncière",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "La sécurisation des investissements de la diaspora",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "L’ouverture de comptes et le transfert de patrimoine",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "La retraite et la protection sociale",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "La reconnaissance des diplômes et des qualifications",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "La scolarisation des enfants",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "L’accès aux soins à l’arrivée",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "Le déménagement et les effets personnels",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "La création d’entreprise par les personnes qui reviennent",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "Le transfert de compétences",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "L’intégration sociale et la pression familiale",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "Le retour des étudiants formés à l’étranger",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "La participation politique des diasporas",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "La mesure du retour et de l’intégration africaine",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "Les maisons construites à distance qui ne voient jamais le jour",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "Les terres familiales et les successions",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "Le permis de conduire obtenu à l’étranger",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "L’accès des binationaux aux emplois publics",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "Le rapatriement des corps",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "Transformer la fuite des cerveaux en circulation des compétences",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "L’argent confié à un proche, puis perdu",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "Investir en famille, avec un écrit",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "Les faux contacts et les intermédiaires",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "Un argent débloqué étape par étape",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "Suivre son projet à distance",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "Porter plainte depuis l’étranger",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "Reconnaître une arnaque avant d’envoyer l’argent",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "Le silence de ceux qui ont été trompés",
+   "theme": "diasporas"
+  },
+  {
+   "titre": "Le dénigrement de l’Afrique pour gagner des vues",
+   "theme": "image"
+  },
+  {
+   "titre": "Critiquer sans dénigrer",
+   "theme": "image"
+  },
+  {
+   "titre": "L’Afrique réduite à la misère et aux guerres",
+   "theme": "image"
+  },
+  {
+   "titre": "L’Afrique racontée par les autres",
+   "theme": "image"
+  },
+  {
+   "titre": "L’Afrique présentée comme un seul pays",
+   "theme": "image"
+  },
+  {
+   "titre": "Les images de pauvreté dans les appels aux dons",
+   "theme": "image"
+  },
+  {
+   "titre": "Les enfants filmés sans accord",
+   "theme": "image"
+  },
+  {
+   "titre": "Les réussites que personne ne montre",
+   "theme": "image"
+  },
+  {
+   "titre": "L’Afrique dans les manuels scolaires du monde",
+   "theme": "image"
+  },
+  {
+   "titre": "Les Afrodescendants au cinéma et dans les séries",
+   "theme": "image"
+  },
+  {
+   "titre": "Le mépris de soi",
+   "theme": "image"
+  },
+  {
+   "titre": "Les fausses vidéos sur l’Afrique",
+   "theme": "image"
+  },
+  {
+   "titre": "Des artistes et des influenceurs ambassadeurs de l’Afrique",
+   "theme": "ambassadeurs"
+  },
+  {
+   "titre": "Une charte des créateurs de contenu",
+   "theme": "ambassadeurs"
+  },
+  {
+   "titre": "Récompenser les contenus qui valorisent l’Afrique",
+   "theme": "ambassadeurs"
+  },
+  {
+   "titre": "La rémunération des créateurs africains",
+   "theme": "ambassadeurs"
+  },
+  {
+   "titre": "Les publicités cachées ou trompeuses",
+   "theme": "ambassadeurs"
+  },
+  {
+   "titre": "Les paris et l’argent facile vantés aux jeunes",
+   "theme": "ambassadeurs"
+  },
+  {
+   "titre": "Les produits éclaircissants et la beauté noire",
+   "theme": "ambassadeurs"
+  },
+  {
+   "titre": "Les insultes et les clashs entre célébrités",
+   "theme": "ambassadeurs"
+  },
+  {
+   "titre": "Les sportifs et les célébrités au service de leur pays",
+   "theme": "ambassadeurs"
+  },
+  {
+   "titre": "La formation des créateurs de contenu",
+   "theme": "ambassadeurs"
+  },
+  {
+   "titre": "Les créateurs de la diaspora, un pont avec le continent",
+   "theme": "ambassadeurs"
+  },
+  {
+   "titre": "Les droits d’auteur des artistes",
+   "theme": "culture"
+  },
+  {
+   "titre": "Le retour des œuvres et des objets africains",
+   "theme": "culture"
+  },
+  {
+   "titre": "Les films et les séries d’Afrique peu diffusés en Afrique",
+   "theme": "culture"
+  },
+  {
+   "titre": "Les langues africaines dans les médias et sur Internet",
+   "theme": "culture"
+  },
+  {
+   "titre": "Les archives en danger",
+   "theme": "culture"
+  },
+  {
+   "titre": "La copie des pagnes et des motifs africains",
+   "theme": "culture"
+  },
+  {
+   "titre": "L’artisanat d’art mal payé",
+   "theme": "culture"
+  },
+  {
+   "titre": "Les salles de spectacle et de cinéma",
+   "theme": "culture"
+  },
+  {
+   "titre": "Des musées pour les habitants",
+   "theme": "culture"
+  },
+  {
+   "titre": "La cuisine et la mode africaines dans le monde",
+   "theme": "culture"
+  },
+  {
+   "titre": "Les ventes multiples de parcelles",
+   "theme": "foncier"
+  },
+  {
+   "titre": "Les faux titres et les faux vendeurs",
+   "theme": "foncier"
+  },
+  {
+   "titre": "Un registre des terrains ouvert à tous",
+   "theme": "foncier"
+  },
+  {
+   "titre": "Le prix et la durée d’un titre foncier",
+   "theme": "foncier"
+  },
+  {
+   "titre": "Les terrains à usage commercial",
+   "theme": "foncier"
+  },
+  {
+   "titre": "Le bornage et les limites entre voisins",
+   "theme": "foncier"
+  },
+  {
+   "titre": "Les lotissements sans autorisation",
+   "theme": "foncier"
+  },
+  {
+   "titre": "Les constructions en zone inondable",
+   "theme": "foncier"
+  },
+  {
+   "titre": "Le terrain des veuves et des orphelins",
+   "theme": "foncier"
+  },
+  {
+   "titre": "Les terres coutumières et la loi",
+   "theme": "foncier"
+  },
+  {
+   "titre": "Les expropriations mal indemnisées",
+   "theme": "foncier"
+  },
+  {
+   "titre": "Bâtir avec les matériaux du pays",
+   "theme": "foncier"
+  },
+  {
+   "titre": "Les courtiers et les démarcheurs",
+   "theme": "foncier"
+  },
+  {
+   "titre": "Les déguerpissements sans relogement",
+   "theme": "foncier"
+  },
+  {
+   "titre": "Les conflits fonciers",
+   "theme": "foncier"
+  },
+  {
+   "titre": "Les quartiers précaires",
+   "theme": "foncier"
+  },
+  {
+   "titre": "La location sans contrat",
+   "theme": "foncier"
+  },
+  {
+   "titre": "Le coût du logement et les cautions exigées",
+   "theme": "foncier"
+  },
+  {
+   "titre": "Les erreurs sur les papiers",
+   "theme": "papiers"
+  },
+  {
+   "titre": "Les faux documents",
+   "theme": "papiers"
+  },
+  {
+   "titre": "Les documents à renouveler sans cesse",
+   "theme": "papiers"
+  },
+  {
+   "titre": "Les pièces déjà connues de l’administration",
+   "theme": "papiers"
+  },
+  {
+   "titre": "Les registres brûlés, perdus ou illisibles",
+   "theme": "papiers"
+  },
+  {
+   "titre": "L’attente du passeport et de la carte d’identité",
+   "theme": "papiers"
+  },
+  {
+   "titre": "Les rabatteurs devant les bureaux",
+   "theme": "papiers"
+  },
+  {
+   "titre": "La légalisation et les traductions de documents",
+   "theme": "papiers"
+  },
+  {
+   "titre": "Les personnes sans nationalité",
+   "theme": "papiers"
+  },
+  {
+   "titre": "Les papiers après un décès",
+   "theme": "papiers"
+  },
+  {
+   "titre": "Le duplicata après un vol ou un incendie",
+   "theme": "papiers"
+  },
+  {
+   "titre": "L’enregistrement des naissances et l’état civil",
+   "theme": "papiers"
+  },
+  {
+   "titre": "Les jugements supplétifs d’acte de naissance",
+   "theme": "papiers"
+  },
+  {
+   "titre": "Les dossiers perdus et l’archivage",
+   "theme": "papiers"
+  },
+  {
+   "titre": "Prévenir les conflits entre communautés",
+   "theme": "paix"
+  },
+  {
+   "titre": "Le recrutement des jeunes par les groupes armés",
+   "theme": "paix"
+  },
+  {
+   "titre": "Les enlèvements contre rançon",
+   "theme": "paix"
+  },
+  {
+   "titre": "Les familles déplacées",
+   "theme": "paix"
+  },
+  {
+   "titre": "Le pardon et la réconciliation",
+   "theme": "paix"
+  },
+  {
+   "titre": "La circulation des armes légères",
+   "theme": "paix"
+  },
+  {
+   "titre": "Les transitions et les changements de pouvoir",
+   "theme": "paix"
+  },
+  {
+   "titre": "La violence pendant les élections",
+   "theme": "paix"
+  },
+  {
+   "titre": "Les gangs et les bandes de quartier",
+   "theme": "paix"
+  },
+  {
+   "titre": "La confiance entre l’armée et la population",
+   "theme": "paix"
+  },
+  {
+   "titre": "Les violences faites aux femmes",
+   "theme": "femmes"
+  },
+  {
+   "titre": "Mourir en donnant la vie",
+   "theme": "femmes"
+  },
+  {
+   "titre": "Les mutilations sexuelles féminines",
+   "theme": "femmes"
+  },
+  {
+   "titre": "Les règles et l’école",
+   "theme": "femmes"
+  },
+  {
+   "titre": "Les grossesses à l’école",
+   "theme": "femmes"
+  },
+  {
+   "titre": "Le travail invisible à la maison",
+   "theme": "femmes"
+  },
+  {
+   "titre": "La garde des petits enfants",
+   "theme": "femmes"
+  },
+  {
+   "titre": "Les petites employées de maison",
+   "theme": "femmes"
+  },
+  {
+   "titre": "Le rôle des pères",
+   "theme": "femmes"
+  },
+  {
+   "titre": "Le coût des mariages et des funérailles",
+   "theme": "femmes"
+  },
+  {
+   "titre": "Les enfants séparés de leurs parents",
+   "theme": "femmes"
+  },
+  {
+   "titre": "Le premier emploi sans piston",
+   "theme": "travail"
+  },
+  {
+   "titre": "Les fausses offres d’emploi",
+   "theme": "travail"
+  },
+  {
+   "titre": "Travailler sans contrat",
+   "theme": "travail"
+  },
+  {
+   "titre": "Les salaires impayés dans le privé",
+   "theme": "travail"
+  },
+  {
+   "titre": "Les accidents du travail",
+   "theme": "travail"
+  },
+  {
+   "titre": "Les stages sans fin et sans salaire",
+   "theme": "travail"
+  },
+  {
+   "titre": "L’exploitation des travailleurs partis à l’étranger",
+   "theme": "travail"
+  },
+  {
+   "titre": "La traversée du désert et de la mer",
+   "theme": "travail"
+  },
+  {
+   "titre": "Les métiers manuels mal considérés",
+   "theme": "travail"
+  },
+  {
+   "titre": "L’emploi des personnes handicapées",
+   "theme": "travail"
+  },
+  {
+   "titre": "L’emploi des jeunes",
+   "theme": "travail"
+  },
+  {
+   "titre": "La perte d’emploi sans protection",
+   "theme": "travail"
+  },
+  {
+   "titre": "Des inventions qui restent au laboratoire",
+   "theme": "sciences"
+  },
+  {
+   "titre": "Fabriquer nos médicaments et nos vaccins",
+   "theme": "sciences"
+  },
+  {
+   "titre": "La médecine traditionnelle étudiée et protégée",
+   "theme": "sciences"
+  },
+  {
+   "titre": "Le coût des brevets",
+   "theme": "sciences"
+  },
+  {
+   "titre": "Des données africaines gardées en Afrique",
+   "theme": "sciences"
+  },
+  {
+   "titre": "L’intelligence artificielle dans nos langues",
+   "theme": "sciences"
+  },
+  {
+   "titre": "Les filles dans les sciences",
+   "theme": "sciences"
+  },
+  {
+   "titre": "Des écoles sans matériel scientifique",
+   "theme": "sciences"
+  },
+  {
+   "titre": "La maintenance des machines importées",
+   "theme": "sciences"
+  },
+  {
+   "titre": "Commercer entre voisins",
+   "theme": "unite"
+  },
+  {
+   "titre": "La dépendance à l’aide",
+   "theme": "unite"
+  },
+  {
+   "titre": "Les accords signés sans débat",
+   "theme": "unite"
+  },
+  {
+   "titre": "Les décisions africaines jamais appliquées",
+   "theme": "unite"
+  },
+  {
+   "titre": "Le rejet des étrangers africains",
+   "theme": "unite"
+  },
+  {
+   "titre": "Une voix commune dans le monde",
+   "theme": "unite"
+  },
+  {
+   "titre": "Apprendre l’histoire de toute l’Afrique",
+   "theme": "unite"
+  }
+ ],
+ "pays": [
+  {
+   "code": "AO",
+   "nom": "Angola",
+   "region": 3
+  },
+  {
+   "code": "BF",
+   "nom": "Burkina Faso",
+   "region": 0
+  },
+  {
+   "code": "BI",
+   "nom": "Burundi",
+   "region": 1
+  },
+  {
+   "code": "BJ",
+   "nom": "Bénin",
+   "region": 0
+  },
+  {
+   "code": "BW",
+   "nom": "Botswana",
+   "region": 3
+  },
+  {
+   "code": "CD",
+   "nom": "RD Congo",
+   "region": 1
+  },
+  {
+   "code": "CF",
+   "nom": "Centrafrique",
+   "region": 1
+  },
+  {
+   "code": "CG",
+   "nom": "Congo",
+   "region": 1
+  },
+  {
+   "code": "CI",
+   "nom": "Côte d’Ivoire",
+   "region": 0
+  },
+  {
+   "code": "CM",
+   "nom": "Cameroun",
+   "region": 1
+  },
+  {
+   "code": "CV",
+   "nom": "Cap-Vert",
+   "region": 0
+  },
+  {
+   "code": "DJ",
+   "nom": "Djibouti",
+   "region": 2
+  },
+  {
+   "code": "DZ",
+   "nom": "Algérie",
+   "region": 4
+  },
+  {
+   "code": "EG",
+   "nom": "Égypte",
+   "region": 4
+  },
+  {
+   "code": "ER",
+   "nom": "Érythrée",
+   "region": 2
+  },
+  {
+   "code": "ET",
+   "nom": "Éthiopie",
+   "region": 2
+  },
+  {
+   "code": "GA",
+   "nom": "Gabon",
+   "region": 1
+  },
+  {
+   "code": "GH",
+   "nom": "Ghana",
+   "region": 0
+  },
+  {
+   "code": "GM",
+   "nom": "Gambie",
+   "region": 0
+  },
+  {
+   "code": "GN",
+   "nom": "Guinée",
+   "region": 0
+  },
+  {
+   "code": "GQ",
+   "nom": "Guinée équatoriale",
+   "region": 1
+  },
+  {
+   "code": "GW",
+   "nom": "Guinée-Bissau",
+   "region": 0
+  },
+  {
+   "code": "KE",
+   "nom": "Kenya",
+   "region": 2
+  },
+  {
+   "code": "KM",
+   "nom": "Comores",
+   "region": 2
+  },
+  {
+   "code": "LR",
+   "nom": "Liberia",
+   "region": 0
+  },
+  {
+   "code": "LS",
+   "nom": "Lesotho",
+   "region": 3
+  },
+  {
+   "code": "LY",
+   "nom": "Libye",
+   "region": 4
+  },
+  {
+   "code": "MA",
+   "nom": "Maroc",
+   "region": 4
+  },
+  {
+   "code": "MG",
+   "nom": "Madagascar",
+   "region": 2
+  },
+  {
+   "code": "ML",
+   "nom": "Mali",
+   "region": 0
+  },
+  {
+   "code": "MR",
+   "nom": "Mauritanie",
+   "region": 4
+  },
+  {
+   "code": "MU",
+   "nom": "Maurice",
+   "region": 2
+  },
+  {
+   "code": "MW",
+   "nom": "Malawi",
+   "region": 3
+  },
+  {
+   "code": "MZ",
+   "nom": "Mozambique",
+   "region": 3
+  },
+  {
+   "code": "NA",
+   "nom": "Namibie",
+   "region": 3
+  },
+  {
+   "code": "NE",
+   "nom": "Niger",
+   "region": 0
+  },
+  {
+   "code": "NG",
+   "nom": "Nigeria",
+   "region": 0
+  },
+  {
+   "code": "RW",
+   "nom": "Rwanda",
+   "region": 2
+  },
+  {
+   "code": "SC",
+   "nom": "Seychelles",
+   "region": 2
+  },
+  {
+   "code": "SD",
+   "nom": "Soudan",
+   "region": 2
+  },
+  {
+   "code": "SL",
+   "nom": "Sierra Leone",
+   "region": 0
+  },
+  {
+   "code": "SN",
+   "nom": "Sénégal",
+   "region": 0
+  },
+  {
+   "code": "SO",
+   "nom": "Somalie",
+   "region": 2
+  },
+  {
+   "code": "SS",
+   "nom": "Soudan du Sud",
+   "region": 2
+  },
+  {
+   "code": "ST",
+   "nom": "Sao Tomé-et-Principe",
+   "region": 1
+  },
+  {
+   "code": "SZ",
+   "nom": "Eswatini",
+   "region": 3
+  },
+  {
+   "code": "TD",
+   "nom": "Tchad",
+   "region": 1
+  },
+  {
+   "code": "TG",
+   "nom": "Togo",
+   "region": 0
+  },
+  {
+   "code": "TN",
+   "nom": "Tunisie",
+   "region": 4
+  },
+  {
+   "code": "TZ",
+   "nom": "Tanzanie",
+   "region": 2
+  },
+  {
+   "code": "UG",
+   "nom": "Ouganda",
+   "region": 2
+  },
+  {
+   "code": "ZA",
+   "nom": "Afrique du Sud",
+   "region": 3
+  },
+  {
+   "code": "ZM",
+   "nom": "Zambie",
+   "region": 3
+  },
+  {
+   "code": "ZW",
+   "nom": "Zimbabwe",
+   "region": 3
+  }
+ ],
+ "regions": [
+  "Afrique de l’Ouest",
+  "Afrique centrale",
+  "Afrique de l’Est",
+  "Afrique australe",
+  "Afrique du Nord"
+ ],
+ "larges": [
+  "Toute l’Afrique",
+  "Afrique de l’Ouest",
+  "Afrique centrale",
+  "Afrique de l’Est",
+  "Afrique australe",
+  "Afrique du Nord",
+  "Afrodescendants et diasporas"
+ ],
+ "ailleurs": [
+  "Mayotte (Comores)",
+  "Anguilla",
+  "Antigua-et-Barbuda",
+  "Aruba",
+  "Bahamas",
+  "Barbade",
+  "Bermudes",
+  "Bonaire",
+  "Cuba",
+  "Curaçao",
+  "Dominique",
+  "Grenade",
+  "Guadeloupe",
+  "Haïti",
+  "Îles Caïmans",
+  "Îles Turques-et-Caïques",
+  "Îles Vierges américaines",
+  "Îles Vierges britanniques",
+  "Jamaïque",
+  "Martinique",
+  "Montserrat",
+  "Porto Rico",
+  "République dominicaine",
+  "Saint-Barthélemy",
+  "Saint-Christophe-et-Niévès",
+  "Saint-Martin",
+  "Saint-Vincent-et-les-Grenadines",
+  "Sainte-Lucie",
+  "Sint Maarten",
+  "Trinité-et-Tobago",
+  "Canada",
+  "États-Unis",
+  "Groenland",
+  "Mexique",
+  "Saint-Pierre-et-Miquelon",
+  "Argentine",
+  "Belize",
+  "Bolivie",
+  "Brésil",
+  "Chili",
+  "Colombie",
+  "Costa Rica",
+  "Équateur",
+  "Guatemala",
+  "Guyana",
+  "Guyane française",
+  "Honduras",
+  "Nicaragua",
+  "Panama",
+  "Paraguay",
+  "Pérou",
+  "Salvador",
+  "Suriname",
+  "Uruguay",
+  "Venezuela",
+  "Albanie",
+  "Allemagne",
+  "Andorre",
+  "Autriche",
+  "Belgique",
+  "Biélorussie",
+  "Bosnie-Herzégovine",
+  "Bulgarie",
+  "Chypre",
+  "Croatie",
+  "Danemark",
+  "Espagne",
+  "Estonie",
+  "Finlande",
+  "France",
+  "La Réunion (France)",
+  "Mayotte (France)",
+  "Grèce",
+  "Hongrie",
+  "Irlande",
+  "Islande",
+  "Italie",
+  "Kosovo",
+  "Lettonie",
+  "Liechtenstein",
+  "Lituanie",
+  "Luxembourg",
+  "Macédoine du Nord",
+  "Malte",
+  "Moldavie",
+  "Monaco",
+  "Monténégro",
+  "Norvège",
+  "Pays-Bas",
+  "Pologne",
+  "Portugal",
+  "Roumanie",
+  "Royaume-Uni",
+  "Russie",
+  "Saint-Marin",
+  "Serbie",
+  "Slovaquie",
+  "Slovénie",
+  "Suède",
+  "Suisse",
+  "Tchéquie",
+  "Ukraine",
+  "Vatican",
+  "Afghanistan",
+  "Arabie saoudite",
+  "Arménie",
+  "Azerbaïdjan",
+  "Bahreïn",
+  "Bangladesh",
+  "Bhoutan",
+  "Birmanie",
+  "Brunei",
+  "Cambodge",
+  "Chine",
+  "Corée du Nord",
+  "Corée du Sud",
+  "Émirats arabes unis",
+  "Géorgie",
+  "Inde",
+  "Indonésie",
+  "Irak",
+  "Iran",
+  "Israël",
+  "Japon",
+  "Jordanie",
+  "Kazakhstan",
+  "Kirghizistan",
+  "Koweït",
+  "Laos",
+  "Liban",
+  "Malaisie",
+  "Maldives",
+  "Mongolie",
+  "Népal",
+  "Oman",
+  "Ouzbékistan",
+  "Pakistan",
+  "Palestine",
+  "Philippines",
+  "Qatar",
+  "Singapour",
+  "Sri Lanka",
+  "Syrie",
+  "Tadjikistan",
+  "Taïwan",
+  "Thaïlande",
+  "Timor oriental",
+  "Turkménistan",
+  "Turquie",
+  "Vietnam",
+  "Yémen",
+  "Australie",
+  "Fidji",
+  "Îles Marshall",
+  "Îles Salomon",
+  "Kiribati",
+  "Micronésie",
+  "Nauru",
+  "Nouvelle-Calédonie",
+  "Nouvelle-Zélande",
+  "Palaos",
+  "Papouasie-Nouvelle-Guinée",
+  "Polynésie française",
+  "Samoa",
+  "Tonga",
+  "Tuvalu",
+  "Vanuatu",
+  "Wallis-et-Futuna"
+ ],
+ "types": [
+  {
+   "id": "citoyen",
+   "nom": "Citoyen ou citoyenne",
+   "institution": false
+  },
+  {
+   "id": "diaspora",
+   "nom": "Membre des diasporas ou afrodescendant",
+   "institution": false
+  },
+  {
+   "id": "etudiant",
+   "nom": "Élève ou étudiant",
+   "institution": false
+  },
+  {
+   "id": "artiste",
+   "nom": "Artiste, créateur de contenu",
+   "institution": false
+  },
+  {
+   "id": "chercheur",
+   "nom": "Chercheur, université",
+   "institution": false
+  },
+  {
+   "id": "association",
+   "nom": "Association, ONG",
+   "institution": false
+  },
+  {
+   "id": "entreprise",
+   "nom": "Entreprise",
+   "institution": false
+  },
+  {
+   "id": "ecole",
+   "nom": "École, enseignants",
+   "institution": false
+  },
+  {
+   "id": "media",
+   "nom": "Média, journaliste",
+   "institution": false
+  },
+  {
+   "id": "administration",
+   "nom": "Administration publique",
+   "institution": true
+  },
+  {
+   "id": "municipalite",
+   "nom": "Municipalité, collectivité locale",
+   "institution": true
+  },
+  {
+   "id": "gouvernement",
+   "nom": "Gouvernement, ministère",
+   "institution": true
+  },
+  {
+   "id": "organisation",
+   "nom": "Organisation régionale ou continentale",
+   "institution": true
+  },
+  {
+   "id": "autre",
+   "nom": "Autre",
+   "institution": false
+  }
+ ],
+ "beneficiaires": [
+  "Tout le monde",
+  "Enfants",
+  "Jeunes",
+  "Femmes",
+  "Anciens",
+  "Agriculteurs",
+  "Commerçants",
+  "Malades",
+  "Personnes handicapées",
+  "Diasporas"
+ ],
+ "couts": [
+  "Rien, sauf du temps",
+  "Une petite cotisation",
+  "Le budget d’un quartier",
+  "Un budget public"
+ ],
+ "forces": [
+  {
+   "id": "probleme",
+   "nom": "Le problème"
+  },
+  {
+   "id": "solution",
+   "nom": "La solution"
+  },
+  {
+   "id": "pas",
+   "nom": "Le premier pas"
+  },
+  {
+   "id": "cout",
+   "nom": "Le coût"
+  },
+  {
+   "id": "exemple",
+   "nom": "La preuve"
+  },
+  {
+   "id": "limite",
+   "nom": "La limite"
+  }
+ ],
+ "pratiques": {
+  "arbres": "Les femmes qui replantent le pays",
+  "banc": "Un banc, une grand‑mère, une oreille",
+  "benin": "La nationalité pour les Afrodescendants",
+  "briques": "Des classes en plastique recyclé",
+  "brouillard": "Boire l’eau du brouillard",
+  "budget": "Le quartier vote le budget",
+  "caboverde": "Payer l’école quand l’emploi suit",
+  "caisse": "La caisse aux trois cadenas",
+  "cheffe": "La cheffe qui renvoie les filles à l’école",
+  "djenne": "Toute la ville au crépissage",
+  "drone": "Le sang arrive par le ciel",
+  "ecoles": "Afficher l’argent de l’école",
+  "fambul": "Se parler autour du feu",
+  "foggara": "L’eau partagée au millimètre",
+  "gando": "Une école en terre, bâtie par le village",
+  "ghana": "L’Année du retour",
+  "huduma": "Tous les papiers sous un même toit",
+  "integrite": "Applaudir les fonctionnaires honnêtes",
+  "jardin": "Le jardin créole",
+  "jemna": "L’oasis qui paie son école",
+  "kigali": "Un pays sans sacs plastiques",
+  "mentors": "Une mère aide une autre mère",
+  "mpesa": "L’argent dans le téléphone",
+  "namibie": "Les habitants gèrent la faune, et le lodge",
+  "niveau": "Une heure par jour, chacun à son niveau",
+  "novissi": "L’aide arrive par téléphone",
+  "panzi": "Soigner, défendre, relever",
+  "parcs": "Le village gagne quand le touriste paie",
+  "patate": "La patate douce qui protège les yeux",
+  "pula": "Garder les diamants pour demain",
+  "rna": "Laisser repousser les arbres",
+  "setsetal": "Set-Setal : les jeunes lavent la ville",
+  "soignantes": "Une soignante dans chaque village",
+  "songhai": "La ferme où rien ne se perd",
+  "sousou": "Le sou-sou, chacun son tour",
+  "telephone": "Le cours de calcul par téléphone",
+  "titres": "Rendre les titres de propriété",
+  "tracka": "Les citoyens suivent les chantiers",
+  "umuganda": "Le samedi où tout le pays s’y met",
+  "wecyclers": "Des points contre du plastique",
+  "zai": "Le zaï, des trous qui font reverdir"
+ },
+ "outils": [
+  "Goodways",
+  "Codimoi",
+  "Afrofactcheck",
+  "Diapertise",
+  "Africalive",
+  "Africa mood"
+ ],
+ "dimensions": [
+  "nationalite",
+  "accueil",
+  "activite",
+  "societe",
+  "circulation",
+  "zlecaf",
+  "textes"
+ ],
+ "barometre": [
+  [
+   "appartenance",
+   "confiance",
+   "zlecaf"
+  ],
+  [
+   "accueil",
+   "nationalite",
+   "installation"
+  ]
+ ],
+ "etudes": [
+  "L’état de l’intégration africaine",
+  "Les barrières non tarifaires vues par les PME",
+  "Les textes nationaux adoptés, pays par pays",
+  "Visas et frontières : les protocoles et leur application",
+  "Revenir s’installer : obstacles et attentes",
+  "Les dispositifs d’accueil : visas, nationalité, diplômes"
+ ]
+}
