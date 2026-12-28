@@ -143,3 +143,10 @@
 .codimoi.nuit .lien-reseau :is(b, small), .codimoi.nuit .echo > p { color: var(--terre); }
 .codimoi.nuit .memoire-lieux .ml-source, .codimoi.nuit .pop-txt em { color: var(--ocre); }
 .codimoi.nuit .echo > p b { color: var(--ocre); }
+
+/* Tour d'Afrique : le proverbe sur un fond uni, le motif en bande au bas de la carte. */
+.codimoi .tour .tissu { padding-bottom: 46px; background: #3a2417; }
+.codimoi .tour .tissu::after { display: block; height: 26px; background: var(--m) 0 100% / 110px; opacity: 0.6; }
+.codimoi .tour .tourner { flex-wrap: nowrap; }
+.codimoi .tour .avance { flex: 0 1 220px; min-width: 0; }
+.codimoi .tour .num { flex: none; }
