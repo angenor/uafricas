@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrodiapertise, humantech, factcheck, goodways, ideaforces, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, codimoi_memoire, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, fil_jeux, guide, aujourdhui, cloche, reactions, publications, coffre, coffre_acces, i18n, identite, contact};
+use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrodiapertise, humantech, factcheck, goodways, ideaforces, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, codimoi_memoire, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, fil_jeux, fil_questions, guide, aujourdhui, cloche, reactions, publications, coffre, coffre_acces, i18n, identite, contact};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -630,6 +630,9 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     // Relecture des publications du fil (migration 83)
                     .route("/fil/publications", web::get().to(admin::publications_fil::lister))
                     .route("/fil/publications/{id}/decision", web::put().to(admin::publications_fil::decider))
+                    // Questions d'engagement du fil (migration 104).
+                    .route("/fil/questions", web::get().to(admin::questions_fil::lister))
+                    .route("/fil/questions/{cle}", web::put().to(admin::questions_fil::modifier))
                     // Audit & Logs
                     .route("/audit", web::get().to(admin::audit::lister_audit))
                     .route("/audit/{id}", web::get().to(admin::audit::obtenir_audit))
@@ -1076,6 +1079,11 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
             .route("/fil/jeux/langue/{epreuve_id}", web::post().to(fil_jeux::repondre_langue))
             .route("/fil/jeux/cuisine", web::get().to(fil_jeux::marche_cuisine))
             .route("/fil/jeux/cuisine/{slug}", web::post().to(fil_jeux::verifier_panier))
+            // « Engager sur le fil » (migration 104).
+            .route("/fil/questions/{cle}/gestes", web::post().to(fil_questions::geste))
+            .route("/fil/questions/{cle}/chercher", web::get().to(fil_questions::chercher))
+            .route("/moi/questions/profils", web::get().to(fil_questions::lire_profils))
+            .route("/moi/questions/profils", web::put().to(fil_questions::choisir_profils))
             // « Aujourd'hui pour vous » (fil v2, étape 7)
             .route("/fil/aujourdhui", web::get().to(aujourdhui::lire))
             .route("/moi/encarts/{encart}", web::put().to(aujourdhui::regler))

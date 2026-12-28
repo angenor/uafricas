@@ -23,6 +23,7 @@ use serde_json::{json, Value};
 use sqlx::PgPool;
 use uuid::Uuid;
 
+use crate::services::fil_questions::{self, Tirage};
 use crate::errors::ApiErreur;
 use crate::handlers::{
     afrolang, annonces, codimoi, element_social, evenements, experts, fiche_pays_social, fil_contenus,
@@ -234,10 +235,15 @@ async fn composer(
 
     let t = Utc::now();
     let contexte = charger_lecteur(pool.get_ref(), lecteur).await;
-    let (fiches, ajouts) = collecter(req, pool, lecteur, &contexte, choix).await;
+    let (fiches, mut ajouts) = collecter(req, pool, lecteur, &contexte, choix).await;
+    // Les questions n'entrent que dans le fil complet.
+    if choix.envie.is_none() && choix.application.is_none() && choix.mots.is_none() {
+        ajouts.questions = Tirage::nouveau(fil_questions::preparer(pool.get_ref(), lecteur, t.date_naive()).await);
+    }
     let reglage = sqlx::query_as::<_, Reglage>(
         "SELECT jeu_premier, jeu_pas, application_premier, application_pas, decouvrir_premier, decouvrir_pas,
-                partenaire_premier, partenaire_ecart, bienvenue_rang, profil_premier, profil_pas, engager_pas
+                partenaire_premier, partenaire_ecart, bienvenue_rang, profil_premier, profil_pas, engager_pas,
+                question_premier, question_pas
            FROM social.fil_reglage WHERE id",
     )
     .fetch_optional(pool.get_ref())
@@ -297,6 +303,9 @@ fn sortie(e: Element, noms_langues: &HashMap<String, String>) -> Value {
         Element::Application(id) => json!({ "cle": format!("application-{id}"), "genre": "application", "sorte": "application", "application": id }),
         Element::Bienvenue => json!({ "cle": "bienvenue", "genre": "bienvenue", "sorte": "bienvenue" }),
         Element::Profil => json!({ "cle": "profil", "genre": "profil", "sorte": "profil" }),
+        Element::Question(q) => json!({
+            "cle": format!("question-{}", q.cle), "genre": "question", "sorte": "question", "application": q.application, "donnee": q.donnee,
+        }),
         Element::Engager => json!({ "cle": "engager", "genre": "engager", "sorte": "engager" }),
     }
 }

@@ -272,6 +272,7 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
         acces: ['publication.moderer'],
         entrees: [
           { libelle: 'Publications du fil', icone: 'pen-to-square', route: '/admin/fil/publications', file: 'publications_fil', attente: ['publication du fil à relire', 'publications du fil à relire'], motsCles: ['fil', 'relecture', 'photos', 'signalements', 'modération'] },
+          { libelle: 'Questions du fil', icone: 'circle-question', route: '/admin/fil/questions', motsCles: ['engager', 'invitations', 'votes', 'vérifier', 'cherché et absent'] },
         ],
       },
       {

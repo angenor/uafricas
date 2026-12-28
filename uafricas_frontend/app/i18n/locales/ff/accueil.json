@@ -932,5 +932,33 @@
   "haut_du_fil": {
     "libelle": "Haut du fil",
     "aria": "Revenir en haut du fil"
+  },
+  "questions": {
+    "moins": "Ustu naamne bano ɗee",
+    "mon_profil": "Heftinirde am",
+    "entendu": "Min nanii: naamne seeɗa dow {nom}.",
+    "un_mot": "Windu kalma",
+    "un_pays": "Windu lesdi",
+    "chercher": "Yiitu",
+    "rien": "Walaa ko yiitaa dow « {terme} ».",
+    "trouves": "Jaabawol {n} | Jaabawuuji {n}",
+    "avis": "Humpito {n} wi’ii jaŋirde ndee. | Humpitooji {n} mbi’ii jaŋirde ndee.",
+    "erreur": "Neldol ngol yahaay. Fuɗɗito.",
+    "pays_inconnu": "Lesdi ndii annndaaka. Ƴeewtu binndol ngol.",
+    "votre_mot": "Windu jaabawol maa",
+    "publier": "Ƴeewtu, saaktu",
+    "voix": "Daande {n} | Daaɗe {n}",
+    "mon_choix": "suɓol maa",
+    "profil": {
+      "surtitre": "Ngam min mbolwda e maa no haani",
+      "titre": "Toy njaabotoɗaa?",
+      "aide": "Ma min naamne naamne potɗe e maa. Walaa goɗɗo yi’ata suɓol ngol, aɗa waawi suɓaade ɗiɗi.",
+      "continent": "Mi don joɗi Afirik",
+      "diaspora": "Mi jeyaaɗo diaspora",
+      "afrodescendant": "Mi iwdi Afirik",
+      "enregistrer": "Resu",
+      "rien_dire": "Mi yiɗaa wi’de",
+      "merci": "Windaama. Naamne garooje ɗee ɗowtan ɗum."
+    }
   }
 }

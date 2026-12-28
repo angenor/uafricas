@@ -932,5 +932,33 @@
   "haut_du_fil": {
     "libelle": "Arriba",
     "aria": "Volver al inicio del muro"
+  },
+  "questions": {
+    "moins": "Menos preguntas como esta",
+    "mon_profil": "Mi perfil",
+    "entendu": "Entendido: menos preguntas sobre {nom}.",
+    "un_mot": "Escriba una palabra",
+    "un_pays": "Escriba un país",
+    "chercher": "Buscar",
+    "rien": "No se encontró nada para «{terme}».",
+    "trouves": "{n} resultado | {n} resultados",
+    "avis": "{n} aviso menciona esta escuela. | {n} avisos mencionan esta escuela.",
+    "erreur": "No se pudo enviar. Inténtelo de nuevo.",
+    "pays_inconnu": "No reconocemos este país. Revise la ortografía.",
+    "votre_mot": "Escriba su respuesta",
+    "publier": "Revisar y publicar",
+    "voix": "{n} voto | {n} votos",
+    "mon_choix": "su elección",
+    "profil": {
+      "surtitre": "Para hablarle mejor",
+      "titre": "¿Desde dónde nos responde?",
+      "aide": "El hilo le hará preguntas que le correspondan. Nadie más ve esta elección y puede marcar dos.",
+      "continent": "Vivo en África",
+      "diaspora": "Soy de la diáspora",
+      "afrodescendant": "Soy afrodescendiente",
+      "enregistrer": "Guardar",
+      "rien_dire": "Prefiero no decirlo",
+      "merci": "Anotado. Las próximas preguntas lo tendrán en cuenta."
+    }
   }
 }

@@ -932,5 +932,33 @@
   "haut_du_fil": {
     "libelle": "Haut du fil",
     "aria": "Revenir en haut du fil"
+  },
+  "questions": {
+    "moins": "Rage irin waɗannan tambayoyi",
+    "mon_profil": "Bayanina",
+    "entendu": "An ji: tambayoyi kaɗan game da {nom}.",
+    "un_mot": "Rubuta kalma",
+    "un_pays": "Rubuta ƙasa",
+    "chercher": "Nema",
+    "rien": "Ba a sami komai ba game da “{terme}”.",
+    "trouves": "Sakamako {n} | Sakamako {n}",
+    "avis": "Sanarwa {n} ta ambaci wannan makaranta. | Sanarwa {n} sun ambaci wannan makaranta.",
+    "erreur": "Ba a iya aikawa ba. Sake gwadawa.",
+    "pays_inconnu": "Ba a gane wannan ƙasa ba. Duba rubutun.",
+    "votre_mot": "Rubuta amsarka",
+    "publier": "Sake dubawa ka wallafa",
+    "voix": "Ƙuri’a {n} | Ƙuri’u {n}",
+    "mon_choix": "zaɓinka",
+    "profil": {
+      "surtitre": "Domin mu yi maka magana da kyau",
+      "titre": "Daga ina kake amsawa?",
+      "aide": "Shafin zai yi maka tambayoyin da suka dace da kai. Ba wanda yake ganin wannan zaɓi, kuma za ka iya zaɓar biyu.",
+      "continent": "Ina zaune a Afirka",
+      "diaspora": "Ni ɗan Afirka ne mazaunin waje",
+      "afrodescendant": "Ni mai asalin Afirka ne",
+      "enregistrer": "Adana",
+      "rien_dire": "Ba zan faɗa ba",
+      "merci": "An adana. Tambayoyi na gaba za su yi la’akari da shi."
+    }
   }
 }

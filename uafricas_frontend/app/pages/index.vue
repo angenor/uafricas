@@ -259,10 +259,13 @@ const publierDepuisLeFil = async (donnees: BrouillonCodimoi & { hashtags: string
 const publicationOuverte = ref(false)
 const fichiersDepart = ref<File[]>([])
 
+const texteDepart = ref('')
+
 /** Un visiteur peut lire le fil, pas y publier : il se connecte d'abord. */
-const ouvrirPublication = (fichiers: File[]) => {
+const ouvrirPublication = (fichiers: File[], texte = '') => {
   if (!userStore.isAuthenticated) return redirigerVersConnexion()
   fichiersDepart.value = fichiers
+  texteDepart.value = texte
   publicationOuverte.value = true
 }
 
@@ -405,7 +408,7 @@ onMounted(async () => {
       <!-- Toujours rendue, même pour un visiteur : le cercle « + » est une entrée en soi. -->
       <AfricansRangeeAfricanites :groupes="africanites" @publier="ouvrirAfricanite()" @defi="ouvrirDefiDuJour" @ouvrir="ouvrirVisionneuse" />
 
-      <FilPublier @ecrire="ouvrirPublication" @proverbe="ouvrirComposeur()" />
+      <FilPublier @ecrire="ouvrirPublication($event)" @proverbe="ouvrirComposeur()" />
 
       <!-- Téléphone et tablette : les envies en pastilles, au nom seul. -->
       <FilMesEnvies
@@ -479,6 +482,7 @@ onMounted(async () => {
             @copier="copierLien"
             @retiree="retirerCarte"
             @message="notifier"
+            @ecrire="ouvrirPublication([], $event)"
           />
         </div>
 
@@ -520,7 +524,7 @@ onMounted(async () => {
       @duel="ouvrirDuel"
     />
     <FilFenetreDuel v-model="duelOuvert" :defi="defiDuel" @lance="(m: string) => { notifier(m); encartDefi?.recharger() }" />
-    <FilFenetrePublier v-model="publicationOuverte" :fichiers="fichiersDepart" @publiee="apresPublication" />
+    <FilFenetrePublier v-model="publicationOuverte" :fichiers="fichiersDepart" :texte-depart="texteDepart" @publiee="apresPublication" />
 
     <AfricansVisionneuseAfricanite
       v-model="visionneuseOuverte"

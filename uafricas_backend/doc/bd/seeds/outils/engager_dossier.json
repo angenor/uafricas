@@ -1,0 +1,7519 @@
+[
+ {
+  "app": null,
+  "sec": null,
+  "texte": "Engager sur le fil d’actualités"
+ },
+ {
+  "app": null,
+  "sec": null,
+  "texte": "Des questions et des illustrations qui donnent envie de découvrir les applications d’AfricanS"
+ },
+ {
+  "app": null,
+  "sec": null,
+  "texte": "332 invitations et 115 questions à vérifier, pour trois profils, 68 votes, 68 mots à donner, 51 accroches et 17 illustrations"
+ },
+ {
+  "app": null,
+  "sec": null,
+  "texte": "Dossier préparé le 27 décembre 2026, après relecture des 17 applications sur africans-world.org."
+ },
+ {
+  "app": "L’idée en une page",
+  "sec": null,
+  "texte": "Toutes les dix photos, le fil pose une question qui parle de la personne. Elle répond d’un geste, reçoit un mot gentil, puis un seul bouton l’amène à la bonne page. Si elle ne clique pas, elle a quand même passé un bon moment."
+ },
+ {
+  "app": "L’idée en une page",
+  "sec": null,
+  "ligne": [
+   [
+    "Format"
+   ],
+   [
+    "Ce que c’est"
+   ],
+   [
+    "Quand l’utiliser"
+   ]
+  ]
+ },
+ {
+  "app": "L’idée en une page",
+  "sec": null,
+  "ligne": [
+   [
+    "Inviter"
+   ],
+   [
+    "Une question sur la vie de la personne. Chaque réponse a son mot en retour."
+   ],
+   [
+    "Pour faire découvrir une application qu’elle n’utilise pas encore."
+   ]
+  ]
+ },
+ {
+  "app": "L’idée en une page",
+  "sec": null,
+  "ligne": [
+   [
+    "Vérifier"
+   ],
+   [
+    "Une question dont la réponse est dans l’application : « Votre langue est-elle sur la liste ? Vérifiez. »"
+   ],
+   [
+    "Pour faire entrer dans l’application par la curiosité. Si quelque chose manque, la personne peut l’ajouter."
+   ]
+  ]
+ },
+ {
+  "app": "L’idée en une page",
+  "sec": null,
+  "ligne": [
+   [
+    "Voter"
+   ],
+   [
+    "Un avis en un geste. Les résultats s’affichent avec de vraies voix."
+   ],
+   [
+    "Pour réveiller le fil, à toute heure."
+   ]
+  ]
+ },
+ {
+  "app": "L’idée en une page",
+  "sec": null,
+  "ligne": [
+   [
+    "Illustrer"
+   ],
+   [
+    "Une carte dessinée, une phrase, un bouton."
+   ],
+   [
+    "Pour changer d’air entre des photos qui se ressemblent."
+   ]
+  ]
+ },
+ {
+  "app": "L’idée en une page",
+  "sec": null,
+  "ligne": [
+   [
+    "Donner un mot"
+   ],
+   [
+    "Une réponse courte, qui nourrit l’application."
+   ],
+   [
+    "Le soir et le week-end, quand on a le temps."
+   ]
+  ]
+ },
+ {
+  "app": "L’idée en une page",
+  "sec": "Le bon rythme",
+  "texte": "Une question toutes les dix photos ou publications, jamais plus."
+ },
+ {
+  "app": "L’idée en une page",
+  "sec": "Le bon rythme",
+  "texte": "Jamais deux fois la même application dans la même visite."
+ },
+ {
+  "app": "L’idée en une page",
+  "sec": "Le bon rythme",
+  "texte": "Jamais deux « mots à donner » de suite."
+ },
+ {
+  "app": "L’idée en une page",
+  "sec": "Le bon rythme",
+  "texte": "Une invitation n’est posée qu’une fois. Si la personne utilise déjà l’application, on lui en présente une autre."
+ },
+ {
+  "app": "L’idée en une page",
+  "sec": "Le bon rythme",
+  "texte": "Rien après une annonce de deuil ou une nouvelle grave."
+ },
+ {
+  "app": "Trois profils, trois façons de demander",
+  "sec": null,
+  "texte": "La même idée ne se demande pas de la même manière à une personne qui vit à Bamako, à Montréal ou à Fort-de-France. Chaque invitation existe donc pour trois profils."
+ },
+ {
+  "app": "Trois profils, trois façons de demander",
+  "sec": null,
+  "ligne": [
+   [
+    "Profil"
+   ],
+   [
+    "Qui"
+   ],
+   [
+    "Exemple, dans AfroLang"
+   ]
+  ]
+ },
+ {
+  "app": "Trois profils, trois façons de demander",
+  "sec": null,
+  "ligne": [
+   [
+    "Africain du continent"
+   ],
+   [
+    "Il vit en Afrique."
+   ],
+   [
+    "Votre enfant parle-t-il votre langue maternelle à la maison ?"
+   ]
+  ]
+ },
+ {
+  "app": "Trois profils, trois façons de demander",
+  "sec": null,
+  "ligne": [
+   [
+    "Africain de la diaspora"
+   ],
+   [
+    "Il vient d’Afrique, ou ses parents, et vit ailleurs."
+   ],
+   [
+    "Votre enfant, qui grandit loin du pays, parle-t-il une de vos langues maternelles d’Afrique ?"
+   ]
+  ]
+ },
+ {
+  "app": "Trois profils, trois façons de demander",
+  "sec": null,
+  "ligne": [
+   [
+    "Afrodescendant"
+   ],
+   [
+    "Ses ancêtres sont venus d’Afrique, souvent par la traite. Il vit aux Antilles, au Brésil, aux États-Unis, à La Réunion…"
+   ],
+   [
+    "Votre enfant parle-t-il la langue ou le créole de vos grands-parents ?"
+   ]
+  ]
+ },
+ {
+  "app": "Trois profils, trois façons de demander",
+  "sec": "Comment le site choisit",
+  "texte": "La personne choisit elle-même son profil, en un geste. Elle peut en changer, ou ne rien dire."
+ },
+ {
+  "app": "Trois profils, trois façons de demander",
+  "sec": "Comment le site choisit",
+  "texte": "Sans réponse, le fil montre seulement les questions « Pour les trois profils », les votes et les illustrations."
+ },
+ {
+  "app": "Trois profils, trois façons de demander",
+  "sec": "Comment le site choisit",
+  "texte": "Une personne peut se reconnaître dans deux profils : elle voit alors les deux."
+ },
+ {
+  "app": "Trois profils, trois façons de demander",
+  "sec": "Comment le site choisit",
+  "texte": "On ne devine jamais un profil d’après un nom, une photo ou une adresse."
+ },
+ {
+  "app": "Trois profils, trois façons de demander",
+  "sec": "Comment le site choisit",
+  "texte": "Le profil sert à choisir les questions. Il n’est montré à personne sans l’accord de la personne."
+ },
+ {
+  "app": "Trois profils, trois façons de demander",
+  "sec": "Et les votes, les mots et les accroches ?",
+  "texte": "Ils conviennent aux trois profils. « Votre pays » et « chez vous » désignent le lieu que la personne considère comme le sien."
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "texte": "Une question touche davantage quand elle suit une image qui lui ressemble. Si le sujet de la photo n’est pas connu, le site choisit au hasard."
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Après une image de…"
+   ],
+   [
+    "Application"
+   ],
+   [
+    "Question à poser"
+   ]
+  ]
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Un marché, un étal, un panier"
+   ],
+   [
+    "AfroZmarket"
+   ],
+   [
+    "Vendez-vous quelque chose qui plairait dans un autre pays d’Afrique ?"
+   ]
+  ]
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Une photo de famille, un ancien album"
+   ],
+   [
+    "Rootstree"
+   ],
+   [
+    "Connaissez-vous le prénom de vos quatre grands-parents ?"
+   ]
+  ]
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Une personne âgée"
+   ],
+   [
+    "Humantech"
+   ],
+   [
+    "Connaissez-vous un ancien dont les histoires méritent d’être gardées ?"
+   ]
+  ]
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Un enfant à l’école"
+   ],
+   [
+    "AfroLang"
+   ],
+   [
+    "Votre enfant parle-t-il une de vos langues maternelles d’Afrique ?"
+   ]
+  ]
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Un plat, une recette"
+   ],
+   [
+    "Afripulse"
+   ],
+   [
+    "Un ami vient une semaine dans votre pays. Sauriez-vous où l’emmener ?"
+   ]
+  ]
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Un monument, un paysage"
+   ],
+   [
+    "Afripulse"
+   ],
+   [
+    "Y a-t-il chez vous un lieu magnifique que personne ne connaît ?"
+   ]
+  ]
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Un objet ancien, un masque, un tissu"
+   ],
+   [
+    "Codimoi"
+   ],
+   [
+    "Votre famille a-t-elle un objet que vous souhaitez conserver ou partager pour l’avenir ?"
+   ]
+  ]
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Un village, une maison en terre"
+   ],
+   [
+    "Codimoi"
+   ],
+   [
+    "Votre village a-t-il un site ou un objet historique à faire connaître et à préserver ?"
+   ]
+  ]
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Une danse, un concert, un mariage"
+   ],
+   [
+    "Afroculture"
+   ],
+   [
+    "Vos enfants ont-ils déjà vu danser une danse de votre région ?"
+   ]
+  ]
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Une photo de classe ou de groupe"
+   ],
+   [
+    "Africonnect"
+   ],
+   [
+    "Votre classe d’école primaire s’est-elle déjà réunie ?"
+   ]
+  ]
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Un départ, un aéroport, une valise"
+   ],
+   [
+    "Africonnect"
+   ],
+   [
+    "Avez-vous perdu un ami en changeant de pays ?"
+   ]
+  ]
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Un artisan au travail"
+   ],
+   [
+    "Humantech"
+   ],
+   [
+    "Exercez-vous un métier que peu de jeunes apprennent encore ?"
+   ]
+  ]
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Une rue abîmée, une coupure, une file d’attente"
+   ],
+   [
+    "Ideaforces"
+   ],
+   [
+    "Avez-vous déjà fait la queue une journée entière pour un papier ?"
+   ]
+  ]
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Un quartier propre, une entraide"
+   ],
+   [
+    "Goodways"
+   ],
+   [
+    "Dans votre quartier, qui fait du bien sans que personne ne le remercie ?"
+   ]
+  ]
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Une information qui choque"
+   ],
+   [
+    "Afrofactcheck"
+   ],
+   [
+    "Avez-vous déjà partagé une information sur l’Afrique avant de la vérifier ?"
+   ]
+  ]
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Un livre, un étudiant"
+   ],
+   [
+    "Librafrica"
+   ],
+   [
+    "Avez-vous écrit un mémoire ou un rapport qui dort dans un tiroir ?"
+   ]
+  ]
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Un diplôme, une remise de prix"
+   ],
+   [
+    "Muniversa"
+   ],
+   [
+    "Votre diplôme vous sert-il vraiment dans votre travail ?"
+   ]
+  ]
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Une machine, un bricolage, une invention"
+   ],
+   [
+    "Africans International"
+   ],
+   [
+    "Avez-vous déjà réparé, bricolé ou inventé quelque chose que vos voisins utilisent ?"
+   ]
+  ]
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Une chanson, un clip"
+   ],
+   [
+    "Vidafrica"
+   ],
+   [
+    "Aimez-vous une chanson africaine dont vous ne comprenez pas les paroles ?"
+   ]
+  ]
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Un hôpital, un chantier, une salle de classe"
+   ],
+   [
+    "Afrodiapertise"
+   ],
+   [
+    "Votre métier pourrait-il servir dans une ville d’Afrique ?"
+   ]
+  ]
+ },
+ {
+  "app": "Quelle question après quelle image ?",
+  "sec": null,
+  "ligne": [
+   [
+    "Une vidéo de cuisine ou de bricolage"
+   ],
+   [
+    "Africalive"
+   ],
+   [
+    "Savez-vous faire quelque chose que les gens vous demandent toujours de montrer ?"
+   ]
+  ]
+ },
+ {
+  "app": "Les 17 applications",
+  "sec": null,
+  "texte": "Chaque application a sa carte illustrée, sa subtilité, ses invitations, ses questions à vérifier, ses votes, ses mots à donner et ses accroches. Cliquez sur un nom pour y aller."
+ },
+ {
+  "app": "Les 17 applications",
+  "sec": null,
+  "texte": "AfroLang : entendre, parler et transmettre 2 201 langues africaines et afrodescendantes."
+ },
+ {
+  "app": "Les 17 applications",
+  "sec": null,
+  "texte": "Codimoi : garder les proverbes, les citations, l’histoire et les bonnes pratiques, avec leur sens."
+ },
+ {
+  "app": "Les 17 applications",
+  "sec": null,
+  "texte": "Afroculture : trouver un centre culturel africain et afrodescendant."
+ },
+ {
+  "app": "Les 17 applications",
+  "sec": null,
+  "texte": "Rootstree : construire son arbre, en sécurité."
+ },
+ {
+  "app": "Les 17 applications",
+  "sec": null,
+  "texte": "Africonnect : retrouver une personne perdue de vue."
+ },
+ {
+  "app": "Les 17 applications",
+  "sec": null,
+  "texte": "Afripulse : booster le tourisme en Afrique."
+ },
+ {
+  "app": "Les 17 applications",
+  "sec": null,
+  "texte": "AfroZmarket : voir qui produit et qui achète, filière par filière, et publier une annonce."
+ },
+ {
+  "app": "Les 17 applications",
+  "sec": null,
+  "texte": "Afrodiapertise : offrir ou trouver un savoir-faire."
+ },
+ {
+  "app": "Les 17 applications",
+  "sec": null,
+  "texte": "Afrofactcheck : démonter les idées reçues en jouant."
+ },
+ {
+  "app": "Les 17 applications",
+  "sec": null,
+  "texte": "Ideaforces : proposer une solution, ou poser un problème."
+ },
+ {
+  "app": "Les 17 applications",
+  "sec": null,
+  "texte": "Goodways : mettre en lumière ce qui marche déjà."
+ },
+ {
+  "app": "Les 17 applications",
+  "sec": null,
+  "texte": "Africalive : le cadre de vie des applications."
+ },
+ {
+  "app": "Les 17 applications",
+  "sec": null,
+  "texte": "Humantech : rencontrer une « bibliothèque vivante »."
+ },
+ {
+  "app": "Les 17 applications",
+  "sec": null,
+  "texte": "Librafrica : chercher et déposer études, recherches, mémoires, thèses, rapports, livres et articles."
+ },
+ {
+  "app": "Les 17 applications",
+  "sec": null,
+  "texte": "Muniversa : un centre de capacitation de masse sur les enjeux de développement de l’Afrique, et le lieu où l’on fait connaître les formations gratuites utiles au continent."
+ },
+ {
+  "app": "Les 17 applications",
+  "sec": null,
+  "texte": "Africans International : valoriser une initiative ou la faire connaître."
+ },
+ {
+  "app": "Les 17 applications",
+  "sec": null,
+  "texte": "Vidafrica : regarder et proposer musiques, clips et films, avec des sous-titres, pour entendre les langues d’origine."
+ },
+ {
+  "app": "AfroLang",
+  "sec": null,
+  "texte": "Entendre, parler et transmettre 2 201 langues africaines et afrodescendantes. On y trouve de vraies voix, un lexique, 75 alliances entre peuples et un collier de perles. Ouvrir AfroLang"
+ },
+ {
+  "app": "AfroLang",
+  "sec": "La subtilité",
+  "texte": "Une langue ne meurt pas d’un coup. Elle s’arrête quand un parent choisit, par amour, de parler à son enfant la langue de l’école. Dans AfroLang, on peut parler en direct avec des natifs, et garder la voix d’un aîné."
+ },
+ {
+  "app": "AfroLang",
+  "sec": "La subtilité",
+  "texte": "À qui cela sert : Parents, enfants nés ailleurs, enseignants, derniers locuteurs."
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent et diaspora : Avez-vous un jour décidé de ne pas parler votre langue à votre enfant ?",
+    "Afrodescendant : Vos aînés ont-ils cessé un jour de transmettre leur langue ou leur créole ?"
+   ],
+   [
+    "Oui : Beaucoup l’ont fait pour bien faire. On peut encore changer d’avis.",
+    "Cela s’est fait tout seul : Cinq minutes par jour suffisent pour revenir.",
+    "Jamais : Dites aux autres comment vous avez tenu."
+   ],
+   [
+    "Reprendre, un mot à la fois"
+   ]
+  ]
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Avec qui parlez-vous encore votre langue, à part la famille ?",
+    "Diaspora : Loin du pays, avec qui parlez-vous encore votre langue ?",
+    "Afrodescendant : Avec qui pourriez-vous parler la langue de vos ancêtres ?"
+   ],
+   [
+    "Chaque jour : Ouvrez votre porte à quelqu’un qui apprend.",
+    "Rarement : Des natifs se retrouvent en direct, langue par langue.",
+    "Plus personne : Entrez dans la salle de votre langue."
+   ],
+   [
+    "Entrer dans une salle"
+   ]
+  ]
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Parlez-vous votre langue maternelle sans y mêler une autre langue ?",
+    "Diaspora : Parlez-vous parfaitement votre langue maternelle d’Afrique ?",
+    "Afrodescendant : Parlez-vous le créole, ou une autre langue née de l’histoire de votre peuple ?"
+   ],
+   [
+    "Oui : Votre voix est précieuse. Dites un bonjour, et d’autres l’apprendront de vous.",
+    "Un peu : Cinq minutes par jour suffisent pour la retrouver.",
+    "Je la comprends seulement : Vous avez déjà l’oreille. Il reste à oser la parler.",
+    "Non : Il n’est pas trop tard. Commencez par un seul mot."
+   ],
+   [
+    "Entendre ma langue"
+   ]
+  ]
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Votre enfant parle-t-il votre langue maternelle à la maison ?",
+    "Diaspora : Votre enfant, qui grandit loin du pays, parle-t-il une de vos langues maternelles d’Afrique ?",
+    "Afrodescendant : Votre enfant parle-t-il la langue ou le créole de vos grands-parents ?"
+   ],
+   [
+    "Oui : Bravo. Dites-nous comment vous avez fait : d’autres parents cherchent.",
+    "Il la comprend : Un mot par jour, à table, et il répondra bientôt.",
+    "Pas encore : Apprenez-lui son premier bonjour ce soir.",
+    "Je n’ai pas d’enfant : Un neveu, une filleule, un élève ? Une langue se donne aussi comme cela."
+   ],
+   [
+    "Lui apprendre un mot"
+   ]
+  ]
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Quand les anciens de votre village ne seront plus là, qui parlera encore leur langue ?",
+    "Diaspora : Quand vos parents ne seront plus là, qui parlera encore leur langue ?",
+    "Afrodescendant : Quand vos aînés ne seront plus là, qui parlera encore leur langue ou leur créole ?"
+   ],
+   [
+    "Moi : Alors gardez aussi leur voix, pendant qu’ils sont là.",
+    "Mes enfants : Quelle chance. Aidez une autre famille à y arriver.",
+    "Personne, peut-être : Enregistrez un mot aujourd’hui. Un seul suffit pour commencer."
+   ],
+   [
+    "Garder une voix"
+   ]
+  ]
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Savez-vous lire et écrire votre langue maternelle, ou seulement la parler ?",
+    "Diaspora : Savez-vous encore lire et écrire votre langue maternelle, ou seulement la parler ?",
+    "Afrodescendant : Savez-vous lire et écrire la langue de vos aînés, ou seulement la parler ?"
+   ],
+   [
+    "Les deux : Aidez les autres : proposez un mot au lexique.",
+    "Je la parle seulement : L’écrire vient vite quand on la parle déjà.",
+    "Ni l’un ni l’autre : Commencez par l’écouter."
+   ],
+   [
+    "Voir le lexique"
+   ]
+  ]
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : Savez-vous quelle langue parlaient vos ancêtres venus d’Afrique ?"
+   ],
+   [
+    "Oui : Venez l’écouter, dite par une vraie voix.",
+    "J’ai une idée : Écoutez-en plusieurs. L’une d’elles vous parlera peut-être.",
+    "Non : Beaucoup sont dans ce cas. Choisissez une langue qui vous touche."
+   ],
+   [
+    "Écouter les langues"
+   ]
+  ]
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : Un mot de votre créole ou de votre famille vient-il d’Afrique ?"
+   ],
+   [
+    "Oui, j’en connais un : Donnez-le : il retrouvera sa langue d’origine.",
+    "Je me le demande : Cherchez-le dans le lexique.",
+    "Je ne sais pas : Vous serez surpris. Il y en a sûrement un."
+   ],
+   [
+    "Chercher ce mot"
+   ]
+  ]
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Après la vérification"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent et diaspora : Votre langue maternelle est-elle sur la liste AfroLang ? Vérifiez.",
+    "Afrodescendant : La langue de vos aînés, ou votre créole, est-elle sur la liste AfroLang ? Vérifiez."
+   ],
+   [
+    "Elle y est : Entrez dans sa salle et dites bonjour.",
+    "Elle manque : Signalez-la : elle ne doit pas être oubliée."
+   ],
+   [
+    "Chercher ma langue"
+   ]
+  ]
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent et diaspora : Votre langue a-t-elle déjà une vraie voix, ou attend-elle la vôtre ?",
+    "Afrodescendant : Votre créole a-t-il déjà une vraie voix, ou attend-il la vôtre ?"
+   ],
+   [
+    "Elle a une voix : Écoutez : est-ce bien votre accent ?",
+    "Pas encore : Soyez la première voix. Un bonjour suffit."
+   ],
+   [
+    "Écouter ou prêter ma voix"
+   ]
+  ]
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent et diaspora : Votre langue est-elle parmi les 81 langues signalées en danger ? Vérifiez.",
+    "Afrodescendant : La langue de vos ancêtres est-elle parmi les 81 langues signalées en danger ? Vérifiez."
+   ],
+   [
+    "Oui : Un mot enregistré aujourd’hui comptera.",
+    "Non : Tant mieux. Aidez une voisine."
+   ],
+   [
+    "Voir les langues"
+   ]
+  ]
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent et diaspora : Votre peuple a-t-il un cousin à plaisanterie ? 75 alliances sont sur la carte.",
+    "Afrodescendant : Avec quel peuple aimeriez-vous être cousin à plaisanterie ? Vous pouvez en choisir un."
+   ],
+   [
+    "J’ai trouvé : Taquinez-le, sans blesser.",
+    "Mon peuple n’y est pas : Choisissez un cousin, ou ajoutez une alliance."
+   ],
+   [
+    "Trouver mes cousins"
+   ]
+  ]
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Voter",
+  "texte": "Dans quelle langue comptez-vous quand vous êtes pressé ?  Ma langue maternelle · La langue de l’école · Les deux se mélangent"
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Voter",
+  "texte": "Votre téléphone est réglé dans quelle langue ?  Une langue d’Afrique · Le français · L’anglais · Une autre"
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Voter",
+  "texte": "Où devrait-on apprendre les langues maternelles ?  À la maison · À l’école · Sur le téléphone · Partout à la fois"
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Voter",
+  "texte": "Quand vous êtes en colère, quelle langue sort la première ?  Celle de ma mère · Celle de l’école · Un mélange"
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Donner un mot",
+  "texte": "Quel mot de votre enfance n’entendez-vous plus ? Donnez le mot, la langue et le sens."
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Donner un mot",
+  "texte": "Comment dit-on « bon appétit » chez vous ? Et que répond-on ?"
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Donner un mot",
+  "texte": "Quel est le plus beau mot de votre langue ? Donnez-le avec son sens."
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Donner un mot",
+  "texte": "Quel mot n’a pas de traduction en français ? Expliquez-le en une phrase."
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Accroches courtes",
+  "texte": "Quelqu’un parle votre langue en ce moment, dans une salle ouverte."
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Accroches courtes",
+  "texte": "81 langues sont en danger. La vôtre en fait-elle partie ?"
+ },
+ {
+  "app": "AfroLang",
+  "sec": "Accroches courtes",
+  "texte": "Un proverbe de votre père, dit de votre voix : gardez-le."
+ },
+ {
+  "app": "Codimoi",
+  "sec": null,
+  "texte": "Garder les proverbes, les citations, l’histoire et les bonnes pratiques, avec leur sens. Un coffre familial conserve ce qui doit rester entre vous. Ouvrir Codimoi"
+ },
+ {
+  "app": "Codimoi",
+  "sec": "La subtilité",
+  "texte": "Ce qui se perd le plus vite, ce n’est pas ce qui est secret. C’est ce que tout le monde croyait connaître, et que personne n’a écrit."
+ },
+ {
+  "app": "Codimoi",
+  "sec": "La subtilité",
+  "texte": "À qui cela sert : Familles, villages, écoles, musées, diasporas."
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Quel savoir de votre village n’est écrit nulle part ?",
+    "Diaspora : Quel savoir du pays êtes-vous le dernier de la famille à connaître ?",
+    "Afrodescendant : Quel récit de votre famille ne tient plus qu’à une seule personne ?"
+   ],
+   [
+    "Un remède, une technique : Décrivez-le. Dites aussi ce qu’il faut éviter.",
+    "Une histoire : Écrivez-la comme on vous l’a dite.",
+    "Je ne sais pas : Posez la question ce soir, à table."
+   ],
+   [
+    "L’écrire avant l’oubli"
+   ]
+  ]
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Le site historique le plus proche de chez vous est-il protégé, ou s’abîme-t-il ?",
+    "Diaspora : La maison de vos grands-parents, au pays, est-elle encore debout ?",
+    "Afrodescendant : Le quartier de vos aînés existe-t-il encore tel qu’ils l’ont connu ?"
+   ],
+   [
+    "Il tient bon : Prenez une photo aujourd’hui, avec la date.",
+    "Il s’abîme : Une photo et trois phrases le sauvent déjà un peu.",
+    "Il a disparu : Alors votre souvenir est le dernier document."
+   ],
+   [
+    "En garder la trace"
+   ]
+  ]
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Votre village a-t-il un site ou un objet historique à faire connaître et à préserver ?",
+    "Diaspora : Le village de votre famille a-t-il un site ou un objet historique à faire connaître et à préserver ?",
+    "Afrodescendant : Votre ville a-t-elle un lieu de l’histoire afrodescendante à faire connaître et à préserver ?"
+   ],
+   [
+    "Oui : Racontez-le en trois phrases. Il entre dans la mémoire commune.",
+    "Oui, mais il est en danger : Raison de plus : gardez-en au moins le récit et une photo.",
+    "Je ne sais pas : Demandez à un ancien. La réponse vaut le détour."
+   ],
+   [
+    "Le faire connaître"
+   ]
+  ]
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Votre famille a-t-elle un objet que vous souhaitez conserver ou partager pour l’avenir ?",
+    "Diaspora : Avez-vous emporté du pays un objet que vous souhaitez conserver ou transmettre ?",
+    "Afrodescendant : Votre famille garde-t-elle un objet qui raconte son histoire, et que vous souhaitez conserver ou partager ?"
+   ],
+   [
+    "Oui, à partager : Une photo, une date, une histoire : il voyagera sans quitter la maison.",
+    "Oui, mais en privé : Le coffre familial est fait pour cela. Vous choisissez qui le voit.",
+    "Il a été perdu : Son histoire, elle, peut encore être sauvée."
+   ],
+   [
+    "Ouvrir le coffre familial"
+   ]
+  ]
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Vous souvenez-vous d’un proverbe que vos enfants, eux, ne connaissent pas ?",
+    "Diaspora : Vous souvenez-vous d’un proverbe du pays que vos enfants, eux, ne connaissent pas ?",
+    "Afrodescendant : Vous souvenez-vous d’un dicton de vos aînés que vos enfants, eux, ne connaissent pas ?"
+   ],
+   [
+    "Oui : Écrivez-le avant de l’oublier, avec son sens.",
+    "À moitié : Donnez ce qu’il vous reste. D’autres compléteront.",
+    "Non : Venez en choisir un à leur transmettre."
+   ],
+   [
+    "Transmettre un proverbe"
+   ]
+  ]
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Quelqu’un a-t-il déjà écrit l’histoire de votre village ?",
+    "Diaspora : Quelqu’un a-t-il écrit l’histoire du village d’où vient votre famille ?",
+    "Afrodescendant : Quelqu’un a-t-il écrit l’histoire de votre communauté ?"
+   ],
+   [
+    "Oui : Dites où la trouver.",
+    "Seulement à l’oral : Alors elle tient à une ou deux personnes. Écrivez la première page.",
+    "Non : Vous pouvez être le premier."
+   ],
+   [
+    "Écrire la première page"
+   ]
+  ]
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : Une habitude de votre famille vous semble-t-elle venue d’Afrique, sans que personne ne sache le dire ?"
+   ],
+   [
+    "Oui : Décrivez-la. Quelqu’un, sur le continent, la reconnaîtra peut-être.",
+    "Peut-être : Une recette, un geste, un chant : partez de là.",
+    "Non : Lisez celles des autres. Il arrive qu’on se reconnaisse."
+   ],
+   [
+    "Raconter cette habitude"
+   ]
+  ]
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : Votre famille garde-t-elle un récit sur son arrivée, ou sur ceux qui l’ont précédée ?"
+   ],
+   [
+    "Oui : Écrivez-le tel qu’on vous l’a dit.",
+    "Par morceaux : Chaque morceau compte.",
+    "On n’en parle pas : Vous pouvez commencer par ce silence."
+   ],
+   [
+    "Écrire ce récit"
+   ]
+  ]
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Après la vérification"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Le proverbe que vous citez toujours est-il déjà dans Codimoi ? Vérifiez.",
+    "Diaspora : Le proverbe que vos parents citaient au pays est-il déjà dans Codimoi ? Vérifiez.",
+    "Afrodescendant : Le dicton de vos aînés est-il déjà dans Codimoi ? Vérifiez."
+   ],
+   [
+    "Il y est : Le sens donné est-il bien le vôtre ?",
+    "Il manque : Ajoutez-le, avec son sens."
+   ],
+   [
+    "Chercher mon proverbe"
+   ]
+  ]
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Votre pays a-t-il au moins une histoire dans Codimoi ? Choisissez-le dans la liste.",
+    "Diaspora : Votre pays d’origine a-t-il au moins une histoire dans Codimoi ? Choisissez-le dans la liste.",
+    "Afrodescendant : L’histoire des Afrodescendants a-t-elle sa place dans Codimoi ? Regardez."
+   ],
+   [
+    "Oui : Lisez-la, puis ajoutez la suite.",
+    "Pas encore : La première peut être la vôtre."
+   ],
+   [
+    "Voir par pays"
+   ]
+  ]
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Deux personnes de votre village donneraient-elles le même sens à un proverbe ? Comparez.",
+    "Diaspora : Au pays et chez vous, donne-t-on le même sens au même proverbe ? Comparez.",
+    "Afrodescendant : Un proverbe africain ressemble-t-il à un dicton de votre famille ? Comparez."
+   ],
+   [
+    "Le même sens : C’est signe qu’il a bien voyagé.",
+    "Un autre sens : Écrivez votre version en commentaire."
+   ],
+   [
+    "Comparer"
+   ]
+  ]
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Voter",
+  "texte": "Qui vous a transmis le plus de proverbes ?  Une grand-mère ou un grand-père · Mes parents · L’école ou les livres · Personne encore"
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Voter",
+  "texte": "Que faut-il sauver en premier dans un village ?  Les récits · Les objets · Les lieux · Les gestes"
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Voter",
+  "texte": "Où sont rangées les photos anciennes de votre famille ?  Dans un album · Dans une valise · Dans un téléphone · Perdues"
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Voter",
+  "texte": "Un proverbe, cela sert surtout à…  Conseiller · Corriger sans blesser · Faire rire · Faire réfléchir"
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Donner un mot",
+  "texte": "Complétez : « Quand ma mère voulait me faire réfléchir, elle disait… »"
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Donner un mot",
+  "texte": "Quelle règle de politesse de votre famille voulez-vous transmettre à vos enfants ?"
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Donner un mot",
+  "texte": "Quel objet de votre maison a plus de cinquante ans ? Dites d’où il vient."
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Donner un mot",
+  "texte": "Quelle histoire vous racontait-on pour vous faire peur, enfant ?"
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Accroches courtes",
+  "texte": "Tombouctou gardait des livres d’astronomie. Et votre maison, que garde-t-elle ?"
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Accroches courtes",
+  "texte": "Un objet sans histoire devient un bibelot. Racontez le vôtre."
+ },
+ {
+  "app": "Codimoi",
+  "sec": "Accroches courtes",
+  "texte": "Dites-nous ce que votre grand-mère répétait."
+ },
+ {
+  "app": "Afroculture",
+  "sec": null,
+  "texte": "Trouver un centre culturel africain et afrodescendant : Montréal, Paris, Abidjan et Dakar aujourd’hui. Expositions, spectacles, ateliers, rencontres. Ouvrir Afroculture"
+ },
+ {
+  "app": "Afroculture",
+  "sec": "La subtilité",
+  "texte": "Un centre n’est pas seulement une salle de fête. C’est l’endroit où des peuples qui ne se fréquentent pas découvrent qu’ils sont alliés, et où un enfant entend sa langue ailleurs qu’à la maison."
+ },
+ {
+  "app": "Afroculture",
+  "sec": "La subtilité",
+  "texte": "À qui cela sert : Familles, artistes, associations, municipalités."
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Avez-vous un ami d’un autre peuple dont vous ne connaissez aucune tradition ?",
+    "Diaspora : Dans votre ville, vous retrouvez-vous seulement entre gens du même pays ?",
+    "Afrodescendant : Avez-vous déjà partagé une fête avec des Africains de votre ville ?"
+   ],
+   [
+    "Oui : Un centre est fait pour aller plus loin.",
+    "Non : Racontez comment vous avez fait.",
+    "Je n’y avais pas pensé : C’est un bon début."
+   ],
+   [
+    "Trouver un centre"
+   ]
+  ]
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Connaissez-vous un artiste de tradition que personne n’invite jamais ?",
+    "Diaspora : Un artiste venu du pays vit-il près de chez vous sans pouvoir jouer ?",
+    "Afrodescendant : Un artiste de votre communauté mérite-t-il une vraie scène ?"
+   ],
+   [
+    "Oui : Présentez-le à un centre.",
+    "C’est moi : Proposez-vous, simplement.",
+    "Non : Venez en écouter un."
+   ],
+   [
+    "Proposer un artiste"
+   ]
+  ]
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Dans votre ville, avez-vous un lieu où les traditions se vivent encore ?",
+    "Diaspora : Là où vous vivez, loin du pays, avez-vous un lieu pour vivre votre culture ?",
+    "Afrodescendant : Là où vous vivez, avez-vous un lieu pour vivre les cultures africaines et afrodescendantes ?"
+   ],
+   [
+    "Oui : Faites-le connaître à ceux qui viennent d’arriver.",
+    "Trop loin : Certains événements des centres se suivent aussi à distance.",
+    "Non : Regardez le centre le plus proche, ou proposez votre ville."
+   ],
+   [
+    "Voir les centres"
+   ]
+  ]
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Vos enfants ont-ils déjà vu danser une danse de votre région ?",
+    "Diaspora : Vos enfants ont-ils déjà vu danser une danse du pays ?",
+    "Afrodescendant : Vos enfants ont-ils déjà vu danser le gwoka, la capoeira ou une autre danse afrodescendante ?"
+   ],
+   [
+    "Oui, en vrai : Dites laquelle. D’autres parents la cherchent.",
+    "En vidéo : La prochaine fois, emmenez-les dans un centre.",
+    "Jamais : C’est le moment de leur en montrer une."
+   ],
+   [
+    "Trouver un atelier"
+   ]
+  ]
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Pour les trois profils : Savez-vous jouer, danser, tresser, sculpter ou conter ?"
+   ],
+   [
+    "Oui : Un centre cherche peut-être un atelier comme le vôtre.",
+    "J’aimerais apprendre : Choisissez un centre et inscrivez-vous.",
+    "Je préfère regarder : Un bon public compte autant."
+   ],
+   [
+    "Choisir mon centre"
+   ]
+  ]
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Porteriez-vous une tenue de votre région un jour de travail ?",
+    "Diaspora : Porteriez-vous une tenue du pays un jour de travail ?",
+    "Afrodescendant : Porteriez-vous une tenue africaine ou afrodescendante un jour de travail ?"
+   ],
+   [
+    "Je le fais déjà : Montrez-la, et dites d’où elle vient.",
+    "J’aimerais oser : Un centre est un bon endroit pour commencer.",
+    "Seulement aux fêtes : Dites laquelle vous préférez."
+   ],
+   [
+    "Voir les prochains événements"
+   ]
+  ]
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Votre enfant sait-il nommer un instrument de musique de chez vous ?",
+    "Diaspora : Votre enfant sait-il nommer un instrument de musique du pays ?",
+    "Afrodescendant : Votre enfant sait-il nommer un tambour de votre tradition ?"
+   ],
+   [
+    "Oui : Faites-le essayer pour de vrai.",
+    "Pas sûr : Un atelier vaut mieux qu’une leçon.",
+    "Non : C’est l’occasion."
+   ],
+   [
+    "Chercher un atelier"
+   ]
+  ]
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : Avez-vous déjà participé à une fête africaine près de chez vous ?"
+   ],
+   [
+    "Souvent : Invitez quelqu’un qui n’ose pas venir seul.",
+    "Une fois : Il y en a d’autres. Tout le monde y a sa place.",
+    "Je n’ose pas : Vous êtes attendu. Il n’y a rien à prouver."
+   ],
+   [
+    "Voir les événements"
+   ]
+  ]
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Après la vérification"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Votre ville a-t-elle son centre Afroculture ? Vérifiez.",
+    "Diaspora et afrodescendant : La ville où vous vivez a-t-elle son centre Afroculture ? Vérifiez."
+   ],
+   [
+    "Oui : Inscrivez-vous, et passez dire bonjour.",
+    "Pas encore : Quatre villes ont le leur. Proposez la vôtre."
+   ],
+   [
+    "Voir les centres"
+   ]
+  ]
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Pour les trois profils : Le centre le plus proche prépare-t-il quelque chose ce mois-ci ? Regardez."
+   ],
+   [
+    "Oui : Invitez une personne avec vous.",
+    "Rien pour l’instant : Proposez une idée d’atelier."
+   ],
+   [
+    "Voir le programme"
+   ]
+  ]
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Votre tradition est-elle au programme d’un des centres ?",
+    "Diaspora : Une tradition de votre pays est-elle au programme d’un des centres ?",
+    "Afrodescendant : Une tradition afrodescendante est-elle au programme d’un des centres ?"
+   ],
+   [
+    "Oui : Allez voir si elle est bien racontée.",
+    "Non : Vous êtes la bonne personne pour la présenter."
+   ],
+   [
+    "Vérifier"
+   ]
+  ]
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Voter",
+  "texte": "Un centre Afroculture ouvre près de chez vous. Quel premier atelier choisissez-vous ?  Danse · Cuisine · Langue · Conte"
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Voter",
+  "texte": "Quel tambour vous fait lever de votre chaise ?  Le djembé · Le tama · Le ka · Le ngoma"
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Voter",
+  "texte": "Pour découvrir une culture, par quoi commencez-vous ?  La cuisine · La musique · La danse · La langue"
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Voter",
+  "texte": "Un concert, un atelier ou une exposition : qu’est-ce qui vous fait sortir ?  Un concert · Un atelier · Une exposition · Une rencontre"
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Donner un mot",
+  "texte": "Après Montréal, Paris, Abidjan et Dakar, quelle ville mérite le prochain centre ? Dites pourquoi en une phrase."
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Donner un mot",
+  "texte": "Quelle danse de chez vous tout le monde devrait-il apprendre ? Donnez son nom et l’occasion où on la danse."
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Donner un mot",
+  "texte": "Quel tissu porte-t-on aux grandes fêtes chez vous, et que veut-il dire ?"
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Donner un mot",
+  "texte": "Quel artiste de votre région mérite une exposition ?"
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Accroches courtes",
+  "texte": "Quatre villes ont leur centre. Laquelle sera la cinquième ?"
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Accroches courtes",
+  "texte": "Un samedi, un tambour, des voisins : c’est tout ce qu’il faut."
+ },
+ {
+  "app": "Afroculture",
+  "sec": "Accroches courtes",
+  "texte": "Vous dansez déjà dans votre cuisine. Venez."
+ },
+ {
+  "app": "Rootstree",
+  "sec": null,
+  "texte": "Construire son arbre, en sécurité. Chaque personne décide de ce qu’elle montre. Ouvrir Rootstree"
+ },
+ {
+  "app": "Rootstree",
+  "sec": "La subtilité",
+  "texte": "Un arbre ne sert pas seulement à connaître ses ancêtres. Il apprend à des cousins qui vivent sur trois continents qu’ils sont de la même famille."
+ },
+ {
+  "app": "Rootstree",
+  "sec": "La subtilité",
+  "texte": "À qui cela sert : Familles dispersées, enfants nés ailleurs, Afrodescendants en recherche."
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Avez-vous des cousins que vous ne reconnaîtriez pas dans la rue ?",
+    "Diaspora : Vos enfants connaissent-ils leurs cousins restés au pays ?",
+    "Afrodescendant : Avez-vous peut-être des cousins en Afrique sans le savoir ?"
+   ],
+   [
+    "Oui : L’arbre est fait pour cela.",
+    "Quelques-uns : Ajoutez-les, avec leur accord.",
+    "Non : Votre famille est une exception. Gardez ce trésor."
+   ],
+   [
+    "Relier la famille"
+   ]
+  ]
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Dans votre famille, quel nom a changé d’orthographe en passant par un papier officiel ?",
+    "Diaspora : Votre nom a-t-il changé d’orthographe à la frontière ou à l’état civil ?",
+    "Afrodescendant : Votre famille porte-t-elle un nom qu’elle n’a pas choisi ?"
+   ],
+   [
+    "Le mien : Notez les deux formes : elles aideront à remonter.",
+    "Un ancêtre : C’est souvent là que la piste se perdait.",
+    "Je ne sais pas : Comparez deux papiers anciens."
+   ],
+   [
+    "Noter les deux noms"
+   ]
+  ]
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Connaissez-vous le prénom de vos quatre grands-parents ?",
+    "Diaspora : Connaissez-vous le prénom de vos quatre grands-parents, et leur village ?",
+    "Afrodescendant : Connaissez-vous le prénom de vos quatre grands-parents, et d’où ils venaient ?"
+   ],
+   [
+    "Les quatre : Posez-les dans votre arbre. Il est déjà bien parti.",
+    "Deux ou trois : Un appel à un parent, et l’arbre se complète.",
+    "Aucun : Commencez par vous. L’arbre pousse dans les deux sens."
+   ],
+   [
+    "Commencer mon arbre"
+   ]
+  ]
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Vos enfants sauraient-ils dire d’où vient leur nom de famille ?",
+    "Diaspora : Vos enfants nés ailleurs sauraient-ils dire d’où vient leur nom de famille ?",
+    "Afrodescendant : Vos enfants sauraient-ils dire ce que leur nom de famille raconte ?"
+   ],
+   [
+    "Oui : Écrivez cette histoire dans l’arbre, elle leur restera.",
+    "Pas vraiment : Racontez-la-leur en posant les premiers prénoms.",
+    "Moi non plus : Cherchez ensemble."
+   ],
+   [
+    "Leur montrer"
+   ]
+  ]
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent et afrodescendant : Dans votre famille, qui est la mémoire de tous les autres ?",
+    "Diaspora : Dans votre famille au pays, qui est la mémoire de tous les autres ?"
+   ],
+   [
+    "Un ancien : Appelez-le cette semaine, et notez.",
+    "Moi : Alors ne gardez pas tout dans votre tête.",
+    "Cette personne n’est plus là : Rassemblez ce que chacun a retenu d’elle."
+   ],
+   [
+    "Mettre par écrit"
+   ]
+  ]
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Si votre maison familiale disparaissait, que resterait-il de votre histoire ?",
+    "Diaspora : Si la maison familiale au pays disparaissait, que resterait-il de votre histoire ?",
+    "Afrodescendant : Si les papiers de votre famille disparaissaient, que resterait-il de votre histoire ?"
+   ],
+   [
+    "Des photos : Datez-les, et reliez-les à des prénoms.",
+    "Des souvenirs : Écrivez-les pendant qu’ils sont clairs.",
+    "Presque rien : Alors commençons aujourd’hui."
+   ],
+   [
+    "Mettre ma famille à l’abri"
+   ]
+  ]
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : Avez-vous déjà cherché le pays d’Afrique de vos ancêtres ?"
+   ],
+   [
+    "Oui, et j’ai trouvé : Votre arbre peut aider d’autres familles à chercher.",
+    "Oui, sans trouver : Reprenez depuis le plus ancien prénom connu.",
+    "Pas encore : Le premier pas tient en trois prénoms."
+   ],
+   [
+    "Poser trois prénoms"
+   ]
+  ]
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : Votre nom de famille raconte-t-il l’Afrique, ou un autre pan de votre histoire ?"
+   ],
+   [
+    "L’Afrique : Notez d’où il vient.",
+    "Un autre pan : Lui aussi a sa place dans l’arbre.",
+    "Je me pose la question : Les prénoms anciens donnent parfois la réponse."
+   ],
+   [
+    "Suivre mon nom"
+   ]
+  ]
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Après la vérification"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Quelqu’un de votre famille a-t-il déjà commencé un arbre ? Demandez, puis vérifiez.",
+    "Diaspora : Un cousin resté au pays a-t-il déjà commencé l’arbre de la famille ? Demandez, puis vérifiez.",
+    "Afrodescendant : Un cousin éloigné a-t-il déjà commencé l’arbre de la famille ? Demandez, puis vérifiez."
+   ],
+   [
+    "Oui : Complétez-le ensemble.",
+    "Personne : Alors c’est vous qui ouvrez la voie."
+   ],
+   [
+    "Ouvrir Rootstree"
+   ]
+  ]
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent et diaspora : Dans votre arbre, combien de générations sont complètes ? Comptez.",
+    "Afrodescendant : Dans votre arbre, à quelle génération la trace s’arrête-t-elle ? Cherchez."
+   ],
+   [
+    "Trois ou plus : C’est déjà un trésor.",
+    "Une ou deux : Un seul appel peut en ajouter une."
+   ],
+   [
+    "Compter mes générations"
+   ]
+  ]
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Pour les trois profils : Qui peut voir votre arbre ? Vérifiez vos réglages."
+   ],
+   [
+    "Je le sais : Parfait. Invitez les proches de votre choix.",
+    "Je ne sais plus : Deux minutes suffisent pour vérifier."
+   ],
+   [
+    "Vérifier mes réglages"
+   ]
+  ]
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Voter",
+  "texte": "Vous avez huit arrière-grands-parents. De combien connaissez-vous le prénom ?  Aucun · 1 ou 2 · 3 à 5 · 6 à 8"
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Voter",
+  "texte": "Dans votre famille, qui choisit le prénom d’un enfant ?  Les parents · Les grands-parents · Le jour de naissance décide · Un parrain ou une tante"
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Voter",
+  "texte": "Jusqu’où remonte la mémoire de votre famille ?  Mes grands-parents · Mes arrière-grands-parents · Plus loin encore · Je l’ignore"
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Voter",
+  "texte": "Comment dites-vous « cousin » chez vous ?  On dit cousin · On dit frère ou sœur · Il y a un mot pour chacun"
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Donner un mot",
+  "texte": "De qui portez-vous le prénom, et que veut-il dire ?"
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Donner un mot",
+  "texte": "Quel est le lieu le plus ancien dont votre famille se souvient ?"
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Donner un mot",
+  "texte": "Quel prénom revient dans votre famille à chaque génération ?"
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Donner un mot",
+  "texte": "Quel métier vos ancêtres exerçaient-ils ?"
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Accroches courtes",
+  "texte": "Vous avez huit arrière-grands-parents. Combien ont encore un prénom ?"
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Accroches courtes",
+  "texte": "Un appel à une tante vaut une année d’archives."
+ },
+ {
+  "app": "Rootstree",
+  "sec": "Accroches courtes",
+  "texte": "Vos enfants poseront la question. Préparez la réponse."
+ },
+ {
+  "app": "Africonnect",
+  "sec": null,
+  "texte": "Retrouver une personne perdue de vue. On dépose un avis, le site compare, et les coordonnées ne sont partagées que si les deux personnes acceptent. Ouvrir Africonnect"
+ },
+ {
+  "app": "Africonnect",
+  "sec": "La subtilité",
+  "texte": "On ne cherche pas toujours par peur de déranger. Ici, la personne retrouvée décide : rien n’est partagé sans l’accord des deux."
+ },
+ {
+  "app": "Africonnect",
+  "sec": "La subtilité",
+  "texte": "À qui cela sert : Amis, familles séparées par l’exil, un déplacement ou une adoption."
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Pour les trois profils : Y a-t-il quelqu’un que vous n’osez pas chercher ?"
+   ],
+   [
+    "Oui : L’autre reste libre de répondre. Vous aussi.",
+    "J’ai déjà essayé : Un nom a pu changer. Essayez par l’école ou le quartier.",
+    "Non : Aidez quelqu’un qui hésite."
+   ],
+   [
+    "Chercher en douceur"
+   ]
+  ]
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Votre ancien numéro existe-t-il encore ? Vos amis d’avant savent-ils vous joindre ?",
+    "Diaspora : En partant, avez-vous laissé à vos amis un moyen de vous retrouver ?",
+    "Afrodescendant : Un proche perdu de vue saurait-il comment vous retrouver ?"
+   ],
+   [
+    "Oui : Vérifiez quand même.",
+    "Non : Laissez une trace : un lieu, une école, une époque.",
+    "Je préfère rester discret : C’est votre droit. Rien ne s’affiche sans votre accord."
+   ],
+   [
+    "Laisser une trace"
+   ]
+  ]
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Un ami est-il parti vivre ailleurs, sans laisser d’adresse ?",
+    "Diaspora : Y a-t-il quelqu’un au pays à qui vous pensez encore, sans savoir où il est ?",
+    "Afrodescendant : Y a-t-il quelqu’un à qui vous pensez encore, sans savoir où il est ?"
+   ],
+   [
+    "Oui : Décrivez votre dernier souvenir commun. C’est souvent ce qui permet de se retrouver.",
+    "Plusieurs personnes : Commencez par une seule.",
+    "Non : Quelqu’un vous cherche peut-être."
+   ],
+   [
+    "Déposer un avis"
+   ]
+  ]
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Avez-vous perdu un ami parti à l’étranger ?",
+    "Diaspora : Avez-vous perdu un ami en changeant de pays ?",
+    "Afrodescendant : Avez-vous perdu de vue quelqu’un rencontré pendant un voyage ?"
+   ],
+   [
+    "Oui : Une école, une année, un quartier : cela suffit pour commencer.",
+    "Il a changé de numéro : Laissez un avis. Il le verra peut-être.",
+    "Non : Partagez un avis : vous connaissez peut-être la personne."
+   ],
+   [
+    "Le retrouver"
+   ]
+  ]
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent et afrodescendant : Votre classe d’école primaire s’est-elle déjà réunie ?",
+    "Diaspora : Votre classe d’école primaire, au pays, s’est-elle déjà réunie ?"
+   ],
+   [
+    "Oui : Il manquait sûrement quelqu’un.",
+    "Jamais : Donnez l’école et l’année. Les autres suivront.",
+    "J’aimerais bien : Faites le premier pas."
+   ],
+   [
+    "Retrouver ma classe"
+   ]
+  ]
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent et afrodescendant : Quelqu’un vous a-t-il aidé un jour, sans que vous puissiez le remercier ?",
+    "Diaspora : Quelqu’un vous a-t-il aidé à votre arrivée, sans que vous puissiez le remercier ?"
+   ],
+   [
+    "Oui : Il n’est pas trop tard pour le chercher.",
+    "Oui, un inconnu : Racontez le lieu et l’année.",
+    "Non : Vous avez peut-être été cette personne."
+   ],
+   [
+    "Le chercher"
+   ]
+  ]
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent et diaspora : Avez-vous gardé une photo de groupe où vous ne savez plus nommer tout le monde ?",
+    "Afrodescendant : Avez-vous une photo de famille ancienne où vous ne savez plus nommer tout le monde ?"
+   ],
+   [
+    "Oui : Retrouvez-les un par un.",
+    "Il faut que je cherche : Regardez dans la valise des parents.",
+    "Non : Aidez quelqu’un à nommer la sienne."
+   ],
+   [
+    "Retrouver un nom"
+   ]
+  ]
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : Votre famille a-t-elle perdu le lien avec une branche restée au pays ?"
+   ],
+   [
+    "Oui : Un nom et un lieu peuvent suffire à renouer.",
+    "Sans doute : Demandez aux plus âgés le dernier nom connu.",
+    "Non : Aidez une famille qui cherche encore."
+   ],
+   [
+    "Renouer le lien"
+   ]
+  ]
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Après la vérification"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Quelqu’un vous cherche-t-il ? Regardez les avis de votre ville.",
+    "Diaspora : Quelqu’un vous cherche-t-il au pays ? Regardez les avis de votre ville d’origine.",
+    "Afrodescendant : Quelqu’un cherche-t-il votre famille ? Regardez les avis."
+   ],
+   [
+    "Je crois que c’est moi : Répondez. Vos coordonnées restent cachées tant que vous n’acceptez pas.",
+    "Personne : Et vous, qui cherchez-vous ?"
+   ],
+   [
+    "Regarder les avis"
+   ]
+  ]
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Votre école est-elle citée dans un avis ? Tapez son nom.",
+    "Diaspora : Votre école, au pays, est-elle citée dans un avis ? Tapez son nom.",
+    "Afrodescendant : Votre école ou votre quartier est-il cité dans un avis ? Tapez son nom."
+   ],
+   [
+    "Oui : Vous connaissez peut-être la personne.",
+    "Non : Soyez le premier de votre classe."
+   ],
+   [
+    "Chercher mon école"
+   ]
+  ]
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Pour les trois profils : Reconnaissez-vous un nom parmi les avis en cours ?"
+   ],
+   [
+    "Oui : Prévenez cette personne, puis laissez-la décider.",
+    "Non : Partagez un avis : un ami saura peut-être."
+   ],
+   [
+    "Lire les avis"
+   ]
+  ]
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Voter",
+  "texte": "Qui aimeriez-vous le plus retrouver ?  Un ami d’enfance · Un camarade d’école · Un collègue · Un parent éloigné"
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Voter",
+  "texte": "Comment avez-vous perdu de vue cette personne ?  Un déménagement · Un numéro changé · Une dispute · Le temps"
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Voter",
+  "texte": "Le premier message à un ami retrouvé, ce serait…  Un vocal · Une photo d’époque · Un simple bonjour · Un appel direct"
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Voter",
+  "texte": "Depuis combien de temps n’avez-vous pas vu votre meilleur ami d’enfance ?  Moins d’un an · 1 à 10 ans · Plus de 10 ans · Je ne sais plus où il est"
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Donner un mot",
+  "texte": "Quelle était votre école primaire, dans quelle ville, et en quelle année en êtes-vous sorti ?"
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Donner un mot",
+  "texte": "Quel surnom vous donnait-on à l’école, et d’où venait-il ?"
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Donner un mot",
+  "texte": "Quel jeu jouiez-vous à la récréation, et dans quelle ville ?"
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Donner un mot",
+  "texte": "Quel professeur n’avez-vous jamais oublié ? Dites pourquoi, sans donner son nom complet."
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Accroches courtes",
+  "texte": "Une école, une année, un surnom : souvent, cela suffit."
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Accroches courtes",
+  "texte": "Vous reconnaissez peut-être quelqu’un."
+ },
+ {
+  "app": "Africonnect",
+  "sec": "Accroches courtes",
+  "texte": "On ne se dit jamais « adieu » à dix ans. On se perd, c’est tout."
+ },
+ {
+  "app": "Afripulse",
+  "sec": null,
+  "texte": "Booster le tourisme en Afrique. On choisit parmi 54 pays selon la saison, le visa et l’envie. On y trouve 22 lieux de mémoire, un agenda des fêtes et un passeport à tamponner. Les professionnels y présentent leur activité gratuitement. Ouvrir Afripulse"
+ },
+ {
+  "app": "Afripulse",
+  "sec": "La subtilité",
+  "texte": "On connaît souvent mieux Paris ou Dubaï que le pays d’à côté. Pourtant, chaque voyage en Afrique fait vivre un guide, une cuisinière, un artisan, un chauffeur. Afripulse veut booster le tourisme du continent : montrer les lieux que personne ne montre, faciliter le visa et le choix, et donner envie de partir chez soi, chez le voisin ou vers ses racines."
+ },
+ {
+  "app": "Afripulse",
+  "sec": "La subtilité",
+  "texte": "À qui cela sert : Voyageurs, guides, hébergeurs, artisans, offices de tourisme, communes, familles qui rentrent."
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Vos dernières vacances ont-elles fait vivre une ville d’Afrique, ou une ville d’ailleurs ?",
+    "Diaspora : Vos dernières vacances : l’Europe, Dubaï, ou un pays d’Afrique que vous ne connaissiez pas ?",
+    "Afrodescendant : Et si votre prochain grand voyage était en Afrique ?"
+   ],
+   [
+    "L’Afrique : Partagez votre itinéraire : il décidera quelqu’un.",
+    "Ailleurs : Comparez, pour la prochaine fois. Vous serez surpris.",
+    "J’hésite : Dites où vous vivez, et la carte montre vos visas."
+   ],
+   [
+    "Choisir ma destination"
+   ]
+  ]
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Un touriste arrive demain dans votre région. Que peut-il y faire pendant trois jours ?",
+    "Diaspora : Des amis d’ici veulent découvrir votre pays. Que leur proposez-vous pour trois jours ?",
+    "Afrodescendant : Trois jours en Afrique sur les traces de votre histoire : par où commencer ?"
+   ],
+   [
+    "J’ai trois idées : Ajoutez-les : elles deviendront un circuit.",
+    "J’en ai une seule : Une seule suffit pour ouvrir la page.",
+    "Je ne sais pas : C’est bien le problème. Découvrez votre région avec nous."
+   ],
+   [
+    "Composer trois jours"
+   ]
+  ]
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Connaissez-vous un guide, une auberge ou une cuisinière que les touristes ne trouvent jamais ?",
+    "Diaspora : Au pays, quelqu’un de votre famille pourrait-il vivre du tourisme ?",
+    "Afrodescendant : Quel métier de l’accueil aimeriez-vous rencontrer en Afrique : guide, conteur, cuisinière, artisan ?"
+   ],
+   [
+    "Oui, tout de suite : Faites connaître son activité, avec son site et ses contacts.",
+    "Oui, avec un coup de pouce : Dites ce qui manque : une photo, un prix, un numéro.",
+    "Pas encore : Cherchez avec les membres de la région."
+   ],
+   [
+    "Faire connaître une activité"
+   ]
+  ]
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Qu’est-ce qui ferait revenir un touriste une deuxième fois chez vous ?",
+    "Diaspora : Qu’est-ce qui vous ferait emmener vos collègues dans votre pays ?",
+    "Afrodescendant : Qu’est-ce qui vous ferait revenir une deuxième fois en Afrique ?"
+   ],
+   [
+    "L’accueil : Donnez un exemple vrai.",
+    "Des routes, des prix clairs : Dites-le : les communes ont besoin de le lire.",
+    "Une fête : Ajoutez-la à l’agenda, avec son mois."
+   ],
+   [
+    "Donner mon avis"
+   ]
+  ]
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent et diaspora : Combien de pays d’Afrique avez-vous visités, à part le vôtre ?",
+    "Afrodescendant : Combien de pays d’Afrique avez-vous visités ?"
+   ],
+   [
+    "Aucun : Choisissez le premier. Un clic compose le voyage.",
+    "1 à 3 : Tamponnez-les dans votre passeport.",
+    "Plus de 3 : Partagez vos bonnes adresses."
+   ],
+   [
+    "Choisir le prochain"
+   ]
+  ]
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Un ami étranger vient une semaine dans votre pays. Sauriez-vous où l’emmener ?",
+    "Diaspora : Un collègue veut passer une semaine dans votre pays d’origine. Sauriez-vous quoi lui conseiller ?",
+    "Afrodescendant : Un ami veut connaître l’Afrique en une semaine. Sauriez-vous par quel pays commencer ?"
+   ],
+   [
+    "Oui : Ajoutez votre lieu préféré à la carte.",
+    "À peu près : Regardez ce que les autres recommandent.",
+    "Pas du tout : Votre pays va vous surprendre."
+   ],
+   [
+    "Voir mon pays"
+   ]
+  ]
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Y a-t-il chez vous un lieu magnifique que personne ne connaît ?",
+    "Diaspora : Y a-t-il dans votre région d’origine un lieu magnifique que personne ne connaît ?",
+    "Afrodescendant : Avez-vous découvert en Afrique un lieu que les guides ne montrent pas ?"
+   ],
+   [
+    "Oui : Donnez-lui sa place sur la carte.",
+    "Je préfère le garder secret : Parlez-en au moins à un visiteur respectueux.",
+    "Je cherche encore : Explorez votre région avec les autres."
+   ],
+   [
+    "Ajouter ce lieu"
+   ]
+  ]
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Vos enfants connaissent-ils leur pays au-delà de votre ville ?",
+    "Diaspora : Vos enfants connaissent-ils votre pays d’origine autrement que par la famille ?",
+    "Afrodescendant : Vos enfants connaissent-ils un pays d’Afrique autrement que par l’école ou la télévision ?"
+   ],
+   [
+    "Oui : Partagez l’itinéraire qui leur a plu.",
+    "Un peu : Préparez un vrai circuit, pour une fois.",
+    "Non : Un voyage, même court, change tout."
+   ],
+   [
+    "Composer un voyage"
+   ]
+  ]
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : Avez-vous déjà posé le pied en Afrique ?"
+   ],
+   [
+    "Oui : Dites ce que vous avez ressenti en arrivant.",
+    "J’en rêve : Suivez une route de la mémoire et préparez votre voyage.",
+    "Pas encore : Commencez par la carte."
+   ],
+   [
+    "Suivre une route de la mémoire"
+   ]
+  ]
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : Quel serait votre premier geste en arrivant en Afrique ?"
+   ],
+   [
+    "Toucher la terre : Beaucoup le font. Préparez ce moment.",
+    "Goûter un plat : Choisissez d’abord le pays.",
+    "Me recueillir : Vingt-deux lieux de mémoire vous attendent."
+   ],
+   [
+    "Voir les lieux de mémoire"
+   ]
+  ]
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Après la vérification"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Le plus beau lieu de votre région est-il sur la carte Afripulse ? Vérifiez.",
+    "Diaspora : Le plus beau lieu de votre région d’origine est-il sur la carte Afripulse ? Vérifiez.",
+    "Afrodescendant : Le pays d’Afrique qui vous attire a-t-il déjà ses lieux dans Afripulse ? Vérifiez."
+   ],
+   [
+    "Il y est : La description lui rend-elle justice ?",
+    "Il manque : Ajoutez-le, vous le connaissez mieux que nous."
+   ],
+   [
+    "Vérifier la carte"
+   ]
+  ]
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Dans quels pays d’Afrique pouvez-vous aller sans visa ? Dites où vous vivez, et regardez.",
+    "Diaspora et afrodescendant : Avec votre pays de résidence, où aller en Afrique sans visa ? Regardez."
+   ],
+   [
+    "Plus que je ne croyais : Choisissez le premier.",
+    "Peu : Regardez les visas à l’arrivée, et confirmez auprès du consulat."
+   ],
+   [
+    "Voir mes visas"
+   ]
+  ]
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : La fête de votre région est-elle dans l’agenda ? Vérifiez.",
+    "Diaspora : La fête que vous ne vouliez jamais manquer au pays est-elle dans l’agenda ? Vérifiez.",
+    "Afrodescendant : Une fête tombe-t-elle pendant vos prochaines vacances ? Vérifiez l’agenda."
+   ],
+   [
+    "Oui : Demandez un rappel.",
+    "Non : Ajoutez-la, avec son mois."
+   ],
+   [
+    "Ouvrir l’agenda"
+   ]
+  ]
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Un des 22 lieux de mémoire est-il dans votre pays ? Vérifiez.",
+    "Diaspora : Un des 22 lieux de mémoire est-il dans votre pays d’origine ? Vérifiez.",
+    "Afrodescendant : Lequel des 22 lieux de mémoire touche à l’histoire de votre famille ? Cherchez."
+   ],
+   [
+    "J’ai trouvé : Lisez son histoire, puis transmettez-la.",
+    "Je ne trouve pas : Un lieu manque peut-être. Dites lequel."
+   ],
+   [
+    "Suivre les routes"
+   ]
+  ]
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Voter",
+  "texte": "Sept jours, un seul départ. Où allez-vous ?  Masai Mara, Kenya · Gorée, Sénégal · Djenné, Mali · Lalibela, Éthiopie"
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Voter",
+  "texte": "En voyage, vous êtes plutôt…  Nature · Monuments · Mémoire · Mer"
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Voter",
+  "texte": "Qu’est-ce qui vous retient de visiter un pays voisin ?  Le prix · Le visa · Le transport · Je n’y ai pas pensé"
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Voter",
+  "texte": "Quel souvenir rapportez-vous toujours ?  Un tissu · Une épice · Une photo · Un mot de la langue"
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Donner un mot",
+  "texte": "Quel lieu de chez vous aucun guide ne mentionne ? Donnez le lieu et la ville."
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Donner un mot",
+  "texte": "Quel plat un visiteur doit-il goûter le premier jour chez vous ?"
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Donner un mot",
+  "texte": "À quelle heure votre ville est-elle la plus belle ? Dites où se placer."
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Donner un mot",
+  "texte": "Quelle fête de chez vous vaut le voyage ? Donnez son mois."
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Accroches courtes",
+  "texte": "Partir en Afrique, c’est aussi faire vivre un guide, une cuisinière, un artisan."
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Accroches courtes",
+  "texte": "Votre région mérite mieux qu’une ligne dans un guide."
+ },
+ {
+  "app": "Afripulse",
+  "sec": "Accroches courtes",
+  "texte": "Et si la prochaine carte postale venait de chez vous ?"
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": null,
+  "texte": "Voir qui produit et qui achète, filière par filière, et publier une annonce. L’outil suit la ZLECAf, la zone de libre-échange africaine. Ouvrir AfroZmarket"
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "La subtilité",
+  "texte": "Le problème n’est pas toujours l’argent. C’est de ne pas savoir que le produit existe à une frontière de là, ni à qui parler. AfroZmarket montre les filières et les acteurs. On peut aussi y troquer ou donner."
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "La subtilité",
+  "texte": "À qui cela sert : PME, coopératives, commerçantes, acheteurs, transitaires."
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Achetez-vous venu de loin un produit que votre voisin fabrique ?",
+    "Diaspora : Achetez-vous au supermarché un produit qu’un producteur du pays pourrait vous envoyer ?",
+    "Afrodescendant : Achetez-vous du karité, du cacao ou du café sans savoir qui l’a produit ?"
+   ],
+   [
+    "Sûrement : Cherchez-le par filière.",
+    "Je ne trouve pas mieux : Publiez ce que vous cherchez.",
+    "Non : Donnez votre bonne adresse."
+   ],
+   [
+    "Chercher plus près"
+   ]
+  ]
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Pour les trois profils : Avez-vous chez vous un outil qui ne sert plus, et qui en aiderait un autre ?"
+   ],
+   [
+    "Oui : Donnez-le, ou troquez-le.",
+    "À échanger, plutôt : Ici, on peut se passer d’argent.",
+    "Non, mais j’en cherche un : Demandez. Quelqu’un l’a dans un coin."
+   ],
+   [
+    "Donner ou troquer"
+   ]
+  ]
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Vendez-vous quelque chose qui plairait dans un autre pays d’Afrique ?",
+    "Diaspora : Vendez-vous, là où vous vivez, quelque chose qui plairait aussi en Afrique ?",
+    "Afrodescendant : Créez-vous ou vendez-vous quelque chose qui plairait en Afrique ?"
+   ],
+   [
+    "Oui : Voyez quels pays achètent ce produit.",
+    "Peut-être : Vérifiez en dix secondes.",
+    "Non : Vous achetez sûrement, alors."
+   ],
+   [
+    "Voir qui achète"
+   ]
+  ]
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Pour les trois profils : Ce que vous portez aujourd’hui a-t-il été fabriqué en Afrique ?"
+   ],
+   [
+    "Oui : Dites où, d’autres voudront le même.",
+    "En partie : Trouvez un artisan pour le reste.",
+    "Non : Un tailleur, un tisserand, un bijoutier : ils sont là."
+   ],
+   [
+    "Trouver un vendeur"
+   ]
+  ]
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Connaissez-vous un artisan qui travaille bien et vend trop peu ?",
+    "Diaspora : Connaissez-vous, au pays, un artisan qui travaille bien et vend trop peu ?",
+    "Afrodescendant : Connaissez-vous un artisan afrodescendant qui travaille bien et vend trop peu ?"
+   ],
+   [
+    "Oui : Publiez une annonce avec lui, en cinq minutes.",
+    "C’est moi : Montrez votre travail ici.",
+    "Non : Venez en découvrir."
+   ],
+   [
+    "Publier une annonce"
+   ]
+  ]
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Pour les trois profils : Savez-vous d’où vient le café, le cacao ou le coton que vous utilisez ?"
+   ],
+   [
+    "Oui : Vérifiez sur la carte des filières.",
+    "Pas vraiment : La carte vous le montre.",
+    "Je ne me suis jamais posé la question : Regardez : c’est surprenant."
+   ],
+   [
+    "Voir la carte des filières"
+   ]
+  ]
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Votre mère, votre tante ou votre voisine vend-elle quelque chose d’excellent ?",
+    "Diaspora : Votre mère, votre tante ou une amie restée au pays vend-elle quelque chose d’excellent ?",
+    "Afrodescendant : Dans votre famille, quelqu’un fabrique-t-il ou vend-il quelque chose d’excellent ?"
+   ],
+   [
+    "Oui : Aidez-la à publier sa première annonce.",
+    "Oui, mais seulement au quartier : D’autres villes l’attendent.",
+    "Non : Cherchez une bonne adresse ici."
+   ],
+   [
+    "L’aider à vendre"
+   ]
+  ]
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : Un produit d’Afrique vous manque-t-il là où vous vivez ?"
+   ],
+   [
+    "Oui : Publiez votre demande. Un vendeur la verra.",
+    "J’en trouve, mais cher : Cherchez plus près de la source.",
+    "Non : Partagez votre bonne adresse."
+   ],
+   [
+    "Dire ce que je cherche"
+   ]
+  ]
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Après la vérification"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Que produit votre pays, d’après AfroZmarket ? Devinez, puis vérifiez.",
+    "Diaspora : Que produit votre pays d’origine, d’après AfroZmarket ? Devinez, puis vérifiez.",
+    "Afrodescendant : Choisissez un pays d’Afrique : que produit-il ? Devinez, puis vérifiez."
+   ],
+   [
+    "J’avais raison : Et savez-vous qui l’achète ?",
+    "Je suis surpris : Parlez-en autour de vous."
+   ],
+   [
+    "Ouvrir la page du pays"
+   ]
+  ]
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Ce que vous vendez a-t-il un acheteur dans un pays voisin ? Vérifiez.",
+    "Diaspora et afrodescendant : Ce que vous vendez a-t-il un acheteur en Afrique ? Vérifiez."
+   ],
+   [
+    "Oui : Notez les pays, puis publiez votre annonce.",
+    "Pas trouvé : Essayez le nom de la filière."
+   ],
+   [
+    "Chercher un acheteur"
+   ]
+  ]
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Votre produit préféré a-t-il déjà une annonce ? Tapez son nom.",
+    "Diaspora : Le produit du pays qui vous manque a-t-il déjà une annonce ? Tapez son nom.",
+    "Afrodescendant : Le produit africain que vous cherchez a-t-il déjà une annonce ? Tapez son nom."
+   ],
+   [
+    "Oui : Écrivez au vendeur.",
+    "Non : Publiez « Je cherche »."
+   ],
+   [
+    "Chercher un produit"
+   ]
+  ]
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Voter",
+  "texte": "Qu’est-ce qui vous empêche le plus d’acheter dans un pays voisin ?  Le paiement · Le transport · La douane · La confiance"
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Voter",
+  "texte": "Au marché, votre arme secrète, c’est…  Négocier · Arriver tôt · Mon vendeur attitré · Comparer"
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Voter",
+  "texte": "Qu’achèteriez-vous plus volontiers s’il venait d’Afrique ?  Des vêtements · Du chocolat · Des cosmétiques · Un téléphone"
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Voter",
+  "texte": "Un vendeur que vous ne connaissez pas : qu’est-ce qui vous rassure ?  Des avis · Un appel vidéo · Payer à la livraison · Une recommandation"
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Donner un mot",
+  "texte": "Quel produit de votre pays est introuvable là où vous vivez ?"
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Donner un mot",
+  "texte": "Combien coûte un kilo de riz au marché aujourd’hui ? Donnez le prix, la ville et le pays."
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Donner un mot",
+  "texte": "Quel produit de votre région devrait être vendu dans les 54 pays ?"
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Donner un mot",
+  "texte": "Quel produit local remplace très bien un produit importé ? Dites lequel."
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Accroches courtes",
+  "texte": "Le thé est produit dans 5 pays et acheté par 41, selon AfroZmarket."
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Accroches courtes",
+  "texte": "Un artisan à trois heures de chez vous fait ce que vous importez."
+ },
+ {
+  "app": "AfroZmarket",
+  "sec": "Accroches courtes",
+  "texte": "Vendre, chercher : une annonce tient en trois lignes."
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": null,
+  "texte": "Offrir ou trouver un savoir-faire : travail, congés sabbatiques avec Sabbafrica, experts. 408 expertises y sont recherchées. Ouvrir Afrodiapertise"
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "La subtilité",
+  "texte": "Des hôpitaux et des écoles cherchent un savoir-faire que quelqu’un de chez eux exerce déjà ailleurs. Personne ne les a mis en contact. La fiche du répertoire fait ce lien, et la contribution est attestée."
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "La subtilité",
+  "texte": "À qui cela sert : Organisations d’Afrique, professionnels de la diaspora, retraités, jeunes diplômés."
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Quelqu’un de votre ville exerce-t-il à l’étranger le métier qui manque ici ?",
+    "Diaspora : Savent-ils, au pays, ce que vous faites vraiment comme métier ?",
+    "Afrodescendant : Une organisation africaine saurait-elle que votre savoir-faire existe ?"
+   ],
+   [
+    "Oui : Mettez-vous en relation.",
+    "Pas vraiment : Une fiche de trois lignes change tout.",
+    "On ne me l’a jamais demandé : Alors proposez-le."
+   ],
+   [
+    "Me faire connaître"
+   ]
+  ]
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Aimeriez-vous apprendre d’un compatriote qui réussit ailleurs ?",
+    "Diaspora : Avez-vous peur qu’on vous reproche d’être parti ?",
+    "Afrodescendant : Avez-vous peur de ne pas être légitime en Afrique ?"
+   ],
+   [
+    "Oui : Commencez par une heure à distance.",
+    "Un peu : Un savoir partagé répond mieux que des mots.",
+    "Non : Alors guidez ceux qui hésitent."
+   ],
+   [
+    "Faire un premier pas"
+   ]
+  ]
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Votre métier pourrait-il servir dans un autre pays d’Afrique ?",
+    "Diaspora : Votre métier pourrait-il servir dans votre pays d’origine ?",
+    "Afrodescendant : Votre métier pourrait-il servir dans une ville d’Afrique ?"
+   ],
+   [
+    "Oui : Quelques semaines, ou une heure à distance : vous choisissez.",
+    "Je ne sais pas : Regardez les expertises recherchées.",
+    "J’apprends encore : Rencontrez quelqu’un qui fait déjà ce métier."
+   ],
+   [
+    "Offrir mon expertise"
+   ]
+  ]
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Avez-vous déjà eu envie d’aller aider quelques semaines dans une autre région ou un pays voisin ?",
+    "Diaspora : Avez-vous déjà eu envie de rentrer, même pour quelques semaines, pour être utile ?",
+    "Afrodescendant : Avez-vous déjà eu envie de partir quelques semaines en Afrique, pour être utile ?"
+   ],
+   [
+    "Souvent : Un congé peut suffire.",
+    "Parfois : Regardez ce qui est possible, sans vous engager.",
+    "À distance plutôt : C’est possible aussi."
+   ],
+   [
+    "Voir les congés sabbatiques"
+   ]
+  ]
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Votre village a-t-il besoin d’un spécialiste qu’il ne trouve pas ?",
+    "Diaspora : Votre village d’origine a-t-il besoin d’un spécialiste qu’il ne trouve pas ?",
+    "Afrodescendant : Votre association a-t-elle besoin d’un spécialiste de l’Afrique qu’elle ne trouve pas ?"
+   ],
+   [
+    "Oui : Dites lequel. Un expert peut répondre.",
+    "Plusieurs : Commencez par le plus urgent.",
+    "Non : Vous êtes peut-être celui qu’un autre village attend."
+   ],
+   [
+    "Trouver un expert"
+   ]
+  ]
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Pour les trois profils : Êtes-vous à la retraite, avec un savoir-faire qui manque ailleurs ?"
+   ],
+   [
+    "Oui : Vos années valent de l’or pour un débutant.",
+    "Bientôt : Préparez déjà la suite.",
+    "Non : Parlez-en à un aîné."
+   ],
+   [
+    "Offrir mon expérience"
+   ]
+  ]
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Avez-vous un métier que l’on n’enseigne pas dans votre région ?",
+    "Diaspora : Avez-vous un métier que l’on n’enseigne pas dans votre pays d’origine ?",
+    "Afrodescendant : Avez-vous un métier encore rare en Afrique ?"
+   ],
+   [
+    "Oui : Une semaine peut former les premiers.",
+    "Je crois : Regardez ce qui est recherché.",
+    "Non : Votre expérience reste utile."
+   ],
+   [
+    "Voir les besoins"
+   ]
+  ]
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : Aimeriez-vous travailler un temps en Afrique, même sans y avoir de famille ?"
+   ],
+   [
+    "Oui : Votre savoir-faire est votre meilleure porte d’entrée.",
+    "Cela m’intimide : Commencez à distance.",
+    "Pas maintenant : Gardez l’idée, et parlez-en à un ami."
+   ],
+   [
+    "Construire mon pont"
+   ]
+  ]
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Après la vérification"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Pour les trois profils : Votre métier est-il parmi les 408 expertises recherchées ? Vérifiez."
+   ],
+   [
+    "Il y est : Quelqu’un vous attend.",
+    "Il manque : Proposez-le quand même."
+   ],
+   [
+    "Chercher mon métier"
+   ]
+  ]
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Y a-t-il un expert dans votre ville ? Regardez la carte.",
+    "Diaspora : Y a-t-il un expert de votre ville d’origine ? Regardez la carte.",
+    "Afrodescendant : Y a-t-il un expert dans la ville d’Afrique qui vous intéresse ? Regardez la carte."
+   ],
+   [
+    "Oui : Posez-lui une question.",
+    "Non : Et si c’était vous ?"
+   ],
+   [
+    "Voir les experts"
+   ]
+  ]
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Quel pont existe entre votre pays et la diaspora ? Essayez.",
+    "Diaspora : Quel pont existe entre la ville où vous vivez et votre pays ? Essayez.",
+    "Afrodescendant : Quel pont existe entre votre ville et l’Afrique ? Essayez."
+   ],
+   [
+    "J’ai trouvé une piste : Faites le premier pas cette semaine.",
+    "Rien pour ce pays : Regardez les plus proches."
+   ],
+   [
+    "Construire mon pont"
+   ]
+  ]
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Voter",
+  "texte": "Votre employeur vous offre quatre semaines. Que faites-vous en Afrique ?  J’enseigne · Je soigne · Je conseille une entreprise · Je construis"
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Voter",
+  "texte": "Comment préférez-vous aider ?  À distance, une heure par semaine · Sur place, pendant un congé · Les deux"
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Voter",
+  "texte": "Quel secteur a le plus besoin de renfort chez vous ?  La santé · L’école · L’agriculture · Le numérique"
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Voter",
+  "texte": "Pour partir aider quelques semaines, il vous faudrait surtout…  Un congé · Un logement · Un bon contact · Du courage"
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Donner un mot",
+  "texte": "Quelle compétence pourriez-vous enseigner en une semaine ?"
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Donner un mot",
+  "texte": "De quel métier votre ville d’origine manque-t-elle le plus ?"
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Donner un mot",
+  "texte": "Quel conseil donneriez-vous à quelqu’un qui débute dans votre métier ?"
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Donner un mot",
+  "texte": "Qui vous a appris votre métier, et quelle phrase vous est restée ?"
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Accroches courtes",
+  "texte": "Votre métier manque quelque part."
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Accroches courtes",
+  "texte": "Une heure à distance, c’est déjà beaucoup."
+ },
+ {
+  "app": "Afrodiapertise",
+  "sec": "Accroches courtes",
+  "texte": "Vos vacances peuvent former quelqu’un."
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": null,
+  "texte": "Démonter les idées reçues en jouant. 418 sujets sur l’Afrique et 101 sur les Afrodescendants. Ouvrir Afrofactcheck"
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "La subtilité",
+  "texte": "Les idées reçues ne viennent pas toujours des autres. On en répète aussi sur le pays voisin, ou sur soi-même. Ici, on joue sans compte, et chaque réponse montre sa preuve."
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "La subtilité",
+  "texte": "À qui cela sert : Parents, enseignants, journalistes, jeunes sur les réseaux."
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Quelle idée reçue avez-vous sur le pays voisin ?",
+    "Diaspora : Quelle idée fausse vos enfants ont-ils de votre pays ?",
+    "Afrodescendant : Quelle idée fausse les Africains et les Afrodescendants ont-ils les uns des autres ?"
+   ],
+   [
+    "J’en vois une : Vérifiez-la, même si elle vous arrange.",
+    "Aucune : Jouez dix questions sur ce pays.",
+    "Je n’ose pas la dire : C’est justement pour cela que le jeu existe."
+   ],
+   [
+    "Vérifier la mienne"
+   ]
+  ]
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Pour les trois profils : La dernière vidéo que vous avez transmise, qui l’a tournée, et où ?"
+   ],
+   [
+    "Je le sais : Parfait réflexe.",
+    "Aucune idée : C’est le cas de presque tout le monde. Vérifions.",
+    "Je l’ai supprimée : Dites aux autres pourquoi."
+   ],
+   [
+    "Vérifier avant de partager"
+   ]
+  ]
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Un étranger vous a-t-il déjà dit une bêtise sur l’Afrique, sans que vous sachiez quoi répondre ?",
+    "Diaspora : Un collègue vous a-t-il déjà dit une bêtise sur l’Afrique, sans que vous sachiez quoi répondre ?",
+    "Afrodescendant : Vous a-t-on déjà dit une bêtise sur les Afrodescendants, sans que vous sachiez quoi répondre ?"
+   ],
+   [
+    "Oui : Mettez-la ici. La prochaine fois, vous aurez la réponse.",
+    "Souvent : Alors venez vous armer de faits.",
+    "J’ai toujours répondu : Voyons cela, en dix questions."
+   ],
+   [
+    "Avoir la réponse"
+   ]
+  ]
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent et diaspora : Avez-vous déjà partagé une information sur l’Afrique avant de la vérifier ?",
+    "Afrodescendant : Avez-vous déjà partagé une information sur les Afrodescendants avant de la vérifier ?"
+   ],
+   [
+    "Oui : Cela arrive à tous. Vérifier prend une minute.",
+    "Je crois : Commencez par la dernière reçue.",
+    "Jamais : Aidez les autres à faire comme vous."
+   ],
+   [
+    "Vérifier une information"
+   ]
+  ]
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Vos enfants entendent-ils des idées fausses sur les pays voisins ?",
+    "Diaspora et afrodescendant : Vos enfants entendent-ils des clichés sur leurs origines ?"
+   ],
+   [
+    "Oui : Jouez avec eux : ils sauront répondre.",
+    "Je le crains : Préparez-les en jouant.",
+    "Non : Tant mieux. Jouez quand même."
+   ],
+   [
+    "Jouer en famille"
+   ]
+  ]
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Quand on parle de votre pays aux informations, le reconnaissez-vous ?",
+    "Diaspora : Quand on parle de votre pays d’origine aux informations, le reconnaissez-vous ?",
+    "Afrodescendant : Quand on parle des Afrodescendants aux informations, vous reconnaissez-vous ?"
+   ],
+   [
+    "Oui : Partagez une source que vous trouvez juste.",
+    "Rarement : Dites ce qui manque.",
+    "Jamais : Rétablissez un fait, un seul."
+   ],
+   [
+    "Rétablir un fait"
+   ]
+  ]
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Pour les trois profils : Sauriez-vous citer cinq pays d’Afrique et leur capitale ?"
+   ],
+   [
+    "Facile : Prouvez-le.",
+    "Peut-être trois : Un petit jeu, et vous en saurez dix.",
+    "Non : Personne ne regarde. Essayez."
+   ],
+   [
+    "Jouer dix questions"
+   ]
+  ]
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : À l’école, que vous a-t-on appris de l’Afrique avant l’esclavage ?"
+   ],
+   [
+    "Rien : Il y a des siècles à rattraper. C’est passionnant.",
+    "Quelques lignes : La suite est ici.",
+    "Beaucoup : Testez-vous."
+   ],
+   [
+    "Découvrir la suite"
+   ]
+  ]
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Après la vérification"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent et diaspora : L’idée reçue qui vous agace est-elle déjà démontée ? Vérifiez.",
+    "Afrodescendant : L’idée reçue sur les Afrodescendants qui vous agace est-elle déjà démontée ? Vérifiez parmi les 101 sujets."
+   ],
+   [
+    "Oui : Gardez la réponse pour la prochaine fois.",
+    "Pas encore : Lancez le sujet."
+   ],
+   [
+    "Chercher l’idée reçue"
+   ]
+  ]
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Combien de sujets parlent de votre pays ? Cliquez sur la carte.",
+    "Diaspora : Combien de sujets parlent de votre pays d’origine ? Cliquez sur la carte.",
+    "Afrodescendant : Combien de sujets parlent de la terre de vos ancêtres ? Cliquez sur la carte."
+   ],
+   [
+    "Plusieurs : Sauriez-vous répondre à tous ?",
+    "Aucun : Écrivez le premier."
+   ],
+   [
+    "Voir mon pays"
+   ]
+  ]
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Dix questions sur votre pays : feriez-vous un sans-faute ? Vérifiez.",
+    "Diaspora : Dix questions sur l’Afrique : feriez-vous un sans-faute ? Vérifiez.",
+    "Afrodescendant : Dix questions sur les Afrodescendants : feriez-vous un sans-faute ? Vérifiez."
+   ],
+   [
+    "Sans-faute : Défiez un ami.",
+    "Presque : Rejouez, les questions changent."
+   ],
+   [
+    "Me tester"
+   ]
+  ]
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Voter",
+  "texte": "Où entendez-vous le plus d’idées reçues sur l’Afrique ?  À l’école · À la télévision · Sur les réseaux · En famille"
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Voter",
+  "texte": "« L’Afrique est un pays » : que répondez-vous ?  Je corrige · Je ris · Je montre une carte · Je laisse passer"
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Voter",
+  "texte": "Une vidéo choc sur un pays africain arrive. Vous…  Cherchez la source · Demandez à quelqu’un sur place · La partagez · L’ignorez"
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Voter",
+  "texte": "Combien de fois a-t-on confondu votre pays avec un autre ?  Jamais · Une fois · Souvent · Chaque semaine"
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Donner un mot",
+  "texte": "Quelle idée reçue sur votre pays vous agace le plus ?"
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Donner un mot",
+  "texte": "Quel fait vrai sur l’Afrique étonne toujours vos amis ?"
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Donner un mot",
+  "texte": "Quelle question vous pose-t-on sans cesse sur votre pays ?"
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Donner un mot",
+  "texte": "Quelle inventrice ou quel inventeur africain ou afrodescendant faut-il connaître ?"
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Accroches courtes",
+  "texte": "Une seule de ces deux phrases est vraie. Laquelle ?"
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Accroches courtes",
+  "texte": "Cette idée reçue a la vie dure. Aidez-nous."
+ },
+ {
+  "app": "Afrofactcheck",
+  "sec": "Accroches courtes",
+  "texte": "Dix questions, trois minutes, une surprise."
+ },
+ {
+  "app": "Ideaforces",
+  "sec": null,
+  "texte": "Proposer une solution, ou poser un problème. 420 défis attendent des idées. Chaque idée grandit avec six forces : problème, solution, premier pas, coût, preuve, limite. Ouvrir Ideaforces"
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "La subtilité",
+  "texte": "Les élus ne manquent pas toujours de volonté. Ils manquent d’idées venues du terrain, avec un premier pas et un coût. Ici, chaque idée est à tous : un maire, une ONG ou une école peut s’en servir."
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "La subtilité",
+  "texte": "À qui cela sert : Élus, candidats, associations, écoles, chercheurs, médias."
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Avez-vous une idée que votre mairie pourrait appliquer dès lundi ?",
+    "Diaspora : Une chose banale là où vous vivez changerait-elle tout au pays ?",
+    "Afrodescendant : Une solution née dans votre communauté servirait-elle en Afrique ?"
+   ],
+   [
+    "Oui : Écrivez-la avec un premier pas.",
+    "Trop simple pour en parler : Les plus simples sont les plus utiles.",
+    "Je cherche encore : Prenez un défi au hasard."
+   ],
+   [
+    "L’écrire"
+   ]
+  ]
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Pour les trois profils : Accepteriez-vous qu’un élu reprenne votre idée sans vous citer, si elle change la vie des gens ?"
+   ],
+   [
+    "Oui : C’est l’esprit du lieu.",
+    "Oui, mais qu’il le dise : On peut s’en inspirer publiquement.",
+    "Non : Alors racontez d’abord le problème."
+   ],
+   [
+    "Offrir une idée"
+   ]
+  ]
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Si le maire de votre ville vous écoutait une minute, sauriez-vous quoi lui dire ?",
+    "Diaspora : Si le maire de votre ville d’origine vous écoutait une minute, sauriez-vous quoi lui dire ?",
+    "Afrodescendant : Si un dirigeant africain vous écoutait une minute, sauriez-vous quoi lui dire ?"
+   ],
+   [
+    "Oui : Dites-le ici, en une phrase.",
+    "J’ai trop d’idées : Commencez par la plus simple.",
+    "Il me faut réfléchir : Trois cartes au hasard peuvent vous aider."
+   ],
+   [
+    "Dire mon idée"
+   ]
+  ]
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Y a-t-il un problème près de chez vous dont tout le monde parle, sans que rien ne bouge ?",
+    "Diaspora : Y a-t-il, au pays, un problème dont tout le monde parle, sans que rien ne bouge ?",
+    "Afrodescendant : Y a-t-il, pour les Afrodescendants de votre ville, un problème dont tout le monde parle, sans que rien ne bouge ?"
+   ],
+   [
+    "Oui : Posez-le. Quelqu’un a peut-être la solution.",
+    "Oui, et j’ai une solution : C’est exactement ce qu’on cherche.",
+    "Non : Aidez une autre ville."
+   ],
+   [
+    "Poser le problème"
+   ]
+  ]
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Pour les trois profils : Avez-vous une idée que vous n’avez jamais osé présenter ?"
+   ],
+   [
+    "Oui : Une phrase suffit. La communauté l’aide à grandir.",
+    "Elle n’est pas prête : Ici, une idée a le droit d’être incomplète.",
+    "Non : Renforcez celle d’un autre."
+   ],
+   [
+    "Oser"
+   ]
+  ]
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Si vous dirigiez votre pays demain, que changeriez-vous en premier ?",
+    "Diaspora : Si vous rentriez vivre au pays demain, que changeriez-vous en premier ?",
+    "Afrodescendant : Si vous alliez vivre en Afrique demain, que faudrait-il améliorer en premier pour vous accueillir ?"
+   ],
+   [
+    "Les routes : Il y a déjà des défis ouverts sur ce sujet.",
+    "L’administration : Dites ce qui vous a fait perdre du temps.",
+    "L’école : Proposez un premier pas."
+   ],
+   [
+    "Choisir un défi"
+   ]
+  ]
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Avez-vous déjà fait la queue une journée entière pour un papier ?",
+    "Diaspora : Avez-vous déjà perdu une journée entière pour un papier, au consulat ou au pays ?",
+    "Afrodescendant : Avez-vous déjà renoncé à un voyage en Afrique à cause des papiers ?"
+   ],
+   [
+    "Oui : Dites comment on pourrait l’éviter.",
+    "Plusieurs fois : Vous êtes un expert malgré vous.",
+    "Non : Expliquez comment votre pays y arrive."
+   ],
+   [
+    "Proposer mieux"
+   ]
+  ]
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : Avez-vous vu, là où vous vivez, une solution qui servirait en Afrique ?"
+   ],
+   [
+    "Oui : Décrivez-la, avec ce qu’il faudrait adapter.",
+    "Et l’inverse aussi : Les deux sens nous intéressent.",
+    "Pas encore : Regardez les défis : cela donne des idées."
+   ],
+   [
+    "Partager la solution"
+   ]
+  ]
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Après la vérification"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Le problème de votre quartier est-il parmi les 420 défis ? Vérifiez.",
+    "Diaspora : Le problème qui vous fâche à chaque retour au pays est-il parmi les 420 défis ? Vérifiez.",
+    "Afrodescendant : Un des 420 défis parle-t-il des Afrodescendants ? Vérifiez."
+   ],
+   [
+    "Il y est : Donnez la première idée.",
+    "Il manque : Posez-le en une phrase."
+   ],
+   [
+    "Chercher le défi"
+   ]
+  ]
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Pour les trois profils : Quelqu’un a-t-il déjà eu votre idée ? Vérifiez."
+   ],
+   [
+    "Oui : Renforcez-la : il lui manque peut-être un coût ou une preuve.",
+    "Non : Alors déposez-la avant de l’oublier."
+   ],
+   [
+    "Lire les idées"
+   ]
+  ]
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Votre pays a-t-il une idée sur la carte ? Vérifiez.",
+    "Diaspora : Votre pays d’origine a-t-il une idée sur la carte ? Vérifiez.",
+    "Afrodescendant : Le pays d’Afrique que vous aimez a-t-il une idée sur la carte ? Vérifiez."
+   ],
+   [
+    "Oui : Soutenez-la.",
+    "Non : Soyez le premier point sur la carte."
+   ],
+   [
+    "Voir la carte"
+   ]
+  ]
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Voter",
+  "texte": "Une heure de langue maternelle par semaine dans chaque école : vous êtes…  Pour · Pour, à une condition · Contre"
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Voter",
+  "texte": "Votre quartier reçoit de quoi régler un seul problème. Lequel ?  L’eau · L’éclairage · Les déchets · Un lieu pour lire"
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Voter",
+  "texte": "Chantiers inachevés : que faut-il d’abord ?  Publier les budgets · Un suivi par les habitants · Des délais affichés · Changer d’entreprise"
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Voter",
+  "texte": "Les franchises de bagages vers l’Afrique : le vrai problème, c’est…  Le prix · Le poids permis · Le manque d’information · Rien à dire"
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Donner un mot",
+  "texte": "Complétez : « Dans ma ville, dès lundi, je propose que… »"
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Donner un mot",
+  "texte": "Trouvez une idée utile avec ces trois mots : marché, pluie, téléphone."
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Donner un mot",
+  "texte": "Quel problème est réglé ailleurs, mais pas encore chez vous ? Dites où il est réglé."
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Donner un mot",
+  "texte": "Quelle réussite africaine ne montre-t-on jamais à la télévision ?"
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Accroches courtes",
+  "texte": "Trois cartes au hasard, une idée neuve."
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Accroches courtes",
+  "texte": "Votre voisin a la moitié de la solution. Vous avez l’autre."
+ },
+ {
+  "app": "Ideaforces",
+  "sec": "Accroches courtes",
+  "texte": "« On devrait… » Finissez la phrase ici."
+ },
+ {
+  "app": "Goodways",
+  "sec": null,
+  "texte": "Mettre en lumière ce qui marche déjà : le lieu, le geste, l’effet. Ouvrir Goodways"
+ },
+ {
+  "app": "Goodways",
+  "sec": "La subtilité",
+  "texte": "On copie facilement ce qui se vend, rarement ce qui se fait bien. Une bonne pratique bien racontée, avec le lieu et le geste, peut être reprise ailleurs dès demain."
+ },
+ {
+  "app": "Goodways",
+  "sec": "La subtilité",
+  "texte": "À qui cela sert : Quartiers, villages, écoles, communes, ONG."
+ },
+ {
+  "app": "Goodways",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Goodways",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Qu’est-ce qui marche chez vous depuis si longtemps que personne ne le remarque plus ?",
+    "Diaspora : Quelle habitude du pays manque le plus à la ville où vous vivez ?",
+    "Afrodescendant : Quelle habitude héritée des anciens aiderait la ville où vous vivez ?"
+   ],
+   [
+    "Une entraide : Dites qui commence, et comment.",
+    "Une règle de politesse : Racontez ce qu’elle évite.",
+    "Il faut que j’y pense : Demandez à un visiteur ce qui l’étonne."
+   ],
+   [
+    "Raconter ce qui marche"
+   ]
+  ]
+ },
+ {
+  "app": "Goodways",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Avez-vous copié une bonne idée d’un autre village ? A-t-elle pris ?",
+    "Diaspora : Avez-vous rapporté au pays une bonne habitude d’ici ? A-t-elle pris ?",
+    "Afrodescendant : Avez-vous adopté une habitude venue d’Afrique ? A-t-elle pris ?"
+   ],
+   [
+    "Oui : Dites ce que vous avez adapté.",
+    "Non, elle n’a pas pris : C’est tout aussi utile à raconter.",
+    "Pas encore : Choisissez-en une ici."
+   ],
+   [
+    "Partager l’expérience"
+   ]
+  ]
+ },
+ {
+  "app": "Goodways",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Goodways",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Pour les trois profils : Dans votre quartier, qui fait du bien sans que personne ne le remercie ?"
+   ],
+   [
+    "Je pense à quelqu’un : Remerciez son geste, ici et maintenant.",
+    "Un groupe : Dites ce qu’ils font, et ce que cela change.",
+    "Je ne vois pas : Ouvrez l’œil cette semaine."
+   ],
+   [
+    "Dire merci"
+   ]
+  ]
+ },
+ {
+  "app": "Goodways",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Votre village fait-il ensemble quelque chose que les villes ont oublié ?",
+    "Diaspora : Votre village d’origine fait-il ensemble quelque chose que votre ville d’aujourd’hui a oublié ?",
+    "Afrodescendant : Votre communauté fait-elle ensemble quelque chose que les autres ont oublié ?"
+   ],
+   [
+    "Oui : Expliquez comment. Une ville peut l’apprendre.",
+    "Autrefois : Racontez-le : cela peut revenir.",
+    "Non : Voyez comment font les autres."
+   ],
+   [
+    "Raconter ce geste"
+   ]
+  ]
+ },
+ {
+  "app": "Goodways",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Faites-vous partie d’une tontine ou d’une caisse d’entraide ?",
+    "Diaspora : Avez-vous recréé une tontine ou une caisse d’entraide là où vous vivez ?",
+    "Afrodescendant : Faites-vous partie d’une caisse d’entraide ou d’un groupe de coups de main ?"
+   ],
+   [
+    "Oui : Expliquez votre règle d’or.",
+    "Ma mère, oui : Demandez-lui son secret.",
+    "Non : Découvrez comment d’autres s’entraident."
+   ],
+   [
+    "Partager notre règle"
+   ]
+  ]
+ },
+ {
+  "app": "Goodways",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Vos parents faisaient-ils un geste écologique sans le savoir ?",
+    "Diaspora : Vos parents, au pays, faisaient-ils un geste écologique sans le savoir ?",
+    "Afrodescendant : Vos grands-parents faisaient-ils un geste écologique sans le savoir ?"
+   ],
+   [
+    "Oui : Racontez-le. Il est peut-être l’avenir.",
+    "Sûrement : Pensez à l’eau, aux sacs, aux restes.",
+    "Non : Voyez ce que faisaient les autres."
+   ],
+   [
+    "Raconter ce geste"
+   ]
+  ]
+ },
+ {
+  "app": "Goodways",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Une association près de chez vous fait-elle beaucoup avec peu ?",
+    "Diaspora : Une association de la diaspora fait-elle beaucoup avec peu, près de chez vous ?",
+    "Afrodescendant : Une association afrodescendante fait-elle beaucoup avec peu, près de chez vous ?"
+   ],
+   [
+    "Oui : Mettez-la en lumière.",
+    "J’en fais partie : Dites ce qui marche.",
+    "Je n’en connais pas : Découvrez celles des autres."
+   ],
+   [
+    "La mettre en lumière"
+   ]
+  ]
+ },
+ {
+  "app": "Goodways",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : Votre communauté a-t-elle gardé une façon de s’entraider ?"
+   ],
+   [
+    "Oui : Racontez-la. Elle a peut-être une sœur en Afrique.",
+    "Elle se perd : La raconter, c’est déjà la garder.",
+    "Je ne sais pas : Demandez aux anciens."
+   ],
+   [
+    "La raconter"
+   ]
+  ]
+ },
+ {
+  "app": "Goodways",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Après la vérification"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Goodways",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Une bonne pratique de votre pays est-elle déjà dans Goodways ? Vérifiez.",
+    "Diaspora : Une bonne pratique de votre pays d’origine est-elle déjà dans Goodways ? Vérifiez.",
+    "Afrodescendant : Une bonne pratique de votre communauté est-elle déjà dans Goodways ? Vérifiez."
+   ],
+   [
+    "Oui : Félicitez ceux qui la font vivre.",
+    "Pas encore : Racontez la première."
+   ],
+   [
+    "Vérifier"
+   ]
+  ]
+ },
+ {
+  "app": "Goodways",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Votre village entretient-il un bâtiment ensemble, comme à Djenné ? Comparez.",
+    "Diaspora : Votre village d’origine entretient-il un bâtiment ensemble, comme à Djenné ? Comparez.",
+    "Afrodescendant : Votre communauté entretient-elle un lieu ensemble, comme à Djenné ? Comparez."
+   ],
+   [
+    "Oui : Dites comment vous vous partagez le travail.",
+    "Plus maintenant : Dites ce qui s’est perdu."
+   ],
+   [
+    "Lire l’exemple de Djenné"
+   ]
+  ]
+ },
+ {
+  "app": "Goodways",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Pour les trois profils : La pratique que vous admirez a-t-elle un impact modeste, fort ou exemplaire ? Classez-la."
+   ],
+   [
+    "Fort ou exemplaire : Expliquez ce qui le prouve.",
+    "Modeste : Les petits gestes comptent aussi."
+   ],
+   [
+    "Comparer les impacts"
+   ]
+  ]
+ },
+ {
+  "app": "Goodways",
+  "sec": "Voter",
+  "texte": "Quel geste avez-vous fait cette semaine ?  Partagé un repas · Aidé un voisin · Nettoyé un lieu commun · Transmis un savoir"
+ },
+ {
+  "app": "Goodways",
+  "sec": "Voter",
+  "texte": "Quel geste rend un quartier agréable ?  Balayer devant chez soi · Se saluer · Planter un arbre · Surveiller les enfants des autres"
+ },
+ {
+  "app": "Goodways",
+  "sec": "Voter",
+  "texte": "Un voisin tombe malade. Chez vous, on…  Cuisine pour lui · Cotise · Garde ses enfants · Prend de ses nouvelles"
+ },
+ {
+  "app": "Goodways",
+  "sec": "Voter",
+  "texte": "Qui donne le bon exemple près de chez vous ?  Les femmes du marché · Les jeunes · Les anciens · Une association"
+ },
+ {
+  "app": "Goodways",
+  "sec": "Donner un mot",
+  "texte": "Quelle règle de votre quartier marche bien, alors que personne ne l’a écrite ?"
+ },
+ {
+  "app": "Goodways",
+  "sec": "Donner un mot",
+  "texte": "Quel métier près de chez vous mérite un grand merci ? Dites pour quel geste."
+ },
+ {
+  "app": "Goodways",
+  "sec": "Donner un mot",
+  "texte": "Quelle bonne habitude avez-vous prise d’un autre pays ?"
+ },
+ {
+  "app": "Goodways",
+  "sec": "Donner un mot",
+  "texte": "Quel petit geste votre école, votre bureau ou votre lieu de culte a-t-il changé pour le mieux ?"
+ },
+ {
+  "app": "Goodways",
+  "sec": "Accroches courtes",
+  "texte": "À Djenné, toute la ville entretient sa mosquée. Et chez vous ?"
+ },
+ {
+  "app": "Goodways",
+  "sec": "Accroches courtes",
+  "texte": "Le bien fait peu de bruit. Prêtez-lui votre voix."
+ },
+ {
+  "app": "Goodways",
+  "sec": "Accroches courtes",
+  "texte": "Une bonne habitude voyage sans visa."
+ },
+ {
+  "app": "Africalive",
+  "sec": null,
+  "texte": "Le cadre de vie des applications. On y annonce un événement, mais surtout on y fait vivre en direct ce que chaque application rassemble : une langue, une idée, un marché, un récit. Webinaires, forums, ateliers, avec questions en temps réel et rediffusion. Ouvrir Africalive"
+ },
+ {
+  "app": "Africalive",
+  "sec": "La subtilité",
+  "texte": "Africalive est le cadre de vie de toutes les applications. Ailleurs, on lit, on dépose, on cherche. Ici, on se retrouve : le conte se raconte, l’idée se défend, la langue se parle, le vendeur se montre. Tout est en ligne : on pose sa question en direct, sans visa ni billet, et l’on revoit la séance plus tard."
+ },
+ {
+  "app": "Africalive",
+  "sec": "La subtilité",
+  "texte": "À qui cela sert : Toute la communauté : membres de chaque application, associations, enseignants, entrepreneurs, étudiants."
+ },
+ {
+  "app": "Africalive",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent et diaspora : Que préférez-vous : lire un proverbe, ou entendre un ancien le raconter ce soir, en direct ?",
+    "Afrodescendant : Que préférez-vous : lire l’histoire de vos ancêtres, ou l’entendre en direct de ceux qui la portent ?"
+   ],
+   [
+    "L’entendre : C’est exactement ce qui se passe ici.",
+    "Le lire d’abord : Lisez, puis venez poser votre question.",
+    "Les deux : Alors vous êtes au bon endroit."
+   ],
+   [
+    "Voir les directs"
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Pour les trois profils : Quelle application aimeriez-vous voir s’animer en direct ce mois-ci ?"
+   ],
+   [
+    "Une langue à parler : Proposez une heure de conversation dans AfroLang.",
+    "Un marché à visiter : Un vendeur, son étal, vos questions.",
+    "Un débat à trancher : Une idée d’Ideaforces, défendue par son auteur."
+   ],
+   [
+    "Proposer un direct"
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Avez-vous déjà manqué une conférence faute de visa, d’argent ou d’invitation ?",
+    "Diaspora : Avez-vous assisté à un débat sur votre pays sans personne du pays ?",
+    "Afrodescendant : Avez-vous assisté à un débat sur les Afrodescendants sans aucun Afrodescendant ?"
+   ],
+   [
+    "Oui : En ligne, la porte reste ouverte.",
+    "Plus d’une fois : Organisez le débat qui manquait.",
+    "Non : Partagez un bon moment à venir."
+   ],
+   [
+    "Voir les directs"
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Pour les trois profils : Vous avez posé un mot, une idée ou un objet dans une application. Viendriez-vous en parler dix minutes ?"
+   ],
+   [
+    "Oui : Dix minutes suffisent pour toucher quelqu’un.",
+    "À deux, plutôt : Invitez la personne qui vous l’a appris.",
+    "Je préfère écouter : Inscrivez-vous simplement."
+   ],
+   [
+    "Venir en parler"
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Un direct pour chaque application",
+  "texte": "Chaque direct commence par une question du fil, et finit par un lien vers l’application. Le membre qui propose anime lui-même."
+ },
+ {
+  "app": "Africalive",
+  "sec": "Un direct pour chaque application",
+  "ligne": [
+   [
+    "Application"
+   ],
+   [
+    "Le direct"
+   ],
+   [
+    "Ce qui s’y passe"
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Un direct pour chaque application",
+  "ligne": [
+   [
+    "AfroLang"
+   ],
+   [
+    "Une heure, une langue"
+   ],
+   [
+    "On ne parle qu’une langue. Les natifs aident, les débutants osent."
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Un direct pour chaque application",
+  "ligne": [
+   [
+    "Codimoi"
+   ],
+   [
+    "Le proverbe et son histoire"
+   ],
+   [
+    "Trois personnes donnent leur sens du même proverbe."
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Un direct pour chaque application",
+  "ligne": [
+   [
+    "Afroculture"
+   ],
+   [
+    "Portes ouvertes"
+   ],
+   [
+    "Un centre montre son atelier et répond aux questions."
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Un direct pour chaque application",
+  "ligne": [
+   [
+    "Rootstree"
+   ],
+   [
+    "Je cherche mes ancêtres"
+   ],
+   [
+    "Une personne avance sur son arbre avec l’aide du public. Elle choisit ce qu’elle montre."
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Un direct pour chaque application",
+  "ligne": [
+   [
+    "Africonnect"
+   ],
+   [
+    "Le soir des retrouvailles"
+   ],
+   [
+    "Deux personnes qui se sont retrouvées racontent, si elles le souhaitent."
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Un direct pour chaque application",
+  "ligne": [
+   [
+    "Afripulse"
+   ],
+   [
+    "Trois jours chez moi"
+   ],
+   [
+    "Un habitant fait visiter sa région, téléphone en main. Un guide répond sur les prix et les visas."
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Un direct pour chaque application",
+  "ligne": [
+   [
+    "AfroZmarket"
+   ],
+   [
+    "Le marché en direct"
+   ],
+   [
+    "Un vendeur présente trois produits et explique comment les faire venir."
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Un direct pour chaque application",
+  "ligne": [
+   [
+    "Afrodiapertise"
+   ],
+   [
+    "Mon métier, là-bas"
+   ],
+   [
+    "Une professionnelle de la diaspora répond à un hôpital ou à une école du continent."
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Un direct pour chaque application",
+  "ligne": [
+   [
+    "Afrofactcheck"
+   ],
+   [
+    "Vrai ou faux, tous ensemble"
+   ],
+   [
+    "Dix phrases, un vote du public, la preuve tout de suite."
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Un direct pour chaque application",
+  "ligne": [
+   [
+    "Ideaforces"
+   ],
+   [
+    "Cinq minutes pour une idée"
+   ],
+   [
+    "L’auteur défend son idée. Le public ajoute le coût, la preuve ou la limite."
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Un direct pour chaque application",
+  "ligne": [
+   [
+    "Goodways"
+   ],
+   [
+    "Montrez-nous comment vous faites"
+   ],
+   [
+    "Un village ou un quartier montre le geste, pas à pas."
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Un direct pour chaque application",
+  "ligne": [
+   [
+    "Humantech"
+   ],
+   [
+    "La veillée"
+   ],
+   [
+    "Un ancien raconte. Une seule règle : on écoute avant de demander."
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Un direct pour chaque application",
+  "ligne": [
+   [
+    "Librafrica"
+   ],
+   [
+    "Mon étude en dix minutes"
+   ],
+   [
+    "L’auteur d’une étude, d’un mémoire ou d’une thèse présente son travail au territoire dont il parle."
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Un direct pour chaque application",
+  "ligne": [
+   [
+    "Muniversa"
+   ],
+   [
+    "Le premier cours"
+   ],
+   [
+    "Une leçon ouverte à tous, avant l’inscription."
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Un direct pour chaque application",
+  "ligne": [
+   [
+    "Africans International"
+   ],
+   [
+    "Je présente mon projet"
+   ],
+   [
+    "Trois porteurs, trois minutes chacun, des contacts à la fin."
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Un direct pour chaque application",
+  "ligne": [
+   [
+    "Vidafrica"
+   ],
+   [
+    "On sous-titre ensemble"
+   ],
+   [
+    "Une chanson, un couplet, et le sens trouvé à plusieurs."
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Savez-vous faire quelque chose que les gens vous demandent toujours de montrer ?",
+    "Diaspora : Savez-vous faire un plat ou un geste du pays qu’on vous demande toujours de montrer ?",
+    "Afrodescendant : Savez-vous faire une danse, un plat ou un geste qu’on vous demande toujours de montrer ?"
+   ],
+   [
+    "Oui : Filmez-le une fois. Il servira mille fois.",
+    "Oui, mais je n’aime pas la caméra : Filmez vos mains.",
+    "Non : Regardez les idées de sujets."
+   ],
+   [
+    "Trouver mon sujet"
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Préparez-vous un événement que des gens de la diaspora voudraient suivre ?",
+    "Diaspora : Préparez-vous un événement que des gens restés au pays voudraient suivre ?",
+    "Afrodescendant : Préparez-vous un événement que des gens d’Afrique voudraient suivre ?"
+   ],
+   [
+    "Oui : Annoncez-le ici.",
+    "Une petite rencontre : C’est souvent la plus belle.",
+    "Non : Suivez ceux des autres."
+   ],
+   [
+    "Annoncer mon événement"
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Pour les trois profils : Avez-vous réglé un problème concret avec peu de moyens ?"
+   ],
+   [
+    "Oui : Montrez le problème, le geste, le résultat.",
+    "On l’a fait à plusieurs : Filmez-vous ensemble.",
+    "J’essaie encore : D’autres ont peut-être déjà trouvé."
+   ],
+   [
+    "Montrer ma solution"
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Pour les trois profils : Vous a-t-on déjà dit : « Tu devrais faire des vidéos » ?"
+   ],
+   [
+    "Oui : Prenez un sujet et lancez-vous.",
+    "Oui, mais je n’ai pas le matériel : Un téléphone et la lumière du jour suffisent.",
+    "Non : Alors soyez celui qui pose les questions."
+   ],
+   [
+    "Choisir un sujet"
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : Aimeriez-vous assister à une fête au pays, depuis votre salon ?"
+   ],
+   [
+    "Oui : Dites laquelle. Quelqu’un sur place peut la filmer.",
+    "Avec mes enfants : C’est encore mieux.",
+    "Je préfère y aller : Alors préparez votre voyage."
+   ],
+   [
+    "Proposer une fête"
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : Une fête de votre communauté mérite-t-elle d’être vue sur le continent ?"
+   ],
+   [
+    "Oui : Annoncez-la.",
+    "Elle est petite : Les gens du continent seront touchés quand même.",
+    "Je ne sais pas laquelle : Demandez autour de vous."
+   ],
+   [
+    "L’annoncer"
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Après la vérification"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Pour les trois profils : Votre métier est-il parmi les 118 thèmes ? Vérifiez."
+   ],
+   [
+    "Il y est : Choisissez un des sujets proposés.",
+    "Il manque : Proposez le vôtre."
+   ],
+   [
+    "Chercher mon thème"
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Pour les trois profils : Le problème que vous savez régler a-t-il déjà une vidéo ? Vérifiez."
+   ],
+   [
+    "Oui : Votre méthode est-elle différente ?",
+    "Pas encore : Un téléphone, une minute, et c’est vous."
+   ],
+   [
+    "Voir les vidéos"
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Un direct se prépare-t-il sur un sujet qui vous touche ? Regardez.",
+    "Diaspora : Un direct se prépare-t-il sur votre pays d’origine ? Regardez.",
+    "Afrodescendant : Un direct se prépare-t-il sur l’histoire ou la culture afrodescendante ? Regardez."
+   ],
+   [
+    "Oui : Inscrivez-vous, et préparez une question.",
+    "Rien d’annoncé : Proposez le vôtre : tout se passe en ligne."
+   ],
+   [
+    "Voir les événements"
+   ]
+  ]
+ },
+ {
+  "app": "Africalive",
+  "sec": "Voter",
+  "texte": "Quel direct regarderiez-vous ce soir ?  Un marché qui ouvre · Un artisan au travail · Un débat · Un concert"
+ },
+ {
+  "app": "Africalive",
+  "sec": "Voter",
+  "texte": "Quelle durée de vidéo regardez-vous jusqu’au bout ?  30 secondes · 2 minutes · 5 minutes · Un direct entier"
+ },
+ {
+  "app": "Africalive",
+  "sec": "Voter",
+  "texte": "Quel sujet voulez-vous voir filmé en premier ?  Fabriquer du compost · Réparer un téléphone · Obtenir un passeport · Fumer le poisson sans risque"
+ },
+ {
+  "app": "Africalive",
+  "sec": "Voter",
+  "texte": "Pour vous, un bon direct, c’est…  Des réponses à mes questions · Un vrai savoir-faire · De l’ambiance · Un débat"
+ },
+ {
+  "app": "Africalive",
+  "sec": "Donner un mot",
+  "texte": "Que sauriez-vous montrer, étape par étape, dans une vidéo d’une minute ?"
+ },
+ {
+  "app": "Africalive",
+  "sec": "Donner un mot",
+  "texte": "Quel événement de votre ville mérite un direct ? Donnez son nom et son mois."
+ },
+ {
+  "app": "Africalive",
+  "sec": "Donner un mot",
+  "texte": "Comment garde-t-on les récoltes au sec chez vous ? Donnez une astuce qui marche."
+ },
+ {
+  "app": "Africalive",
+  "sec": "Donner un mot",
+  "texte": "Quelle démarche administrative faudrait-il expliquer en vidéo ? Donnez le pays."
+ },
+ {
+  "app": "Africalive",
+  "sec": "Accroches courtes",
+  "texte": "Ce soir, une application prend vie. Laquelle ?"
+ },
+ {
+  "app": "Africalive",
+  "sec": "Accroches courtes",
+  "texte": "Vous l’avez lu ici. Venez l’entendre en direct."
+ },
+ {
+  "app": "Africalive",
+  "sec": "Accroches courtes",
+  "texte": "Dix minutes de votre histoire peuvent remplir une soirée."
+ },
+ {
+  "app": "Humantech",
+  "sec": null,
+  "texte": "Rencontrer une « bibliothèque vivante » : un ancien, un artisan, un témoin. 252 sujets, de 30 minutes à 2 heures, gratuit. Ouvrir Humantech"
+ },
+ {
+  "app": "Humantech",
+  "sec": "La subtilité",
+  "texte": "Les anciens ne disent pas toujours « je sais des choses ». Ils attendent qu’on leur demande. Et certains parlent mieux à un inconnu qu’à leurs propres enfants."
+ },
+ {
+  "app": "Humantech",
+  "sec": "La subtilité",
+  "texte": "À qui cela sert : Jeunes, chercheurs, écoles, familles, aînés isolés."
+ },
+ {
+  "app": "Humantech",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Humantech",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Un ancien de votre entourage s’ennuie-t-il, alors qu’il a tant à dire ?",
+    "Diaspora : Vos parents, au pays, ont-ils quelqu’un à qui raconter ?",
+    "Afrodescendant : Un aîné de votre communauté garde-t-il des souvenirs que personne ne lui demande ?"
+   ],
+   [
+    "Oui : Une rencontre par mois peut tout changer pour lui.",
+    "Je le crains : Appelez, et posez une seule question.",
+    "Non, on l’écoute : Partagez un de ses récits."
+   ],
+   [
+    "Lui trouver un auditeur"
+   ]
+  ]
+ },
+ {
+  "app": "Humantech",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Pour les trois profils : Quelle question n’osez-vous pas poser à votre père ou à votre mère ?"
+   ],
+   [
+    "J’en ai une : Posez-la d’abord à quelqu’un du même âge.",
+    "Trop tard pour moi : Un autre témoin de l’époque peut répondre.",
+    "Aucune : Vous avez de la chance."
+   ],
+   [
+    "La poser à un autre ancien"
+   ]
+  ]
+ },
+ {
+  "app": "Humantech",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Humantech",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Connaissez-vous un ancien dont les histoires méritent d’être gardées ?",
+    "Diaspora : Connaissez-vous, au pays, un ancien dont les histoires méritent d’être gardées ?",
+    "Afrodescendant : Connaissez-vous un aîné de votre communauté dont les histoires méritent d’être gardées ?"
+   ],
+   [
+    "Oui : Inscrivez-le, avec son accord.",
+    "Oui, mais il est loin : Une visio suffit.",
+    "Il n’est plus là : Racontez ce qu’il vous a transmis."
+   ],
+   [
+    "Inscrire un aîné"
+   ]
+  ]
+ },
+ {
+  "app": "Humantech",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Avez-vous vécu un moment de votre pays que vos petits-enfants liront dans les livres ?",
+    "Diaspora : Avez-vous vécu un départ ou un événement que vos petits-enfants liront dans les livres ?",
+    "Afrodescendant : Avez-vous participé à une marche, une lutte ou une première que vos petits-enfants liront dans les livres ?"
+   ],
+   [
+    "Oui : Votre récit vaut mieux qu’une page de manuel.",
+    "Mes parents, oui : Asseyez-vous avec eux.",
+    "Non : Écoutez ceux qui y étaient."
+   ],
+   [
+    "Raconter ce que j’ai vécu"
+   ]
+  ]
+ },
+ {
+  "app": "Humantech",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Pour les trois profils : Exercez-vous un métier que peu de jeunes apprennent encore ?"
+   ],
+   [
+    "Oui : Devenez une bibliothèque vivante.",
+    "Mon père ou ma mère : Proposez-leur.",
+    "Non : Rencontrez quelqu’un qui l’exerce."
+   ],
+   [
+    "Transmettre mon métier"
+   ]
+  ]
+ },
+ {
+  "app": "Humantech",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Avez-vous déjà compris trop tard qu’il fallait poser une question à un ancien ?",
+    "Diaspora : Avez-vous déjà compris trop tard qu’il fallait poser une question à un ancien resté au pays ?",
+    "Afrodescendant : Avez-vous déjà compris trop tard qu’il fallait poser une question à un aîné sur vos origines ?"
+   ],
+   [
+    "Oui : Posez-la à un autre. Il connaît peut-être la réponse.",
+    "Pas encore : Alors appelez-le aujourd’hui.",
+    "J’ai pu la poser : Partagez ce que vous avez appris."
+   ],
+   [
+    "Poser ma question"
+   ]
+  ]
+ },
+ {
+  "app": "Humantech",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Pour les trois profils : Êtes-vous l’ancien de quelqu’un, sans y avoir pensé ?"
+   ],
+   [
+    "Sans doute : Inscrivez-vous. On vous écoutera.",
+    "Je suis trop jeune : Un métier, un exil, une épreuve : cela compte aussi.",
+    "Oui, et on me le dit : Il est temps de vous enregistrer."
+   ],
+   [
+    "Devenir bibliothèque vivante"
+   ]
+  ]
+ },
+ {
+  "app": "Humantech",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : Aimeriez-vous parler une heure avec quelqu’un qui connaît l’histoire de vos origines ?"
+   ],
+   [
+    "Oui : Choisissez un sujet et posez votre question.",
+    "J’ai mille questions : Commencez par la première.",
+    "Cela m’émeut trop : Prenez votre temps. Vous pouvez d’abord lire les sujets."
+   ],
+   [
+    "Poser ma question"
+   ]
+  ]
+ },
+ {
+  "app": "Humantech",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Après la vérification"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Humantech",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent et diaspora : Le métier de votre grand-père est-il parmi les 252 sujets ? Vérifiez.",
+    "Afrodescendant : Le métier de vos anciens est-il parmi les 252 sujets ? Vérifiez."
+   ],
+   [
+    "Il y est : Demandez une rencontre, ou proposez la vôtre.",
+    "Il manque : Proposez-le avant qu’il ne s’oublie."
+   ],
+   [
+    "Chercher ce métier"
+   ]
+  ]
+ },
+ {
+  "app": "Humantech",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Y a-t-il une bibliothèque vivante dans votre pays ? Regardez la carte.",
+    "Diaspora : Y a-t-il une bibliothèque vivante dans votre pays d’origine ? Regardez la carte.",
+    "Afrodescendant : Y a-t-il une bibliothèque vivante qui connaît l’histoire de vos ancêtres ? Regardez la carte."
+   ],
+   [
+    "Oui : Réservez un échange, c’est gratuit.",
+    "Pas encore : Connaissez-vous quelqu’un à inscrire ?"
+   ],
+   [
+    "Voir la carte"
+   ]
+  ]
+ },
+ {
+  "app": "Humantech",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Pour les trois profils : Quelqu’un a-t-il déjà posé la question que vous n’osez pas poser ? Vérifiez."
+   ],
+   [
+    "Oui : Lisez, et ajoutez votre voix.",
+    "Non : Posez-la : vous ne serez pas seul longtemps."
+   ],
+   [
+    "Voir les demandes"
+   ]
+  ]
+ },
+ {
+  "app": "Humantech",
+  "sec": "Voter",
+  "texte": "Trente minutes avec un ancien. De quoi parlez-vous ?  Des royaumes · Des plantes qui soignent · Du mariage d’autrefois · Des indépendances"
+ },
+ {
+  "app": "Humantech",
+  "sec": "Voter",
+  "texte": "Avez-vous déjà enregistré la voix d’un aîné de votre famille ?  Oui · Pas encore, mais je le peux · Il est trop tard"
+ },
+ {
+  "app": "Humantech",
+  "sec": "Voter",
+  "texte": "Quel récit écouteriez-vous ce soir ?  Soundjata · Un conte de Leuk le lièvre · La vie d’un tirailleur · L’indépendance racontée"
+ },
+ {
+  "app": "Humantech",
+  "sec": "Voter",
+  "texte": "Quel geste d’artisan voulez-vous voir de près ?  La forge · L’indigo · La pirogue · Le bogolan"
+ },
+ {
+  "app": "Humantech",
+  "sec": "Donner un mot",
+  "texte": "Quelle question auriez-vous aimé poser à l’un de vos grands-parents ?"
+ },
+ {
+  "app": "Humantech",
+  "sec": "Donner un mot",
+  "texte": "Quel métier de votre famille est en train de disparaître ?"
+ },
+ {
+  "app": "Humantech",
+  "sec": "Donner un mot",
+  "texte": "Quel totem ou quel interdit votre famille respecte-t-elle ? Partagez seulement ce qui peut l’être."
+ },
+ {
+  "app": "Humantech",
+  "sec": "Donner un mot",
+  "texte": "Quelle berceuse vous chantait-on ? Donnez son titre ou son thème, et la langue."
+ },
+ {
+  "app": "Humantech",
+  "sec": "Accroches courtes",
+  "texte": "Un ancien, une chaise, une question."
+ },
+ {
+  "app": "Humantech",
+  "sec": "Accroches courtes",
+  "texte": "Qui saura encore faire cela dans vingt ans ?"
+ },
+ {
+  "app": "Humantech",
+  "sec": "Accroches courtes",
+  "texte": "Ce soir, écoutez au lieu de défiler."
+ },
+ {
+  "app": "Librafrica",
+  "sec": null,
+  "texte": "Chercher et déposer études, recherches, mémoires, thèses, rapports, livres et articles. L’auteur partage son travail avec le territoire qui en a besoin, où qu’il ait été écrit, et il donne lui-même le droit d’accès : lecture ou téléchargement. Ouvrir Librafrica"
+ },
+ {
+  "app": "Librafrica",
+  "sec": "La subtilité",
+  "texte": "Une étude, une recherche, un mémoire ou une thèse sur un village peut dormir dans une université de la capitale, du pays voisin, d’Europe, d’Amérique ou d’Asie. Peu importe où ce travail a été écrit : il est loin du territoire qui en aurait besoin. L’auteur a souvent changé de ville ou de pays, et les habitants ne savent même pas qu’il existe. Dans Librafrica, l’auteur partage son travail et donne lui-même le droit d’accès : lecture en ligne, et téléchargement s’il l’autorise."
+ },
+ {
+  "app": "Librafrica",
+  "sec": "La subtilité",
+  "texte": "À qui cela sert : Étudiants, chercheurs, villes et villages, gestionnaires de projets, associations, partout en Afrique et dans les territoires afrodescendants."
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Votre étude, votre recherche, votre mémoire ou votre thèse parle d’un territoire. Ceux qui y vivent y ont-ils accès ?",
+    "Diaspora : Étude, recherche, mémoire, thèse : vous avez écrit sur un territoire où vous ne vivez plus. Là-bas, quelqu’un a-t-il accès à votre travail ?",
+    "Afrodescendant : Étude, recherche, mémoire, thèse : votre travail parle de l’Afrique ou des Afrodescendants. Les personnes concernées y ont-elles accès ?"
+   ],
+   [
+    "Oui : Déposez-le aussi ici : d’autres territoires vivent la même chose.",
+    "Non : Donnez-leur ce droit : la lecture, et le téléchargement si vous le voulez.",
+    "Je n’y avais jamais pensé : Beaucoup d’auteurs sont dans ce cas. Quelques minutes suffisent."
+   ],
+   [
+    "Donner accès à mon travail"
+   ]
+  ]
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent et afrodescendant : Votre étude, votre mémoire ou votre thèse donnait des recommandations. Quelqu’un les a-t-il appliquées ?",
+    "Diaspora : Vous vivez loin du territoire que vous avez étudié. Vos recommandations, elles, y sont-elles arrivées ?"
+   ],
+   [
+    "Oui : Racontez-le : cela donne envie d’ouvrir d’autres travaux.",
+    "Jamais : La mairie ou l’association concernée ne sait peut-être pas qu’elles existent.",
+    "Je ne sais pas : Déposez votre travail, et envoyez-leur le lien."
+   ],
+   [
+    "Le rendre utile"
+   ]
+  ]
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Une étude, une recherche ou une thèse a-t-elle été faite sur votre village, sans que personne ne vous en montre le résultat ?",
+    "Diaspora : Savez-vous ce que les chercheurs ont écrit sur votre village d’origine ?",
+    "Afrodescendant : Savez-vous ce que les chercheurs ont écrit sur votre communauté ?"
+   ],
+   [
+    "Oui : Cherchez son titre, puis invitez l’auteur à la déposer.",
+    "Non : Tapez le nom du lieu : la réponse surprend souvent.",
+    "J’ai répondu à un enquêteur, un jour : Vous avez le droit d’être curieux de la suite."
+   ],
+   [
+    "Chercher une étude"
+   ]
+  ]
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Vous préparez un projet local. Savez-vous ce qu’un étudiant a déjà étudié au même endroit ?",
+    "Diaspora : Vous financez un projet au pays. Savez-vous ce qu’un étudiant a déjà étudié au même endroit ?",
+    "Afrodescendant : Vous soutenez un projet en Afrique. Savez-vous ce qu’un étudiant a déjà étudié au même endroit ?"
+   ],
+   [
+    "Oui : Citez-le, et partagez-le avec votre équipe.",
+    "Non : Une heure de lecture peut éviter une année d’erreurs.",
+    "Je ne trouve rien : Demandez : un auteur est peut-être dans la communauté."
+   ],
+   [
+    "Chercher avant d’agir"
+   ]
+  ]
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent et afrodescendant : Votre étude est rangée dans une université à 500 kilomètres du village dont elle parle. Qui peut faire ce voyage pour la lire ?",
+    "Diaspora : Votre étude est dans une bibliothèque, à des heures d’avion du territoire dont elle parle. Qui peut faire ce voyage pour la lire ?"
+   ],
+   [
+    "Personne : Un dépôt, et la distance disparaît.",
+    "Quelques chercheurs : Pensez aussi à la mairie, à l’école, à la coopérative.",
+    "Elle est déjà en ligne : Vérifiez que l’accès est vraiment ouvert à tous."
+   ],
+   [
+    "Rapprocher mon étude"
+   ]
+  ]
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Pour les trois profils : Étudiant, avez-vous déjà renoncé à un texte parce qu’il était payant ou introuvable ?"
+   ],
+   [
+    "Souvent : Cherchez ici d’abord, et demandez aux auteurs.",
+    "Une fois : Dites lequel : quelqu’un l’a peut-être écrit.",
+    "Non : Partagez vos bonnes sources."
+   ],
+   [
+    "Chercher un texte"
+   ]
+  ]
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent et diaspora : Avez-vous écrit un mémoire ou un rapport qui dort dans un tiroir ?",
+    "Afrodescendant : Avez-vous écrit un texte sur l’histoire afrodescendante qui dort dans un tiroir ?"
+   ],
+   [
+    "Oui : Un étudiant le cherche peut-être en ce moment.",
+    "Je ne sais plus où il est : Une seule copie suffit.",
+    "Non : Venez lire celui d’un autre."
+   ],
+   [
+    "Déposer mon texte"
+   ]
+  ]
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent et diaspora : À quand remonte votre dernier livre d’un auteur africain ?",
+    "Afrodescendant : À quand remonte votre dernier livre d’un auteur africain ou afrodescendant ?"
+   ],
+   [
+    "Cette année : Recommandez-le.",
+    "Il y a longtemps : C’est le bon moment pour y revenir.",
+    "Aucun : Il y a un premier livre pour chacun."
+   ],
+   [
+    "Trouver un livre"
+   ]
+  ]
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Vos enfants ont-ils à la maison un livre écrit dans votre pays ou dans votre langue ?",
+    "Diaspora et afrodescendant : Vos enfants ont-ils à la maison un livre où le héros leur ressemble ?"
+   ],
+   [
+    "Oui : Partagez le titre avec les autres parents.",
+    "Un seul : Trouvez-lui un compagnon.",
+    "Non : C’est un beau cadeau à leur faire."
+   ],
+   [
+    "Chercher un titre"
+   ]
+  ]
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Avez-vous cherché un livre sur votre région sans jamais le trouver ?",
+    "Diaspora : Avez-vous cherché un livre sur votre région d’origine sans jamais le trouver ?",
+    "Afrodescendant : Avez-vous cherché un livre sur l’histoire de votre communauté sans jamais le trouver ?"
+   ],
+   [
+    "Oui : Quelqu’un l’a peut-être numérisé.",
+    "Il n’existe pas : Et si vous commenciez à l’écrire ?",
+    "Non : Partagez celui que vous connaissez."
+   ],
+   [
+    "Chercher un document"
+   ]
+  ]
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent et diaspora : Êtes-vous étudiant, avec un mémoire à finir sur l’Afrique ?",
+    "Afrodescendant : Êtes-vous étudiant, avec un mémoire à finir sur l’Afrique ou les Afrodescendants ?"
+   ],
+   [
+    "Oui : Regardez ce que d’autres ont déjà écrit.",
+    "Je l’ai fini : Déposez-le : il aidera le suivant.",
+    "Non : Vous en connaissez peut-être un."
+   ],
+   [
+    "Aider la recherche"
+   ]
+  ]
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : Avez-vous des livres qui parlent de l’histoire de votre communauté ?"
+   ],
+   [
+    "Oui : Dites lesquels. Beaucoup les cherchent.",
+    "Très peu : Vous n’êtes pas seul. Cherchons ensemble.",
+    "Non : Commençons par un."
+   ],
+   [
+    "Voir la bibliothèque"
+   ]
+  ]
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Après la vérification"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Une étude, un mémoire ou une thèse parle-t-il de votre localité ? Tapez son nom.",
+    "Diaspora : Une étude, un mémoire ou une thèse parle-t-il de votre ville d’origine ? Tapez son nom.",
+    "Afrodescendant : Un livre parle-t-il de l’histoire de votre communauté ? Tapez un mot."
+   ],
+   [
+    "Oui : Ouvrez-le ce soir.",
+    "Rien encore : Vous en avez un ? Déposez-le."
+   ],
+   [
+    "Chercher"
+   ]
+  ]
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Pour les trois profils : Étude, recherche, mémoire, thèse : votre travail est-il accessible à ceux dont il parle ? Cherchez-le comme eux le feraient."
+   ],
+   [
+    "Oui : Vérifiez aussi s’ils peuvent le télécharger.",
+    "Non : Déposez-le : lecture en ligne, et téléchargement si vous l’autorisez."
+   ],
+   [
+    "Donner accès à mon travail"
+   ]
+  ]
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Pour les trois profils : L’auteur que vous aimez est-il dans Librafrica ? Tapez son nom."
+   ],
+   [
+    "Il y est : Conseillez-le.",
+    "Il manque : Dites quel titre il faut trouver."
+   ],
+   [
+    "Chercher l’auteur"
+   ]
+  ]
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Voter",
+  "texte": "Comment lisez-vous le plus ?  Sur papier · Sur téléphone · J’écoute · Je ne lis presque plus"
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Voter",
+  "texte": "Votre étude, votre recherche, votre mémoire ou votre thèse, vous l’ouvririez…  En lecture seulement · Au téléchargement · Sur demande · Je n’en ai pas écrit"
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Voter",
+  "texte": "Où avez-vous lu votre premier livre africain ?  À l’école · À la maison · Adulte · Pas encore"
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Voter",
+  "texte": "Un écrivain africain ouvre une porte. Laquelle poussez-vous ?  Le roman · L’histoire · La poésie · L’essai"
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Donner un mot",
+  "texte": "Quel livre africain ou afrodescendant offririez-vous à quelqu’un de 15 ans ?"
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Donner un mot",
+  "texte": "Quel mémoire, rapport ou texte avez-vous écrit que presque personne n’a lu ? Donnez son titre."
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Donner un mot",
+  "texte": "Quelle recommandation de votre étude, mémoire ou thèse votre ville devrait-elle appliquer ? Une phrase."
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Donner un mot",
+  "texte": "Quel livre a changé votre regard sur l’Afrique ?"
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Accroches courtes",
+  "texte": "Étude, recherche, mémoire, thèse : ceux dont vous parlez peuvent-ils vous lire ?"
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Accroches courtes",
+  "texte": "Une ville cherche une solution. Un étudiant l’a peut-être déjà écrite."
+ },
+ {
+  "app": "Librafrica",
+  "sec": "Accroches courtes",
+  "texte": "Votre travail est loin de ceux qui en ont besoin. Donnez-leur l’accès."
+ },
+ {
+  "app": "Muniversa",
+  "sec": null,
+  "texte": "Un centre de capacitation de masse sur les enjeux de développement de l’Afrique, et le lieu où l’on fait connaître les formations gratuites utiles au continent. On y trouve des formations en ligne et des facultés partenaires. Ouvrir Muniversa"
+ },
+ {
+  "app": "Muniversa",
+  "sec": "La subtilité",
+  "texte": "Former quelques experts ne suffit pas. Un pays avance quand des milliers de personnes comprennent les mêmes enjeux au même moment : l’eau, les sols, la santé, l’énergie, la gestion d’une commune. Muniversa est un centre de capacitation de masse sur les enjeux de développement de l’Afrique. Il met aussi en valeur les formations gratuites, celles qui existent et que personne ne connaît faute d’information."
+ },
+ {
+  "app": "Muniversa",
+  "sec": "La subtilité",
+  "texte": "À qui cela sert : Jeunes sans université proche, travailleurs, agriculteurs, élus locaux, associations, enseignants, diaspora."
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Pour les trois profils : Avez-vous déjà renoncé à vous former à cause du prix, alors que la même formation existait gratuitement ?"
+   ],
+   [
+    "Oui : Cela arrive à beaucoup. Regardez ce qui est ouvert.",
+    "Je ne savais pas que cela existait : C’est justement ce que Muniversa veut montrer.",
+    "Non : Vous connaissez de bonnes adresses : partagez-les."
+   ],
+   [
+    "Voir les formations"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Quel sujet tout votre quartier devrait-il comprendre dès cette année ?",
+    "Diaspora : Quel sujet tout votre pays d’origine devrait-il comprendre dès cette année ?",
+    "Afrodescendant : Quel enjeu de l’Afrique aimeriez-vous enfin comprendre ?"
+   ],
+   [
+    "L’eau et l’agriculture : Commencez par une leçon, puis partagez-la à dix personnes.",
+    "La santé : Un geste compris par tous sauve plus qu’un long discours.",
+    "L’argent et la gestion : Budget, marché public, petite entreprise : cela s’apprend."
+   ],
+   [
+    "Trouver une formation"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Connaissez-vous une formation gratuite que les jeunes d’ici ignorent ?",
+    "Diaspora : Avez-vous suivi là où vous vivez une formation gratuite ouverte aussi à ceux du pays ?",
+    "Afrodescendant : Connaissez-vous une formation gratuite sur l’Afrique ou sur l’histoire afrodescendante ?"
+   ],
+   [
+    "Oui : Signalez-la : un lien peut changer une année.",
+    "J’en ai entendu parler : Retrouvez le nom, d’autres vérifieront les dates.",
+    "Non : Regardez celles que les membres recommandent."
+   ],
+   [
+    "Faire connaître une formation"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Sauriez-vous expliquer à cent personnes ce que votre métier vous a appris ?",
+    "Diaspora : Votre expérience à l’étranger pourrait-elle former cent personnes au pays, en ligne ?",
+    "Afrodescendant : Pourriez-vous apprendre à cent jeunes d’Afrique ce que vous savez faire ?"
+   ],
+   [
+    "Oui : Une première leçon d’une heure suffit.",
+    "À dix, d’abord : Commencez par un direct dans Africalive.",
+    "Pas encore : Suivez une formation, puis transmettez-la à votre tour."
+   ],
+   [
+    "Transmettre à beaucoup"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : À l’école, avez-vous étudié votre propre région autant que l’Europe ?",
+    "Diaspora : Vos enfants étudient-ils l’Afrique à l’école, ailleurs qu’au chapitre de l’esclavage ?",
+    "Afrodescendant : À l’école, a-t-on parlé de vos ancêtres autrement que comme des esclaves ?"
+   ],
+   [
+    "Oui : Dites quel cours, d’autres le cherchent.",
+    "Très peu : Il n’est pas trop tard pour rattraper.",
+    "Jamais : Commençons par un premier cours."
+   ],
+   [
+    "Voir les facultés"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Dix enjeux à enseigner au plus grand nombre",
+  "texte": "Le fil pose la question. La première leçon, courte et gratuite, y répond. Ce sont des propositions à produire ou à trouver chez un partenaire."
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Dix enjeux à enseigner au plus grand nombre",
+  "ligne": [
+   [
+    "Enjeu"
+   ],
+   [
+    "Question dans le fil"
+   ],
+   [
+    "Première leçon"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Dix enjeux à enseigner au plus grand nombre",
+  "ligne": [
+   [
+    "Agriculture et sols"
+   ],
+   [
+    "Savez-vous faire un engrais sans rien acheter ?"
+   ],
+   [
+    "Le compost, en cinq gestes"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Dix enjeux à enseigner au plus grand nombre",
+  "ligne": [
+   [
+    "Eau et assainissement"
+   ],
+   [
+    "L’eau que vous buvez est-elle sûre ? Comment le savez-vous ?"
+   ],
+   [
+    "Traiter et garder l’eau à la maison"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Dix enjeux à enseigner au plus grand nombre",
+  "ligne": [
+   [
+    "Santé de tous les jours"
+   ],
+   [
+    "Sauriez-vous lire la notice d’un médicament ?"
+   ],
+   [
+    "Notice, dose, date : les trois réflexes"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Dix enjeux à enseigner au plus grand nombre",
+  "ligne": [
+   [
+    "Énergie"
+   ],
+   [
+    "Savez-vous combien coûte vraiment une heure de votre groupe électrogène ?"
+   ],
+   [
+    "Comparer le solaire et le carburant"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Dix enjeux à enseigner au plus grand nombre",
+  "ligne": [
+   [
+    "Commune et citoyenneté"
+   ],
+   [
+    "Savez-vous où part le budget de votre commune ?"
+   ],
+   [
+    "Lire un budget communal en une page"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Dix enjeux à enseigner au plus grand nombre",
+  "ligne": [
+   [
+    "Petite entreprise"
+   ],
+   [
+    "Votre activité gagne-t-elle de l’argent, ou en fait-elle seulement passer ?"
+   ],
+   [
+    "Tenir un carnet de comptes simple"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Dix enjeux à enseigner au plus grand nombre",
+  "ligne": [
+   [
+    "Commerce africain"
+   ],
+   [
+    "Quels papiers faut-il pour vendre dans le pays voisin ?"
+   ],
+   [
+    "La ZLECAf expliquée à une commerçante"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Dix enjeux à enseigner au plus grand nombre",
+  "ligne": [
+   [
+    "Numérique et sécurité"
+   ],
+   [
+    "Sauriez-vous reconnaître une arnaque avant d’envoyer l’argent ?"
+   ],
+   [
+    "Les cinq signes d’une arnaque"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Dix enjeux à enseigner au plus grand nombre",
+  "ligne": [
+   [
+    "Climat"
+   ],
+   [
+    "Que fait votre quartier quand l’eau monte ?"
+   ],
+   [
+    "Préparer sa maison et sa rue"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Dix enjeux à enseigner au plus grand nombre",
+  "ligne": [
+   [
+    "Éducation des enfants"
+   ],
+   [
+    "Combien de temps lisez-vous avec votre enfant ?"
+   ],
+   [
+    "Dix minutes de lecture, dans sa langue"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Pour les trois profils : Y a-t-il une chose que vous auriez voulu étudier, sans en avoir eu la chance ?"
+   ],
+   [
+    "Oui : Regardez si une formation existe.",
+    "Je l’étudie maintenant : Bravo. Invitez quelqu’un à vous suivre.",
+    "Non : Vous avez peut-être quelque chose à enseigner."
+   ],
+   [
+    "Voir les formations"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent et afrodescendant : Votre diplôme vous sert-il vraiment dans votre travail ?",
+    "Diaspora : Votre diplôme est-il reconnu là où vous vivez ?"
+   ],
+   [
+    "Oui : Dites aux plus jeunes ce qui a compté.",
+    "En partie : Complétez ce qui manque.",
+    "Non : Une formation courte peut changer cela."
+   ],
+   [
+    "Apprendre ce qui me manque"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Que doit absolument apprendre un jeune de votre pays aujourd’hui ?",
+    "Diaspora : Que doit absolument apprendre un jeune de votre pays d’origine aujourd’hui ?",
+    "Afrodescendant : Que doit absolument apprendre un jeune de votre communauté aujourd’hui ?"
+   ],
+   [
+    "Un métier : Voyez les facultés partenaires.",
+    "Le numérique : C’est souvent la première demande.",
+    "À entreprendre : Le leadership s’apprend aussi."
+   ],
+   [
+    "Voir les facultés"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Votre enfant hésite-t-il sur ses études ?",
+    "Diaspora et afrodescendant : Votre enfant aimerait-il étudier un temps en Afrique ?"
+   ],
+   [
+    "Oui : Parcourez les facultés avec lui.",
+    "Il a choisi : Voyez où cela s’enseigne en Afrique.",
+    "Je n’ai pas d’enfant : Un filleul, une nièce ?"
+   ],
+   [
+    "Voir les facultés"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Pour les trois profils : Pourriez-vous donner un cours d’une heure sur ce que vous connaissez le mieux ?"
+   ],
+   [
+    "Oui : Dites sur quoi.",
+    "Avec de l’aide : Commencez par en suivre un.",
+    "Non : Vous seriez surpris."
+   ],
+   [
+    "Voir les formations"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : Aimeriez-vous étudier un temps dans une université africaine ?"
+   ],
+   [
+    "Oui : Regardez les facultés partenaires.",
+    "À distance : Demandez ce qui existe.",
+    "Pour mon enfant : L’idée est belle. Voyez les pays."
+   ],
+   [
+    "Voir les facultés"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Après la vérification"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Une faculté partenaire se trouve-t-elle dans votre pays ? Vérifiez.",
+    "Diaspora : Une faculté partenaire se trouve-t-elle dans votre pays d’origine ? Vérifiez.",
+    "Afrodescendant : Dans quels pays d’Afrique se trouvent les facultés partenaires ? Devinez, puis vérifiez."
+   ],
+   [
+    "Oui : Manifestez votre intérêt.",
+    "Non : Voyez la plus proche."
+   ],
+   [
+    "Voir les 14 facultés"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Pour les trois profils : Votre domaine est-il enseigné dans une des 14 facultés ? Vérifiez."
+   ],
+   [
+    "Oui : Comparez avec ce que vous avez appris.",
+    "Non : Dites ce qui manque."
+   ],
+   [
+    "Chercher mon domaine"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Pour les trois profils : Une formation gratuite existe-t-elle sur ce que vous voulez apprendre ? Vérifiez."
+   ],
+   [
+    "Oui : Réservez votre place, puis prévenez un ami.",
+    "Pas encore : Dites le sujet : s’il revient souvent, il deviendra une formation."
+   ],
+   [
+    "Voir les formations"
+   ]
+  ]
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Voter",
+  "texte": "Quelle formation suivriez-vous dès ce mois-ci ?  Agriculture durable · Leadership · Numérique · Santé"
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Voter",
+  "texte": "Quel rythme vous convient ?  10 minutes par jour · 1 heure par semaine · Un samedi par mois"
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Voter",
+  "texte": "À quel âge apprend-on le mieux un métier ?  Avant 20 ans · À 30 ans · Quand on en a besoin · À tout âge"
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Voter",
+  "texte": "Un bon professeur, c’est surtout quelqu’un qui…  Sait · Explique · Écoute · Encourage"
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Donner un mot",
+  "texte": "Quel cours a manqué à votre école ?"
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Donner un mot",
+  "texte": "Quel métier de demain faut-il enseigner dès aujourd’hui en Afrique ?"
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Donner un mot",
+  "texte": "Qu’avez-vous appris en dehors de l’école, qui vous sert chaque jour ?"
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Donner un mot",
+  "texte": "Quelle formation gratuite recommandez-vous ? Donnez le sujet, le lien et la langue."
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Accroches courtes",
+  "texte": "Se former gratuitement, c’est souvent possible. Encore faut-il le savoir."
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Accroches courtes",
+  "texte": "Une leçon suivie par mille personnes change plus qu’un diplôme suivi par une seule."
+ },
+ {
+  "app": "Muniversa",
+  "sec": "Accroches courtes",
+  "texte": "Apprenez aujourd’hui ce que votre quartier utilisera demain."
+ },
+ {
+  "app": "Africans International",
+  "sec": null,
+  "texte": "Valoriser une initiative ou la faire connaître : la vôtre, ou celle d’un autre. Innovations, entreprises, associations portées par des Africains, des Afrodescendants ou la diaspora, avec une fiche, un domaine et un contact. Ouvrir Africans International"
+ },
+ {
+  "app": "Africans International",
+  "sec": "La subtilité",
+  "texte": "Ceux qui font avancer l’Afrique parlent rarement d’eux-mêmes. Africans International sert à deux choses : valoriser sa propre initiative, ou faire connaître celle d’un autre. Une école ouverte par une voisine, une machine inventée au village, une entreprise lancée par la diaspora : si personne n’en parle, personne ne peut l’aider, l’acheter ou la copier."
+ },
+ {
+  "app": "Africans International",
+  "sec": "La subtilité",
+  "texte": "À qui cela sert : Porteurs de projets, associations, inventeurs, entreprises, partenaires, médias."
+ },
+ {
+  "app": "Africans International",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Africans International",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Qui, près de chez vous, fait avancer l’Afrique sans que personne n’en parle ?",
+    "Diaspora : Quelle initiative du pays méritait d’être connue là où vous vivez ?",
+    "Afrodescendant : Quelle initiative afrodescendante l’Afrique devrait-elle connaître ?"
+   ],
+   [
+    "Je pense à quelqu’un : Demandez-lui son accord, puis présentez son travail.",
+    "Une association : Son nom, son lieu, son résultat : cela suffit.",
+    "C’est moi : Alors présentez-vous, sans fausse modestie."
+   ],
+   [
+    "Faire connaître une initiative"
+   ]
+  ]
+ },
+ {
+  "app": "Africans International",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Votre initiative serait-elle trouvable par quelqu’un qui voudrait l’aider ?",
+    "Diaspora : Votre entreprise de la diaspora est-elle connue au pays ?",
+    "Afrodescendant : Votre initiative est-elle connue en Afrique ?"
+   ],
+   [
+    "Oui : Vérifiez que le contact est à jour.",
+    "Pas encore : Une fiche, une image, un contact : c’est tout.",
+    "Je n’ose pas : Commencez par dire à quoi elle sert."
+   ],
+   [
+    "Valoriser mon initiative"
+   ]
+  ]
+ },
+ {
+  "app": "Africans International",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Quel produit inventé ou fabriqué ici mériterait d’être vendu dans toute l’Afrique ?",
+    "Diaspora : Quelle innovation vue au pays étonnerait vos collègues ?",
+    "Afrodescendant : Quelle invention née en Afrique étonnerait vos amis ?"
+   ],
+   [
+    "J’en connais une : Montrez-la, avec une photo et le nom de son auteur.",
+    "Je cherche encore : Parcourez les initiatives par domaine.",
+    "Aucune : Dix minutes ici vous feront changer d’avis."
+   ],
+   [
+    "Voir les innovations"
+   ]
+  ]
+ },
+ {
+  "app": "Africans International",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Pour les trois profils : Avez-vous abandonné un bon projet, faute d’une seule personne ?"
+   ],
+   [
+    "Oui : Elle est peut-être ici. Dites qui il vous fallait.",
+    "Je l’ai mis en pause : Montrez-le tel qu’il est.",
+    "Non : Rejoignez celui d’un autre."
+   ],
+   [
+    "Le relancer"
+   ]
+  ]
+ },
+ {
+  "app": "Africans International",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Africans International",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Avez-vous un projet que votre famille est seule à connaître ?",
+    "Diaspora : Avez-vous pour le pays un projet que votre famille est seule à connaître ?",
+    "Afrodescendant : Avez-vous avec l’Afrique un projet que vos proches sont seuls à connaître ?"
+   ],
+   [
+    "Oui : Présentez-le. Le bon associé est peut-être ici.",
+    "C’est encore une idée : Notez-la d’abord dans Ideaforces.",
+    "Non : Soutenez celui d’un autre."
+   ],
+   [
+    "Présenter mon projet"
+   ]
+  ]
+ },
+ {
+  "app": "Africans International",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent et diaspora : Connaissez-vous une invention africaine qui mérite d’être célèbre ?",
+    "Afrodescendant : Connaissez-vous une invention afrodescendante qui mérite d’être célèbre ?"
+   ],
+   [
+    "Oui : Faites-la connaître.",
+    "Celle d’un ami : Demandez-lui son accord, et publiez.",
+    "Non : Venez en découvrir."
+   ],
+   [
+    "La faire connaître"
+   ]
+  ]
+ },
+ {
+  "app": "Africans International",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Votre entreprise pourrait-elle ouvrir dans un pays voisin ?",
+    "Diaspora : Votre entreprise pourrait-elle ouvrir un jour dans votre pays d’origine ?",
+    "Afrodescendant : Votre entreprise pourrait-elle travailler avec l’Afrique ?"
+   ],
+   [
+    "Oui : Cherchez un partenaire sur place.",
+    "Un jour : Montrez déjà ce que vous faites.",
+    "Je n’ai pas d’entreprise : Rencontrez ceux qui en ont une."
+   ],
+   [
+    "Me faire connaître"
+   ]
+  ]
+ },
+ {
+  "app": "Africans International",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Pour les trois profils : Avez-vous déjà réparé, bricolé ou inventé quelque chose que vos voisins utilisent ?"
+   ],
+   [
+    "Oui : C’est une innovation. Montrez-la.",
+    "Mon père, oui : Présentez son invention.",
+    "Non : Découvrez celles des autres."
+   ],
+   [
+    "Montrer mon invention"
+   ]
+  ]
+ },
+ {
+  "app": "Africans International",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Cherchez-vous, dans la diaspora, un associé qui ait ce que vous n’avez pas ?",
+    "Diaspora : Cherchez-vous, au pays, un associé qui ait ce que vous n’avez pas ?",
+    "Afrodescendant : Cherchez-vous, en Afrique, un associé qui ait ce que vous n’avez pas ?"
+   ],
+   [
+    "Oui : Dites ce que vous cherchez, en une phrase.",
+    "Je préfère rester seul : Montrez quand même votre projet.",
+    "Pas maintenant : Suivez une initiative."
+   ],
+   [
+    "Le dire"
+   ]
+  ]
+ },
+ {
+  "app": "Africans International",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : Aimeriez-vous entreprendre avec quelqu’un du continent ?"
+   ],
+   [
+    "Oui : Dites ce que vous apportez, et ce que vous cherchez.",
+    "J’ai peur de me tromper : Commencez petit, et à deux.",
+    "Plus tard : Suivez quelques initiatives."
+   ],
+   [
+    "Trouver un partenaire"
+   ]
+  ]
+ },
+ {
+  "app": "Africans International",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Après la vérification"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Africans International",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Une initiative de votre pays est-elle déjà présentée ? Vérifiez.",
+    "Diaspora : Une initiative de votre pays d’origine est-elle déjà présentée ? Vérifiez.",
+    "Afrodescendant : Une initiative afrodescendante est-elle déjà présentée ? Vérifiez."
+   ],
+   [
+    "Oui : Encouragez-la.",
+    "Non : Vous en connaissez sûrement une."
+   ],
+   [
+    "Vérifier"
+   ]
+  ]
+ },
+ {
+  "app": "Africans International",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Pour les trois profils : Votre idée d’entreprise existe-t-elle déjà ? Cherchez par thème."
+   ],
+   [
+    "Oui : Un concurrent, ou un futur associé ?",
+    "Non : La place est libre."
+   ],
+   [
+    "Chercher par thème"
+   ]
+  ]
+ },
+ {
+  "app": "Africans International",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Pour les trois profils : Lequel des 10 projets d’Africans World vous touche le plus ? Lisez la liste."
+   ],
+   [
+    "J’ai choisi : Voyez quelle application y contribue.",
+    "J’hésite : Prenez celui dont vous parleriez à un ami."
+   ],
+   [
+    "Lire les 10 projets"
+   ]
+  ]
+ },
+ {
+  "app": "Africans International",
+  "sec": "Voter",
+  "texte": "Pour lancer votre projet, que vous manque-t-il le plus ?  L’argent · Des clients · Un associé · Des conseils"
+ },
+ {
+  "app": "Africans International",
+  "sec": "Voter",
+  "texte": "Quelle invention voulez-vous voir naître dans votre pays ?  Pour l’eau · Pour l’énergie · Pour la santé · Pour l’école"
+ },
+ {
+  "app": "Africans International",
+  "sec": "Voter",
+  "texte": "Entre amis ou en famille : avec qui monter une entreprise ?  Un ami · La famille · Un inconnu compétent · Seul"
+ },
+ {
+  "app": "Africans International",
+  "sec": "Voter",
+  "texte": "Que faites-vous d’une bonne idée ?  Je la garde · J’en parle · Je l’essaie · Je l’oublie"
+ },
+ {
+  "app": "Africans International",
+  "sec": "Donner un mot",
+  "texte": "Quelle entreprise africaine devrait être connue partout ? Dites ce qu’elle fait."
+ },
+ {
+  "app": "Africans International",
+  "sec": "Donner un mot",
+  "texte": "Présentez votre projet en dix mots, pas un de plus."
+ },
+ {
+  "app": "Africans International",
+  "sec": "Donner un mot",
+  "texte": "Quel objet du quotidien pourrait être fabriqué chez vous au lieu d’être importé ?"
+ },
+ {
+  "app": "Africans International",
+  "sec": "Donner un mot",
+  "texte": "Quel jeune entrepreneur vous inspire ? Dites ce qu’il a fait."
+ },
+ {
+  "app": "Africans International",
+  "sec": "Accroches courtes",
+  "texte": "Quelqu’un fait un travail remarquable près de chez vous. Dites son nom."
+ },
+ {
+  "app": "Africans International",
+  "sec": "Accroches courtes",
+  "texte": "Une initiative montrée trouve de l’aide. Une initiative cachée attend."
+ },
+ {
+  "app": "Africans International",
+  "sec": "Accroches courtes",
+  "texte": "Inventé ici, utile partout. Encore faut-il le dire."
+ },
+ {
+  "app": "Vidafrica",
+  "sec": null,
+  "texte": "Regarder et proposer musiques, clips et films, avec des sous-titres, pour entendre les langues d’origine. Ouvrir Vidafrica"
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "La subtilité",
+  "texte": "Une chanson traverse toutes les frontières, mais son sens reste souvent à la maison. Sous-titrer à plusieurs, c’est faire voyager les mots avec la musique."
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "La subtilité",
+  "texte": "À qui cela sert : Artistes, traducteurs, élèves, sourds et malentendants, diaspora."
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent : Connaissez-vous une chanson que tout le monde danse, et que personne n’écoute vraiment ?",
+    "Diaspora : Vos enfants dansent-ils sur une chanson du pays sans en comprendre un mot ?",
+    "Afrodescendant : Chantez-vous un refrain hérité, sans savoir ce qu’il veut dire ?"
+   ],
+   [
+    "Oui : Traduisez un seul couplet pour commencer.",
+    "Sûrement : Demandez à un ancien le sens d’une ligne.",
+    "Non : Choisissez-en une, et regardez les paroles."
+   ],
+   [
+    "Comprendre une chanson"
+   ]
+  ]
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Les questions qui touchent juste",
+  "ligne": [
+   [
+    "Continent et diaspora : Un artiste de votre région chante-t-il dans une langue que le monde n’entend jamais ?",
+    "Afrodescendant : Un artiste de votre communauté chante-t-il dans une langue que le monde n’entend jamais ?"
+   ],
+   [
+    "Oui : Proposez une de ses vidéos.",
+    "Il ne chante plus : Alors son enregistrement est précieux.",
+    "Je ne sais pas : Écoutez la radio locale, ce soir."
+   ],
+   [
+    "La faire entendre"
+   ]
+  ]
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Réponse, et mot en retour"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Aimez-vous une chanson d’un pays voisin dont vous ne comprenez pas les paroles ?",
+    "Diaspora et afrodescendant : Aimez-vous une chanson africaine dont vous ne comprenez pas les paroles ?"
+   ],
+   [
+    "Oui : Proposez-la. Quelqu’un parle cette langue.",
+    "Plusieurs : Commencez par celle que vous chantez faux.",
+    "Non, je les comprends : Alors aidez à les traduire."
+   ],
+   [
+    "Proposer une chanson"
+   ]
+  ]
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Vos enfants regardent-ils parfois un film dans votre langue ?",
+    "Diaspora : Vos enfants regardent-ils parfois un film dans la langue du pays ?",
+    "Afrodescendant : Vos enfants regardent-ils parfois un film africain ou afrodescendant ?"
+   ],
+   [
+    "Oui : Partagez le titre.",
+    "Il n’y en a pas : Dites la langue : on saura qu’elle manque.",
+    "Jamais : Essayez ce week-end, avec les sous-titres."
+   ],
+   [
+    "Chercher une vidéo"
+   ]
+  ]
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent et diaspora : Parlez-vous assez bien deux langues pour sous-titrer une vidéo de trois minutes ?",
+    "Afrodescendant : Parlez-vous assez bien le créole et une autre langue pour sous-titrer une vidéo de trois minutes ?"
+   ],
+   [
+    "Oui : Votre langue sera comprise partout.",
+    "À peu près : À deux, c’est plus simple.",
+    "Non : Proposez une vidéo à traduire."
+   ],
+   [
+    "Proposer une vidéo"
+   ]
+  ]
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Pour les trois profils : Avez-vous déjà traduit un film ou une chanson à voix basse pour quelqu’un ?"
+   ],
+   [
+    "Oui : C’est exactement cela, sous-titrer.",
+    "Pour mes enfants : Votre traduction peut servir à d’autres.",
+    "On l’a fait pour moi : Rendez la pareille."
+   ],
+   [
+    "Proposer une vidéo"
+   ]
+  ]
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Continent : Quel son vous ramène chez vous en trois secondes ?",
+    "Diaspora : Quel son vous ramène au pays en trois secondes ?",
+    "Afrodescendant : Quel son vous relie à vos racines en trois secondes ?"
+   ],
+   [
+    "Une chanson : Proposez-la.",
+    "Une voix à la radio : Dites laquelle.",
+    "Le bruit du marché : Filmez-le, un jour."
+   ],
+   [
+    "Partager ce son"
+   ]
+  ]
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Autres invitations",
+  "ligne": [
+   [
+    "Afrodescendant, question propre : Une chanson de votre enfance vous relie-t-elle à l’Afrique ?"
+   ],
+   [
+    "Oui : Partagez-la avec son histoire.",
+    "Je m’en rends compte maintenant : Réécoutez-la, et dites d’où elle vient.",
+    "Non : Écoutez, vous en reconnaîtrez une."
+   ],
+   [
+    "Partager cette chanson"
+   ]
+  ]
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Question, selon le profil"
+   ],
+   [
+    "Après la vérification"
+   ],
+   [
+    "Bouton"
+   ]
+  ]
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Continent : Y a-t-il une vidéo dans votre langue ? Vérifiez.",
+    "Diaspora : Y a-t-il une vidéo dans la langue de vos parents ? Vérifiez.",
+    "Afrodescendant : Y a-t-il une vidéo dans votre créole ou votre langue ? Vérifiez."
+   ],
+   [
+    "Oui : Les sous-titres sont-ils justes ?",
+    "Pas encore : Proposez la première."
+   ],
+   [
+    "Filtrer par langue"
+   ]
+  ]
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Pour les trois profils : Votre chanteur préféré est-il dans Vidafrica ? Tapez son nom."
+   ],
+   [
+    "Il y est : Regardez ce que disent vraiment les paroles.",
+    "Il manque : Proposez un clip."
+   ],
+   [
+    "Chercher un artiste"
+   ]
+  ]
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Vérifier",
+  "ligne": [
+   [
+    "Pour les trois profils : Une chanson que vous connaissez par cœur est-elle bien traduite ? Vérifiez."
+   ],
+   [
+    "Bien traduite : Merci à la personne qui l’a fait.",
+    "À corriger : Vous avez l’oreille : proposez mieux."
+   ],
+   [
+    "Vérifier les paroles"
+   ]
+  ]
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Voter",
+  "texte": "Une chanson passe dans une langue que vous ne parlez pas. Que voulez-vous voir ?  Les paroles traduites · Les paroles d’origine · Les deux ensemble"
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Voter",
+  "texte": "Quel film pour ce soir ?  Une comédie · Un film d’histoire · Un documentaire · Un dessin animé"
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Voter",
+  "texte": "Quelle musique met tout le monde d’accord chez vous ?  La rumba · L’afrobeats · Le mbalax · Le gospel"
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Voter",
+  "texte": "Les sous-titres, vous…  Les lisez toujours · Les lisez un peu · Les coupez"
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Donner un mot",
+  "texte": "Quelle chanson aimez-vous sans en comprendre les paroles ? Donnez le titre et la langue."
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Donner un mot",
+  "texte": "Quel film africain montreriez-vous à quelqu’un qui n’en a jamais vu ?"
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Donner un mot",
+  "texte": "Quelle réplique de film africain répétez-vous encore ?"
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Donner un mot",
+  "texte": "Quel chanteur de votre enfance les jeunes devraient-ils découvrir ?"
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Accroches courtes",
+  "texte": "Vous la chantez depuis des années. Que dit-elle vraiment ?"
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Accroches courtes",
+  "texte": "Trois minutes à sous-titrer, et tout un pays comprend."
+ },
+ {
+  "app": "Vidafrica",
+  "sec": "Accroches courtes",
+  "texte": "Montrez à vos enfants le film de votre enfance."
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": null,
+  "texte": "Une carte à la une par jour. Les 17 applications passent au moins une fois en quatre semaines. Le site complète avec les autres questions, et choisit la version qui correspond au profil."
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 1",
+  "ligne": [
+   [
+    "Jour"
+   ],
+   [
+    "Application"
+   ],
+   [
+    "Format"
+   ],
+   [
+    "Contenu"
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 1",
+  "ligne": [
+   [
+    "Lundi"
+   ],
+   [
+    "AfroLang"
+   ],
+   [
+    "Inviter"
+   ],
+   [
+    "Avez-vous un jour décidé de ne pas parler votre langue à votre enfant ?"
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 1",
+  "ligne": [
+   [
+    "Mardi"
+   ],
+   [
+    "Afrofactcheck"
+   ],
+   [
+    "Vérifier"
+   ],
+   [
+    "L’idée reçue qui vous agace est-elle déjà démontée ? Vérifiez."
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 1",
+  "ligne": [
+   [
+    "Mercredi"
+   ],
+   [
+    "Goodways"
+   ],
+   [
+    "Illustrer"
+   ],
+   [
+    "Carte illustrée, avec : À Djenné, toute la ville entretient sa mosquée. Et chez vous ?"
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 1",
+  "ligne": [
+   [
+    "Jeudi"
+   ],
+   [
+    "Rootstree"
+   ],
+   [
+    "Voter"
+   ],
+   [
+    "Vous avez huit arrière-grands-parents. De combien connaissez-vous le prénom ?"
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 1",
+  "ligne": [
+   [
+    "Vendredi"
+   ],
+   [
+    "Afripulse"
+   ],
+   [
+    "Vérifier"
+   ],
+   [
+    "Le plus beau lieu de votre région est-il sur la carte Afripulse ? Vérifiez."
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 1",
+  "ligne": [
+   [
+    "Samedi"
+   ],
+   [
+    "Codimoi"
+   ],
+   [
+    "Donner un mot"
+   ],
+   [
+    "Complétez : « Quand ma mère voulait me faire réfléchir, elle disait… »"
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 1",
+  "ligne": [
+   [
+    "Dimanche"
+   ],
+   [
+    "Humantech"
+   ],
+   [
+    "Donner un mot"
+   ],
+   [
+    "Quelle question auriez-vous aimé poser à l’un de vos grands-parents ?"
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 2",
+  "ligne": [
+   [
+    "Jour"
+   ],
+   [
+    "Application"
+   ],
+   [
+    "Format"
+   ],
+   [
+    "Contenu"
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 2",
+  "ligne": [
+   [
+    "Lundi"
+   ],
+   [
+    "AfroZmarket"
+   ],
+   [
+    "Inviter"
+   ],
+   [
+    "Achetez-vous venu de loin un produit que votre voisin fabrique ?"
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 2",
+  "ligne": [
+   [
+    "Mardi"
+   ],
+   [
+    "Ideaforces"
+   ],
+   [
+    "Vérifier"
+   ],
+   [
+    "Le problème de votre quartier est-il parmi les 420 défis ? Vérifiez."
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 2",
+  "ligne": [
+   [
+    "Mercredi"
+   ],
+   [
+    "Vidafrica"
+   ],
+   [
+    "Illustrer"
+   ],
+   [
+    "Carte illustrée, avec : Vous la chantez depuis des années. Que dit-elle vraiment ?"
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 2",
+  "ligne": [
+   [
+    "Jeudi"
+   ],
+   [
+    "Africonnect"
+   ],
+   [
+    "Voter"
+   ],
+   [
+    "Qui aimeriez-vous le plus retrouver ?"
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 2",
+  "ligne": [
+   [
+    "Vendredi"
+   ],
+   [
+    "Afroculture"
+   ],
+   [
+    "Vérifier"
+   ],
+   [
+    "Votre ville a-t-elle son centre Afroculture ? Vérifiez."
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 2",
+  "ligne": [
+   [
+    "Samedi"
+   ],
+   [
+    "Africalive"
+   ],
+   [
+    "Donner un mot"
+   ],
+   [
+    "Que sauriez-vous montrer, étape par étape, dans une vidéo d’une minute ?"
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 2",
+  "ligne": [
+   [
+    "Dimanche"
+   ],
+   [
+    "Muniversa"
+   ],
+   [
+    "Donner un mot"
+   ],
+   [
+    "Quel cours a manqué à votre école ?"
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 3",
+  "ligne": [
+   [
+    "Jour"
+   ],
+   [
+    "Application"
+   ],
+   [
+    "Format"
+   ],
+   [
+    "Contenu"
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 3",
+  "ligne": [
+   [
+    "Lundi"
+   ],
+   [
+    "Librafrica"
+   ],
+   [
+    "Inviter"
+   ],
+   [
+    "Votre étude, votre recherche, votre mémoire ou votre thèse parle d’un territoire. Ceux qui y vivent y ont-ils accès ?"
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 3",
+  "ligne": [
+   [
+    "Mardi"
+   ],
+   [
+    "Africans International"
+   ],
+   [
+    "Vérifier"
+   ],
+   [
+    "Une initiative de votre pays est-elle déjà présentée ? Vérifiez."
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 3",
+  "ligne": [
+   [
+    "Mercredi"
+   ],
+   [
+    "Afrodiapertise"
+   ],
+   [
+    "Illustrer"
+   ],
+   [
+    "Carte illustrée, avec : Votre métier manque quelque part."
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 3",
+  "ligne": [
+   [
+    "Jeudi"
+   ],
+   [
+    "AfroLang"
+   ],
+   [
+    "Voter"
+   ],
+   [
+    "Dans quelle langue comptez-vous quand vous êtes pressé ?"
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 3",
+  "ligne": [
+   [
+    "Vendredi"
+   ],
+   [
+    "Goodways"
+   ],
+   [
+    "Vérifier"
+   ],
+   [
+    "Une bonne pratique de votre pays est-elle déjà dans Goodways ? Vérifiez."
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 3",
+  "ligne": [
+   [
+    "Samedi"
+   ],
+   [
+    "Rootstree"
+   ],
+   [
+    "Donner un mot"
+   ],
+   [
+    "De qui portez-vous le prénom, et que veut-il dire ?"
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 3",
+  "ligne": [
+   [
+    "Dimanche"
+   ],
+   [
+    "Humantech"
+   ],
+   [
+    "Donner un mot"
+   ],
+   [
+    "Quel métier de votre famille est en train de disparaître ?"
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 4",
+  "ligne": [
+   [
+    "Jour"
+   ],
+   [
+    "Application"
+   ],
+   [
+    "Format"
+   ],
+   [
+    "Contenu"
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 4",
+  "ligne": [
+   [
+    "Lundi"
+   ],
+   [
+    "Afripulse"
+   ],
+   [
+    "Inviter"
+   ],
+   [
+    "Vos dernières vacances ont-elles fait vivre une ville d’Afrique, ou une ville d’ailleurs ?"
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 4",
+  "ligne": [
+   [
+    "Mardi"
+   ],
+   [
+    "Afrofactcheck"
+   ],
+   [
+    "Vérifier"
+   ],
+   [
+    "Combien de sujets parlent de votre pays ? Cliquez sur la carte."
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 4",
+  "ligne": [
+   [
+    "Mercredi"
+   ],
+   [
+    "Africonnect"
+   ],
+   [
+    "Illustrer"
+   ],
+   [
+    "Carte illustrée, avec : Une école, une année, un surnom : souvent, cela suffit."
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 4",
+  "ligne": [
+   [
+    "Jeudi"
+   ],
+   [
+    "Codimoi"
+   ],
+   [
+    "Voter"
+   ],
+   [
+    "Qui vous a transmis le plus de proverbes ?"
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 4",
+  "ligne": [
+   [
+    "Vendredi"
+   ],
+   [
+    "Vidafrica"
+   ],
+   [
+    "Vérifier"
+   ],
+   [
+    "Y a-t-il une vidéo dans votre langue ? Vérifiez."
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 4",
+  "ligne": [
+   [
+    "Samedi"
+   ],
+   [
+    "Ideaforces"
+   ],
+   [
+    "Donner un mot"
+   ],
+   [
+    "Complétez : « Dans ma ville, dès lundi, je propose que… »"
+   ]
+  ]
+ },
+ {
+  "app": "Un mois de fil, prêt à lancer",
+  "sec": "Semaine 4",
+  "ligne": [
+   [
+    "Dimanche"
+   ],
+   [
+    "Afroculture"
+   ],
+   [
+    "Donner un mot"
+   ],
+   [
+    "Après Montréal, Paris, Abidjan et Dakar, quelle ville mérite le prochain centre ? Dites pourquoi en une phrase."
+   ]
+  ]
+ },
+ {
+  "app": "Les grands rendez-vous de l’année",
+  "sec": null,
+  "texte": "Ces journées reviennent chaque année à la même date. Ce jour-là, la carte à la une change."
+ },
+ {
+  "app": "Les grands rendez-vous de l’année",
+  "sec": null,
+  "ligne": [
+   [
+    "Date"
+   ],
+   [
+    "Journée"
+   ],
+   [
+    "Application"
+   ],
+   [
+    "Question du jour"
+   ]
+  ]
+ },
+ {
+  "app": "Les grands rendez-vous de l’année",
+  "sec": null,
+  "ligne": [
+   [
+    "24 janvier"
+   ],
+   [
+    "Journée mondiale de la culture africaine et afrodescendante"
+   ],
+   [
+    "Afroculture"
+   ],
+   [
+    "Quelle tenue, quel plat, quelle danse montrez-vous aujourd’hui ?"
+   ]
+  ]
+ },
+ {
+  "app": "Les grands rendez-vous de l’année",
+  "sec": null,
+  "ligne": [
+   [
+    "21 février"
+   ],
+   [
+    "Journée internationale de la langue maternelle"
+   ],
+   [
+    "AfroLang"
+   ],
+   [
+    "Écrivez une phrase dans votre langue. Une seule."
+   ]
+  ]
+ },
+ {
+  "app": "Les grands rendez-vous de l’année",
+  "sec": null,
+  "ligne": [
+   [
+    "8 mars"
+   ],
+   [
+    "Journée internationale des droits des femmes"
+   ],
+   [
+    "Humantech"
+   ],
+   [
+    "Quelle femme de votre famille mérite d’être racontée ?"
+   ]
+  ]
+ },
+ {
+  "app": "Les grands rendez-vous de l’année",
+  "sec": null,
+  "ligne": [
+   [
+    "23 avril"
+   ],
+   [
+    "Journée mondiale du livre"
+   ],
+   [
+    "Librafrica"
+   ],
+   [
+    "Quel livre africain offrez-vous aujourd’hui ?"
+   ]
+  ]
+ },
+ {
+  "app": "Les grands rendez-vous de l’année",
+  "sec": null,
+  "ligne": [
+   [
+    "25 mai"
+   ],
+   [
+    "Journée de l’Afrique"
+   ],
+   [
+    "Afrofactcheck"
+   ],
+   [
+    "Quel fait vrai sur l’Afrique partagez-vous aujourd’hui ?"
+   ]
+  ]
+ },
+ {
+  "app": "Les grands rendez-vous de l’année",
+  "sec": null,
+  "ligne": [
+   [
+    "16 juin"
+   ],
+   [
+    "Journée de l’enfant africain"
+   ],
+   [
+    "AfroLang"
+   ],
+   [
+    "Quel mot apprenez-vous à un enfant ce soir ?"
+   ]
+  ]
+ },
+ {
+  "app": "Les grands rendez-vous de l’année",
+  "sec": null,
+  "ligne": [
+   [
+    "31 août"
+   ],
+   [
+    "Journée internationale des personnes d’ascendance africaine"
+   ],
+   [
+    "Rootstree"
+   ],
+   [
+    "Quel ancêtre voulez-vous nommer aujourd’hui ?"
+   ]
+  ]
+ },
+ {
+  "app": "Les grands rendez-vous de l’année",
+  "sec": null,
+  "ligne": [
+   [
+    "27 septembre"
+   ],
+   [
+    "Journée mondiale du tourisme"
+   ],
+   [
+    "Afripulse"
+   ],
+   [
+    "Quel lieu de chez vous montrez-vous au monde ?"
+   ]
+  ]
+ },
+ {
+  "app": "Les grands rendez-vous de l’année",
+  "sec": null,
+  "ligne": [
+   [
+    "1ᵉʳ octobre"
+   ],
+   [
+    "Journée internationale des personnes âgées"
+   ],
+   [
+    "Humantech"
+   ],
+   [
+    "À quel ancien posez-vous une question aujourd’hui ?"
+   ]
+  ]
+ },
+ {
+  "app": "Les grands rendez-vous de l’année",
+  "sec": null,
+  "ligne": [
+   [
+    "5 octobre"
+   ],
+   [
+    "Journée mondiale des enseignants"
+   ],
+   [
+    "Muniversa"
+   ],
+   [
+    "Quel professeur vous a ouvert une porte ?"
+   ]
+  ]
+ },
+ {
+  "app": "Mise en place",
+  "sec": null,
+  "texte": "Tout se règle une fois. Ensuite, le fil choisit seul."
+ },
+ {
+  "app": "Mise en place",
+  "sec": null,
+  "texte": "Enregistrer chaque question avec son application, son format, ses trois versions et son bouton."
+ },
+ {
+  "app": "Mise en place",
+  "sec": null,
+  "texte": "Afficher la réponse sur place, sans changer de page. Pour « Vérifier », la carte a son propre champ : on tape sa langue ou son métier, et la réponse apparaît dans le fil."
+ },
+ {
+  "app": "Mise en place",
+  "sec": null,
+  "texte": "Compter ce qui manque : une langue ou un métier souvent cherché et absent se voit tout de suite."
+ },
+ {
+  "app": "Mise en place",
+  "sec": null,
+  "texte": "Retenir ce que la personne a déjà vu, pour ne pas répéter."
+ },
+ {
+  "app": "Mise en place",
+  "sec": null,
+  "texte": "Protéger les réponses sur la famille et les origines : seule la personne les voit."
+ },
+ {
+  "app": "Mise en place",
+  "sec": null,
+  "texte": "Laisser le choix avec un lien « Moins de questions comme celle-ci »."
+ },
+ {
+  "app": "Mise en place",
+  "sec": null,
+  "texte": "Mesurer combien de personnes répondent, et combien ouvrent l’application. Les cartes les plus faibles sortent d’elles-mêmes après un mois."
+ },
+ {
+  "app": "Mise en place",
+  "sec": "Avant le lancement",
+  "texte": "Librafrica n’a pas encore de document, et Muniversa pas de formation programmée. Commencer par dix formations gratuites déjà existantes, dont les conditions auront été vérifiées, suffit pour ouvrir Muniversa. Garder leurs questions, mais ne les montrer qu’une fois un premier contenu en ligne."
+ },
+ {
+  "app": "Mise en place",
+  "sec": "Avant le lancement",
+  "texte": "Vidafrica et Africans International affichent encore des contenus de test."
+ },
+ {
+  "app": "Mise en place",
+  "sec": "Avant le lancement",
+  "texte": "Les chiffres cités (langues, défis, sujets, filières) viennent du site le 27 décembre 2026. Les afficher depuis la base, pas en dur."
+ },
+ {
+  "app": "Mise en place",
+  "sec": "Avant le lancement",
+  "texte": "Faire relire chaque version par deux ou trois personnes du profil concerné."
+ }
+]

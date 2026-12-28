@@ -932,5 +932,33 @@
   "haut_du_fil": {
     "libelle": "Haut du fil",
     "aria": "Revenir en haut du fil"
+  },
+  "questions": {
+    "moins": "Imibuzo embalwa enjengalo",
+    "mon_profil": "Iphrofayela yami",
+    "entendu": "Siyezwa: imibuzo embalwa nge-{nom}.",
+    "un_mot": "Bhala igama",
+    "un_pays": "Bhala izwe",
+    "chercher": "Sesha",
+    "rien": "Akutholakalanga lutho nge-“{terme}”.",
+    "trouves": "Umphumela o-{n} | Imiphumela engu-{n}",
+    "avis": "Isaziso esi-{n} sikhuluma ngalesi sikole. | Izaziso ezingu-{n} zikhuluma ngalesi sikole.",
+    "erreur": "Akuthunyelwanga. Zama futhi.",
+    "pays_inconnu": "Leli zwe alaziwa. Hlola isipelingi.",
+    "votre_mot": "Bhala impendulo yakho",
+    "publier": "Buyekeza bese ushicilela",
+    "voix": "Ivoti eli-{n} | Amavoti angu-{n}",
+    "mon_choix": "ukukhetha kwakho",
+    "profil": {
+      "surtitre": "Ukuze sikhulume nawe kangcono",
+      "titre": "Uphendula ukuphi?",
+      "aide": "Uzobuzwa imibuzo ekufanele. Akekho omunye obona lokhu kukhetha, futhi ungakhetha okubili.",
+      "continent": "Ngihlala e-Afrika",
+      "diaspora": "Ngingowe-diaspora",
+      "afrodescendant": "Ngiwozalo lwase-Afrika",
+      "enregistrer": "Londoloza",
+      "rien_dire": "Angithandi ukusho",
+      "merci": "Kubhaliwe. Imibuzo elandelayo izokucabangela."
+    }
   }
 }

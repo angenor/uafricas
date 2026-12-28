@@ -141,6 +141,7 @@ const proposer = () => {
   }
   showProposer.value = true
 }
+useOuvrirDepuisAdresse(proposer)
 
 onMounted(async () => {
   languesFiltre.value = await chargerLanguesDisponibles()

@@ -58,6 +58,7 @@ pub mod youtube_url;
 pub mod coffre;
 pub mod fil;
 pub mod fil_jeux;
+pub mod fil_questions;
 pub mod aujourdhui;
 pub mod reaction;
 pub mod traduction;

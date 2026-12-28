@@ -42,6 +42,7 @@ const decouverteOuverte = ref(false)
 const pdfSelected = ref<{ url: string | null, acces: string | null }>({ url: null, acces: null })
 
 const modaleDepot = ref(false)
+useOuvrirDepuisAdresse(() => { modaleDepot.value = true }, 'deposer')
 const isSubmitting = ref(false)
 const erreurSoumission = ref<string | null>(null)
 
