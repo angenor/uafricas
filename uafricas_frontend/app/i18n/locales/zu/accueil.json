@@ -799,7 +799,8 @@
     "personnalite": "Umuntu odumile",
     "opportunite": "Ithuba",
     "profil": "Iphrofayela",
-    "relaye": "{nom} wabelana ngalokhu"
+    "relaye": "{nom} wabelana ngalokhu",
+    "souvenir": "Inkumbulo"
   },
   "formulaires": {
     "vers": "Kuthunyelwa ku-{app}",

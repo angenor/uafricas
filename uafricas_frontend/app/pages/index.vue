@@ -312,7 +312,7 @@ const mettreAJourPostCodimoi = (post: CodiMoiPostAPI) => {
   if (selectedPost.value?.id === post.id) selectedPost.value = post
 }
 
-const lienCodimoi = (id: string) => copierLien(`/codi-moi/${id}`)
+const lienCodimoi = (id: string) => copierLien(`/codi-moi?s=${id}`)
 
 async function surCodimoi(action: 'like' | 'dislike' | 'ouvrir' | 'partager', post: CodiMoiPostAPI) {
   if (action === 'partager') return lienCodimoi(post.id)

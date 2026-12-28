@@ -20,6 +20,7 @@ export interface TeteFil {
 /** Dessin (`utils/iconesFil.ts`) et teinte du disque, par sorte. */
 export const SORTES_FIL = {
   message: { icone: 'salut', teinte: '#F3E1D3' },
+  souvenir: { icone: 'livre', teinte: '#EAD3BF' },
   proverbe: { icone: 'bulles', teinte: '#F8EBCB' },
   citation: { icone: 'bulles', teinte: '#F8EBCB' },
   document: { icone: 'livre', teinte: '#DFE0EE' },

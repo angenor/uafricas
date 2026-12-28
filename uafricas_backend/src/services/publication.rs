@@ -317,8 +317,12 @@ fn message(espace: &str, objet: Uuid, nom: &str, lecteur: Uuid, exp: i64) -> Str
 /// Paramètres signés d'une adresse de fichier (`l=&exp=&sig=`) pour ce lecteur.
 pub fn signature_pour(espace: &str, objet: Uuid, nom: &str, lecteur: Uuid) -> String {
     let exp = Utc::now().timestamp() + SIGNATURE_DUREE_S;
-    let sig = hex(hmac::sign(&CLE, message(espace, objet, nom, lecteur, exp).as_bytes()).as_ref());
+    let sig = signer(espace, objet, nom, lecteur, exp);
     format!("l={lecteur}&exp={exp}&sig={sig}")
+}
+
+pub fn signer(espace: &str, objet: Uuid, nom: &str, lecteur: Uuid, exp: i64) -> String {
+    hex(hmac::sign(&CLE, message(espace, objet, nom, lecteur, exp).as_bytes()).as_ref())
 }
 
 /// La signature est-elle juste, non échue, et de cet espace ?

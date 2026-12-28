@@ -4,7 +4,7 @@
  * une adresse publique), ses membres et, pour le propriétaire, le journal.
  */
 import {
-  useCoffre, messageErreurCoffre, tailleLisible, LIBELLES_ROLE, LIBELLES_JOURNAL,
+  useCoffre, coffreFerme, messageErreurCoffre, tailleLisible, LIBELLES_ROLE, LIBELLES_JOURNAL,
   type CoffreDetail, type DocumentCoffre, type EntreeJournal, type AmiInvitable, type PersonneRattachable,
 } from '~/composables/useCoffre'
 import { useUserStore } from '~/stores/user'
@@ -45,6 +45,8 @@ const charger = async () => {
     }
   }
   catch (e) {
+    // Fermé à clé : le code se demande sur l'écran du coffre.
+    if (coffreFerme(e)) return navigateTo('/codi-moi/coffre')
     erreur.value = messageErreurCoffre(e)
   }
   finally {
@@ -76,7 +78,7 @@ const confirmerRetrait = async () => {
   retraitEnCours.value = true
   try {
     await api.supprimerDocument(id.value, aRetirer.value.id)
-    signaler(`« ${aRetirer.value.titre} » a été retiré et son fichier effacé.`)
+    signaler(`« ${aRetirer.value.titre} » est à la corbeille pour 30 jours.`)
     aRetirer.value = null
     await charger()
   }
@@ -304,11 +306,11 @@ const nomMembre = (m: { prenom: string | null, nom: string | null }) => [m.preno
     <CoffreVisionneuse :document="ouvert" @fermer="ouvert = null" />
     <CoffreFormulaireDepot v-if="coffre" v-model="depot" :coffre-id="coffre.id" :personnes="personnes" @depose="signaler('Document déposé et chiffré.'); charger()" />
 
-    <AfricansModale v-model="retraitOuvert" titre="Retirer ce document ?" :sous-titre="aRetirer?.titre" icone="fa-solid fa-trash" ton="chocolat">
-      <p class="text-[15px]/[1.5] text-af-corps">Le fichier sera effacé du serveur. Ce retrait est définitif.</p>
+    <AfricansModale v-model="retraitOuvert" titre="Mettre à la corbeille ?" :sous-titre="aRetirer?.titre" icone="fa-solid fa-trash" ton="chocolat">
+      <p class="text-[15px]/[1.5] text-af-corps">Le document quitte le coffre. Il se reprend pendant 30 jours depuis la corbeille, puis son fichier est effacé.</p>
       <template #actions>
         <AfricansBouton variante="secondaire" @click="aRetirer = null">Garder</AfricansBouton>
-        <AfricansBouton icone="fa-solid fa-trash" :desactive="retraitEnCours" :tourne="retraitEnCours" @click="confirmerRetrait">Retirer</AfricansBouton>
+        <AfricansBouton icone="fa-solid fa-trash" :desactive="retraitEnCours" :tourne="retraitEnCours" @click="confirmerRetrait">Mettre à la corbeille</AfricansBouton>
       </template>
     </AfricansModale>
 

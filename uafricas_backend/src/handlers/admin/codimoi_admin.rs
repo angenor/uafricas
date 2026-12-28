@@ -16,6 +16,9 @@ use crate::services::audit;
 use crate::verifier_permission;
 use crate::ApiResponse;
 
+/// Un souvenir réservé par son auteur ne paraît dans aucune liste de l'équipe.
+const HORS_PRIVE: &str = "c.etat <> 'prive'";
+
 /// GET /api/admin/codimoi
 pub async fn lister_codimoi(
     admin: AdminUtilisateur,
@@ -31,7 +34,7 @@ pub async fn lister_codimoi(
         tri_dir: params.tri_dir.clone(),
     };
 
-    let mut conditions = vec!["c.deleted_at IS NULL".to_string()];
+    let mut conditions = vec!["c.deleted_at IS NULL".to_string(), HORS_PRIVE.to_string()];
     let mut bind_values: Vec<String> = Vec::new();
     let mut bind_uuids: Vec<Uuid> = Vec::new();
     let mut bind_index: u32 = 1;
@@ -134,7 +137,7 @@ pub async fn obtenir_codimoi(
         "SELECT {} FROM culture.codimoi c
          LEFT JOIN shared.pays p ON p.id = c.pays_id
          LEFT JOIN iam.utilisateur u ON u.id = c.cree_par
-         WHERE c.id = $1 AND c.deleted_at IS NULL",
+         WHERE c.id = $1 AND c.deleted_at IS NULL AND c.etat <> 'prive'",
         ADMIN_CODIMOI_DETAIL_COLONNES
     );
     let row = sqlx::query_as::<_, AdminCodimoiDetailRow>(&sql)

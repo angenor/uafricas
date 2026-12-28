@@ -799,7 +799,8 @@
     "personnalite": "ታዋቂ ሰው",
     "opportunite": "ዕድል",
     "profil": "መገለጫ",
-    "relaye": "{nom} ይህን አጋርቷል"
+    "relaye": "{nom} ይህን አጋርቷል",
+    "souvenir": "ትዝታ"
   },
   "formulaires": {
     "vers": "ወደ {app} ይላካል",

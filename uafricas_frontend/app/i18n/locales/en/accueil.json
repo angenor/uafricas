@@ -799,7 +799,8 @@
     "personnalite": "A notable figure",
     "opportunite": "An opportunity",
     "profil": "A profile",
-    "relaye": "{nom} shares this"
+    "relaye": "{nom} shares this",
+    "souvenir": "A memory"
   },
   "formulaires": {
     "vers": "Sent to {app}",

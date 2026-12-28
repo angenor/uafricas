@@ -680,15 +680,25 @@ async fn collecter(
     let p = Patron { ctx };
     let mut fiches: Vec<Fiche> = Vec::new();
 
-    for d in tableau(posts, "posts") {
+    let posts = tableau(posts, "posts");
+    let ids: Vec<Uuid> = posts.iter().filter_map(|d| uuid(d, &["id"])).collect();
+    let sobres: Vec<Uuid> =
+        sqlx::query_scalar("SELECT id FROM culture.codimoi WHERE id = ANY($1) AND sobre").bind(&ids).fetch_all(pool.get_ref()).await.unwrap_or_default();
+    for d in posts {
         let sorte = match texte(&d, &["type"]) {
             Some("bonne_pratique") => "pratique",
             Some("ressource_historique") => "document",
+            Some("souvenir") => "souvenir",
             _ => "proverbe",
         };
         let id = texte(&d, &["id"]).unwrap_or_default().to_string();
         let (le, auteur, pays) = (date(&d, &["created_at"]), uuid(&d, &["auteur", "id"]), texte(&d, &["pays"]).map(str::to_string));
-        fiches.push(p.fiche("codimoi", &id, sorte, "codimoi", d, le, auteur, false, &pays.as_deref().into_iter().collect::<Vec<_>>()));
+        let sobre = uuid(&d, &["id"]).is_some_and(|u| sobres.contains(&u));
+        let mut f = p.fiche("codimoi", &id, sorte, "codimoi", d, le, auteur, false, &pays.as_deref().into_iter().collect::<Vec<_>>());
+        if sobre {
+            f.sensible = Some(Sensible::Memoire);
+        }
+        fiches.push(f);
     }
     for d in tableau(contributions, "contributions") {
         let (sorte, appli) = sorte_contribution(texte(&d, &["type"]).unwrap_or_default());

@@ -1,0 +1,145 @@
+/* Codimoi dans le site AfricanS : ce que la maquette ne pouvait pas savoir.
+   Couleurs reliées aux jetons du Carnet de route, barre de l'application sous
+   celle du site, et les quelques éléments propres au branchement réel. */
+.codimoi:is(.t-jour, :not([class*='t-'])) {
+  --fond: var(--color-af-fond);
+  --creux: var(--color-af-fond);
+  --ivoire: var(--color-af-surface);
+  --terre: var(--color-af-encre);
+  --gris: var(--color-af-atone);
+  --bord: var(--color-af-bordure);
+  --ligne: var(--color-af-bordure);
+  --brun: var(--color-af-chocolat);
+  --plein: var(--color-af-chocolat);
+  background: var(--color-af-fond);
+}
+.codimoi { --r: 8px; --ombre: 0 4px 6px -1px rgb(42 30 22 / 0.18); flex: 1; min-height: calc(100svh - var(--spacing-af-barre)); }
+.codimoi :where(a) { text-decoration-line: underline; }
+.codimoi :is(.bouton, .pilule) { border-radius: 8px; }
+
+/* Barre de l'application */
+.codimoi .barre-appli { position: sticky; top: var(--spacing-af-barre); z-index: 40; background: var(--ivoire); border-bottom: 1px solid var(--ligne); }
+.codimoi .barre-appli .largeur { display: flex; align-items: center; gap: 14px; min-height: 60px; }
+.codimoi .nom-appli { font: 400 24px/1 var(--titre); color: var(--terre); text-decoration: none; }
+.codimoi .barre-appli .recherche { flex: 1; max-width: 480px; }
+.codimoi .barre-appli .actions { display: flex; align-items: center; gap: 4px; margin-inline-start: auto; }
+@media (max-width: 860px) {
+  .codimoi .barre-appli .recherche { display: block; }
+  .codimoi .barre-appli .largeur { min-height: 54px; gap: 8px; }
+  .codimoi .nom-appli { font-size: 20px; }
+}
+@media (max-width: 480px) { .codimoi .barre-appli .recherche { display: none; } }
+
+/* Du texte posé sur une image : un bloc plein, pas de voile. */
+.codimoi .activites a { background: #7a3410; }
+.codimoi .activites a:nth-child(3n + 2) { background: #1a5a1a; }
+.codimoi .activites a:nth-child(3n) { background: var(--indigo); }
+.codimoi .histoires { background: var(--indigo); }
+
+.codimoi .logo-portrait { width: 86% !important; height: auto !important; object-fit: contain !important; transform: none !important; }
+.codimoi .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center; transform: none; }
+.codimoi .nom-auteur { color: inherit; font-weight: 700; text-decoration: none; }
+.codimoi a.nom-auteur:hover { text-decoration: underline; }
+.codimoi .etat-souvenir { margin: 0 18px 10px; padding: 10px 12px; border: 1px solid var(--ligne); border-radius: 8px; background: var(--creux); font-size: 15px; }
+.codimoi .semer-formes, .codimoi .pied-filtres { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+
+/* Choisir des amis, préparer une publication, confirmer */
+.codimoi .choix-amis { display: grid; gap: 2px; max-height: 320px; overflow-y: auto; }
+.codimoi .ami-choix { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 4px 8px; border-radius: 8px; cursor: pointer; }
+.codimoi .ami-choix:hover { background: var(--creux); }
+.codimoi .ami-choix input { width: 20px; height: 20px; min-height: 0; accent-color: var(--choix); }
+.codimoi .voix-prete { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.codimoi .voix-prete audio { flex: 1; min-width: 200px; }
+.codimoi .coffre-choix { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 14px; }
+.codimoi .jauges i.pause { animation-play-state: paused; }
+
+/* Bandeaux : chocolat plein, le blanc y reste lisible (l'orange de la maquette ne donnait que 3:1). */
+.codimoi:not(.nuit) :is(.bandeau-page, .biblio-tete, .histoires, .vers-palier, .evenement .jour, .profil-palier, .palier-carte) { background: var(--color-af-chocolat); }
+.codimoi :is(.bandeau-page, .biblio-tete) .biblio-compte { color: #fff4df; }
+.codimoi :is(.bandeau-page, .biblio-tete) .biblio-compte b { color: var(--ocre); }
+.codimoi .voyage > header.bandeau-page.largeur { padding-inline: 26px; }
+@media (max-width: 700px) { .codimoi .voyage > header.bandeau-page.largeur { padding-inline: 18px; } }
+.codimoi .jeux :is(b, em) { display: block; padding-inline: 14px; }
+.codimoi .semer-formes { gap: 4px; margin-top: 10px; }
+.codimoi .semer-formes button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 10px; border-radius: 8px; font-size: 16px; font-weight: 600; }
+.codimoi .semer-formes button:hover { background: var(--creux); }
+.codimoi .semer-formes .illus { width: 26px; height: 26px; }
+.codimoi .etat-souvenir { margin-top: 10px; }
+#codimoi-droite { display: grid; gap: 16px; }
+.codimoi .pirogue { background: var(--ivoire); }
+.codimoi:not(.nuit) :is(.regle-temps, .jeu-temps) :is(small, span, em) { color: #f3e6cc; }
+/* La fiche ouverte occupe la droite de la carte : l'astuce reste à gauche. */
+@media (min-width: 900px) { .codimoi .astuce-carte { left: 24px; transform: none; animation: none; } }
+@media (max-width: 899px) { .codimoi .astuce-carte { display: none; } }
+/* Une fenêtre passe devant la messagerie du site. */
+.codimoi :is(.voile, .theatre, .ecran-veillee, .annonce) { z-index: 1000; }
+
+/* Veillée : la maquette posait des fonds clairs fixes sous un texte devenu clair. */
+.codimoi.nuit { --carte: var(--ivoire); }
+.codimoi.nuit :is(.recit-haut h2, .recit-haut p, .ml-pays, article > h3) { color: var(--terre); }
+.codimoi.nuit :is(.semer-haut button, .niveau, .acces-puce, .bloc-rail a:not(.bouton), .pont-app, .echo, .carnet-region, .debat, .info-capitale, .info-pays, .officiel, .pays-regions button, .pays-regions small, .gestes .reagir, .choix-jeu button) { background: var(--creux); color: var(--terre); }
+.codimoi.nuit .activites a { background: #7a3410; }
+.codimoi.nuit .activites a:nth-child(3n + 2) { background: #1a5a1a; }
+.codimoi.nuit .activites a:nth-child(3n) { background: #2b2f78; }
+.codimoi.nuit :is(.bloc-rail a:not(.bouton), .pont-app, .info-capitale, .info-pays, .debat) :is(small, p, b, span) { color: inherit; }
+.codimoi.nuit .debat a { color: var(--ocre); }
+.codimoi.nuit :is(.bandeau-page, .biblio-tete, .histoires) { background: #2b2f78; }
+.codimoi.nuit .bandeau-txt :is(p, h1) { color: #fff4df; }
+.codimoi.nuit .evenement .jour, .codimoi.nuit .evenement .jour :is(span, b), .codimoi.nuit .medaille-r { color: #2a251e; }
+.codimoi.nuit .nav-rail a.actif small { color: #fff4df; }
+.codimoi.nuit :is(.surtitre, .frise-nom b, .carte-moment b, .carte-moment span) { color: var(--terre); }
+.codimoi.nuit .etat-jeu { background: #1a5a1a; color: #fff; }
+.codimoi.nuit :is(.plus-bas, .vers-frise) > span { color: #2a251e; }
+.codimoi.nuit .nav-rail a.actif { background: #7a3410; }
+.codimoi.nuit :is(.biblio-frise, .mc-bouton, .cp-vues, .cp-vues button, .cp-plan, .cp-puces button, .cp-grille button, .fonds) { background: var(--creux); color: var(--terre); }
+.codimoi.nuit :is(.biblio-frise small, .mc-nom small, .mc-nom b, .fonds button b, .cp-legende, .meta-jeu) { color: var(--terre); }
+.codimoi.nuit :is(.cp-vues, .cp-puces) button[aria-pressed='true'] { background: var(--choix); color: #10122e; }
+.codimoi.nuit .plus-pays > span { color: #2a251e; }
+.codimoi.nuit :is(.frise, .piste-temps) { background: var(--ivoire); }
+.codimoi.nuit .carte-moment :is(.an-moment, span) { color: var(--terre); }
+.codimoi.nuit .nav-rail a.actif :is(b, small) { color: #fff4df; }
+.codimoi.nuit .fonds button { background: var(--ivoire); }
+.codimoi.nuit .fonds button b, .codimoi.nuit .cp-plan button, .codimoi.nuit .cp-pays button { color: var(--terre); }
+.codimoi.nuit .frise .frise-ligne .frise-nom b { color: var(--terre); }
+.codimoi.nuit .frise .medaille-r { color: #2a251e; }
+.codimoi.nuit .profil-palier, .codimoi.nuit .palier-carte { background: #2b2f78; }
+.codimoi.nuit :is(.profil-palier, .palier-carte) :is(p, b, small) { color: #fff4df; }
+.codimoi.nuit .profil-chiffres > span, .codimoi.nuit .lentilles button { background: var(--creux); color: var(--terre); }
+.codimoi.nuit .lentilles button[aria-pressed='true'] { background: var(--choix); color: #10122e; }
+
+/* La ligne de vie des moments : un trait, pas un fond. */
+.codimoi .piste-temps { background: none; }
+.codimoi .piste-temps .perle { position: relative; }
+.codimoi .piste-temps .perle::before { content: ''; position: absolute; inset: calc(50% - 1.5px) 0 auto; height: 3px; background: #ffc24b; }
+.codimoi .piste-temps .perle > * { position: relative; }
+
+/* Contrastes repris dans tous les thèmes */
+.codimoi .carnet :is(.source-debat, .debat b) { color: #8a3a0e; }
+.codimoi:not(.nuit) :is(.memoire-lieux .ml-pays, .carnet-infos small, .frise-aide, .frise-regle b) { color: #5b4c3e; }
+.codimoi .carnet .debat p { color: #2a251e; }
+.codimoi :is(.plus-bas, .vers-frise) span, .codimoi .frise-ligne.vivant .medaille-r { background: #a74916; color: #fff; }
+.codimoi:not(.nuit) .nav-rail a.actif { background: #187a18; }
+.codimoi .nav-rail a.actif small { color: #fff; }
+.codimoi:not(.nuit) .activites a:nth-child(n) { background: #a74916; }
+.codimoi:not(.nuit) .activites a:nth-child(3n + 2) { background: #187a18; }
+.codimoi.nuit .nav-rail.nav-rail a.actif :is(b, svg) { color: #fff4df; }
+.codimoi.nuit .cp-ailleurs button { background: var(--creux) !important; color: var(--terre); }
+.codimoi.nuit .bibliotheque .fonds, .codimoi.nuit .bibliotheque .fonds button { background: var(--ivoire) !important; }
+.codimoi.nuit .bibliotheque .fonds button b { color: var(--terre) !important; }
+.codimoi.nuit .bibliotheque .fonds button[aria-pressed='true'], .codimoi.nuit .cp-ailleurs button[aria-pressed='true'] { background: #187a18 !important; color: #fff; }
+.codimoi .carnet-infos .info-capitale b { color: inherit; }
+.codimoi.nuit .carnet .debat :is(p, b, a, .officiel) { color: #fff4df; }
+.codimoi.nuit .carnet .debat a { text-decoration-color: var(--ocre); }
+.codimoi.nuit :is(.plus-bas, .vers-frise) > span { color: #fff; }
+.codimoi.nuit .recit-haut p.dit { color: #e6e2ff; }
+.codimoi.nuit .memoire-lieux article { background: var(--creux); }
+.codimoi.nuit .memoire-lieux article :is(h3, p, .ml-pays):not(.a) { color: var(--terre); }
+.codimoi.nuit .cp-zoom button { background: var(--creux); color: var(--terre); }
+.codimoi.nuit .profil-chiffres > span b { color: var(--ocre); }
+.codimoi .plus-pays > span { background: #a74916; color: #fff; }
+.codimoi .biblio-compte b { color: #ffe3a8 !important; }
+.codimoi.nuit .plus-pays > span { color: #fff; }
+.codimoi.nuit .lien-reseau, .codimoi.nuit .echo > p { background: var(--creux) !important; }
+.codimoi.nuit .lien-reseau :is(b, small), .codimoi.nuit .echo > p { color: var(--terre); }
+.codimoi.nuit .memoire-lieux .ml-source, .codimoi.nuit .pop-txt em { color: var(--ocre); }
+.codimoi.nuit .echo > p b { color: var(--ocre); }

@@ -22,8 +22,8 @@ use uuid::Uuid;
 /// Les six envies de « Mes envies » et les sortes de cartes qu'elles montrent
 /// (maquette v2, `FAMILLES`). « Tout » est l'absence d'envie.
 pub const ENVIES: [(&str, &[&str]); 6] = [
-    ("voir", &["lieu", "plat", "video", "duel", "centre"]),
-    ("savoir", &["proverbe", "verite", "document", "question", "formation", "personnalite", "decouverte"]),
+    ("voir", &["lieu", "plat", "video", "duel", "centre", "souvenir"]),
+    ("savoir", &["proverbe", "verite", "document", "question", "formation", "personnalite", "decouverte", "souvenir"]),
     ("ecouter", &["mot", "salle", "conte", "direct", "audio"]),
     ("relier", &["avis", "expert", "sejour", "evenement", "message", "profil"]),
     ("agir", &["idee", "avis-du-mois", "annonce", "pratique", "initiative"]),

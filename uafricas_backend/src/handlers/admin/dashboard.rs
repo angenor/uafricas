@@ -70,7 +70,7 @@ WITH
       COUNT(*) FILTER (WHERE type::text = 'citation') as citation,
       COUNT(*) FILTER (WHERE type::text = 'ressource_historique') as ressource_historique,
       COUNT(*) FILTER (WHERE type::text = 'bonne_pratique') as bonne_pratique
-    FROM culture.codimoi WHERE deleted_at IS NULL
+    FROM culture.codimoi WHERE deleted_at IS NULL AND etat <> 'prive'
   ),
   sess_stats AS (
     SELECT
@@ -425,6 +425,12 @@ SELECT cle, nombre, plus_ancien FROM (
    WHERE origine = 'membre' AND type_pratique = 'bonne' AND deleted_at IS NULL AND (etat = 'en_attente' OR preuve_proposee IS NOT NULL)
   UNION ALL SELECT 'signalements_retrouve_amis', COUNT(*), MIN(created_at)
     FROM retrouve_amis.signalement WHERE etat::text = 'en_attente'
+  UNION ALL SELECT 'codimoi_souvenirs', COUNT(*), MIN(created_at)
+    FROM culture.codimoi WHERE etat = 'relecture' AND deleted_at IS NULL
+  UNION ALL SELECT 'codimoi_signalements', COUNT(*), MIN(premier)
+    FROM (SELECT MIN(created_at) AS premier FROM culture.codimoi_signalement WHERE etat = 'ouvert' GROUP BY cible, cible_id) cs
+  UNION ALL SELECT 'codimoi_corrections', COUNT(*), MIN(created_at)
+    FROM culture.codimoi_correction WHERE etat = 'ouverte'
   UNION ALL SELECT 'publications_fil', COUNT(*), MIN(created_at)
     FROM social.publication WHERE etat IN ('relecture', 'suspendue') AND deleted_at IS NULL
 ) f";
@@ -452,6 +458,7 @@ fn permissions_de_la_file(cle: &str) -> &'static [(&'static str, &'static str)] 
         "afrodiapertise_envois" | "afrodiapertise_signalements" => &[("expertise", "valider"), ("programme", "modifier")],
         "factcheck_signales" | "sujets_factcheck" | "goodways" => &[("gouvernance", "voir")],
         "signalements_retrouve_amis" => &[("retrouve_amis", "voir")],
+        "codimoi_souvenirs" | "codimoi_signalements" | "codimoi_corrections" => &[("codimoi", "moderer")],
         "publications_fil" => &[("publication", "moderer")],
         _ => &[],
     }

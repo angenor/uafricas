@@ -71,37 +71,42 @@ fn signature_audio(o: &[u8]) -> bool {
         || (o[0] == 0xFF && o[1] & 0xE0 == 0xE0)
 }
 
-/// Réencode la voix en MP3 et rend `(nom, durée en secondes)`. Bloquant :
-/// appeler depuis `spawn_blocking`.
+/// Réencode la voix d'un message. Bloquant : appeler depuis `spawn_blocking`.
 pub fn ranger_voix(octets: &[u8]) -> Result<(String, i16), ApiErreur> {
-    let illisible = || ApiErreur::Validation("Ce message vocal ne se lit pas. Réessayez.".into());
     if octets.len() > VOIX_POIDS_MAX {
         return Err(ApiErreur::Validation("Message vocal trop lourd".into()));
     }
+    convertir_voix(octets, &dossier(), VOIX_DUREE_MAX_S)
+}
+
+/// Réencode une voix en MP3 mono, sans métadonnée, coupée à `duree_max`
+/// secondes, dans ce dossier. Rend `(nom, durée en secondes)`. Bloquant.
+pub fn convertir_voix(octets: &[u8], dossier: &Path, duree_max: i16) -> Result<(String, i16), ApiErreur> {
+    let illisible = || ApiErreur::Validation("Ce message vocal ne se lit pas. Réessayez.".into());
     if !signature_audio(octets) {
         return Err(illisible());
     }
-    std::fs::create_dir_all(dossier()).map_err(|e| ApiErreur::Upload(format!("Dossier indisponible : {e}")))?;
+    std::fs::create_dir_all(dossier).map_err(|e| ApiErreur::Upload(format!("Dossier indisponible : {e}")))?;
     let base = Uuid::new_v4();
-    let source = dossier().join(format!("{base}.source"));
+    let source = dossier.join(format!("{base}.source"));
     let nom = format!("{base}.mp3");
-    let cible = dossier().join(&nom);
+    let cible = dossier.join(&nom);
     std::fs::write(&source, octets).map_err(|e| ApiErreur::Upload(format!("Écriture impossible : {e}")))?;
     let sortie = Command::new("ffmpeg")
         .args(["-hide_banner", "-loglevel", "error", "-y", "-i"])
         .arg(&source)
-        .args(["-vn", "-map", "0:a:0", "-map_metadata", "-1", "-t", "120", "-ac", "1", "-b:a", "64k", "-f", "mp3"])
+        .args(["-vn", "-map", "0:a:0", "-map_metadata", "-1", "-t", &duree_max.to_string(), "-ac", "1", "-b:a", "64k", "-f", "mp3"])
         .arg(&cible)
         .output();
     let _ = std::fs::remove_file(&source);
     let sortie = sortie.map_err(|e| ApiErreur::BaseDeDonnees(format!("ffmpeg indisponible : {e}")))?;
     if !sortie.status.success() {
-        log::warn!("ffmpeg (voix de messagerie) : {}", String::from_utf8_lossy(&sortie.stderr));
+        log::warn!("ffmpeg (voix) : {}", String::from_utf8_lossy(&sortie.stderr));
         let _ = std::fs::remove_file(&cible);
         return Err(illisible());
     }
     let duree = match duree_s(&cible) {
-        Some(d) if d >= 1 => d.min(VOIX_DUREE_MAX_S),
+        Some(d) if d >= 1 => d.min(duree_max),
         _ => {
             let _ = std::fs::remove_file(&cible);
             return Err(ApiErreur::Validation("Message vocal trop court".into()));

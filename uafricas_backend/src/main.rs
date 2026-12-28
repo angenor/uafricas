@@ -1,3 +1,5 @@
+#![recursion_limit = "256"]
+
 use actix_cors::Cors;
 use actix_files::NamedFile;
 use actix_web::http::header::{ContentDisposition, DispositionType, DispositionParam};
@@ -142,6 +144,8 @@ async fn main() -> std::io::Result<()> {
     tokio::spawn(services::publication_video::reprendre(pool.clone()));
     // Africanité (migration 84) : vidéos à reprendre, purge des fichiers échus.
     tokio::spawn(services::africanite::reprendre(pool.clone()));
+    // Corbeille du coffre familial (migration 103).
+    handlers::coffre_acces::demarrer_purge(pool.clone());
     services::africanite::demarrer_purge(pool.clone(), upload_dir.clone());
 
     log::info!(
@@ -159,6 +163,7 @@ async fn main() -> std::io::Result<()> {
                 actix_web::http::header::AUTHORIZATION,
                 actix_web::http::header::ACCEPT,
                 actix_web::http::header::HeaderName::from_static("x-afrolang-acces-jeton"),
+                actix_web::http::header::HeaderName::from_static(handlers::coffre_acces::ENTETE),
             ])
             .max_age(3600);
 

@@ -43,6 +43,9 @@ pub struct DocumentCoffre {
     pub depose_par: Uuid,
     pub depose_par_nom: Option<String>,
     pub created_at: DateTime<Utc>,
+    pub acces: String,
+    pub rayon: Option<String>,
+    pub en_attente: bool,
 }
 
 #[derive(Debug, Serialize)]
@@ -94,6 +97,8 @@ pub struct ModifierDocument {
     /// Vrai : détache le document de sa personne.
     #[serde(default)]
     pub detacher_personne: bool,
+    pub acces: Option<String>,
+    pub rayon: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]

@@ -799,7 +799,8 @@
     "personnalite": "شخصية",
     "opportunite": "فرصة",
     "profil": "ملف شخصي",
-    "relaye": "{nom} يشارك هذا"
+    "relaye": "{nom} يشارك هذا",
+    "souvenir": "ذكرى"
   },
   "formulaires": {
     "vers": "يُرسل إلى {app}",

@@ -21,12 +21,14 @@ use crate::models::coffre::*;
 use crate::services::coffre as chiffrement;
 use crate::ApiResponse;
 
+const RAYONS: [&str; 3] = ["photo", "histoire", "papier"];
+
 /// Coffres qu'un membre peut créer.
 const COFFRES_MAX: i64 = 5;
 /// Membres d'un coffre, propriétaire compris.
 const MEMBRES_MAX: i64 = 20;
 
-fn ok<T: serde::Serialize>(data: T) -> HttpResponse {
+pub(super) fn ok<T: serde::Serialize>(data: T) -> HttpResponse {
     HttpResponse::Ok().json(ApiResponse { success: true, data: Some(data), error: None })
 }
 
@@ -36,7 +38,15 @@ fn introuvable() -> ApiErreur {
 
 /// Le membre connecté, à condition que son compte soit actif : un jeton encore
 /// valide d'un compte suspendu n'ouvre pas un coffre.
-async fn membre_actif(pool: &PgPool, req: &HttpRequest) -> Result<Uuid, ApiErreur> {
+///
+/// S'il a posé un code à 6 chiffres, il l'a aussi entré (migration 103).
+pub(super) async fn membre_actif(pool: &PgPool, req: &HttpRequest) -> Result<Uuid, ApiErreur> {
+    let uid = membre_connecte(pool, req).await?;
+    super::coffre_acces::verrou(pool, req, uid).await?;
+    Ok(uid)
+}
+
+pub(super) async fn membre_connecte(pool: &PgPool, req: &HttpRequest) -> Result<Uuid, ApiErreur> {
     let uid = extraire_utilisateur_id(req)
         .ok_or_else(|| ApiErreur::NonAutorise("Authentification requise".into()))?;
     let actif: bool = sqlx::query_scalar(
@@ -52,7 +62,7 @@ async fn membre_actif(pool: &PgPool, req: &HttpRequest) -> Result<Uuid, ApiErreu
 }
 
 #[derive(PartialEq, PartialOrd, Clone, Copy)]
-enum Role {
+pub(super) enum Role {
     Lecteur,
     Contributeur,
     Proprietaire,
@@ -81,7 +91,7 @@ async fn role(pool: &PgPool, coffre_id: Uuid, uid: Uuid) -> Result<Role, ApiErre
     r.as_deref().and_then(Role::depuis).ok_or_else(introuvable)
 }
 
-async fn exiger(pool: &PgPool, coffre_id: Uuid, uid: Uuid, minimum: Role) -> Result<Role, ApiErreur> {
+pub(super) async fn exiger(pool: &PgPool, coffre_id: Uuid, uid: Uuid, minimum: Role) -> Result<Role, ApiErreur> {
     let r = role(pool, coffre_id, uid).await?;
     if r < minimum {
         return Err(ApiErreur::AccesInterdit(match minimum {
@@ -92,7 +102,7 @@ async fn exiger(pool: &PgPool, coffre_id: Uuid, uid: Uuid, minimum: Role) -> Res
     Ok(r)
 }
 
-async fn noter(
+pub(super) async fn noter(
     pool: &PgPool,
     coffre_id: Uuid,
     document_id: Option<Uuid>,
@@ -122,7 +132,7 @@ fn texte_propre(s: Option<&str>, max: usize) -> Option<String> {
 
 const COLONNES_RESUME: &str = "c.id, c.nom, c.description, m.role,
     TRIM(CONCAT(p.prenom, ' ', p.nom)) AS proprietaire_nom,
-    (SELECT COUNT(*) FROM coffre.document d WHERE d.coffre_id = c.id) AS nombre_documents,
+    (SELECT COUNT(*) FROM coffre.document d WHERE d.coffre_id = c.id AND d.supprime_le IS NULL AND NOT d.en_attente AND (d.acces = 'famille' OR d.depose_par = m.utilisateur_id)) AS nombre_documents,
     (SELECT COALESCE(SUM(d.taille), 0)::BIGINT FROM coffre.document d WHERE d.coffre_id = c.id) AS octets_utilises,
     (SELECT COUNT(*) FROM coffre.membre mm WHERE mm.coffre_id = c.id) AS nombre_membres,
     c.created_at";
@@ -253,11 +263,11 @@ pub async fn supprimer(
 
 // ─── Documents ───────────────────────────────────────────────────────────────
 
-const COLONNES_DOCUMENT: &str = "d.id, d.coffre_id, d.titre, d.description, d.annee, d.nom_original, d.type_mime, d.taille,
+pub(super) const COLONNES_DOCUMENT: &str = "d.id, d.coffre_id, d.titre, d.description, d.annee, d.nom_original, d.type_mime, d.taille,
     d.personne_id, TRIM(CONCAT(pe.prenoms, ' ', pe.nom)) AS personne_nom,
-    d.depose_par, TRIM(CONCAT(u.prenom, ' ', u.nom)) AS depose_par_nom, d.created_at";
+    d.depose_par, TRIM(CONCAT(u.prenom, ' ', u.nom)) AS depose_par_nom, d.created_at, d.acces, d.rayon, d.en_attente";
 
-const JOINTURES_DOCUMENT: &str = "LEFT JOIN arbre_genealogique.personnes pe ON pe.id = d.personne_id AND pe.deleted_at IS NULL
+pub(super) const JOINTURES_DOCUMENT: &str = "LEFT JOIN arbre_genealogique.personnes pe ON pe.id = d.personne_id AND pe.deleted_at IS NULL
     LEFT JOIN iam.utilisateur u ON u.id = d.depose_par";
 
 /// GET /api/coffres/{id}/documents
@@ -268,12 +278,15 @@ pub async fn documents(
 ) -> Result<HttpResponse, ApiErreur> {
     let uid = membre_actif(&pool, &req).await?;
     let id = chemin.into_inner();
-    role(&pool, id, uid).await?;
+    let r = role(&pool, id, uid).await?;
     let docs: Vec<DocumentCoffre> = sqlx::query_as(&format!(
         "SELECT {COLONNES_DOCUMENT} FROM coffre.document d {JOINTURES_DOCUMENT}
-         WHERE d.coffre_id = $1 ORDER BY d.created_at DESC"
+         WHERE d.coffre_id = $1 AND d.supprime_le IS NULL AND (d.acces = 'famille' OR d.depose_par = $2) AND (NOT d.en_attente OR $3)
+         ORDER BY d.created_at DESC"
     ))
     .bind(id)
+    .bind(uid)
+    .bind(r == Role::Proprietaire)
     .fetch_all(pool.get_ref())
     .await?;
     Ok(ok(docs))
@@ -318,7 +331,7 @@ pub async fn documents_personne(
     let docs: Vec<DocumentCoffre> = sqlx::query_as(&format!(
         "SELECT {COLONNES_DOCUMENT} FROM coffre.document d {JOINTURES_DOCUMENT}
          JOIN coffre.membre m ON m.coffre_id = d.coffre_id AND m.utilisateur_id = $2
-         WHERE d.personne_id = $1 ORDER BY d.annee NULLS LAST, d.created_at DESC"
+         WHERE d.personne_id = $1 AND d.supprime_le IS NULL AND NOT d.en_attente AND (d.acces = 'famille' OR d.depose_par = m.utilisateur_id) ORDER BY d.annee NULLS LAST, d.created_at DESC"
     ))
     .bind(chemin.into_inner())
     .bind(uid)
@@ -375,10 +388,19 @@ pub async fn deposer(
     let uid = membre_actif(&pool, &req).await?;
     let coffre_id = chemin.into_inner();
     exiger(&pool, coffre_id, uid, Role::Contributeur).await?;
+    let document_id = deposer_dans(&pool, coffre_id, uid, payload, false).await?;
+    Ok(ok(serde_json::json!({ "id": document_id })))
+}
+
+/// Dépôt d'un membre du coffre, ou proposition d'un proche invité par code
+/// (`propose`) : elle attend alors l'accord du propriétaire.
+pub(super) async fn deposer_dans(pool: &PgPool, coffre_id: Uuid, uid: Uuid, payload: Multipart, propose: bool) -> Result<Uuid, ApiErreur> {
     let f = lire_depot(payload).await?;
     let (octets, nom_original) = f.fichier.ok_or_else(|| ApiErreur::Validation("Joignez un fichier.".into()))?;
     let type_mime = chiffrement::type_reconnu(&octets)
         .ok_or_else(|| ApiErreur::Validation("Formats acceptés : PDF, JPEG, PNG ou WebP.".into()))?;
+    let acces = if !propose && f.textes.get("acces").is_some_and(|a| a == "moi") { "moi" } else { "famille" };
+    let rayon = f.textes.get("rayon").map(String::as_str).filter(|r| RAYONS.contains(r)).unwrap_or(if type_mime == "application/pdf" { "papier" } else { "photo" });
     let titre = texte_propre(f.textes.get("titre").map(String::as_str), 200)
         .ok_or_else(|| ApiErreur::Validation("Donnez un titre au document.".into()))?;
     let description = texte_propre(f.textes.get("description").map(String::as_str), 2000);
@@ -391,8 +413,9 @@ pub async fn deposer(
         Some(p) => Some(Uuid::parse_str(&p).map_err(|_| ApiErreur::Validation("Personne invalide.".into()))?),
         None => None,
     };
+    let personne_id = personne_id.filter(|_| !propose);
     if let Some(p) = personne_id {
-        personne_accessible(&pool, uid, p).await?;
+        personne_accessible(pool, uid, p).await?;
     }
     let nom_original = nom_original.map(|n| sanitize_filename::sanitize(n).chars().take(255).collect::<String>());
 
@@ -415,8 +438,8 @@ pub async fn deposer(
     }
     let cle_chiffree = chiffrement::deposer(coffre_id, document_id, &octets)?;
     let insere = sqlx::query(
-        "INSERT INTO coffre.document (id, coffre_id, titre, description, annee, nom_original, type_mime, taille, cle_chiffree, empreinte, personne_id, depose_par)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)",
+        "INSERT INTO coffre.document (id, coffre_id, titre, description, annee, nom_original, type_mime, taille, cle_chiffree, empreinte, personne_id, depose_par, acces, rayon, en_attente)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)",
     )
     .bind(document_id)
     .bind(coffre_id)
@@ -430,6 +453,9 @@ pub async fn deposer(
     .bind(&empreinte)
     .bind(personne_id)
     .bind(uid)
+    .bind(acces)
+    .bind(rayon)
+    .bind(propose)
     .execute(&mut *tx)
     .await;
     if let Err(e) = insere {
@@ -440,8 +466,8 @@ pub async fn deposer(
         chiffrement::effacer(coffre_id, document_id);
         return Err(e.into());
     }
-    noter(&pool, coffre_id, Some(document_id), uid, "depot", Some(&titre)).await;
-    Ok(ok(serde_json::json!({ "id": document_id })))
+    noter(pool, coffre_id, Some(document_id), uid, "depot", Some(&titre)).await;
+    Ok(document_id)
 }
 
 #[derive(sqlx::FromRow)]
@@ -454,13 +480,14 @@ struct DocumentChiffre {
     depose_par: Uuid,
 }
 
-async fn document_du_coffre(pool: &PgPool, coffre_id: Uuid, document_id: Uuid) -> Result<DocumentChiffre, ApiErreur> {
+async fn document_du_coffre(pool: &PgPool, coffre_id: Uuid, document_id: Uuid, uid: Uuid) -> Result<DocumentChiffre, ApiErreur> {
     sqlx::query_as(
         "SELECT titre, type_mime, nom_original, cle_chiffree, empreinte, depose_par
-         FROM coffre.document WHERE id = $1 AND coffre_id = $2",
+         FROM coffre.document WHERE id = $1 AND coffre_id = $2 AND supprime_le IS NULL AND (acces = 'famille' OR depose_par = $3)",
     )
     .bind(document_id)
     .bind(coffre_id)
+    .bind(uid)
     .fetch_optional(pool)
     .await?
     .ok_or_else(|| ApiErreur::NonTrouve("Document introuvable.".into()))
@@ -476,8 +503,17 @@ pub async fn fichier(
 ) -> Result<HttpResponse, ApiErreur> {
     let uid = membre_actif(&pool, &req).await?;
     let (coffre_id, document_id) = chemin.into_inner();
-    role(&pool, coffre_id, uid).await?;
-    let doc = document_du_coffre(&pool, coffre_id, document_id).await?;
+    let r = role(&pool, coffre_id, uid).await?;
+    let attend: bool = sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM coffre.document WHERE id = $1 AND en_attente)").bind(document_id).fetch_one(pool.get_ref()).await?;
+    if attend && r != Role::Proprietaire {
+        return Err(ApiErreur::NonTrouve("Document introuvable.".into()));
+    }
+    servir(&pool, coffre_id, document_id, uid).await
+}
+
+/// Le droit de lire est déjà vérifié par l'appelant.
+pub(super) async fn servir(pool: &PgPool, coffre_id: Uuid, document_id: Uuid, uid: Uuid) -> Result<HttpResponse, ApiErreur> {
+    let doc = document_du_coffre(pool, coffre_id, document_id, uid).await?;
     let clair = chiffrement::lire(coffre_id, document_id, &doc.cle_chiffree, &doc.empreinte)?;
     // Une consultation par membre et par document toutes les 10 minutes suffit au journal.
     let _ = sqlx::query(
@@ -490,7 +526,7 @@ pub async fn fichier(
     .bind(document_id)
     .bind(uid)
     .bind(&doc.titre)
-    .execute(pool.get_ref())
+    .execute(pool)
     .await;
     let nom = doc.nom_original.unwrap_or_else(|| "document".into()).replace(['"', '\\'], "");
     Ok(HttpResponse::Ok()
@@ -513,12 +549,18 @@ pub async fn modifier_document(
     let uid = membre_actif(&pool, &req).await?;
     let (coffre_id, document_id) = chemin.into_inner();
     let r = exiger(&pool, coffre_id, uid, Role::Contributeur).await?;
-    let doc = document_du_coffre(&pool, coffre_id, document_id).await?;
+    let doc = document_du_coffre(&pool, coffre_id, document_id, uid).await?;
     if r != Role::Proprietaire && doc.depose_par != uid {
         return Err(ApiErreur::AccesInterdit("Seul le déposant ou le propriétaire peut le modifier.".into()));
     }
     if let Some(p) = corps.personne_id {
         personne_accessible(&pool, uid, p).await?;
+    }
+    if corps.acces.as_deref().is_some_and(|a| !["moi", "famille"].contains(&a) || doc.depose_par != uid) {
+        return Err(ApiErreur::AccesInterdit("Seule la personne qui l'a déposé choisit qui le voit.".into()));
+    }
+    if corps.rayon.as_deref().is_some_and(|r| !RAYONS.contains(&r)) {
+        return Err(ApiErreur::Validation("Rayon inconnu.".into()));
     }
     if let Some(a) = corps.annee {
         if !(1000..=2100).contains(&a) {
@@ -534,7 +576,8 @@ pub async fn modifier_document(
             titre = COALESCE($3, titre),
             description = CASE WHEN $4::BOOLEAN THEN $5 ELSE description END,
             annee = COALESCE($6, annee),
-            personne_id = CASE WHEN $7::BOOLEAN THEN NULL ELSE COALESCE($8, personne_id) END
+            personne_id = CASE WHEN $7::BOOLEAN THEN NULL ELSE COALESCE($8, personne_id) END,
+            acces = COALESCE($9, acces), rayon = COALESCE($10, rayon)
          WHERE id = $1 AND coffre_id = $2",
     )
     .bind(document_id)
@@ -545,6 +588,8 @@ pub async fn modifier_document(
     .bind(corps.annee)
     .bind(corps.detacher_personne)
     .bind(corps.personne_id)
+    .bind(&corps.acces)
+    .bind(&corps.rayon)
     .execute(pool.get_ref())
     .await?;
     noter(&pool, coffre_id, Some(document_id), uid, "modification", Some(titre.as_deref().unwrap_or(&doc.titre))).await;
@@ -552,7 +597,7 @@ pub async fn modifier_document(
 }
 
 /// DELETE /api/coffres/{id}/documents/{doc} : le déposant ou le propriétaire.
-/// Le fichier chiffré est effacé du disque.
+/// Trente jours en corbeille, puis le fichier chiffré est effacé du disque.
 pub async fn supprimer_document(
     req: HttpRequest,
     pool: web::Data<PgPool>,
@@ -561,12 +606,11 @@ pub async fn supprimer_document(
     let uid = membre_actif(&pool, &req).await?;
     let (coffre_id, document_id) = chemin.into_inner();
     let r = exiger(&pool, coffre_id, uid, Role::Contributeur).await?;
-    let doc = document_du_coffre(&pool, coffre_id, document_id).await?;
+    let doc = document_du_coffre(&pool, coffre_id, document_id, uid).await?;
     if r != Role::Proprietaire && doc.depose_par != uid {
         return Err(ApiErreur::AccesInterdit("Seul le déposant ou le propriétaire peut le retirer.".into()));
     }
-    sqlx::query("DELETE FROM coffre.document WHERE id = $1").bind(document_id).execute(pool.get_ref()).await?;
-    chiffrement::effacer(coffre_id, document_id);
+    sqlx::query("UPDATE coffre.document SET supprime_le = NOW() WHERE id = $1").bind(document_id).execute(pool.get_ref()).await?;
     noter(&pool, coffre_id, None, uid, "suppression", Some(&doc.titre)).await;
     Ok(ok(serde_json::json!({ "id": document_id })))
 }

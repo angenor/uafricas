@@ -799,7 +799,8 @@
     "personnalite": "Une personnalité",
     "opportunite": "Une opportunité",
     "profil": "Un profil",
-    "relaye": "{nom} partage ceci"
+    "relaye": "{nom} partage ceci",
+    "souvenir": "Un souvenir"
   },
   "formulaires": {
     "vers": "Envoyé à {app}",

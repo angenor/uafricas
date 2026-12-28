@@ -62,5 +62,6 @@ pub mod aujourdhui;
 pub mod reaction;
 pub mod traduction;
 pub mod messagerie_media;
+pub mod codimoi;
 pub mod publication;
 pub mod publication_video;

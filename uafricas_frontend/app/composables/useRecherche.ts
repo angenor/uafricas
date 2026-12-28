@@ -182,7 +182,7 @@ const definirSources = (t: (cle: string) => string): SourceRecherche[] => [
         id: p.id,
         titre: couper(p.contenu || ''),
         sousTexte: joindre(p.nom_auteur_originel, p.groupe_ethnique, p.pays),
-        lien: '/codi-moi',
+        lien: `/codi-moi?s=${p.id}`,
       })),
   },
   {

@@ -1,0 +1,1278 @@
+{
+ "rubriques": [
+  {
+   "id": "moments",
+   "nom": "Souvenirs de vie",
+   "site": "Nouveau",
+   "sujets": [
+    "Photo de moi",
+    "Ma tenue du jour",
+    "En famille",
+    "Entre amis",
+    "Au travail",
+    "En voyage",
+    "Ma fête, mon anniversaire",
+    "Une réussite, un diplôme",
+    "Mon quartier",
+    "Ce que je cuisine",
+    "Ma passion",
+    "Moi enfant (photo ancienne)"
+   ]
+  },
+  {
+   "id": "proverbes",
+   "nom": "Proverbes, adages et devinettes",
+   "site": "Proverbes & Adages",
+   "sujets": [
+    "Éducation des enfants",
+    "Patience et persévérance",
+    "Solidarité et entraide",
+    "Parole donnée et silence",
+    "Respect des aînés",
+    "Travail et paresse",
+    "Amitié et trahison",
+    "Argent, dettes et partage",
+    "Amour et mariage",
+    "Pouvoir et justice",
+    "Humour et moquerie",
+    "Animaux et nature",
+    "Mort et passage des générations",
+    "Devinettes de veillée",
+    "Virelangues",
+    "Proverbes sur pagne, calebasse ou tambour"
+   ]
+  },
+  {
+   "id": "citations",
+   "nom": "Citations et grandes paroles",
+   "site": "Citations",
+   "sujets": [
+    "Discours d'indépendance",
+    "Écrivaines et écrivains",
+    "Reines, rois et chefs",
+    "Penseurs du panafricanisme",
+    "Scientifiques et médecins",
+    "Sportifs et artistes",
+    "Militantes des droits des femmes",
+    "Paroles de griots",
+    "Paroles d'anciens du village",
+    "Devises nationales et de royaumes",
+    "Citations mal attribuées, à corriger"
+   ]
+  },
+  {
+   "id": "precolonial",
+   "nom": "Histoire précoloniale",
+   "site": "Histoire",
+   "sujets": [
+    "Préhistoire et premières céramiques",
+    "Égypte, Kerma, Napata et Méroé",
+    "Axoum et les royaumes d'Éthiopie",
+    "Wagadou (Ghana), Mali et Songhaï",
+    "Kanem-Bornou et cités haoussa",
+    "Royaumes mossi",
+    "Ifé, Oyo et Bénin",
+    "Dahomey et Ashanti",
+    "Kongo, Loango, Luba et Lunda",
+    "Cités swahilies",
+    "Mapungubwe, Grand Zimbabwe et Mutapa",
+    "Buganda, Rwanda et Burundi",
+    "Royaume zoulou et nations d'Afrique australe",
+    "Royaumes malgaches",
+    "Routes de l'or, du sel et de la cola",
+    "Femmes au pouvoir",
+    "Fondation de villages et migrations",
+    "Sociétés sans État central"
+   ]
+  },
+  {
+   "id": "traites",
+   "nom": "Traites et esclavage",
+   "site": "Histoire",
+   "sujets": [
+    "Traites transatlantique, transsaharienne et de l'océan Indien",
+    "Captivité, marronnage et retours",
+    "Lieux de mémoire",
+    "Abolitions et émancipations",
+    "Descendants et diasporas",
+    "Noms, lignées et retrouvailles",
+    "Commémorations (23 août, 25 mars)"
+   ]
+  },
+  {
+   "id": "colonial",
+   "nom": "Colonisation et indépendances",
+   "site": "Histoire",
+   "sujets": [
+    "Conférence de Berlin et tracé des frontières",
+    "Résistances armées",
+    "Résistances religieuses et culturelles",
+    "Travail forcé et portage",
+    "Chemins de fer et chantiers",
+    "Tirailleurs et soldats africains",
+    "École coloniale et internats",
+    "Impôt, révoltes et grèves",
+    "Presse et syndicats",
+    "Luttes de libération",
+    "Jour de l'indépendance dans mon quartier",
+    "Apartheid et lutte contre l'apartheid",
+    "Restitution des objets",
+    "Panafricanisme et congrès"
+   ]
+  },
+  {
+   "id": "archives",
+   "nom": "Archives venues d’ailleurs",
+   "site": "Histoire",
+   "sujets": [
+    "Photos d’administrations coloniales",
+    "Cartes postales anciennes",
+    "Lettres et carnets de colons",
+    "Archives de missions religieuses",
+    "Tirailleurs et archives militaires",
+    "Films et sons d’archives",
+    "Objets à rendre",
+    "Retrouver les familles photographiées"
+   ]
+  },
+  {
+   "id": "contes",
+   "nom": "Contes, mythes et épopées",
+   "site": "Nouveau",
+   "sujets": [
+    "Contes de l'araignée",
+    "Contes du lièvre et de l'hyène",
+    "Contes de la tortue",
+    "Récits de création",
+    "Épopée de Soundiata",
+    "Épopée de Mwindo",
+    "Épopées peules",
+    "Génies de l'eau et de la brousse",
+    "Contes d'orphelins",
+    "Origine d'un interdit ou d'un totem",
+    "Formules d'ouverture et de clôture",
+    "Chants insérés dans le conte",
+    "Légendes urbaines"
+   ]
+  },
+  {
+   "id": "langues",
+   "nom": "Langues, noms et écritures",
+   "site": "Nouveau",
+   "sujets": [
+    "Sens des noms et prénoms",
+    "Noms de jour de naissance",
+    "Devises de lignage et louanges",
+    "Salutations selon l'heure et l'âge",
+    "Toponymes : d'où vient le nom du lieu",
+    "Mots intraduisibles",
+    "Langues en danger",
+    "Langage tambouriné et sifflé",
+    "Hiéroglyphes et méroïtique",
+    "Guèze et amharique",
+    "Tifinagh",
+    "Ajami",
+    "N'ko",
+    "Vaï et bamoun",
+    "Symboles adinkra et nsibidi",
+    "Parlers jeunes : nouchi, sheng, camfranglais",
+    "Langues des signes africaines"
+   ]
+  },
+  {
+   "id": "savoirfaire",
+   "nom": "Savoir-faire et techniques",
+   "site": "Bonnes pratiques",
+   "sujets": [
+    "Réduction et forge du fer",
+    "Fonte à la cire perdue",
+    "Orfèvrerie",
+    "Poterie",
+    "Tissage et métier à tisser",
+    "Teinture à l'indigo",
+    "Bogolan, kente et raphia",
+    "Vannerie",
+    "Travail du cuir",
+    "Sculpture sur bois",
+    "Perlage",
+    "Pirogues et navigation",
+    "Savon noir et beurre de karité",
+    "Jeux de semailles et mathématiques",
+    "Astronomie et calendriers",
+    "Fabrication d'instruments",
+    "Récupération et réparation"
+   ]
+  },
+  {
+   "id": "nature",
+   "nom": "Agriculture, eau et nature",
+   "site": "Bonnes pratiques",
+   "sujets": [
+    "Zaï et demi-lunes",
+    "Cultures en terrasses",
+    "Foggaras et irrigation",
+    "Semences paysannes",
+    "Conservation des grains et greniers",
+    "Associations de cultures",
+    "Élevage et transhumance",
+    "Pêche et périodes de repos",
+    "Forêts et bois sacrés",
+    "Apiculture",
+    "Lecture du ciel et des saisons",
+    "Puits et citernes",
+    "Agroforesterie",
+    "Interdits de chasse",
+    "Partage des pâturages"
+   ]
+  },
+  {
+   "id": "sante",
+   "nom": "Santé, corps et soins",
+   "site": "Bonnes pratiques",
+   "sujets": [
+    "Plantes : noms et usages rapportés",
+    "Accouchement et accompagnement des mères",
+    "Massage des nourrissons",
+    "Hygiène et soins du corps",
+    "Soins des os et rebouteux",
+    "Alimentation des convalescents",
+    "Santé mentale et parole",
+    "Histoire de la variolisation",
+    "Métiers du soin",
+    "Rencontre avec la médecine moderne",
+    "Savoirs à accès restreint",
+    "Handicap et vie quotidienne"
+   ]
+  },
+  {
+   "id": "habitat",
+   "nom": "Habitat et architecture",
+   "site": "Bonnes pratiques",
+   "sujets": [
+    "Architecture de terre",
+    "Crépissage collectif",
+    "Cases obus",
+    "Tata et maisons fortifiées",
+    "Maisons peintes",
+    "Maisons sur pilotis",
+    "Pierre sèche",
+    "Églises et mosquées anciennes",
+    "Tentes et habitat nomade",
+    "Organisation de la concession",
+    "Ventilation et fraîcheur naturelle",
+    "Greniers",
+    "Maisons afro-brésiliennes",
+    "Maison d'enfance"
+   ]
+  },
+  {
+   "id": "cuisine",
+   "nom": "Cuisine et tables",
+   "site": "Bonnes pratiques",
+   "sujets": [
+    "Plats de fête",
+    "Plats de tous les jours",
+    "Céréales anciennes : fonio, sorgho, mil, teff",
+    "Fermentations",
+    "Boissons",
+    "Conservation : séché, fumé, salé",
+    "Ustensiles et foyers",
+    "Manger ensemble : règles et gestes",
+    "Interdits alimentaires",
+    "Marchés et vendeuses de rue",
+    "Recettes voyageuses des diasporas",
+    "Recette de ma grand-mère",
+    "Café, thé et cacao"
+   ]
+  },
+  {
+   "id": "fetes",
+   "nom": "Fêtes, rites et étapes de la vie",
+   "site": "Nouveau",
+   "sujets": [
+    "Naissance et baptême",
+    "Passage à l'âge adulte",
+    "Dot et fiançailles",
+    "Mariage",
+    "Funérailles et levée de deuil",
+    "Nouvel an et calendriers",
+    "Fêtes des récoltes",
+    "Masques : sorties publiques",
+    "Pèlerinages",
+    "Intronisation",
+    "Fêtes religieuses",
+    "Régates, luttes et courses",
+    "Carnavals"
+   ]
+  },
+  {
+   "id": "arts",
+   "nom": "Musiques, danses et parures",
+   "site": "Nouveau",
+   "sujets": [
+    "Kora, balafon, ngoni et mbira",
+    "Tambours et langage des rythmes",
+    "Chants de travail",
+    "Berceuses",
+    "Danses par occasion",
+    "Orchestres des indépendances",
+    "Musiques urbaines",
+    "Coiffures et tresses",
+    "Pagnes et leurs noms",
+    "Bijoux",
+    "Scarifications et tatouages : histoire",
+    "Photographie de studio",
+    "Cinéma et théâtre populaire",
+    "Jeux d'enfants",
+    "Bande dessinée et illustration"
+   ]
+  },
+  {
+   "id": "mode",
+   "nom": "Mode, vêtements et coiffures",
+   "site": "Nouveau",
+   "sujets": [
+    "Pagnes et wax",
+    "Kente",
+    "Bogolan",
+    "Faso dan fani",
+    "Bazin et teintures",
+    "Kanga et kitenge",
+    "Boubous et grands boubous",
+    "Agbada et tenues d’apparat",
+    "Dashiki et chemises brodées",
+    "Coiffures, tresses et nattes",
+    "Foulards, gele et attaches",
+    "Bijoux, perles et parures",
+    "Sandales et chaussures",
+    "Tailleurs et couturières du quartier",
+    "Créatrices et créateurs d’aujourd’hui",
+    "Tenues de mariage et de cérémonie"
+   ]
+  },
+  {
+   "id": "valeurs",
+   "nom": "Gouvernance, valeurs et paix",
+   "site": "Bonnes pratiques",
+   "sujets": [
+    "Charte du Mandén",
+    "Arbre à palabres et médiation",
+    "Parenté et alliances à plaisanterie",
+    "Hospitalité",
+    "Ubuntu",
+    "Gadaa",
+    "Gacaca",
+    "Tontines et caisses communes",
+    "Travail collectif et entraide",
+    "Classes d'âge",
+    "Rôle des reines mères",
+    "Gestion des communs",
+    "Intégrité et biens publics",
+    "Serments et pactes"
+   ]
+  },
+  {
+   "id": "famille",
+   "nom": "Vie de famille et souvenirs",
+   "site": "Nouveau",
+   "sujets": [
+    "Photo de mariage",
+    "Portrait en studio",
+    "Photo de classe",
+    "Premier salaire, premier métier",
+    "Service militaire",
+    "Départ et exil",
+    "Lettres et cartes postales",
+    "Carnets et cahiers de comptes",
+    "Objets transmis",
+    "La maison d'enfance",
+    "Les vacances au village",
+    "Album d'un disparu",
+    "Le marché d'autrefois",
+    "Voitures, motos et voyages",
+    "Hier et aujourd'hui au même endroit"
+   ]
+  },
+  {
+   "id": "diasporas",
+   "nom": "Diasporas et afrodescendants",
+   "site": "Nouveau",
+   "sujets": [
+    "Haïti et sa révolution",
+    "Brésil, quilombos et retours",
+    "Caraïbes",
+    "Afro-Amériques",
+    "Communautés africaines-canadiennes",
+    "Siddis et Afro-Asiatiques",
+    "Gnaoua et Afrique du Nord noire",
+    "Diasporas d'Europe",
+    "Langues créoles",
+    "Religions afro-atlantiques",
+    "Cuisine et musique en héritage",
+    "Retour aux racines",
+    "Commémorations",
+    "Associations et tontines de la diaspora",
+    "Migrations d'aujourd'hui"
+   ]
+  },
+  {
+   "id": "aujourdhui",
+   "nom": "Bonnes pratiques d'aujourd'hui",
+   "site": "Bonnes pratiques",
+   "sujets": [
+    "Écoles et transmission des langues",
+    "Énergie et cuisson propre",
+    "Habitat bioclimatique",
+    "Transformation locale",
+    "Gestion des déchets",
+    "Musées de village",
+    "Radios communautaires",
+    "Finance solidaire",
+    "Reboisement",
+    "Numérique en langues africaines",
+    "Santé communautaire",
+    "Lutte contre la corruption et le gaspillage"
+   ]
+  },
+  {
+   "id": "femmes",
+   "nom": "Femmes qui ont fait l'histoire",
+   "site": "Histoire",
+   "sujets": [
+    "Reines, régentes et reines mères",
+    "Résistantes et combattantes",
+    "Commerçantes et Nana Benz",
+    "Premières diplômées et pionnières",
+    "Guérisseuses et sages-femmes",
+    "Griottes, poétesses et chanteuses",
+    "Militantes des indépendances",
+    "Associations et tontines de femmes",
+    "Femmes scientifiques",
+    "Agricultrices et gardiennes de semences",
+    "Droits et vie quotidienne",
+    "Ma mère, ma grand-mère"
+   ]
+  },
+  {
+   "id": "croyances",
+   "nom": "Croyances et spiritualités",
+   "site": "Nouveau",
+   "sujets": [
+    "Ancêtres et libations",
+    "Religions et cosmologies africaines",
+    "Systèmes de divination",
+    "Islam d'Afrique et confréries",
+    "Christianismes d'Afrique",
+    "Judaïsmes d'Afrique",
+    "Lieux sacrés et pèlerinages",
+    "Totems et interdits",
+    "Prières, chants et bénédictions",
+    "Cohabitation entre religions",
+    "Objets rituels, à accès restreint",
+    "Rêves et signes"
+   ]
+  },
+  {
+   "id": "epreuves",
+   "nom": "Épreuves et reconstruction",
+   "site": "Histoire",
+   "sujets": [
+    "Génocide des Tutsi au Rwanda",
+    "Guerres civiles et retours de paix",
+    "Commissions vérité et réconciliation",
+    "Exils, camps et refuge",
+    "Sécheresses et famines",
+    "Épidémies : Ebola, sida, covid",
+    "Inondations et séismes",
+    "Disparus et recherches de familles",
+    "Gestes de solidarité",
+    "Lieux de mémoire",
+    "Réparer et pardonner",
+    "Enfances en temps de guerre"
+   ]
+  },
+  {
+   "id": "ecole",
+   "nom": "École et jeunesse",
+   "site": "Nouveau",
+   "sujets": [
+    "Premier jour d'école",
+    "École coranique et école de brousse",
+    "Chansons et comptines de cour",
+    "Punitions, prix et bulletins",
+    "Internats et lycées",
+    "Vie étudiante",
+    "Mouvements de jeunesse et scoutisme",
+    "Apprentissage chez un maître",
+    "Cours du soir et alphabétisation",
+    "Uniformes et cartables",
+    "Grèves et luttes étudiantes",
+    "Rêves de métier"
+   ]
+  },
+  {
+   "id": "commerce",
+   "nom": "Métiers, marchés et monnaies",
+   "site": "Bonnes pratiques",
+   "sujets": [
+    "Métiers disparus",
+    "Métiers de la rue",
+    "Tailleurs et couturières",
+    "Coiffeurs et enseignes peintes",
+    "Cauris et monnaies anciennes",
+    "Marchandage : mots et gestes",
+    "Grands marchés",
+    "Routes commerciales d'aujourd'hui",
+    "Pêcheurs, dockers et cheminots",
+    "Mines et carrières",
+    "Boutique du quartier",
+    "Entreprises familiales"
+   ]
+  },
+  {
+   "id": "villes",
+   "nom": "Villes, quartiers et transports",
+   "site": "Histoire",
+   "sujets": [
+    "Histoire de mon quartier",
+    "Villes anciennes et capitales",
+    "Cars rapides, taxis-brousse et danfos",
+    "Trains et gares",
+    "Ports et fleuves",
+    "Slogans peints sur les véhicules",
+    "Cinémas, bars et lieux de rencontre",
+    "Stades, places et monuments",
+    "Vie en cour commune",
+    "Pannes, débrouille et solidarité",
+    "Ville la nuit",
+    "Ce qui a changé"
+   ]
+  },
+  {
+   "id": "sports",
+   "nom": "Sports, jeux et loisirs",
+   "site": "Nouveau",
+   "sujets": [
+    "Football de quartier",
+    "Grands matchs et Coupe d'Afrique",
+    "Luttes traditionnelles",
+    "Boxe dambe",
+    "Capoeira et arts martiaux",
+    "Courses de pirogues et de chevaux",
+    "Coureuses et coureurs de fond",
+    "Cyclisme et tours nationaux",
+    "Awalé et jeux de réflexion",
+    "Jeux de corde et de mains",
+    "Jouets fabriqués",
+    "Championnes et champions oubliés"
+   ]
+  },
+  {
+   "id": "sciences",
+   "nom": "Sciences, inventions et numérique",
+   "site": "Bonnes pratiques",
+   "sujets": [
+    "Mathématiques africaines : os d'Ishango, fractales",
+    "Observation du ciel",
+    "Métallurgie et chimie",
+    "Inventrices et inventeurs",
+    "Argent mobile",
+    "Radio, télévision et premiers téléphones",
+    "Cybercafés et premiers ordinateurs",
+    "Jeux vidéo africains",
+    "Intelligence artificielle et langues africaines",
+    "Afrofuturisme",
+    "Ateliers et réparations ingénieuses",
+    "Espace et satellites"
+   ]
+  }
+ ],
+ "pays": [
+  {
+   "code": "BJ",
+   "nom": "Bénin"
+  },
+  {
+   "code": "BF",
+   "nom": "Burkina Faso"
+  },
+  {
+   "code": "CV",
+   "nom": "Cap-Vert"
+  },
+  {
+   "code": "CI",
+   "nom": "Côte d’Ivoire"
+  },
+  {
+   "code": "GM",
+   "nom": "Gambie"
+  },
+  {
+   "code": "GH",
+   "nom": "Ghana"
+  },
+  {
+   "code": "GN",
+   "nom": "Guinée"
+  },
+  {
+   "code": "GW",
+   "nom": "Guinée-Bissau"
+  },
+  {
+   "code": "LR",
+   "nom": "Libéria"
+  },
+  {
+   "code": "ML",
+   "nom": "Mali"
+  },
+  {
+   "code": "MR",
+   "nom": "Mauritanie"
+  },
+  {
+   "code": "NE",
+   "nom": "Niger"
+  },
+  {
+   "code": "NG",
+   "nom": "Nigeria"
+  },
+  {
+   "code": "SN",
+   "nom": "Sénégal"
+  },
+  {
+   "code": "SL",
+   "nom": "Sierra Leone"
+  },
+  {
+   "code": "TG",
+   "nom": "Togo"
+  },
+  {
+   "code": "AO",
+   "nom": "Angola"
+  },
+  {
+   "code": "CM",
+   "nom": "Cameroun"
+  },
+  {
+   "code": "CF",
+   "nom": "République centrafricaine"
+  },
+  {
+   "code": "TD",
+   "nom": "Tchad"
+  },
+  {
+   "code": "CG",
+   "nom": "Congo"
+  },
+  {
+   "code": "CD",
+   "nom": "République démocratique du Congo"
+  },
+  {
+   "code": "GQ",
+   "nom": "Guinée équatoriale"
+  },
+  {
+   "code": "GA",
+   "nom": "Gabon"
+  },
+  {
+   "code": "ST",
+   "nom": "Sao Tomé-et-Principe"
+  },
+  {
+   "code": "BI",
+   "nom": "Burundi"
+  },
+  {
+   "code": "KM",
+   "nom": "Comores"
+  },
+  {
+   "code": "DJ",
+   "nom": "Djibouti"
+  },
+  {
+   "code": "ER",
+   "nom": "Érythrée"
+  },
+  {
+   "code": "ET",
+   "nom": "Éthiopie"
+  },
+  {
+   "code": "KE",
+   "nom": "Kenya"
+  },
+  {
+   "code": "MG",
+   "nom": "Madagascar"
+  },
+  {
+   "code": "MU",
+   "nom": "Maurice"
+  },
+  {
+   "code": "UG",
+   "nom": "Ouganda"
+  },
+  {
+   "code": "RW",
+   "nom": "Rwanda"
+  },
+  {
+   "code": "SC",
+   "nom": "Seychelles"
+  },
+  {
+   "code": "SO",
+   "nom": "Somalie"
+  },
+  {
+   "code": "SS",
+   "nom": "Soudan du Sud"
+  },
+  {
+   "code": "TZ",
+   "nom": "Tanzanie"
+  },
+  {
+   "code": "DZ",
+   "nom": "Algérie"
+  },
+  {
+   "code": "EG",
+   "nom": "Égypte"
+  },
+  {
+   "code": "LY",
+   "nom": "Libye"
+  },
+  {
+   "code": "MA",
+   "nom": "Maroc"
+  },
+  {
+   "code": "SD",
+   "nom": "Soudan"
+  },
+  {
+   "code": "TN",
+   "nom": "Tunisie"
+  },
+  {
+   "code": "ZA",
+   "nom": "Afrique du Sud"
+  },
+  {
+   "code": "BW",
+   "nom": "Botswana"
+  },
+  {
+   "code": "SZ",
+   "nom": "Eswatini"
+  },
+  {
+   "code": "LS",
+   "nom": "Lesotho"
+  },
+  {
+   "code": "MW",
+   "nom": "Malawi"
+  },
+  {
+   "code": "MZ",
+   "nom": "Mozambique"
+  },
+  {
+   "code": "NA",
+   "nom": "Namibie"
+  },
+  {
+   "code": "ZM",
+   "nom": "Zambie"
+  },
+  {
+   "code": "ZW",
+   "nom": "Zimbabwe"
+  },
+  {
+   "code": "HT",
+   "nom": "Haïti"
+  },
+  {
+   "code": "CU",
+   "nom": "Cuba"
+  },
+  {
+   "code": "DO",
+   "nom": "République dominicaine"
+  },
+  {
+   "code": "JM",
+   "nom": "Jamaïque"
+  },
+  {
+   "code": "PR",
+   "nom": "Porto Rico"
+  },
+  {
+   "code": "BS",
+   "nom": "Bahamas"
+  },
+  {
+   "code": "BB",
+   "nom": "Barbade"
+  },
+  {
+   "code": "TT",
+   "nom": "Trinité-et-Tobago"
+  },
+  {
+   "code": "GD",
+   "nom": "Grenade"
+  },
+  {
+   "code": "LC",
+   "nom": "Sainte-Lucie"
+  },
+  {
+   "code": "VC",
+   "nom": "Saint-Vincent-et-les-Grenadines"
+  },
+  {
+   "code": "AG",
+   "nom": "Antigua-et-Barbuda"
+  },
+  {
+   "code": "DM",
+   "nom": "Dominique"
+  },
+  {
+   "code": "KN",
+   "nom": "Saint-Kitts-et-Nevis"
+  },
+  {
+   "code": "GP",
+   "nom": "Guadeloupe"
+  },
+  {
+   "code": "MQ",
+   "nom": "Martinique"
+  },
+  {
+   "code": "BR",
+   "nom": "Brésil"
+  },
+  {
+   "code": "US",
+   "nom": "États-Unis"
+  },
+  {
+   "code": "CO",
+   "nom": "Colombie"
+  },
+  {
+   "code": "VE",
+   "nom": "Venezuela"
+  },
+  {
+   "code": "EC",
+   "nom": "Équateur"
+  },
+  {
+   "code": "PE",
+   "nom": "Pérou"
+  },
+  {
+   "code": "PA",
+   "nom": "Panama"
+  },
+  {
+   "code": "CR",
+   "nom": "Costa Rica"
+  },
+  {
+   "code": "HN",
+   "nom": "Honduras"
+  },
+  {
+   "code": "BZ",
+   "nom": "Belize"
+  },
+  {
+   "code": "MX",
+   "nom": "Mexique"
+  },
+  {
+   "code": "UY",
+   "nom": "Uruguay"
+  },
+  {
+   "code": "GY",
+   "nom": "Guyana"
+  },
+  {
+   "code": "SR",
+   "nom": "Suriname"
+  },
+  {
+   "code": "GF",
+   "nom": "Guyane"
+  },
+  {
+   "code": "CA",
+   "nom": "Canada"
+  },
+  {
+   "code": "RE",
+   "nom": "La Réunion"
+  },
+  {
+   "code": "YT",
+   "nom": "Mayotte"
+  },
+  {
+   "code": "IN",
+   "nom": "Inde"
+  },
+  {
+   "code": "PK",
+   "nom": "Pakistan"
+  },
+  {
+   "code": "OM",
+   "nom": "Oman"
+  },
+  {
+   "code": "FR",
+   "nom": "France"
+  },
+  {
+   "code": "BE",
+   "nom": "Belgique"
+  },
+  {
+   "code": "GB",
+   "nom": "Royaume-Uni"
+  },
+  {
+   "code": "PT",
+   "nom": "Portugal"
+  },
+  {
+   "code": "ES",
+   "nom": "Espagne"
+  },
+  {
+   "code": "IT",
+   "nom": "Italie"
+  },
+  {
+   "code": "DE",
+   "nom": "Allemagne"
+  },
+  {
+   "code": "NL",
+   "nom": "Pays-Bas"
+  },
+  {
+   "code": "CH",
+   "nom": "Suisse"
+  },
+  {
+   "code": "SE",
+   "nom": "Suède"
+  }
+ ],
+ "royaumes": [
+  {
+   "id": "egypte",
+   "nom": "Égypte des pharaons",
+   "de": -3100,
+   "a": -30,
+   "lon": 31.6,
+   "lat": 26,
+   "rx": 2.2,
+   "ry": 5.2
+  },
+  {
+   "id": "kerma",
+   "nom": "Royaume de Kerma",
+   "de": -2500,
+   "a": -1500,
+   "lon": 30.4,
+   "lat": 19.6,
+   "rx": 2.4,
+   "ry": 2.4
+  },
+  {
+   "id": "koush",
+   "nom": "Koush : Napata et Méroé",
+   "de": -780,
+   "a": 350,
+   "lon": 33.7,
+   "lat": 17,
+   "rx": 3,
+   "ry": 3
+  },
+  {
+   "id": "carthage",
+   "nom": "Carthage",
+   "de": -814,
+   "a": -146,
+   "lon": 10.3,
+   "lat": 36,
+   "rx": 2.6,
+   "ry": 1.6
+  },
+  {
+   "id": "aksoum",
+   "nom": "Royaume d’Aksoum",
+   "de": 50,
+   "a": 950,
+   "lon": 38.7,
+   "lat": 14.1,
+   "rx": 3,
+   "ry": 2.2
+  },
+  {
+   "id": "ghana",
+   "nom": "Wagadou, l’empire du Ghana",
+   "de": 300,
+   "a": 1203,
+   "lon": -8,
+   "lat": 15.6,
+   "rx": 4.2,
+   "ry": 2
+  },
+  {
+   "id": "kanem",
+   "nom": "Kanem-Bornou",
+   "de": 850,
+   "a": 1900,
+   "lon": 14,
+   "lat": 13.2,
+   "rx": 4,
+   "ry": 2.6
+  },
+  {
+   "id": "mapungubwe",
+   "nom": "Mapungubwe",
+   "de": 900,
+   "a": 1300,
+   "lon": 29.4,
+   "lat": -22.2,
+   "rx": 2.2,
+   "ry": 1.5
+  },
+  {
+   "id": "kilwa",
+   "nom": "Kilwa et les cités swahilies",
+   "de": 1000,
+   "a": 1600,
+   "lon": 39.5,
+   "lat": -8.9,
+   "rx": 1.3,
+   "ry": 4
+  },
+  {
+   "id": "ife",
+   "nom": "Ifé",
+   "de": 1000,
+   "a": 1450,
+   "lon": 4.6,
+   "lat": 7.5,
+   "rx": 1.6,
+   "ry": 1.5
+  },
+  {
+   "id": "zimbabwe",
+   "nom": "Grand Zimbabwe",
+   "de": 1100,
+   "a": 1450,
+   "lon": 30.9,
+   "lat": -20.3,
+   "rx": 3,
+   "ry": 2.6
+  },
+  {
+   "id": "ethiopie",
+   "nom": "Empire d’Éthiopie",
+   "de": 1150,
+   "a": 1974,
+   "lon": 39,
+   "lat": 11,
+   "rx": 3.6,
+   "ry": 3.2
+  },
+  {
+   "id": "mali",
+   "nom": "Empire du Mali",
+   "de": 1235,
+   "a": 1600,
+   "lon": -7.5,
+   "lat": 13,
+   "rx": 7.2,
+   "ry": 3.2
+  },
+  {
+   "id": "benin",
+   "nom": "Royaume du Bénin",
+   "de": 1300,
+   "a": 1897,
+   "lon": 5.6,
+   "lat": 6.2,
+   "rx": 2,
+   "ry": 1.3
+  },
+  {
+   "id": "djolof",
+   "nom": "Empire du Djolof",
+   "de": 1350,
+   "a": 1549,
+   "lon": -15,
+   "lat": 14.9,
+   "rx": 2,
+   "ry": 1.5
+  },
+  {
+   "id": "kongo",
+   "nom": "Royaume du Kongo",
+   "de": 1390,
+   "a": 1914,
+   "lon": 14.6,
+   "lat": -6.2,
+   "rx": 2.6,
+   "ry": 2.6
+  },
+  {
+   "id": "mossi",
+   "nom": "Royaumes mossi",
+   "de": 1450,
+   "a": 1896,
+   "lon": -1.5,
+   "lat": 12.4,
+   "rx": 2.2,
+   "ry": 1.6
+  },
+  {
+   "id": "songhai",
+   "nom": "Empire songhaï",
+   "de": 1464,
+   "a": 1591,
+   "lon": -1,
+   "lat": 16,
+   "rx": 6.4,
+   "ry": 2.8
+  },
+  {
+   "id": "rwanda",
+   "nom": "Royaume du Rwanda",
+   "de": 1500,
+   "a": 1961,
+   "lon": 29.9,
+   "lat": -2,
+   "rx": 1,
+   "ry": 0.9
+  },
+  {
+   "id": "luba",
+   "nom": "Royaume luba",
+   "de": 1500,
+   "a": 1889,
+   "lon": 26,
+   "lat": -8,
+   "rx": 2.4,
+   "ry": 2
+  },
+  {
+   "id": "buganda",
+   "nom": "Buganda",
+   "de": 1500,
+   "a": 1966,
+   "lon": 32.2,
+   "lat": 0.4,
+   "rx": 1.3,
+   "ry": 1.1
+  },
+  {
+   "id": "madagascar",
+   "nom": "Royaume merina",
+   "de": 1540,
+   "a": 1897,
+   "lon": 47,
+   "lat": -18.8,
+   "rx": 2,
+   "ry": 4
+  },
+  {
+   "id": "lunda",
+   "nom": "Empire lunda",
+   "de": 1600,
+   "a": 1887,
+   "lon": 22.5,
+   "lat": -9.2,
+   "rx": 3.6,
+   "ry": 2.2
+  },
+  {
+   "id": "oyo",
+   "nom": "Empire d’Oyo",
+   "de": 1600,
+   "a": 1836,
+   "lon": 3.6,
+   "lat": 8.7,
+   "rx": 1.8,
+   "ry": 1.3
+  },
+  {
+   "id": "dahomey",
+   "nom": "Royaume du Dahomey",
+   "de": 1625,
+   "a": 1900,
+   "lon": 2.1,
+   "lat": 7,
+   "rx": 1,
+   "ry": 1.1
+  },
+  {
+   "id": "asante",
+   "nom": "Empire asante",
+   "de": 1701,
+   "a": 1901,
+   "lon": -1.6,
+   "lat": 6.8,
+   "rx": 1.8,
+   "ry": 1.6
+  },
+  {
+   "id": "sokoto",
+   "nom": "Califat de Sokoto",
+   "de": 1804,
+   "a": 1903,
+   "lon": 7,
+   "lat": 12,
+   "rx": 4.4,
+   "ry": 2
+  },
+  {
+   "id": "zoulou",
+   "nom": "Royaume zoulou",
+   "de": 1816,
+   "a": 1879,
+   "lon": 31.3,
+   "lat": -28.3,
+   "rx": 1.6,
+   "ry": 1.5
+  }
+ ]
+}

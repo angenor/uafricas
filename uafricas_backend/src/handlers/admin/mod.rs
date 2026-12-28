@@ -28,6 +28,7 @@ pub mod africantives_admin;
 pub mod centres_culturels;
 pub mod programmations;
 pub mod codimoi_admin;
+pub mod codimoi_memoire;
 pub mod salles;
 pub mod salles_privees;
 pub mod sessions_afrolang;

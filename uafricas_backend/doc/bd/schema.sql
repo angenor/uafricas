@@ -343,6 +343,7 @@
 \ir schemas/100_ideaforces.sql
 \ir schemas/101_goodways.sql
 \ir schemas/102_i18n_goodways.sql
+\ir schemas/103_codimoi_memoire.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

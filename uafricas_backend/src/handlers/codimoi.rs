@@ -3,6 +3,7 @@ use sqlx::PgPool;
 use uuid::Uuid;
 
 use crate::errors::ApiErreur;
+use crate::handlers::media_detention::exiger_utilisateur_id;
 use crate::jwt;
 use crate::models::codimoi::{
     AuteurInfo, CodiMoi, CodiMoiAuteurResponse, CodiMoiListeResponse,
@@ -75,7 +76,7 @@ async fn construire_response(
 
     // Compter les commentaires
     let nombre_commentaires: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM culture.codimoi_commentaire WHERE codimoi_id = $1 AND deleted_at IS NULL",
+        "SELECT COUNT(*) FROM culture.codimoi_commentaire WHERE codimoi_id = $1 AND deleted_at IS NULL AND NOT masque",
     )
     .bind(post.id)
     .fetch_one(pool)
@@ -269,17 +270,7 @@ pub async fn creer_post(
         None
     };
 
-    // Utiliser l'utilisateur connecte via JWT, sinon le premier en BDD
-    let utilisateur_id = if let Some(uid) = extraire_utilisateur_id(&req) {
-        uid
-    } else {
-        sqlx::query_scalar::<_, Uuid>(
-            "SELECT id FROM iam.utilisateur ORDER BY created_at ASC LIMIT 1",
-        )
-        .fetch_optional(pool.get_ref())
-        .await?
-        .ok_or_else(|| ApiErreur::Validation("Aucun utilisateur trouve en base".to_string()))?
-    };
+    let utilisateur_id = exiger_utilisateur_id(&req)?;
 
     // Inserer le post
     let post_id = sqlx::query_scalar::<_, Uuid>(
@@ -371,17 +362,7 @@ pub async fn reagir(
         ));
     }
 
-    // Utilisateur connecte ou premier en BDD
-    let utilisateur_id = if let Some(uid) = extraire_utilisateur_id(&req) {
-        uid
-    } else {
-        sqlx::query_scalar::<_, Uuid>(
-            "SELECT id FROM iam.utilisateur ORDER BY created_at ASC LIMIT 1",
-        )
-        .fetch_optional(pool.get_ref())
-        .await?
-        .ok_or_else(|| ApiErreur::Validation("Aucun utilisateur trouve".to_string()))?
-    };
+    let utilisateur_id = exiger_utilisateur_id(&req)?;
 
     // Verifier que le post existe
     let post_existe: bool = sqlx::query_scalar(
@@ -538,7 +519,7 @@ pub async fn lister_commentaires(
     let codimoi_id = chemin.into_inner();
 
     let total: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM culture.codimoi_commentaire WHERE codimoi_id = $1 AND deleted_at IS NULL",
+        "SELECT COUNT(*) FROM culture.codimoi_commentaire WHERE codimoi_id = $1 AND deleted_at IS NULL AND NOT masque",
     )
     .bind(codimoi_id)
     .fetch_one(pool.get_ref())
@@ -547,7 +528,7 @@ pub async fn lister_commentaires(
     let rows = sqlx::query_as::<_, CommentaireRow>(
         "SELECT id, codimoi_id, parent_id, contenu, cree_par, nombre_likes, created_at
          FROM culture.codimoi_commentaire
-         WHERE codimoi_id = $1 AND deleted_at IS NULL
+         WHERE codimoi_id = $1 AND deleted_at IS NULL AND NOT masque
          ORDER BY created_at ASC",
     )
     .bind(codimoi_id)
@@ -596,17 +577,7 @@ pub async fn creer_commentaire(
         return Err(ApiErreur::Validation("Le contenu est obligatoire".to_string()));
     }
 
-    // Utilisateur connecte ou premier en BDD
-    let utilisateur_id = if let Some(uid) = extraire_utilisateur_id(&req) {
-        uid
-    } else {
-        sqlx::query_scalar::<_, Uuid>(
-            "SELECT id FROM iam.utilisateur ORDER BY created_at ASC LIMIT 1",
-        )
-        .fetch_optional(pool.get_ref())
-        .await?
-        .ok_or_else(|| ApiErreur::Validation("Aucun utilisateur trouve".to_string()))?
-    };
+    let utilisateur_id = exiger_utilisateur_id(&req)?;
 
     // Verifier que le post existe
     let post_existe: bool = sqlx::query_scalar(

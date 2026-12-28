@@ -41,8 +41,8 @@
       </blockquote>
 
       <AfricansMosaiqueMedia
-        v-else-if="post.image_couverture_url"
-        :images="[post.image_couverture_url]"
+        v-else-if="adresseImage"
+        :images="[adresseImage]"
       />
     </template>
 
@@ -54,6 +54,7 @@
         </template>
 
         <p
+          v-if="!souvenir"
           class="text-[14px]/[1.4] italic"
           :class="post.image_arriere_plan_url ? 'text-white/80' : 'text-af-atone'"
         >
@@ -118,6 +119,16 @@ const props = defineProps<{ post: CodiMoiPostAPI }>()
 const reactionsFil = inject(CLE_REACTIONS_FIL, null)
 const tete = inject(CLE_TETE_FIL, null)?.value ?? null
 const sensVu = ref(false)
+
+// Un souvenir se raconte : son texte n'est pas une « explication ».
+const souvenir = computed(() => (props.post.type as string) === 'souvenir')
+
+// Les photos d'un souvenir sont servies par l'API, à une adresse relative.
+const apiBase = useRuntimeConfig().public.apiBaseUrl as string
+const adresseImage = computed(() => {
+  const u = props.post.image_couverture_url
+  return u?.startsWith('/api/') ? `${apiBase}${u}` : (u ?? '')
+})
 
 defineEmits<{ jaime: [], 'jaime-pas': [], commenter: [], partager: [] }>()
 

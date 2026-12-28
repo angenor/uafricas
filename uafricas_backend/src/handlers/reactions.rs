@@ -40,6 +40,11 @@ async fn cible(pool: &PgPool, type_objet: &str, objet_id: Uuid) -> Result<(&'sta
     let introuvable = || ApiErreur::NonTrouve("Contenu introuvable".into());
     let t = reaction::type_connu(type_objet).ok_or_else(introuvable)?;
     match reaction::verifier_cible(pool, t, objet_id).await? {
+        // Un souvenir douloureux : la rubrique ou l'équipe en décide, pas le type.
+        Some(None) if t == "codimoi" => {
+            let sobre: bool = sqlx::query_scalar("SELECT sobre FROM culture.codimoi WHERE id = $1").bind(objet_id).fetch_one(pool).await?;
+            Ok((t, sobre.then_some(reaction::Sobre::Memoire)))
+        }
         Some(sobre) => Ok((t, sobre)),
         None => Err(introuvable()),
     }

@@ -46,6 +46,9 @@ export type CleFileAdmin =
   | 'candidatures'
   | 'factcheck_signales'
   | 'sujets_factcheck'
+  | 'codimoi_souvenirs'
+  | 'codimoi_signalements'
+  | 'codimoi_corrections'
   | 'goodways'
   | 'signalements_retrouve_amis'
   | 'publications_fil'
@@ -117,7 +120,10 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
         libelle: 'Culture',
         acces: ['culture.voir'],
         entrees: [
-          { libelle: 'Codi-Moi', icone: 'quote-left', route: '/admin/codimoi', motsCles: ['proverbes', 'citations'] },
+          { libelle: 'Codimoi : proverbes et citations', icone: 'quote-left', route: '/admin/codimoi', motsCles: ['codi-moi'] },
+          { libelle: 'Codimoi : souvenirs à relire', icone: 'images', route: '/admin/codimoi/memoire', file: 'codimoi_souvenirs', attente: ['souvenir à relire', 'souvenirs à relire'], motsCles: ['fiches', 'photos', 'rendez-vous', 'veillée'] },
+          { libelle: 'Codimoi : signalements', icone: 'flag', route: '/admin/codimoi/memoire?file=signalements', file: 'codimoi_signalements', attente: ['signalement Codimoi', 'signalements Codimoi'] },
+          { libelle: 'Codimoi : corrections', icone: 'pen', route: '/admin/codimoi/memoire?file=corrections', file: 'codimoi_corrections', attente: ['correction proposée', 'corrections proposées'] },
           { libelle: 'Centres culturels', icone: 'landmark', route: '/admin/centres-culturels' },
           { libelle: 'Programmations', icone: 'calendar-days', route: '/admin/programmations' },
         ],

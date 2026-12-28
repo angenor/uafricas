@@ -6,6 +6,7 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "share_target": { "action": "/codi-moi", "method": "GET", "params": { "title": "titre", "text": "texte", "url": "lien" } },
   "background_color": "#ffffff",
   "theme_color": "#A54A1C",
   "icons": [
