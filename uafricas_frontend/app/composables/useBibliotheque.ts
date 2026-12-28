@@ -7,7 +7,8 @@ export interface LivreAPI {
   slug: string | null
   description: string
   image_couverture_url: string | null
-  document_pdf_url: string
+  /** Vide pour un titre qui n'a qu'un lien, ou seulement sur papier. */
+  document_pdf_url: string | null
   type_document: string
   acces: string
   info_auteur: string
@@ -101,7 +102,7 @@ function mapperUrlsLivre(livre: LivreAPI, apiBase: string): LivreAPI {
     image_couverture_url: livre.image_couverture_url
       ? `${apiBase}${livre.image_couverture_url}`
       : null,
-    document_pdf_url: livre.document_pdf_url.startsWith('http')
+    document_pdf_url: !livre.document_pdf_url || livre.document_pdf_url.startsWith('http')
       ? livre.document_pdf_url
       : `${apiBase}${livre.document_pdf_url}`,
     acces: mapperAccesFrontend(livre.acces),

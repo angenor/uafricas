@@ -346,6 +346,9 @@
 \ir schemas/103_codimoi_memoire.sql
 \ir schemas/104_engager_fil.sql
 
+-- Librafrica : classement, cote, accord de l’auteur avant toute mise en ligne
+\ir schemas/105_librafrica.sql
+
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- FIN DU SCHÉMA

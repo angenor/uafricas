@@ -122,7 +122,7 @@ WHERE b.deleted_at IS NULL
 -- LIBRAFRICA — publications numériques (media_content.livre)
 -- ════════════════════════════════════════════════════════════════════════════
 --
--- `document_pdf_url` est NOT NULL : les chemins pointent sous `./uploads/`,
+-- Les chemins de `document_pdf_url` pointent sous `./uploads/`,
 -- servi par actix-files. Les fichiers n'existent pas en local — la fiche se
 -- consulte, le téléchargement échouera. C'est assumé pour un jeu de
 -- démonstration : inventer un PDF serait plus trompeur qu'un lien mort.
@@ -133,10 +133,10 @@ WHERE b.deleted_at IS NULL
 INSERT INTO media_content.livre (
     titre, slug, description, document_pdf_url, type_document, acces,
     info_auteur, date_publication, acceptation_diffusion, langue,
-    nombre_pages, etat, cree_par)
+    nombre_pages, etat, cree_par, origine)
 SELECT d.titre, d.slug, d.description, d.pdf, d.type_doc,
        d.acces::media_content.acces_livre, d.auteur, d.date_pub::date,
-       TRUE, d.langue, d.pages, 'publie', u.id
+       TRUE, d.langue, d.pages, 'publie', u.id, 'ancien'
 FROM (VALUES
     ('Manuel pratique de l''agriculture de conservation', 'manuel-agriculture-conservation',
      'Un guide de terrain pour les coopératives : rotation, couverture des sols, semis direct. Écrit à partir de dix ans d''accompagnement de fermes familiales en Afrique de l''Ouest.',

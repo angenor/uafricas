@@ -175,7 +175,7 @@ pub async fn creer_livre(
     // Avant de lire le moindre octet de l'envoi.
     let membre = membre_actif(pool.get_ref(), &req).await?;
     let depots: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM media_content.livre WHERE cree_par = $1 AND created_at > NOW() - INTERVAL '24 hours'",
+        "SELECT COUNT(*) FROM media_content.livre WHERE cree_par = $1 AND origine = 'auteur' AND created_at > NOW() - INTERVAL '24 hours'",
     )
     .bind(membre)
     .fetch_one(pool.get_ref())
@@ -280,8 +280,9 @@ pub async fn creer_livre(
         "INSERT INTO media_content.livre
             (id, titre, slug, description, image_couverture_url, document_pdf_url,
              type_document, acces, info_auteur, date_publication,
-             rapport_auteur, acceptation_diffusion, etat, cree_par)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8::media_content.acces_livre, $9, $10, $11, TRUE, 'publie', $12)
+             rapport_auteur, acceptation_diffusion, etat, cree_par, origine, auteur_accord_le)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8::media_content.acces_livre, $9, $10, $11, TRUE, 'publie', $12,
+                 'auteur', NOW())
          RETURNING {}",
         LIVRE_COLONNES
     );

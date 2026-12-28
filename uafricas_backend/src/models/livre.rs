@@ -21,7 +21,8 @@ pub struct Livre {
     pub slug: Option<String>,
     pub description: String,
     pub image_couverture_url: Option<String>,
-    pub document_pdf_url: String,
+    /// Vide pour un titre qui n'a qu'un lien, ou seulement sur papier.
+    pub document_pdf_url: Option<String>,
     pub type_document: String,
     pub categorie_id: Option<Uuid>,
     pub acces: String,
@@ -50,7 +51,8 @@ pub struct LivreResponse {
     pub slug: Option<String>,
     pub description: String,
     pub image_couverture_url: Option<String>,
-    pub document_pdf_url: String,
+    /// Vide pour un titre qui n'a qu'un lien, ou seulement sur papier.
+    pub document_pdf_url: Option<String>,
     pub type_document: String,
     pub acces: String,
     pub info_auteur: String,

@@ -17,7 +17,7 @@ const colonnes: TableColumn[] = [
   { key: 'titre', label: 'Titre', sortable: true },
   { key: 'info_auteur', label: 'Auteur', width: 'w-32' },
   { key: 'type_document', label: 'Type', width: 'w-24' },
-  { key: 'acces', label: 'Acces', width: 'w-24' },
+  { key: 'acces', label: 'Accès', width: 'w-24', format: (v: string) => libelleAccesLivre(v) },
   { key: 'etat', label: 'État', sortable: true, width: 'w-24' },
   { key: 'nombre_vues', label: 'Vues', width: 'w-16', align: 'center' },
   { key: 'nombre_telechargements', label: 'Telech.', width: 'w-16', align: 'center' },
@@ -27,17 +27,10 @@ const colonnes: TableColumn[] = [
 const filterDefs: FilterDefinition[] = [
   { key: 'recherche', label: 'Recherche', type: 'text', placeholder: 'Titre, auteur...' },
   { key: 'type_document', label: 'Type', type: 'select', placeholder: 'Tous', options: [
-    { label: 'Livre', value: 'livre' },
-    { label: 'Article', value: 'article' },
-    { label: 'Rapport', value: 'rapport' },
-    { label: 'These', value: 'these' },
-    { label: 'Memoire', value: 'memoire' },
-    { label: 'Revue', value: 'revue' },
+    ...TYPES_LIVRE.map(type => ({ label: type, value: type })),
   ]},
   { key: 'acces', label: 'Acces', type: 'select', placeholder: 'Tous', options: [
-    { label: 'Gratuit', value: 'gratuit' },
-    { label: 'Premium', value: 'premium' },
-    { label: 'Restreint', value: 'restreint' },
+    ...ACCES_LIVRE,
   ]},
   { key: 'etat', label: 'État', type: 'select', placeholder: 'Tous', options: [
     { label: 'Brouillon', value: 'brouillon' },
