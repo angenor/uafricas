@@ -1414,6 +1414,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/pratiques/{ref}", web::get().to(goodways::lire))
                     .route("/pratiques/{ref}/reprises", web::post().to(goodways::reprendre))
                     .route("/pratiques/{ref}/bravo", web::post().to(goodways::dire_bravo)),
+            )
             // Ideaforces et l'Observatoire (migration 100). Chaque handler pose sa garde.
             .service(
                 web::scope("/ideaforces")
