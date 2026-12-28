@@ -40,37 +40,37 @@
   <div v-if="!pret" class="largeur vide"><p class="serif" role="status">{{ panne || 'Un instant…' }}</p><button v-if="panne" type="button" class="bouton plein" @click="charger">Réessayer</button></div>
   <main v-else :key="page + code" class="page">
 
-    <!-- ===== Accueil : l'Afrique en photos ===== -->
-    <section v-if="page === 'accueil'" class="heros">
-      <div class="promesse">
-        <h1 tabindex="-1">Afripulse</h1>
-        <button type="button" class="quoi" @click="ouvrir('aide')">C’est quoi Afripulse ?</button>
-        <p class="devise">54 pays vous attendent.<br><em>Par où commencer ?</em></p>
-        <fieldset class="vie">
-          <legend><icone nom="lieu"></icone>Où vivez-vous ?</legend>
-          <div class="deux-vies" role="radiogroup" aria-label="Où vivez-vous ?">
-            <button type="button" role="radio" :aria-checked="vit === 'monde'" @click="choisirVie('monde')"><i class="rond"></i><illus nom="monde"></illus>Hors d’Afrique</button>
-            <em>ou</em>
-            <button type="button" role="radio" :aria-checked="vit === 'afrique'" @click="choisirVie('afrique')"><i class="rond"></i><illus nom="voisins"></illus>En Afrique</button>
+    <!-- ===== Accueil : version épurée du site (scripts/afripulse/accueil.html) ===== -->
+    <section v-if="page === 'accueil'" class="accueil">
+      <div class="ouverture">
+        <h1 tabindex="-1"><span>54 pays vous attendent.</span> <span>Par où commencer ?</span></h1>
+        <p class="but">Afripulse existe pour booster le tourisme en Afrique.</p>
+        <div class="depart">
+          <p>Où vivez-vous ?</p>
+          <div>
+            <choix-pays :groupes="[...GROUPES_AFRIQUE.map((g) => ({ ...g, nom: 'Afrique' })), ...GROUPES_MONDE]" :valeur="depart" invite="Sénégal, France, Haïti…" nom="Le pays où vous vivez" @choisir="choisirDepart"></choix-pays>
+            <button type="button" class="bouton grand plein" @click="aller('partir')">Voir où partir<icone nom="suite"></icone></button>
           </div>
-          <div class="suite-vie" :class="{ vu: vit }">
-            <choix-pays :key="vit" :groupes="groupesDepart" :valeur="depart" :invite="vit === 'monde' ? 'France, Haïti, Brésil…' : 'Sénégal, Gabon, Kenya…'" nom="Le pays où vous vivez" @choisir="choisirDepart"></choix-pays>
-            <button type="button" class="bouton grand plein" :class="{ appel: depart }" :disabled="!depart" @click="aller('partir')">Voir où partir<icone nom="suite"></icone></button>
-          </div>
-        </fieldset>
+        </div>
+        <p class="promet">Visa, saison et durée du vol, pays par pays. <button type="button" @click="ouvrir('aide')">C’est quoi Afripulse ?</button></p>
       </div>
 
-      <div class="afrique-photos">
+      <div class="afrique">
         <carte-afrique photos fixe :choisi="vedette" @pays="aller('pays/' + $event)" @survol="survolAccueil = $event"></carte-afrique>
-        <transition name="carte-postale"><button v-if="pubVue" :key="pubVue.id" type="button" class="postale publicite" @click="aller(pubVue.de.rubrique === 'circuits' ? 'composer/agences' : pubVue.de.rubrique === 'secteurs' ? 'pays/' + pubVue.pays + '/rester' : 'pays/' + pubVue.pays + '/' + pubVue.de.rubrique + '/' + pubVue.de.id)"><em class="sponsor">Publicité</em><photo :de="pubVue.de.valeurs" :pays="pubVue.pays" dessin="hebergement"></photo><span><b>{{ pubVue.de.valeurs.nom }}</b><span class="ou-pub"><drapeau :code="pubVue.pays"></drapeau>{{ [pubVue.de.rubrique === 'circuits' ? '' : pubVue.de.valeurs.ville, nomPays(pubVue.pays)].filter(Boolean).join(', ') }}</span></span></button><button v-else :key="vedette" type="button" class="postale" @click="aller('pays/' + vedette)"><photo :de="ficheDe(vedette).sites[0]" :pays="vedette" petite></photo><span><b><drapeau :code="vedette"></drapeau>{{ nomPays(vedette) }}</b>{{ ficheDe(vedette).sites[0].nom }}</span></button></transition>
+        <div class="legende-pays">
+          <transition name="legende-pays">
+            <button v-if="pubVue" :key="pubVue.id" type="button" @click="aller(pubVue.de.rubrique === 'circuits' ? 'composer/agences' : pubVue.de.rubrique === 'secteurs' ? 'pays/' + pubVue.pays + '/rester' : 'pays/' + pubVue.pays + '/' + pubVue.de.rubrique + '/' + pubVue.de.id)"><photo :de="pubVue.de.valeurs" :pays="pubVue.pays" dessin="hebergement"></photo><span><em>Publicité</em><b>{{ pubVue.de.valeurs.nom }}</b>{{ [pubVue.de.rubrique === 'circuits' ? '' : pubVue.de.valeurs.ville, nomPays(pubVue.pays)].filter(Boolean).join(', ') }}</span></button>
+            <button v-else :key="vedette" type="button" @click="aller('pays/' + vedette)"><photo :de="ficheDe(vedette).sites[0]" :pays="vedette" petite></photo><span><b>{{ nomPays(vedette) }}</b>{{ ficheDe(vedette).sites[0].nom }}</span></button>
+          </transition>
+        </div>
       </div>
 
-      <div class="portes">
-        <button type="button" class="porte or" @click="surprendre"><illus nom="weekend"></illus><span><b>Surprenez-moi</b>Un pays au hasard</span></button>
-        <button type="button" class="porte vert" @click="aller('jeu')"><illus nom="souvenirs"></illus><span><b>Où est-ce ?</b>Le jeu des 54 pays</span></button>
-        <button type="button" class="porte brun" @click="aller('composer')"><illus nom="carte"></illus><span><b>Composer un voyage</b>Un circuit en un clic</span></button>
-        <button type="button" class="porte nuit" @click="aller('racines')"><illus nom="memoire"></illus><span><b>Routes de la mémoire</b>{{ LIEUX_MEMOIRE.length }} lieux</span></button>
-        <button type="button" class="porte creme" @click="moisVu = feteDuMois.mois; aller('agenda')"><illus nom="festival"></illus><span><b>L’Afrique en {{ MOIS[feteDuMois.mois].toLowerCase() }}</b>{{ feteDuMois.nom }}, {{ nomPays(feteDuMois.pays) }}</span></button>
+      <div class="entrees">
+        <button type="button" @click="surprendre"><b>Surprenez-moi</b>Un pays au hasard</button>
+        <button type="button" @click="aller('jeu')"><b>Où est-ce ?</b>Le jeu des 54 pays</button>
+        <button type="button" @click="aller('composer')"><b>Composer un voyage</b>Un circuit en un clic</button>
+        <button type="button" @click="aller('racines')"><b>Routes de la mémoire</b>{{ LIEUX_MEMOIRE.length }} lieux</button>
+        <button type="button" @click="moisVu = feteDuMois.mois; aller('agenda')"><b>L’Afrique en {{ MOIS[feteDuMois.mois].toLowerCase() }}</b>{{ feteDuMois.nom }}, {{ nomPays(feteDuMois.pays) }}</button>
       </div>
     </section>
 

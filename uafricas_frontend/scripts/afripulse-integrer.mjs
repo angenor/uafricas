@@ -2,6 +2,8 @@
 //
 // Usage, depuis uafricas_frontend :
 //   node scripts/afripulse-integrer.mjs <dossier afripulse de la maquette>/nuxt/sortie
+//   node scripts/afripulse-integrer.mjs --accueil   (repose le seul accueil, après
+//                                                    une retouche de son gabarit)
 //
 // La maquette se modifie chez l'équipe design, qui régénère `nuxt/sortie` avec
 // son `nuxt/generer.mjs`. On ne retouche jamais les fichiers copiés à la main :
@@ -16,15 +18,43 @@
 //   pages/                 →  ignoré : app/pages/afripulse/[...chemin].vue
 //                             est écrite pour la plateforme.
 import { cpSync, readFileSync, rmSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { join, resolve } from 'node:path'
+
+const racine = resolve(import.meta.dirname, '..')
+const composants = join(racine, 'app/afripulse')
+
+// L'accueil du site n'est pas celui de la maquette : version épurée demandée le
+// 28/12/2026. Gabarit dans `scripts/afripulse/accueil.html`, feuille dans
+// `app/assets/css/afripulse-accueil.css`. Si l'équipe design retouche SON accueil,
+// l'empreinte ne correspond plus : relire ce qui a changé, le reporter dans le
+// gabarit si besoin, puis mettre l'empreinte à jour.
+const EMPREINTE_ACCUEIL = '68b2b6fe034d8d5b'
+function poserAccueil() {
+  const chemin = join(composants, 'Afripulse.vue')
+  const texte = readFileSync(chemin, 'utf8').replaceAll('\r\n', '\n')
+  const debut = texte.indexOf('    <!-- ===== Accueil : ')
+  const fin = texte.indexOf('    <!-- ===== Partir : ')
+  if (debut < 0 || fin < debut) throw new Error('Afripulse.vue : section Accueil introuvable.')
+  const enPlace = texte.slice(debut, fin)
+  const empreinte = createHash('sha256').update(enPlace).digest('hex').slice(0, 16)
+  if (empreinte !== EMPREINTE_ACCUEIL && !enPlace.includes('scripts/afripulse/accueil.html')) {
+    throw new Error(`Afripulse.vue : l'accueil de la maquette a changé (empreinte ${empreinte}). Relire EMPREINTE_ACCUEIL.`)
+  }
+  const gabarit = readFileSync(join(racine, 'scripts/afripulse/accueil.html'), 'utf8').replaceAll('\r\n', '\n')
+  writeFileSync(chemin, texte.slice(0, debut) + gabarit + texte.slice(fin))
+}
+if (process.argv[2] === '--accueil') {
+  poserAccueil()
+  console.log('Accueil d’Afripulse posé dans app/afripulse/Afripulse.vue.')
+  process.exit(0)
+}
 
 const sortie = process.argv[2]
 if (!sortie || !existsSync(join(sortie, 'components/afripulse/Afripulse.vue'))) {
   console.error('Donnez le dossier nuxt/sortie de la maquette Afripulse.')
   process.exit(1)
 }
-const racine = resolve(import.meta.dirname, '..')
-const composants = join(racine, 'app/afripulse')
 
 // On vide les dossiers au lieu de les supprimer : Windows refuse de supprimer un
 // dossier ouvert dans un terminal ou un éditeur.
@@ -108,5 +138,8 @@ raccorder('Afripulse.vue', [
   ['liste: f.gens.filter((g) => !passe(g)).map(vers(\'gens\'',
     'liste: [...f.gens.filter((g) => !passe(g)), ...f.gens.filter(passe)].map(vers(\'gens\''],
 ])
+
+// 5. L'accueil épuré du site.
+poserAccueil()
 
 console.log('Afripulse installé dans app/afripulse et public/afripulse.')

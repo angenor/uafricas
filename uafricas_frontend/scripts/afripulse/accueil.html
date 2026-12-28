@@ -1,0 +1,34 @@
+    <!-- ===== Accueil : version épurée du site (scripts/afripulse/accueil.html) ===== -->
+    <section v-if="page === 'accueil'" class="accueil">
+      <div class="ouverture">
+        <h1 tabindex="-1"><span>54 pays vous attendent.</span> <span>Par où commencer ?</span></h1>
+        <p class="but">Afripulse existe pour booster le tourisme en Afrique.</p>
+        <div class="depart">
+          <p>Où vivez-vous ?</p>
+          <div>
+            <choix-pays :groupes="[...GROUPES_AFRIQUE.map((g) => ({ ...g, nom: 'Afrique' })), ...GROUPES_MONDE]" :valeur="depart" invite="Sénégal, France, Haïti…" nom="Le pays où vous vivez" @choisir="choisirDepart"></choix-pays>
+            <button type="button" class="bouton grand plein" @click="aller('partir')">Voir où partir<icone nom="suite"></icone></button>
+          </div>
+        </div>
+        <p class="promet">Visa, saison et durée du vol, pays par pays. <button type="button" @click="ouvrir('aide')">C’est quoi Afripulse ?</button></p>
+      </div>
+
+      <div class="afrique">
+        <carte-afrique photos fixe :choisi="vedette" @pays="aller('pays/' + $event)" @survol="survolAccueil = $event"></carte-afrique>
+        <div class="legende-pays">
+          <transition name="legende-pays">
+            <button v-if="pubVue" :key="pubVue.id" type="button" @click="aller(pubVue.de.rubrique === 'circuits' ? 'composer/agences' : pubVue.de.rubrique === 'secteurs' ? 'pays/' + pubVue.pays + '/rester' : 'pays/' + pubVue.pays + '/' + pubVue.de.rubrique + '/' + pubVue.de.id)"><photo :de="pubVue.de.valeurs" :pays="pubVue.pays" dessin="hebergement"></photo><span><em>Publicité</em><b>{{ pubVue.de.valeurs.nom }}</b>{{ [pubVue.de.rubrique === 'circuits' ? '' : pubVue.de.valeurs.ville, nomPays(pubVue.pays)].filter(Boolean).join(', ') }}</span></button>
+            <button v-else :key="vedette" type="button" @click="aller('pays/' + vedette)"><photo :de="ficheDe(vedette).sites[0]" :pays="vedette" petite></photo><span><b>{{ nomPays(vedette) }}</b>{{ ficheDe(vedette).sites[0].nom }}</span></button>
+          </transition>
+        </div>
+      </div>
+
+      <div class="entrees">
+        <button type="button" @click="surprendre"><b>Surprenez-moi</b>Un pays au hasard</button>
+        <button type="button" @click="aller('jeu')"><b>Où est-ce ?</b>Le jeu des 54 pays</button>
+        <button type="button" @click="aller('composer')"><b>Composer un voyage</b>Un circuit en un clic</button>
+        <button type="button" @click="aller('racines')"><b>Routes de la mémoire</b>{{ LIEUX_MEMOIRE.length }} lieux</button>
+        <button type="button" @click="moisVu = feteDuMois.mois; aller('agenda')"><b>L’Afrique en {{ MOIS[feteDuMois.mois].toLowerCase() }}</b>{{ feteDuMois.nom }}, {{ nomPays(feteDuMois.pays) }}</button>
+      </div>
+    </section>
+
