@@ -44,6 +44,7 @@
     <section v-if="page === 'accueil'" class="accueil">
       <div class="ouverture">
         <h1 tabindex="-1"><span>54 pays vous attendent.</span> <span>Par où commencer ?</span></h1>
+        <p class="but">Afripulse existe pour booster le tourisme en Afrique.</p>
         <div class="depart">
           <p>Où vivez-vous ?</p>
           <div>

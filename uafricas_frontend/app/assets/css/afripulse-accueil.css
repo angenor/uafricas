@@ -24,6 +24,7 @@
 .afripulse.p-accueil .ouverture { align-self: center; padding-block: 12px; }
 .afripulse.p-accueil .ouverture h1 { font-size: clamp(28px, 3.2vw, 48px); text-wrap: initial; }
 .afripulse.p-accueil .ouverture h1 span { display: block; }
+.afripulse.p-accueil .but { margin: 14px 0 0; color: var(--color-af-corps); font-size: clamp(17px, 1.4vw, 20px); line-height: 1.4; text-wrap: balance; }
 .afripulse.p-accueil .depart { max-width: 500px; margin-top: clamp(18px, 4vh, 40px); }
 .afripulse.p-accueil .depart > p { margin: 0 0 8px; font-weight: 600; }
 .afripulse.p-accueil .depart > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
