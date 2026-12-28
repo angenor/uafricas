@@ -19,6 +19,7 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { DEFIS, THEME } from './ideaforces-mentalites.mjs'
 
 const sortie = process.argv[2] && resolve(process.argv[2])
 if (!sortie || !existsSync(join(sortie, 'components/ideaforces/Ideaforces.vue'))) {
@@ -43,10 +44,21 @@ rmSync(join(publics, 'polices'), { recursive: true, force: true })
 const lire = nom => import(pathToFileURL(join(sortie, 'components/ideaforces', nom)))
 const [ref, { SUJETS_PAR_THEME }, { PAYS_AFRIQUE }, forces, { PRATIQUES }] = await Promise.all(
   ['reference.js', 'sujets.js', 'carte.js', 'forces.js', 'pratiques.js'].map(lire))
+// Le thème ajouté par AfricanS se range après « Culture » (cf. ideaforces-mentalites.mjs).
+if (ref.THEMES.some(t => t.id === THEME.id)) throw new Error(`La maquette porte désormais le thème « ${THEME.id} » : retirer l’ajout.`)
+const rangTheme = ref.THEMES.findIndex(t => t.id === 'culture') + 1
+if (!rangTheme) throw new Error('Le thème « culture » a disparu.')
+const themes = ref.THEMES.toSpliced(rangTheme, 0, THEME)
+const defis = { ...SUJETS_PAR_THEME, [THEME.id]: DEFIS }
+{
+  const titres = Object.values(defis).flat().map(([titre]) => titre)
+  const double = titres.find((t, i) => titres.indexOf(t) !== i)
+  if (double) throw new Error(`Deux défis portent le même titre : ${double}`)
+}
 const region = nom => ref.REGIONS.findIndex(r => r.pays.includes(nom))
 const listes = {
-  themes: ref.THEMES.map(t => ({ id: t.id, nom: t.complet || t.nom })),
-  defis: Object.entries(SUJETS_PAR_THEME).flatMap(([theme, l]) => l.map(([titre]) => ({ titre, theme }))),
+  themes: themes.map(t => ({ id: t.id, nom: t.complet || t.nom })),
+  defis: Object.entries(defis).flatMap(([theme, l]) => l.map(([titre]) => ({ titre, theme }))),
   pays: PAYS_AFRIQUE.map(p => ({ code: p.code.toUpperCase(), nom: p.nom, region: region(p.nom) })),
   regions: ref.REGIONS.map(r => r.nom),
   larges: ['Toute l’Afrique', ...ref.REGIONS.map(r => r.nom), 'Afrodescendants et diasporas'],
@@ -78,6 +90,16 @@ function raccorder(fichier, remplacements) {
     texte = texte.replaceAll(avant, () => apres)
   }
   writeFileSync(chemin, texte)
+}
+
+// 0. Le thème ajouté par AfricanS : tuile, défis, icônes, pratique montrée en exemple.
+{
+  const { DESSINS_DEFIS } = await lire('icones-defis.js')
+  for (const [titre,,, icone] of DEFIS) if (!DESSINS_DEFIS[icone]) throw new Error(`${titre} : icône « ${icone} » inconnue.`)
+  raccorder('reference.js', [["  { id: 'autres', famille:", `  ${JSON.stringify(THEME)},\n  { id: 'autres', famille:`]])
+  raccorder('sujets.js', [['\nexport { SUJETS_PAR_THEME };', `\n// Ajouté par scripts/ideaforces-mentalites.mjs.\nSUJETS_PAR_THEME.${THEME.id} = ${JSON.stringify(DEFIS.map(d => d.slice(0, 3)), null, 2)};\n\nexport { SUJETS_PAR_THEME };`]])
+  raccorder('icones-defis.js', [['\nexport { DESSINS_DEFIS, ICONES_DEFIS };', `\nObject.assign(ICONES_DEFIS, ${JSON.stringify(Object.fromEntries(DEFIS.map(([titre,,, icone]) => [titre, icone])), null, 1)});\n\nexport { DESSINS_DEFIS, ICONES_DEFIS };`]])
+  raccorder('pratiques.js', [['const PRATIQUES_THEMES = {', `const PRATIQUES_THEMES = {"${THEME.id}": ["songhai"], `]])
 }
 
 // 1. Les autres applications, à leurs adresses sur le site.
