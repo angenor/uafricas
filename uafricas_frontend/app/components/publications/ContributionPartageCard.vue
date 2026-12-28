@@ -61,7 +61,9 @@ const STYLES: Record<TypeContribution, {
 }
 
 const style = computed(() => STYLES[props.partage.contribution.type_contribution])
-const lien = computed(() => `${style.value.path}?pub=${props.partage.contribution.id}`)
+const lien = computed(() => props.partage.contribution.type_contribution === 'ideaforces'
+  ? `${style.value.path}/idee/${props.partage.contribution.id}`
+  : `${style.value.path}?pub=${props.partage.contribution.id}`)
 const image = computed(() => resoudreUrl(props.partage.contribution.image_couverture_url))
 const photoAuteur = computed(() => resoudreUrl(props.partage.auteur.photo_url))
 

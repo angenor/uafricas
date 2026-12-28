@@ -39,18 +39,7 @@ const mediaForm = reactive({
   ordre: 0,
 })
 
-const categorieLabel = (cat: string | null): string => {
-  const labels: Record<string, string> = {
-    amelioration_gouvernance: 'Gouvernance',
-    education_formation: 'Education',
-    sante_publique: 'Sante',
-    emploi_jeunes: 'Emploi',
-    environnement: 'Environnement',
-    transport: 'Transport',
-    autre: 'Autre',
-  }
-  return labels[cat || ''] || cat || 'Non defini'
-}
+const categorieLabel = libelleCategorieIdeeForce
 
 const categorieBadgeClass = (cat: string | null): string => {
   const classes: Record<string, string> = {
@@ -247,13 +236,7 @@ onMounted(() => charger())
               <div class="form-control">
                 <label class="label"><span class="label-text">Catégorie *</span></label>
                 <select v-model="form.categorie_proposition" class="select select-bordered" required>
-                  <option value="amelioration_gouvernance">Gouvernance</option>
-                  <option value="education_formation">Education</option>
-                  <option value="sante_publique">Sante</option>
-                  <option value="emploi_jeunes">Emploi</option>
-                  <option value="environnement">Environnement</option>
-                  <option value="transport">Transport</option>
-                  <option value="autre">Autre</option>
+                  <option v-for="c in CATEGORIES_IDEE_FORCE" :key="c.value" :value="c.value">{{ c.label }}</option>
                 </select>
               </div>
             </div>

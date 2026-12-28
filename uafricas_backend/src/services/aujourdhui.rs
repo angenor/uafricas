@@ -126,7 +126,7 @@ const TIRABLES: [Tirable; 5] = [
     Tirable {
         encart: "idee",
         contenu: r#"SELECT jsonb_build_object('id', i.id, 'titre', i.titre,
-                        'resume', left(i.description_generale, 180), 'pays', p.nom,
+                        'resume', left(i.description_generale, 180), 'pays', COALESCE(p.nom, i.territoire),
                         'soutiens', i.nombre_soutiens)::text
                       FROM governance.idea_force i LEFT JOIN shared.pays p ON p.id = i.pays_id
                      WHERE i.id = $1 AND i.etat = 'publie' AND i.deleted_at IS NULL"#,

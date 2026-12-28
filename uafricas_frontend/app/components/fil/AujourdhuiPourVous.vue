@@ -218,7 +218,7 @@
             <p class="mt-1.5 mb-3 flex items-baseline gap-1 text-[13px] text-af-atone">
               <b class="text-[20px] text-af-encre tabular-nums">{{ e.donnee.soutiens ?? 0 }}</b>{{ t('accueil.aujourdhui.soutiens', e.donnee.soutiens ?? 0) }}
             </p>
-            <NuxtLink to="/universite/gouvernance/ideaforces" class="flex min-h-11 w-full items-center justify-center rounded-lg border border-af-chocolat text-[15px] font-bold text-af-chocolat transition-colors duration-150 ease-out hover:bg-af-chocolat hover:text-af-surface">{{ t('accueil.aujourdhui.soutenir') }}</NuxtLink>
+            <NuxtLink :to="`/universite/gouvernance/ideaforces/idee/${e.donnee.id}`" class="flex min-h-11 w-full items-center justify-center rounded-lg border border-af-chocolat text-[15px] font-bold text-af-chocolat transition-colors duration-150 ease-out hover:bg-af-chocolat hover:text-af-surface">{{ t('accueil.aujourdhui.soutenir') }}</NuxtLink>
           </template>
 
           <!-- La recette du jour (Afripulse) : la photo à fond perdu. -->

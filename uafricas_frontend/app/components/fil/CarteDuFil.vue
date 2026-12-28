@@ -210,7 +210,7 @@ const partage = computed(() => {
           meta: [c.categorie].filter(Boolean) as string[],
           image: resoudreUrl(c.image_couverture_url),
           icone: 'fa-solid fa-scale-balanced',
-          vers: `${meta.path}?pub=${c.id}`,
+          vers: c.type_contribution === 'ideaforces' ? `${meta.path}/idee/${c.id}` : `${meta.path}?pub=${c.id}`,
         },
       }
     }

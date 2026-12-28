@@ -47,6 +47,7 @@ pub mod bibliotheques_humaines;
 pub mod humantech;
 pub mod factcheck_sujets;
 pub mod goodways;
+pub mod ideaforces;
 pub mod mooc;
 pub mod formation_contenu;
 pub mod livres;

@@ -22,18 +22,7 @@ const categorieBadgeClass = (cat: string | null): string => {
   return classes[cat || ''] || 'badge-neutral'
 }
 
-const categorieLabel = (cat: string | null): string => {
-  const labels: Record<string, string> = {
-    amelioration_gouvernance: 'Gouvernance',
-    education_formation: 'Education',
-    sante_publique: 'Sante',
-    emploi_jeunes: 'Emploi',
-    environnement: 'Environnement',
-    transport: 'Transport',
-    autre: 'Autre',
-  }
-  return labels[cat || ''] || cat || 'Non defini'
-}
+const categorieLabel = libelleCategorieIdeeForce
 
 const urgenceBadgeClass = (urgence: string | null): string => {
   const classes: Record<string, string> = {
@@ -69,15 +58,7 @@ const colonnes: TableColumn[] = [
 
 const filterDefs: FilterDefinition[] = [
   { key: 'recherche', label: 'Recherche', type: 'text', placeholder: 'Titre, description...' },
-  { key: 'categorie_proposition', label: 'Catégorie', type: 'select', placeholder: 'Toutes', options: [
-    { label: 'Gouvernance', value: 'amelioration_gouvernance' },
-    { label: 'Education', value: 'education_formation' },
-    { label: 'Sante', value: 'sante_publique' },
-    { label: 'Emploi', value: 'emploi_jeunes' },
-    { label: 'Environnement', value: 'environnement' },
-    { label: 'Transport', value: 'transport' },
-    { label: 'Autre', value: 'autre' },
-  ]},
+  { key: 'categorie_proposition', label: 'Catégorie', type: 'select', placeholder: 'Toutes', options: CATEGORIES_IDEE_FORCE },
   { key: 'urgence', label: 'Urgence', type: 'select', placeholder: 'Toutes', options: [
     { label: 'Faible', value: 'faible' },
     { label: 'Elevee', value: 'elevee' },

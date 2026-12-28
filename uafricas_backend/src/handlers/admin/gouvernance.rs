@@ -1211,6 +1211,15 @@ pub async fn obtenir_idea_force(
     }))
 }
 
+/// Catégories d'une idée force : les mêmes que celles que la page publique écrit
+/// (`services/ideaforces.rs`, `handlers/gouvernance.rs`).
+const CATEGORIES_IDEE_FORCE: [&str; 14] = [
+    "amelioration_gouvernance", "education_formation", "sante_publique",
+    "emploi_jeunes", "environnement", "transport", "union_africains",
+    "infrastructures", "retour_cerveaux", "union_diaspora", "lutte_corruption",
+    "urbanisation_durable", "acces_energie", "autre",
+];
+
 /// POST /api/admin/idea-forces
 pub async fn creer_idea_force(
     admin: AdminUtilisateur,
@@ -1229,10 +1238,7 @@ pub async fn creer_idea_force(
         return Err(ApiErreur::Validation("La description est requise".into()));
     }
 
-    let categories_valides = [
-        "amelioration_gouvernance", "education_formation", "sante_publique",
-        "emploi_jeunes", "environnement", "transport", "autre",
-    ];
+    let categories_valides = CATEGORIES_IDEE_FORCE;
     if !categories_valides.contains(&body.categorie_proposition.as_str()) {
         return Err(ApiErreur::Validation(format!(
             "Categorie invalide. Valeurs acceptees: {}", categories_valides.join(", ")
@@ -1327,10 +1333,7 @@ pub async fn modifier_idea_force(
     }
 
     if let Some(ref categorie) = body.categorie_proposition {
-        let categories_valides = [
-            "amelioration_gouvernance", "education_formation", "sante_publique",
-            "emploi_jeunes", "environnement", "transport", "autre",
-        ];
+        let categories_valides = CATEGORIES_IDEE_FORCE;
         if !categories_valides.contains(&categorie.as_str()) {
             return Err(ApiErreur::Validation(format!(
                 "Categorie invalide. Valeurs acceptees: {}", categories_valides.join(", ")
@@ -1394,6 +1397,11 @@ pub async fn modifier_idea_force(
         return Err(ApiErreur::Validation("Aucun champ a modifier".into()));
     }
 
+    // Remise en ligne d'une idée cachée : ses anciens signalements ne comptent plus.
+    if body.etat.as_deref() == Some("publie") {
+        sets.push("cachee_par = NULL".to_string());
+        sets.push("signalements_depuis = CASE WHEN etat = 'suspendu' THEN NOW() ELSE signalements_depuis END".to_string());
+    }
     sets.push("updated_at = NOW()".to_string());
     let sql = format!(
         "UPDATE governance.idea_force SET {} WHERE id = ${} AND deleted_at IS NULL",

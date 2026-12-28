@@ -6,6 +6,27 @@ import type {
   CreerIdeaForceForm,
 } from '~/types/admin'
 
+/** Catégories d’une idée force : les mêmes 14 que côté serveur (`CATEGORIES_IDEE_FORCE`). */
+export const CATEGORIES_IDEE_FORCE = [
+  { value: 'amelioration_gouvernance', label: 'Gouvernance' },
+  { value: 'education_formation', label: 'Éducation' },
+  { value: 'sante_publique', label: 'Santé' },
+  { value: 'emploi_jeunes', label: 'Emploi' },
+  { value: 'environnement', label: 'Environnement' },
+  { value: 'transport', label: 'Transport' },
+  { value: 'union_africains', label: 'Union des Africains' },
+  { value: 'infrastructures', label: 'Infrastructures' },
+  { value: 'retour_cerveaux', label: 'Retour des cerveaux' },
+  { value: 'union_diaspora', label: 'Union de la diaspora' },
+  { value: 'lutte_corruption', label: 'Lutte contre la corruption' },
+  { value: 'urbanisation_durable', label: 'Urbanisation durable' },
+  { value: 'acces_energie', label: 'Accès à l’énergie' },
+  { value: 'autre', label: 'Autre' },
+]
+
+export const libelleCategorieIdeeForce = (cat: string | null): string =>
+  CATEGORIES_IDEE_FORCE.find(c => c.value === cat)?.label ?? (cat || 'Non défini')
+
 export const useAdminIdeaForces = () => {
   const { adminFetch, listerPagine, pagination, sort, loading, error, allerPage, changerTri, reinitialiserPagination } = useAdmin()
 

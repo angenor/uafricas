@@ -91,7 +91,7 @@
       </span>
       </template>
       <NuxtLink
-        :to="STYLES[contribution.type].vers"
+        :to="contribution.type === 'ideaforces' ? `${STYLES.ideaforces!.vers}/idee/${contribution.id}` : STYLES[contribution.type].vers"
         class="flex items-center gap-2 text-af-chocolat transition hover:opacity-70"
       >
         <font-awesome-icon icon="fa-solid fa-arrow-right" />

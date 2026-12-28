@@ -367,4 +367,6 @@ pub struct ContributionQueryParams {
     pub type_contribution: Option<String>,
     /// Recherche dans le texte (titre, contenu, volets préjugé / réalité).
     pub recherche: Option<String>,
+    /// Pour le fil : sans les idées que leur auteur n'y relaie pas.
+    pub fil: Option<bool>,
 }
