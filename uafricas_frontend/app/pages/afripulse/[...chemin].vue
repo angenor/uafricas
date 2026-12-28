@@ -88,6 +88,9 @@ useHead({
   </NuxtLayout>
 </template>
 
+<!-- L'accueil a sa propre feuille ; les autres écrans gardent celle de la maquette. -->
+<style src="~/assets/css/afripulse-accueil.css"></style>
+
 <style>
 /* La maquette déclare ses couleurs sous `.afripulse` (`app/afripulse/style.css`) :
    ce sont celles des jetons `af-*`, on les relie aux jetons pour qu'elles
