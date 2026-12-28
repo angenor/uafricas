@@ -63,8 +63,7 @@
   },
   "rapports": {
     "auteur": "Òǹkọ̀wé",
-    "co_auteur": "Alájọkọ̀wé",
-    "aucun": "Kò sí"
+    "co_auteur": "Alájọkọ̀wé"
   },
   "depot": {
     "titre": "Fi ìwé àkọsílẹ̀ kan sílẹ̀",
@@ -104,10 +103,12 @@
       "acces": "Ẹ yan irú ìwọlé kan.",
       "date": "Ọjọ́ àtẹ̀jáde jẹ́ dandan.",
       "auteur": "Ìsọfúnni nípa òǹkọ̀wé jẹ́ dandan.",
-      "consentement": "Ẹ gbọ́dọ̀ gbà kí a tan àtẹ̀jáde yìí kálẹ̀."
+      "consentement": "Ẹ gbọ́dọ̀ gbà kí a tan àtẹ̀jáde yìí kálẹ̀.",
+      "rapport": "Sọ bóyá ìwọ ni òǹkọ̀wé tàbí alájọkọ."
     },
     "envoi_en_cours": "Ń fi ránṣẹ́…",
-    "deposer": "Fi sílẹ̀"
+    "deposer": "Fi sílẹ̀",
+    "auteur_seul": "Òǹkọ̀wé tàbí alájọkọ nìkan ló lè gbé ìwé sórí ayélujára."
   },
   "humaine": {
     "titre_page": "Humantech : Àwọn ilé ìkàwé ti ènìyàn | AfricanS",

@@ -63,8 +63,7 @@
   },
   "rapports": {
     "auteur": "Author",
-    "co_auteur": "Co-author",
-    "aucun": "None"
+    "co_auteur": "Co-author"
   },
   "depot": {
     "titre": "Submit a document",
@@ -104,10 +103,12 @@
       "acces": "Choose an access type.",
       "date": "The publication date is required.",
       "auteur": "Information about the author is required.",
-      "consentement": "You must agree to the distribution of this publication."
+      "consentement": "You must agree to the distribution of this publication.",
+      "rapport": "Say whether you are the author or a co-author."
     },
     "envoi_en_cours": "Sending…",
-    "deposer": "Submit"
+    "deposer": "Submit",
+    "auteur_seul": "Only the author or a co-author can put a document online."
   },
   "humaine": {
     "titre_page": "Humantech: Human libraries | AfricanS",

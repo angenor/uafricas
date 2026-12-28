@@ -63,8 +63,7 @@
   },
   "rapports": {
     "auteur": "Autor",
-    "co_auteur": "Coautor",
-    "aucun": "Nenhum"
+    "co_auteur": "Coautor"
   },
   "depot": {
     "titre": "Depositar um documento",
@@ -104,10 +103,12 @@
       "acces": "Escolha um tipo de acesso.",
       "date": "A data de publicação é obrigatória.",
       "auteur": "As informações sobre o autor são obrigatórias.",
-      "consentement": "Tem de aceitar a difusão desta publicação."
+      "consentement": "Tem de aceitar a difusão desta publicação.",
+      "rapport": "Indique se é o autor ou um coautor."
     },
     "envoi_en_cours": "A enviar…",
-    "deposer": "Depositar"
+    "deposer": "Depositar",
+    "auteur_seul": "Só o autor ou um coautor pode colocar um documento em linha."
   },
   "humaine": {
     "titre_page": "Humantech: Bibliotecas humanas | AfricanS",

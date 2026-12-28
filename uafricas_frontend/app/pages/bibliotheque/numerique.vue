@@ -42,6 +42,14 @@ const decouverteOuverte = ref(false)
 const pdfSelected = ref<{ url: string | null, acces: string | null }>({ url: null, acces: null })
 
 const modaleDepot = ref(false)
+const userStore = useUserStore()
+const { redirigerVersConnexion } = useAuth()
+
+/** Un compte est nécessaire pour déposer : on le dit avant la saisie, pas après. */
+const ouvrirDepot = () => {
+  if (userStore.isAuthenticated) modaleDepot.value = true
+  else redirigerVersConnexion()
+}
 useOuvrirDepuisAdresse(() => { modaleDepot.value = true }, 'deposer')
 const isSubmitting = ref(false)
 const erreurSoumission = ref<string | null>(null)
@@ -119,7 +127,7 @@ function libelleType(type: string) {
     <template #fil-ariane>
       <AfricansFilAriane :segments="[{ libelle: 'Librafrica' }]">
         <template #action>
-          <AfricansBouton icone="fa-solid fa-plus" @click="modaleDepot = true">
+          <AfricansBouton icone="fa-solid fa-plus" @click="ouvrirDepot">
             {{ t('bibliotheque.numerique.deposer') }}
           </AfricansBouton>
         </template>
@@ -225,7 +233,7 @@ function libelleType(type: string) {
           <p class="text-[14px]/[1.4] text-af-corps">
             {{ t('bibliotheque.numerique.contribuer_texte') }}
           </p>
-          <AfricansBouton icone="fa-solid fa-plus" @click="modaleDepot = true">
+          <AfricansBouton icone="fa-solid fa-plus" @click="ouvrirDepot">
             {{ t('bibliotheque.numerique.deposer') }}
           </AfricansBouton>
         </div>

@@ -63,8 +63,7 @@
   },
   "rapports": {
     "auteur": "Bindkat",
-    "co_auteur": "Bindaale",
-    "aucun": "Dara"
+    "co_auteur": "Bindaale"
   },
   "depot": {
     "titre": "Yebal benn kayit",
@@ -104,10 +103,12 @@
       "acces": "Tànnal ni ñu koy jote.",
       "date": "Taariixu siiwal bi war na.",
       "auteur": "Xibaar ci bindkat bi war nañu.",
-      "consentement": "War nga nangu ñu siiwal siiwal bii."
+      "consentement": "War nga nangu ñu siiwal siiwal bii.",
+      "rapport": "Waxal ndax yaa di bindkat bi walla ki mu bokk bind."
     },
     "envoi_en_cours": "Mi ngi yónnee…",
-    "deposer": "Yebal"
+    "deposer": "Yebal",
+    "auteur_seul": "Bindkat bi walla ki mu bokk bind rekk moo mën a yeb këyit ci internet."
   },
   "humaine": {
     "titre_page": "Humantech : Dencukaay téere yu nit | AfricanS",

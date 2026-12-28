@@ -63,8 +63,7 @@
   },
   "rapports": {
     "auteur": "Mpanoratra",
-    "co_auteur": "Mpiara-manoratra",
-    "aucun": "Tsy misy"
+    "co_auteur": "Mpiara-manoratra"
   },
   "depot": {
     "titre": "Hametraka antontan-taratasy",
@@ -104,10 +103,12 @@
       "acces": "Fidio ny karazana fidirana.",
       "date": "Ilaina ny datin'ny famoahana.",
       "auteur": "Ilaina ny fampahalalana momba ny mpanoratra.",
-      "consentement": "Tsy maintsy manaiky ny fampielezana ity famoahana ity ianao."
+      "consentement": "Tsy maintsy manaiky ny fampielezana ity famoahana ity ianao.",
+      "rapport": "Lazao raha ianao no mpanoratra na mpiara-manoratra."
     },
     "envoi_en_cours": "Eo am-pandefasana…",
-    "deposer": "Hametraka"
+    "deposer": "Hametraka",
+    "auteur_seul": "Ny mpanoratra na ny mpiara-manoratra ihany no afaka mametraka tahirin-kevitra an-tserasera."
   },
   "humaine": {
     "titre_page": "Humantech: Tranomboky olombelona | AfricanS",

@@ -1,12 +1,13 @@
 use actix_multipart::Multipart;
-use actix_web::{web, HttpResponse};
+use actix_web::{web, HttpRequest, HttpResponse};
 use chrono::NaiveDate;
 use futures_util::StreamExt;
 use sqlx::PgPool;
-use std::io::Write;
 use uuid::Uuid;
 
 use crate::errors::ApiErreur;
+use crate::handlers::humantech::{ligne, membre_actif, paragraphe};
+use crate::middleware::admin::charger_permissions;
 use crate::models::livre::{Livre, LivreListeResponse, LivreQueryParams, LivreResponse, LIVRE_COLONNES};
 
 /// Reponse API generique
@@ -125,7 +126,7 @@ pub async fn obtenir_livre(
     let id = chemin.into_inner();
 
     let query = format!(
-        "SELECT {} FROM media_content.livre WHERE id = $1 AND deleted_at IS NULL",
+        "SELECT {} FROM media_content.livre WHERE id = $1 AND etat = 'publie' AND deleted_at IS NULL",
         LIVRE_COLONNES
     );
 
@@ -148,121 +149,145 @@ pub async fn obtenir_livre(
     }))
 }
 
+/// Un PDF au plus. Le corps d'un envoi Nginx est borné à 50 Mo.
+const PDF_MAX: usize = 45 * 1024 * 1024;
+const COUVERTURE_MAX: usize = 10 * 1024 * 1024;
+const TEXTE_MAX: usize = 40_000;
+const DEPOTS_PAR_JOUR: i64 = 20;
+/// Types que propose le formulaire (`ProposerDocumentModale.vue`), et l'article
+/// de revue, présent dans les filtres.
+const TYPES_DOCUMENT: &[&str] = &["Livre", "Article de revue", "Rapport", "Roman", "Thèse", "Mémoire", "Autre"];
+/// Seul l'auteur met son travail en ligne : « Aucun » n'est plus accepté.
+const QUALITES_AUTEUR: &[&str] = &["Auteur", "Co-auteur"];
+
 // ──────────────────────────────────────────────────────────────
-// POST /api/livres : Creer un nouveau livre (multipart/form-data)
+// POST /api/livres : l'auteur dépose son document (multipart/form-data)
+//
+// Compte actif obligatoire. L'auteur du dépôt, l'état et les noms de fichiers
+// sont fixés ici, jamais lus dans la demande. Déposer vaut accord de parution.
 // ──────────────────────────────────────────────────────────────
 pub async fn creer_livre(
     pool: web::Data<PgPool>,
     upload_dir: web::Data<String>,
+    req: HttpRequest,
     mut payload: Multipart,
 ) -> Result<HttpResponse, ApiErreur> {
-    let mut titre: Option<String> = None;
-    let mut description: Option<String> = None;
-    let mut type_document: Option<String> = None;
-    let mut acces: Option<String> = None;
-    let mut info_auteur: Option<String> = None;
-    let mut date_publication: Option<String> = None;
-    let mut rapport_auteur: Option<String> = None;
-    let mut acceptation_diffusion: bool = false;
+    // Avant de lire le moindre octet de l'envoi.
+    let membre = membre_actif(pool.get_ref(), &req).await?;
+    let depots: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM media_content.livre WHERE cree_par = $1 AND created_at > NOW() - INTERVAL '24 hours'",
+    )
+    .bind(membre)
+    .fetch_one(pool.get_ref())
+    .await?;
+    if depots >= DEPOTS_PAR_JOUR {
+        return Err(ApiErreur::LimiteAtteinte("Vous avez beaucoup déposé aujourd’hui. Réessayez demain.".into()));
+    }
 
-    let mut image_couverture_url: Option<String> = None;
-    let mut document_pdf_url: Option<String> = None;
+    let mut titre = String::new();
+    let mut description = String::new();
+    let mut type_document = String::new();
+    let mut acces = String::new();
+    let mut info_auteur = String::new();
+    let mut date_publication = String::new();
+    let mut rapport_auteur = String::new();
+    let mut acceptation_diffusion = false;
+    let mut couverture: Option<Vec<u8>> = None;
+    let mut document: Option<Vec<u8>> = None;
 
     while let Some(item) = payload.next().await {
-        let mut field = item.map_err(|e| {
-            ApiErreur::Upload(format!("Erreur lecture multipart: {}", e))
-        })?;
-
-        let content_disposition = field.content_disposition().cloned();
-        let nom_champ = content_disposition
-            .as_ref()
-            .and_then(|cd| cd.get_name().map(|s| s.to_string()))
+        let mut field = item.map_err(|e| ApiErreur::Upload(format!("Erreur lecture multipart: {}", e)))?;
+        let nom_champ = field
+            .content_disposition()
+            .and_then(|cd| cd.get_name().map(str::to_string))
             .unwrap_or_default();
 
         match nom_champ.as_str() {
-            "titre" => titre = Some(lire_champ_texte(&mut field).await?),
-            "description" => description = Some(lire_champ_texte(&mut field).await?),
-            "type" | "type_document" => type_document = Some(lire_champ_texte(&mut field).await?),
-            "acces" => {
-                let valeur = lire_champ_texte(&mut field).await?;
-                acces = Some(mapper_acces_vers_db(&valeur));
-            }
-            "auteurBiblio" | "info_auteur" => {
-                info_auteur = Some(lire_champ_texte(&mut field).await?)
-            }
-            "datePublication" | "date_publication" => {
-                date_publication = Some(lire_champ_texte(&mut field).await?)
-            }
-            "rapport" | "rapport_auteur" => {
-                rapport_auteur = Some(lire_champ_texte(&mut field).await?)
-            }
+            "titre" => titre = ligne(&lire_texte(&mut field).await?),
+            "description" => description = paragraphe(&lire_texte(&mut field).await?),
+            "type" | "type_document" => type_document = ligne(&lire_texte(&mut field).await?),
+            "acces" => acces = mapper_acces_vers_db(&ligne(&lire_texte(&mut field).await?)),
+            "auteurBiblio" | "info_auteur" => info_auteur = paragraphe(&lire_texte(&mut field).await?),
+            "datePublication" | "date_publication" => date_publication = ligne(&lire_texte(&mut field).await?),
+            "rapport" | "rapport_auteur" => rapport_auteur = ligne(&lire_texte(&mut field).await?),
             "consent" | "acceptation_diffusion" => {
-                let val = lire_champ_texte(&mut field).await?;
-                acceptation_diffusion = val == "true" || val == "on" || val == "1";
+                let val = lire_texte(&mut field).await?;
+                acceptation_diffusion = matches!(val.trim(), "true" | "on" | "1");
             }
             "image" | "couverture" => {
-                let nom_original = content_disposition
-                    .as_ref()
-                    .and_then(|cd| cd.get_filename().map(|f| sanitize_filename::sanitize(f)))
-                    .unwrap_or_else(|| format!("{}.jpg", Uuid::new_v4()));
-
-                let nom_fichier = format!("{}_{}", Uuid::new_v4(), nom_original);
-                let chemin_complet = format!("{}/couvertures/{}", upload_dir.get_ref(), nom_fichier);
-
-                sauvegarder_fichier(&mut field, &chemin_complet).await?;
-                image_couverture_url = Some(format!("/uploads/couvertures/{}", nom_fichier));
+                couverture = Some(lire_octets(&mut field, COUVERTURE_MAX, "L'image de couverture dépasse 10 Mo.").await?);
             }
             "document" | "pdf" => {
-                let nom_original = content_disposition
-                    .as_ref()
-                    .and_then(|cd| cd.get_filename().map(|f| sanitize_filename::sanitize(f)))
-                    .unwrap_or_else(|| format!("{}.pdf", Uuid::new_v4()));
-
-                let nom_fichier = format!("{}_{}", Uuid::new_v4(), nom_original);
-                let chemin_complet = format!("{}/documents/{}", upload_dir.get_ref(), nom_fichier);
-
-                sauvegarder_fichier(&mut field, &chemin_complet).await?;
-                document_pdf_url = Some(format!("/uploads/documents/{}", nom_fichier));
+                document = Some(lire_octets(&mut field, PDF_MAX, "Le document dépasse 45 Mo.").await?);
             }
-            _ => {
-                log::warn!("Champ multipart inconnu ignore: {}", nom_champ);
-            }
+            _ => log::warn!("Champ multipart inconnu ignore: {}", nom_champ),
         }
     }
 
-    // Validation des champs obligatoires
-    let titre = titre.ok_or_else(|| ApiErreur::Validation("Le titre est obligatoire".into()))?;
-    let description = description
-        .ok_or_else(|| ApiErreur::Validation("La description est obligatoire".into()))?;
-    let type_document = type_document
-        .ok_or_else(|| ApiErreur::Validation("Le type de document est obligatoire".into()))?;
-    let acces = acces
-        .ok_or_else(|| ApiErreur::Validation("Le type d'acces est obligatoire".into()))?;
-    let info_auteur = info_auteur
-        .ok_or_else(|| ApiErreur::Validation("Les informations sur l'auteur sont obligatoires".into()))?;
-    let document_pdf_url = document_pdf_url
-        .ok_or_else(|| ApiErreur::Validation("Le document PDF est obligatoire".into()))?;
+    let refus = |message: &str| ApiErreur::Validation(message.into());
+    if titre.is_empty() || titre.chars().count() > 500 {
+        return Err(refus("Le titre est obligatoire (500 caractères au plus)"));
+    }
+    if description.is_empty() {
+        return Err(refus("La description est obligatoire"));
+    }
+    if info_auteur.is_empty() {
+        return Err(refus("Les informations sur l'auteur sont obligatoires"));
+    }
+    if !TYPES_DOCUMENT.contains(&type_document.as_str()) {
+        return Err(refus("Choisissez un type de document"));
+    }
+    if !matches!(acces.as_str(), "lecture_seule" | "lecture_telechargement") {
+        return Err(refus("Choisissez un type d'accès"));
+    }
+    if !QUALITES_AUTEUR.contains(&rapport_auteur.as_str()) {
+        return Err(refus("Seul l'auteur ou un co-auteur peut mettre ce document en ligne"));
+    }
+    if !acceptation_diffusion {
+        return Err(refus("Vous devez accepter la diffusion de cette publication"));
+    }
+    let document = document.ok_or_else(|| refus("Le document PDF est obligatoire"))?;
+    // La signature, jamais l'extension : ce dossier est servi tel quel.
+    if !document.starts_with(b"%PDF-") {
+        return Err(ApiErreur::Upload("Ce fichier n'est pas un PDF".into()));
+    }
+    // Toujours réencodée en JPEG, sans métadonnée.
+    let couverture = match couverture.filter(|c| !c.is_empty()) {
+        Some(octets) => Some(
+            web::block(move || crate::services::image_validation::photo_et_vignette(&octets))
+                .await
+                .map_err(|e| ApiErreur::Upload(format!("Traitement de l'image interrompu: {}", e)))?
+                .map_err(|e| ApiErreur::Upload(e.message()))?
+                .0,
+        ),
+        None => None,
+    };
+    let date_pub = NaiveDate::parse_from_str(&date_publication, "%Y-%m-%d").ok();
 
-    let date_pub = date_publication
-        .and_then(|d| NaiveDate::parse_from_str(&d, "%Y-%m-%d").ok());
+    let id = Uuid::new_v4();
+    let document_pdf_url = enregistrer(upload_dir.get_ref(), "documents", &format!("{id}.pdf"), document).await?;
+    let image_couverture_url = match couverture {
+        Some(octets) => Some(enregistrer(upload_dir.get_ref(), "couvertures", &format!("{id}.jpg"), octets).await?),
+        None => None,
+    };
 
-    let slug = generer_slug(&titre);
-
-    // TODO: Remplacer par l'ID de l'utilisateur authentifie
-    // Pour l'instant, on recupere ou cree un utilisateur de test
-    let cree_par = obtenir_ou_creer_utilisateur_test(pool.get_ref()).await?;
+    // Deux documents peuvent porter le même titre : l'adresse, elle, est unique.
+    // Coupée à 500 caractères : la colonne en tient 550, suffixe compris.
+    let base: String = generer_slug(&titre).chars().take(500).collect();
+    let slug = format!("{}-{}", base, &id.simple().to_string()[..8]);
 
     let query = format!(
         "INSERT INTO media_content.livre
-            (titre, slug, description, image_couverture_url, document_pdf_url,
+            (id, titre, slug, description, image_couverture_url, document_pdf_url,
              type_document, acces, info_auteur, date_publication,
              rapport_auteur, acceptation_diffusion, etat, cree_par)
-         VALUES ($1, $2, $3, $4, $5, $6, $7::media_content.acces_livre, $8, $9, $10, $11, 'publie', $12)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8::media_content.acces_livre, $9, $10, $11, TRUE, 'publie', $12)
          RETURNING {}",
         LIVRE_COLONNES
     );
 
-    let livre = sqlx::query_as::<_, Livre>(&query)
+    let resultat = sqlx::query_as::<_, Livre>(&query)
+        .bind(id)
         .bind(&titre)
         .bind(&slug)
         .bind(&description)
@@ -273,12 +298,21 @@ pub async fn creer_livre(
         .bind(&info_auteur)
         .bind(date_pub)
         .bind(&rapport_auteur)
-        .bind(acceptation_diffusion)
-        .bind(cree_par)
+        .bind(membre)
         .fetch_one(pool.get_ref())
-        .await?;
+        .await;
+    let livre = match resultat {
+        Ok(livre) => livre,
+        Err(e) => {
+            // Rien en base : aucun fichier ne doit rester.
+            for url in [Some(&document_pdf_url), image_couverture_url.as_ref()].into_iter().flatten() {
+                let _ = std::fs::remove_file(url.replacen("/uploads", upload_dir.get_ref(), 1));
+            }
+            return Err(e.into());
+        }
+    };
 
-    log::info!("Livre cree: {} ({})", livre.titre, livre.id);
+    log::info!("Livre depose par {}: {}", membre, livre.id);
 
     Ok(HttpResponse::Created().json(ApiResponse {
         success: true,
@@ -288,31 +322,44 @@ pub async fn creer_livre(
 }
 
 // ──────────────────────────────────────────────────────────────
-// DELETE /api/livres/{id} : Suppression douce d'un livre
+// DELETE /api/livres/{id} : l'auteur du dépôt retire son document (suppression
+// douce), ou l'équipe avec la permission « livre.supprimer ».
 // ──────────────────────────────────────────────────────────────
 pub async fn supprimer_livre(
     pool: web::Data<PgPool>,
+    req: HttpRequest,
     chemin: web::Path<Uuid>,
 ) -> Result<HttpResponse, ApiErreur> {
+    let membre = membre_actif(pool.get_ref(), &req).await?;
     let id = chemin.into_inner();
 
-    let resultat = sqlx::query(
+    let deposant: Uuid = sqlx::query_scalar(
+        "SELECT cree_par FROM media_content.livre WHERE id = $1 AND deleted_at IS NULL",
+    )
+    .bind(id)
+    .fetch_optional(pool.get_ref())
+    .await?
+    .ok_or_else(|| ApiErreur::NonTrouve(format!("Livre avec id {} non trouve", id)))?;
+
+    if deposant != membre {
+        let equipe = charger_permissions(pool.get_ref(), membre).await?.iter().any(|p| {
+            (p.type_ressource == "*" || p.type_ressource == "livre") && (p.action == "*" || p.action == "supprimer")
+        });
+        if !equipe {
+            return Err(ApiErreur::AccesInterdit("Seul l'auteur du dépôt peut retirer ce document".into()));
+        }
+    }
+
+    sqlx::query(
         "UPDATE media_content.livre
-         SET deleted_at = NOW(), etat = 'supprime'
+         SET deleted_at = NOW(), etat = 'supprime', updated_at = NOW()
          WHERE id = $1 AND deleted_at IS NULL",
     )
     .bind(id)
     .execute(pool.get_ref())
     .await?;
 
-    if resultat.rows_affected() == 0 {
-        return Err(ApiErreur::NonTrouve(format!(
-            "Livre avec id {} non trouve",
-            id
-        )));
-    }
-
-    log::info!("Livre supprime (soft): {}", id);
+    log::info!("Livre supprime (soft) par {}: {}", membre, id);
 
     Ok(HttpResponse::Ok().json(ApiResponse::<()> {
         success: true,
@@ -325,35 +372,36 @@ pub async fn supprimer_livre(
 // Fonctions utilitaires
 // ──────────────────────────────────────────────────────────────
 
-/// Lire le contenu texte d'un champ multipart
-async fn lire_champ_texte(field: &mut actix_multipart::Field) -> Result<String, ApiErreur> {
+/// Octets d'un champ, refusés dès que la borne est passée.
+async fn lire_octets(field: &mut actix_multipart::Field, max: usize, trop: &str) -> Result<Vec<u8>, ApiErreur> {
     let mut contenu = Vec::new();
     while let Some(chunk) = field.next().await {
         let data = chunk.map_err(|e| ApiErreur::Upload(format!("Erreur lecture champ: {}", e)))?;
+        if contenu.len() + data.len() > max {
+            return Err(ApiErreur::Upload(trop.into()));
+        }
         contenu.extend_from_slice(&data);
     }
-    String::from_utf8(contenu)
-        .map_err(|e| ApiErreur::Upload(format!("Encodage UTF-8 invalide: {}", e)))
+    Ok(contenu)
 }
 
-/// Sauvegarder un fichier uploade sur le disque local
-async fn sauvegarder_fichier(field: &mut actix_multipart::Field, chemin: &str) -> Result<(), ApiErreur> {
-    if let Some(parent) = std::path::Path::new(chemin).parent() {
-        std::fs::create_dir_all(parent)
-            .map_err(|e| ApiErreur::Upload(format!("Impossible de creer le repertoire: {}", e)))?;
-    }
+async fn lire_texte(field: &mut actix_multipart::Field) -> Result<String, ApiErreur> {
+    String::from_utf8(lire_octets(field, TEXTE_MAX, "Un texte est trop long.").await?)
+        .map_err(|_| ApiErreur::Upload("Encodage UTF-8 invalide".into()))
+}
 
-    let mut fichier = std::fs::File::create(chemin)
-        .map_err(|e| ApiErreur::Upload(format!("Impossible de creer le fichier: {}", e)))?;
-
-    while let Some(chunk) = field.next().await {
-        let data = chunk.map_err(|e| ApiErreur::Upload(format!("Erreur lecture fichier: {}", e)))?;
-        fichier
-            .write_all(&data)
-            .map_err(|e| ApiErreur::Upload(format!("Erreur ecriture fichier: {}", e)))?;
-    }
-
-    Ok(())
+/// Écrit un fichier sous un nom choisi par le serveur et rend son adresse.
+async fn enregistrer(racine: &str, dossier: &str, nom: &str, octets: Vec<u8>) -> Result<String, ApiErreur> {
+    let chemin = std::path::Path::new(racine).join(dossier);
+    let fichier = chemin.join(nom);
+    web::block(move || {
+        std::fs::create_dir_all(&chemin)?;
+        std::fs::write(&fichier, octets)
+    })
+    .await
+    .map_err(|e| ApiErreur::Upload(format!("Écriture interrompue: {}", e)))?
+    .map_err(|e| ApiErreur::Upload(format!("Impossible d'écrire le fichier: {}", e)))?;
+    Ok(format!("/uploads/{dossier}/{nom}"))
 }
 
 /// Mapper la valeur d'acces frontend vers la valeur de l'enum PostgreSQL
@@ -379,31 +427,4 @@ fn generer_slug(titre: &str) -> String {
         .split_whitespace()
         .collect::<Vec<&str>>()
         .join("-")
-}
-
-/// Obtenir ou creer un utilisateur de test pour le champ cree_par
-/// Temporaire : a remplacer par l'authentification reelle
-async fn obtenir_ou_creer_utilisateur_test(pool: &PgPool) -> Result<Uuid, ApiErreur> {
-    // Chercher un utilisateur existant
-    let existant: Option<(Uuid,)> = sqlx::query_as(
-        "SELECT id FROM iam.utilisateur WHERE email = 'test@uafricas.dev' AND deleted_at IS NULL LIMIT 1",
-    )
-    .fetch_optional(pool)
-    .await?;
-
-    if let Some((id,)) = existant {
-        return Ok(id);
-    }
-
-    // Creer un utilisateur de test
-    let nouvel_id: (Uuid,) = sqlx::query_as(
-        "INSERT INTO iam.utilisateur (nom, prenom, email, mot_de_passe_hash, etat)
-         VALUES ('Test', 'Utilisateur', 'test@uafricas.dev', 'hash_temporaire', 'actif')
-         RETURNING id",
-    )
-    .fetch_one(pool)
-    .await?;
-
-    log::info!("Utilisateur de test cree: {}", nouvel_id.0);
-    Ok(nouvel_id.0)
 }

@@ -42,11 +42,11 @@ const ACCES = [
   { valeur: 'Lecture', libelle: 'bibliotheque.numerique.lecture_seule' },
   { valeur: 'Téléchargeable', libelle: 'bibliotheque.numerique.telechargeable' },
 ]
-const RAPPORTS = ['Auteur', 'Co-auteur', 'Aucun']
+// Seul l'auteur met son travail en ligne : le serveur refuse toute autre qualité.
+const RAPPORTS = ['Auteur', 'Co-auteur']
 const CLES_RAPPORT: Record<string, string> = {
   'Auteur': 'bibliotheque.rapports.auteur',
   'Co-auteur': 'bibliotheque.rapports.co_auteur',
-  'Aucun': 'bibliotheque.rapports.aucun',
 }
 const libelleType = (v: string) => (CLES_TYPE_DOCUMENT[v] ? t(CLES_TYPE_DOCUMENT[v]!) : v)
 const libelleRapport = (v: string) => (CLES_RAPPORT[v] ? t(CLES_RAPPORT[v]!) : v)
@@ -99,6 +99,7 @@ const manqueEtape = (i: number): string | null => {
   }
   if (i === 2) {
     if (!f.auteurBiblio.trim()) return 'bibliotheque.depot.manques.auteur'
+    if (!f.rapport) return 'bibliotheque.depot.manques.rapport'
     if (!f.consent) return 'bibliotheque.depot.manques.consentement'
   }
   return null
@@ -260,6 +261,7 @@ watch(() => props.modelValue, (ouvert) => {
           <option value="">{{ t('bibliotheque.depot.champs.rapport_choisir') }}</option>
           <option v-for="r in RAPPORTS" :key="r" :value="r">{{ libelleRapport(r) }}</option>
         </AfricansChamp>
+        <p class="text-[14px]/[1.4] text-af-corps">{{ t('bibliotheque.depot.auteur_seul') }}</p>
 
         <label class="flex cursor-pointer items-start gap-3 text-[14px]/[1.4] text-af-corps">
           <input v-model="formulaire.consent" type="checkbox" class="mt-1 size-4 accent-af-chocolat" />

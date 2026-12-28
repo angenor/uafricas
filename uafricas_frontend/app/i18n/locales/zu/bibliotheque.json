@@ -63,8 +63,7 @@
   },
   "rapports": {
     "auteur": "Umbhali",
-    "co_auteur": "Umbhali ohlanganyelayo",
-    "aucun": "Lutho"
+    "co_auteur": "Umbhali ohlanganyelayo"
   },
   "depot": {
     "titre": "Layisha umbhalo",
@@ -104,10 +103,12 @@
       "acces": "Khetha uhlobo lokufinyelela.",
       "date": "Usuku lokushicilelwa luyadingeka.",
       "auteur": "Imininingwane ngombhali iyadingeka.",
-      "consentement": "Kufanele uvume ukuthi lokhu okushicilelwe kusatshalaliswe."
+      "consentement": "Kufanele uvume ukuthi lokhu okushicilelwe kusatshalaliswe.",
+      "rapport": "Sho ukuthi ungumbhali noma umbhali ohlanganyele."
     },
     "envoi_en_cours": "Iyathumela…",
-    "deposer": "Layisha"
+    "deposer": "Layisha",
+    "auteur_seul": "Umbhali noma umbhali ohlanganyele kuphela ongafaka idokhumenti ku-inthanethi."
   },
   "humaine": {
     "titre_page": "Humantech: Imitapo yolwazi yabantu | AfricanS",

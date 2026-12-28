@@ -63,8 +63,7 @@
   },
   "rapports": {
     "auteur": "ደራሲ",
-    "co_auteur": "ተባባሪ ደራሲ",
-    "aucun": "ምንም"
+    "co_auteur": "ተባባሪ ደራሲ"
   },
   "depot": {
     "titre": "ሰነድ አስገባ",
@@ -104,10 +103,12 @@
       "acces": "የተደራሽነት ዓይነት ይምረጡ።",
       "date": "የኅትመት ቀኑ ያስፈልጋል።",
       "auteur": "ስለ ደራሲው መረጃ ያስፈልጋል።",
-      "consentement": "ይህ ኅትመት እንዲሰራጭ መስማማት አለብዎት።"
+      "consentement": "ይህ ኅትመት እንዲሰራጭ መስማማት አለብዎት።",
+      "rapport": "ደራሲው ወይም ተባባሪ ደራሲ መሆንዎን ይግለጹ።"
     },
     "envoi_en_cours": "በመላክ ላይ…",
-    "deposer": "አስገባ"
+    "deposer": "አስገባ",
+    "auteur_seul": "ሰነድን መስመር ላይ ማስቀመጥ የሚችለው ደራሲው ወይም ተባባሪ ደራሲ ብቻ ነው።"
   },
   "humaine": {
     "titre_page": "Humantech: ሰብዓዊ ቤተ መጻሕፍት | AfricanS",

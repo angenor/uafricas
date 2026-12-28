@@ -63,8 +63,7 @@
   },
   "rapports": {
     "auteur": "Onye dere ya",
-    "co_auteur": "Onye so dee ya",
-    "aucun": "Ọ dịghị"
+    "co_auteur": "Onye so dee ya"
   },
   "depot": {
     "titre": "Bulite dọkụmentị",
@@ -104,10 +103,12 @@
       "acces": "Biko, họrọ ụdị ohere.",
       "date": "Ụbọchị mbipụta dị mkpa.",
       "auteur": "Ozi gbasara onye dere ya dị mkpa.",
-      "consentement": "Ị ga-ekwenyerịrị ka e kesaa mbipụta a."
+      "consentement": "Ị ga-ekwenyerịrị ka e kesaa mbipụta a.",
+      "rapport": "Kwuo ma ị bụ onye dere ya ma ọ bụ onye so dee ya."
     },
     "envoi_en_cours": "Ọ na-ezipu…",
-    "deposer": "Bulite"
+    "deposer": "Bulite",
+    "auteur_seul": "Naanị onye dere ya ma ọ bụ onye so dee ya nwere ike itinye akwụkwọ n’ịntanetị."
   },
   "humaine": {
     "titre_page": "Humantech: Ọbá akwụkwọ mmadụ | AfricanS",

@@ -63,8 +63,7 @@
   },
   "rapports": {
     "auteur": "Auteur",
-    "co_auteur": "Co-auteur",
-    "aucun": "Aucun"
+    "co_auteur": "Co-auteur"
   },
   "depot": {
     "titre": "Déposer un document",
@@ -104,10 +103,12 @@
       "acces": "Choisissez un type d'accès.",
       "date": "La date de publication est nécessaire.",
       "auteur": "Les informations sur l'auteur sont nécessaires.",
-      "consentement": "Vous devez accepter la diffusion de cette publication."
+      "consentement": "Vous devez accepter la diffusion de cette publication.",
+      "rapport": "Dites si vous êtes l’auteur ou un co-auteur."
     },
     "envoi_en_cours": "Envoi en cours…",
-    "deposer": "Déposer"
+    "deposer": "Déposer",
+    "auteur_seul": "Seul l’auteur ou un co-auteur peut mettre un document en ligne."
   },
   "humaine": {
     "titre_page": "Humantech : Bibliothèques humaines | AfricanS",

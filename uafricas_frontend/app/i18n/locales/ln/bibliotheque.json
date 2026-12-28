@@ -63,8 +63,7 @@
   },
   "rapports": {
     "auteur": "Mokomi",
-    "co_auteur": "Mokomi ya mibale",
-    "aucun": "Ata moko te"
+    "co_auteur": "Mokomi ya mibale"
   },
   "depot": {
     "titre": "Kotia mokanda",
@@ -104,10 +103,12 @@
       "acces": "Bopona ndenge ya bokoti.",
       "date": "Dati ya bopanzi esengeli.",
       "auteur": "Makambo na ntina ya mokomi esengeli.",
-      "consentement": "Bosengeli kondima ete bopanzi oyo epanzama."
+      "consentement": "Bosengeli kondima ete bopanzi oyo epanzama.",
+      "rapport": "Yebisa soki ozali mokomi to moto akomaki na ye elongo."
     },
     "envoi_en_cours": "Ezali kotindama…",
-    "deposer": "Kotia"
+    "deposer": "Kotia",
+    "auteur_seul": "Kaka mokomi to moto akomaki na ye elongo nde akoki kotya mokanda na internet."
   },
   "humaine": {
     "titre_page": "Humantech : Bibliotɛki ya bato | AfricanS",

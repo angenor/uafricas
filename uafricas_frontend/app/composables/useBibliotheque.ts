@@ -112,6 +112,21 @@ export const useBibliotheque = () => {
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBaseUrl as string
   const { t } = useI18n({ useScope: 'global' })
+  const userStore = useUserStore()
+  const { refreshAccessToken } = useAuth()
+
+  /** Dépôt et retrait exigent un compte ; le jeton est renouvelé une fois sur 401. */
+  const appelMembre = async <T>(chemin: string, options: { method: 'POST' | 'DELETE', body: FormData | object }): Promise<T> => {
+    const lancer = () => $fetch<T>(`${apiBase}${chemin}`, {
+      ...options,
+      headers: userStore.accessToken ? { Authorization: `Bearer ${userStore.accessToken}` } : {},
+    }) as Promise<T>
+    try { return await lancer() }
+    catch (e: any) {
+      if ((e?.status ?? e?.statusCode) === 401 && await refreshAccessToken()) return await lancer()
+      throw e
+    }
+  }
 
   const chargement = ref(false)
   const erreur = ref<string | null>(null)
@@ -210,13 +225,7 @@ export const useBibliotheque = () => {
       }
       data.append('document', pdfFichier)
 
-      const reponse = await $fetch<ApiResponse<LivreAPI>>(
-        `${apiBase}/api/livres`,
-        {
-          method: 'POST',
-          body: data,
-        },
-      )
+      const reponse = await appelMembre<ApiResponse<LivreAPI>>('/api/livres', { method: 'POST', body: data })
 
       if (!reponse.success || !reponse.data) {
         throw new Error(reponse.error || t('bibliotheque.erreurs.creation_livre'))
@@ -243,10 +252,7 @@ export const useBibliotheque = () => {
     erreur.value = null
 
     try {
-      const reponse = await $fetch<ApiResponse<null>>(
-        `${apiBase}/api/livres/${id}`,
-        { method: 'DELETE' },
-      )
+      const reponse = await appelMembre<ApiResponse<null>>(`/api/livres/${id}`, { method: 'DELETE', body: {} })
 
       return reponse.success
     }

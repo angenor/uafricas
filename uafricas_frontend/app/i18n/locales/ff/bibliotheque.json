@@ -63,8 +63,7 @@
   },
   "rapports": {
     "auteur": "Binndoowo",
-    "co_auteur": "Kawtal binndoowo",
-    "aucun": "Alaa"
+    "co_auteur": "Kawtal binndoowo"
   },
   "depot": {
     "titre": "Waɗ dokimaa",
@@ -104,10 +103,12 @@
       "acces": "Suɓee sifaa naatgol.",
       "date": "Ñalnde bayyingol ina waɗi.",
       "auteur": "Kabaruuji binndoowo ina waɗi.",
-      "consentement": "Ina haani on jaɓa yaajnugol bayyinal ngal."
+      "consentement": "Ina haani on jaɓa yaajnugol bayyinal ngal.",
+      "rapport": "Haal so a ko binndoowo walla binndidoowo."
     },
     "envoi_en_cours": "Ina nelda…",
-    "deposer": "Waɗ"
+    "deposer": "Waɗ",
+    "auteur_seul": "Binndoowo walla binndidoowo tan waawi yowde winndannde e internet."
   },
   "humaine": {
     "titre_page": "Humantech : Cuuɗi defte aadee | AfricanS",
