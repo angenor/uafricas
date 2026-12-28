@@ -52,7 +52,11 @@ const seConnecter = () => redirigerVersConnexion(route.fullPath)
 // ── Titre et aperçu sur les réseaux ─────────────────────────────────────────
 const DESCRIPTION = 'Qu’est-ce qui freine l’Afrique ? Proposez votre solution.'
 const idIdee = computed(() => /^idee\/([0-9a-f-]{36})$/i.exec(chemin.value)?.[1] ?? null)
-const { data: apercu } = await useAsyncData('ideaforces-apercu', async () => {
+// Sans `await` : le serveur attend quand même la donnée avant d'écrire la page
+// (useAsyncData s'inscrit au préchargement), et la page ne suspend pas son setup.
+// Un setup suspendu, avec Vue 3.5.26, laissait un contexte global accroché et
+// remplissait la mémoire du serveur (panne du 27 décembre 2026).
+const { data: apercu } = useAsyncData('ideaforces-apercu', async () => {
   if (!import.meta.server || !idIdee.value) return null
   // Au rendu, le serveur Nuxt joint l’API par son adresse interne.
   const interne = ((config as Record<string, unknown>).ssrApiBaseUrl as string) || apiBase
