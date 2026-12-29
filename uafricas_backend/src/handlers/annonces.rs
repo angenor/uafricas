@@ -782,6 +782,7 @@ pub async fn creer_annonce_membre(
     payload: Multipart,
 ) -> Result<HttpResponse, ApiErreur> {
     let moi = utilisateur_courant(&req)?;
+    crate::handlers::marche::exiger_orange(pool.get_ref(), moi).await?;
     let (champs, photos) = parser_multipart_annonce(payload).await?;
 
     // ── Validations (frontière) ──
@@ -979,6 +980,7 @@ pub async fn contacter_auteur(
     body: web::Json<ContacterAuteurRequest>,
 ) -> Result<HttpResponse, ApiErreur> {
     let moi = utilisateur_courant(&req)?;
+    crate::handlers::marche::exiger_orange(pool.get_ref(), moi).await?;
     let annonce_id = chemin.into_inner();
 
     let contenu = body.message.trim().to_string();

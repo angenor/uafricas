@@ -7,7 +7,7 @@ use sqlx::FromRow;
 use uuid::Uuid;
 
 /// Types d'acteurs de l'annuaire (CHECK `ck_acteur_type`).
-pub const TYPES_ACTEUR: [&str; 7] = [
+pub const TYPES_ACTEUR: [&str; 16] = [
     "autorite_commerce",
     "chambre_commerce",
     "organisme_filiere",
@@ -15,7 +15,20 @@ pub const TYPES_ACTEUR: [&str; 7] = [
     "vendeur",
     "transporteur",
     "transitaire",
+    // Migration 120
+    "douane",
+    "sante_vegetale",
+    "promotion_export",
+    "paiement_assurance",
+    "juriste_interprete",
+    "acheteur",
+    "entrepot",
+    "port_chargeur",
+    "autre_metier",
 ];
+
+/// Les régions où une organisation peut travailler (CHECK `ck_acteur_zone`).
+pub const UNIONS: [&str; 7] = ["CEDEAO", "UEMOA", "CEMAC", "EAC", "SADC", "COMESA", "SACU"];
 
 /// Seuls ces types peuvent opérer à l'échelle du continent (CHECK `ck_acteur_portee_type`).
 pub const TYPES_CONTINENTAUX: [&str; 3] = ["vendeur", "transporteur", "transitaire"];
@@ -80,6 +93,13 @@ pub const ACTEUR_COLONNES: &str = "
     a.ville, a.adresse, a.telephone, a.email, a.site_web, a.logo_url,
     a.etat, a.motif_refus, a.cree_par, a.created_at,
     a.origine, a.source_url, a.valide_at,
+    a.metier_libre, a.licence, a.zone, a.union_code, a.modes, a.produits_libres,
+    CASE WHEN a.origine = 'inscription' THEN marketplace.niveau_compte(a.cree_par) END AS niveau,
+    COALESCE((
+        SELECT json_agg(json_build_array(lower(x.code_iso2), lower(y.code_iso2)))
+        FROM marketplace.acteur_route ar JOIN shared.pays x ON x.id = ar.de_id JOIN shared.pays y ON y.id = ar.vers_id
+        WHERE ar.acteur_id = a.id
+    ), '[]'::json)::text AS routes_json,
     COALESCE((
         SELECT json_agg(json_build_object('id', f.id, 'slug', f.slug, 'nom', f.nom) ORDER BY f.nom)
         FROM marketplace.acteur_filiere af
@@ -110,6 +130,14 @@ pub struct ActeurRow {
     pub origine: String,
     pub source_url: Option<String>,
     pub valide_at: Option<DateTime<Utc>>,
+    pub metier_libre: Option<String>,
+    pub licence: Option<String>,
+    pub zone: String,
+    pub union_code: Option<String>,
+    pub modes: Vec<String>,
+    pub produits_libres: Vec<String>,
+    pub niveau: Option<i16>,
+    pub routes_json: String,
     pub filieres_json: String,
 }
 
@@ -135,6 +163,22 @@ pub struct ActeurResponse {
     pub site_web: Option<String>,
     pub logo_url: Option<String>,
     pub filieres: Vec<FiliereRef>,
+    /// Métier écrit par l'organisation (`autre_metier`)
+    pub metier_libre: Option<String>,
+    pub licence: Option<String>,
+    /// `pays`, `region` (avec `union_code`) ou `afrique`
+    pub zone: String,
+    pub union_code: Option<String>,
+    pub modes: Vec<String>,
+    pub produits_libres: Vec<String>,
+    /// Trajets faits souvent : `[["ci", "sn"], …]`
+    pub routes: serde_json::Value,
+    /// Niveau de confiance du compte qui tient la fiche ; absent d'une fiche publique
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub niveau: Option<i16>,
+    /// Le membre qui tient la fiche, pour lui écrire ou la signaler
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub membre_id: Option<Uuid>,
     /// `inscription` (tenue par l'organisation) ou `publique` (rédigée par
     /// l'équipe d'après `source_url`, pas encore reprise par l'organisation).
     pub origine: String,
@@ -173,6 +217,15 @@ impl ActeurRow {
             site_web: self.site_web,
             logo_url: self.logo_url,
             filieres: serde_json::from_str(&self.filieres_json).unwrap_or_default(),
+            metier_libre: self.metier_libre,
+            licence: self.licence,
+            zone: self.zone,
+            union_code: self.union_code,
+            modes: self.modes,
+            produits_libres: self.produits_libres,
+            routes: serde_json::from_str(&self.routes_json).unwrap_or_default(),
+            niveau: self.niveau,
+            membre_id: (self.origine == "inscription").then_some(self.cree_par),
             origine: self.origine,
             source_url: self.source_url,
             valide_at: self.valide_at,
@@ -198,6 +251,18 @@ pub struct ActeurSaisie {
     pub site_web: Option<String>,
     #[serde(default)]
     pub filieres: Vec<Uuid>,
+    // Migration 120 : absents d'une saisie ancienne
+    pub metier_libre: Option<String>,
+    pub licence: Option<String>,
+    pub zone: Option<String>,
+    pub union_code: Option<String>,
+    #[serde(default)]
+    pub modes: Vec<String>,
+    #[serde(default)]
+    pub produits_libres: Vec<String>,
+    /// Paires de codes ISO2
+    #[serde(default)]
+    pub routes: Vec<(String, String)>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -207,6 +272,9 @@ pub struct ActeurQuery {
     pub pays: Option<String>,
     /// Slug de filière
     pub filiere: Option<String>,
+    /// Trajet (codes ISO2) : ceux qui le déclarent
+    pub de: Option<String>,
+    pub vers: Option<String>,
     pub recherche: Option<String>,
     pub page: Option<i64>,
     pub par_page: Option<i64>,

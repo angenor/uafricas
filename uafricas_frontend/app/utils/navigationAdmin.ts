@@ -23,6 +23,10 @@ export type CleFileAdmin =
   | 'participations'
   | 'repliques'
   | 'acteurs_zlecaf'
+  | 'marche_comptes'
+  | 'marche_seconds'
+  | 'marche_donnees'
+  | 'marche_desk'
   | 'annonces'
   | 'partenariats'
   | 'publicites'
@@ -309,6 +313,12 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
         entrees: [
           { libelle: 'Annonces du marché', icone: 'store', route: '/admin/annonces', file: 'annonces', filtre: { etat: 'en_attente' }, attente: ['annonce du marché en attente', 'annonces du marché en attente'], motsCles: ['marketplace'] },
           { libelle: 'Acteurs ZLECAf', icone: 'building', route: '/admin/zlecaf/acteurs', file: 'acteurs_zlecaf', attente: ['acteur AfroZmarket à vérifier', 'acteurs AfroZmarket à vérifier'], motsCles: ['annuaire', 'fiches'] },
+          { libelle: 'Comptes suspendus', icone: 'user-shield', route: '/admin/zlecaf/confiance?onglet=comptes', file: 'marche_comptes', attente: ['compte AfroZmarket suspendu', 'comptes AfroZmarket suspendus'], motsCles: ['confiance', 'signalements', 'arnaque', 'exclure'] },
+          { libelle: 'Seconds contrôles', icone: 'clipboard-check', route: '/admin/zlecaf/confiance?onglet=seconds', file: 'marche_seconds', attente: ['second contrôle AfroZmarket', 'seconds contrôles AfroZmarket'], motsCles: ['vérificateurs', 'compte vert'] },
+          { libelle: 'Données à relire', icone: 'list-check', route: '/admin/zlecaf/confiance?onglet=donnees', file: 'marche_donnees', attente: ['information AfroZmarket à relire', 'informations AfroZmarket à relire'] },
+          { libelle: 'Desk du marché', icone: 'comments', route: '/admin/zlecaf/confiance?onglet=desk', file: 'marche_desk', attente: ['question au desk AfroZmarket', 'questions au desk AfroZmarket'] },
+          { libelle: 'Vérificateurs', icone: 'user-check', route: '/admin/zlecaf/confiance?onglet=verificateurs', motsCles: ['tiers', 'agrément', 'compte vert'] },
+          { libelle: 'Opérateurs de paiement', icone: 'money-bill', route: '/admin/zlecaf/confiance?onglet=operateurs', motsCles: ['payer', 'mobile money', 'validation'] },
           { libelle: 'Filières par pays', icone: 'seedling', route: '/admin/zlecaf/filieres' },
           { libelle: 'Lancement par pays', icone: 'user-check', route: '/admin/zlecaf/lancement', motsCles: ['référents', 'ouvert', 'bientôt'] },
           { libelle: 'Revendications', icone: 'hand', route: '/admin/zlecaf/revendications', motsCles: ['c’est mon organisation', 'reprise de fiche'] },

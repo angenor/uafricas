@@ -28,6 +28,7 @@ export const NAV_COMPTE: EntreeCompte[] = [
   { libelle: 'Mes activités', cle: 'coquille.compte.activites', aide: 'coquille.compte.aide.activites', dessin: 'device-gamepad-2', clair: '#DDEBDA', fonce: '#187A18', vers: '/mon-compte/activites', icone: 'fa-solid fa-gamepad', dansLeMenu: true },
   { libelle: 'Mes ami(e)s', cle: 'coquille.compte.amis', aide: 'coquille.compte.aide.amis', dessin: 'users', clair: '#DFE0EE', fonce: '#2B2D6E', vers: '/mon-compte/amis', icone: 'fa-solid fa-user-check', dansLeMenu: true },
   { libelle: 'Mes contributions', cle: 'coquille.compte.contributions', aide: 'coquille.compte.aide.contributions', dessin: 'notebook', clair: '#FBE3D5', fonce: '#B5481F', vers: '/mon-compte/contributions', icone: 'fa-solid fa-clipboard-list', dansLeMenu: true },
+  { libelle: 'Mon marché', cle: 'afrozmarket.barre.moi', aide: 'afrozmarket.moi.aide', dessin: 'building-store', clair: '#FBEACB', fonce: '#8A4B00', vers: '/marche-africain/mon-marche', icone: 'fa-solid fa-store', dansLeMenu: true },
   { libelle: 'Mes supports médias', cle: 'coquille.compte.mes_supports', vers: '/mon-compte/mes-supports', icone: 'fa-solid fa-tv' },
   { libelle: 'Invitations médias', cle: 'coquille.compte.invitations_medias', vers: '/mon-compte/invitations-medias', icone: 'fa-solid fa-envelope' },
   { libelle: 'Propositions médias', cle: 'coquille.compte.propositions_medias', vers: '/mon-compte/propositions-medias', icone: 'fa-solid fa-paper-plane' },

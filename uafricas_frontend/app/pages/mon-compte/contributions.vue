@@ -169,6 +169,7 @@ const libelleTypeContribution = (type: string) => (TYPES_CONTRIBUTION[type] ? t(
     </template>
 
     <div class="flex flex-col gap-5">
+      <MarcheAzmMesContributions />
       <p v-if="!chargement" class="text-[14px]/[1.4] text-af-atone">
         <i18n-t scope="global" :keypath="filtreActif ? 'compte.contributions.decompte_filtre' : 'compte.contributions.decompte'" :plural="total" tag="span">
           <template #n><span class="font-bold text-af-encre">{{ total }}</span></template>

@@ -1,448 +1,143 @@
 <script setup lang="ts">
 /**
- * Entrée d'AfroZmarket (`/marche-africain`), volet ZLECAf : la carte des filières de chaque pays et
- * l'annuaire des acteurs du commerce africain (autorités, chambres de
- * commerce, organismes de filière, normes, vendeurs, transporteurs,
- * transitaires). Un clic sur un pays ouvre sa page.
- *
- * Elle était sous `/marche-africain/zlecaf`, derrière les annonces : on
- * entrait par une liste vide. L'ancienne adresse redirige ici.
- *
- * Étape 2 de la refonte : une seule barre de filtres (filière, pays, type
- * d'acteur) au-dessus de la carte, qui règle la carte ET l'annuaire ; les
- * filières les plus répandues en vignettes ; une légende dans la carte ; les
- * pays d'une filière en tuiles (drapeau, rang de la filière dans le pays).
+ * L'accueil d'AfroZmarket : une phrase pour dire son besoin, puis ce que les
+ * vrais chiffres permettent (pays du jour, produits phares, places à prendre).
  */
-import {
-  useZlecaf, TYPES_ACTEUR, FAMILLES_FILIERE, ICONES_FAMILLE,
-  type ActeurAPI, type FiliereAPI, type PaysCarteAPI,
-} from '~/composables/useZlecaf'
+import type { AnnonceMarche } from '~/composables/useMarche'
+import type { Besoin } from '~/marche/comprendre'
+import { km, type Iso } from '~/marche/calculs'
+import { FAMILLES_ACTEUR, ICONE_ACTEUR } from '~/marche/metiers'
 
-definePageMeta({ layout: false })
-useHead({
-  title: 'AfroZmarket : filières et annuaire de la ZLECAf | AfricanS',
-  meta: [{
-    name: 'description',
-    content: 'Les filières de chaque pays d’Afrique et l’annuaire des acteurs du commerce continental : autorités, chambres de commerce, normes, vendeurs, transporteurs et transitaires.',
-  }],
-})
-
-const { listerFilieres, carte, listerActeurs, mesPaysReferent } = useZlecaf()
-const userStore = useUserStore()
-const { redirigerVersConnexion } = useAuth()
-
-const filieres = ref<FiliereAPI[]>([])
-const pays = ref<PaysCarteAPI[]>([])
+definePageMeta({ layout: 'marche' })
+const { x, appel, atlas, nom, le, nomFiliere, montant, reponse, charger, nb, kilometres } = useMarche()
+const { formaterDate } = useFormatLocale()
+useHead({ title: () => `${x('accueil.titre_page')} | AfricanS`, meta: [{ name: 'description', content: () => x('accueil.description') }] })
+useApercuSocial(() => ({ titre: x('accueil.titre_page'), description: x('accueil.description') }))
+const R = '/marche-africain'
 const route = useRoute()
-const filiere = ref(typeof route.query.filiere === 'string' ? route.query.filiere : '')
+const mien = useMonPays()
 
-const acteurs = ref<ActeurAPI[]>([])
-const total = ref(0)
-const page = ref(1)
-const chargement = ref(true)
-const filtres = reactive({ type_acteur: '', pays: '', recherche: '' })
+/* Ancienne entrée : `/marche-africain?filiere=cacao` montrait la carte d'une filière. */
+if (typeof route.query.filiere === 'string' && /^[a-z-]+$/.test(route.query.filiere)) await navigateTo(`${R}/filieres/${route.query.filiere}`, { redirectCode: 301 })
 
-const inscriptionOuverte = ref(false)
-const decouverteOuverte = ref(false)
-const confirmation = ref(false)
+const b = ref<Besoin | null>(null)
+const teintes = computed(() => ({ ...(b.value?.a ? { [b.value.a]: 't-de' } : {}), ...(b.value?.b ? { [b.value.b]: 't-vers' } : {}) }))
+const trajet = computed<Array<[Iso, Iso]>>(() => (b.value?.a && b.value.b ? [[b.value.a, b.value.b]] : []))
+const dit = computed(() => (b.value?.a && b.value.b && b.value.f ? reponse(b.value.a, b.value.b, b.value.f) : null))
+const portes = [['vendre', 'building-store', `${R}/guichet?sens=vendre`], ['acheter', 'package', `${R}/guichet?sens=acheter`], ['transporter', 'truck', `${R}/annuaire?famille=transit`]] as const
 
-const parIso = computed(() => Object.fromEntries(pays.value.map(p => [p.code_iso2.toLowerCase(), p])))
-const filiereChoisie = computed(() => filieres.value.find(f => f.slug === filiere.value))
+/* ---- un pays par jour ---- */
+const chezMoi = computed(() => mien.value || 'ci')
+const decalage = ref(0)
+const choisi = ref('')
+const jour = computed(() => choisi.value || atlas.value?.paysDuJour(chezMoi.value, decalage.value) || '')
+const chance = computed(() => (atlas.value && jour.value ? atlas.value.chance(chezMoi.value, jour.value) : null))
+const choisirJour = (c: string) => { if (c !== chezMoi.value) choisi.value = c }
 
-const chargerCarte = async () => {
-  pays.value = (await carte(filiere.value || undefined)) ?? []
-}
-
-const chargerActeurs = async () => {
-  chargement.value = true
-  try {
-    const res = await listerActeurs({ ...filtres, filiere: filiere.value, page: page.value })
-    acteurs.value = res?.acteurs ?? []
-    total.value = res?.total ?? 0
-  }
-  finally {
-    chargement.value = false
-  }
-}
-
-const paysOuverts = computed(() => pays.value.filter(p => p.lancement === 'ouvert'))
-const estReferent = ref(false)
-
-onMounted(async () => {
-  if (userStore.isAuthenticated) {
-    mesPaysReferent().then(p => { estReferent.value = Boolean(p?.length) }).catch(() => {})
-  }
-  // La carte ne montre que ce que des pays produisent : les filières seulement
-  // achetées (céréales, médicaments…) vivent sur leurs pages et au guichet.
-  filieres.value = ((await listerFilieres()) ?? []).filter(f => f.nb_pays > 0)
-  await Promise.all([chargerCarte(), chargerActeurs()])
+/* ---- produits phares ---- */
+const vu = ref('')
+const mode = ref<'acheter' | 'vendre'>('acheter')
+const VITRINE = ['cacao', 'cafe', 'anacarde', 'coton', 'peche', 'betail', 'the', 'or']
+const duPays = computed(() => {
+  if (!atlas.value || !vu.value) return []
+  return mode.value === 'acheter' ? (atlas.value.ventes[vu.value] ?? []).slice(0, 8).map(f => ({ f, v: undefined as number | undefined })) : (atlas.value.achats[vu.value] ?? []).slice(0, 8).map(l => ({ f: l[0], v: l[1] }))
 })
+const lienProduit = (f: string) => !vu.value ? `${R}/filieres/${f}` : vu.value === mien.value || !mien.value ? `${R}/filieres/${f}` : mode.value === 'acheter' ? `${R}/route/${vu.value}-${mien.value}?produit=${f}&sens=acheter` : `${R}/route/${mien.value}-${vu.value}?produit=${f}`
 
-// La recherche du bandeau peut viser une filière alors qu'on est déjà ici.
-watch(() => route.query.filiere, (valeur) => {
-  const v = typeof valeur === 'string' ? valeur : ''
-  if (v !== filiere.value) filiere.value = v
-})
+const places = computed(() => atlas.value?.placesAccueil() ?? [])
+const toutes = ref(false)
 
-watch(filiere, (valeur) => {
-  // L'URL garde la filière : on partage « où trouve-t-on le cacao ? ».
-  navigateTo({ query: valeur ? { filiere: valeur } : {} }, { replace: true })
-  page.value = 1
-  chargerCarte()
-  chargerActeurs()
-})
+/* ---- annonces, desk, annuaire ---- */
+const genre = ref('')
+const { data: annonces } = useAsyncData('azm-accueil-annonces', () => appel<{ annonces: AnnonceMarche[] }>('GET', `/annonces?par_page=4${genre.value ? `&genre=${genre.value}` : ''}`).catch(() => ({ annonces: [] })), { server: false, watch: [genre] })
+const { data: comptes } = useAsyncData('azm-accueil-metiers', () => appel<{ types: Record<string, number>, total: number, pays: number }>('GET', '/annuaire/comptes').catch(() => null), { server: false })
 
-let minuterie: ReturnType<typeof setTimeout> | undefined
-watch(() => [filtres.type_acteur, filtres.pays], () => {
-  page.value = 1
-  chargerActeurs()
-})
-watch(() => filtres.recherche, () => {
-  clearTimeout(minuterie)
-  minuterie = setTimeout(() => {
-    page.value = 1
-    chargerActeurs()
-  }, 300)
-})
-watch(page, chargerActeurs)
-
-const totalPages = computed(() => Math.max(1, Math.ceil(total.value / 20)))
-
-/** Sans filière : teinte selon que le pays a des filières. Avec : celles qui l'ont ressortent. */
-const couleur = (_v: number, iso: string): string => {
-  const p = parIso.value[iso]
-  if (!p) return 'var(--color-af-bordure)'
-  if (filiere.value) return p.a_filiere ? 'var(--color-af-chocolat)' : 'var(--color-af-bordure)'
-  return p.nb_filieres > 0 ? 'var(--color-af-atone-2)' : 'var(--color-af-bordure)'
-}
-const libelleBulle = (_v: number, iso: string): string => {
-  const p = parIso.value[iso]
-  if (!p) return ''
-  const n = p.nb_acteurs
-  return `${p.nb_filieres} filière${p.nb_filieres > 1 ? 's' : ''} · ${n} acteur${n > 1 ? 's' : ''}`
-}
-const estCliquable = (iso: string) => Boolean(parIso.value[iso])
-const ouvrirPays = (iso: string) => navigateTo(`/marche-africain/zlecaf/${iso.toLowerCase()}`)
-
-const filieresParFamille = computed(() => {
-  const groupes: Record<string, FiliereAPI[]> = {}
-  for (const f of filieres.value) (groupes[f.famille] ??= []).push(f)
-  return Object.entries(FAMILLES_FILIERE)
-    .filter(([cle]) => groupes[cle]?.length)
-    .map(([cle, libelle]) => ({ cle, libelle, filieres: groupes[cle]! }))
-})
-
-/** Les pays de la filière choisie, de celui où elle compte le plus au moins. */
-const paysAvecFiliere = computed(() =>
-  pays.value
-    .filter(p => p.a_filiere)
-    .sort((a, b) => (a.rang_filiere ?? 99) - (b.rang_filiere ?? 99) || a.nom.localeCompare(b.nom)))
-
-/** Les 8 filières présentes dans le plus de pays : l'entrée la plus courte. */
-const filieresVedettes = computed(() =>
-  [...filieres.value].sort((a, b) => b.nb_pays - a.nb_pays || a.nom.localeCompare(b.nom)).slice(0, 8))
-const basculerFiliere = (slug: string) => { filiere.value = filiere.value === slug ? '' : slug }
-
-const paysChoisi = computed(() => pays.value.find(p => p.code_iso2 === filtres.pays))
-const legende = computed(() => {
-  if (filiereChoisie.value) {
-    const n = paysAvecFiliere.value.length
-    return `En brun, ${n} pays où « ${filiereChoisie.value.nom} » compte parmi les principales filières.`
-  }
-  return 'En gris foncé, les pays dont les filières sont renseignées.'
-})
-
-const reinitialiser = () => {
-  filtres.type_acteur = ''
-  filtres.pays = ''
-  filtres.recherche = ''
-  filiere.value = ''
-}
-
-const sInscrire = () => {
-  if (!userStore.isAuthenticated) return redirigerVersConnexion()
-  inscriptionOuverte.value = true
-}
-const onEnregistre = () => {
-  inscriptionOuverte.value = false
-  confirmation.value = true
-}
+const RESEAU = [['briefcase', 'expert', '/afrodiapertise'], ['books', 'etudes', '/bibliotheque/numerique'], ['map-pin', 'pays', '/afripulse'], ['language', 'langues', '/afrolang'], ['calendar', 'ateliers', '/evenements'], ['coin', 'projets', '/africantives'], ['bulb', 'idees', '/universite/gouvernance/ideaforces'], ['thumb-up', 'pratiques', '/universite/gouvernance/goodways']] as const
+onMounted(charger)
 </script>
 
 <template>
-  <NuxtLayout name="africans">
-    <template #bandeau>
-      <MarcheBandeau @aide="decouverteOuverte = true" />
-    </template>
-
-    <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'AfroZmarket' }]">
-        <template #centre><MarcheVolets /></template>
-        <template #action>
-          <AfricansBouton icone="fa-solid fa-plus" @click="sInscrire">Inscrire mon organisation</AfricansBouton>
-        </template>
-      </AfricansFilAriane>
-    </template>
-
-    <div class="flex flex-col gap-10">
-      <section class="flex flex-col gap-3" aria-labelledby="titre-guichet">
-        <h2 id="titre-guichet" class="text-[22px]/[1.3] text-af-encre">Commercer d’un pays à l’autre</h2>
-        <MarchePhraseGuichet compact />
-      </section>
-
-      <section class="flex flex-col gap-4" aria-labelledby="titre-carte">
+  <div>
+    <header class="tete hero deux">
+      <div class="w">
         <div>
-          <h2 id="titre-carte" class="text-[22px]/[1.3] text-af-encre">La carte des filières</h2>
-          <p class="mt-1 max-w-prose text-[14px]/[1.5] text-af-corps">
-            Ce que chaque pays produit et exporte. Choisissez une filière pour voir où elle se trouve,
-            ou un pays pour ouvrir sa page.
-          </p>
-        </div>
-
-        <!-- Une seule barre : elle règle la carte et l'annuaire. -->
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <label class="flex min-w-0 flex-col gap-1">
-            <span class="text-[12px]/[1.4] font-semibold text-af-atone uppercase">Filière</span>
-            <select
-              v-model="filiere"
-              class="w-full min-w-0 h-10 rounded border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
-            >
-              <option value="">Toutes les filières</option>
-              <optgroup v-for="g in filieresParFamille" :key="g.cle" :label="g.libelle">
-                <option v-for="f in g.filieres" :key="f.slug" :value="f.slug">{{ f.nom }} ({{ f.nb_pays }})</option>
-              </optgroup>
-            </select>
-          </label>
-          <label class="flex min-w-0 flex-col gap-1">
-            <span class="text-[12px]/[1.4] font-semibold text-af-atone uppercase">Pays</span>
-            <select
-              v-model="filtres.pays"
-              class="w-full min-w-0 h-10 rounded border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
-            >
-              <option value="">Tous les pays</option>
-              <option v-for="p in pays" :key="p.id" :value="p.code_iso2">{{ p.nom }}</option>
-            </select>
-          </label>
-          <label class="flex min-w-0 flex-col gap-1">
-            <span class="text-[12px]/[1.4] font-semibold text-af-atone uppercase">Type d’acteur</span>
-            <select
-              v-model="filtres.type_acteur"
-              class="w-full min-w-0 h-10 rounded border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
-            >
-              <option value="">Tous les acteurs</option>
-              <option v-for="ta in TYPES_ACTEUR" :key="ta.valeur" :value="ta.valeur">{{ ta.pluriel }}</option>
-            </select>
-          </label>
-        </div>
-
-        <!-- Les filières les plus répandues, à portée d'un clic -->
-        <ul class="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Filières les plus répandues">
-          <li v-for="f in filieresVedettes" :key="f.slug">
-            <button
-              type="button"
-              class="flex w-full items-center gap-3 rounded border px-3 py-2.5 text-start transition focus-visible:outline-2 focus-visible:outline-af-chocolat"
-              :class="filiere === f.slug ? 'border-af-chocolat bg-af-chocolat text-af-surface' : 'border-af-bordure bg-af-surface text-af-encre hover:border-af-chocolat'"
-              :aria-pressed="filiere === f.slug"
-              @click="basculerFiliere(f.slug)"
-            >
-              <font-awesome-icon :icon="ICONES_FAMILLE[f.famille] ?? 'fa-solid fa-seedling'" class="size-4 shrink-0" :class="filiere === f.slug ? '' : 'text-af-chocolat'" />
-              <span class="min-w-0">
-                <span class="block truncate text-[14px]/[1.3] font-semibold">{{ f.nom }}</span>
-                <span class="block text-[12px]/[1.3] tabular-nums" :class="filiere === f.slug ? '' : 'text-af-atone'">{{ f.nb_pays }} pays</span>
-              </span>
-            </button>
-          </li>
-        </ul>
-
-        <figure class="rounded-lg border border-af-bordure bg-af-surface p-4">
-          <CommonCarteAfriqueValeurs
-            :comptes="{}"
-            :selected-iso="paysChoisi ? paysChoisi.code_iso2.toLowerCase() : null"
-            :couleur="couleur"
-            :libelle-bulle="libelleBulle"
-            :est-cliquable="estCliquable"
-            bulle-vide=""
-            @select="ouvrirPays"
-          />
-          <figcaption class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-af-bordure pt-3 text-[13px]/[1.4] text-af-corps">
-            <span class="inline-flex items-center gap-2">
-              <span class="size-3 shrink-0 rounded-sm" :class="filiereChoisie ? 'bg-af-chocolat' : 'bg-af-atone-2'" aria-hidden="true" />
-              {{ legende }}
-            </span>
-            <span class="text-af-atone">Touchez un pays pour ouvrir sa page.</span>
-          </figcaption>
-        </figure>
-
-        <div v-if="filiereChoisie" class="flex flex-col gap-3">
-          <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 class="text-[16px]/[1.3] text-af-encre">{{ filiereChoisie.nom }} : où la trouver</h3>
-            <NuxtLink
-              :to="`/marche-africain/filieres/${filiereChoisie.slug}`"
-              class="text-[14px]/[1.4] font-semibold text-af-chocolat hover:underline"
-            >Qui l’achète, qui la travaille</NuxtLink>
-          </div>
-          <ul v-if="paysAvecFiliere.length" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-            <li v-for="p in paysAvecFiliere" :key="p.id">
-              <NuxtLink
-                :to="`/marche-africain/zlecaf/${p.code_iso2.toLowerCase()}`"
-                class="flex items-center gap-3 rounded border border-af-bordure bg-af-surface px-3 py-2.5 transition hover:border-af-chocolat"
-              >
-                <img :src="`https://flagcdn.com/${p.code_iso2.toLowerCase()}.svg`" alt="" class="h-5 w-7 shrink-0 rounded-sm border border-af-bordure object-cover" />
-                <span class="min-w-0">
-                  <span class="block truncate text-[14px]/[1.3] font-semibold text-af-encre">{{ p.nom }}</span>
-                  <span v-if="p.rang_filiere" class="block text-[12px]/[1.3] tabular-nums text-af-atone">
-                    {{ p.rang_filiere === 1 ? '1ʳᵉ filière du pays' : `${p.rang_filiere}ᵉ filière du pays` }}
-                  </span>
-                </span>
-              </NuxtLink>
-            </li>
-          </ul>
-          <p v-else class="text-[14px]/[1.5] text-af-corps">Aucun pays pour l’instant.</p>
-        </div>
-
-        <p class="text-[12px]/[1.4] text-af-atone">
-          Principales exportations de chaque pays d’après l’Observatoire de la complexité économique (OEC) et la CNUCED,
-          relevées en décembre 2026, corrigées par l’équipe.
-        </p>
-      </section>
-
-      <section class="flex flex-col gap-4" aria-labelledby="titre-annuaire">
-        <div>
-          <h2 id="titre-annuaire" class="text-[22px]/[1.3] text-af-encre">L’annuaire des acteurs</h2>
-          <p class="mt-1 max-w-prose text-[14px]/[1.5] text-af-corps">
-            Les institutions publiques sont relevées par l’équipe d’après leurs sources ; les autres fiches
-            sont inscrites par l’organisation elle-même, puis vérifiées. La barre au-dessus de la carte filtre aussi cette liste.
-          </p>
-        </div>
-
-        <label class="relative block">
-          <span class="sr-only">Rechercher un acteur</span>
-          <font-awesome-icon icon="fa-solid fa-magnifying-glass" class="pointer-events-none absolute top-1/2 start-4 -translate-y-1/2 text-af-atone-2" />
-          <input
-            v-model="filtres.recherche"
-            type="search"
-            placeholder="Nom, produit, activité…"
-            class="h-11 w-full rounded border border-af-bordure bg-af-surface pe-4 ps-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
-          />
-        </label>
-
-        <p class="text-[14px]/[1.4] text-af-atone">
-          <span class="font-semibold text-af-encre tabular-nums">{{ total }}</span> acteur{{ total > 1 ? 's' : '' }}
-        </p>
-
-        <div v-if="chargement" class="grid gap-5 sm:grid-cols-2">
-          <div v-for="n in 4" :key="n" class="h-56 animate-pulse rounded-lg bg-af-bordure" />
-        </div>
-
-        <div v-else-if="acteurs.length" class="grid gap-5 sm:grid-cols-2">
-          <MarcheZlecafCarteActeur v-for="a in acteurs" :key="a.id" :acteur="a" />
-        </div>
-
-        <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-10 text-center">
-          <font-awesome-icon icon="fa-solid fa-building" class="text-3xl text-af-atone-2" />
-          <p class="mt-4 text-[16px]/[1.4] font-semibold text-af-encre">Aucun acteur ne correspond</p>
-          <p class="mx-auto mt-2 max-w-prose text-[14px]/[1.5] text-af-corps">
-            L’annuaire se remplit au fil des inscriptions. Vous représentez une chambre de commerce,
-            une coopérative ou un transporteur ? Inscrivez-la.
-          </p>
-          <div class="mt-6 flex flex-wrap justify-center gap-3">
-            <AfricansBouton icone="fa-solid fa-plus" @click="sInscrire">Inscrire mon organisation</AfricansBouton>
-            <AfricansBouton variante="secondaire" icone="fa-solid fa-rotate-left" @click="reinitialiser">Effacer les filtres</AfricansBouton>
+          <h1>AfroZmarket</h1>
+          <p style="font-family: var(--font-af-titre); margin-bottom: 1rem">{{ x('accueil.devise') }}</p>
+          <div class="blanc">
+            <MarcheAzmPhrase @compris="b = $event" />
+            <p class="ou">{{ x('accueil.ou') }}</p>
+            <div class="portes"><NuxtLink v-for="[k, i, v] in portes" :key="k" class="porte" :class="{ claire: k === 'transporter' }" :to="v"><MarcheAzmIcone :nom="i" /><b>{{ x(`accueil.${k}`) }}</b><small>{{ x(`accueil.${k}_t`) }}</small></NuxtLink></div>
+            <div class="rang" style="margin-top: 1rem; border-top: 1px solid var(--azm-bord); padding-top: .75rem"><small class="rang serre"><MarcheAzmIcone nom="check" />{{ x('accueil.gratuit') }}</small><NuxtLink class="l fin" :to="`${R}/payer`"><MarcheAzmIcone nom="lock" />{{ x('accueil.payer') }}</NuxtLink></div>
           </div>
         </div>
-
-        <nav v-if="totalPages > 1" class="flex items-center justify-center gap-3" aria-label="Pages">
-          <AfricansBoutonIcone
-            icone="fa-solid fa-chevron-left"
-            libelle="Page précédente"
-            :desactive="page === 1"
-            @click="page--"
-          />
-          <span class="text-[14px]/[1.4] tabular-nums text-af-corps">{{ page }} / {{ totalPages }}</span>
-          <AfricansBoutonIcone
-            icone="fa-solid fa-chevron-right"
-            libelle="Page suivante"
-            :desactive="page === totalPages"
-            @click="page++"
-          />
-        </nav>
-      </section>
-    </div>
-
-    <template #rail>
-      <AfricansPanneau titre="Qu’est-ce que la ZLECAf ?" icone="fa-solid fa-earth-africa">
-        <p class="text-[14px]/[1.5] text-af-corps">
-          La Zone de libre-échange continentale africaine réunit les pays de l’Union africaine en un
-          marché unique : moins de droits de douane entre eux, des règles communes. Encore faut-il
-          savoir qui produit quoi, qui contrôle et qui transporte : c’est l’objet de cet annuaire.
-        </p>
-      </AfricansPanneau>
-
-      <AfricansPanneau titre="Par produit" icone="fa-solid fa-layer-group">
-        <p class="mb-3 text-[14px]/[1.5] text-af-corps">Pour chaque produit, qui le produit et qui l’achète en Afrique.</p>
-        <AfricansBouton variante="secondaire" icone="fa-solid fa-layer-group" vers="/marche-africain/filieres">
-          Toutes les filières
-        </AfricansBouton>
-      </AfricansPanneau>
-
-      <AfricansPanneau titre="Pays ouverts" icone="fa-solid fa-user-check">
-        <p class="mb-3 text-[14px]/[1.5] text-af-corps">
-          AfroZmarket ouvre pays par pays : un référent sur place y vérifie les fiches de l’annuaire.
-        </p>
-        <ul v-if="paysOuverts.length" class="flex flex-wrap gap-2">
-          <li v-for="p in paysOuverts" :key="p.id">
-            <NuxtLink
-              :to="`/marche-africain/zlecaf/${p.code_iso2.toLowerCase()}`"
-              class="flex items-center gap-1.5 rounded border border-af-bordure px-2 py-1 text-[13px]/[1.3] text-af-encre hover:border-af-chocolat"
-            >
-              <img :src="`https://flagcdn.com/w20/${p.code_iso2.toLowerCase()}.png`" alt="" class="h-3 w-4 rounded-sm object-cover" />
-              {{ p.nom }}
-            </NuxtLink>
-          </li>
-        </ul>
-        <p v-else class="text-[13px]/[1.4] text-af-atone">Les premiers pays ouvrent bientôt.</p>
-      </AfricansPanneau>
-
-      <AfricansPanneau v-if="userStore.isAuthenticated" titre="Mon espace" icone="fa-solid fa-store">
-        <div class="flex flex-col gap-3">
-          <AfricansBouton variante="secondaire" icone="fa-solid fa-list" vers="/marche-africain/zlecaf/mes-fiches">
-            Mes fiches
-          </AfricansBouton>
-          <AfricansBouton v-if="estReferent" variante="secondaire" icone="fa-solid fa-user-check" vers="/marche-africain/referent">
-            Espace référent
-          </AfricansBouton>
-        </div>
-      </AfricansPanneau>
-    </template>
-
-    <AfricansModale
-      v-model="inscriptionOuverte"
-      titre="Inscrire mon organisation"
-      sous-titre="Annuaire AfroZmarket de la ZLECAf"
-      icone="fa-solid fa-plus"
-      taille="large"
-    >
-      <MarcheZlecafFormulaireActeur
-        v-if="inscriptionOuverte"
-        :pays-iso="filtres.pays || undefined"
-        @enregistre="onEnregistre"
-        @annuler="inscriptionOuverte = false"
-      />
-    </AfricansModale>
-
-    <MarcheDecouverteModale v-model="decouverteOuverte" />
-
-    <AfricansModale v-model="confirmation" titre="Fiche envoyée" icone="fa-solid fa-circle-check">
-      <div class="flex flex-col gap-4">
-        <p class="text-[14px]/[1.5] text-af-corps">
-          Votre fiche est entre les mains de l’équipe, qui vérifie les informations avant de la publier.
-          Vous suivez son état dans « Mes fiches ».
-        </p>
-        <div class="flex justify-end gap-3">
-          <AfricansBouton variante="secondaire" @click="confirmation = false">Fermer</AfricansBouton>
-          <AfricansBouton vers="/marche-africain/zlecaf/mes-fiches">Mes fiches</AfricansBouton>
+        <div class="fond-ocre">
+          <MarcheAzmCarte :nom="x('accueil.carte')" :teintes="teintes" :routes="trajet" @choisir="navigateTo(`${R}/zlecaf/${$event}`)" />
+          <div class="bulle-carte" role="status">
+            <template v-if="dit"><b class="gros" style="font-size: 1.2rem">{{ dit.titre }}</b><br><small v-if="dit.achat">{{ x('commun.montant_an', { montant: montant(dit.deja || dit.achat[1]) }) }}</small><br v-if="dit.achat"><NuxtLink class="l" :to="`${R}/route/${b!.a}-${b!.b}?produit=${b!.f}`">{{ x('commun.voir_route') }}</NuxtLink></template>
+            <span v-else class="rang serre"><MarcheAzmIcone nom="hand-finger" /><b>{{ x('accueil.touchez') }}</b></span>
+          </div>
         </div>
       </div>
-    </AfricansModale>
-  </NuxtLayout>
+    </header>
+
+    <MarcheAzmPret v-slot="{ at }">
+      <section v-if="jour" class="w s"><div class="c pale">
+        <div class="tt cote"><div><h2>{{ x('accueil.jour') }}</h2><p>{{ x('accueil.jour_t', { date: formaterDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' }) }) }}</p></div><div style="min-width: 240px"><MarcheAzmMonPays /></div></div>
+        <div class="jourp">
+          <div class="cj"><MarcheAzmCarte :nom="x('accueil.jour_carte')" :teintes="{ [chezMoi]: 't-de', [jour]: 't-vers' }" :routes="[[chezMoi, jour]]" @choisir="choisirJour" @ouvrir="navigateTo(`${R}/zlecaf/${$event}`)" /><div class="nomp"><MarcheAzmDrapeau :pays="jour" grand /><div><h3>{{ nom(jour) }}</h3><small>{{ x('accueil.a_km', { km: kilometres(km(chezMoi, jour)) }) }}</small></div></div></div>
+          <MarcheAzmTuile :filiere="chance?.vendre" :sur="x('accueil.vendez', {}, nb(jour))" :titre="chance?.vendre ? undefined : x('accueil.decouvrir')" :vers="chance?.vendre ? `${R}/route/${chezMoi}-${jour}?produit=${chance.vendre}` : `${R}/zlecaf/${jour}?onglet=achats`" />
+          <MarcheAzmTuile :filiere="chance?.acheter" :sur="x('accueil.achetez', {}, nb(jour))" :titre="chance?.acheter ? undefined : x('accueil.decouvrir')" :vers="chance?.acheter ? `${R}/route/${jour}-${chezMoi}?produit=${chance.acheter}&sens=acheter` : `${R}/zlecaf/${jour}`" />
+          <MarcheAzmTuile icone="door-enter" :sur="x('accueil.allez')" :titre="x(`visa.${chance?.entree.cas}`)" :vers="`${R}/zlecaf/${jour}?onglet=regles`" />
+        </div>
+        <div class="rang s2"><NuxtLink class="b p" :to="`${R}/zlecaf/${jour}`">{{ x('accueil.decouvrir_pays', { pays: le(jour) }) }}</NuxtLink><button type="button" class="b" @click="choisi = ''; decalage++"><MarcheAzmIcone nom="refresh" />{{ x('accueil.autre_pays') }}</button><NuxtLink class="l fin" :to="`${R}/chances`">{{ x('accueil.tous_pays') }}</NuxtLink></div>
+      </div></section>
+
+      <section class="w s"><div class="c g g73">
+        <div><MarcheAzmCarte :nom="x('accueil.phares_carte')" :teintes="vu ? { [vu]: 't-choisi' } : {}" @choisir="vu = $event" @ouvrir="navigateTo(`${R}/zlecaf/${$event}`)" /><p class="av"><MarcheAzmIcone nom="hand-finger" /><span>{{ x('accueil.phares_geste') }}</span></p></div>
+        <div>
+          <div class="tt"><h2>{{ vu ? nom(vu) : x('accueil.phares') }}</h2><p v-if="!vu">{{ x('accueil.phares_t') }}</p></div>
+          <MarcheAzmChoixPays v-model="vu" :libelle="x('accueil.liste')" :vide="x('commun.choisir_pays')" />
+          <template v-if="vu"><div class="puces s2"><button type="button" :aria-pressed="mode === 'acheter'" @click="mode = 'acheter'">{{ x('pays.y_acheter') }}</button><button type="button" :aria-pressed="mode === 'vendre'" @click="mode = 'vendre'">{{ x('pays.y_vendre') }}</button></div>
+            <div class="g g2 s2"><MarcheAzmTuile v-for="p in duPays" :key="p.f" :filiere="p.f" :sous="p.v ? x('commun.montant_an', { montant: montant(p.v) }) : undefined" :vers="lienProduit(p.f)" /></div>
+            <NuxtLink class="l s2" :to="`${R}/zlecaf/${vu}`">{{ x('accueil.ouvrir_page', { pays: le(vu) }) }}</NuxtLink></template>
+          <template v-else><h3 class="s2" style="margin-bottom: .75rem">{{ x('accueil.par_produit') }}</h3><div class="g vitrine"><MarcheAzmTuile v-for="f in VITRINE" :key="f" :filiere="f" :vers="`${R}/filieres/${f}`" /></div>
+            <NuxtLink class="l" style="margin-top: .75rem" :to="`${R}/filieres`">{{ x('accueil.tous_produits', { n: at.filieres.length }) }}</NuxtLink><p class="nt">{{ x('commun.photos') }}</p></template>
+        </div>
+      </div></section>
+
+      <section class="w s"><MarcheAzmPlusPres :depart="mien" /></section>
+
+      <section class="w s">
+        <div class="tt"><h2>{{ x('accueil.places') }}</h2><p>{{ x('accueil.places_t') }}</p></div>
+        <div class="g g3"><MarcheAzmPlace v-for="p in places.slice(0, toutes ? 6 : 3)" :key="p.a + p.f" :place="p" /></div>
+        <button v-if="!toutes && places.length > 3" type="button" class="l" style="margin-top: .75rem" @click="toutes = true">{{ x('accueil.places_plus') }}</button>
+        <MarcheAzmSource />
+      </section>
+    </MarcheAzmPret>
+
+    <section class="w s"><NuxtLink class="bande claire" :to="`${R}/investir`"><span class="rond"><MarcheAzmIcone nom="heart-handshake" /></span><div><h3>{{ x('investir.bande') }}</h3><p class="nt">{{ x('investir.bande_t') }}</p></div><MarcheAzmIcone nom="arrow-right" /></NuxtLink></section>
+
+    <section class="w s">
+      <div class="tt"><h2>{{ x('accueil.membres') }}</h2></div>
+      <div class="puces"><button v-for="g in ['', 'vend', 'cherche', 'investit', 'troc', 'don']" :key="g" type="button" :aria-pressed="genre === g" @click="genre = g">{{ g ? x(`sens.${g}`) : x('accueil.toutes') }}</button></div>
+      <div v-if="annonces?.annonces.length" class="g g4 s2"><MarcheAzmAnnonce v-for="a in annonces.annonces" :key="a.id" :annonce="a" /></div>
+      <div v-else class="vide s2">{{ x('accueil.aucune_annonce') }}<br><NuxtLink class="b p" :to="`${R}/publier${genre ? `?genre=${genre}` : ''}`">{{ x('accueil.premier') }}</NuxtLink></div>
+      <NuxtLink class="b s2" :to="`${R}/annonces`">{{ x('accueil.toutes_annonces') }}</NuxtLink>
+    </section>
+
+    <section class="w s"><div class="tt" style="text-align: center"><h2>{{ x('reseau.titre') }}</h2></div>
+      <div class="roue"><span class="coeur"><MarcheAzmIcone nom="building-store" />{{ x('reseau.centre') }}</span><NuxtLink v-for="[i, k, v] in RESEAU" :key="k" class="voisin" :to="v"><span class="rond"><MarcheAzmIcone :nom="i" /></span><span><b>{{ x(`reseau.${k}`) }}</b><small>{{ x(`reseau.${k}_t`) }}</small></span></NuxtLink></div>
+    </section>
+
+    <section class="w s">
+      <div class="tt"><h2>{{ x('annuaire.titre') }}</h2><p v-if="comptes?.total">{{ x('annuaire.total', { n: comptes.total, p: comptes.pays }) }}</p></div>
+      <div class="g g4"><div v-for="f in FAMILLES_ACTEUR" :key="f.cle" class="c nu"><NuxtLink :to="`${R}/annuaire?famille=${f.cle}`" class="c pale" style="display: grid; gap: .3rem; border-radius: 0"><MarcheAzmIcone class="gd" :nom="f.icone" /><h3>{{ x(`familles_acteur.${f.cle}`) }}</h3><small>{{ x(`familles_acteur.${f.cle}_t`) }}</small></NuxtLink>
+        <ul class="lg" style="padding: 0 1.1rem .5rem"><li v-for="m in f.types" :key="m"><MarcheAzmIcone :nom="ICONE_ACTEUR[m]!" /><NuxtLink :to="`${R}/annuaire?famille=${f.cle}&metier=${m}`" style="flex: 1">{{ x(`metiers.${m}`) }}</NuxtLink><b class="vert">{{ comptes?.types[m] || x('annuaire.ouvert') }}</b></li></ul></div></div>
+      <NuxtLink class="l" style="margin-top: .75rem" :to="`${R}/inscrire`">{{ x('annuaire.inscrire') }}</NuxtLink>
+    </section>
+
+    <section class="w s g g2"><div class="c pale"><h2>{{ x('zlecaf.quoi') }}</h2><p>{{ x('zlecaf.quoi_t') }}</p><div class="rang s2"><NuxtLink class="b p" :to="`${R}/guide`">{{ x('barre.guide') }}</NuxtLink><NuxtLink class="l" :to="`${R}/zlecaf`">{{ x('zlecaf.savoir') }}</NuxtLink></div></div><MarcheAzmDesk court /></section>
+
+    <section class="w s"><div class="tt"><h2>{{ x('accueil.vivre') }}</h2></div><div class="g g4"><NuxtLink v-for="[i, k, v] in ([['speakerphone', 'montrer', `${R}/publier`], ['pencil', 'completer', `${R}/donnee`], ['lifebuoy', 'demander', `${R}/guide#questions`], ['device-gamepad-2', 'jouer', `${R}/activites`]] as const)" :key="k" class="outil" :to="v"><MarcheAzmIcone :nom="i" /><b>{{ x(`accueil.${k}`) }}</b><small>{{ x(`accueil.${k}_t`) }}</small></NuxtLink></div></section>
+  </div>
 </template>

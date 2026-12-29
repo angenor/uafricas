@@ -343,6 +343,16 @@ SELECT cle, nombre, plus_ancien FROM (
     FROM jeu.replique WHERE etat = 'en_attente'
   UNION ALL SELECT 'acteurs_zlecaf', COUNT(*), MIN(updated_at)
     FROM marketplace.acteur_zlecaf WHERE etat = 'en_attente'
+  UNION ALL SELECT 'marche_comptes', COUNT(*), MIN(suspendu_le)
+    FROM marketplace.compte_membre WHERE etat = 'suspendu'
+  UNION ALL SELECT 'marche_seconds', COUNT(*), MIN(signe_le)
+    FROM marketplace.verification WHERE etat = 'acceptee' AND second_requis AND second_avis IS NULL
+  UNION ALL SELECT 'marche_donnees', COUNT(*), MIN(created_at)
+    FROM marketplace.donnee WHERE etat = 'en_attente'
+  UNION ALL SELECT 'marche_desk', COUNT(*), MIN(created_at) FROM (
+    SELECT q.created_at FROM marketplace.desk_question q WHERE q.masque_le IS NULL
+       AND NOT EXISTS (SELECT 1 FROM marketplace.desk_reponse r WHERE r.question_id = q.id AND r.du_desk)
+    UNION ALL SELECT created_at FROM marketplace.alerte_desk WHERE traitee_le IS NULL) z
   UNION ALL SELECT 'annonces', COUNT(*), MIN(created_at)
     FROM marketplace.annonce WHERE etat::text = 'en_attente' AND deleted_at IS NULL
   UNION ALL SELECT 'partenariats', COUNT(*), MIN(created_at)
@@ -443,7 +453,7 @@ fn permissions_de_la_file(cle: &str) -> &'static [(&'static str, &'static str)] 
     match cle {
         "epreuves" | "signalements_jeu" | "participations" | "repliques" => &[("jeu", "gerer")],
         "contes" => &[("conte", "relire")],
-        "acteurs_zlecaf" | "annonces" => &[("marketplace", "voir")],
+        "acteurs_zlecaf" | "annonces" | "marche_comptes" | "marche_seconds" | "marche_donnees" | "marche_desk" => &[("marketplace", "voir")],
         "partenariats" | "publicites" => &[("utilisateur", "voir")],
         "experts" => &[("expertise", "voir")],
         "identites" => &[("identite", "verifier")],

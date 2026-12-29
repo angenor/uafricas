@@ -128,7 +128,7 @@ for (const module of dicos.fr.modules) {
 const parite = { manquantes: 0, enTrop: 0 }
 // Modules rendus en français et en anglais seulement (consigne de l'équipe) :
 // les autres langues affichent le français, sans bloquer le contrôle.
-const FR_EN_SEULEMENT = ['librafrica']
+const FR_EN_SEULEMENT = ['librafrica', 'afrozmarket']
 const facultatif = (langue, module) => langue !== 'en' && FR_EN_SEULEMENT.includes(module)
 for (const langue of langues.filter(l => l !== 'fr')) {
   const autre = dicos[langue].plat

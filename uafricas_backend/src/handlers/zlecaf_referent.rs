@@ -13,7 +13,7 @@ use uuid::Uuid;
 
 use crate::errors::ApiErreur;
 use crate::handlers::fiche_pays_social::extraire_utilisateur_id;
-use crate::handlers::zlecaf::{charger_acteur, ecrire_filieres, valider_saisie};
+use crate::handlers::zlecaf::{charger_acteur, ecrire_complement, ecrire_filieres, valider_saisie};
 use crate::models::notification::{creer_notification, marche};
 use crate::models::zlecaf::*;
 use crate::services::audit;
@@ -421,6 +421,7 @@ pub async fn creer_fiche_publique(
         Err(e) => return Err(e.into()),
     };
     ecrire_filieres(&mut tx, id, &saisie.filieres).await?;
+    ecrire_complement(&mut tx, id, &saisie).await?;
     tx.commit().await?;
 
     audit::log_action(

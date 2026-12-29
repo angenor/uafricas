@@ -1,133 +1,64 @@
 <script setup lang="ts">
-/**
- * Toutes les filières d'AfroZmarket : d'abord celles qui ont une page
- * illustrée, puis les autres rangées par famille, chacune avec le nombre de
- * pays qui la produisent et de pays qui l'achètent en Afrique.
- */
-import { useZlecaf, FAMILLES_FILIERE, ICONES_FAMILLE, type FiliereAPI } from '~/composables/useZlecaf'
+/** Les produits phares : par famille, par pays (ses spécialités ou ses achats), à la carte ou à la frappe. */
+import { CODES, estPays } from '~/marche/calculs'
+import { filiereRepond } from '~/marche/comprendre'
 
-definePageMeta({ layout: false })
-
-const { listerFilieres } = useZlecaf()
-const { data, status } = await useAsyncData('zlecaf-filieres', () => listerFilieres())
-const filieres = computed<FiliereAPI[]>(() => data.value ?? [])
-
-useHead({ title: 'Les filières : qui produit quoi, qui achète quoi | AfroZmarket' })
-useApercuSocial(() => ({
-  titre: 'Les filières du commerce africain',
-  description: 'Pour chaque produit, les pays d’Afrique qui le produisent et ceux qui l’achètent. AfroZmarket, le marché de la ZLECAf.',
-}))
-
-const recherche = ref('')
-const normaliser = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-const filtrees = computed(() => {
-  const q = normaliser(recherche.value.trim())
-  return q ? filieres.value.filter(f => normaliser(f.nom).includes(q)) : filieres.value
+definePageMeta({ layout: 'marche' })
+const { x, atlas, nom, le, nomFiliere, nomFamille, montant } = useMarche()
+const route = useRoute()
+const router = useRouter()
+const R = '/marche-africain'
+useHead({ title: () => `${x('filieres.titre')} | AfroZmarket`, meta: [{ name: 'description', content: () => x('filieres.description') }] })
+const FAMILLES = ['agriculture', 'peche_elevage', 'mines', 'energie', 'industrie', 'services']
+const lire = (k: string) => (typeof route.query[k] === 'string' ? route.query[k] as string : '')
+const pays = computed({ get: () => (estPays(lire('pays')) ? lire('pays') : ''), set: v => router.replace({ query: { ...route.query, pays: v || undefined } }) })
+const famille = computed({ get: () => (FAMILLES.includes(lire('famille')) ? lire('famille') : ''), set: v => router.replace({ query: { ...route.query, famille: v || undefined } }) })
+const achats = ref(false)
+const q = ref(lire('q').slice(0, 60))
+const survol = ref('')
+const duPays = computed(() => { const at = atlas.value; return !at || !pays.value ? null : achats.value ? (at.achats[pays.value] ?? []).map(l => l[0]) : at.ventes[pays.value] ?? [] })
+const liste = computed(() => {
+  const l = (atlas.value?.filieres ?? []).filter(f => (!famille.value || f.famille === famille.value) && (!duPays.value || duPays.value.includes(f.slug)) && (filiereRepond(f, q.value) || nomFiliere(f.slug).toLowerCase().includes(q.value.trim().toLowerCase())))
+  return duPays.value ? l.sort((a, b) => duPays.value!.indexOf(a.slug) - duPays.value!.indexOf(b.slug)) : l.sort((a, b) => nomFiliere(a.slug).localeCompare(nomFiliere(b.slug)))
 })
-const illustrees = computed(() =>
-  SLUGS_ILLUSTRES
-    .map(s => filtrees.value.find(f => f.slug === s))
-    .filter((f): f is FiliereAPI => Boolean(f)),
-)
-const parFamille = computed(() => {
-  const groupes: Record<string, FiliereAPI[]> = {}
-  for (const f of filtrees.value) (groupes[f.famille] ??= []).push(f)
-  return Object.entries(FAMILLES_FILIERE)
-    .filter(([cle]) => groupes[cle]?.length)
-    .map(([cle, libelle]) => ({ cle, libelle, filieres: groupes[cle]! }))
+const groupes = computed(() => (duPays.value ? [{ k: '', l: liste.value }] : FAMILLES.map(k => ({ k, l: liste.value.filter(f => f.famille === k) })).filter(g => g.l.length)))
+const sous = (f: string) => {
+  const at = atlas.value!
+  if (pays.value) return achats.value ? x('commun.montant_an', { montant: montant(at.achat(pays.value, f)?.[1]) }) : x('filieres.rang', { n: at.ventes[pays.value]!.indexOf(f) + 1 }, at.ventes[pays.value]!.indexOf(f) + 1)
+  const v = at.vendeurs(f).length
+  return v ? x('filieres.specialite', { n: v }, v) : x('filieres.achete_par', { n: at.acheteurs(f).length }, at.acheteurs(f).length)
+}
+const teintes = computed(() => {
+  const at = atlas.value
+  if (!at) return {}
+  if (survol.value) return Object.fromEntries(at.vendeurs(survol.value).map(c => [c, 't-g']))
+  if (pays.value) return { [pays.value]: 't-choisi' }
+  if (!famille.value) return {}
+  return Object.fromEntries(CODES.map((c) => { const n = (at.ventes[c] ?? []).filter(f => at.filiere[f]?.famille === famille.value).length; return [c, `t-${Math.min(4, n)}`] }))
 })
-const resume = (f: FiliereAPI) => [
-  f.nb_pays ? `produite dans ${f.nb_pays} pays` : null,
-  f.nb_importateurs ? `achetée par ${f.nb_importateurs} pays` : null,
-].filter(Boolean).join(' · ')
+const aller = (f: string) => (pays.value ? { path: `${R}/filieres/${f}`, query: { pays: pays.value } } : `${R}/filieres/${f}`)
 </script>
 
 <template>
-  <NuxtLayout name="africans">
-    <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'AfroZmarket', vers: '/marche-africain' }, { libelle: 'Filières' }]" />
-    </template>
-
-    <div class="flex flex-col gap-8">
-      <header class="flex flex-col gap-3">
-        <h1 class="text-[28px]/[1.2] text-af-encre">Les filières</h1>
-        <p class="max-w-prose text-[16px]/[1.5] text-af-corps">
-          Pour chaque produit, les pays d’Afrique qui le produisent, ceux qui l’achètent à leurs voisins,
-          et les organisations qui le travaillent.
-        </p>
-        <label class="relative max-w-md">
-          <span class="sr-only">Chercher une filière</span>
-          <font-awesome-icon icon="fa-solid fa-magnifying-glass" class="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-af-atone" />
-          <input
-            v-model="recherche"
-            type="search"
-            placeholder="Cacao, ciment, médicaments…"
-            class="h-11 w-full rounded border border-af-bordure bg-af-surface ps-11 pe-4 text-[16px]/[1.4] text-af-encre focus:outline-2 focus:outline-af-chocolat"
-          />
-        </label>
-      </header>
-
-      <div v-if="status === 'pending'" class="grid grid-cols-2 gap-3 lg:grid-cols-3">
-        <div v-for="n in 6" :key="n" class="h-40 animate-pulse rounded-lg bg-af-bordure" />
-      </div>
-
-      <template v-else>
-        <section v-if="illustrees.length" aria-labelledby="titre-illustrees" class="flex flex-col gap-3">
-          <h2 id="titre-illustrees" class="text-[20px]/[1.3] text-af-encre">Les plus échangées</h2>
-          <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            <li v-for="f in illustrees" :key="f.slug">
-              <NuxtLink
-                :to="`/marche-africain/filieres/${f.slug}`"
-                class="flex h-full flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat"
-              >
-                <img
-                  :src="photoFiliere(f.slug)!.url"
-                  :alt="photoFiliere(f.slug)!.sujet_fr"
-                  class="aspect-[16/9] w-full object-cover"
-                  loading="lazy"
-                />
-                <span class="flex flex-col gap-0.5 p-3">
-                  <span class="text-[16px]/[1.3] font-semibold text-af-encre">{{ f.nom }}</span>
-                  <span class="text-[13px]/[1.4] text-af-atone">{{ resume(f) }}</span>
-                </span>
-              </NuxtLink>
-            </li>
-          </ul>
-        </section>
-
-        <section v-for="g in parFamille" :key="g.cle" :aria-labelledby="`famille-${g.cle}`" class="flex flex-col gap-3">
-          <h2 :id="`famille-${g.cle}`" class="flex items-center gap-2 text-[20px]/[1.3] text-af-encre">
-            <font-awesome-icon :icon="ICONES_FAMILLE[g.cle] ?? 'fa-solid fa-box'" class="text-[16px] text-af-chocolat" />
-            {{ g.libelle }}
-          </h2>
-          <ul class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            <li v-for="f in g.filieres" :key="f.slug">
-              <NuxtLink
-                :to="`/marche-africain/filieres/${f.slug}`"
-                class="flex h-full flex-col gap-0.5 rounded border border-af-bordure bg-af-surface p-3 transition hover:border-af-chocolat"
-              >
-                <span class="text-[15px]/[1.3] font-semibold text-af-encre">{{ f.nom }}</span>
-                <span class="text-[12px]/[1.4] text-af-atone">{{ resume(f) || 'Pas encore de données' }}</span>
-              </NuxtLink>
-            </li>
-          </ul>
-        </section>
-
-        <p v-if="!filtrees.length" class="text-[14px]/[1.5] text-af-corps">Aucune filière ne porte ce nom.</p>
-      </template>
-    </div>
-
-    <template #rail>
-      <AfricansPanneau titre="AfroZmarket" icone="fa-solid fa-earth-africa">
-        <div class="flex flex-col gap-3">
-          <AfricansBouton variante="secondaire" icone="fa-solid fa-route" vers="/marche-africain/guichet">
-            Vendre ou acheter
-          </AfricansBouton>
-          <AfricansBouton variante="secondaire" icone="fa-solid fa-map-location-dot" vers="/marche-africain">
-            La carte des filières
-          </AfricansBouton>
+  <div>
+    <header class="tete"><div class="w tt cote" style="margin: 0 auto"><div><h1>{{ x('filieres.titre') }}</h1><p>{{ x('filieres.texte') }}</p></div><label class="phr" style="flex: 0 1 400px"><MarcheAzmIcone nom="search" /><input v-model="q" type="search" maxlength="60" :placeholder="x('filieres.exemple')" :aria-label="x('guichet.chercher_produit')"></label></div></header>
+    <MarcheAzmPret>
+      <div class="w s2 g lateral">
+        <aside class="c form colle">
+          <MarcheAzmChoixPays v-model="pays" :libelle="x('filieres.pays')" :vide="x('commun.toute_afrique')" />
+          <div class="puces"><button type="button" :disabled="!pays" :aria-pressed="!!pays && !achats" @click="achats = false">{{ x('filieres.specialites') }}</button><button type="button" :disabled="!pays" :aria-pressed="!!pays && achats" @click="achats = true">{{ x('filieres.achats') }}</button></div>
+          <MarcheAzmCarte :nom="x('filieres.carte')" :teintes="teintes" @choisir="pays = $event" @ouvrir="navigateTo(`${R}/zlecaf/${$event}`)" />
+          <p v-if="pays" class="rang"><NuxtLink class="l" :to="`${R}/zlecaf/${pays}`">{{ x('accueil.ouvrir_page', { pays: le(pays) }) }}</NuxtLink><button type="button" class="l" @click="pays = ''">{{ x('commun.toute_afrique') }}</button></p>
+          <p v-else class="nt">{{ x(famille ? 'filieres.aide_famille' : 'filieres.aide') }}</p>
+        </aside>
+        <div>
+          <div class="puces"><button type="button" :aria-pressed="!famille" @click="famille = ''">{{ x('filieres.tout') }}</button><button v-for="k in FAMILLES" :key="k" type="button" :aria-pressed="famille === k" @click="famille = k">{{ nomFamille(k) }}</button></div>
+          <p class="s2" aria-live="polite"><b>{{ pays ? `${nom(pays)} : ` : '' }}{{ x('filieres.nombre', { n: liste.length }, liste.length) }}</b></p>
+          <section v-for="g in groupes" :key="g.k" class="s2"><h2 v-if="g.k" style="margin-bottom: .75rem">{{ nomFamille(g.k) }}</h2><div class="g g4"><MarcheAzmTuile v-for="f in g.l" :key="f.slug" :filiere="f.slug" :sous="sous(f.slug)" :vers="aller(f.slug)" @mouseenter="survol = f.slug" @mouseleave="survol = ''" @focus="survol = f.slug" @blur="survol = ''" /></div></section>
+          <div class="g g4 s2"><MarcheAzmTuile icone="plus" plus :titre="x('filieres.autre')" :sous="x('filieres.autre_t')" :vers="`${R}/publier${q ? `?produit=${encodeURIComponent(q)}` : ''}`" /></div>
+          <p class="nt s2">{{ x('commun.photos') }}</p><MarcheAzmSource />
         </div>
-      </AfricansPanneau>
-    </template>
-  </NuxtLayout>
+      </div>
+    </MarcheAzmPret>
+  </div>
 </template>

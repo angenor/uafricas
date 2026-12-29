@@ -8,6 +8,8 @@ use uuid::Uuid;
 
 use crate::errors::ApiErreur;
 use crate::handlers::fiche_pays_social::extraire_utilisateur_id;
+use crate::handlers::humantech::{ligne, liste};
+use crate::handlers::marche::exiger_orange;
 use crate::models::zlecaf::*;
 use crate::services::contacts_media::{normaliser_url, texte_non_vide};
 use crate::ApiResponse;
@@ -268,7 +270,7 @@ pub async fn lister_acteurs(
     query: web::Query<ActeurQuery>,
 ) -> Result<HttpResponse, ApiErreur> {
     let page = query.page.unwrap_or(1).max(1);
-    let par_page = query.par_page.unwrap_or(20).clamp(1, 50);
+    let par_page = query.par_page.unwrap_or(20).clamp(1, 200);
 
     let type_acteur = query
         .type_acteur
@@ -286,12 +288,20 @@ pub async fn lister_acteurs(
     // Tous les filtres sont liés ; un NULL n'applique pas le critère.
     let filtre = "a.etat = 'publie' AND a.deleted_at IS NULL
         AND ($1::text IS NULL OR a.type_acteur = $1)
-        AND ($2::text IS NULL OR upper(p.code_iso2) = $2 OR a.portee = 'continental')
+        AND ($2::text IS NULL OR upper(p.code_iso2) = $2 OR a.portee = 'continental' OR a.zone = 'afrique' OR a.union_code = ANY($5))
         AND ($3::text IS NULL OR EXISTS (
             SELECT 1 FROM marketplace.acteur_filiere af
             JOIN marketplace.filiere f ON f.id = af.filiere_id
             WHERE af.acteur_id = a.id AND f.slug = $3))
-        AND ($4::text IS NULL OR lower(a.nom) LIKE $4 OR lower(a.description) LIKE $4)";
+        AND ($4::text IS NULL OR lower(a.nom) LIKE $4 OR lower(a.description) LIKE $4 OR lower(COALESCE(a.metier_libre, '')) LIKE $4)
+        AND ($6::text IS NULL OR EXISTS (
+            SELECT 1 FROM marketplace.acteur_route ar JOIN shared.pays x ON x.id = ar.de_id JOIN shared.pays y ON y.id = ar.vers_id
+            WHERE ar.acteur_id = a.id AND lower(x.code_iso2) || '-' || lower(y.code_iso2) = $6))";
+    let unions: Vec<String> = pays.as_deref().map(unions_du_pays).unwrap_or_default();
+    let trajet = match (query.de.as_deref(), query.vers.as_deref()) {
+        (Some(a), Some(b)) => Some(format!("{}-{}", a.trim().to_lowercase(), b.trim().to_lowercase())),
+        _ => None,
+    };
 
     let total: i64 = sqlx::query_scalar(&format!(
         "SELECT COUNT(*) FROM marketplace.acteur_zlecaf a
@@ -301,6 +311,8 @@ pub async fn lister_acteurs(
     .bind(pays.as_deref())
     .bind(filiere)
     .bind(recherche.as_deref())
+    .bind(&unions)
+    .bind(trajet.as_deref())
     .fetch_one(pool.get_ref())
     .await?;
 
@@ -309,12 +321,14 @@ pub async fn lister_acteurs(
          LEFT JOIN shared.pays p ON p.id = a.pays_id
          WHERE {filtre}
          ORDER BY (a.portee = 'continental'), a.nom
-         LIMIT $5 OFFSET $6"
+         LIMIT $7 OFFSET $8"
     ))
     .bind(type_acteur)
     .bind(pays.as_deref())
     .bind(filiere)
     .bind(recherche.as_deref())
+    .bind(&unions)
+    .bind(trajet.as_deref())
     .bind(par_page)
     .bind((page - 1) * par_page)
     .fetch_all(pool.get_ref())
@@ -382,6 +396,18 @@ pub(crate) async fn valider_saisie(pool: &PgPool, s: &ActeurSaisie) -> Result<()
             return Err(ApiErreur::Validation("Adresse e-mail invalide.".into()));
         }
     }
+    if s.type_acteur == "autre_metier" && ligne(s.metier_libre.as_deref().unwrap_or("")).is_empty() {
+        return Err(ApiErreur::Validation("Écrivez votre métier.".into()));
+    }
+    let zone = s.zone.as_deref().unwrap_or("pays");
+    if !["pays", "region", "afrique"].contains(&zone)
+        || (zone == "region") != s.union_code.as_deref().is_some_and(|u| UNIONS.contains(&u))
+    {
+        return Err(ApiErreur::Validation("Choisissez où vous travaillez : un pays, une région ou toute l'Afrique.".into()));
+    }
+    if s.modes.iter().any(|m| !["route", "mer", "air", "froid"].contains(&m.as_str())) || s.routes.len() > 12 {
+        return Err(ApiErreur::Validation("Douze trajets au plus, par la route, la mer, l'air ou le froid.".into()));
+    }
     if s.filieres.len() > 10 {
         return Err(ApiErreur::Validation("Dix filières au plus.".into()));
     }
@@ -396,6 +422,59 @@ pub(crate) async fn valider_saisie(pool: &PgPool, s: &ActeurSaisie) -> Result<()
             return Err(ApiErreur::Validation("Filière inconnue.".into()));
         }
     }
+    Ok(())
+}
+
+/// Les unions dont un pays est membre (`constants/pays_unions.json`).
+pub(crate) fn unions_du_pays(iso: &str) -> Vec<String> {
+    #[derive(serde::Deserialize)]
+    struct P {
+        pays: String,
+        unions: Vec<String>,
+    }
+    serde_json::from_str::<Vec<P>>(include_str!("../constants/pays_unions.json"))
+        .unwrap_or_default()
+        .into_iter()
+        .find(|p| p.pays.eq_ignore_ascii_case(iso))
+        .map(|p| p.unions)
+        .unwrap_or_default()
+}
+
+/// Ce que la migration 120 ajoute à une fiche : métier libre, licence, zone,
+/// modes de transport, trajets et produits écrits à la main.
+pub(crate) async fn ecrire_complement(
+    tx: &mut sqlx::Transaction<'_, sqlx::Postgres>,
+    acteur_id: Uuid,
+    s: &ActeurSaisie,
+) -> Result<(), ApiErreur> {
+    let borne = |v: Option<&str>| Some(ligne(v.unwrap_or("")).chars().take(40).collect::<String>()).filter(|t| !t.is_empty());
+    let zone = s.zone.as_deref().unwrap_or("pays");
+    sqlx::query(
+        "UPDATE marketplace.acteur_zlecaf SET metier_libre = $2, licence = $3, zone = $4, union_code = $5, modes = $6, produits_libres = $7 WHERE id = $1",
+    )
+    .bind(acteur_id)
+    .bind(borne(s.metier_libre.as_deref()))
+    .bind(borne(s.licence.as_deref()))
+    .bind(zone)
+    .bind(s.union_code.as_deref().filter(|_| zone == "region"))
+    .bind(liste(&s.modes, 4, 5))
+    .bind(liste(&s.produits_libres, 5, 40))
+    .execute(&mut **tx)
+    .await?;
+    sqlx::query("DELETE FROM marketplace.acteur_route WHERE acteur_id = $1").bind(acteur_id).execute(&mut **tx).await?;
+    let (de, vers): (Vec<String>, Vec<String>) = s.routes.iter().map(|(a, b)| (a.to_lowercase(), b.to_lowercase())).unzip();
+    sqlx::query(
+        "INSERT INTO marketplace.acteur_route (acteur_id, de_id, vers_id)
+         SELECT $1, x.id, y.id FROM unnest($2::text[], $3::text[]) AS r(de, vers)
+           JOIN shared.pays x ON lower(x.code_iso2) = r.de AND x.continent = 'Afrique'
+           JOIN shared.pays y ON lower(y.code_iso2) = r.vers AND y.continent = 'Afrique'
+          WHERE x.id <> y.id ON CONFLICT DO NOTHING",
+    )
+    .bind(acteur_id)
+    .bind(de)
+    .bind(vers)
+    .execute(&mut **tx)
+    .await?;
     Ok(())
 }
 
@@ -426,6 +505,7 @@ pub async fn inscrire_acteur(
     body: web::Json<ActeurSaisie>,
 ) -> Result<HttpResponse, ApiErreur> {
     let utilisateur_id = exiger_utilisateur_id(&req)?;
+    exiger_orange(pool.get_ref(), utilisateur_id).await?;
     valider_saisie(pool.get_ref(), &body).await?;
 
     let en_cours: i64 = sqlx::query_scalar(
@@ -464,6 +544,7 @@ pub async fn inscrire_acteur(
     .fetch_one(&mut *tx)
     .await?;
     ecrire_filieres(&mut tx, id, &body.filieres).await?;
+    ecrire_complement(&mut tx, id, &body).await?;
     tx.commit().await?;
 
     let acteur = charger_acteur(pool.get_ref(), id).await?;
@@ -520,6 +601,7 @@ pub async fn modifier_acteur(
     .execute(&mut *tx)
     .await?;
     ecrire_filieres(&mut tx, id, &body.filieres).await?;
+    ecrire_complement(&mut tx, id, &body).await?;
     tx.commit().await?;
 
     let acteur = charger_acteur(pool.get_ref(), id).await?;

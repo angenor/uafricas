@@ -18,6 +18,16 @@ export type TypeActeur =
   | 'vendeur'
   | 'transporteur'
   | 'transitaire'
+  // Migration 120
+  | 'douane'
+  | 'sante_vegetale'
+  | 'promotion_export'
+  | 'paiement_assurance'
+  | 'juriste_interprete'
+  | 'acheteur'
+  | 'entrepot'
+  | 'port_chargeur'
+  | 'autre_metier'
 
 export type Portee = 'national' | 'continental'
 export type EtatActeur = 'en_attente' | 'publie' | 'refuse' | 'suspendu'
@@ -31,6 +41,15 @@ export const TYPES_ACTEUR: Array<{ valeur: TypeActeur, libelle: string, pluriel:
   { valeur: 'vendeur', libelle: 'Vendeur ou exportateur', pluriel: 'Vendeurs et exportateurs', icone: 'fa-solid fa-store', aide: 'Producteur, coopérative, négociant, exportateur.' },
   { valeur: 'transporteur', libelle: 'Transporteur', pluriel: 'Transporteurs', icone: 'fa-solid fa-truck', aide: 'Transport routier, maritime, aérien ou ferroviaire.' },
   { valeur: 'transitaire', libelle: 'Transitaire', pluriel: 'Transitaires', icone: 'fa-solid fa-boxes-stacked', aide: 'Commissionnaire en douane, logistique, dédouanement.' },
+  { valeur: 'douane', libelle: 'Douane', pluriel: 'Douanes', icone: 'fa-solid fa-id-badge', aide: 'Administration qui calcule les droits et laisse passer.' },
+  { valeur: 'sante_vegetale', libelle: 'Santé des plantes et des animaux', pluriel: 'Santé des plantes et des animaux', icone: 'fa-solid fa-leaf', aide: 'Service qui délivre le certificat des produits agricoles.' },
+  { valeur: 'promotion_export', libelle: 'Promotion des exportations', pluriel: 'Promotion des exportations', icone: 'fa-solid fa-bullhorn', aide: 'Agence qui prépare les entreprises à vendre ailleurs.' },
+  { valeur: 'paiement_assurance', libelle: 'Paiement ou assurance', pluriel: 'Paiement et assurances', icone: 'fa-solid fa-coins', aide: 'Payer, être payé, être couvert.' },
+  { valeur: 'juriste_interprete', libelle: 'Juriste ou interprète', pluriel: 'Juristes et interprètes', icone: 'fa-solid fa-language', aide: 'Un contrat clair, dans les deux langues.' },
+  { valeur: 'acheteur', libelle: 'Acheteur ou importateur', pluriel: 'Acheteurs et importateurs', icone: 'fa-solid fa-box', aide: 'Entreprise qui cherche des fournisseurs.' },
+  { valeur: 'entrepot', libelle: 'Entrepôt et froid', pluriel: 'Entrepôts et froid', icone: 'fa-solid fa-warehouse', aide: 'Garder la marchandise en bon état.' },
+  { valeur: 'port_chargeur', libelle: 'Port ou chargeur', pluriel: 'Ports et chargeurs', icone: 'fa-solid fa-anchor', aide: 'Port, conseil des chargeurs.' },
+  { valeur: 'autre_metier', libelle: 'Autre métier', pluriel: 'Autres métiers', icone: 'fa-solid fa-plus', aide: 'À préciser.' },
 ]
 
 /** Seuls ces types peuvent couvrir tout le continent (règle tenue aussi en base). */
@@ -132,6 +151,16 @@ export interface ActeurAPI {
   filieres: Array<{ id: string, slug: string, nom: string }>
   /** `publique` : fiche rédigée par l'équipe d'après `source_url`, pas encore reprise par l'organisation. */
   origine: 'inscription' | 'publique'
+  /** Migration 120 : métier écrit à la main, agrément déclaré, zone de travail, trajets. */
+  metier_libre?: string | null
+  licence?: string | null
+  zone?: 'pays' | 'region' | 'afrique'
+  union_code?: string | null
+  modes?: string[]
+  produits_libres?: string[]
+  routes?: Array<[string, string]>
+  niveau?: number | null
+  membre_id?: string
   source_url?: string | null
   /** Date de la vérification par l'équipe. */
   valide_at?: string | null

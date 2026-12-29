@@ -22,7 +22,7 @@ const THEMES: Array<{ id: Theme, appli: string, icone: string }> = [
   { id: 'cuisine', appli: 'En cuisine', icone: 'nid' },
   { id: 'expert', appli: 'Diapertise', icone: 'mentor' },
   { id: 'jeu', appli: 'Activités', icone: 'jouer' },
-  { id: 'marche', appli: 'AfroZMarket', icone: 'cercle' },
+  { id: 'marche', appli: 'AfroZmarket', icone: 'cercle' },
   { id: 'evenement', appli: 'Africalive', icone: 'rencontrer' },
   { id: 'regarder', appli: 'Africans Télé', icone: 'veiller' },
   { id: 'formation', appli: 'Muniversa', icone: 'academie' },
@@ -40,7 +40,7 @@ const FIXES: Partial<Record<Theme, string>> = {
 /** Application de chaque genre de carte servi par le serveur. */
 const APPLI_GENRE: Record<string, string> = {
   site: 'Afripulse', plat: 'En cuisine', salle: 'AfroLang', expert: 'Diapertise',
-  filiere: 'AfroZMarket', evenement: 'Africalive', initiative: 'Africans International', decouverte: 'Découvertes',
+  filiere: 'AfroZmarket', evenement: 'Africalive', initiative: 'Africans International', decouverte: 'Découvertes',
 }
 const PAYS = ['ml', 'sn', 'gh', 'ng', 'gn']
 /** Mots qui désignent une envie, sans accents (repris de la maquette). */
