@@ -353,7 +353,8 @@
 \ir schemas/108_librafrica_questions.sql
 \ir schemas/109_librafrica_usages.sql
 \ir schemas/110_librafrica_jeux.sql
-\ir schemas/111_librafrica_lecture.sql
+\ir schemas/112_librafrica_lecture.sql
+\ir schemas/113_librafrica_rencontre.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

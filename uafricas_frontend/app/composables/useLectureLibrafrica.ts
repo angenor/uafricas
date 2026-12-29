@@ -4,6 +4,7 @@
  * l'auteur donné ; une piste n'est lue que par celui qui cherche.
  */
 import type { CarteLibrafrica } from '~/composables/useLibrafrica'
+import type { MaRencontre } from '~/composables/useRencontreLibrafrica'
 
 /** Les langues proposées ; une autre s'écrit en entier. */
 export const LANGUES_VOIX_LIBRAFRICA: readonly string[] = ['wo', 'ff', 'bm', 'mos', 'ha', 'ln', 'kg', 'sw', 'ht', 'mg', 'ee']
@@ -12,7 +13,7 @@ export const GENRES_RECHERCHE_LIBRAFRICA = ['travail', 'etude', 'oeuvre', 'perdu
 export const QUI_RECHERCHE_LIBRAFRICA: Record<string, string> = { per: 'etu', mai: 'mairie', min: 'admin', uni: 'prof', aso: 'asso' }
 
 export interface PartLibrafrica { n: number, de: number, a: number, prise: boolean, faite: boolean, mienne: boolean, jusqu_au: string | null, qui: string | null, lignes: string[] | null }
-export interface LectureLibrafrica { id: string, titre: CarteLibrafrica | null, pages: number, parts: PartLibrafrica[], finie: boolean, organise: boolean, groupe: boolean }
+export interface LectureLibrafrica { id: string, titre: CarteLibrafrica | null, pages: number, parts: PartLibrafrica[], finie: boolean, organise: boolean, groupe: boolean, rencontre: { evenement: string, debut: string } | null }
 export interface VoixLibrafrica { id: string, qui: string, langue: string, texte: string | null, son: boolean, mien: boolean }
 export interface RechercheLibrafrica {
   id: string, genre: typeof GENRES_RECHERCHE_LIBRAFRICA[number], qui: string, pays: string, texte: string, pourquoi: string, le: string
@@ -25,6 +26,7 @@ export interface ParticipationsLibrafrica {
   lectures: { id: string, titre: string, finie: boolean, parts: number, faites: number, avant: string | null }[]
   a_decider: ({ id: string, qui: string, langue: string, texte: string | null, son: boolean, le: string } & DuTitre)[]
   voix: ({ id: string, langue: string, etat: 'attente' | 'acceptee' | 'refusee', son: boolean } & DuTitre)[]
+  rencontres: MaRencontre[]
 }
 
 export function useLectureLibrafrica() {

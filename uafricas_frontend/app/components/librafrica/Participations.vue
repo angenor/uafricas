@@ -36,6 +36,10 @@ const LIEN = 'inline-flex min-h-11 items-center font-semibold text-af-chocolat u
     <p v-if="message" role="status" class="mt-4 font-semibold text-af-vert">{{ message }}</p>
     <p v-if="erreur" role="alert" class="mt-4 font-semibold text-af-faux">{{ erreur }}</p>
     <template v-if="p">
+      <section v-if="p.rencontres.length">
+        <h2 :class="H2">{{ t('librafrica.participations.rencontres') }}</h2>
+        <ul :class="LISTE"><li v-for="x in p.rencontres" :key="x.id" :class="RANG"><span><NuxtLink :to="{ path: '/bibliotheque/numerique', query: { vue: 'seconde', rencontre: x.id } }" :class="LIEN">{{ x.titre }}</NuxtLink><span class="block text-af-atone">{{ x.lieu }}, {{ x.debut ? formaterDate(x.debut) : t('librafrica.seconde.a_fixer') }}</span></span><span class="font-semibold" :class="x.a_moi ? 'text-af-chocolat' : 'text-af-atone'">{{ t(x.a_moi ? 'librafrica.participations.a_vous' : `librafrica.seconde.etat.${x.etat}`) }}</span></li></ul>
+      </section>
       <section v-if="p.a_decider.length">
         <h2 :class="H2">{{ t('librafrica.participations.a_decider') }}</h2>
         <ul class="grid grid-cols-[minmax(0,1fr)] gap-3.5">

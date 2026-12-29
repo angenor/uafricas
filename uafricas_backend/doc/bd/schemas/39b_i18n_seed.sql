@@ -12,7 +12,7 @@
 --  (es, pt) et 39c_i18n_langues_africaines.sql (ar, ha, am, zu, yo, mg, ig,
 --  wo, ln, ff).
 --
---  - shared.cle_traduction : 9306 clés, valeur_source = texte français.
+--  - shared.cle_traduction : 9395 clés, valeur_source = texte français.
 --  - shared.traduction     : langue(s) am, ar, en, es, ff, ha, ig, ln, mg, pt, wo, yo, zu. Le français n'y est pas semé :
 --    une ligne fr y est une SURCHARGE du texte source faite au back-office.
 --
@@ -5251,6 +5251,9 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.activites.pas.partage.1', 'librafrica', 'Vous réunissez de 4 à 20 lecteurs'),
     ('librafrica.activites.pas.partage.2', 'librafrica', 'Chacun lit sa part'),
     ('librafrica.activites.pas.partage.3', 'librafrica', 'Trois lignes chacun, et la synthèse est faite'),
+    ('librafrica.activites.pas.seconde.1', 'librafrica', 'Vous invitez l’auteur et d’autres personnes'),
+    ('librafrica.activites.pas.seconde.2', 'librafrica', 'Il accepte, la rencontre s’ouvre sur Africalive'),
+    ('librafrica.activites.pas.seconde.3', 'librafrica', 'Il présente, chacun pose ses questions'),
     ('librafrica.activites.pas.vrai.1', 'librafrica', 'Lisez le résultat'),
     ('librafrica.activites.pas.vrai.2', 'librafrica', 'Comparez avec ce que vous voyez'),
     ('librafrica.activites.pas.vrai.3', 'librafrica', 'Donnez votre avis'),
@@ -5555,13 +5558,13 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.depot.copie', 'librafrica', 'Message copié'),
     ('librafrica.depot.copier', 'librafrica', 'Copier le message'),
     ('librafrica.depot.cosigner', 'librafrica', 'Votre accord est demandé'),
-    ('librafrica.depot.cosigner_texte', 'librafrica', '{auteur} dépose ce travail et vous cite comme co-auteur. Le texte reste fermé tant que vous n’avez pas répondu oui.'),
-    ('librafrica.depot.courriel_confirme', 'librafrica', 'Votre courriel est confirmé.'),
-    ('librafrica.depot.courriel_ou_page', 'librafrica', 'Son courriel, ou sa page'),
-    ('librafrica.depot.courriels_place', 'librafrica', 'Un courriel par ligne')
+    ('librafrica.depot.cosigner_texte', 'librafrica', '{auteur} dépose ce travail et vous cite comme co-auteur. Le texte reste fermé tant que vous n’avez pas répondu oui.')
 ON CONFLICT (cle) DO NOTHING;
 
 INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('librafrica.depot.courriel_confirme', 'librafrica', 'Votre courriel est confirmé.'),
+    ('librafrica.depot.courriel_ou_page', 'librafrica', 'Son courriel, ou sa page'),
+    ('librafrica.depot.courriels_place', 'librafrica', 'Un courriel par ligne'),
     ('librafrica.depot.couverture', 'librafrica', 'Une image de couverture'),
     ('librafrica.depot.date', 'librafrica', 'Date'),
     ('librafrica.depot.depot_no', 'librafrica', 'Dépôt {numero}'),
@@ -5953,6 +5956,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.partage.finie', 'librafrica', 'Tout est lu. Voici ce que le groupe en retient.'),
     ('librafrica.partage.invitation', 'librafrica', 'Nous lisons un travail à plusieurs. Il te revient une part.'),
     ('librafrica.partage.inviter', 'librafrica', 'Inviter des lecteurs'),
+    ('librafrica.partage.jour_venu', 'librafrica', 'Le jour venu, le groupe se retrouve en direct sur Africalive, avec l’auteur s’il accepte.'),
     ('librafrica.partage.jusqu', 'librafrica', 'Elle est à vous jusqu’au {date}. Après, un autre lecteur peut la reprendre.'),
     ('librafrica.partage.lecteurs', 'librafrica', 'lecteurs'),
     ('librafrica.partage.ligne', 'librafrica', 'Ligne {n}'),
@@ -5962,7 +5966,9 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.partage.part_mienne', 'librafrica', 'Pages {de} à {a}, votre part'),
     ('librafrica.partage.part_prise', 'librafrica', 'Pages {de} à {a}, déjà prises'),
     ('librafrica.partage.prises', 'librafrica', '{n} part prise. Invitez les autres. | {n} part prise. Invitez les autres. | {n} parts prises. Invitez les autres.'),
+    ('librafrica.partage.rencontre', 'librafrica', 'Le groupe se retrouve {quand}.'),
     ('librafrica.partage.rendre', 'librafrica', 'Rendre ma part'),
+    ('librafrica.partage.se_retrouver', 'librafrica', 'Préparer la rencontre'),
     ('librafrica.partage.synthese', 'librafrica', 'La synthèse du groupe'),
     ('librafrica.partage.texte', 'librafrica', 'Personne n’a le temps de lire {pages} pages. À {n}, si.'),
     ('librafrica.partage.touchez', 'librafrica', 'Touchez une part pour la prendre. Le chiffre est sa première page.'),
@@ -5971,6 +5977,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.partage.votre_part', 'librafrica', 'Votre part : pages {de} à {a}'),
     ('librafrica.participations.a_decider', 'librafrica', 'Des voix pour vos travaux'),
     ('librafrica.participations.a_dit', 'librafrica', '{qui} a dit dans sa langue le résumé de'),
+    ('librafrica.participations.a_vous', 'librafrica', 'Attend votre réponse'),
     ('librafrica.participations.accepter', 'librafrica', 'Mettre sur la fiche'),
     ('librafrica.participations.avant', 'librafrica', 'Vos trois lignes avant le {date}'),
     ('librafrica.participations.ecartee', 'librafrica', 'Cette version ne paraîtra pas.'),
@@ -5981,6 +5988,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.participations.faites', 'librafrica', '{n} parts lues sur {total}'),
     ('librafrica.participations.finie', 'librafrica', 'La synthèse est prête'),
     ('librafrica.participations.lectures', 'librafrica', 'Mes lectures à plusieurs'),
+    ('librafrica.participations.rencontres', 'librafrica', 'Mes rencontres'),
     ('librafrica.participations.voix', 'librafrica', 'Mes voix'),
     ('librafrica.pays.aucun', 'librafrica', 'Aucun pays à ce nom.'),
     ('librafrica.pays.avec_titres', 'librafrica', 'Avec des titres'),
@@ -6053,7 +6061,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.rangs.nom', 'librafrica', 'Ranger par'),
     ('librafrica.rangs.pays', 'librafrica', 'Pays'),
     ('librafrica.rangs.rayon', 'librafrica', 'Rayon'),
-    ('librafrica.rayons.etude', 'librafrica', 'Travaux et études'),
+    ('librafrica.rayons.etude', 'librafrica', 'Travaux et études')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.rayons.oeuvre', 'librafrica', 'Œuvres'),
     ('librafrica.rayons.tout', 'librafrica', 'Tout'),
     ('librafrica.recherche.a', 'librafrica', 'À l’année'),
@@ -6061,10 +6072,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.recherche.champ', 'librafrica', 'Titre, auteur, pays, mot ou cote'),
     ('librafrica.recherche.de', 'librafrica', 'De l’année'),
     ('librafrica.recherche.essais', 'librafrica', 'Sujets à essayer'),
-    ('librafrica.recherche.forme', 'librafrica', 'Forme')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('librafrica.recherche.forme', 'librafrica', 'Forme'),
     ('librafrica.recherche.mots.bus', 'librafrica', 'Bus'),
     ('librafrica.recherche.mots.conte', 'librafrica', 'Conte'),
     ('librafrica.recherche.mots.dechets', 'librafrica', 'Déchets'),
@@ -6098,6 +6106,87 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.regions.ameriques', 'librafrica', 'Amériques'),
     ('librafrica.regions.caraibes', 'librafrica', 'Caraïbes'),
     ('librafrica.regions.europe_et_ocean_indien', 'librafrica', 'Europe et océan Indien'),
+    ('librafrica.seconde.a_fixer', 'librafrica', 'Date à fixer avec l’auteur'),
+    ('librafrica.seconde.absente', 'librafrica', 'Cette rencontre n’existe plus, ou elle ne vous concerne pas.'),
+    ('librafrica.seconde.annuler', 'librafrica', 'Annuler la rencontre'),
+    ('librafrica.seconde.auteur', 'librafrica', 'Auteur'),
+    ('librafrica.seconde.autre_date', 'librafrica', 'Une autre date'),
+    ('librafrica.seconde.autre_date_texte', 'librafrica', 'L’auteur est d’accord, à cette date. Vous convient-elle ?'),
+    ('librafrica.seconde.autres', 'librafrica', 'D’autres personnes'),
+    ('librafrica.seconde.autres_note', 'librafrica', 'Envoyez-leur vous-même le lien de la rencontre. Leurs noms ne paraissent pas sur Africalive.'),
+    ('librafrica.seconde.autres_place', 'librafrica', 'Des noms, séparés par des virgules'),
+    ('librafrica.seconde.avec', 'librafrica', 'Avec Africalive'),
+    ('librafrica.seconde.badge.deux', 'librafrica', 'En salle et sur Africalive'),
+    ('librafrica.seconde.badge.ligne', 'librafrica', 'En direct sur Africalive'),
+    ('librafrica.seconde.badge.place', 'librafrica', 'Sur place, annoncée sur Africalive'),
+    ('librafrica.seconde.badge.rien', 'librafrica', 'Africalive'),
+    ('librafrica.seconde.compte', 'librafrica', 'Le compte rendu'),
+    ('librafrica.seconde.compte_accord', 'librafrica', 'Il paraîtra sur la fiche quand l’auteur aura dit oui.'),
+    ('librafrica.seconde.compte_attend', 'librafrica', 'Il attend l’accord de l’auteur. Vous pouvez encore le corriger.'),
+    ('librafrica.seconde.compte_quoi', 'librafrica', 'Que s’est-il dit ?'),
+    ('librafrica.seconde.deja', 'librafrica', 'L’auteur est déjà invité. Ajoutez un élu, un expert, un autre auteur.'),
+    ('librafrica.seconde.devant', 'librafrica', 'Devant qui, et quand ?'),
+    ('librafrica.seconde.envoyer', 'librafrica', 'Envoyer l’invitation'),
+    ('librafrica.seconde.etat.acceptee', 'librafrica', 'Acceptée'),
+    ('librafrica.seconde.etat.annulee', 'librafrica', 'Cette rencontre est annulée.'),
+    ('librafrica.seconde.etat.attente', 'librafrica', 'Il accepte, refuse ou propose une autre date.'),
+    ('librafrica.seconde.etat.date', 'librafrica', 'Il propose une autre date.'),
+    ('librafrica.seconde.etat.refusee', 'librafrica', 'Cette rencontre n’aura pas lieu.'),
+    ('librafrica.seconde.heure', 'librafrica', 'L’heure'),
+    ('librafrica.seconde.inscrire', 'librafrica', 'S’inscrire sur Africalive'),
+    ('librafrica.seconde.invite', 'librafrica', '{lieu} invite'),
+    ('librafrica.seconde.invite_nom', 'librafrica', 'Invité'),
+    ('librafrica.seconde.jour', 'librafrica', 'Le jour'),
+    ('librafrica.seconde.localite', 'librafrica', 'Votre localité ou votre organisation'),
+    ('librafrica.seconde.localite_place', 'librafrica', 'Une commune, une université, une association'),
+    ('librafrica.seconde.maintenant', 'librafrica', 'Et maintenant ?'),
+    ('librafrica.seconde.manque.date', 'librafrica', 'Choisissez le jour et l’heure.'),
+    ('librafrica.seconde.manque.deux', 'librafrica', 'Choisissez comment, et devant qui.'),
+    ('librafrica.seconde.manque.lieu', 'librafrica', 'Dites qui invite.'),
+    ('librafrica.seconde.manque.mode', 'librafrica', 'Choisissez en ligne ou sur place.'),
+    ('librafrica.seconde.manque.public', 'librafrica', 'Choisissez au moins un public.'),
+    ('librafrica.seconde.meme_sujet', 'librafrica', 'Ils ont étudié le même sujet. S’ils sont membres, ils seront prévenus quand l’auteur aura dit oui.'),
+    ('librafrica.seconde.mode.deux', 'librafrica', 'En salle et en ligne'),
+    ('librafrica.seconde.mode.ligne', 'librafrica', 'En ligne'),
+    ('librafrica.seconde.mode.place', 'librafrica', 'Sur place'),
+    ('librafrica.seconde.mode_texte.deux', 'librafrica', 'Le public réuni, et un direct pour les autres'),
+    ('librafrica.seconde.mode_texte.ligne', 'librafrica', 'En direct, où que soit l’auteur'),
+    ('librafrica.seconde.mode_texte.place', 'librafrica', 'Dans une salle, chez vous'),
+    ('librafrica.seconde.non', 'librafrica', 'Non, merci'),
+    ('librafrica.seconde.oui', 'librafrica', 'Oui, je suis d’accord'),
+    ('librafrica.seconde.pour', 'librafrica', 'Pour : {qui}'),
+    ('librafrica.seconde.proposer', 'librafrica', 'Proposer cette date'),
+    ('librafrica.seconde.quand', 'librafrica', '{date}, à {heure}'),
+    ('librafrica.seconde.qui_autre', 'librafrica', 'Qui d’autre inviter ?'),
+    ('librafrica.seconde.qui_comment', 'librafrica', 'Qui invite, et comment ?'),
+    ('librafrica.seconde.rencontrez', 'librafrica', 'Rencontrez les auteurs en direct'),
+    ('librafrica.seconde.rencontrez_texte', 'librafrica', 'Invitez un auteur, des élus, des experts. Tout le monde peut s’inscrire et poser ses questions.'),
+    ('librafrica.seconde.reprendre', 'librafrica', 'Reprendre mon accord'),
+    ('librafrica.seconde.retirer_compte', 'librafrica', 'Le retirer de la fiche'),
+    ('librafrica.seconde.revoir', 'librafrica', 'Revoir {ce}'),
+    ('librafrica.seconde.revoir_direct', 'librafrica', 'Revoir la rencontre'),
+    ('librafrica.seconde.rien_avant', 'librafrica', 'Rien ne paraît avant l’accord de l’auteur.'),
+    ('librafrica.seconde.suite.invitations', 'librafrica', 'Invitation envoyée'),
+    ('librafrica.seconde.suite.ouverture', 'librafrica', 'Ouverture sur Africalive'),
+    ('librafrica.seconde.suite.ouverture_place', 'librafrica', 'Annonce sur Africalive'),
+    ('librafrica.seconde.suite.ouverture_texte', 'librafrica', 'Chacun s’inscrit, puis entre dans la salle en ligne.'),
+    ('librafrica.seconde.suite.ouverture_texte_place', 'librafrica', 'Avec le lieu et l’heure.'),
+    ('librafrica.seconde.suite.reponse', 'librafrica', 'Réponse de l’auteur'),
+    ('librafrica.seconde.suite.retour', 'librafrica', 'Rediffusion et compte rendu'),
+    ('librafrica.seconde.suite.retour_place', 'librafrica', 'Compte rendu'),
+    ('librafrica.seconde.suite.retour_texte', 'librafrica', 'Ils rejoignent la fiche du travail.'),
+    ('librafrica.seconde.sur_la_fiche', 'librafrica', 'Rencontres avec l’auteur'),
+    ('librafrica.seconde.temps.direct', 'librafrica', 'En direct'),
+    ('librafrica.seconde.temps.inscription', 'librafrica', 'Inscription'),
+    ('librafrica.seconde.temps.questions', 'librafrica', 'Questions'),
+    ('librafrica.seconde.temps.rediffusion', 'librafrica', 'Rediffusion'),
+    ('librafrica.seconde.texte', 'librafrica', 'Invitez l’auteur à présenter {ce}, en direct sur Africalive ou chez vous.'),
+    ('librafrica.seconde.tuile', 'librafrica', 'Inviter l’auteur'),
+    ('librafrica.seconde.voir', 'librafrica', 'Voir sur Africalive'),
+    ('librafrica.seconde.voir_africalive', 'librafrica', 'Voir Africalive'),
+    ('librafrica.seconde.votre_localite', 'librafrica', 'Votre localité'),
+    ('librafrica.seconde.vous_invite', 'librafrica', 'On vous invite'),
+    ('librafrica.seconde.vous_invite_texte', 'librafrica', 'Vous décidez. Si vous dites oui, la rencontre s’ouvre sur Africalive. Vous pourrez reprendre votre accord.'),
     ('librafrica.suite', 'librafrica', 'Voir la suite'),
     ('librafrica.suivis.alertes', 'librafrica', 'Mes alertes'),
     ('librafrica.suivis.arreter', 'librafrica', 'Arrêter'),
@@ -6475,7 +6564,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.actions.demander_animer', 'media', 'Demander à animer'),
     ('media.actions.proposer_idee', 'media', 'Proposer une idée'),
     ('media.autres_medias.tele', 'media', 'Africans Télé'),
-    ('media.autres_medias.titre', 'media', 'Aussi dans Africamood'),
+    ('media.autres_medias.titre', 'media', 'Aussi dans Africamood')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.bandeau_diffusion.a_heure', 'media', 'à {heure}'),
     ('media.bandeau_diffusion.a_suivre', 'media', 'À suivre'),
     ('media.bandeau_diffusion.en_ce_moment', 'media', 'En ce moment'),
@@ -6564,10 +6656,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.demandes_engagement.accepter_info', 'media', 'Accepter cette demande ajoutera {nom} à l''équipe du support : elle ou il pourra alors programmer des créneaux.'),
     ('media.demandes_engagement.chargement', 'media', 'Chargement des demandes…'),
     ('media.demandes_engagement.confirmer_refus', 'media', 'Confirmer le refus'),
-    ('media.demandes_engagement.minimum', 'media', '({n} caractères minimum)')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('media.demandes_engagement.minimum', 'media', '({n} caractères minimum)'),
     ('media.demandes_engagement.motif_placeholder', 'media', 'Expliquez votre décision à l''auteur…'),
     ('media.demandes_engagement.motif_refus', 'media', 'Motif du refus'),
     ('media.demandes_engagement.proposee_par', 'media', 'Proposée par {nom}'),
@@ -6978,7 +7067,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.proposer_media.flux', 'media', 'Flux de diffusion'),
     ('media.proposer_media.image_couverture', 'media', 'Image de couverture'),
     ('media.proposer_media.info', 'media', 'Votre proposition est examinée par un administrateur avant toute publication. Elle n''apparaîtra sur le site qu''une fois validée.'),
-    ('media.proposer_media.lien_placeholder', 'media', '…ou collez un lien (YouTube, flux en ligne…)'),
+    ('media.proposer_media.lien_placeholder', 'media', '…ou collez un lien (YouTube, flux en ligne…)')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.proposer_media.nom', 'media', 'Nom'),
     ('media.proposer_media.nom_placeholder', 'media', 'Nom de la chaîne, de la station ou de l''émission'),
     ('media.proposer_media.portee_chaine', 'media', 'Portée de la chaîne'),
@@ -7067,10 +7159,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.selecteur_couverture.titre', 'media', 'Couverture territoriale'),
     ('media.selecteur_thematiques.aucune', 'media', 'aucune'),
     ('media.selecteur_thematiques.aucune_recherche', 'media', 'Aucune thématique ne correspond à cette recherche.'),
-    ('media.selecteur_thematiques.filtrer', 'media', 'Filtrer les thématiques…')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('media.selecteur_thematiques.filtrer', 'media', 'Filtrer les thématiques…'),
     ('media.selecteur_thematiques.requis', 'media', 'Un support publié doit porter au moins une thématique.'),
     ('media.selecteur_thematiques.requis_unique', 'media', 'Une chaîne thématique doit désigner sa thématique.'),
     ('media.selecteur_thematiques.selectionnees', 'media', '{n} sélectionnée | {n} sélectionnée | {n} sélectionnées'),
@@ -7481,7 +7570,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('opportunite.liste.aide_carte', 'opportunite', 'Cliquez sur un territoire coloré pour en afficher la fiche. Les territoires en gris n''ont pas encore de fiche publiée.'),
     ('opportunite.liste.aucun_territoire', 'opportunite', 'Aucun territoire publié pour le moment'),
     ('opportunite.liste.aucune_correspondance', 'opportunite', 'Aucun territoire ne correspond à vos critères'),
-    ('opportunite.liste.carte', 'opportunite', 'Carte'),
+    ('opportunite.liste.carte', 'opportunite', 'Carte')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('opportunite.liste.fiche_non_disponible', 'opportunite', 'Fiche non disponible'),
     ('opportunite.liste.filtres', 'opportunite', 'Filtres'),
     ('opportunite.liste.grille', 'opportunite', 'Grille'),
@@ -7570,10 +7662,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('opportunite.savoirs.langue_argot', 'opportunite', 'Langue et argot'),
     ('opportunite.savoirs.sante', 'opportunite', 'Santé'),
     ('opportunite.savoirs.securite', 'opportunite', 'Sécurité'),
-    ('opportunite.savoirs.transports', 'opportunite', 'Transports')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('opportunite.savoirs.transports', 'opportunite', 'Transports'),
     ('opportunite.secteur.badge', 'opportunite', 'Secteur d''opportunité'),
     ('opportunite.secteur.interesse', 'opportunite', 'Ce secteur vous intéresse ?'),
     ('opportunite.secteur.introuvable', 'opportunite', 'Secteur introuvable'),
@@ -7984,7 +8073,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('projets.statuts.soumis', 'projets', 'Soumis'),
     ('projets.statuts.termine', 'projets', 'Terminé'),
     ('projets.statuts.valide', 'projets', 'Validé'),
-    ('publications.africanite.erreur_reseau', 'publications', 'Erreur réseau'),
+    ('publications.africanite.erreur_reseau', 'publications', 'Erreur réseau')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('publications.africanite.publication_impossible', 'publications', 'Publication impossible'),
     ('publications.anonyme', 'publications', 'Anonyme'),
     ('publications.composeur.label', 'publications', 'Partager quelque chose'),
@@ -8073,10 +8165,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('sabbatique.detail.deja_candidate', 'sabbatique', 'Vous avez déjà candidaté à ce programme.'),
     ('sabbatique.detail.document_associe', 'sabbatique', 'Document associé'),
     ('sabbatique.detail.domaine_intervention', 'sabbatique', 'Domaine d''intervention'),
-    ('sabbatique.detail.duree', 'sabbatique', 'Durée')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('sabbatique.detail.duree', 'sabbatique', 'Durée'),
     ('sabbatique.detail.informations', 'sabbatique', 'Informations détaillées'),
     ('sabbatique.detail.introuvable_texte', 'sabbatique', 'Il a peut-être été retiré par son organisateur.'),
     ('sabbatique.detail.introuvable_titre', 'sabbatique', 'Programme introuvable'),
@@ -8487,7 +8576,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('social.notifications.types.afrolang_accompagnateur_retiree', 'social', 'Afrolang : accompagnateurs retirés'),
     ('social.notifications.types.afrolang_adhesion_acceptee', 'social', 'Afrolang : adhésions acceptées'),
     ('social.notifications.types.afrolang_adhesion_demandee', 'social', 'Afrolang : demandes d''adhésion'),
-    ('social.notifications.types.afrolang_adhesion_groupe_complet', 'social', 'Afrolang : groupes complets'),
+    ('social.notifications.types.afrolang_adhesion_groupe_complet', 'social', 'Afrolang : groupes complets')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('social.notifications.types.afrolang_adhesion_refusee', 'social', 'Afrolang : adhésions refusées'),
     ('social.notifications.types.afrolang_admin_salle_nomme', 'social', 'Afrolang : administration de salle confiée'),
     ('social.notifications.types.afrolang_admin_salle_revoque', 'social', 'Afrolang : administration de salle retirée'),
@@ -8576,10 +8668,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('social.rdv.action_impossible', 'social', 'Action impossible.'),
     ('social.rdv.attente_reponse_de', 'social', 'En attente de la réponse de {prenom}.'),
     ('social.rdv.aucun', 'social', 'Aucun rendez-vous'),
-    ('social.rdv.aucun_aide', 'social', 'Proposez un rendez-vous depuis le profil d''un ami.')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('social.rdv.aucun_aide', 'social', 'Proposez un rendez-vous depuis le profil d''un ami.'),
     ('social.rdv.avec', 'social', 'Avec {nom}'),
     ('social.rdv.confirmer_annuler', 'social', 'Annuler ce rendez-vous ?'),
     ('social.rdv.contre_proposer', 'social', 'Contre-proposer'),
@@ -8990,7 +9079,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('universite.gouvernance.factcheck.sources', 'universite', 'Sources'),
     ('universite.gouvernance.factcheck.sous_titre', 'universite', 'Vérifier des idées reçues sur l''Afrique'),
     ('universite.gouvernance.factcheck.type.adage_legende', 'universite', 'Adage / Légende'),
-    ('universite.gouvernance.factcheck.type.fait_vecu', 'universite', 'Fait vécu ou observé'),
+    ('universite.gouvernance.factcheck.type.fait_vecu', 'universite', 'Fait vécu ou observé')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('universite.gouvernance.factcheck.type.on_dit', 'universite', 'On dit / entendu'),
     ('universite.gouvernance.factcheck.vide', 'universite', 'Les vérifications publiées apparaîtront ici.'),
     ('universite.gouvernance.filtres.titre', 'universite', 'Filtres'),
@@ -9079,10 +9171,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('universite.gouvernance.modale_goodhabits.aucune_modalite', 'universite', 'Aucune modalité. Ajoutez au moins une modalité concrète.'),
     ('universite.gouvernance.modale_goodhabits.categories.civisme', 'universite', 'Civisme'),
     ('universite.gouvernance.modale_goodhabits.categories.education', 'universite', 'Éducation'),
-    ('universite.gouvernance.modale_goodhabits.categories.environnement', 'universite', 'Environnement')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('universite.gouvernance.modale_goodhabits.categories.environnement', 'universite', 'Environnement'),
     ('universite.gouvernance.modale_goodhabits.categories.initiative_citoyenne', 'universite', 'Initiative citoyenne'),
     ('universite.gouvernance.modale_goodhabits.categories.innovation_sociale', 'universite', 'Innovation sociale'),
     ('universite.gouvernance.modale_goodhabits.categories.leadership_exemplaire', 'universite', 'Leadership exemplaire'),
@@ -25851,7 +25940,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'ar', 'الترجمات المصاحبة المحفوظة')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : en (9306) ────────────────────────────────────────────────
+-- ── Traductions : en (9395) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'en', 'Does your organisation support Africa and its diaspora? Propose a partnership: the team will reply.'),
     ('accueil.a_propos.titre', 'en', 'About AfricanS'),
@@ -31075,6 +31164,9 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.activites.pas.partage.1', 'en', 'You bring together 4 to 20 readers'),
     ('librafrica.activites.pas.partage.2', 'en', 'Everyone reads their part'),
     ('librafrica.activites.pas.partage.3', 'en', 'Three lines each, and the summary is done'),
+    ('librafrica.activites.pas.seconde.1', 'en', 'You invite the author and other people'),
+    ('librafrica.activites.pas.seconde.2', 'en', 'They accept, the meeting opens on Africalive'),
+    ('librafrica.activites.pas.seconde.3', 'en', 'They present, everyone asks questions'),
     ('librafrica.activites.pas.vrai.1', 'en', 'Read the result'),
     ('librafrica.activites.pas.vrai.2', 'en', 'Compare it with what you see'),
     ('librafrica.activites.pas.vrai.3', 'en', 'Give your view'),
@@ -31379,13 +31471,13 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.depot.copie', 'en', 'Message copied'),
     ('librafrica.depot.copier', 'en', 'Copy the message'),
     ('librafrica.depot.cosigner', 'en', 'Your agreement is needed'),
-    ('librafrica.depot.cosigner_texte', 'en', '{auteur} is depositing this work and names you as co-author. The text stays closed until you say yes.'),
-    ('librafrica.depot.courriel_confirme', 'en', 'Your email address is confirmed.'),
-    ('librafrica.depot.courriel_ou_page', 'en', 'Their email address, or their page'),
-    ('librafrica.depot.courriels_place', 'en', 'One email address per line')
+    ('librafrica.depot.cosigner_texte', 'en', '{auteur} is depositing this work and names you as co-author. The text stays closed until you say yes.')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('librafrica.depot.courriel_confirme', 'en', 'Your email address is confirmed.'),
+    ('librafrica.depot.courriel_ou_page', 'en', 'Their email address, or their page'),
+    ('librafrica.depot.courriels_place', 'en', 'One email address per line'),
     ('librafrica.depot.couverture', 'en', 'A cover image'),
     ('librafrica.depot.date', 'en', 'Date'),
     ('librafrica.depot.depot_no', 'en', 'Deposit {numero}'),
@@ -31777,6 +31869,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.partage.finie', 'en', 'Everything has been read. Here is what the group remembers.'),
     ('librafrica.partage.invitation', 'en', 'We are reading a work together. One part is for you.'),
     ('librafrica.partage.inviter', 'en', 'Invite readers'),
+    ('librafrica.partage.jour_venu', 'en', 'When the day comes, the group meets live on Africalive, with the author if they accept.'),
     ('librafrica.partage.jusqu', 'en', 'It is yours until {date}. After that, another reader can take it.'),
     ('librafrica.partage.lecteurs', 'en', 'readers'),
     ('librafrica.partage.ligne', 'en', 'Line {n}'),
@@ -31786,7 +31879,9 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.partage.part_mienne', 'en', 'Pages {de} to {a}, your part'),
     ('librafrica.partage.part_prise', 'en', 'Pages {de} to {a}, already taken'),
     ('librafrica.partage.prises', 'en', '{n} part taken. Invite the others. | {n} part taken. Invite the others. | {n} parts taken. Invite the others.'),
+    ('librafrica.partage.rencontre', 'en', 'The group meets on {quand}.'),
     ('librafrica.partage.rendre', 'en', 'Give my part back'),
+    ('librafrica.partage.se_retrouver', 'en', 'Prepare the meeting'),
     ('librafrica.partage.synthese', 'en', 'The group’s summary'),
     ('librafrica.partage.texte', 'en', 'No one has time to read {pages} pages. {n} of you do.'),
     ('librafrica.partage.touchez', 'en', 'Touch a part to take it. The number is its first page.'),
@@ -31795,6 +31890,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.partage.votre_part', 'en', 'Your part: pages {de} to {a}'),
     ('librafrica.participations.a_decider', 'en', 'Voices for your works'),
     ('librafrica.participations.a_dit', 'en', '{qui} has said in their language the summary of'),
+    ('librafrica.participations.a_vous', 'en', 'Waiting for your answer'),
     ('librafrica.participations.accepter', 'en', 'Put it on the page'),
     ('librafrica.participations.avant', 'en', 'Your three lines before {date}'),
     ('librafrica.participations.ecartee', 'en', 'This version will not appear.'),
@@ -31805,6 +31901,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.participations.faites', 'en', '{n} of {total} parts read'),
     ('librafrica.participations.finie', 'en', 'The summary is ready'),
     ('librafrica.participations.lectures', 'en', 'My shared readings'),
+    ('librafrica.participations.rencontres', 'en', 'My meetings'),
     ('librafrica.participations.voix', 'en', 'My voices'),
     ('librafrica.pays.aucun', 'en', 'No country by that name.'),
     ('librafrica.pays.avec_titres', 'en', 'With titles'),
@@ -31877,7 +31974,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.rangs.nom', 'en', 'Arrange by'),
     ('librafrica.rangs.pays', 'en', 'Country'),
     ('librafrica.rangs.rayon', 'en', 'Section'),
-    ('librafrica.rayons.etude', 'en', 'Research and studies'),
+    ('librafrica.rayons.etude', 'en', 'Research and studies')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.rayons.oeuvre', 'en', 'Creative works'),
     ('librafrica.rayons.tout', 'en', 'All'),
     ('librafrica.recherche.a', 'en', 'To year'),
@@ -31885,10 +31985,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.recherche.champ', 'en', 'Title, author, country, word or call number'),
     ('librafrica.recherche.de', 'en', 'From year'),
     ('librafrica.recherche.essais', 'en', 'Subjects to try'),
-    ('librafrica.recherche.forme', 'en', 'Format')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('librafrica.recherche.forme', 'en', 'Format'),
     ('librafrica.recherche.mots.bus', 'en', 'Bus'),
     ('librafrica.recherche.mots.conte', 'en', 'Conte'),
     ('librafrica.recherche.mots.dechets', 'en', 'Déchets'),
@@ -31922,6 +32019,87 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.regions.ameriques', 'en', 'Americas'),
     ('librafrica.regions.caraibes', 'en', 'Caribbean'),
     ('librafrica.regions.europe_et_ocean_indien', 'en', 'Europe and Indian Ocean'),
+    ('librafrica.seconde.a_fixer', 'en', 'Date to be set with the author'),
+    ('librafrica.seconde.absente', 'en', 'This meeting no longer exists, or it does not concern you.'),
+    ('librafrica.seconde.annuler', 'en', 'Cancel the meeting'),
+    ('librafrica.seconde.auteur', 'en', 'Author'),
+    ('librafrica.seconde.autre_date', 'en', 'Another date'),
+    ('librafrica.seconde.autre_date_texte', 'en', 'The author agrees, on this date. Does it suit you?'),
+    ('librafrica.seconde.autres', 'en', 'Other people'),
+    ('librafrica.seconde.autres_note', 'en', 'Send them the link to the meeting yourself. Their names do not appear on Africalive.'),
+    ('librafrica.seconde.autres_place', 'en', 'Names, separated by commas'),
+    ('librafrica.seconde.avec', 'en', 'With Africalive'),
+    ('librafrica.seconde.badge.deux', 'en', 'On site and on Africalive'),
+    ('librafrica.seconde.badge.ligne', 'en', 'Live on Africalive'),
+    ('librafrica.seconde.badge.place', 'en', 'On site, announced on Africalive'),
+    ('librafrica.seconde.badge.rien', 'en', 'Africalive'),
+    ('librafrica.seconde.compte', 'en', 'The report'),
+    ('librafrica.seconde.compte_accord', 'en', 'It will appear on the page once the author says yes.'),
+    ('librafrica.seconde.compte_attend', 'en', 'It is waiting for the author’s agreement. You can still correct it.'),
+    ('librafrica.seconde.compte_quoi', 'en', 'What was said?'),
+    ('librafrica.seconde.deja', 'en', 'The author is already invited. Add an elected official, an expert, another author.'),
+    ('librafrica.seconde.devant', 'en', 'For whom, and when?'),
+    ('librafrica.seconde.envoyer', 'en', 'Send the invitation'),
+    ('librafrica.seconde.etat.acceptee', 'en', 'Accepted'),
+    ('librafrica.seconde.etat.annulee', 'en', 'This meeting is cancelled.'),
+    ('librafrica.seconde.etat.attente', 'en', 'They accept, decline or suggest another date.'),
+    ('librafrica.seconde.etat.date', 'en', 'They suggest another date.'),
+    ('librafrica.seconde.etat.refusee', 'en', 'This meeting will not take place.'),
+    ('librafrica.seconde.heure', 'en', 'Time'),
+    ('librafrica.seconde.inscrire', 'en', 'Sign up on Africalive'),
+    ('librafrica.seconde.invite', 'en', '{lieu} invites'),
+    ('librafrica.seconde.invite_nom', 'en', 'Guest'),
+    ('librafrica.seconde.jour', 'en', 'Day'),
+    ('librafrica.seconde.localite', 'en', 'Your community or organisation'),
+    ('librafrica.seconde.localite_place', 'en', 'A town, a university, an association'),
+    ('librafrica.seconde.maintenant', 'en', 'What happens now?'),
+    ('librafrica.seconde.manque.date', 'en', 'Choose the day and time.'),
+    ('librafrica.seconde.manque.deux', 'en', 'Choose how, and for whom.'),
+    ('librafrica.seconde.manque.lieu', 'en', 'Say who is inviting.'),
+    ('librafrica.seconde.manque.mode', 'en', 'Choose online or on site.'),
+    ('librafrica.seconde.manque.public', 'en', 'Choose at least one audience.'),
+    ('librafrica.seconde.meme_sujet', 'en', 'They have studied the same topic. If they are members, they will be told once the author has said yes.'),
+    ('librafrica.seconde.mode.deux', 'en', 'On site and online'),
+    ('librafrica.seconde.mode.ligne', 'en', 'Online'),
+    ('librafrica.seconde.mode.place', 'en', 'On site'),
+    ('librafrica.seconde.mode_texte.deux', 'en', 'An audience together, and a live stream for the others'),
+    ('librafrica.seconde.mode_texte.ligne', 'en', 'Live, wherever the author is'),
+    ('librafrica.seconde.mode_texte.place', 'en', 'In a room, where you are'),
+    ('librafrica.seconde.non', 'en', 'No, thank you'),
+    ('librafrica.seconde.oui', 'en', 'Yes, I agree'),
+    ('librafrica.seconde.pour', 'en', 'For: {qui}'),
+    ('librafrica.seconde.proposer', 'en', 'Suggest this date'),
+    ('librafrica.seconde.quand', 'en', '{date}, at {heure}'),
+    ('librafrica.seconde.qui_autre', 'en', 'Who else to invite?'),
+    ('librafrica.seconde.qui_comment', 'en', 'Who is inviting, and how?'),
+    ('librafrica.seconde.rencontrez', 'en', 'Meet the authors live'),
+    ('librafrica.seconde.rencontrez_texte', 'en', 'Invite an author, elected officials, experts. Anyone can sign up and ask questions.'),
+    ('librafrica.seconde.reprendre', 'en', 'Withdraw my agreement'),
+    ('librafrica.seconde.retirer_compte', 'en', 'Remove it from the page'),
+    ('librafrica.seconde.revoir', 'en', 'Back to {ce}'),
+    ('librafrica.seconde.revoir_direct', 'en', 'Watch the meeting again'),
+    ('librafrica.seconde.rien_avant', 'en', 'Nothing appears before the author agrees.'),
+    ('librafrica.seconde.suite.invitations', 'en', 'Invitation sent'),
+    ('librafrica.seconde.suite.ouverture', 'en', 'Opening on Africalive'),
+    ('librafrica.seconde.suite.ouverture_place', 'en', 'Announcement on Africalive'),
+    ('librafrica.seconde.suite.ouverture_texte', 'en', 'Everyone signs up, then enters the online room.'),
+    ('librafrica.seconde.suite.ouverture_texte_place', 'en', 'With the place and time.'),
+    ('librafrica.seconde.suite.reponse', 'en', 'The author’s answer'),
+    ('librafrica.seconde.suite.retour', 'en', 'Replay and report'),
+    ('librafrica.seconde.suite.retour_place', 'en', 'Report'),
+    ('librafrica.seconde.suite.retour_texte', 'en', 'They join the page of the work.'),
+    ('librafrica.seconde.sur_la_fiche', 'en', 'Meetings with the author'),
+    ('librafrica.seconde.temps.direct', 'en', 'Live'),
+    ('librafrica.seconde.temps.inscription', 'en', 'Sign up'),
+    ('librafrica.seconde.temps.questions', 'en', 'Questions'),
+    ('librafrica.seconde.temps.rediffusion', 'en', 'Replay'),
+    ('librafrica.seconde.texte', 'en', 'Invite the author to present {ce}, live on Africalive or where you are.'),
+    ('librafrica.seconde.tuile', 'en', 'Invite the author'),
+    ('librafrica.seconde.voir', 'en', 'See on Africalive'),
+    ('librafrica.seconde.voir_africalive', 'en', 'See Africalive'),
+    ('librafrica.seconde.votre_localite', 'en', 'Your community'),
+    ('librafrica.seconde.vous_invite', 'en', 'You are invited'),
+    ('librafrica.seconde.vous_invite_texte', 'en', 'You decide. If you say yes, the meeting opens on Africalive. You can withdraw your agreement later.'),
     ('librafrica.suite', 'en', 'Show more'),
     ('librafrica.suivis.alertes', 'en', 'My alerts'),
     ('librafrica.suivis.arreter', 'en', 'Stop'),
@@ -32299,7 +32477,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.actions.demander_animer', 'en', 'Ask to host'),
     ('media.actions.proposer_idee', 'en', 'Suggest an idea'),
     ('media.autres_medias.tele', 'en', 'Africans TV'),
-    ('media.autres_medias.titre', 'en', 'Also on Africamood'),
+    ('media.autres_medias.titre', 'en', 'Also on Africamood')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.bandeau_diffusion.a_heure', 'en', 'at {heure}'),
     ('media.bandeau_diffusion.a_suivre', 'en', 'Up next'),
     ('media.bandeau_diffusion.en_ce_moment', 'en', 'On now'),
@@ -32388,10 +32569,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.demandes_engagement.accepter_info', 'en', 'Accepting this request will add {nom} to the outlet''s team: they will then be able to schedule slots.'),
     ('media.demandes_engagement.chargement', 'en', 'Loading requests…'),
     ('media.demandes_engagement.confirmer_refus', 'en', 'Confirm decline'),
-    ('media.demandes_engagement.minimum', 'en', '(at least {n} characters)')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('media.demandes_engagement.minimum', 'en', '(at least {n} characters)'),
     ('media.demandes_engagement.motif_placeholder', 'en', 'Explain your decision to the author…'),
     ('media.demandes_engagement.motif_refus', 'en', 'Reason for declining'),
     ('media.demandes_engagement.proposee_par', 'en', 'Submitted by {nom}'),
@@ -32802,7 +32980,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.proposer_media.flux', 'en', 'Broadcast stream'),
     ('media.proposer_media.image_couverture', 'en', 'Cover image'),
     ('media.proposer_media.info', 'en', 'Your submission is reviewed by an administrator before publication. It will only appear on the site once approved.'),
-    ('media.proposer_media.lien_placeholder', 'en', '…or paste a link (YouTube, online stream…)'),
+    ('media.proposer_media.lien_placeholder', 'en', '…or paste a link (YouTube, online stream…)')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.proposer_media.nom', 'en', 'Name'),
     ('media.proposer_media.nom_placeholder', 'en', 'Name of the channel, station or show'),
     ('media.proposer_media.portee_chaine', 'en', 'Channel scope'),
@@ -32891,10 +33072,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.selecteur_couverture.titre', 'en', 'Territorial coverage'),
     ('media.selecteur_thematiques.aucune', 'en', 'none'),
     ('media.selecteur_thematiques.aucune_recherche', 'en', 'No theme matches this search.'),
-    ('media.selecteur_thematiques.filtrer', 'en', 'Filter themes…')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('media.selecteur_thematiques.filtrer', 'en', 'Filter themes…'),
     ('media.selecteur_thematiques.requis', 'en', 'A published outlet must have at least one theme.'),
     ('media.selecteur_thematiques.requis_unique', 'en', 'A themed channel must specify its theme.'),
     ('media.selecteur_thematiques.selectionnees', 'en', '{n} selected | {n} selected | {n} selected'),
@@ -33305,7 +33483,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.liste.aide_carte', 'en', 'Click a coloured territory to show its profile. Grey territories do not have a published profile yet.'),
     ('opportunite.liste.aucun_territoire', 'en', 'No territories published yet'),
     ('opportunite.liste.aucune_correspondance', 'en', 'No territory matches your criteria'),
-    ('opportunite.liste.carte', 'en', 'Map'),
+    ('opportunite.liste.carte', 'en', 'Map')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.liste.fiche_non_disponible', 'en', 'Profile not available'),
     ('opportunite.liste.filtres', 'en', 'Filters'),
     ('opportunite.liste.grille', 'en', 'Grid'),
@@ -33394,10 +33575,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.savoirs.langue_argot', 'en', 'Language and slang'),
     ('opportunite.savoirs.sante', 'en', 'Health'),
     ('opportunite.savoirs.securite', 'en', 'Safety'),
-    ('opportunite.savoirs.transports', 'en', 'Transport')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('opportunite.savoirs.transports', 'en', 'Transport'),
     ('opportunite.secteur.badge', 'en', 'Opportunity sector'),
     ('opportunite.secteur.interesse', 'en', 'Interested in this sector?'),
     ('opportunite.secteur.introuvable', 'en', 'Sector not found'),
@@ -33808,7 +33986,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.statuts.soumis', 'en', 'Submitted'),
     ('projets.statuts.termine', 'en', 'Completed'),
     ('projets.statuts.valide', 'en', 'Approved'),
-    ('publications.africanite.erreur_reseau', 'en', 'Network error'),
+    ('publications.africanite.erreur_reseau', 'en', 'Network error')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('publications.africanite.publication_impossible', 'en', 'Unable to publish'),
     ('publications.anonyme', 'en', 'Anonymous'),
     ('publications.composeur.label', 'en', 'Share something'),
@@ -33897,10 +34078,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.detail.deja_candidate', 'en', 'You have already applied to this programme.'),
     ('sabbatique.detail.document_associe', 'en', 'Attached document'),
     ('sabbatique.detail.domaine_intervention', 'en', 'Field of work'),
-    ('sabbatique.detail.duree', 'en', 'Duration')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('sabbatique.detail.duree', 'en', 'Duration'),
     ('sabbatique.detail.informations', 'en', 'Detailed information'),
     ('sabbatique.detail.introuvable_texte', 'en', 'It may have been removed by its organiser.'),
     ('sabbatique.detail.introuvable_titre', 'en', 'Programme not found'),
@@ -34311,7 +34489,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.notifications.types.afrolang_accompagnateur_retiree', 'en', 'Afrolang: tutors removed'),
     ('social.notifications.types.afrolang_adhesion_acceptee', 'en', 'Afrolang: memberships accepted'),
     ('social.notifications.types.afrolang_adhesion_demandee', 'en', 'Afrolang: membership requests'),
-    ('social.notifications.types.afrolang_adhesion_groupe_complet', 'en', 'Afrolang: full groups'),
+    ('social.notifications.types.afrolang_adhesion_groupe_complet', 'en', 'Afrolang: full groups')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.notifications.types.afrolang_adhesion_refusee', 'en', 'Afrolang: memberships declined'),
     ('social.notifications.types.afrolang_admin_salle_nomme', 'en', 'Afrolang: room administration granted'),
     ('social.notifications.types.afrolang_admin_salle_revoque', 'en', 'Afrolang: room administration revoked'),
@@ -34400,10 +34581,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.rdv.action_impossible', 'en', 'Action not possible.'),
     ('social.rdv.attente_reponse_de', 'en', 'Waiting for {prenom}''s reply.'),
     ('social.rdv.aucun', 'en', 'No appointments'),
-    ('social.rdv.aucun_aide', 'en', 'Propose an appointment from a friend''s profile.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('social.rdv.aucun_aide', 'en', 'Propose an appointment from a friend''s profile.'),
     ('social.rdv.avec', 'en', 'With {nom}'),
     ('social.rdv.confirmer_annuler', 'en', 'Cancel this appointment?'),
     ('social.rdv.contre_proposer', 'en', 'Suggest another time'),
@@ -34814,7 +34992,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.factcheck.sources', 'en', 'Sources'),
     ('universite.gouvernance.factcheck.sous_titre', 'en', 'Checking preconceptions about Africa'),
     ('universite.gouvernance.factcheck.type.adage_legende', 'en', 'Saying / Legend'),
-    ('universite.gouvernance.factcheck.type.fait_vecu', 'en', 'Lived or observed fact'),
+    ('universite.gouvernance.factcheck.type.fait_vecu', 'en', 'Lived or observed fact')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.factcheck.type.on_dit', 'en', 'Hearsay'),
     ('universite.gouvernance.factcheck.vide', 'en', 'Published fact-checks will appear here.'),
     ('universite.gouvernance.filtres.titre', 'en', 'Filters'),
@@ -34903,10 +35084,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.modale_goodhabits.aucune_modalite', 'en', 'No steps. Add at least one practical step.'),
     ('universite.gouvernance.modale_goodhabits.categories.civisme', 'en', 'Civic spirit'),
     ('universite.gouvernance.modale_goodhabits.categories.education', 'en', 'Education'),
-    ('universite.gouvernance.modale_goodhabits.categories.environnement', 'en', 'Environment')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.modale_goodhabits.categories.environnement', 'en', 'Environment'),
     ('universite.gouvernance.modale_goodhabits.categories.initiative_citoyenne', 'en', 'Citizen initiative'),
     ('universite.gouvernance.modale_goodhabits.categories.innovation_sociale', 'en', 'Social innovation'),
     ('universite.gouvernance.modale_goodhabits.categories.leadership_exemplaire', 'en', 'Exemplary leadership'),

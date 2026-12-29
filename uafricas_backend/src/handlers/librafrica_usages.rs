@@ -85,7 +85,7 @@ pub async fn vie(pool: web::Data<PgPool>, req: HttpRequest, chemin: web::Path<Uu
     .bind(moi)
     .fetch_one(p)
     .await?;
-    Ok(ok(json!({ "usages": usages, "promesses": promesses, "avis": avis, "voix": voix, "a_reconnaitre": a_reconnaitre })))
+    Ok(ok(json!({ "usages": usages, "promesses": promesses, "avis": avis, "voix": voix, "rencontres": crate::handlers::librafrica_rencontre::de_la_fiche(p, id).await?, "a_reconnaitre": a_reconnaitre })))
 }
 
 pub(crate) async fn pas_trop(pool: &PgPool, table: &str, moi: Uuid) -> Result<(), ApiErreur> {

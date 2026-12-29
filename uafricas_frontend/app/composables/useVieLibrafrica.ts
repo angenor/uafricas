@@ -3,6 +3,8 @@
  * mon travail ». Le code part à l'adresse relevée par l'équipe : faux ou expiré,
  * il ne donne aucun droit.
  */
+import type { RencontreFiche } from '~/composables/useRencontreLibrafrica'
+
 export const INSTITUTIONS_LIBRAFRICA = ['mairie', 'universite', 'ecole', 'radio', 'association', 'cooperative'] as const
 export const PROMESSES_LIBRAFRICA = ['catalogue', 'reunion', 'essai', 'inviter', 'feuille'] as const
 
@@ -16,6 +18,8 @@ export interface VieLibrafrica {
   avis: { oui: number, non: number, nsp: number, mien: 'oui' | 'non' | 'nsp' | null, textes: { id: string, qui: string, texte: string, le: string, mien: boolean }[] }
   /** Le résumé dans d'autres langues : seulement ce que l'auteur a accepté. */
   voix: { id: string, qui: string, langue: string, texte: string | null, son: boolean, mien: boolean }[]
+  /** Les rencontres que l'auteur a acceptées, avec ce qu'il en reste. */
+  rencontres: RencontreFiche[]
   /** Personne n'a encore signé pour ce titre : son auteur peut le reprendre. */
   a_reconnaitre: boolean
 }

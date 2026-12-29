@@ -1,4 +1,4 @@
-//! Librafrica, étape 9 (migration 111) : la lecture partagée, « Dans ma
+//! Librafrica, étape 9 (migration 112) : la lecture partagée, « Dans ma
 //! langue » et l'avis de recherche.
 //!
 //! Une voix ou une traduction ne sort JAMAIS sans l'accord de l'auteur : avant,
@@ -22,6 +22,7 @@ use crate::handlers::humantech::{membre_actif, paragraphe};
 use crate::handlers::librafrica_acces::{NOM, REF};
 use crate::handlers::librafrica_depot::{borne, invalide, ok, PAGE};
 use crate::handlers::librafrica_jeux::cartes;
+use crate::handlers::librafrica_rencontre;
 use crate::handlers::librafrica_usages::{en_ligne, pas_trop, phrase};
 use crate::models::notification::{creer_notification, creer_notification_de};
 use crate::services::{librafrica_depot as regle, messagerie_media};
@@ -127,7 +128,7 @@ pub async fn lire(pool: web::Data<PgPool>, req: HttpRequest, chemin: web::Path<U
     let titre = cartes(p, &[l.livre_id]).await?.into_iter().next().map(|x| x.1);
     Ok(ok(json!({
         "id": id, "titre": titre, "pages": l.pages, "parts": parts, "finie": l.finie_le.is_some(),
-        "organise": moi == Some(l.membre_id), "groupe": groupe,
+        "organise": moi == Some(l.membre_id), "groupe": groupe, "rencontre": librafrica_rencontre::du_groupe(p, id).await?,
     })))
 }
 
@@ -590,7 +591,7 @@ pub async fn participations(pool: web::Data<PgPool>, req: HttpRequest) -> Result
     .bind(moi)
     .fetch_one(pool.get_ref())
     .await?;
-    Ok(ok(json!({ "lectures": lectures, "a_decider": a_decider, "voix": miennes })))
+    Ok(ok(json!({ "lectures": lectures, "a_decider": a_decider, "voix": miennes, "rencontres": librafrica_rencontre::miennes(pool.get_ref(), moi).await? })))
 }
 
 #[cfg(test)]

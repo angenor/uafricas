@@ -12,6 +12,7 @@ export const ACTIVITES_LIBRAFRICA: readonly { cle: string, activites: readonly A
     { cle: 'cousins', vue: 'cousins', grande: true, profils: ['mairie', 'admin', 'dev', 'prof', 'etu', 'entre', 'auteur'] },
   ] },
   { cle: 'revenir', activites: [
+    { cle: 'seconde', vue: 'seconde', grande: true, profils: ['mairie', 'admin', 'dev', 'prof', 'asso', 'presse', 'auteur'] },
     { cle: 'langue', vue: 'langue', profils: ['mairie', 'asso', 'presse', 'auteur', 'habitant'] },
     { cle: 'perdu', vue: 'perdu', profils: ['prof', 'etu', 'asso', 'admin', 'habitant'] },
     { cle: 'adopter', vue: 'adopter', grande: true, profils: ['mairie', 'admin', 'dev', 'prof', 'asso', 'entre', 'presse'] },

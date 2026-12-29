@@ -966,6 +966,11 @@
         "1": "Choose your language",
         "2": "Read the summary aloud",
         "3": "The author gives their agreement"
+      },
+      "seconde": {
+        "1": "You invite the author and other people",
+        "2": "They accept, the meeting opens on Africalive",
+        "3": "They present, everyone asks questions"
       }
     },
     "titre": "Bring a work to life",
@@ -1254,7 +1259,10 @@
     "combien_pages": "How many pages does it have?",
     "combien": "How many are you?",
     "manque_pages": "Say how many pages it has: at least one per reader.",
-    "invitation": "We are reading a work together. One part is for you."
+    "invitation": "We are reading a work together. One part is for you.",
+    "jour_venu": "When the day comes, the group meets live on Africalive, with the author if they accept.",
+    "se_retrouver": "Prepare the meeting",
+    "rencontre": "The group meets on {quand}."
   },
   "langue": {
     "texte": "The people a work is about do not all read French. Lend your voice.",
@@ -1359,6 +1367,105 @@
       "attente": "Waiting for the author",
       "acceptee": "Online",
       "refusee": "Not kept"
-    }
+    },
+    "rencontres": "My meetings",
+    "a_vous": "Waiting for your answer"
+  },
+  "seconde": {
+    "texte": "Invite the author to present {ce}, live on Africalive or where you are.",
+    "tuile": "Invite the author",
+    "quand": "{date}, at {heure}",
+    "a_fixer": "Date to be set with the author",
+    "temps": {
+      "inscription": "Sign up",
+      "direct": "Live",
+      "questions": "Questions",
+      "rediffusion": "Replay"
+    },
+    "badge": {
+      "rien": "Africalive",
+      "ligne": "Live on Africalive",
+      "place": "On site, announced on Africalive",
+      "deux": "On site and on Africalive"
+    },
+    "invite": "{lieu} invites",
+    "votre_localite": "Your community",
+    "auteur": "Author",
+    "invite_nom": "Guest",
+    "pour": "For: {qui}",
+    "qui_comment": "Who is inviting, and how?",
+    "localite": "Your community or organisation",
+    "localite_place": "A town, a university, an association",
+    "mode": {
+      "ligne": "Online",
+      "place": "On site",
+      "deux": "On site and online"
+    },
+    "mode_texte": {
+      "ligne": "Live, wherever the author is",
+      "place": "In a room, where you are",
+      "deux": "An audience together, and a live stream for the others"
+    },
+    "qui_autre": "Who else to invite?",
+    "deja": "The author is already invited. Add an elected official, an expert, another author.",
+    "meme_sujet": "They have studied the same topic. If they are members, they will be told once the author has said yes.",
+    "autres": "Other people",
+    "autres_place": "Names, separated by commas",
+    "autres_note": "Send them the link to the meeting yourself. Their names do not appear on Africalive.",
+    "devant": "For whom, and when?",
+    "jour": "Day",
+    "heure": "Time",
+    "envoyer": "Send the invitation",
+    "rien_avant": "Nothing appears before the author agrees.",
+    "manque": {
+      "lieu": "Say who is inviting.",
+      "mode": "Choose online or on site.",
+      "deux": "Choose how, and for whom.",
+      "public": "Choose at least one audience.",
+      "date": "Choose the day and time."
+    },
+    "absente": "This meeting no longer exists, or it does not concern you.",
+    "maintenant": "What happens now?",
+    "suite": {
+      "invitations": "Invitation sent",
+      "reponse": "The author’s answer",
+      "ouverture": "Opening on Africalive",
+      "ouverture_texte": "Everyone signs up, then enters the online room.",
+      "ouverture_place": "Announcement on Africalive",
+      "ouverture_texte_place": "With the place and time.",
+      "retour": "Replay and report",
+      "retour_place": "Report",
+      "retour_texte": "They join the page of the work."
+    },
+    "etat": {
+      "attente": "They accept, decline or suggest another date.",
+      "date": "They suggest another date.",
+      "acceptee": "Accepted",
+      "refusee": "This meeting will not take place.",
+      "annulee": "This meeting is cancelled."
+    },
+    "vous_invite": "You are invited",
+    "vous_invite_texte": "You decide. If you say yes, the meeting opens on Africalive. You can withdraw your agreement later.",
+    "autre_date": "Another date",
+    "autre_date_texte": "The author agrees, on this date. Does it suit you?",
+    "proposer": "Suggest this date",
+    "oui": "Yes, I agree",
+    "non": "No, thank you",
+    "compte": "The report",
+    "compte_quoi": "What was said?",
+    "compte_accord": "It will appear on the page once the author says yes.",
+    "compte_attend": "It is waiting for the author’s agreement. You can still correct it.",
+    "retirer_compte": "Remove it from the page",
+    "voir": "See on Africalive",
+    "inscrire": "Sign up on Africalive",
+    "revoir_direct": "Watch the meeting again",
+    "revoir": "Back to {ce}",
+    "annuler": "Cancel the meeting",
+    "reprendre": "Withdraw my agreement",
+    "sur_la_fiche": "Meetings with the author",
+    "avec": "With Africalive",
+    "rencontrez": "Meet the authors live",
+    "rencontrez_texte": "Invite an author, elected officials, experts. Anyone can sign up and ask questions.",
+    "voir_africalive": "See Africalive"
   }
 }

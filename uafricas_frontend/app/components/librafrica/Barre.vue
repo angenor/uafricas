@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** Nom de l'application, ses entrées, « Partager ». Une entrée paraît quand son écran existe. */
-const props = defineProps<{ ecran: 'accueil' | 'bibliotheque' | 'pays' | 'fiche' | 'depot' | 'contributions' | 'copies' | 'demandes' | 'sujet' | 'adopter' | 'reprendre' | 'activites' | 'deviner' | 'clair' | 'cousins' | 'vrai' | 'concours' | 'partage' | 'langue' | 'cherche' | 'perdu', sansPartage?: boolean }>()
+const props = defineProps<{ ecran: 'accueil' | 'bibliotheque' | 'pays' | 'fiche' | 'depot' | 'contributions' | 'copies' | 'demandes' | 'sujet' | 'adopter' | 'reprendre' | 'activites' | 'deviner' | 'clair' | 'cousins' | 'vrai' | 'concours' | 'partage' | 'langue' | 'cherche' | 'perdu' | 'seconde', sansPartage?: boolean }>()
 /** « Que cherchez-vous ? » a deux écrans sous une seule entrée. */
 const actif = computed(() => (props.ecran === 'cherche' || props.ecran === 'perdu' ? 'demandes' : props.ecran))
 defineEmits<{ partager: [], quoi: [] }>()

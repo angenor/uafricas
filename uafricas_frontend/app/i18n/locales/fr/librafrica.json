@@ -966,6 +966,11 @@
         "1": "Choisissez votre langue",
         "2": "Lisez le résumé à voix haute",
         "3": "L’auteur donne son accord"
+      },
+      "seconde": {
+        "1": "Vous invitez l’auteur et d’autres personnes",
+        "2": "Il accepte, la rencontre s’ouvre sur Africalive",
+        "3": "Il présente, chacun pose ses questions"
       }
     },
     "titre": "Faire vivre un travail",
@@ -1254,7 +1259,10 @@
     "combien_pages": "Combien de pages a-t-il ?",
     "combien": "Combien êtes-vous ?",
     "manque_pages": "Dites combien de pages il a : au moins une par lecteur.",
-    "invitation": "Nous lisons un travail à plusieurs. Il te revient une part."
+    "invitation": "Nous lisons un travail à plusieurs. Il te revient une part.",
+    "jour_venu": "Le jour venu, le groupe se retrouve en direct sur Africalive, avec l’auteur s’il accepte.",
+    "se_retrouver": "Préparer la rencontre",
+    "rencontre": "Le groupe se retrouve {quand}."
   },
   "langue": {
     "texte": "Ceux que le travail concerne ne lisent pas tous le français. Prêtez votre voix.",
@@ -1359,6 +1367,105 @@
       "attente": "Attend l’auteur",
       "acceptee": "En ligne",
       "refusee": "Pas retenue"
-    }
+    },
+    "rencontres": "Mes rencontres",
+    "a_vous": "Attend votre réponse"
+  },
+  "seconde": {
+    "texte": "Invitez l’auteur à présenter {ce}, en direct sur Africalive ou chez vous.",
+    "tuile": "Inviter l’auteur",
+    "quand": "{date}, à {heure}",
+    "a_fixer": "Date à fixer avec l’auteur",
+    "temps": {
+      "inscription": "Inscription",
+      "direct": "En direct",
+      "questions": "Questions",
+      "rediffusion": "Rediffusion"
+    },
+    "badge": {
+      "rien": "Africalive",
+      "ligne": "En direct sur Africalive",
+      "place": "Sur place, annoncée sur Africalive",
+      "deux": "En salle et sur Africalive"
+    },
+    "invite": "{lieu} invite",
+    "votre_localite": "Votre localité",
+    "auteur": "Auteur",
+    "invite_nom": "Invité",
+    "pour": "Pour : {qui}",
+    "qui_comment": "Qui invite, et comment ?",
+    "localite": "Votre localité ou votre organisation",
+    "localite_place": "Une commune, une université, une association",
+    "mode": {
+      "ligne": "En ligne",
+      "place": "Sur place",
+      "deux": "En salle et en ligne"
+    },
+    "mode_texte": {
+      "ligne": "En direct, où que soit l’auteur",
+      "place": "Dans une salle, chez vous",
+      "deux": "Le public réuni, et un direct pour les autres"
+    },
+    "qui_autre": "Qui d’autre inviter ?",
+    "deja": "L’auteur est déjà invité. Ajoutez un élu, un expert, un autre auteur.",
+    "meme_sujet": "Ils ont étudié le même sujet. S’ils sont membres, ils seront prévenus quand l’auteur aura dit oui.",
+    "autres": "D’autres personnes",
+    "autres_place": "Des noms, séparés par des virgules",
+    "autres_note": "Envoyez-leur vous-même le lien de la rencontre. Leurs noms ne paraissent pas sur Africalive.",
+    "devant": "Devant qui, et quand ?",
+    "jour": "Le jour",
+    "heure": "L’heure",
+    "envoyer": "Envoyer l’invitation",
+    "rien_avant": "Rien ne paraît avant l’accord de l’auteur.",
+    "manque": {
+      "lieu": "Dites qui invite.",
+      "mode": "Choisissez en ligne ou sur place.",
+      "deux": "Choisissez comment, et devant qui.",
+      "public": "Choisissez au moins un public.",
+      "date": "Choisissez le jour et l’heure."
+    },
+    "absente": "Cette rencontre n’existe plus, ou elle ne vous concerne pas.",
+    "maintenant": "Et maintenant ?",
+    "suite": {
+      "invitations": "Invitation envoyée",
+      "reponse": "Réponse de l’auteur",
+      "ouverture": "Ouverture sur Africalive",
+      "ouverture_texte": "Chacun s’inscrit, puis entre dans la salle en ligne.",
+      "ouverture_place": "Annonce sur Africalive",
+      "ouverture_texte_place": "Avec le lieu et l’heure.",
+      "retour": "Rediffusion et compte rendu",
+      "retour_place": "Compte rendu",
+      "retour_texte": "Ils rejoignent la fiche du travail."
+    },
+    "etat": {
+      "attente": "Il accepte, refuse ou propose une autre date.",
+      "date": "Il propose une autre date.",
+      "acceptee": "Acceptée",
+      "refusee": "Cette rencontre n’aura pas lieu.",
+      "annulee": "Cette rencontre est annulée."
+    },
+    "vous_invite": "On vous invite",
+    "vous_invite_texte": "Vous décidez. Si vous dites oui, la rencontre s’ouvre sur Africalive. Vous pourrez reprendre votre accord.",
+    "autre_date": "Une autre date",
+    "autre_date_texte": "L’auteur est d’accord, à cette date. Vous convient-elle ?",
+    "proposer": "Proposer cette date",
+    "oui": "Oui, je suis d’accord",
+    "non": "Non, merci",
+    "compte": "Le compte rendu",
+    "compte_quoi": "Que s’est-il dit ?",
+    "compte_accord": "Il paraîtra sur la fiche quand l’auteur aura dit oui.",
+    "compte_attend": "Il attend l’accord de l’auteur. Vous pouvez encore le corriger.",
+    "retirer_compte": "Le retirer de la fiche",
+    "voir": "Voir sur Africalive",
+    "inscrire": "S’inscrire sur Africalive",
+    "revoir_direct": "Revoir la rencontre",
+    "revoir": "Revoir {ce}",
+    "annuler": "Annuler la rencontre",
+    "reprendre": "Reprendre mon accord",
+    "sur_la_fiche": "Rencontres avec l’auteur",
+    "avec": "Avec Africalive",
+    "rencontrez": "Rencontrez les auteurs en direct",
+    "rencontrez_texte": "Invitez un auteur, des élus, des experts. Tout le monde peut s’inscrire et poser ses questions.",
+    "voir_africalive": "Voir Africalive"
   }
 }

@@ -5,6 +5,13 @@ const GLOBE = 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3.5 6 3.5 
 
 /** Icônes de la maquette, celles des formes, des territoires, des vues et des gestes comprises. */
 export const TRAITS_LIBRAFRICA: Record<string, string> = {
+  inscription: 'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3',
+  direct: 'M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM7.5 7.5a6.5 6.5 0 0 0 0 9M16.5 7.5a6.5 6.5 0 0 1 0 9M4.5 4.5a10.5 10.5 0 0 0 0 15M19.5 4.5a10.5 10.5 0 0 1 0 15',
+  questions: 'M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5',
+  rediffusion: 'M4 12a8 8 0 1 0 2.5-5.8M6 2v5h5M10.5 9v6l4.5-3z',
+  'mode-ligne': 'M3 5h18v12H3zM8 21h8M12 17v4M10 8.5v5l4.5-2.5z',
+  'mode-place': 'M12 21c5-5 7-8 7-11a7 7 0 0 0-14 0c0 3 2 6 7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  'mode-deux': 'M3 21v-1c0-3 2-5 4.5-5S12 17 12 20v1M7.5 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM12 3h9v8h-6M16 14h1M20 14h1M18 11v3',
   livre: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11',
   habitant: 'M4 21V10l8-6 8 6v11M9 21v-6h6v6',
   auteur: 'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4',

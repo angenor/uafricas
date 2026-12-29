@@ -18,7 +18,7 @@ onBeforeUnmount(() => { if (adresse.value) URL.revokeObjectURL(adresse.value) })
 
 <template>
   <div>
-    <b class="font-semibold">{{ nomLangue(langue) }}</b>
+    <b class="block font-semibold">{{ nomLangue(langue) }}</b>
     <p v-if="texte" class="mt-1 text-[18px] wrap-anywhere">{{ texte }}</p>
     <audio v-if="adresse" :src="adresse" controls autoplay class="mt-2 w-full max-w-[420px]" />
     <button v-else-if="son" type="button" class="mt-2" :class="BOUTON_LIBRAFRICA" :disabled="enCours" @click="ecouter"><LibrafricaIcone nom="langue" class="size-5" />{{ t('librafrica.langue.ecouter') }}</button>

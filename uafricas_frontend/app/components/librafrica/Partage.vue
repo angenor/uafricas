@@ -12,6 +12,7 @@ const { former, lireLecture, prendrePart, rendrePart, ecrirePart, arreterLecture
 const { messageErreur } = useDepotLibrafrica()
 const { redirigerVersConnexion } = useAuth()
 const userStore = useUserStore()
+const { quand } = useRencontreLibrafrica()
 const PAGE = '/bibliotheque/numerique'
 
 const groupe = computed(() => (typeof route.query.lecture === 'string' ? route.query.lecture : ''))
@@ -80,6 +81,8 @@ const LIEN = 'inline-flex min-h-11 items-center font-semibold text-af-chocolat u
         </form>
         <p v-if="erreur" role="alert" class="mt-4 font-semibold text-af-faux">{{ erreur }}</p>
 
+        <p v-if="lecture.rencontre" class="mt-6 text-[18px]"><ClientOnly>{{ t('librafrica.partage.rencontre', { quand: quand(lecture.rencontre.debut) }) }}</ClientOnly> <NuxtLink :to="`/evenements/${lecture.rencontre.evenement}`" :class="LIEN">{{ t('librafrica.seconde.voir') }}</NuxtLink></p>
+        <p v-else-if="lecture.organise && lecture.titre" class="mt-6 text-[18px]">{{ t('librafrica.partage.jour_venu') }} <NuxtLink :to="{ path: PAGE, query: { vue: 'seconde', [lecture.titre.cote ? 'cote' : 'titre']: lecture.titre.ref, lecture: groupe } }" :class="LIEN">{{ t('librafrica.partage.se_retrouver') }}</NuxtLink></p>
         <section v-if="lues.length" class="mt-8">
           <h2 class="mb-2 font-(family-name:--font-af-titre) text-[26px] leading-tight text-af-chocolat-fonce">{{ t(lecture.finie ? 'librafrica.partage.synthese' : 'librafrica.partage.deja_lu') }}</h2>
           <ol class="wrap-anywhere"><li v-for="p in lues" :key="p.n" class="border-af-bordure py-4 not-first:border-t"><b class="font-semibold">{{ t('librafrica.partage.pages', { de: p.de, a: p.a }) }}</b><span class="text-af-atone"> · {{ p.qui }}</span><p v-for="(l, i) in p.lignes" :key="i" class="mt-1 text-[18px]">{{ l }}</p></li></ol>
