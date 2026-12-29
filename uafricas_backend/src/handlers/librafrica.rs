@@ -2,7 +2,7 @@
 //! recherche, la fiche. Lecture publique, titres en ligne seulement : un titre
 //! relevé que son auteur n'a pas proposé n'existe pas pour ces routes.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use actix_web::{web, HttpResponse};
 use chrono::{DateTime, NaiveDate, Utc};
@@ -173,6 +173,9 @@ struct Carte {
     forme: String,
     acces: String,
     image: Option<String>,
+    /// Avec le filtre d'un métier : la phrase écrite pour lui.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    ligne: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     trouvaille: Option<TrouvailleVue>,
 }
@@ -250,6 +253,7 @@ impl Titre {
             forme: self.forme,
             acces: self.acces,
             image: self.image_couverture_url,
+            ligne: None,
             trouvaille,
         }
     }
@@ -284,8 +288,31 @@ struct Resultats {
     /// Tous les titres en ligne, sans les filtres : les boutons des rayons.
     rayons: HashMap<String, usize>,
     en_ligne: usize,
+    comptes: Comptes,
     /// Débuts de mots à surligner.
     racines: Vec<String>,
+}
+
+/// De quoi remplir la carte, les régions et la page d'un pays. Un titre sur deux
+/// pays compte dans chacun, mais une seule fois dans une région.
+#[derive(Serialize, Default)]
+struct Comptes {
+    /// Avec tous les filtres, sauf le pays : la carte garde ses autres nombres.
+    pays: HashMap<String, usize>,
+    regions: HashMap<String, usize>,
+    /// `af` et `am`, les deux cartes.
+    zones: HashMap<&'static str, usize>,
+    familles: HashMap<String, usize>,
+    domaines: HashMap<String, usize>,
+}
+
+fn zone(code: &str, region: &str) -> Option<&'static str> {
+    match region {
+        "Caraïbes" | "Amériques" => Some("am"),
+        r if r.starts_with("Afrique") => Some("af"),
+        _ if code == "RE" => Some("af"),
+        _ => None,
+    }
 }
 
 fn vaut(filtre: &Option<String>, valeur: &Option<String>) -> bool {
@@ -316,6 +343,14 @@ pub async fn titres(pool: web::Data<PgPool>, f: web::Query<Filtres>) -> Result<H
     let auteur = plat(f.auteur.as_deref().unwrap_or(""));
     let pays = f.pays.as_deref().unwrap_or("").to_uppercase();
 
+    let regions: HashMap<String, String> =
+        sqlx::query_as::<_, (String, String)>("SELECT code::TEXT, region FROM media_content.librafrica_territoire")
+            .fetch_all(pool.get_ref())
+            .await?
+            .into_iter()
+            .collect();
+    let mut comptes = Comptes::default();
+
     let mut trouves: Vec<(Titre, f32, Option<TrouvailleVue>)> = tous
         .into_iter()
         .filter(|t| {
@@ -325,7 +360,6 @@ pub async fn titres(pool: web::Data<PgPool>, f: web::Query<Filtres>) -> Result<H
                 && vaut(&f.domaine, &t.domaine_cle)
                 && vaut(&f.echelle, &t.echelle)
                 && vaut(&f.forme, &Some(t.forme.clone()))
-                && (pays.is_empty() || t.territoires.contains(&pays))
                 && (metier_general || f.metier.as_ref().is_some_and(|m| t.metiers.contains(m)))
                 && (auteur.is_empty() || plat(t.auteurs.as_deref().unwrap_or("")).contains(&auteur))
                 && f.de.is_none_or(|a| t.annee.is_some_and(|x| x >= a))
@@ -341,6 +375,26 @@ pub async fn titres(pool: web::Data<PgPool>, f: web::Query<Filtres>) -> Result<H
             Some((t, r.note, Some(vue)))
         })
         .collect();
+    for (t, ..) in &trouves {
+        let (mut r, mut z) = (HashSet::new(), HashSet::new());
+        for code in &t.territoires {
+            *comptes.pays.entry(code.clone()).or_insert(0) += 1;
+            if let Some(region) = regions.get(code) {
+                r.insert(region.clone());
+                z.extend(zone(code, region));
+            }
+        }
+        r.into_iter().for_each(|x| *comptes.regions.entry(x).or_insert(0) += 1);
+        z.into_iter().for_each(|x| *comptes.zones.entry(x).or_insert(0) += 1);
+    }
+    trouves.retain(|(t, ..)| pays.is_empty() || t.territoires.contains(&pays));
+    for (t, ..) in &trouves {
+        for (cle, dans) in [(&t.famille_cle, &mut comptes.familles), (&t.domaine_cle, &mut comptes.domaines)] {
+            if let Some(c) = cle {
+                *dans.entry(c.clone()).or_insert(0) += 1;
+            }
+        }
+    }
 
     if cherche {
         match f.tri.as_deref() {
@@ -385,12 +439,16 @@ pub async fn titres(pool: web::Data<PgPool>, f: web::Query<Filtres>) -> Result<H
             .into_iter()
             .skip((page - 1).saturating_mul(PAR_PAGE))
             .take(PAR_PAGE)
-            .map(|(t, _, v)| t.carte(v))
+            .map(|(t, _, v)| {
+                let ligne = f.metier.as_ref().and_then(|m| t.metiers.iter().position(|x| x == m)).map(|i| t.metiers_textes[i].clone());
+                Carte { ligne, ..t.carte(v) }
+            })
             .collect(),
         total,
         pages: total.div_ceil(PAR_PAGE).max(1),
         rayons,
         en_ligne,
+        comptes,
         racines: termes(&q).iter().map(|t| racine(t).to_string()).filter(|r| r.len() > 2).collect(),
     }))
 }

@@ -24,7 +24,7 @@ const groupes = computed(() => {
 
 <template>
   <section v-for="g in groupes" :key="g.cle" class="lib-niche mt-[18px] overflow-hidden rounded-lg px-3 pt-5 pb-1.5 md:px-5">
-    <h2 class="mb-3.5 flex items-center gap-2.5 font-(family-name:--font-af-titre) text-[23px] leading-tight">
+    <h2 v-if="rang" class="mb-3.5 flex items-center gap-2.5 font-(family-name:--font-af-titre) text-[23px] leading-tight">
       <LibrafricaIcone v-if="rang === 'domaine' && g.cle" :nom="g.cle" />{{ nomDe(g.cle) }}
     </h2>
     <div class="lib-planches -mx-3 grid px-3 md:-mx-5 md:px-5">

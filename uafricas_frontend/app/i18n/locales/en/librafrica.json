@@ -164,7 +164,8 @@
     "etageres": "Shelves",
     "couvertures": "Covers",
     "frise": "Timeline",
-    "liste": "List"
+    "liste": "List",
+    "carte": "Map"
   },
   "decors": {
     "nom": "Décor",
@@ -285,5 +286,88 @@
     "a_savoir": "Good to know: {texte}",
     "texte_entier": "The full text: africans-world.org/bibliotheque/numerique",
     "signature": "Librafrica, AfricanS network"
+  },
+  "carte": {
+    "titre": "Search by country",
+    "aide": "Tap a country on the map, or choose it from the list.",
+    "chercher": "Search on the map",
+    "quelle": "Which map",
+    "zone_af": "Africa",
+    "zone_am": "Caribbean and Americas",
+    "touchez": "Tap a country",
+    "decouvrir": "Discover this country",
+    "af": "Map of Africa. The list beside it has the same countries.",
+    "am": "Map of the Caribbean and the Americas. The list beside it has the same countries.",
+    "rep_dom": "Dom. Rep.",
+    "trinite": "Trinidad",
+    "deplier": "See the countries: {region}"
+  },
+  "territoire": {
+    "meta": "Dissertations, theses, studies and works about this country: {pays}. What is online, and what is not yet known.",
+    "gardes": "{titres}, kept {villes}. | {titres}, kept {villes}. | {titres}, kept {villes}.",
+    "a": "in {ville}",
+    "au": "in Le {ville}",
+    "aucun": "There are surely studies about it. None has come back here yet.",
+    "jen_ai": "I have one",
+    "silences": "What is not yet known here",
+    "silences_texte": "A dotted frame is a silence. Have you written on this subject? Tap it to share your work."
+  },
+  "accueil": {
+    "titre": "Share your research",
+    "titre_2": "and your creative works.",
+    "texte": "Africans, people of African descent: what you have written can be useful at home and elsewhere.",
+    "ou": "Or search for a title, an author, a country, a town",
+    "champ": "A title, an author, a country…",
+    "champ_nom": "A title, an author, a country or a town",
+    "titres": "Titles",
+    "lieux": "Countries and places",
+    "voir_tous": "See all {n} titles",
+    "introuvable": "Not found here. Did you write it? Share it",
+    "sur_la_carte": "On the map",
+    "lire": "Read",
+    "lire_titre": "Read: {titre}",
+    "pourquoi": "Why Librafrica?",
+    "histoire": {
+      "1": {
+        "titre": "A thesis is written in Montreal",
+        "texte": "An African student there is working on decentralisation in Senegal.",
+        "image": "A thesis with Senegal on its cover, shelved among the books of a library"
+      },
+      "2": {
+        "titre": "In Senegal, nobody knows",
+        "texte": "Not the university, not the town hall, not the government, not the development worker.",
+        "image": "Senegal, and a line that stops before it arrives: nobody receives the thesis"
+      },
+      "3": {
+        "titre": "The student shares it on Librafrica",
+        "texte": "She chooses who can read it. Those who need it find it at last.",
+        "image": "The thesis in the centre, linked to the university, the town hall, the government and the development worker"
+      }
+    },
+    "deux_rayons": "Two sections",
+    "rayon_etude": "Bachelor’s and master’s dissertations, theses, studies, maps.",
+    "rayon_oeuvre": "Novels, tales, poetry, essays, life stories.",
+    "ouvrir": "Open",
+    "a_qui": "Who is it for?",
+    "a_qui_texte": "Choose your profession. Each study will tell you what you can do with it.",
+    "metier": {
+      "mairie": "Elected officials, clerks, municipal staff",
+      "admin": "Ministries, public services",
+      "dev": "Projects, NGOs, cooperation",
+      "prof": "The country’s universities and schools",
+      "etu": "Dissertation, thesis, presentation",
+      "asso": "Neighbourhoods, villages, diaspora",
+      "entre": "Craftspeople, cooperatives, start-ups",
+      "presse": "Press, radio, content creators"
+    },
+    "phrase": {
+      "prof": "Have it read in class, and compare it with your own field.",
+      "etu": "Start from its limits: that is where your subject begins.",
+      "presse": "Call the author and ask what has changed since."
+    },
+    "revenus": "Back home",
+    "revenus_texte": "The colour shows the type, the icon the field, the shape the country, and the line the journey.",
+    "toute": "The whole library",
+    "chercher": "Search"
   }
 }

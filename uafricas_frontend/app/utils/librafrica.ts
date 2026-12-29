@@ -9,6 +9,7 @@ export const TRAITS_LIBRAFRICA: Record<string, string> = {
   'loupe': LOUPE,
   'globe': GLOBE,
   'retour': 'M20 12H5M11 6l-6 6 6 6',
+  'aller': 'M4 12h15M13 6l6 6-6 6',
   'chevron': 'M6 9l6 6 6-6',
   'fermer': 'M6 6l12 12M18 6L6 18',
   'coche': 'M5 12l5 5 9-11',
@@ -29,6 +30,7 @@ export const TRAITS_LIBRAFRICA: Record<string, string> = {
   'echelle-ville': 'M4 21V9l5-3v15M9 21V4l6 3v14M15 21V11h5v10M3 21h18',
   'vue-etageres': 'M3 9.5h18M3 20h18M5 9.5V3.5h3v6M10 9.5v-5h3v5M15.5 9.5l1.5-6 3 .8M5 20v-6h4v6M11 20v-7h3v7M16.5 20v-5h3v5',
   'vue-couvertures': 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  'vue-carte': 'M9 4L3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.500V20',
   'vue-frise': 'M2 12h20M6 12V6M12 12v6M18 12V7M6 6a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM12 21a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM18 7a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z',
   'vue-liste': 'M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11',
   'pluie': 'M7 13a4 4 0 0 1 .5-8A5 5 0 0 1 17 6a3.5 3.5 0 0 1 0 7zM8 17l-1 3M12 17l-1 3M16 17l-1 3',
@@ -38,7 +40,7 @@ export const TRAITS_LIBRAFRICA: Record<string, string> = {
 
 export const FORMES_LIBRAFRICA = ['pdf', 'html', 'word', 'epub', 'photo', 'son', 'papier'] as const
 export const ECHELLES_LIBRAFRICA = ['plusieurs', 'pays', 'region', 'ville'] as const
-export const VUES_LIBRAFRICA = ['etageres', 'couvertures', 'frise', 'liste'] as const
+export const VUES_LIBRAFRICA = ['etageres', 'couvertures', 'carte', 'frise', 'liste'] as const
 export const RANGS_LIBRAFRICA = ['domaine', 'rayon', 'famille', 'pays', 'garde', 'forme'] as const
 export const TRIS_LIBRAFRICA = ['pertinence', 'recents', 'anciens', 'auteur'] as const
 export const DECORS_LIBRAFRICA = ['banco', 'bogolan', 'tissage', 'bois', 'indigo', 'creme'] as const

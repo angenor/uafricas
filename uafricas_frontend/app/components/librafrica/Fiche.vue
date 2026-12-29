@@ -2,7 +2,7 @@
 /** La fiche d'un titre : son vrai nom, sa minute, sa limite, son accès, sa place. */
 const props = defineProps<{ reference: string }>()
 const { t } = useI18n()
-const { nomType, nomDomaine, nomLieu, nomPays, couleurs, lien, adresse, chargerFiche, nommer, classement } = useLibrafrica()
+const { nomType, nomDomaine, nomLieu, nomPays, couleurs, lien, lienPays, adresse, chargerFiche, nommer, classement } = useLibrafrica()
 
 const evenement = import.meta.server ? useRequestEvent() : undefined
 const { data: fiche, error, refresh } = useAsyncData(`librafrica-fiche-${props.reference}`, async () => {
@@ -61,7 +61,7 @@ const BOUTON = 'inline-flex min-h-[46px] items-center gap-2 rounded border borde
     <div v-if="error" role="alert"><p class="font-semibold text-af-faux">{{ t('librafrica.erreur') }}</p><button type="button" class="mt-2 min-h-11 underline" @click="refresh()">{{ t('commun.actions.reessayer') }}</button></div>
     <template v-else-if="fiche === null">
       <h1 class="font-(family-name:--font-af-titre) text-[32px] leading-tight text-af-chocolat-fonce">{{ t('librafrica.fiche.absente') }}</h1>
-      <NuxtLink :to="{ path: '/bibliotheque/numerique' }" class="mt-5 inline-flex min-h-[46px] items-center rounded bg-af-chocolat px-[18px] font-semibold text-af-surface">{{ t('librafrica.fiche.voir_bibliotheque') }}</NuxtLink>
+      <NuxtLink :to="{ path: '/bibliotheque/numerique', query: { vue: 'etageres' } }" class="mt-5 inline-flex min-h-[46px] items-center rounded bg-af-chocolat px-[18px] font-semibold text-af-surface">{{ t('librafrica.fiche.voir_bibliotheque') }}</NuxtLink>
     </template>
     <div v-else class="h-[360px] rounded-lg bg-af-bordure" aria-hidden="true" />
   </div>
@@ -84,7 +84,7 @@ const BOUTON = 'inline-flex min-h-[46px] items-center gap-2 rounded border borde
             <template v-if="nomLieu(fiche)">
               <i class="hidden min-w-[30px] flex-1 border-t-3 border-dotted border-current opacity-70 sm:block" />
               <p class="flex items-center gap-2.5"><LibrafricaIcone nom="dev" class="size-[30px]" /><span><small v-if="fiche.echelle" class="block text-[15px] font-normal">{{ t(`librafrica.echelles.${fiche.echelle}`) }}</small>
-                <NuxtLink v-if="fiche.territoires[0]" :to="{ path: '/bibliotheque/numerique', query: { pays: fiche.territoires[0] } }" class="underline decoration-1 underline-offset-4" :title="t('librafrica.fiche.tout_le_pays', { pays: nomPays(fiche.territoires[0]) })">{{ nomLieu(fiche) }}</NuxtLink><template v-else>{{ nomLieu(fiche) }}</template></span></p>
+                <NuxtLink v-if="fiche.territoires[0]" :to="lienPays(fiche.territoires[0])" class="underline decoration-1 underline-offset-4" :title="t('librafrica.fiche.tout_le_pays', { pays: nomPays(fiche.territoires[0]) })">{{ nomLieu(fiche) }}</NuxtLink><template v-else>{{ nomLieu(fiche) }}</template></span></p>
             </template>
           </div>
         </div>

@@ -6,7 +6,7 @@
  */
 const choix = defineModel<string>({ default: '' })
 const { t } = useI18n()
-const { classement, nomPays } = useLibrafrica()
+const { classement, nomPays, nomRegion } = useLibrafrica()
 
 const racine = ref<HTMLElement>()
 const bouton = ref<HTMLButtonElement>()
@@ -24,7 +24,7 @@ const groupes = computed(() => {
   const regions = [...new Set(pays.value.map(p => p.region))]
   return [
     { nom: t('librafrica.pays.avec_titres'), liste: avec },
-    ...regions.map(r => ({ nom: t(`librafrica.regions.${platLibrafrica(r).replace(/[^a-z]+/g, '_')}`), liste: vus.filter(p => !p.titres && p.region === r) })),
+    ...regions.map(r => ({ nom: nomRegion(r), liste: vus.filter(p => !p.titres && p.region === r) })),
   ].filter(g => g.liste.length)
 })
 

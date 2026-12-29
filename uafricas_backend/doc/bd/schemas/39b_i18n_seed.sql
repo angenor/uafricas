@@ -12,7 +12,7 @@
 --  (es, pt) et 39c_i18n_langues_africaines.sql (ar, ha, am, zu, yo, mg, ig,
 --  wo, ln, ff).
 --
---  - shared.cle_traduction : 8452 clés, valeur_source = texte français.
+--  - shared.cle_traduction : 8518 clés, valeur_source = texte français.
 --  - shared.traduction     : langue(s) am, ar, en, es, ff, ha, ig, ln, mg, pt, wo, yo, zu. Le français n'y est pas semé :
 --    une ligne fr y est une SURCHARGE du texte source faite au back-office.
 --
@@ -5141,10 +5141,67 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.acces.titre.extrait', 'librafrica', 'Œuvre protégée'),
     ('librafrica.acces.titre.lecture', 'librafrica', 'Lecture en ligne'),
     ('librafrica.acces.titre.libre', 'librafrica', 'En accès libre'),
+    ('librafrica.accueil.a_qui', 'librafrica', 'À qui cela sert ?'),
+    ('librafrica.accueil.a_qui_texte', 'librafrica', 'Choisissez votre métier. Chaque travail vous dira ce que vous pouvez en faire.'),
+    ('librafrica.accueil.champ', 'librafrica', 'Un titre, un auteur, un pays…'),
+    ('librafrica.accueil.champ_nom', 'librafrica', 'Un titre, un auteur, un pays ou une ville'),
+    ('librafrica.accueil.chercher', 'librafrica', 'Chercher'),
+    ('librafrica.accueil.deux_rayons', 'librafrica', 'Deux rayons'),
+    ('librafrica.accueil.histoire.1.image', 'librafrica', 'Une thèse à la couverture du Sénégal, rangée parmi les livres d’une bibliothèque'),
+    ('librafrica.accueil.histoire.1.texte', 'librafrica', 'Une étudiante africaine y travaille sur la décentralisation au Sénégal.'),
+    ('librafrica.accueil.histoire.1.titre', 'librafrica', 'Une thèse s’écrit à Montréal'),
+    ('librafrica.accueil.histoire.2.image', 'librafrica', 'Le Sénégal, et une ligne qui s’arrête avant d’arriver : personne ne reçoit la thèse'),
+    ('librafrica.accueil.histoire.2.texte', 'librafrica', 'Ni l’université, ni la mairie, ni l’administration, ni l’agent de développement.'),
+    ('librafrica.accueil.histoire.2.titre', 'librafrica', 'Au Sénégal, personne ne le sait'),
+    ('librafrica.accueil.histoire.3.image', 'librafrica', 'La thèse au centre, reliée à l’université, à la mairie, à l’administration et à l’agent de développement'),
+    ('librafrica.accueil.histoire.3.texte', 'librafrica', 'Elle choisit qui peut la lire. Ceux qui en ont besoin la trouvent enfin.'),
+    ('librafrica.accueil.histoire.3.titre', 'librafrica', 'L’étudiante la partage sur Librafrica'),
+    ('librafrica.accueil.introuvable', 'librafrica', 'Introuvable ici. Vous l’avez écrit ? Partagez-le'),
+    ('librafrica.accueil.lieux', 'librafrica', 'Pays et lieux'),
+    ('librafrica.accueil.lire', 'librafrica', 'Lire'),
+    ('librafrica.accueil.lire_titre', 'librafrica', 'Lire : {titre}'),
+    ('librafrica.accueil.metier.admin', 'librafrica', 'Ministères, services de l’État'),
+    ('librafrica.accueil.metier.asso', 'librafrica', 'Quartiers, villages, diaspora'),
+    ('librafrica.accueil.metier.dev', 'librafrica', 'Projets, ONG, coopération'),
+    ('librafrica.accueil.metier.entre', 'librafrica', 'Artisans, coopératives, start-up'),
+    ('librafrica.accueil.metier.etu', 'librafrica', 'Mémoire, thèse, exposé'),
+    ('librafrica.accueil.metier.mairie', 'librafrica', 'Élus, secrétaires, agents municipaux'),
+    ('librafrica.accueil.metier.presse', 'librafrica', 'Presse, radio, créateurs'),
+    ('librafrica.accueil.metier.prof', 'librafrica', 'Universités et écoles du pays'),
+    ('librafrica.accueil.ou', 'librafrica', 'Ou cherchez un titre, un auteur, un pays, une ville'),
+    ('librafrica.accueil.ouvrir', 'librafrica', 'Ouvrir'),
+    ('librafrica.accueil.phrase.etu', 'librafrica', 'Partir de sa limite : c’est là que commence votre sujet.'),
+    ('librafrica.accueil.phrase.presse', 'librafrica', 'Appeler l’auteur et lui demander ce qui a changé depuis.'),
+    ('librafrica.accueil.phrase.prof', 'librafrica', 'Le faire lire en cours, et le comparer à votre propre terrain.'),
+    ('librafrica.accueil.pourquoi', 'librafrica', 'Pourquoi Librafrica ?'),
+    ('librafrica.accueil.rayon_etude', 'librafrica', 'Mémoires de licence, de maîtrise et de master, thèses, études, cartes.'),
+    ('librafrica.accueil.rayon_oeuvre', 'librafrica', 'Romans, contes, poésie, essais, récits de vie.'),
+    ('librafrica.accueil.revenus', 'librafrica', 'Revenus au pays'),
+    ('librafrica.accueil.revenus_texte', 'librafrica', 'La couleur dit le type, l’icône le domaine, la forme le pays, et la ligne le voyage.'),
+    ('librafrica.accueil.sur_la_carte', 'librafrica', 'Sur la carte'),
+    ('librafrica.accueil.texte', 'librafrica', 'Africains, Afrodescendants : ce que vous avez écrit peut servir chez vous et ailleurs.'),
+    ('librafrica.accueil.titre', 'librafrica', 'Partagez vos travaux'),
+    ('librafrica.accueil.titre_2', 'librafrica', 'et vos œuvres.'),
+    ('librafrica.accueil.titres', 'librafrica', 'Titres'),
+    ('librafrica.accueil.toute', 'librafrica', 'Toute la bibliothèque'),
+    ('librafrica.accueil.voir_tous', 'librafrica', 'Voir les {n} titres'),
     ('librafrica.barre.bibliotheque', 'librafrica', 'Bibliothèque'),
     ('librafrica.barre.menu', 'librafrica', 'Menu de Librafrica'),
     ('librafrica.barre.partager', 'librafrica', 'Partager'),
     ('librafrica.barre.quoi', 'librafrica', 'C’est quoi Librafrica ?'),
+    ('librafrica.carte.af', 'librafrica', 'Carte d’Afrique. La liste à côté donne les mêmes pays.'),
+    ('librafrica.carte.aide', 'librafrica', 'Touchez un pays sur la carte, ou choisissez-le dans la liste.'),
+    ('librafrica.carte.am', 'librafrica', 'Carte des Caraïbes et des Amériques. La liste à côté donne les mêmes pays.'),
+    ('librafrica.carte.chercher', 'librafrica', 'Chercher sur la carte'),
+    ('librafrica.carte.decouvrir', 'librafrica', 'Découvrir ce pays'),
+    ('librafrica.carte.deplier', 'librafrica', 'Voir les pays : {region}'),
+    ('librafrica.carte.quelle', 'librafrica', 'Quelle carte'),
+    ('librafrica.carte.rep_dom', 'librafrica', 'Rép. dom.'),
+    ('librafrica.carte.titre', 'librafrica', 'Chercher par pays'),
+    ('librafrica.carte.touchez', 'librafrica', 'Touchez un pays'),
+    ('librafrica.carte.trinite', 'librafrica', 'Trinité'),
+    ('librafrica.carte.zone_af', 'librafrica', 'Afrique'),
+    ('librafrica.carte.zone_am', 'librafrica', 'Caraïbes et Amériques'),
     ('librafrica.citer.bibtex', 'librafrica', 'BibTeX'),
     ('librafrica.citer.copie', 'librafrica', 'Copié'),
     ('librafrica.citer.reference', 'librafrica', 'Référence'),
@@ -5313,6 +5370,14 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.regions.caraibes', 'librafrica', 'Caraïbes'),
     ('librafrica.regions.europe_et_ocean_indien', 'librafrica', 'Europe et océan Indien'),
     ('librafrica.suite', 'librafrica', 'Voir la suite'),
+    ('librafrica.territoire.a', 'librafrica', 'à {ville}'),
+    ('librafrica.territoire.au', 'librafrica', 'au {ville}'),
+    ('librafrica.territoire.aucun', 'librafrica', 'Des travaux existent sûrement. Aucun n’est encore revenu ici.'),
+    ('librafrica.territoire.gardes', 'librafrica', '{titres}, gardé {villes}. | {titres}, gardé {villes}. | {titres}, gardés {villes}.'),
+    ('librafrica.territoire.jen_ai', 'librafrica', 'J’en ai un'),
+    ('librafrica.territoire.meta', 'librafrica', 'Mémoires, thèses, études et œuvres sur ce pays : {pays}. Ce qui est en ligne, et ce qu’on ne sait pas encore.'),
+    ('librafrica.territoire.silences', 'librafrica', 'Ce qu’on ne sait pas encore ici'),
+    ('librafrica.territoire.silences_texte', 'librafrica', 'Un cadre en pointillé est un silence. Vous avez écrit sur ce sujet ? Touchez-le pour partager votre travail.'),
     ('librafrica.titre', 'librafrica', 'La bibliothèque numérique'),
     ('librafrica.titres', 'librafrica', 'Aucun titre | {n} titre | {n} titres'),
     ('librafrica.tris.anciens', 'librafrica', 'Les plus anciens'),
@@ -5354,6 +5419,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.vide.rien_ici', 'librafrica', 'Rien encore ici.'),
     ('librafrica.vide.texte', 'librafrica', 'Ici, seul l’auteur met son travail en ligne. Vous avez écrit un mémoire, une étude, un roman ? Il peut ouvrir la bibliothèque.'),
     ('librafrica.vide.titre', 'librafrica', 'Les étagères attendent leurs premiers titres.'),
+    ('librafrica.vues.carte', 'librafrica', 'Carte'),
     ('librafrica.vues.couvertures', 'librafrica', 'Couvertures'),
     ('librafrica.vues.etageres', 'librafrica', 'Étagères'),
     ('librafrica.vues.frise', 'librafrica', 'Frise'),
@@ -5492,7 +5558,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('marche.form.entreprise_aide', 'marche', 'Coordonnées affichées publiquement'),
     ('marche.form.erreurs.categorie', 'marche', 'Veuillez choisir une catégorie.'),
     ('marche.form.erreurs.description_courte', 'marche', 'La description doit contenir au moins 10 caractères.'),
-    ('marche.form.erreurs.format', 'marche', 'Format non autorisé : {nom} (JPEG, PNG ou WebP uniquement).'),
+    ('marche.form.erreurs.format', 'marche', 'Format non autorisé : {nom} (JPEG, PNG ou WebP uniquement).')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('marche.form.erreurs.generique', 'marche', 'Une erreur s''est produite.'),
     ('marche.form.erreurs.lien', 'marche', 'Le lien doit commencer par http:// ou https://.'),
     ('marche.form.erreurs.max_photos', 'marche', 'Maximum {n} photos par annonce.'),
@@ -5558,10 +5627,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('marche.index.sous_titre', 'marche', 'Acheter, vendre, échanger et s''entraider à travers le continent'),
     ('marche.index.titre_page', 'marche', 'AfroZmarket : Place de marché panafricaine | AfricanS'),
     ('marche.index.tri_recentes', 'marche', 'Les plus récentes'),
-    ('marche.index.vide_texte', 'marche', 'Essayez de modifier vos filtres, ou publiez la première annonce.')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('marche.index.vide_texte', 'marche', 'Essayez de modifier vos filtres, ou publiez la première annonce.'),
     ('marche.index.vide_titre', 'marche', 'Aucune annonce trouvée'),
     ('marche.mes_annonces.confirmer_conclure', 'marche', 'Marquer cette annonce comme conclue ? Elle ne sera plus visible publiquement.'),
     ('marche.mes_annonces.confirmer_supprimer', 'marche', 'Supprimer définitivement cette annonce ?'),
@@ -5995,7 +6061,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.page_radios.passerelle_texte', 'media', 'Plongez dans la diversité musicale et culturelle de l''Afrique à travers nos stations de radio. Des rythmes traditionnels aux hits afrobeats les plus récents, découvrez la richesse sonore du continent.'),
     ('media.page_radios.passerelle_titre', 'media', 'Votre passerelle vers les sons africains'),
     ('media.page_radios.slogan', 'media', 'Deux familles de stations'),
-    ('media.page_radios.sous_titre', 'media', 'Écoutez l''Afrique en direct'),
+    ('media.page_radios.sous_titre', 'media', 'Écoutez l''Afrique en direct')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.page_radios.statistiques', 'media', 'Statistiques'),
     ('media.page_radios.total', 'media', 'Total'),
     ('media.page_station.aucun_enregistrement', 'media', 'Aucun enregistrement publié pour l''instant.'),
@@ -6061,10 +6130,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.presentation_tele.outil_filtres', 'media', 'Filtres par territoire & catégorie'),
     ('media.presentation_tele.outil_grille', 'media', 'Grille des programmes'),
     ('media.presentation_tele.outil_streaming', 'media', 'Streaming vidéo'),
-    ('media.presentation_tele.outil_une', 'media', 'Programme à la une')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('media.presentation_tele.outil_une', 'media', 'Programme à la une'),
     ('media.presentation_tele.regarder_texte', 'media', 'Émissions thématiques, débats, documentaires et chroniques à regarder à tout moment.'),
     ('media.presentation_tele.regarder_titre', 'media', 'Regarder les programmes'),
     ('media.presentation_tele.sous_titre', 'media', 'Regarder l''Afrique en images'),
@@ -6498,7 +6564,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('opportunite.contribution.lien_opt', 'opportunite', 'Lien (optionnel)'),
     ('opportunite.contribution.lien_reference_opt', 'opportunite', 'Lien de référence (optionnel)'),
     ('opportunite.contribution.localite_opt', 'opportunite', 'Localité (optionnel)'),
-    ('opportunite.contribution.longitude', 'opportunite', 'Longitude (GPS) *'),
+    ('opportunite.contribution.longitude', 'opportunite', 'Longitude (GPS) *')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('opportunite.contribution.maj_champ', 'opportunite', 'Vous proposez une mise à jour de {champ}. Votre contribution sera examinée par un administrateur avant publication.'),
     ('opportunite.contribution.max_etapes', 'opportunite', 'Maximum 10 étapes atteint.'),
     ('opportunite.contribution.nom_complet', 'opportunite', 'Nom complet *'),
@@ -6564,10 +6633,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('opportunite.decouverte.promotion_texte', 'opportunite', 'Sites emblématiques et destinations à faire découvrir dans chaque territoire africain.'),
     ('opportunite.decouverte.promotion_titre', 'opportunite', 'Promotion territoriale'),
     ('opportunite.decouverte.saveurs_texte', 'opportunite', 'Recettes culinaires et leurs procédés, pour voyager aussi par le goût.'),
-    ('opportunite.decouverte.saveurs_titre', 'opportunite', 'Saveurs d''Afrique')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('opportunite.decouverte.saveurs_titre', 'opportunite', 'Saveurs d''Afrique'),
     ('opportunite.decouverte.sous_titre', 'opportunite', 'Faire rayonner les territoires et les richesses de l''Afrique'),
     ('opportunite.decouverte.tourisme_texte', 'opportunite', 'Sites touristiques et avis de visiteurs partagés par la communauté.'),
     ('opportunite.decouverte.tourisme_titre', 'opportunite', 'Tourisme collaboratif'),
@@ -7001,7 +7067,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('projets.partenaire.form.localisation', 'projets', 'Localisation'),
     ('projets.partenaire.form.logo', 'projets', 'Logo de l''organisation (5 Mo max)'),
     ('projets.partenaire.form.logo_apercu', 'projets', 'Aperçu du logo'),
-    ('projets.partenaire.form.motivation', 'projets', 'Motivation / Description du partenariat'),
+    ('projets.partenaire.form.motivation', 'projets', 'Motivation / Description du partenariat')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('projets.partenaire.form.motivation_placeholder', 'projets', 'Décrivez votre motivation et ce que vous souhaitez apporter en tant que partenaire...'),
     ('projets.partenaire.form.nom_organisation', 'projets', 'Nom de l''organisation'),
     ('projets.partenaire.form.numero_registre', 'projets', 'Numéro de registre de commerce'),
@@ -7067,10 +7136,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('projets.soumettre.champs.resultats_placeholder', 'projets', 'Quels changements concrets ce projet produira-t-il ?'),
     ('projets.soumettre.champs.retirer_image', 'projets', 'Retirer l''image'),
     ('projets.soumettre.champs.retirer_objectif', 'projets', 'Retirer l''objectif {n}'),
-    ('projets.soumettre.champs.risques', 'projets', 'Difficultés et risques')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('projets.soumettre.champs.risques', 'projets', 'Difficultés et risques'),
     ('projets.soumettre.champs.risques_placeholder', 'projets', 'Ce qui pourrait compromettre le projet, et comment vous l''anticipez.'),
     ('projets.soumettre.champs.site_web', 'projets', 'Site web'),
     ('projets.soumettre.champs.telephone', 'projets', 'Téléphone'),
@@ -7504,7 +7570,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('social.guide.themes.expert', 'social', 'Trouver un expert'),
     ('social.guide.themes.formation', 'social', 'Se former'),
     ('social.guide.themes.initiative', 'social', 'Soutenir une initiative'),
-    ('social.guide.themes.jeu', 'social', 'Jouer'),
+    ('social.guide.themes.jeu', 'social', 'Jouer')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('social.guide.themes.langue', 'social', 'Apprendre une langue'),
     ('social.guide.themes.lire', 'social', 'Lire et découvrir'),
     ('social.guide.themes.marche', 'social', 'Vendre ou acheter'),
@@ -7570,10 +7639,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('social.messagerie.rapides.b', 'social', 'On s’appelle ?'),
     ('social.messagerie.rapides.c', 'social', 'Je regarde ça.'),
     ('social.messagerie.rdv_video', 'social', 'Rendez-vous vidéo'),
-    ('social.messagerie.rechercher', 'social', 'Rechercher dans les messages')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('social.messagerie.rechercher', 'social', 'Rechercher dans les messages'),
     ('social.messagerie.rechercher_ami_message', 'social', 'Rechercher un ami ou un message'),
     ('social.messagerie.reduire', 'social', 'Réduire'),
     ('social.messagerie.rendez_vous', 'social', 'Rendez-vous'),
@@ -8007,7 +8073,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('universite.facultes.erreur_detail', 'universite', 'Erreur lors du chargement de la faculté'),
     ('universite.facultes.erreur_introuvable', 'universite', 'Faculté non trouvée'),
     ('universite.facultes.erreur_liste', 'universite', 'Erreur lors du chargement des facultés'),
-    ('universite.facultes.inscriptions_fermees', 'universite', 'Inscriptions fermées'),
+    ('universite.facultes.inscriptions_fermees', 'universite', 'Inscriptions fermées')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('universite.facultes.interet_pour', 'universite', 'Vous manifestez votre intérêt pour {titre}.'),
     ('universite.facultes.meta_titre', 'universite', 'Facultés partenaires | Muniversa'),
     ('universite.facultes.ouvertes_uniquement', 'universite', 'Inscriptions ouvertes uniquement'),
@@ -8073,10 +8142,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('universite.gouvernance.decouverte.factcheck.fonctions.reagir.texte', 'universite', 'Aimez les volets, réagissez par emoji et signalez les contenus trompeurs.'),
     ('universite.gouvernance.decouverte.factcheck.fonctions.reagir.titre', 'universite', 'Réagir & signaler'),
     ('universite.gouvernance.decouverte.factcheck.fonctions.sources.texte', 'universite', 'Indiquez la source d''origine et joignez une preuve (photo ou PDF).'),
-    ('universite.gouvernance.decouverte.factcheck.fonctions.sources.titre', 'universite', 'Remonter aux sources')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('universite.gouvernance.decouverte.factcheck.fonctions.sources.titre', 'universite', 'Remonter aux sources'),
     ('universite.gouvernance.decouverte.factcheck.fonctions.verifier.texte', 'universite', 'Passez au crible articles, images, vidéos et rumeurs, à plusieurs.'),
     ('universite.gouvernance.decouverte.factcheck.fonctions.verifier.titre', 'universite', 'Vérifier ensemble'),
     ('universite.gouvernance.decouverte.factcheck.intro', 'universite', 'Sur Internet, beaucoup d''idées reçues et de fausses informations circulent sur l''Afrique. {marque} est un espace où l''on vérifie {ensemble} les contenus qui circulent, articles, images, vidéos, rumeurs, pour distinguer le vrai du faux et raconter une Afrique {fiable}.'),
@@ -8510,7 +8576,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('vidafrica.video.ajoutee_le', 'vidafrica', 'Ajoutée le'),
     ('vidafrica.video.aucun_enregistre', 'vidafrica', 'Aucun sous-titre enregistré dans cette langue.'),
     ('vidafrica.video.aucun_sous_titre', 'vidafrica', 'Aucun sous-titre disponible pour le moment.'),
-    ('vidafrica.video.auteur', 'vidafrica', 'Auteur'),
+    ('vidafrica.video.auteur', 'vidafrica', 'Auteur')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('vidafrica.video.catalogue', 'vidafrica', 'Catalogue Vidafrica'),
     ('vidafrica.video.connexion_requise', 'vidafrica', '{lien} pour proposer une vidéo ou contribuer des sous-titres.'),
     ('vidafrica.video.erreur_chargement', 'vidafrica', 'Erreur lors du chargement de la vidéo'),
@@ -25073,7 +25142,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'ar', 'الترجمات المصاحبة المحفوظة')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : en (8452) ────────────────────────────────────────────────
+-- ── Traductions : en (8518) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'en', 'Does your organisation support Africa and its diaspora? Propose a partnership: the team will reply.'),
     ('accueil.a_propos.titre', 'en', 'About AfricanS'),
@@ -30187,10 +30256,67 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.acces.titre.extrait', 'en', 'Protected work'),
     ('librafrica.acces.titre.lecture', 'en', 'Read online'),
     ('librafrica.acces.titre.libre', 'en', 'Open access'),
+    ('librafrica.accueil.a_qui', 'en', 'Who is it for?'),
+    ('librafrica.accueil.a_qui_texte', 'en', 'Choose your profession. Each study will tell you what you can do with it.'),
+    ('librafrica.accueil.champ', 'en', 'A title, an author, a country…'),
+    ('librafrica.accueil.champ_nom', 'en', 'A title, an author, a country or a town'),
+    ('librafrica.accueil.chercher', 'en', 'Search'),
+    ('librafrica.accueil.deux_rayons', 'en', 'Two sections'),
+    ('librafrica.accueil.histoire.1.image', 'en', 'A thesis with Senegal on its cover, shelved among the books of a library'),
+    ('librafrica.accueil.histoire.1.texte', 'en', 'An African student there is working on decentralisation in Senegal.'),
+    ('librafrica.accueil.histoire.1.titre', 'en', 'A thesis is written in Montreal'),
+    ('librafrica.accueil.histoire.2.image', 'en', 'Senegal, and a line that stops before it arrives: nobody receives the thesis'),
+    ('librafrica.accueil.histoire.2.texte', 'en', 'Not the university, not the town hall, not the government, not the development worker.'),
+    ('librafrica.accueil.histoire.2.titre', 'en', 'In Senegal, nobody knows'),
+    ('librafrica.accueil.histoire.3.image', 'en', 'The thesis in the centre, linked to the university, the town hall, the government and the development worker'),
+    ('librafrica.accueil.histoire.3.texte', 'en', 'She chooses who can read it. Those who need it find it at last.'),
+    ('librafrica.accueil.histoire.3.titre', 'en', 'The student shares it on Librafrica'),
+    ('librafrica.accueil.introuvable', 'en', 'Not found here. Did you write it? Share it'),
+    ('librafrica.accueil.lieux', 'en', 'Countries and places'),
+    ('librafrica.accueil.lire', 'en', 'Read'),
+    ('librafrica.accueil.lire_titre', 'en', 'Read: {titre}'),
+    ('librafrica.accueil.metier.admin', 'en', 'Ministries, public services'),
+    ('librafrica.accueil.metier.asso', 'en', 'Neighbourhoods, villages, diaspora'),
+    ('librafrica.accueil.metier.dev', 'en', 'Projects, NGOs, cooperation'),
+    ('librafrica.accueil.metier.entre', 'en', 'Craftspeople, cooperatives, start-ups'),
+    ('librafrica.accueil.metier.etu', 'en', 'Dissertation, thesis, presentation'),
+    ('librafrica.accueil.metier.mairie', 'en', 'Elected officials, clerks, municipal staff'),
+    ('librafrica.accueil.metier.presse', 'en', 'Press, radio, content creators'),
+    ('librafrica.accueil.metier.prof', 'en', 'The country’s universities and schools'),
+    ('librafrica.accueil.ou', 'en', 'Or search for a title, an author, a country, a town'),
+    ('librafrica.accueil.ouvrir', 'en', 'Open'),
+    ('librafrica.accueil.phrase.etu', 'en', 'Start from its limits: that is where your subject begins.'),
+    ('librafrica.accueil.phrase.presse', 'en', 'Call the author and ask what has changed since.'),
+    ('librafrica.accueil.phrase.prof', 'en', 'Have it read in class, and compare it with your own field.'),
+    ('librafrica.accueil.pourquoi', 'en', 'Why Librafrica?'),
+    ('librafrica.accueil.rayon_etude', 'en', 'Bachelor’s and master’s dissertations, theses, studies, maps.'),
+    ('librafrica.accueil.rayon_oeuvre', 'en', 'Novels, tales, poetry, essays, life stories.'),
+    ('librafrica.accueil.revenus', 'en', 'Back home'),
+    ('librafrica.accueil.revenus_texte', 'en', 'The colour shows the type, the icon the field, the shape the country, and the line the journey.'),
+    ('librafrica.accueil.sur_la_carte', 'en', 'On the map'),
+    ('librafrica.accueil.texte', 'en', 'Africans, people of African descent: what you have written can be useful at home and elsewhere.'),
+    ('librafrica.accueil.titre', 'en', 'Share your research'),
+    ('librafrica.accueil.titre_2', 'en', 'and your creative works.'),
+    ('librafrica.accueil.titres', 'en', 'Titles'),
+    ('librafrica.accueil.toute', 'en', 'The whole library'),
+    ('librafrica.accueil.voir_tous', 'en', 'See all {n} titles'),
     ('librafrica.barre.bibliotheque', 'en', 'Library'),
     ('librafrica.barre.menu', 'en', 'Librafrica menu'),
     ('librafrica.barre.partager', 'en', 'Share'),
     ('librafrica.barre.quoi', 'en', 'What is Librafrica?'),
+    ('librafrica.carte.af', 'en', 'Map of Africa. The list beside it has the same countries.'),
+    ('librafrica.carte.aide', 'en', 'Tap a country on the map, or choose it from the list.'),
+    ('librafrica.carte.am', 'en', 'Map of the Caribbean and the Americas. The list beside it has the same countries.'),
+    ('librafrica.carte.chercher', 'en', 'Search on the map'),
+    ('librafrica.carte.decouvrir', 'en', 'Discover this country'),
+    ('librafrica.carte.deplier', 'en', 'See the countries: {region}'),
+    ('librafrica.carte.quelle', 'en', 'Which map'),
+    ('librafrica.carte.rep_dom', 'en', 'Dom. Rep.'),
+    ('librafrica.carte.titre', 'en', 'Search by country'),
+    ('librafrica.carte.touchez', 'en', 'Tap a country'),
+    ('librafrica.carte.trinite', 'en', 'Trinidad'),
+    ('librafrica.carte.zone_af', 'en', 'Africa'),
+    ('librafrica.carte.zone_am', 'en', 'Caribbean and Americas'),
     ('librafrica.citer.bibtex', 'en', 'BibTeX'),
     ('librafrica.citer.copie', 'en', 'Copied'),
     ('librafrica.citer.reference', 'en', 'Reference'),
@@ -30359,6 +30485,14 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.regions.caraibes', 'en', 'Caribbean'),
     ('librafrica.regions.europe_et_ocean_indien', 'en', 'Europe and Indian Ocean'),
     ('librafrica.suite', 'en', 'Show more'),
+    ('librafrica.territoire.a', 'en', 'in {ville}'),
+    ('librafrica.territoire.au', 'en', 'in Le {ville}'),
+    ('librafrica.territoire.aucun', 'en', 'There are surely studies about it. None has come back here yet.'),
+    ('librafrica.territoire.gardes', 'en', '{titres}, kept {villes}. | {titres}, kept {villes}. | {titres}, kept {villes}.'),
+    ('librafrica.territoire.jen_ai', 'en', 'I have one'),
+    ('librafrica.territoire.meta', 'en', 'Dissertations, theses, studies and works about this country: {pays}. What is online, and what is not yet known.'),
+    ('librafrica.territoire.silences', 'en', 'What is not yet known here'),
+    ('librafrica.territoire.silences_texte', 'en', 'A dotted frame is a silence. Have you written on this subject? Tap it to share your work.'),
     ('librafrica.titre', 'en', 'The digital library'),
     ('librafrica.titres', 'en', 'No titles | {n} title | {n} titles'),
     ('librafrica.tris.anciens', 'en', 'Oldest'),
@@ -30400,6 +30534,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.vide.rien_ici', 'en', 'Nothing here yet.'),
     ('librafrica.vide.texte', 'en', 'Here, only authors put their own work online. Have you written a dissertation, a study, a novel? It could open the library.'),
     ('librafrica.vide.titre', 'en', 'The shelves are waiting for their first titles.'),
+    ('librafrica.vues.carte', 'en', 'Map'),
     ('librafrica.vues.couvertures', 'en', 'Covers'),
     ('librafrica.vues.etageres', 'en', 'Shelves'),
     ('librafrica.vues.frise', 'en', 'Timeline'),
@@ -30538,7 +30673,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('marche.form.entreprise_aide', 'en', 'Contact details shown publicly'),
     ('marche.form.erreurs.categorie', 'en', 'Please choose a category.'),
     ('marche.form.erreurs.description_courte', 'en', 'The description must be at least 10 characters long.'),
-    ('marche.form.erreurs.format', 'en', 'File type not allowed: {nom} (JPEG, PNG or WebP only).'),
+    ('marche.form.erreurs.format', 'en', 'File type not allowed: {nom} (JPEG, PNG or WebP only).')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('marche.form.erreurs.generique', 'en', 'Something went wrong.'),
     ('marche.form.erreurs.lien', 'en', 'The link must start with http:// or https://.'),
     ('marche.form.erreurs.max_photos', 'en', 'Maximum {n} photos per listing.'),
@@ -30604,10 +30742,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('marche.index.sous_titre', 'en', 'Buy, sell, exchange and help each other across the continent'),
     ('marche.index.titre_page', 'en', 'AfroZmarket: Pan-African marketplace | AfricanS'),
     ('marche.index.tri_recentes', 'en', 'Most recent'),
-    ('marche.index.vide_texte', 'en', 'Try changing your filters, or post the first listing.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('marche.index.vide_texte', 'en', 'Try changing your filters, or post the first listing.'),
     ('marche.index.vide_titre', 'en', 'No listings found'),
     ('marche.mes_annonces.confirmer_conclure', 'en', 'Mark this listing as completed? It will no longer be publicly visible.'),
     ('marche.mes_annonces.confirmer_supprimer', 'en', 'Permanently delete this listing?'),
@@ -31041,7 +31176,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.page_radios.passerelle_texte', 'en', 'Dive into Africa''s musical and cultural diversity through our radio stations. From traditional rhythms to the latest Afrobeats hits, discover the continent''s rich soundscape.'),
     ('media.page_radios.passerelle_titre', 'en', 'Your gateway to African sounds'),
     ('media.page_radios.slogan', 'en', 'Two families of stations'),
-    ('media.page_radios.sous_titre', 'en', 'Listen to Africa live'),
+    ('media.page_radios.sous_titre', 'en', 'Listen to Africa live')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.page_radios.statistiques', 'en', 'Statistics'),
     ('media.page_radios.total', 'en', 'Total'),
     ('media.page_station.aucun_enregistrement', 'en', 'No recording published yet.'),
@@ -31107,10 +31245,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.presentation_tele.outil_filtres', 'en', 'Filters by territory & category'),
     ('media.presentation_tele.outil_grille', 'en', 'Programme schedule'),
     ('media.presentation_tele.outil_streaming', 'en', 'Video streaming'),
-    ('media.presentation_tele.outil_une', 'en', 'Featured show')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('media.presentation_tele.outil_une', 'en', 'Featured show'),
     ('media.presentation_tele.regarder_texte', 'en', 'Themed shows, debates, documentaries and columns to watch anytime.'),
     ('media.presentation_tele.regarder_titre', 'en', 'Watch shows'),
     ('media.presentation_tele.sous_titre', 'en', 'Watching Africa on screen'),
@@ -31544,7 +31679,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.contribution.lien_opt', 'en', 'Link (optional)'),
     ('opportunite.contribution.lien_reference_opt', 'en', 'Reference link (optional)'),
     ('opportunite.contribution.localite_opt', 'en', 'Locality (optional)'),
-    ('opportunite.contribution.longitude', 'en', 'Longitude (GPS) *'),
+    ('opportunite.contribution.longitude', 'en', 'Longitude (GPS) *')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.contribution.maj_champ', 'en', 'You are suggesting an update to {champ}. Your contribution will be reviewed by an administrator before publication.'),
     ('opportunite.contribution.max_etapes', 'en', 'Maximum of 10 steps reached.'),
     ('opportunite.contribution.nom_complet', 'en', 'Full name *'),
@@ -31610,10 +31748,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.decouverte.promotion_texte', 'en', 'Iconic sites and destinations to discover in every African territory.'),
     ('opportunite.decouverte.promotion_titre', 'en', 'Territorial promotion'),
     ('opportunite.decouverte.saveurs_texte', 'en', 'Recipes and how to make them, to travel through taste too.'),
-    ('opportunite.decouverte.saveurs_titre', 'en', 'Flavours of Africa')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('opportunite.decouverte.saveurs_titre', 'en', 'Flavours of Africa'),
     ('opportunite.decouverte.sous_titre', 'en', 'Showcasing Africa''s territories and riches'),
     ('opportunite.decouverte.tourisme_texte', 'en', 'Tourist sites and visitor reviews shared by the community.'),
     ('opportunite.decouverte.tourisme_titre', 'en', 'Collaborative tourism'),
@@ -32047,7 +32182,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.partenaire.form.localisation', 'en', 'Location'),
     ('projets.partenaire.form.logo', 'en', 'Organisation logo (5 MB max)'),
     ('projets.partenaire.form.logo_apercu', 'en', 'Logo preview'),
-    ('projets.partenaire.form.motivation', 'en', 'Motivation / Partnership description'),
+    ('projets.partenaire.form.motivation', 'en', 'Motivation / Partnership description')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.partenaire.form.motivation_placeholder', 'en', 'Describe your motivation and what you would like to bring as a partner...'),
     ('projets.partenaire.form.nom_organisation', 'en', 'Organisation name'),
     ('projets.partenaire.form.numero_registre', 'en', 'Business registration number'),
@@ -32113,10 +32251,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.soumettre.champs.resultats_placeholder', 'en', 'What concrete changes will this project bring about?'),
     ('projets.soumettre.champs.retirer_image', 'en', 'Remove image'),
     ('projets.soumettre.champs.retirer_objectif', 'en', 'Remove objective {n}'),
-    ('projets.soumettre.champs.risques', 'en', 'Challenges and risks')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('projets.soumettre.champs.risques', 'en', 'Challenges and risks'),
     ('projets.soumettre.champs.risques_placeholder', 'en', 'What could jeopardise the project, and how you plan for it.'),
     ('projets.soumettre.champs.site_web', 'en', 'Website'),
     ('projets.soumettre.champs.telephone', 'en', 'Phone'),
@@ -32550,7 +32685,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.guide.themes.expert', 'en', 'Find an expert'),
     ('social.guide.themes.formation', 'en', 'Get trained'),
     ('social.guide.themes.initiative', 'en', 'Support an initiative'),
-    ('social.guide.themes.jeu', 'en', 'Play'),
+    ('social.guide.themes.jeu', 'en', 'Play')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.guide.themes.langue', 'en', 'Learn a language'),
     ('social.guide.themes.lire', 'en', 'Read and discover'),
     ('social.guide.themes.marche', 'en', 'Sell or buy'),
@@ -32616,10 +32754,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.rapides.b', 'en', 'Shall we call?'),
     ('social.messagerie.rapides.c', 'en', 'I’ll look at it.'),
     ('social.messagerie.rdv_video', 'en', 'Video appointments'),
-    ('social.messagerie.rechercher', 'en', 'Search messages')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('social.messagerie.rechercher', 'en', 'Search messages'),
     ('social.messagerie.rechercher_ami_message', 'en', 'Search a friend or a message'),
     ('social.messagerie.reduire', 'en', 'Minimise'),
     ('social.messagerie.rendez_vous', 'en', 'Appointments'),
@@ -33053,7 +33188,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.facultes.erreur_detail', 'en', 'Error while loading the faculty'),
     ('universite.facultes.erreur_introuvable', 'en', 'Faculty not found'),
     ('universite.facultes.erreur_liste', 'en', 'Error while loading faculties'),
-    ('universite.facultes.inscriptions_fermees', 'en', 'Registration closed'),
+    ('universite.facultes.inscriptions_fermees', 'en', 'Registration closed')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.facultes.interet_pour', 'en', 'You are expressing interest in {titre}.'),
     ('universite.facultes.meta_titre', 'en', 'Partner faculties | Muniversa'),
     ('universite.facultes.ouvertes_uniquement', 'en', 'Open registration only'),
@@ -33119,10 +33257,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.decouverte.factcheck.fonctions.reagir.texte', 'en', 'Like the parts, react with emoji and report misleading content.'),
     ('universite.gouvernance.decouverte.factcheck.fonctions.reagir.titre', 'en', 'React & report'),
     ('universite.gouvernance.decouverte.factcheck.fonctions.sources.texte', 'en', 'Give the original source and attach evidence (photo or PDF).'),
-    ('universite.gouvernance.decouverte.factcheck.fonctions.sources.titre', 'en', 'Trace the sources')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.decouverte.factcheck.fonctions.sources.titre', 'en', 'Trace the sources'),
     ('universite.gouvernance.decouverte.factcheck.fonctions.verifier.texte', 'en', 'Scrutinise articles, images, videos and rumours as a group.'),
     ('universite.gouvernance.decouverte.factcheck.fonctions.verifier.titre', 'en', 'Check together'),
     ('universite.gouvernance.decouverte.factcheck.intro', 'en', 'Online, many preconceptions and false stories circulate about Africa. {marque} is a space where we check {ensemble} the content going around — articles, images, videos, rumours — to separate fact from fiction and tell the story of a {fiable} Africa.'),
@@ -33556,7 +33691,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.ajoutee_le', 'en', 'Added on'),
     ('vidafrica.video.aucun_enregistre', 'en', 'No subtitles saved in this language.'),
     ('vidafrica.video.aucun_sous_titre', 'en', 'No subtitles available yet.'),
-    ('vidafrica.video.auteur', 'en', 'Author'),
+    ('vidafrica.video.auteur', 'en', 'Author')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.catalogue', 'en', 'Vidafrica catalogue'),
     ('vidafrica.video.connexion_requise', 'en', '{lien} to propose a video or contribute subtitles.'),
     ('vidafrica.video.erreur_chargement', 'en', 'Error loading the video'),

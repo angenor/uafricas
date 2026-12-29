@@ -1,6 +1,7 @@
 /**
  * Librafrica (`/bibliotheque/numerique`) : classement, bibliothèque, fiche.
- * L'écran est dans l'adresse : filtres de la bibliothèque, `?cote=` (celle du
+ * L'écran est dans l'adresse : rien pour l'accueil, `?vue=pays` pour chercher
+ * par pays, `?territoire=` pour un pays, `?vue=etageres` et les filtres pour la bibliothèque, `?cote=` (celle du
  * code QR) ou `?titre=` pour une fiche, `?vue=feuille|etiquette` à imprimer.
  */
 import type { InjectionKey, Ref } from 'vue'
@@ -42,6 +43,8 @@ export interface CarteLibrafrica {
   forme: string
   acces: AccesLibrafrica
   image: string | null
+  /** Avec le filtre d'un métier : la phrase écrite pour lui. */
+  ligne?: string
   trouvaille?: { passage: string | null, ou: string[], voisin: boolean }
 }
 export interface FicheLibrafrica extends CarteLibrafrica {
@@ -67,12 +70,21 @@ export interface FicheLibrafrica extends CarteLibrafrica {
   apres: CarteLibrafrica[]
   cousins: CarteLibrafrica[]
 }
+/** Nombres de titres, tenus par le serveur : la page n'en montre qu'une partie. */
+export interface ComptesLibrafrica {
+  pays: Record<string, number>
+  regions: Record<string, number>
+  zones: { af?: number, am?: number }
+  familles: Record<string, number>
+  domaines: Record<string, number>
+}
 export interface ResultatsLibrafrica {
   titres: CarteLibrafrica[]
   total: number
   pages: number
   rayons: Record<string, number>
   en_ligne: number
+  comptes: ComptesLibrafrica
   racines: string[]
 }
 
@@ -128,12 +140,14 @@ export function useLibrafrica() {
     path: '/bibliotheque/numerique',
     query: { [c.cote ? 'cote' : 'titre']: c.ref, ...(vue ? { vue } : {}) },
   })
+  const lienPays = (code: string) => ({ path: '/bibliotheque/numerique', query: { territoire: code.toLowerCase() } })
+  const nomRegion = (r: string) => t(`librafrica.regions.${platLibrafrica(r).replace(/[^a-z]+/g, '_')}`)
   /** Adresse imprimée : elle ne doit jamais changer. */
   const adresse = (c: CarteLibrafrica) =>
     `${String(siteUrl).replace(/\/$/, '')}/bibliotheque/numerique?${c.cote ? 'cote' : 'titre'}=${encodeURIComponent(c.ref)}`
 
   return {
-    classement, nommer, nomType, nomDomaine, nomPays, nomLieu, lieuCourt, couleurs, lien, adresse,
+    classement, nommer, nomType, nomDomaine, nomPays, nomLieu, lieuCourt, couleurs, lien, lienPays, nomRegion, adresse,
     fichier: (url: string) => (url.startsWith('/') ? `${apiBase}${url}` : url),
     chargerClassement: () => lire<ClassementLibrafrica>('/classement'),
     chargerTitres: (query: Record<string, unknown>) => lire<ResultatsLibrafrica>('/titres', query),

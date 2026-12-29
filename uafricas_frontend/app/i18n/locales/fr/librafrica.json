@@ -164,7 +164,8 @@
     "etageres": "Étagères",
     "couvertures": "Couvertures",
     "frise": "Frise",
-    "liste": "Liste"
+    "liste": "Liste",
+    "carte": "Carte"
   },
   "decors": {
     "nom": "Décor",
@@ -285,5 +286,88 @@
     "a_savoir": "À savoir : {texte}",
     "texte_entier": "Le texte entier : africans-world.org/bibliotheque/numerique",
     "signature": "Librafrica, réseau AfricanS"
+  },
+  "carte": {
+    "titre": "Chercher par pays",
+    "aide": "Touchez un pays sur la carte, ou choisissez-le dans la liste.",
+    "chercher": "Chercher sur la carte",
+    "quelle": "Quelle carte",
+    "zone_af": "Afrique",
+    "zone_am": "Caraïbes et Amériques",
+    "touchez": "Touchez un pays",
+    "decouvrir": "Découvrir ce pays",
+    "af": "Carte d’Afrique. La liste à côté donne les mêmes pays.",
+    "am": "Carte des Caraïbes et des Amériques. La liste à côté donne les mêmes pays.",
+    "rep_dom": "Rép. dom.",
+    "trinite": "Trinité",
+    "deplier": "Voir les pays : {region}"
+  },
+  "territoire": {
+    "meta": "Mémoires, thèses, études et œuvres sur ce pays : {pays}. Ce qui est en ligne, et ce qu’on ne sait pas encore.",
+    "gardes": "{titres}, gardé {villes}. | {titres}, gardé {villes}. | {titres}, gardés {villes}.",
+    "a": "à {ville}",
+    "au": "au {ville}",
+    "aucun": "Des travaux existent sûrement. Aucun n’est encore revenu ici.",
+    "jen_ai": "J’en ai un",
+    "silences": "Ce qu’on ne sait pas encore ici",
+    "silences_texte": "Un cadre en pointillé est un silence. Vous avez écrit sur ce sujet ? Touchez-le pour partager votre travail."
+  },
+  "accueil": {
+    "titre": "Partagez vos travaux",
+    "titre_2": "et vos œuvres.",
+    "texte": "Africains, Afrodescendants : ce que vous avez écrit peut servir chez vous et ailleurs.",
+    "ou": "Ou cherchez un titre, un auteur, un pays, une ville",
+    "champ": "Un titre, un auteur, un pays…",
+    "champ_nom": "Un titre, un auteur, un pays ou une ville",
+    "titres": "Titres",
+    "lieux": "Pays et lieux",
+    "voir_tous": "Voir les {n} titres",
+    "introuvable": "Introuvable ici. Vous l’avez écrit ? Partagez-le",
+    "sur_la_carte": "Sur la carte",
+    "lire": "Lire",
+    "lire_titre": "Lire : {titre}",
+    "pourquoi": "Pourquoi Librafrica ?",
+    "histoire": {
+      "1": {
+        "titre": "Une thèse s’écrit à Montréal",
+        "texte": "Une étudiante africaine y travaille sur la décentralisation au Sénégal.",
+        "image": "Une thèse à la couverture du Sénégal, rangée parmi les livres d’une bibliothèque"
+      },
+      "2": {
+        "titre": "Au Sénégal, personne ne le sait",
+        "texte": "Ni l’université, ni la mairie, ni l’administration, ni l’agent de développement.",
+        "image": "Le Sénégal, et une ligne qui s’arrête avant d’arriver : personne ne reçoit la thèse"
+      },
+      "3": {
+        "titre": "L’étudiante la partage sur Librafrica",
+        "texte": "Elle choisit qui peut la lire. Ceux qui en ont besoin la trouvent enfin.",
+        "image": "La thèse au centre, reliée à l’université, à la mairie, à l’administration et à l’agent de développement"
+      }
+    },
+    "deux_rayons": "Deux rayons",
+    "rayon_etude": "Mémoires de licence, de maîtrise et de master, thèses, études, cartes.",
+    "rayon_oeuvre": "Romans, contes, poésie, essais, récits de vie.",
+    "ouvrir": "Ouvrir",
+    "a_qui": "À qui cela sert ?",
+    "a_qui_texte": "Choisissez votre métier. Chaque travail vous dira ce que vous pouvez en faire.",
+    "metier": {
+      "mairie": "Élus, secrétaires, agents municipaux",
+      "admin": "Ministères, services de l’État",
+      "dev": "Projets, ONG, coopération",
+      "prof": "Universités et écoles du pays",
+      "etu": "Mémoire, thèse, exposé",
+      "asso": "Quartiers, villages, diaspora",
+      "entre": "Artisans, coopératives, start-up",
+      "presse": "Presse, radio, créateurs"
+    },
+    "phrase": {
+      "prof": "Le faire lire en cours, et le comparer à votre propre terrain.",
+      "etu": "Partir de sa limite : c’est là que commence votre sujet.",
+      "presse": "Appeler l’auteur et lui demander ce qui a changé depuis."
+    },
+    "revenus": "Revenus au pays",
+    "revenus_texte": "La couleur dit le type, l’icône le domaine, la forme le pays, et la ligne le voyage.",
+    "toute": "Toute la bibliothèque",
+    "chercher": "Chercher"
   }
 }
