@@ -67,6 +67,7 @@ export interface FicheLibrafrica extends CarteLibrafrica {
   commandee_par: string | null
   a_reprendre: string[]
   a_refaire: string[]
+  projet: string | null
   depot: string | null
   editeur: string | null
   lien: string | null

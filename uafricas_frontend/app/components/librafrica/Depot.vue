@@ -59,7 +59,7 @@ const pret = ref(false)
 onMounted(async () => {
   await initAuth()
   if (!userStore.isAuthenticated) { redirigerVersConnexion(); return }
-  const { pays, domaine, livre } = useRoute().query
+  const { pays, domaine, livre, type } = useRoute().query
   if (typeof livre === 'string') {
     try {
       const { fiche } = await lireReconnaissance(livre)
@@ -83,6 +83,7 @@ onMounted(async () => {
   }
   catch { localStorage.removeItem(CLE) }
   // « J'ai un travail » sur une question : son pays et son sujet sont déjà choisis.
+  if (typeof type === 'string' && classement.value?.types.some(x => x.cle === type)) d.type = type
   if (typeof pays === 'string' && /^[a-z]{2}$/i.test(pays)) d.pays = pays.toUpperCase()
   if (typeof domaine === 'string' && classement.value?.domaines.some(x => x.cle === domaine)) d.domaine = domaine
   d.auteurs ||= userStore.fullName ?? ''

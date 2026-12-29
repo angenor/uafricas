@@ -2,13 +2,13 @@
 /** Nom de l'application, ses entrées, « Partager ». Une entrée paraît quand son écran existe. */
 const props = defineProps<{ ecran: 'accueil' | 'bibliotheque' | 'pays' | 'fiche' | 'depot' | 'contributions' | 'copies' | 'demandes' | 'sujet' | 'adopter' | 'reprendre' | 'activites' | 'deviner' | 'clair' | 'cousins' | 'vrai' | 'concours' | 'partage' | 'langue' | 'cherche' | 'perdu' | 'seconde', sansPartage?: boolean }>()
 /** « Que cherchez-vous ? » a deux écrans sous une seule entrée. */
-const actif = computed(() => (props.ecran === 'cherche' || props.ecran === 'perdu' ? 'demandes' : props.ecran))
+const actif = computed(() => (props.ecran === 'cherche' || props.ecran === 'perdu' ? 'demandes' : props.ecran === 'cahier' ? 'projets' : props.ecran))
 defineEmits<{ partager: [], quoi: [] }>()
 const { t } = useI18n()
 const router = useRouter()
 const route = useRoute()
 const sousEcran = computed(() => Object.keys(route.query).length > 0)
-const ENTREES = [['bibliotheque', 'ntrav', 'etageres'], ['activites', 'nact', 'activites'], ['demandes', 'nques', 'demandes']] as const
+const ENTREES = [['bibliotheque', 'ntrav', 'etageres'], ['activites', 'nact', 'activites'], ['demandes', 'nques', 'demandes'], ['projets', 'nproj', 'projets']] as const
 const revenir = () => (window.history.state?.back ? router.back() : navigateTo(sousEcran.value ? { path: route.path } : '/bibliotheques'))
 </script>
 

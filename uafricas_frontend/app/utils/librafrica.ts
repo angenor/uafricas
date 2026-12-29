@@ -12,6 +12,8 @@ export const TRAITS_LIBRAFRICA: Record<string, string> = {
   'mode-ligne': 'M3 5h18v12H3zM8 21h8M12 17v4M10 8.5v5l4.5-2.5z',
   'mode-place': 'M12 21c5-5 7-8 7-11a7 7 0 0 0-14 0c0 3 2 6 7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
   'mode-deux': 'M3 21v-1c0-3 2-5 4.5-5S12 17 12 20v1M7.5 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM12 3h9v8h-6M16 14h1M20 14h1M18 11v3',
+  feuille: 'M5 4h14v16H5zM9 9h6M9 13h6',
+  cahier: 'M5 3h10l4 4v14H5zM15 3v4h4M9 13h6M12 10v6',
   livre: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11',
   habitant: 'M4 21V10l8-6 8 6v11M9 21v-6h6v6',
   auteur: 'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4',
@@ -69,6 +71,8 @@ export const TRAITS_LIBRAFRICA: Record<string, string> = {
   'dechets': 'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6',
 }
 
+/** Les projets d'un territoire, dans l'ordre de la page. */
+export const PROJETS_LIBRAFRICA = ['loi', 'route', 'bus', 'pluie', 'eau', 'dechets', 'marche', 'plan', 'energie', 'bati', 'agri', 'autre'] as const
 export const FORMES_LIBRAFRICA = ['pdf', 'html', 'word', 'epub', 'photo', 'son', 'papier'] as const
 export const ECHELLES_LIBRAFRICA = ['plusieurs', 'pays', 'region', 'ville'] as const
 export const VUES_LIBRAFRICA = ['etageres', 'couvertures', 'carte', 'frise', 'liste'] as const

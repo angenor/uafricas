@@ -62,6 +62,7 @@ pub mod librafrica_depot;
 pub mod librafrica_jeux;
 pub mod librafrica_lecture;
 pub mod librafrica_notice;
+pub mod librafrica_projet;
 pub mod librafrica_rencontre;
 pub mod librafrica_usages;
 pub mod livres;

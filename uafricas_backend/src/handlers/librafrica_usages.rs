@@ -218,6 +218,7 @@ fn geste(genre: &str) -> Result<(&'static str, &'static str), ApiErreur> {
         "avis" => Ok(("librafrica_avis", "COALESCE(texte, avis)")),
         "voix" => Ok(("librafrica_voix", "COALESCE(texte, langue)")),
         "recherche" => Ok(("librafrica_recherche", "texte")),
+        "annonce" => Ok(("librafrica_annonce", "qui")),
         _ => Err(ApiErreur::NonTrouve("Rien ici.".into())),
     }
 }

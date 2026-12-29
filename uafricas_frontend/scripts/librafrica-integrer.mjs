@@ -92,7 +92,10 @@ ${bloc('const pers=', /./)}
 ${bloc('const mot=', /./)}
 ${bloc('const bul=', /./)}
 ${bloc('const DESSIN=', /\]\};\s*$/)}
-return { scene, sceneRayon, DESSIN }`)(c => PAYS.find(p => p.c === c), icones2)
+${bloc('const maison=', /./)}
+${bloc('const SCP=', /\]\};\s*$/)}
+${bloc('const sceneProjet=', /./)}
+return { scene, sceneRayon, DESSIN, SCP, sceneProjet }`)(c => PAYS.find(p => p.c === c), icones2)
 mkdirSync(join(front, 'public/librafrica/scenes'), { recursive: true })
 const scenes = { 'histoire-1': dessins.scene(0), 'histoire-2': dessins.scene(1), 'histoire-3': dessins.scene(2), 'rayon-etude': dessins.sceneRayon('etude'), 'rayon-oeuvre': dessins.sceneRayon('oeuvre') }
 // Les douze activités : l'image large de l'en-tête et des petites cartes, et la haute des grandes cartes.
@@ -103,6 +106,7 @@ for (const [cle, dessiner] of Object.entries(dessins.DESSIN)) {
     scenes[`activite-${cle}${suffixe}`] = `<svg viewBox="${cadre}" preserveAspectRatio="xMidYMid slice"><rect x="-200" y="-200" width="900" height="700" fill="${fond}"/>${trait.replaceAll('font-family="Young Serif"', 'font-family="Young Serif, Georgia, serif"')}</svg>`
   }
 }
+for (const cle of Object.keys(dessins.SCP)) scenes[`projet-${cle}`] = dessins.sceneProjet(cle)
 for (const [nom, svg] of Object.entries(scenes)) {
   if (/undefined|NaN/.test(svg)) throw new Error(`Dessin incomplet : ${nom}`)
   writeFileSync(join(front, `public/librafrica/scenes/${nom}.svg`), `${svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')}\n`)

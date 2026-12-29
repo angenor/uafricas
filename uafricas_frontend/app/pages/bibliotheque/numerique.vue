@@ -25,7 +25,7 @@ const ecran = computed(() => {
   if (lu('reprendre')) return 'reprendre'
   if (surTitre.value) return surTitre.value
   if (reference.value) return 'fiche'
-  const seul = (['contributions', 'copies', 'demandes', 'sujet', 'activites', 'deviner', 'clair', 'cousins', 'concours', 'cherche', 'perdu'] as const).find(v => v === lu('vue'))
+  const seul = (['contributions', 'copies', 'demandes', 'sujet', 'activites', 'deviner', 'clair', 'cousins', 'concours', 'cherche', 'perdu', 'projets', 'cahier'] as const).find(v => v === lu('vue'))
   if (seul) return seul
   if (lu('vue') === 'partager' || lu('depot') || lu('accord') || lu('signer')) return 'depot'
   if (territoire.value || lu('vue') === 'pays') return 'pays'
@@ -80,6 +80,8 @@ useOuvrirDepuisAdresse(partager, 'deposer')
     <div v-else-if="ecran === 'reprendre'" class="mx-auto w-full max-w-[760px] px-4 pt-10 pb-16 md:px-6 md:pt-[50px]"><h1 class="mb-6 font-(family-name:--font-af-titre) text-[clamp(34px,5vw,52px)] leading-tight text-af-chocolat-fonce">{{ t('librafrica.mien.titre') }}</h1><LibrafricaMonTravail :key="lu('reprendre')" :livre="lu('reprendre')" entier /></div>
     <LibrafricaFiche v-else-if="reference" :key="reference" :reference="reference" />
     <LibrafricaContributions v-else-if="ecran === 'contributions'" />
+    <LibrafricaProjets v-else-if="ecran === 'projets'" />
+    <LibrafricaCahierCharges v-else-if="ecran === 'cahier'" />
     <LibrafricaCopies v-else-if="ecran === 'copies'" />
     <LibrafricaQuestions v-else-if="ecran === 'demandes'" />
     <LibrafricaSujet v-else-if="ecran === 'sujet'" />

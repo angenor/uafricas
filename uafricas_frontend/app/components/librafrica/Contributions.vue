@@ -39,6 +39,7 @@ async function faire(action: () => Promise<unknown>, dit: string) {
 }
 /** L'auteur écrit la question à deviner et la phrase à traduire de ce titre. */
 const jeuxDe = ref('')
+const projetDe = ref('')
 const versTitre = (ref: string) => ({ path: PAGE, query: { titre: ref } })
 /** Mes questions, sujets et alertes comptent aussi. `null` : pas encore lus. */
 const suivis = ref<boolean | null>(null)
@@ -121,6 +122,7 @@ const LIEN = 'inline-flex min-h-11 items-center font-semibold text-af-chocolat u
           <li v-for="x in c.titres" :key="x.numero" :class="CARTE" class="flex flex-wrap items-center gap-x-5 gap-y-3">
             <div class="min-w-0 flex-1 basis-[260px]"><NuxtLink :to="versTitre(x.ref)" class="font-(family-name:--font-af-titre) text-[23px] leading-tight text-af-chocolat-fonce hover:underline">{{ x.titre }}</NuxtLink>
               <p class="mt-1 text-af-atone">{{ x.signale ? t('librafrica.acces.titre.signale') : x.en_regle ? `${t(`librafrica.depot.acces.${x.ouvert_a}`)}${x.ouvert_le ? `, ${formaterDate(x.ouvert_le)}` : ''}` : t('librafrica.acces.titre.attente') }}<template v-if="x.ouvert_a !== 'fiche'"> · {{ t('librafrica.depot.telecharger') }} {{ t(`librafrica.depot.tele.${x.telechargement}`) }}</template></p></div>
+            <button type="button" :class="LIEN" @click="projetDe = x.id">{{ t('librafrica.projets.auteur.bouton') }}</button>
             <button type="button" :class="LIEN" @click="jeuxDe = x.id">{{ t('librafrica.mes_jeux.bouton') }}</button>
             <NuxtLink :to="{ path: PAGE, query: { depot: x.numero } }" :class="BOUTON_LIBRAFRICA">{{ t('librafrica.acces.changer') }}</NuxtLink>
           </li>
@@ -140,6 +142,7 @@ const LIEN = 'inline-flex min-h-11 items-center font-semibold text-af-chocolat u
         </ul>
       </section>
       <AfricansModale :model-value="!!jeuxDe" :titre="t('librafrica.mes_jeux.titre')" ton="chocolat" @update:model-value="jeuxDe = ''"><LibrafricaMesJeux v-if="jeuxDe" :key="jeuxDe" :livre="jeuxDe" @fait="jeuxDe = ''; message = t('librafrica.mes_jeux.garde')" /></AfricansModale>
+      <AfricansModale :model-value="!!projetDe" :titre="t('librafrica.projets.auteur.bouton')" ton="chocolat" @update:model-value="projetDe = ''"><LibrafricaPourProjets v-if="projetDe" :key="projetDe" :livre="projetDe" @fait="projetDe = ''; message = t('librafrica.projets.auteur.garde')" /></AfricansModale>
       <LibrafricaRecus @lu="recus = $event" />
       <LibrafricaSuivis @lu="suivis = $event" />
       <NuxtLink :to="{ path: PAGE, query: { vue: 'copies' } }" class="mt-7" :class="LIEN">{{ t('librafrica.copie.mes_copies') }}</NuxtLink>

@@ -8,7 +8,7 @@ import type { RencontreFiche } from '~/composables/useRencontreLibrafrica'
 export const INSTITUTIONS_LIBRAFRICA = ['mairie', 'universite', 'ecole', 'radio', 'association', 'cooperative'] as const
 export const PROMESSES_LIBRAFRICA = ['catalogue', 'reunion', 'essai', 'inviter', 'feuille'] as const
 
-export type GesteLibrafrica = 'usage' | 'promesse' | 'avis' | 'voix' | 'recherche'
+export type GesteLibrafrica = 'usage' | 'promesse' | 'avis' | 'voix' | 'recherche' | 'annonce'
 export interface UsageLibrafrica { id: string, qui: string, lieu: string, texte: string, le: string, mien: boolean }
 export interface PromesseLibrafrica { id: string, par: string, qui: string, nom: string, promesse: string, resultat: string | null, le: string, mien: boolean }
 export interface VieLibrafrica {
