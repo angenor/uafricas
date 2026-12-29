@@ -36,7 +36,10 @@ const LOCALES_DATE_FNS: Record<string, Locale> = { fr, en: enGB, es, pt }
 
 function enDate(valeur: DateEntree): Date | null {
   if (valeur === null || valeur === undefined || valeur === '') return null
-  const d = valeur instanceof Date ? valeur : new Date(valeur)
+  // « 2026-09-04 » est un jour du calendrier, pas minuit à Londres : lu tel quel, il
+  // devenait la veille pour qui vit en Amérique.
+  const jour = typeof valeur === 'string' ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(valeur) : null
+  const d = jour ? new Date(+jour[1]!, +jour[2]! - 1, +jour[3]!, 12) : valeur instanceof Date ? valeur : new Date(valeur)
   return Number.isNaN(d.getTime()) ? null : d
 }
 

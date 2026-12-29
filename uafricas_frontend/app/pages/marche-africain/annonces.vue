@@ -56,7 +56,7 @@ onMounted(() => { charger(); chercher() })
 onBeforeUnmount(() => clearTimeout(delai))
 const actifs = computed(() => [f.de, f.vers, f.filiere, f.ville, f.confiance, f.categorie, f.prix_min, f.prix_max, f.q].filter(Boolean).length)
 const effacer = () => Object.assign(f, { genre: '', pays: '', de: '', vers: '', filiere: '', ville: '', q: '', confiance: '', categorie: '', prix_min: '', prix_max: '', tri: '' })
-const LIBRE = [['plant-2', 'recolte', 'produit='], ['star', 'artisanat', 'produit=artisanat'], ['package', 'materiel', 'quoi='], ['truck', 'camion', 'produit=transport-logistique'], ['plus', 'autre', '']]
+const LIBRE = [['plant', 'recolte', 'produit='], ['star', 'artisanat', 'produit=artisanat'], ['package', 'materiel', 'quoi='], ['truck', 'camion', 'produit=transport-logistique'], ['plus', 'autre', '']]
 </script>
 
 <template>

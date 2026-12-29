@@ -444,6 +444,7 @@
 .azm .camion .g2 { background: var(--color-af-vert); }
 .azm .cinqcol { list-style: none; padding: 0; margin-bottom: 0; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
 .azm .cinqcol li { padding: 1rem; }
+.azm .cinqcol li small { display: block; margin-bottom: .35rem; }
 .azm .pas3 { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; list-style: none; padding: 0; margin: 0; }
 .azm .pas3 li { display: flex; align-items: center; gap: .6rem; font-weight: 600; }
 .azm .pas3 i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--azm-bord); background: var(--color-af-surface); font-style: normal; }

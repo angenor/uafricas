@@ -34,7 +34,8 @@ const CENTRES: Record<string, [number, number]> = { sn: [424, 420], bj: [482, 43
 const boite = (d: string): [number, number, number, number] => {
   let x = 0; let y = 0; let x0 = 0; let y0 = 0
   let [g, h, r, b] = [Infinity, Infinity, -Infinity, -Infinity]
-  for (const [, cmd, suite] of d.matchAll(/([a-zA-Z])([^a-zA-Z]*)/g)) {
+  // « e » est un exposant (-10e-4), jamais une commande.
+  for (const [, cmd, suite] of d.matchAll(/([a-df-z])([^a-df-z]*)/gi)) {
     const n = (suite!.match(/-?\d*\.?\d+(?:e-?\d+)?/g) ?? []).map(Number)
     const rel = cmd === cmd!.toLowerCase()
     const c = cmd!.toLowerCase()

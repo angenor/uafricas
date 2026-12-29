@@ -162,7 +162,7 @@ export const useMarche = () => {
     return (atlas.value?.filiere[f]?.nom ?? f).replace(/ \(.*/, '')
   }
   const nomFamille = (k: string) => t(`afrozmarket.familles.${k}`)
-  const monnaies = (c: Iso) => (FICHE[c]?.dev ?? []).map(d => `${d[fr.value ? 0 : 1]} (${d[2]})`).join(t('afrozmarket.commun.et'))
+  const monnaies = (c: Iso) => (FICHE[c]?.dev ?? []).map(d => `${d[fr.value ? 0 : 1]} (${d[2]})`).join(` ${t('afrozmarket.commun.et')} `)
 
   /** « 172 M$ », « 1,2 Md$ » : millions de dollars par an, jamais zéro. */
   const montant = (v: number | undefined | null) => {

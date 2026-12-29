@@ -91,10 +91,10 @@ const etapes = computed(() => {
   const no = acteurs.value?.b.find(z => z.type_acteur === 'normes_controle')
   const fam = atlas.value?.filiere[f.value]?.famille
   return [
-    { t: 'droits', x: [union && x('route.et_union', { union }), pas.length ? x('route.et_pas', { pays: pas.map(nom).join(x('commun.et')) }) : x('route.et_deux')].filter(Boolean).join(' '), lien: SOURCES.etariff, mot: 'e-Tariff Book' },
+    { t: 'droits', x: [union && x('route.et_union', { union }), pas.length ? x('route.et_pas', { pays: pas.map(nom).join(` ${x('commun.et')} `) }) : x('route.et_deux')].filter(Boolean).join(' '), lien: SOURCES.etariff, mot: 'e-Tariff Book' },
     { t: 'origine', x: x('route.et_origine'), lien: SOURCES.origine, mot: x('route.guide_origine') },
     { t: 'normes', x: [fam === 'agriculture' && x('route.et_vegetal'), fam === 'peche_elevage' && x('route.et_animal'), no ? x('route.et_norme', { nom: no.nom.replace(/ \(.*/, '') }) : x('route.et_desk', { au: au(b), nom: nom(b) })].filter(Boolean).join(' ') },
-    { t: 'transport', x: `${x('route.et_km', { km: kilometres(km(a, b)) })} ${enc.length ? x('route.et_enclave', { pays: enc.map(nom).join(x('commun.et')) }) : ILES.has(a) || ILES.has(b) ? x('route.et_ile') : x('route.et_libre')}` },
+    { t: 'transport', x: `${x('route.et_km', { km: kilometres(km(a, b)) })} ${enc.length ? x('route.et_enclave', { pays: enc.map(nom).join(` ${x('commun.et')} `) }) : ILES.has(a) || ILES.has(b) ? x('route.et_ile') : x('route.et_libre')}` },
   ]
 })
 const imprimer = () => window.print()
@@ -158,7 +158,7 @@ const rienDeReleve = computed(() => (f.value ? !(dit.value?.achat as Achat | und
             <MarcheAzmTampon v-for="c in [a, b]" :key="c" :haut="nom(c)" bas="ZLECAf" :centre="x(`statut.${statut(rat, c)}`)" :sous="depot(rat, c) ? formaterDateCourte(depot(rat, c)!) : undefined" :pale="statut(rat, c) !== 'oui'" :dit="`${nom(c)} : ${x(`statut.${statut(rat, c)}`)}`" :style="{ order: c === a ? 0 : 2 }" />
             <div style="order: 1">
               <h3>{{ x([a, b].every(c => statut(rat, c) === 'oui') ? 'route.oui_deux' : 'route.non_deux') }}</h3>
-              <p>{{ [a, b].some(c => statut(rat, c) !== 'oui') ? x('route.pas_droits', { pays: [a, b].filter(c => statut(rat, c) !== 'oui').map(nom).join(x('commun.et')) }) : [a, b].every(c => tarifs(rat, c).feu === 'g') ? x('route.tarifs_deux') : x('route.tarifs_verifier', { pays: [a, b].filter(c => tarifs(rat, c).feu !== 'g').map(c => `${nom(c)} (${x(`tarifs.${tarifs(rat, c).cas}`)})`).join(', ') }) }}
+              <p>{{ [a, b].some(c => statut(rat, c) !== 'oui') ? x('route.pas_droits', { pays: [a, b].filter(c => statut(rat, c) !== 'oui').map(nom).join(` ${x('commun.et')} `) }) : [a, b].every(c => tarifs(rat, c).feu === 'g') ? x('route.tarifs_deux') : x('route.tarifs_verifier', { pays: [a, b].filter(c => tarifs(rat, c).feu !== 'g').map(c => `${nom(c)} (${x(`tarifs.${tarifs(rat, c).cas}`)})`).join(', ') }) }}
                 <template v-if="union">{{ x('route.partagent') }} <a class="l" :href="SITES_UNIONS[union]" target="_blank" rel="noopener">{{ union }}</a>{{ x('route.partagent_t') }}</template></p>
               <p style="margin-top: .6rem">{{ x(`visa.${passage.cas}_t`, { note: passage.note, au: au(b), nom: nom(b) }) }} {{ monnaie === 2 ? x('route.monnaie_meme') : monnaie ? x('route.monnaie_rand') : papss ? x('route.monnaie_papss') : '' }}</p>
               <p v-for="c in [a, b]" :key="c" class="rang serre" style="margin-top: .4rem"><MarcheAzmDrapeau :pays="c" /><b>{{ nom(c) }}</b> <span>{{ monnaies(c) }}</span></p>
