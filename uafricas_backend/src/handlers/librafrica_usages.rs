@@ -56,7 +56,7 @@ pub async fn vie(pool: web::Data<PgPool>, req: HttpRequest, chemin: web::Path<Uu
     let p = pool.get_ref();
     let (id, moi) = (chemin.into_inner(), extraire_utilisateur_id(&req));
     en_ligne(p, id).await?;
-    let (usages, promesses, a_reconnaitre): (Value, Value, bool) = sqlx::query_as(&format!(
+    let (usages, promesses, avis, a_reconnaitre): (Value, Value, Value, bool) = sqlx::query_as(&format!(
         "SELECT COALESCE((SELECT jsonb_agg(jsonb_build_object('id', x.id, 'qui', {NOM}, 'lieu', x.lieu, 'texte', x.texte, 'le', x.created_at,
                           'mien', x.membre_id IS NOT DISTINCT FROM $2) ORDER BY x.created_at DESC)
                   FROM media_content.librafrica_usage x JOIN iam.utilisateur u ON u.id = x.membre_id
@@ -65,13 +65,22 @@ pub async fn vie(pool: web::Data<PgPool>, req: HttpRequest, chemin: web::Path<Uu
                           'resultat', x.resultat, 'le', x.created_at, 'mien', x.membre_id IS NOT DISTINCT FROM $2) ORDER BY x.created_at DESC)
                   FROM media_content.librafrica_promesse x JOIN iam.utilisateur u ON u.id = x.membre_id
                  WHERE x.livre_id = $1 AND x.masque_le IS NULL AND x.retire_le IS NULL AND u.deleted_at IS NULL), '[]'),
+                -- Le dernier avis de chaque membre : le compte est celui des personnes.
+                (SELECT jsonb_build_object('oui', COUNT(*) FILTER (WHERE x.avis = 'oui'), 'non', COUNT(*) FILTER (WHERE x.avis = 'non'),
+                        'nsp', COUNT(*) FILTER (WHERE x.avis = 'nsp'),
+                        'mien', MAX(x.avis) FILTER (WHERE x.membre_id = $2 AND x.annee = EXTRACT(YEAR FROM NOW() AT TIME ZONE 'UTC')),
+                        'textes', COALESCE(jsonb_agg(jsonb_build_object('id', x.id, 'qui', x.qui, 'texte', x.texte, 'le', x.created_at,
+                                  'mien', x.membre_id IS NOT DISTINCT FROM $2) ORDER BY x.created_at DESC) FILTER (WHERE x.texte IS NOT NULL), '[]'))
+                   FROM (SELECT DISTINCT ON (x.membre_id) x.*, {NOM} AS qui FROM media_content.librafrica_avis x JOIN iam.utilisateur u ON u.id = x.membre_id
+                          WHERE x.livre_id = $1 AND x.masque_le IS NULL AND x.retire_le IS NULL AND u.deleted_at IS NULL
+                          ORDER BY x.membre_id, x.annee DESC) x),
                 (SELECT NOT EXISTS (SELECT 1 FROM media_content.librafrica_depot d WHERE d.livre_id = $1 AND d.remplace_le IS NULL))"
     ))
     .bind(id)
     .bind(moi)
     .fetch_one(p)
     .await?;
-    Ok(ok(json!({ "usages": usages, "promesses": promesses, "a_reconnaitre": a_reconnaitre })))
+    Ok(ok(json!({ "usages": usages, "promesses": promesses, "avis": avis, "a_reconnaitre": a_reconnaitre })))
 }
 
 async fn pas_trop(pool: &PgPool, table: &str, moi: Uuid) -> Result<(), ApiErreur> {
@@ -201,6 +210,7 @@ fn geste(genre: &str) -> Result<(&'static str, &'static str), ApiErreur> {
     match genre {
         "usage" => Ok(("librafrica_usage", "texte")),
         "promesse" => Ok(("librafrica_promesse", "nom")),
+        "avis" => Ok(("librafrica_avis", "COALESCE(texte, avis)")),
         _ => Err(ApiErreur::NonTrouve("Rien ici.".into())),
     }
 }

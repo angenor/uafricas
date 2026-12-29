@@ -17,7 +17,7 @@ export interface PersonnelLibrafrica {
 }
 export type EtatSignalement = 'a_confirmer' | 'attente' | 'repondu' | 'retire' | 'abandonne' | 'faux' | 'fonde'
 export interface ContributionsLibrafrica {
-  titres: { numero: string, ref: string, titre: string, ouvert_a: string, ouvert_le: string | null, telechargement: string, en_regle: boolean, signale: boolean }[]
+  titres: { id: string, numero: string, ref: string, titre: string, ouvert_a: string, ouvert_le: string | null, telechargement: string, en_regle: boolean, signale: boolean }[]
   demandes: { id: string, qui: string, membre: string, objet: ObjetDemande, raison: string | null, titre: string, copie: boolean, le: string }[]
   acces: { id: string, qui: string, titre: string, copie: boolean, jusqu_au: string }[]
   signalements_recus: { id: string, titre: string, qui: string, qualite: string, motif: string, reponse: string | null, avant: string, etat: EtatSignalement }[]

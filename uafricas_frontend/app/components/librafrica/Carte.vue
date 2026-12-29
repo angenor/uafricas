@@ -20,7 +20,11 @@ const props = withDefaults(defineProps<{
   bulles?: boolean
   /** Haïti rapprochée du continent, comme sur l'accueil. */
   haiti?: boolean
-}>(), { zone: 'af', cadre: '386 350 270 258', nombres: () => ({}), choix: '', voyages: () => [], actif: '', bulles: false, haiti: false })
+  /** Posée sur un fond clair. */
+  clair?: boolean
+  /** Des pays reliés deux à deux, codes en majuscules. */
+  liens?: (readonly [string, string])[]
+}>(), { zone: 'af', cadre: '386 350 270 258', nombres: () => ({}), choix: '', voyages: () => [], actif: '', bulles: false, haiti: false, liens: () => [] })
 const emit = defineEmits<{ pays: [code: string], survol: [code: string] }>()
 const { t } = useI18n()
 const { nomPays } = useLibrafrica()
@@ -40,6 +44,7 @@ const arc = (a: Point, b: Point) => {
   const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, k = Math.min(46, l * 0.28), s = dx < 0 ? 1 : -1
   return `M${a[0]} ${a[1]}Q${(a[0] + dx / 2 + dy / l * k * s).toFixed(1)} ${(a[1] + dy / 2 - dx / l * k * s).toFixed(1)} ${b[0]} ${b[1]}`
 }
+const ponts = computed(() => props.liens.flatMap(([a, b]) => { const x = centre(a.toLowerCase()), y = centre(b.toLowerCase()); return x && y ? [{ cle: `${a}-${b}`, d: arc(x, y) }] : [] }))
 const traits = computed(() => props.voyages.flatMap((v) => {
   const depart = props.zone === 'am' ? (v.de === 'Montréal' ? MONTREAL_LIBRAFRICA : [2306, 64] as const) : VILLES_LIBRAFRICA[v.de]
   const fin = (props.zone === 'af' ? v.vers : undefined) ?? centre(v.pays.toLowerCase())
@@ -69,7 +74,7 @@ watch(trajet, async () => {
 </script>
 
 <template>
-  <svg :viewBox="zone === 'am' ? '2000 0 312 342' : cadre" class="lib-carte block w-full" role="img" :aria-label="t(`librafrica.carte.${zone}`)" direction="ltr">
+  <svg :viewBox="zone === 'am' ? '2000 0 312 342' : cadre" class="lib-carte block w-full" :class="{ claire: clair }" role="img" :aria-label="t(`librafrica.carte.${zone}`)" direction="ltr">
     <use v-if="zone === 'am'" :href="`${fichier}#fond`" class="fond" />
     <g v-for="p in pays" :key="p.code" class="pays" :class="{ plein: p.n, choix: choisi === p.code }" @click="ouvrir(p.code)" @pointerenter="emit('survol', p.code.toUpperCase())">
       <title>{{ nomPays(p.code) }}{{ p.n ? `, ${t('librafrica.titres', { n: p.n }, p.n)}` : '' }}</title>
@@ -78,6 +83,7 @@ watch(trajet, async () => {
     </g>
     <g v-if="haiti" class="pays" :class="{ plein: n('ht') }" @click="ouvrir('ht')"><title>{{ nomPays('ht') }}</title><use href="/librafrica/pays/ht.svg#p" /><text x="352" y="449" class="nom">{{ nomPays('ht') }}</text></g>
 
+    <path v-for="v in ponts" :key="v.cle" :d="v.d" class="pont" />
     <path v-for="v in traits" :key="v.cle" :d="v.d" class="arc" :class="{ actif: !actif || v.cle === actif, trace: v.cle === actif || !actif }" pathLength="1" />
     <template v-if="actif"><circle v-for="v in traits" :key="v.cle" :cx="v.fin[0]" :cy="v.fin[1]" r="2.6" class="point" /></template>
     <g v-for="v in villes" :key="v.nom" class="ville"><circle :cx="v.x" :cy="v.y" r="2.1" /><text :transform="v.pose" :text-anchor="v.ancre" class="nom">{{ v.nom }}</text></g>
@@ -112,10 +118,15 @@ watch(trajet, async () => {
 .pays.plein { fill: var(--color-af-sable); }
 .pays:hover, .pays.choix { fill: var(--color-af-or); }
 .fond { fill: color-mix(in srgb, var(--color-af-or) 8%, var(--color-af-chocolat)); }
+.claire { --vide: var(--color-af-sable); --mer: var(--color-af-fond); color: var(--color-af-encre); }
+.claire .pays { fill: color-mix(in srgb, var(--color-af-or) 30%, var(--color-af-bordure)); }
+.claire .pays.plein { fill: var(--color-af-chocolat); }
+.claire .pays:hover { fill: var(--color-af-or); }
 .nom { fill: currentColor; stroke: none; font: 600 8.4px 'Source Sans 3', sans-serif; pointer-events: none; }
 .arc { fill: none; stroke: var(--color-af-or); stroke-width: 1; opacity: .45; pointer-events: none; }
 .arc.actif { stroke-width: 2; opacity: 1; }
 .arc.trace { stroke-dasharray: 1; animation: lib-trace 1.5s ease-in-out both; }
+.pont { fill: none; stroke: var(--color-af-vert); stroke-width: 1.4; stroke-dasharray: 4 3; stroke-linecap: round; pointer-events: none; }
 .point { fill: var(--mer); stroke: var(--color-af-sable); stroke-width: 1; pointer-events: none; }
 .ville { fill: currentColor; pointer-events: none; }
 .voyageur { fill: var(--color-af-or); stroke: var(--color-af-surface); pointer-events: none; }

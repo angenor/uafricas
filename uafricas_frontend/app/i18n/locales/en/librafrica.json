@@ -9,7 +9,8 @@
     "menu": "Librafrica menu",
     "bibliotheque": "Library",
     "partager": "Share",
-    "demandes": "Requests"
+    "demandes": "Requests",
+    "activites": "Activities"
   },
   "rayons": {
     "tout": "All",
@@ -423,7 +424,12 @@
     "revenus": "Back home",
     "revenus_texte": "The colour shows the type, the icon the field, the shape the country, and the line the journey.",
     "toute": "The whole library",
-    "chercher": "Search"
+    "chercher": "Search",
+    "et_apres": "A work comes home. What next?",
+    "facons": "{n} ways to bring it to life.",
+    "toutes_activites": "See the {n} activities",
+    "repond_deja": "A work may already answer it.",
+    "toutes_questions": "All the questions"
   },
   "depot": {
     "etape": "Step {n} of 3",
@@ -940,8 +946,114 @@
         "1": "An institution chooses a work",
         "2": "It says what it will do with it",
         "3": "Six months later, it tells the result"
+      },
+      "cousins": {
+        "1": "Choose a field",
+        "2": "The map links the countries",
+        "3": "Read what was found elsewhere"
+      },
+      "vrai": {
+        "1": "Read the result",
+        "2": "Compare it with what you see",
+        "3": "Give your view"
       }
-    }
+    },
+    "titre": "Bring a work to life",
+    "vous": "You are?",
+    "meta": "Guess, translate into plain words, compare, adopt: Librafrica activities to bring a dissertation, thesis or study to life.",
+    "pour": "{n} activity for {qui} | {n} activity for {qui} | {n} activities for {qui}",
+    "profil": {
+      "tout": "See all",
+      "habitant": "Resident",
+      "etu": "Student",
+      "prof": "Teacher",
+      "auteur": "Author",
+      "mairie": "Town hall",
+      "admin": "Administration",
+      "asso": "Association",
+      "dev": "Development",
+      "entre": "Business",
+      "presse": "Journalist"
+    },
+    "pour_qui": {
+      "habitant": "a resident",
+      "etu": "a student",
+      "prof": "a school or university",
+      "auteur": "an author",
+      "mairie": "a town hall",
+      "admin": "a public administration",
+      "asso": "an association",
+      "dev": "a development worker",
+      "entre": "a business",
+      "presse": "a journalist"
+    },
+    "groupe": {
+      "comprendre": "Understand a work",
+      "revenir": "Bring it back home",
+      "loin": "Go further"
+    },
+    "nom": {
+      "deviner": "Guess, then read",
+      "clair": "In plain words",
+      "partage": "Shared reading",
+      "cousins": "Related works",
+      "seconde": "The second defence",
+      "langue": "In my language",
+      "perdu": "Lost and wanted",
+      "adopter": "Adopt a work",
+      "vrai": "Is it still true?",
+      "demandes": "Questions from here",
+      "sujet": "Find my topic",
+      "concours": "The clearest minute"
+    },
+    "texte": {
+      "deviner": "Guess a number. The work gives you the real one.",
+      "clair": "One scholarly sentence, three translations. Which one is right?",
+      "partage": "Ten of you read a thesis in one hour. Each takes a few pages.",
+      "cousins": "Your problem exists elsewhere too. See who studied it.",
+      "seconde": "Your community invites the author. The meeting takes place on Africalive, or in your area.",
+      "langue": "Record the summary of a work in Wolof, Lingala, Creole…",
+      "perdu": "A title you cannot find? Describe it. Whoever has it can answer you privately.",
+      "adopter": "A town hall, a school or a radio station commits to using it.",
+      "vrai": "Do you live there? Say whether the result still holds.",
+      "demandes": "Ask a question about your country or town. A work may already answer it.",
+      "sujet": "A student? See what no one has submitted yet about a country.",
+      "concours": "Two summaries side by side. Vote for the easiest to understand."
+    },
+    "geste": {
+      "deviner": "Guess",
+      "clair": "Find it",
+      "partage": "Form a group",
+      "cousins": "Compare",
+      "seconde": "Invite an author",
+      "langue": "Lend my voice",
+      "perdu": "Post a notice",
+      "adopter": "Commit",
+      "vrai": "Give my view",
+      "demandes": "Ask a question",
+      "sujet": "Look for a topic",
+      "concours": "Vote"
+    },
+    "duree": {
+      "deviner": "1 minute",
+      "clair": "2 minutes",
+      "partage": "1 hour",
+      "cousins": "5 minutes",
+      "seconde": "One meeting",
+      "langue": "3 minutes",
+      "perdu": "3 minutes",
+      "adopter": "6 months",
+      "vrai": "1 minute",
+      "demandes": "2 minutes",
+      "sujet": "10 minutes",
+      "concours": "1 minute"
+    },
+    "attend": "This activity will start with the first works put online by their authors.",
+    "autres": "See the activities",
+    "lire_ce": "Read {ce}",
+    "voir_ce": "See {ce}",
+    "lire_un": "Read a work",
+    "voir_travail": "See the work"
   },
   "vie": {
     "titre": "Bring {ce} to life",
@@ -1032,5 +1144,76 @@
     "deja": "You can already tell what came of it",
     "raconter": "Tell",
     "raconte": "Thank you. The author will know."
+  },
+  "deviner": {
+    "texte": "We remember an answer better when we have looked for it first.",
+    "votre_reponse": "Your answer",
+    "valide": "Confirm",
+    "vous": "You: {n}",
+    "le_travail": "The work: {n}",
+    "pres": "Very close.",
+    "surprise": "Surprise.",
+    "autre": "Another question"
+  },
+  "clair": {
+    "question": "What does this sentence mean? {n} of {total}",
+    "score": "{n} out of {total}",
+    "parfait": "You can make a work clear to everyone without betraying it.",
+    "piege": "The most common trap: making a work say more than it does.",
+    "rejouer": "Play again",
+    "suivant": "Next",
+    "verdict": {
+      "juste": "That is right.",
+      "fort": "Too strong: the work does not go that far.",
+      "cote": "Off the mark: the work is not about that."
+    }
+  },
+  "concours": {
+    "laquelle": "Which one do you understand best? {n} of {total}",
+    "merci": "Thank you for your vote | Thank you for your vote | Thank you for your {n} votes",
+    "fin_du_mois": "At the end of the month, the best understood work goes to the top of Librafrica, with its author’s name.",
+    "gagnant": "Last month’s clearest minute"
+  },
+  "vrai": {
+    "texte": "{quoi}. Things may have changed since.",
+    "de": "{type}, {annee}",
+    "merci": "Thank you.",
+    "suite": {
+      "oui": "Your view confirms the work.",
+      "non": "Say what has changed: it may be a new topic.",
+      "nsp": "That is honest, and useful too."
+    },
+    "change": "What has changed",
+    "autre": "Another result",
+    "changer": "Change my view",
+    "avis": {
+      "oui": "Still true",
+      "non": "It has changed",
+      "nsp": "I don’t know"
+    },
+    "tuile": "Still true?",
+    "compte_oui": "{n} person says it is still true | {n} person says it is still true | {n} people say it is still true",
+    "compte_non": "{n} person says it has changed | {n} person says it has changed | {n} people say it has changed"
+  },
+  "cousins": {
+    "texte": "A problem studied here may have been studied elsewhere. Choose a field.",
+    "seul": "Only one work in this field for now: it is waiting for its relatives."
+  },
+  "mes_jeux": {
+    "bouton": "Set a guess",
+    "titre": "Make people guess your work",
+    "question": "Your question",
+    "question_place": "How many…",
+    "r": "The answer",
+    "min": "Smallest number offered",
+    "max": "Largest number offered",
+    "unite": "What is being counted",
+    "unite_place": "trees per hectare",
+    "manque_nombres": "Give the answer, the smallest and the largest number.",
+    "phrase": "A scholarly sentence from your work",
+    "juste": "The right translation, in plain words",
+    "fort": "A translation that is too strong",
+    "cote": "A translation that misses the point",
+    "garde": "Saved."
   }
 }

@@ -45,6 +45,8 @@ export interface CarteLibrafrica {
   forme: string
   acces: AccesLibrafrica
   image: string | null
+  /** L'auteur a écrit ce qui a été trouvé. */
+  minute: boolean
   /** Avec le filtre d'un métier : la phrase écrite pour lui. */
   ligne?: string
   trouvaille?: { passage: string | null, ou: string[], voisin: boolean }

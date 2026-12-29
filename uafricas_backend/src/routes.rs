@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrodiapertise, humantech, factcheck, goodways, ideaforces, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, codimoi_memoire, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, librafrica, librafrica_acces, librafrica_depot, librafrica_questions, librafrica_usages, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, fil_jeux, fil_questions, guide, aujourdhui, cloche, reactions, publications, coffre, coffre_acces, i18n, identite, contact};
+use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrodiapertise, humantech, factcheck, goodways, ideaforces, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, codimoi_memoire, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, librafrica, librafrica_acces, librafrica_depot, librafrica_jeux, librafrica_questions, librafrica_usages, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, fil_jeux, fil_questions, guide, aujourdhui, cloche, reactions, publications, coffre, coffre_acces, i18n, identite, contact};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -809,6 +809,15 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/titres/{id}/copie", web::post().to(librafrica_acces::copier))
                     .route("/titres/{id}/signalements", web::post().to(librafrica_acces::signaler))
                     .route("/titres/{id}/vie", web::get().to(librafrica_usages::vie))
+                    .route("/titres/{id}/avis", web::post().to(librafrica_jeux::donner_avis))
+                    .route("/titres/{id}/jeux", web::get().to(librafrica_jeux::mes_jeux))
+                    .route("/titres/{id}/jeux", web::put().to(librafrica_jeux::ecrire_jeux))
+                    .route("/jeux/deviner", web::get().to(librafrica_jeux::devinettes))
+                    .route("/jeux/deviner/{id}", web::post().to(librafrica_jeux::deviner))
+                    .route("/jeux/phrases", web::get().to(librafrica_jeux::phrases))
+                    .route("/jeux/phrases/{id}", web::post().to(librafrica_jeux::traduire))
+                    .route("/concours", web::get().to(librafrica_jeux::concours))
+                    .route("/concours", web::post().to(librafrica_jeux::voter))
                     .route("/titres/{id}/usages", web::post().to(librafrica_usages::servir))
                     .route("/titres/{id}/promesses", web::post().to(librafrica_usages::promettre))
                     .route("/promesses/{id}/resultat", web::post().to(librafrica_usages::raconter))

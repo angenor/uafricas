@@ -643,7 +643,7 @@ pub async fn contributions(pool: web::Data<PgPool>, req: HttpRequest) -> Result<
     let moi = membre_actif(pool.get_ref(), &req).await?;
     let sql = format!(
         "SELECT
-          COALESCE((SELECT jsonb_agg(jsonb_build_object('numero', d.numero, 'ref', {REF}, 'titre', COALESCE(l.titre_court, l.titre), 'ouvert_a', l.ouvert_a,
+          COALESCE((SELECT jsonb_agg(jsonb_build_object('id', l.id, 'numero', d.numero, 'ref', {REF}, 'titre', COALESCE(l.titre_court, l.titre), 'ouvert_a', l.ouvert_a,
                     'ouvert_le', l.ouvert_le, 'telechargement', l.telechargement, 'en_regle', media_content.librafrica_en_regle(l.id),
                     'signale', media_content.librafrica_bloque(l.id)) ORDER BY l.created_at DESC)
                FROM media_content.livre l JOIN media_content.librafrica_depot d ON d.livre_id = l.id AND d.remplace_le IS NULL

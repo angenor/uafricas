@@ -5,6 +5,8 @@ const GLOBE = 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3.5 6 3.5 
 
 /** Icônes de la maquette, celles des formes, des territoires, des vues et des gestes comprises. */
 export const TRAITS_LIBRAFRICA: Record<string, string> = {
+  habitant: 'M4 21V10l8-6 8 6v11M9 21v-6h6v6',
+  auteur: 'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4',
   ...ICONES_LIBRAFRICA,
   'loupe': LOUPE,
   'globe': GLOBE,

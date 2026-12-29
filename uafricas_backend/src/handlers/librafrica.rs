@@ -180,6 +180,8 @@ pub(crate) struct Carte {
     forme: String,
     acces: String,
     image: Option<String>,
+    /// L'auteur a écrit ce qui a été trouvé.
+    minute: bool,
     /// Avec le filtre d'un métier : la phrase écrite pour lui.
     #[serde(skip_serializing_if = "Option::is_none")]
     ligne: Option<String>,
@@ -259,6 +261,7 @@ impl Titre {
 
     pub(crate) fn carte(self, trouvaille: Option<TrouvailleVue>) -> Carte {
         Carte {
+            minute: self.trouve.is_some(),
             r#ref: self.reference(),
             cote: self.cote,
             titre: self.titre,

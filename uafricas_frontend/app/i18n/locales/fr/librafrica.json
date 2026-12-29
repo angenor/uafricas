@@ -9,7 +9,8 @@
     "menu": "Menu de Librafrica",
     "bibliotheque": "Bibliothèque",
     "partager": "Partager",
-    "demandes": "Demandes"
+    "demandes": "Demandes",
+    "activites": "Activités"
   },
   "rayons": {
     "tout": "Tout",
@@ -423,7 +424,12 @@
     "revenus": "Revenus au pays",
     "revenus_texte": "La couleur dit le type, l’icône le domaine, la forme le pays, et la ligne le voyage.",
     "toute": "Toute la bibliothèque",
-    "chercher": "Chercher"
+    "chercher": "Chercher",
+    "et_apres": "Un travail revient. Et après ?",
+    "facons": "{n} façons de le faire vivre.",
+    "toutes_activites": "Voir les {n} activités",
+    "repond_deja": "Un travail y répond peut-être déjà.",
+    "toutes_questions": "Toutes les questions"
   },
   "depot": {
     "etape": "Étape {n} sur 3",
@@ -940,8 +946,114 @@
         "1": "Une institution choisit un travail",
         "2": "Elle dit ce qu’elle va en faire",
         "3": "Six mois après, elle raconte le résultat"
+      },
+      "cousins": {
+        "1": "Choisissez un domaine",
+        "2": "La carte relie les pays",
+        "3": "Lisez ce qui a été trouvé ailleurs"
+      },
+      "vrai": {
+        "1": "Lisez le résultat",
+        "2": "Comparez avec ce que vous voyez",
+        "3": "Donnez votre avis"
       }
-    }
+    },
+    "titre": "Faire vivre un travail",
+    "vous": "Vous êtes ?",
+    "meta": "Deviner, traduire en mots simples, comparer, adopter : les activités de Librafrica pour faire vivre un mémoire, une thèse ou une étude.",
+    "pour": "{n} activité pour {qui} | {n} activité pour {qui} | {n} activités pour {qui}",
+    "profil": {
+      "tout": "Tout voir",
+      "habitant": "Habitant",
+      "etu": "Étudiant",
+      "prof": "Enseignant",
+      "auteur": "Auteur",
+      "mairie": "Mairie",
+      "admin": "Administration",
+      "asso": "Association",
+      "dev": "Développement",
+      "entre": "Entreprise",
+      "presse": "Journaliste"
+    },
+    "pour_qui": {
+      "habitant": "un habitant",
+      "etu": "un étudiant",
+      "prof": "une école ou une université",
+      "auteur": "un auteur",
+      "mairie": "une mairie",
+      "admin": "une administration",
+      "asso": "une association",
+      "dev": "un agent de développement",
+      "entre": "une entreprise",
+      "presse": "un journaliste"
+    },
+    "groupe": {
+      "comprendre": "Comprendre un travail",
+      "revenir": "Le faire revenir au pays",
+      "loin": "Aller plus loin"
+    },
+    "nom": {
+      "deviner": "Devinez, puis lisez",
+      "clair": "En mots simples",
+      "partage": "La lecture partagée",
+      "cousins": "Les travaux cousins",
+      "seconde": "La seconde soutenance",
+      "langue": "Dans ma langue",
+      "perdu": "Avis de recherche",
+      "adopter": "Adopter un travail",
+      "vrai": "Est-ce encore vrai ?",
+      "demandes": "Des questions d’ici",
+      "sujet": "Trouver mon sujet",
+      "concours": "La minute la plus claire"
+    },
+    "texte": {
+      "deviner": "Devinez un chiffre. Le travail vous donne le vrai.",
+      "clair": "Une phrase savante, trois traductions. Laquelle est juste ?",
+      "partage": "À dix, vous lisez une thèse en une heure. Chacun prend quelques pages.",
+      "cousins": "Votre problème existe aussi ailleurs. Voyez qui l’a étudié.",
+      "seconde": "Votre localité invite l’auteur. La rencontre se tient sur Africalive, ou chez vous.",
+      "langue": "Enregistrez le résumé d’un travail en wolof, en lingala, en créole…",
+      "perdu": "Un titre introuvable ? Décrivez-le. Celui qui l’a peut vous répondre en privé.",
+      "adopter": "Une mairie, une école ou une radio s’engage à s’en servir.",
+      "vrai": "Vous vivez sur place ? Dites si le résultat tient toujours.",
+      "demandes": "Posez une question sur votre pays ou votre ville. Un travail y répond peut-être déjà.",
+      "sujet": "Étudiant ? Voyez ce que personne n’a encore déposé sur un pays.",
+      "concours": "Deux résumés face à face. Votez pour le plus facile à comprendre."
+    },
+    "geste": {
+      "deviner": "Deviner",
+      "clair": "Trouver",
+      "partage": "Former un groupe",
+      "cousins": "Comparer",
+      "seconde": "Inviter un auteur",
+      "langue": "Prêter ma voix",
+      "perdu": "Lancer un avis",
+      "adopter": "S’engager",
+      "vrai": "Donner mon avis",
+      "demandes": "Poser une question",
+      "sujet": "Chercher un sujet",
+      "concours": "Voter"
+    },
+    "duree": {
+      "deviner": "1 minute",
+      "clair": "2 minutes",
+      "partage": "1 heure",
+      "cousins": "5 minutes",
+      "seconde": "Une rencontre",
+      "langue": "3 minutes",
+      "perdu": "3 minutes",
+      "adopter": "6 mois",
+      "vrai": "1 minute",
+      "demandes": "2 minutes",
+      "sujet": "10 minutes",
+      "concours": "1 minute"
+    },
+    "attend": "Cette activité commencera avec les premiers travaux mis en ligne par leurs auteurs.",
+    "autres": "Voir les activités",
+    "lire_ce": "Lire {ce}",
+    "voir_ce": "Voir {ce}",
+    "lire_un": "Lire un travail",
+    "voir_travail": "Voir le travail"
   },
   "vie": {
     "titre": "Faire vivre {ce}",
@@ -1032,5 +1144,76 @@
     "deja": "Vous pouvez déjà raconter ce que cela a donné",
     "raconter": "Raconter",
     "raconte": "Merci. L’auteur va le savoir."
+  },
+  "deviner": {
+    "texte": "On retient mieux une réponse que l’on a d’abord cherchée.",
+    "votre_reponse": "Votre réponse",
+    "valide": "Je valide",
+    "vous": "Vous : {n}",
+    "le_travail": "Le travail : {n}",
+    "pres": "Tout près.",
+    "surprise": "Surprise.",
+    "autre": "Une autre question"
+  },
+  "clair": {
+    "question": "Que veut dire cette phrase ? {n} sur {total}",
+    "score": "{n} sur {total}",
+    "parfait": "Vous savez rendre un travail à tout le monde, sans le trahir.",
+    "piege": "Le piège le plus courant : faire dire à un travail plus qu’il ne dit.",
+    "rejouer": "Rejouer",
+    "suivant": "Suivant",
+    "verdict": {
+      "juste": "C’est bien cela.",
+      "fort": "Trop fort : le travail ne va pas jusque-là.",
+      "cote": "À côté : le travail ne parle pas de cela."
+    }
+  },
+  "concours": {
+    "laquelle": "Laquelle comprenez-vous le mieux ? {n} sur {total}",
+    "merci": "Merci pour votre vote | Merci pour votre vote | Merci pour vos {n} votes",
+    "fin_du_mois": "À la fin du mois, le travail le mieux compris passe en tête de Librafrica, avec le nom de son auteur.",
+    "gagnant": "La minute la plus claire du mois dernier"
+  },
+  "vrai": {
+    "texte": "{quoi}. Depuis, les choses ont pu changer.",
+    "de": "{type} de {annee}",
+    "merci": "Merci.",
+    "suite": {
+      "oui": "Votre avis confirme le travail.",
+      "non": "Dites ce qui a changé : c’est peut-être un nouveau sujet.",
+      "nsp": "C’est honnête, et utile aussi."
+    },
+    "change": "Ce qui a changé",
+    "autre": "Un autre résultat",
+    "changer": "Changer mon avis",
+    "avis": {
+      "oui": "Toujours vrai",
+      "non": "Cela a changé",
+      "nsp": "Je ne sais pas"
+    },
+    "tuile": "Encore vrai ?",
+    "compte_oui": "{n} personne dit que c’est toujours vrai | {n} personne dit que c’est toujours vrai | {n} personnes disent que c’est toujours vrai",
+    "compte_non": "{n} personne dit que cela a changé | {n} personne dit que cela a changé | {n} personnes disent que cela a changé"
+  },
+  "cousins": {
+    "texte": "Un problème étudié ici l’a peut-être été ailleurs. Choisissez un domaine.",
+    "seul": "Un seul travail dans ce domaine pour l’instant : il attend ses cousins."
+  },
+  "mes_jeux": {
+    "bouton": "Faire deviner",
+    "titre": "Faire deviner votre travail",
+    "question": "Votre question",
+    "question_place": "Combien de…",
+    "r": "La réponse",
+    "min": "Plus petit nombre proposé",
+    "max": "Plus grand nombre proposé",
+    "unite": "Ce que l’on compte",
+    "unite_place": "arbres par hectare",
+    "manque_nombres": "Donnez la réponse, le plus petit et le plus grand nombre.",
+    "phrase": "Une phrase savante de votre travail",
+    "juste": "La bonne traduction, en mots simples",
+    "fort": "Une traduction trop forte",
+    "cote": "Une traduction à côté du sujet",
+    "garde": "C’est enregistré."
   }
 }

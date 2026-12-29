@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * L'accueil : partager d'abord, chercher juste après. Les activités, les
- * questions et les projets y prendront place quand leurs écrans existeront.
+ * L'accueil : partager d'abord, chercher juste après, puis ce que l'on peut
+ * faire d'un travail. Les projets y prendront place quand leur écran existera.
  */
 import type { CarteLibrafrica } from '~/composables/useLibrafrica'
 
@@ -9,6 +9,15 @@ const emit = defineEmits<{ partager: [], grandPartage: [visible: boolean] }>()
 const { t } = useI18n()
 const { classement, nommer, nomPays, nomType, nomLieu, lieuCourt, lien, lienPays, chargerTitres } = useLibrafrica()
 const { data } = useAsyncData('librafrica-tous', () => chargerTitres({}))
+const { lireDevinettes, lireConcours } = useJeuxLibrafrica()
+const { data: devinettes } = useAsyncData('librafrica-deviner', lireDevinettes)
+const { chargerQuestions } = useQuestionsLibrafrica()
+const { data: questions, refresh: relireQuestions } = useAsyncData('librafrica-accueil-questions', async () => (await chargerQuestions({})).questions.slice(0, 3))
+const toutes = ACTIVITES_LIBRAFRICA.flatMap(g => g.activites)
+const nombreActivites = toutes.length
+const activites = zigzagLibrafrica(['seconde', 'adopter', 'langue', 'deviner', 'clair', 'cousins'].flatMap(c => toutes.filter(a => a.cle === c)))
+/** Le titre le mieux compris le mois dernier, s'il y a eu assez de votes. */
+const { data: concours } = useAsyncData('librafrica-gagnant', async () => ({ gagnant: (await lireConcours()).gagnant }))
 const titres = computed(() => data.value?.titres ?? [])
 const bibliotheque = (query: Record<string, string> = {}) => ({ path: '/bibliotheque/numerique', query: { ...query, vue: 'etageres' } })
 
@@ -95,6 +104,13 @@ const TITRE = 'font-(family-name:--font-af-titre) text-[30px] leading-tight text
       </div>
     </section>
 
+    <section v-if="concours?.gagnant" class="mx-auto max-w-[1160px] px-4 pt-10 md:px-6 md:pt-[58px]">
+      <NuxtLink :to="lien(concours.gagnant.titre)" class="group grid items-center gap-5 rounded-lg border border-af-bordure bg-af-surface p-5 md:grid-cols-[150px_minmax(0,1fr)] md:gap-8 md:p-7">
+        <LibrafricaCouverture :titre="concours.gagnant.titre" class="max-w-[150px]" />
+        <span><span class="font-semibold text-af-chocolat">{{ t('librafrica.concours.gagnant') }}</span><b class="mt-1 mb-2 block font-(family-name:--font-af-titre) text-[27px] leading-tight font-normal text-af-chocolat-fonce group-hover:text-af-chocolat">{{ concours.gagnant.titre.titre_court ?? concours.gagnant.titre.titre }}</b><span class="block text-[18px] leading-[1.45]">{{ concours.gagnant.probleme }} {{ concours.gagnant.trouve }}</span><small v-if="concours.gagnant.titre.auteurs" class="mt-3 block text-[17px] font-semibold">{{ concours.gagnant.titre.auteurs }}</small></span>
+      </NuxtLink>
+    </section>
+
     <section class="mx-auto max-w-[1160px] px-4 pt-10 md:px-6 md:pt-[58px]">
       <h2 :class="TITRE">{{ t('librafrica.accueil.pourquoi') }}</h2>
       <ol class="mt-6 grid overflow-hidden rounded-lg border border-af-bordure bg-af-surface lg:grid-cols-3">
@@ -144,6 +160,26 @@ const TITRE = 'font-(family-name:--font-af-titre) text-[30px] leading-tight text
         <div class="lib-encre"><LibrafricaEtageres :titres="etagere" rang="" /></div>
       </div>
     </section>
+
+    <section class="border-b border-af-bordure bg-af-surface py-10 md:py-[58px]">
+      <div class="mx-auto max-w-[1160px] px-4 md:px-6">
+        <h2 :class="TITRE">{{ t('librafrica.accueil.et_apres') }}</h2>
+        <p class="mt-2 text-af-atone">{{ t('librafrica.accueil.facons', { n: nombreActivites }) }}</p>
+        <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><LibrafricaCarteActivite v-for="a in activites" :key="a.cle" :activite="a" :to="{ path: '/bibliotheque/numerique', query: { vue: a.vue } }" :grande="a.grande" /></div>
+        <NuxtLink :to="{ path: '/bibliotheque/numerique', query: { vue: 'activites' } }" class="mt-6" :class="BOUTON_LIBRAFRICA">{{ t('librafrica.accueil.toutes_activites', { n: nombreActivites }) }}</NuxtLink>
+      </div>
+    </section>
+
+    <section v-if="devinettes?.length" class="mx-auto max-w-[1160px] px-4 pt-10 md:px-6 md:pt-[58px]">
+      <h2 class="mb-6" :class="TITRE">{{ t('librafrica.activites.nom.deviner') }}</h2>
+      <LibrafricaBoiteDeviner :questions="devinettes" />
+    </section>
+
+    <section v-if="questions?.length" class="mx-auto max-w-[1160px] px-4 pt-10 md:px-6 md:pt-[58px]">
+      <div class="flex flex-wrap items-end justify-between gap-4"><div><h2 :class="TITRE">{{ t('librafrica.activites.nom.demandes') }}</h2><p class="mt-2 text-af-atone">{{ t('librafrica.accueil.repond_deja') }}</p></div><NuxtLink :to="{ path: '/bibliotheque/numerique', query: { vue: 'demandes' } }" :class="BOUTON_LIBRAFRICA">{{ t('librafrica.accueil.toutes_questions') }}</NuxtLink></div>
+      <ul class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-x-[22px] gap-y-[26px] md:grid-cols-2"><LibrafricaQuestion v-for="(q, i) in questions" :key="q.id" :question="q" :fonce="i === 2" @change="relireQuestions()" /></ul>
+    </section>
+    <div class="h-10 md:h-[58px]" />
   </div>
 </template>
 
