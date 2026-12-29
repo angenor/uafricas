@@ -126,14 +126,19 @@ for (const module of dicos.fr.modules) {
 
 // Parité : toute langue du bundle face au français.
 const parite = { manquantes: 0, enTrop: 0 }
+// Modules rendus en français et en anglais seulement (consigne de l'équipe) :
+// les autres langues affichent le français, sans bloquer le contrôle.
+const FR_EN_SEULEMENT = ['librafrica']
+const facultatif = (langue, module) => langue !== 'en' && FR_EN_SEULEMENT.includes(module)
 for (const langue of langues.filter(l => l !== 'fr')) {
   const autre = dicos[langue].plat
   const modulesFr = new Set(dicos.fr.modules)
   const modulesAutre = new Set(dicos[langue].modules)
-  for (const m of modulesFr) if (!modulesAutre.has(m)) erreurs.push(`${langue}/${m}.json : module absent (présent en fr)`)
+  for (const m of modulesFr) if (!modulesAutre.has(m) && !facultatif(langue, m)) erreurs.push(`${langue}/${m}.json : module absent (présent en fr)`)
   for (const m of modulesAutre) if (!modulesFr.has(m)) erreurs.push(`${langue}/${m}.json : module inconnu du français`)
   for (const cle of Object.keys(fr)) {
     if (!(cle in autre)) {
+      if (facultatif(langue, cle.split('.')[0])) continue
       parite.manquantes++
       erreurs.push(`${langue} ${cle} : clé manquante (présente en fr)`)
       continue

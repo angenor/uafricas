@@ -1,0 +1,289 @@
+{
+  "titre": "La bibliothèque numérique",
+  "meta": "Mémoires, thèses, études et œuvres sur l’Afrique et sa diaspora, mis en ligne par leurs auteurs. Cherchez par pays, sujet, auteur ou métier.",
+  "titres": "Aucun titre | {n} titre | {n} titres",
+  "suite": "Voir la suite",
+  "erreur": "La bibliothèque ne répond pas. Réessayez dans un instant.",
+  "barre": {
+    "quoi": "C’est quoi Librafrica ?",
+    "menu": "Menu de Librafrica",
+    "bibliotheque": "Bibliothèque",
+    "partager": "Partager"
+  },
+  "rayons": {
+    "tout": "Tout",
+    "etude": "Travaux et études",
+    "oeuvre": "Œuvres"
+  },
+  "familles": {
+    "diplome": "Mémoires et thèses",
+    "commande": "Études commandées",
+    "recherche": "Recherche publiée",
+    "terrain": "Travail de terrain",
+    "donnees": "Données et cartes",
+    "litt": "Romans, contes, poésie",
+    "livre": "Essais, récits, archives"
+  },
+  "types": {
+    "licence": "Mémoire de licence",
+    "maitrise": "Mémoire de maîtrise",
+    "fin": "Autre mémoire de fin d’études",
+    "master": "Mémoire de master",
+    "doctorat": "Thèse de doctorat",
+    "exercice": "Thèse de médecine ou de pharmacie",
+    "faisabilite": "Étude de faisabilité",
+    "impact": "Étude d’impact",
+    "directeur": "Plan directeur",
+    "technique": "Étude technique",
+    "article": "Article de revue",
+    "communication": "Communication",
+    "chapitre": "Chapitre d’ouvrage",
+    "ouvrage": "Ouvrage de recherche",
+    "rapport": "Rapport d’étude",
+    "evaluation": "Évaluation de projet",
+    "diagnostic": "Diagnostic local",
+    "stage": "Rapport de stage",
+    "enquete": "Enquête",
+    "donnees": "Jeu de données",
+    "carte": "Carte ou atlas",
+    "roman": "Roman",
+    "conte": "Conte ou légende",
+    "poesie": "Poésie",
+    "theatre": "Théâtre",
+    "essai": "Essai",
+    "livre": "Livre",
+    "recit": "Récit de vie",
+    "oral": "Parole recueillie",
+    "archive": "Archive",
+    "autre": "Autre"
+  },
+  "domaines": {
+    "vie": "Décentralisation et vie publique",
+    "terre": "Terre et droits",
+    "champs": "Agriculture et élevage",
+    "eau": "Eau, climat, nature",
+    "sante": "Santé",
+    "ecole": "École et formation",
+    "ville": "Villes et habitat",
+    "eco": "Économie et métiers",
+    "patri": "Langues, arts, patrimoine",
+    "hist": "Histoire et mémoire",
+    "migr": "Migrations et diasporas",
+    "num": "Énergie et numérique",
+    "autre": "Autre domaine"
+  },
+  "metiers": {
+    "mairie": "Mairie",
+    "admin": "Administration",
+    "dev": "Développement",
+    "prof": "Enseignant",
+    "etu": "Étudiant",
+    "asso": "Association",
+    "entre": "Entreprise",
+    "presse": "Journaliste"
+  },
+  "echelles": {
+    "plusieurs": "Plusieurs pays",
+    "pays": "Un pays",
+    "region": "Une région",
+    "ville": "Une ville ou un village"
+  },
+  "formes": {
+    "pdf": "PDF",
+    "html": "Page web",
+    "word": "Word ou texte",
+    "epub": "Livre numérique",
+    "photo": "Photos de pages",
+    "son": "Son",
+    "papier": "Papier seulement"
+  },
+  "regions": {
+    "afrique_de_l_ouest": "Afrique de l’Ouest",
+    "afrique_centrale": "Afrique centrale",
+    "afrique_de_l_est": "Afrique de l’Est",
+    "afrique_australe": "Afrique australe",
+    "afrique_du_nord": "Afrique du Nord",
+    "caraibes": "Caraïbes",
+    "ameriques": "Amériques",
+    "europe_et_ocean_indien": "Europe et océan Indien"
+  },
+  "recherche": {
+    "champ": "Titre, auteur, pays, mot ou cote",
+    "nom": "Rechercher un travail ou une œuvre",
+    "essais": "Sujets à essayer",
+    "precise": "Recherche précise",
+    "auteur": "Auteur",
+    "de": "De l’année",
+    "a": "À l’année",
+    "forme": "Forme",
+    "toutes": "Toutes",
+    "voisin": "Sujet voisin",
+    "trouve_dans": "Trouvé dans : {ou}",
+    "ou": {
+      "titre": "titre",
+      "auteur": "auteur",
+      "lieu": "lieu",
+      "cote": "cote",
+      "resume": "résumé",
+      "sujet": "sujet"
+    },
+    "mots": {
+      "inondation": "Inondation",
+      "terre": "Terre",
+      "ecole": "École",
+      "bus": "Bus",
+      "dechets": "Déchets",
+      "sante": "Santé",
+      "conte": "Conte"
+    }
+  },
+  "tris": {
+    "pertinence": "Les plus pertinents",
+    "recents": "Les plus récents",
+    "anciens": "Les plus anciens",
+    "auteur": "Par auteur"
+  },
+  "pays": {
+    "tous": "Tous les pays",
+    "choisir": "Choisir un pays",
+    "ecrire": "Écrivez un pays",
+    "filtrer": "Filtrer les pays",
+    "avec_titres": "Avec des titres",
+    "aucun": "Aucun pays à ce nom."
+  },
+  "filtres": {
+    "ouvrir": "Choisir un type, un domaine, un métier",
+    "type": "Quel type ?",
+    "territoire": "Quel territoire ?",
+    "domaine": "Quel domaine ?",
+    "metier": "Pour quel métier ?",
+    "effacer": "Tout effacer"
+  },
+  "vues": {
+    "nom": "Façon de voir",
+    "etageres": "Étagères",
+    "couvertures": "Couvertures",
+    "frise": "Frise",
+    "liste": "Liste"
+  },
+  "decors": {
+    "nom": "Décor",
+    "banco": "Mur de banco",
+    "bogolan": "Bogolan",
+    "tissage": "Tissage",
+    "bois": "Bois",
+    "indigo": "Indigo",
+    "creme": "Crème"
+  },
+  "rangs": {
+    "nom": "Ranger par",
+    "domaine": "Domaine",
+    "rayon": "Rayon",
+    "famille": "Type",
+    "pays": "Pays",
+    "garde": "Lieu où ils sont gardés",
+    "forme": "Forme",
+    "a_classer": "À préciser par l’auteur"
+  },
+  "frise": {
+    "avant_2000": "Avant 2000",
+    "de_2000": "2000 à 2009",
+    "de_2010": "2010 à 2014",
+    "de_2015": "2015 à 2019",
+    "depuis_2020": "Depuis 2020",
+    "sans_date": "Sans année",
+    "rien": "Rien encore"
+  },
+  "vide": {
+    "titre": "Les étagères attendent leurs premiers titres.",
+    "texte": "Ici, seul l’auteur met son travail en ligne. Vous avez écrit un mémoire, une étude, un roman ? Il peut ouvrir la bibliothèque.",
+    "rien_ici": "Rien encore ici.",
+    "partager": "Partager le premier"
+  },
+  "fiche": {
+    "absente": "Ce titre n’est pas dans la bibliothèque.",
+    "voir_bibliotheque": "Voir la bibliothèque",
+    "garde_a": "Gardé à",
+    "gardee_a": "Gardée à",
+    "garde_au": "Gardé au",
+    "gardee_au": "Gardée au",
+    "garde_sur": "Gardé sur",
+    "gardee_sur": "Gardée sur",
+    "tout_le_pays": "Tous les titres : {pays}",
+    "ecouter": "Écouter la minute",
+    "arreter": "Arrêter",
+    "feuille": "La feuille à afficher",
+    "citer": "Citer",
+    "envoyer": "Envoyer le lien",
+    "probleme": "Le problème",
+    "trouve": "Ce qui a été trouvé",
+    "limite": "Sa limite",
+    "de_quoi": "De quoi parle cette œuvre",
+    "decouvre": "Ce qu’on y découvre",
+    "a_savoir": "À savoir",
+    "limite_absente": "À écrire par l’auteur.",
+    "resume": "Résumé",
+    "sans_minute": "Sa minute n’est pas encore écrite",
+    "sans_minute_texte": "L’auteur n’a pas encore résumé ce titre en quelques phrases simples.",
+    "ici": "Ce qu’on peut en faire ici",
+    "en_faire": "Ce que vous pouvez en faire",
+    "votre_metier": "Votre métier",
+    "meme_projet": "Même projet chez vous ?",
+    "commandee_par": "Étude commandée par {nom}",
+    "reprenez": "Reprenez",
+    "refaites": "Refaites",
+    "mis_en_ligne": "A mis ce travail en ligne et en garde les droits.",
+    "cousins": "Ses travaux cousins",
+    "cousins_oeuvre": "Ses cousins sur les étagères"
+  },
+  "acces": {
+    "titre": {
+      "libre": "En accès libre",
+      "lecture": "Lecture en ligne",
+      "extrait": "Œuvre protégée",
+      "bibliotheque": "En bibliothèque"
+    },
+    "court": {
+      "libre": "Accès libre",
+      "lecture": "Lecture en ligne",
+      "extrait": "Extrait",
+      "bibliotheque": "En bibliothèque"
+    },
+    "lire": "Lire en ligne",
+    "lire_extrait": "Lire un extrait",
+    "lecture_seule": "L’auteur permet la lecture en ligne, pas le téléchargement.",
+    "garde_par": "Texte gardé par {nom}",
+    "extrait_texte": "Le texte entier se trouve en bibliothèque. Éditeur : {editeur}. L’extrait est offert par l’éditeur.",
+    "papier": "Le texte entier se trouve en bibliothèque.",
+    "papier_editeur": "Le texte entier se trouve en bibliothèque. Éditeur : {editeur}."
+  },
+  "place": {
+    "titre": "Sa place dans la bibliothèque",
+    "ici": "Ici",
+    "code_qr": "Code QR",
+    "agrandir": "Agrandir et imprimer le code QR",
+    "sans_cote": "Cote à venir",
+    "rayon": "Rayon",
+    "forme": "Forme",
+    "ou": "Où le consulter",
+    "sur_librafrica": "Sur Librafrica",
+    "en_bibliotheque": "En bibliothèque",
+    "imprimer": "Imprimer l’étiquette"
+  },
+  "citer": {
+    "reference": "Référence",
+    "bibtex": "BibTeX",
+    "copie": "Copié",
+    "relire": "À relire avec les règles de votre école."
+  },
+  "impression": {
+    "feuille": "À afficher à la mairie, à l’école, au marché. Sans connexion.",
+    "etiquette": "À coller sur un livre, une affiche ou un rayon. On le scanne avec un téléphone.",
+    "imprimer": "Imprimer",
+    "par": "par {nom}",
+    "limite": "Sa limite : {texte}",
+    "a_savoir": "À savoir : {texte}",
+    "texte_entier": "Le texte entier : africans-world.org/bibliotheque/numerique",
+    "signature": "Librafrica, réseau AfricanS"
+  }
+}

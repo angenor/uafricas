@@ -28,20 +28,9 @@
     }
   },
   "numerique": {
-    "titre_page": "Librafrica: Tranomboky nomerika | AfricanS",
-    "meta_description": "Midira amin'ireo boky sy antontan-taratasy afrikana an'arivony.",
     "sous_titre": "Ny fahalalana rehetra momba an'i Afrika, iray tsindry fotsiny",
-    "aide": "Inona no atao hoe Librafrica?",
-    "deposer": "Hametraka antontan-taratasy",
-    "rechercher_sr": "Hikaroka antontan-taratasy",
-    "recherche_placeholder": "Lohateny, mpanoratra, teny fototra…",
-    "cliquer_consulter": "Tsindrio mba hijerena",
     "lecture_seule": "Vakiana ihany",
     "telechargeable": "Azo sintonina",
-    "aucun_document": "Tsy nisy antontan-taratasy hita",
-    "aucun_document_aide": "Andramo teny fototra hafa na karazana antontan-taratasy hafa.",
-    "contribuer_titre": "Handray anjara",
-    "contribuer_texte": "Asa fikarohana, tezy, tatitra, fandalinana na famoahana: apetraho ny asanao mba ho azon'ny maro an'isa idirana.",
     "erreur_creation": "Nisy hadisoana nandritra ny famoronana ny antontan-taratasy.",
     "recits": {
       "titre": "Tantaran’ireo tranomboky velona",

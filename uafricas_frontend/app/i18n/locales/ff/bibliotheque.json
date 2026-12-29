@@ -28,20 +28,9 @@
     }
   },
   "numerique": {
-    "titre_page": "Librafrica : Suudu defte numerik | AfricanS",
-    "meta_description": "Heɓee ujunaaje defte e dokimaaji Afirkankooji.",
     "sous_titre": "Ganndal fof e dow Afirik, ina ɓadii on",
-    "aide": "Ko woni Librafrica ?",
-    "deposer": "Waɗ dokimaa",
-    "rechercher_sr": "Yiylo dokimaa",
-    "recherche_placeholder": "Tiitoonde, binndoowo, konngol yiylorgol…",
-    "cliquer_consulter": "Ñoƴƴu ngam ndaarde",
     "lecture_seule": "Jangugol tan",
     "telechargeable": "Ina jippinee",
-    "aucun_document": "Alaa dokimaa tawaa",
-    "aucun_document_aide": "Eto konngol yiylorgol goo maa sifaa dokimaa goo.",
-    "contribuer_titre": "Wallit",
-    "contribuer_texte": "Memuwaar, teese, rapoor, ndaartol maa bayyinal : waɗee golle mon ngam ɓe heewɓe heɓa ɗe.",
     "erreur_creation": "Juumre waɗii e tagugol dokimaa.",
     "recits": {
       "titre": "Taariihi defte-galle wuurɗe",

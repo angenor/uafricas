@@ -28,20 +28,9 @@
     }
   },
   "numerique": {
-    "titre_page": "Librafrica: Biblioteca digital | AfricanS",
-    "meta_description": "Aceda a milhares de livros e documentos africanos.",
     "sous_titre": "Todo o conhecimento sobre África, à distância de um clique",
-    "aide": "O que é a Librafrica?",
-    "deposer": "Depositar um documento",
-    "rechercher_sr": "Procurar um documento",
-    "recherche_placeholder": "Título, autor, palavra-chave…",
-    "cliquer_consulter": "Clique para consultar",
     "lecture_seule": "Só leitura",
     "telechargeable": "Transferível",
-    "aucun_document": "Nenhum documento encontrado",
-    "aucun_document_aide": "Experimente outra palavra-chave ou outro tipo de documento.",
-    "contribuer_titre": "Contribuir",
-    "contribuer_texte": "Dissertação, tese, relatório, estudo ou publicação: deposite os seus trabalhos para os tornar acessíveis ao maior número possível de pessoas.",
     "erreur_creation": "Erro ao criar o documento.",
     "recits": {
       "titre": "Relatos das bibliotecas vivas",

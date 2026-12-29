@@ -28,20 +28,9 @@
     }
   },
   "numerique": {
-    "titre_page": "Librafrica : Bibliotɛki ya numeriki | AfricanS",
-    "meta_description": "Bozwa nkoto ya babuku mpe mikanda ya Afrika.",
     "sous_titre": "Boyebi nyonso na ntina ya Afrika, na nsɔngɛ ya mosapi",
-    "aide": "Librafrica ezali nini ?",
-    "deposer": "Kotia mokanda",
-    "rechercher_sr": "Koluka mokanda",
-    "recherche_placeholder": "Motó ya likambo, mokomi, liloba ya ntina…",
-    "cliquer_consulter": "Bofina mpo na kotala",
     "lecture_seule": "Kotanga kaka",
     "telechargeable": "Ekoki kokitisama",
-    "aucun_document": "Mokanda moko te emonani",
-    "aucun_document_aide": "Bomeka liloba mosusu to ndenge mosusu ya mokanda.",
-    "contribuer_titre": "Kosalisa",
-    "contribuer_texte": "Memwar, these, lapolo, boyekoli to bopanzi : botia misala na bino mpo bato mingi bakoka kozwa yango.",
     "erreur_creation": "Libunga ntango ya kosala mokanda.",
     "recits": {
       "titre": "Masolo ya babiblioteke ya bomoi",

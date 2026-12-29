@@ -28,20 +28,9 @@
     }
   },
   "numerique": {
-    "titre_page": "Librafrica: Ọbá akwụkwọ dijitalụ | AfricanS",
-    "meta_description": "Nweta ọtụtụ puku akwụkwọ na dọkụmentị Afrịka.",
     "sous_titre": "Ihe ọmụma niile gbasara Afrịka, dị gị nso",
-    "aide": "Gịnị bụ Librafrica?",
-    "deposer": "Bulite dọkụmentị",
-    "rechercher_sr": "Chọọ dọkụmentị",
-    "recherche_placeholder": "Aha, onye dere ya, okwu isi…",
-    "cliquer_consulter": "Pịa ka ị lelee",
     "lecture_seule": "Naanị ịgụ",
     "telechargeable": "Enwere ike ibudata",
-    "aucun_document": "Achọtaghị dọkụmentị ọ bụla",
-    "aucun_document_aide": "Nwaa okwu isi ọzọ ma ọ bụ ụdị dọkụmentị ọzọ.",
-    "contribuer_titre": "Nye onyinye",
-    "contribuer_texte": "Edemede nzere, tesis, akụkọ, nnyocha ma ọ bụ mbipụta: bulite ọrụ gị ka ọtụtụ mmadụ nweta ya.",
     "erreur_creation": "Njehie mere mgbe a na-emepụta dọkụmentị ahụ.",
     "recits": {
       "titre": "Akụkọ sitere n’ọbá akwụkwọ ndị dị ndụ",

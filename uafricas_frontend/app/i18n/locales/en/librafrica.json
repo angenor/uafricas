@@ -1,0 +1,289 @@
+{
+  "titre": "The digital library",
+  "meta": "Dissertations, theses, studies and works about Africa and its diaspora, put online by their authors. Search by country, subject, author or profession.",
+  "titres": "No titles | {n} title | {n} titles",
+  "suite": "Show more",
+  "erreur": "The library is not responding. Please try again in a moment.",
+  "barre": {
+    "quoi": "What is Librafrica?",
+    "menu": "Librafrica menu",
+    "bibliotheque": "Library",
+    "partager": "Share"
+  },
+  "rayons": {
+    "tout": "All",
+    "etude": "Research and studies",
+    "oeuvre": "Creative works"
+  },
+  "familles": {
+    "diplome": "Dissertations and theses",
+    "commande": "Commissioned studies",
+    "recherche": "Published research",
+    "terrain": "Field work",
+    "donnees": "Data and maps",
+    "litt": "Novels, tales, poetry",
+    "livre": "Essays, life stories, archives"
+  },
+  "types": {
+    "licence": "Bachelor’s dissertation",
+    "maitrise": "Master’s thesis (maîtrise)",
+    "fin": "Other final-year dissertation",
+    "master": "Master’s thesis",
+    "doctorat": "Doctoral thesis",
+    "exercice": "Medical or pharmacy thesis",
+    "faisabilite": "Feasibility study",
+    "impact": "Impact assessment",
+    "directeur": "Master plan",
+    "technique": "Technical study",
+    "article": "Journal article",
+    "communication": "Conference paper",
+    "chapitre": "Book chapter",
+    "ouvrage": "Research book",
+    "rapport": "Study report",
+    "evaluation": "Project evaluation",
+    "diagnostic": "Local assessment",
+    "stage": "Internship report",
+    "enquete": "Survey",
+    "donnees": "Dataset",
+    "carte": "Map or atlas",
+    "roman": "Novel",
+    "conte": "Tale or legend",
+    "poesie": "Poetry",
+    "theatre": "Play",
+    "essai": "Essay",
+    "livre": "Book",
+    "recit": "Life story",
+    "oral": "Oral account",
+    "archive": "Archive",
+    "autre": "Other"
+  },
+  "domaines": {
+    "vie": "Decentralisation and public life",
+    "terre": "Land and rights",
+    "champs": "Farming and livestock",
+    "eau": "Water, climate, nature",
+    "sante": "Health",
+    "ecole": "Schools and training",
+    "ville": "Cities and housing",
+    "eco": "Economy and trades",
+    "patri": "Languages, arts, heritage",
+    "hist": "History and memory",
+    "migr": "Migration and diasporas",
+    "num": "Energy and digital",
+    "autre": "Other field"
+  },
+  "metiers": {
+    "mairie": "Local council",
+    "admin": "Government",
+    "dev": "Development",
+    "prof": "Teacher",
+    "etu": "Student",
+    "asso": "Association",
+    "entre": "Business",
+    "presse": "Journalist"
+  },
+  "echelles": {
+    "plusieurs": "Several countries",
+    "pays": "A country",
+    "region": "A region",
+    "ville": "A town or village"
+  },
+  "formes": {
+    "pdf": "PDF",
+    "html": "Web page",
+    "word": "Word or text",
+    "epub": "E-book",
+    "photo": "Photos of pages",
+    "son": "Audio",
+    "papier": "Paper only"
+  },
+  "regions": {
+    "afrique_de_l_ouest": "West Africa",
+    "afrique_centrale": "Central Africa",
+    "afrique_de_l_est": "East Africa",
+    "afrique_australe": "Southern Africa",
+    "afrique_du_nord": "North Africa",
+    "caraibes": "Caribbean",
+    "ameriques": "Americas",
+    "europe_et_ocean_indien": "Europe and Indian Ocean"
+  },
+  "recherche": {
+    "champ": "Title, author, country, word or call number",
+    "nom": "Search for a study or a work",
+    "essais": "Subjects to try",
+    "precise": "Advanced search",
+    "auteur": "Author",
+    "de": "From year",
+    "a": "To year",
+    "forme": "Format",
+    "toutes": "All",
+    "voisin": "Related subject",
+    "trouve_dans": "Found in: {ou}",
+    "ou": {
+      "titre": "title",
+      "auteur": "author",
+      "lieu": "place",
+      "cote": "call number",
+      "resume": "summary",
+      "sujet": "subject"
+    },
+    "mots": {
+      "inondation": "Inondation",
+      "terre": "Terre",
+      "ecole": "École",
+      "bus": "Bus",
+      "dechets": "Déchets",
+      "sante": "Santé",
+      "conte": "Conte"
+    }
+  },
+  "tris": {
+    "pertinence": "Most relevant",
+    "recents": "Most recent",
+    "anciens": "Oldest",
+    "auteur": "By author"
+  },
+  "pays": {
+    "tous": "All countries",
+    "choisir": "Choose a country",
+    "ecrire": "Type a country",
+    "filtrer": "Filter countries",
+    "avec_titres": "With titles",
+    "aucun": "No country by that name."
+  },
+  "filtres": {
+    "ouvrir": "Choose a type, a field, a profession",
+    "type": "Which type?",
+    "territoire": "Which territory?",
+    "domaine": "Which field?",
+    "metier": "For which profession?",
+    "effacer": "Clear all"
+  },
+  "vues": {
+    "nom": "View",
+    "etageres": "Shelves",
+    "couvertures": "Covers",
+    "frise": "Timeline",
+    "liste": "List"
+  },
+  "decors": {
+    "nom": "Décor",
+    "banco": "Mud-brick wall",
+    "bogolan": "Bogolan",
+    "tissage": "Weaving",
+    "bois": "Wood",
+    "indigo": "Indigo",
+    "creme": "Cream"
+  },
+  "rangs": {
+    "nom": "Arrange by",
+    "domaine": "Field",
+    "rayon": "Section",
+    "famille": "Type",
+    "pays": "Country",
+    "garde": "Where they are kept",
+    "forme": "Format",
+    "a_classer": "To be specified by the author"
+  },
+  "frise": {
+    "avant_2000": "Before 2000",
+    "de_2000": "2000 to 2009",
+    "de_2010": "2010 to 2014",
+    "de_2015": "2015 to 2019",
+    "depuis_2020": "Since 2020",
+    "sans_date": "No year given",
+    "rien": "Nothing yet"
+  },
+  "vide": {
+    "titre": "The shelves are waiting for their first titles.",
+    "texte": "Here, only authors put their own work online. Have you written a dissertation, a study, a novel? It could open the library.",
+    "rien_ici": "Nothing here yet.",
+    "partager": "Share the first one"
+  },
+  "fiche": {
+    "absente": "This title is not in the library.",
+    "voir_bibliotheque": "See the library",
+    "garde_a": "Kept in",
+    "gardee_a": "Kept in",
+    "garde_au": "Kept in",
+    "gardee_au": "Kept in",
+    "garde_sur": "Kept on",
+    "gardee_sur": "Kept on",
+    "tout_le_pays": "All titles: {pays}",
+    "ecouter": "Listen to the minute",
+    "arreter": "Stop",
+    "feuille": "The sheet to put up",
+    "citer": "Cite",
+    "envoyer": "Send the link",
+    "probleme": "The problem",
+    "trouve": "What was found",
+    "limite": "Its limits",
+    "de_quoi": "What this work is about",
+    "decouvre": "What you will discover",
+    "a_savoir": "Good to know",
+    "limite_absente": "To be written by the author.",
+    "resume": "Summary",
+    "sans_minute": "Its minute has not been written yet",
+    "sans_minute_texte": "The author has not yet summed up this title in a few simple sentences.",
+    "ici": "What can be done with it here",
+    "en_faire": "What you can do with it",
+    "votre_metier": "Your profession",
+    "meme_projet": "Same project where you live?",
+    "commandee_par": "Study commissioned by {nom}",
+    "reprenez": "Reuse",
+    "refaites": "Redo",
+    "mis_en_ligne": "Put this work online and keeps the rights to it.",
+    "cousins": "Related studies",
+    "cousins_oeuvre": "Related titles on the shelves"
+  },
+  "acces": {
+    "titre": {
+      "libre": "Open access",
+      "lecture": "Read online",
+      "extrait": "Protected work",
+      "bibliotheque": "In a library"
+    },
+    "court": {
+      "libre": "Open access",
+      "lecture": "Read online",
+      "extrait": "Excerpt",
+      "bibliotheque": "In a library"
+    },
+    "lire": "Read online",
+    "lire_extrait": "Read an excerpt",
+    "lecture_seule": "The author allows online reading, not downloading.",
+    "garde_par": "Text kept by {nom}",
+    "extrait_texte": "The full text can be found in a library. Publisher: {editeur}. The excerpt is offered by the publisher.",
+    "papier": "The full text can be found in a library.",
+    "papier_editeur": "The full text can be found in a library. Publisher: {editeur}."
+  },
+  "place": {
+    "titre": "Its place in the library",
+    "ici": "Here",
+    "code_qr": "QR code",
+    "agrandir": "Enlarge and print the QR code",
+    "sans_cote": "Call number to come",
+    "rayon": "Section",
+    "forme": "Format",
+    "ou": "Where to consult it",
+    "sur_librafrica": "On Librafrica",
+    "en_bibliotheque": "In a library",
+    "imprimer": "Print the label"
+  },
+  "citer": {
+    "reference": "Reference",
+    "bibtex": "BibTeX",
+    "copie": "Copied",
+    "relire": "Check it against your school’s rules."
+  },
+  "impression": {
+    "feuille": "To put up at the town hall, the school, the market. No connection needed.",
+    "etiquette": "To stick on a book, a poster or a shelf. Scan it with a phone.",
+    "imprimer": "Print",
+    "par": "by {nom}",
+    "limite": "Its limits: {texte}",
+    "a_savoir": "Good to know: {texte}",
+    "texte_entier": "The full text: africans-world.org/bibliotheque/numerique",
+    "signature": "Librafrica, AfricanS network"
+  }
+}

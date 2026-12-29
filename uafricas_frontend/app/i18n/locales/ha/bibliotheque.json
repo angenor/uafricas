@@ -28,20 +28,9 @@
     }
   },
   "numerique": {
-    "titre_page": "Librafrica: Ɗakin karatu na intanet | AfricanS",
-    "meta_description": "Ku sami dubban littattafai da takardun Afirka.",
     "sous_titre": "Duk ilimi game da Afirka, a kusa da hannunku",
-    "aide": "Mene ne Librafrica?",
-    "deposer": "Ɗora takarda",
-    "rechercher_sr": "Bincika takarda",
-    "recherche_placeholder": "Take, marubuci, kalmar bincike…",
-    "cliquer_consulter": "Danna don dubawa",
     "lecture_seule": "Karatu kawai",
     "telechargeable": "Ana iya saukewa",
-    "aucun_document": "Ba a sami takarda ba",
-    "aucun_document_aide": "Ku gwada wata kalmar bincike ko wani nau'in takarda.",
-    "contribuer_titre": "Ba da gudummawa",
-    "contribuer_texte": "Kundin bincike, digirin digirgir, rahoto, nazari ko wallafa: ku ɗora ayyukanku don mutane da yawa su same su.",
     "erreur_creation": "Kuskure yayin ƙirƙirar takardar.",
     "recits": {
       "titre": "Labarun ɗakunan karatu masu rai",

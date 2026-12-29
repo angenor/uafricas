@@ -12,7 +12,7 @@
 --  (es, pt) et 39c_i18n_langues_africaines.sql (ar, ha, am, zu, yo, mg, ig,
 --  wo, ln, ff).
 --
---  - shared.cle_traduction : 8230 clés, valeur_source = texte français.
+--  - shared.cle_traduction : 8452 clés, valeur_source = texte français.
 --  - shared.traduction     : langue(s) am, ar, en, es, ff, ha, ig, ln, mg, pt, wo, yo, zu. Le français n'y est pas semé :
 --    une ligne fr y est une SURCHARGE du texte source faite au back-office.
 --
@@ -2413,18 +2413,8 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('bibliotheque.interactions.recommander_nom', 'bibliotheque', 'Recommander {nom}'),
     ('bibliotheque.interactions.temoignage_aide', 'bibliotheque', 'Ajoutez un témoignage (facultatif) pour appuyer votre recommandation.'),
     ('bibliotheque.interactions.temoignage_placeholder', 'bibliotheque', 'Ex. : Une rencontre marquante, des conseils précieux…'),
-    ('bibliotheque.numerique.aide', 'bibliotheque', 'C''est quoi Librafrica ?'),
-    ('bibliotheque.numerique.aucun_document', 'bibliotheque', 'Aucun document trouvé'),
-    ('bibliotheque.numerique.aucun_document_aide', 'bibliotheque', 'Essayez un autre mot-clé ou un autre type de document.'),
-    ('bibliotheque.numerique.cliquer_consulter', 'bibliotheque', 'Cliquer pour consulter'),
-    ('bibliotheque.numerique.contribuer_texte', 'bibliotheque', 'Mémoire, thèse, rapport, étude ou publication : déposez vos travaux pour les rendre accessibles au plus grand nombre.'),
-    ('bibliotheque.numerique.contribuer_titre', 'bibliotheque', 'Contribuer'),
-    ('bibliotheque.numerique.deposer', 'bibliotheque', 'Déposer un document'),
     ('bibliotheque.numerique.erreur_creation', 'bibliotheque', 'Erreur lors de la création du document.'),
     ('bibliotheque.numerique.lecture_seule', 'bibliotheque', 'Lecture seule'),
-    ('bibliotheque.numerique.meta_description', 'bibliotheque', 'Accédez à des milliers de livres et documents africains.'),
-    ('bibliotheque.numerique.recherche_placeholder', 'bibliotheque', 'Titre, auteur, mot-clé…'),
-    ('bibliotheque.numerique.rechercher_sr', 'bibliotheque', 'Rechercher un document'),
     ('bibliotheque.numerique.recits.lien', 'bibliotheque', 'Rencontrer une bibliothèque vivante'),
     ('bibliotheque.numerique.recits.plus', 'bibliotheque', 'Voir plus de récits'),
     ('bibliotheque.numerique.recits.texte', 'bibliotheque', 'La voix de celles et ceux qui portent la mémoire, enregistrée avec leur accord sur Humantech.'),
@@ -2433,7 +2423,6 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('bibliotheque.numerique.recits.voix', 'bibliotheque', 'Voix'),
     ('bibliotheque.numerique.sous_titre', 'bibliotheque', 'Toute la connaissance sur l''Afrique, à portée de clic'),
     ('bibliotheque.numerique.telechargeable', 'bibliotheque', 'Téléchargeable'),
-    ('bibliotheque.numerique.titre_page', 'bibliotheque', 'Librafrica : Bibliothèque numérique | AfricanS'),
     ('bibliotheque.rapports.auteur', 'bibliotheque', 'Auteur'),
     ('bibliotheque.rapports.co_auteur', 'bibliotheque', 'Co-auteur'),
     ('bibliotheque.types_document.article_revue', 'bibliotheque', 'Article de revue'),
@@ -2540,10 +2529,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('centres.notifications.toutes', 'centres', 'Recevoir toutes les notifications'),
     ('centres.programmation.annuler_inscription', 'centres', 'Annuler mon inscription'),
     ('centres.programmation.complet', 'centres', 'Complet'),
-    ('centres.programmation.connectez_vous', 'centres', 'Connectez-vous pour vous inscrire à cette programmation.')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('centres.programmation.connectez_vous', 'centres', 'Connectez-vous pour vous inscrire à cette programmation.'),
     ('centres.programmation.dates', 'centres', 'Dates'),
     ('centres.programmation.horaire', 'centres', 'Horaire'),
     ('centres.programmation.infos_pratiques', 'centres', 'Informations pratiques'),
@@ -2554,7 +2540,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('centres.programmation.introuvable', 'centres', 'Programmation introuvable'),
     ('centres.programmation.introuvable_texte', 'centres', 'Cette programmation n''existe pas ou a été retirée.'),
     ('centres.programmation.le_centre', 'centres', 'Le centre'),
-    ('centres.programmation.lien_participation', 'centres', 'Lien de participation'),
+    ('centres.programmation.lien_participation', 'centres', 'Lien de participation')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('centres.programmation.lieu_non_precise', 'centres', 'Lieu non précisé'),
     ('centres.programmation.meta_description_defaut', 'centres', 'Détails de la programmation culturelle'),
     ('centres.programmation.places_restantes', 'centres', '{nombre} place restante sur {total} | {nombre} place restante sur {total} | {nombre} places restantes sur {total}'),
@@ -3043,10 +3032,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('coquille.fenetre_apropos.applis_sur', 'coquille', 'Nos applications'),
     ('coquille.fenetre_apropos.autre_question', 'coquille', 'Une autre question ? Écrivez-nous'),
     ('coquille.fenetre_apropos.cette_semaine', 'coquille', 'Cette semaine'),
-    ('coquille.fenetre_apropos.contact_chapeau', 'coquille', 'Une question, une suggestion, une collaboration ?')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('coquille.fenetre_apropos.contact_chapeau', 'coquille', 'Une question, une suggestion, une collaboration ?'),
     ('coquille.fenetre_apropos.contact_titre', 'coquille', 'Nous contacter'),
     ('coquille.fenetre_apropos.devenir_sponsor', 'coquille', 'Devenir sponsor'),
     ('coquille.fenetre_apropos.devenir_tech', 'coquille', 'Devenir partenaire technique et stratégique'),
@@ -3057,7 +3043,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('coquille.fenetre_apropos.faq.q1.q', 'coquille', 'Qu’est-ce que AfricanS ?'),
     ('coquille.fenetre_apropos.faq.q1.r', 'coquille', 'Un réseau international qui réunit Africains et afro-descendants autour des valeurs culturelles, économiques et scientifiques de l’Afrique, pour un développement durable du continent.'),
     ('coquille.fenetre_apropos.faq.q2.geste', 'coquille', 'Créer un compte'),
-    ('coquille.fenetre_apropos.faq.q2.q', 'coquille', 'Comment puis-je m’inscrire ?'),
+    ('coquille.fenetre_apropos.faq.q2.q', 'coquille', 'Comment puis-je m’inscrire ?')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('coquille.fenetre_apropos.faq.q2.r', 'coquille', 'Touchez « Se connecter », puis « Créer un compte ». Un e-mail de vérification active votre compte.'),
     ('coquille.fenetre_apropos.faq.q3.q', 'coquille', 'La plateforme est-elle gratuite ?'),
     ('coquille.fenetre_apropos.faq.q3.r', 'coquille', 'Oui, pour les membres : l’inscription et les fonctions de base sont gratuites. La plateforme vit du bénévolat de ses membres et du soutien de ses partenaires.'),
@@ -3546,10 +3535,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('evenements.forum.titre_page', 'evenements', 'Forum : Événements & rencontres | AfricanS'),
     ('evenements.forum.voir_evenements', 'evenements', 'Voir les événements'),
     ('evenements.forums.aucune_publication', 'evenements', 'Aucune publication trouvée'),
-    ('evenements.forums.detail', 'evenements', 'Détail')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('evenements.forums.detail', 'evenements', 'Détail'),
     ('evenements.forums.faire_publication', 'evenements', 'Faire une publication'),
     ('evenements.forums.fil_evenements', 'evenements', 'Événements'),
     ('evenements.forums.fil_forums', 'evenements', 'Forums'),
@@ -3560,7 +3546,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('evenements.forums.titre_page', 'evenements', 'Forums - Codification des valeurs | AfricanS'),
     ('evenements.forums.titre_page_detail', 'evenements', 'Détail Forum | AfricanS'),
     ('evenements.liste.annee', 'evenements', 'Année'),
-    ('evenements.liste.aucun', 'evenements', 'Aucun événement trouvé'),
+    ('evenements.liste.aucun', 'evenements', 'Aucun événement trouvé')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('evenements.liste.aucun_aide', 'evenements', 'Essayez de modifier vos filtres, ou proposez un nouvel événement.'),
     ('evenements.liste.carte', 'evenements', 'Carte'),
     ('evenements.liste.cliquez_territoire', 'evenements', 'Cliquez sur un territoire mis en évidence pour voir ses événements.'),
@@ -4049,10 +4038,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('factcheck.etat.suspendu', 'factcheck', 'Suspendu'),
     ('factcheck.etat.verification', 'factcheck', 'En vérification'),
     ('factcheck.etat.vote', 'factcheck', 'Vote ouvert'),
-    ('factcheck.fiche.aidez', 'factcheck', 'Aidez à déconstruire cette idée')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('factcheck.fiche.aidez', 'factcheck', 'Aidez à déconstruire cette idée'),
     ('factcheck.fiche.ajouter', 'factcheck', 'Ajouter mon argument'),
     ('factcheck.fiche.argument', 'factcheck', 'Votre argument, et le lien de votre source'),
     ('factcheck.fiche.cachee', 'factcheck', 'L’auteur a déjà donné sa réponse. Elle reste cachée tant que vous ne la demandez pas, et jusqu’à la fin d’un vote ouvert.'),
@@ -4063,7 +4049,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('factcheck.fiche.message', 'factcheck', '« {phrase} » Vrai ou faux ? La réponse est sur Afrofactcheck.'),
     ('factcheck.fiche.motif', 'factcheck', 'L’équipe écrit :'),
     ('factcheck.fiche.partager', 'factcheck', 'Partager'),
-    ('factcheck.fiche.pas_vue', 'factcheck', 'Vrai ou faux ? Faites-vous votre idée avant de voir la réponse.'),
+    ('factcheck.fiche.pas_vue', 'factcheck', 'Vrai ou faux ? Faites-vous votre idée avant de voir la réponse.')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('factcheck.fiche.signaler', 'factcheck', 'Signaler une erreur'),
     ('factcheck.fiche.source', 'factcheck', 'La source :'),
     ('factcheck.fiche.voir', 'factcheck', 'Voir la réponse'),
@@ -4552,10 +4541,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('goodways.raconter.apercu', 'goodways', 'Votre récit s’écrit ici.'),
     ('goodways.raconter.bornes', 'goodways', 'Entre 15 et 500 caractères'),
     ('goodways.raconter.carnet', 'goodways', 'Ma page de carnet'),
-    ('goodways.raconter.change', 'goodways', 'Qu’est-ce qui a changé ?')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('goodways.raconter.change', 'goodways', 'Qu’est-ce qui a changé ?'),
     ('goodways.raconter.change_ex', 'goodways', '20 enfants viennent chaque semaine.'),
     ('goodways.raconter.commencer', 'goodways', 'Pour commencer'),
     ('goodways.raconter.compte', 'goodways', '{n} sur 500'),
@@ -4566,7 +4552,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('goodways.raconter.enlever', 'goodways', 'Enlever'),
     ('goodways.raconter.envoi', 'goodways', 'Envoi…'),
     ('goodways.raconter.envoyer', 'goodways', 'Envoyer'),
-    ('goodways.raconter.etape.effet', 'goodways', 'L’effet'),
+    ('goodways.raconter.etape.effet', 'goodways', 'L’effet')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('goodways.raconter.etape.preuve', 'goodways', 'La preuve'),
     ('goodways.raconter.etape.recit', 'goodways', 'Le récit'),
     ('goodways.raconter.etapes', 'goodways', 'Étapes'),
@@ -5055,10 +5044,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('jeu.proposer_duel.ami_a_defier', 'jeu', 'Ami à défier'),
     ('jeu.proposer_duel.aucun_ami', 'jeu', 'On ne défie qu''un ami ou une amie, et vous n''en avez pas encore.'),
     ('jeu.proposer_duel.chargement_amis', 'jeu', 'Chargement de vos ami(e)s…'),
-    ('jeu.proposer_duel.comment', 'jeu', 'Comment ?')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('jeu.proposer_duel.comment', 'jeu', 'Comment ?'),
     ('jeu.proposer_duel.echec', 'jeu', 'Le défi n''a pas pu être envoyé.'),
     ('jeu.proposer_duel.intro', 'jeu', 'Vous jouez la même série, chacun quand il veut. Le résultat tombe quand vous avez joué tous les deux.'),
     ('jeu.proposer_duel.lancer', 'jeu', 'Lancer le défi'),
@@ -5069,7 +5055,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('jeu.proposer_duel.module', 'jeu', 'Sur quel module ?'),
     ('jeu.proposer_duel.qui', 'jeu', 'Qui défier ?'),
     ('jeu.proposer_duel.titre', 'jeu', 'Défier un ami'),
-    ('jeu.proposer_duel.trouver_membres', 'jeu', 'Trouver des membres'),
+    ('jeu.proposer_duel.trouver_membres', 'jeu', 'Trouver des membres')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('jeu.rang.suffixe.autre', 'jeu', 'e'),
     ('jeu.rang.suffixe.deux', 'jeu', 'e'),
     ('jeu.rang.suffixe.premier', 'jeu', 're'),
@@ -5137,6 +5126,239 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('jeu.tableau_classement.vide', 'jeu', 'Personne n''a encore de score ici.'),
     ('jeu.tableau_classement.vous', 'jeu', '(vous)'),
     ('jeu.titre_page', 'jeu', '{titre} | Activités | AfricanS'),
+    ('librafrica.acces.court.bibliotheque', 'librafrica', 'En bibliothèque'),
+    ('librafrica.acces.court.extrait', 'librafrica', 'Extrait'),
+    ('librafrica.acces.court.lecture', 'librafrica', 'Lecture en ligne'),
+    ('librafrica.acces.court.libre', 'librafrica', 'Accès libre'),
+    ('librafrica.acces.extrait_texte', 'librafrica', 'Le texte entier se trouve en bibliothèque. Éditeur : {editeur}. L’extrait est offert par l’éditeur.'),
+    ('librafrica.acces.garde_par', 'librafrica', 'Texte gardé par {nom}'),
+    ('librafrica.acces.lecture_seule', 'librafrica', 'L’auteur permet la lecture en ligne, pas le téléchargement.'),
+    ('librafrica.acces.lire', 'librafrica', 'Lire en ligne'),
+    ('librafrica.acces.lire_extrait', 'librafrica', 'Lire un extrait'),
+    ('librafrica.acces.papier', 'librafrica', 'Le texte entier se trouve en bibliothèque.'),
+    ('librafrica.acces.papier_editeur', 'librafrica', 'Le texte entier se trouve en bibliothèque. Éditeur : {editeur}.'),
+    ('librafrica.acces.titre.bibliotheque', 'librafrica', 'En bibliothèque'),
+    ('librafrica.acces.titre.extrait', 'librafrica', 'Œuvre protégée'),
+    ('librafrica.acces.titre.lecture', 'librafrica', 'Lecture en ligne'),
+    ('librafrica.acces.titre.libre', 'librafrica', 'En accès libre'),
+    ('librafrica.barre.bibliotheque', 'librafrica', 'Bibliothèque'),
+    ('librafrica.barre.menu', 'librafrica', 'Menu de Librafrica'),
+    ('librafrica.barre.partager', 'librafrica', 'Partager'),
+    ('librafrica.barre.quoi', 'librafrica', 'C’est quoi Librafrica ?'),
+    ('librafrica.citer.bibtex', 'librafrica', 'BibTeX'),
+    ('librafrica.citer.copie', 'librafrica', 'Copié'),
+    ('librafrica.citer.reference', 'librafrica', 'Référence'),
+    ('librafrica.citer.relire', 'librafrica', 'À relire avec les règles de votre école.'),
+    ('librafrica.decors.banco', 'librafrica', 'Mur de banco'),
+    ('librafrica.decors.bogolan', 'librafrica', 'Bogolan'),
+    ('librafrica.decors.bois', 'librafrica', 'Bois'),
+    ('librafrica.decors.creme', 'librafrica', 'Crème'),
+    ('librafrica.decors.indigo', 'librafrica', 'Indigo'),
+    ('librafrica.decors.nom', 'librafrica', 'Décor'),
+    ('librafrica.decors.tissage', 'librafrica', 'Tissage'),
+    ('librafrica.domaines.autre', 'librafrica', 'Autre domaine'),
+    ('librafrica.domaines.champs', 'librafrica', 'Agriculture et élevage'),
+    ('librafrica.domaines.eau', 'librafrica', 'Eau, climat, nature'),
+    ('librafrica.domaines.eco', 'librafrica', 'Économie et métiers'),
+    ('librafrica.domaines.ecole', 'librafrica', 'École et formation'),
+    ('librafrica.domaines.hist', 'librafrica', 'Histoire et mémoire'),
+    ('librafrica.domaines.migr', 'librafrica', 'Migrations et diasporas'),
+    ('librafrica.domaines.num', 'librafrica', 'Énergie et numérique'),
+    ('librafrica.domaines.patri', 'librafrica', 'Langues, arts, patrimoine'),
+    ('librafrica.domaines.sante', 'librafrica', 'Santé'),
+    ('librafrica.domaines.terre', 'librafrica', 'Terre et droits'),
+    ('librafrica.domaines.vie', 'librafrica', 'Décentralisation et vie publique'),
+    ('librafrica.domaines.ville', 'librafrica', 'Villes et habitat'),
+    ('librafrica.echelles.pays', 'librafrica', 'Un pays'),
+    ('librafrica.echelles.plusieurs', 'librafrica', 'Plusieurs pays'),
+    ('librafrica.echelles.region', 'librafrica', 'Une région'),
+    ('librafrica.echelles.ville', 'librafrica', 'Une ville ou un village'),
+    ('librafrica.erreur', 'librafrica', 'La bibliothèque ne répond pas. Réessayez dans un instant.'),
+    ('librafrica.familles.commande', 'librafrica', 'Études commandées'),
+    ('librafrica.familles.diplome', 'librafrica', 'Mémoires et thèses'),
+    ('librafrica.familles.donnees', 'librafrica', 'Données et cartes'),
+    ('librafrica.familles.litt', 'librafrica', 'Romans, contes, poésie'),
+    ('librafrica.familles.livre', 'librafrica', 'Essais, récits, archives'),
+    ('librafrica.familles.recherche', 'librafrica', 'Recherche publiée'),
+    ('librafrica.familles.terrain', 'librafrica', 'Travail de terrain'),
+    ('librafrica.fiche.a_savoir', 'librafrica', 'À savoir'),
+    ('librafrica.fiche.absente', 'librafrica', 'Ce titre n’est pas dans la bibliothèque.'),
+    ('librafrica.fiche.arreter', 'librafrica', 'Arrêter'),
+    ('librafrica.fiche.citer', 'librafrica', 'Citer'),
+    ('librafrica.fiche.commandee_par', 'librafrica', 'Étude commandée par {nom}'),
+    ('librafrica.fiche.cousins', 'librafrica', 'Ses travaux cousins'),
+    ('librafrica.fiche.cousins_oeuvre', 'librafrica', 'Ses cousins sur les étagères'),
+    ('librafrica.fiche.de_quoi', 'librafrica', 'De quoi parle cette œuvre'),
+    ('librafrica.fiche.decouvre', 'librafrica', 'Ce qu’on y découvre'),
+    ('librafrica.fiche.ecouter', 'librafrica', 'Écouter la minute'),
+    ('librafrica.fiche.en_faire', 'librafrica', 'Ce que vous pouvez en faire'),
+    ('librafrica.fiche.envoyer', 'librafrica', 'Envoyer le lien'),
+    ('librafrica.fiche.feuille', 'librafrica', 'La feuille à afficher'),
+    ('librafrica.fiche.garde_a', 'librafrica', 'Gardé à'),
+    ('librafrica.fiche.garde_au', 'librafrica', 'Gardé au'),
+    ('librafrica.fiche.garde_sur', 'librafrica', 'Gardé sur'),
+    ('librafrica.fiche.gardee_a', 'librafrica', 'Gardée à'),
+    ('librafrica.fiche.gardee_au', 'librafrica', 'Gardée au'),
+    ('librafrica.fiche.gardee_sur', 'librafrica', 'Gardée sur'),
+    ('librafrica.fiche.ici', 'librafrica', 'Ce qu’on peut en faire ici'),
+    ('librafrica.fiche.limite', 'librafrica', 'Sa limite'),
+    ('librafrica.fiche.limite_absente', 'librafrica', 'À écrire par l’auteur.'),
+    ('librafrica.fiche.meme_projet', 'librafrica', 'Même projet chez vous ?'),
+    ('librafrica.fiche.mis_en_ligne', 'librafrica', 'A mis ce travail en ligne et en garde les droits.'),
+    ('librafrica.fiche.probleme', 'librafrica', 'Le problème'),
+    ('librafrica.fiche.refaites', 'librafrica', 'Refaites'),
+    ('librafrica.fiche.reprenez', 'librafrica', 'Reprenez'),
+    ('librafrica.fiche.resume', 'librafrica', 'Résumé'),
+    ('librafrica.fiche.sans_minute', 'librafrica', 'Sa minute n’est pas encore écrite'),
+    ('librafrica.fiche.sans_minute_texte', 'librafrica', 'L’auteur n’a pas encore résumé ce titre en quelques phrases simples.'),
+    ('librafrica.fiche.tout_le_pays', 'librafrica', 'Tous les titres : {pays}'),
+    ('librafrica.fiche.trouve', 'librafrica', 'Ce qui a été trouvé'),
+    ('librafrica.fiche.voir_bibliotheque', 'librafrica', 'Voir la bibliothèque'),
+    ('librafrica.fiche.votre_metier', 'librafrica', 'Votre métier'),
+    ('librafrica.filtres.domaine', 'librafrica', 'Quel domaine ?'),
+    ('librafrica.filtres.effacer', 'librafrica', 'Tout effacer'),
+    ('librafrica.filtres.metier', 'librafrica', 'Pour quel métier ?'),
+    ('librafrica.filtres.ouvrir', 'librafrica', 'Choisir un type, un domaine, un métier'),
+    ('librafrica.filtres.territoire', 'librafrica', 'Quel territoire ?'),
+    ('librafrica.filtres.type', 'librafrica', 'Quel type ?'),
+    ('librafrica.formes.epub', 'librafrica', 'Livre numérique'),
+    ('librafrica.formes.html', 'librafrica', 'Page web'),
+    ('librafrica.formes.papier', 'librafrica', 'Papier seulement'),
+    ('librafrica.formes.pdf', 'librafrica', 'PDF'),
+    ('librafrica.formes.photo', 'librafrica', 'Photos de pages'),
+    ('librafrica.formes.son', 'librafrica', 'Son'),
+    ('librafrica.formes.word', 'librafrica', 'Word ou texte'),
+    ('librafrica.frise.avant_2000', 'librafrica', 'Avant 2000'),
+    ('librafrica.frise.de_2000', 'librafrica', '2000 à 2009'),
+    ('librafrica.frise.de_2010', 'librafrica', '2010 à 2014'),
+    ('librafrica.frise.de_2015', 'librafrica', '2015 à 2019'),
+    ('librafrica.frise.depuis_2020', 'librafrica', 'Depuis 2020'),
+    ('librafrica.frise.rien', 'librafrica', 'Rien encore'),
+    ('librafrica.frise.sans_date', 'librafrica', 'Sans année'),
+    ('librafrica.impression.a_savoir', 'librafrica', 'À savoir : {texte}'),
+    ('librafrica.impression.etiquette', 'librafrica', 'À coller sur un livre, une affiche ou un rayon. On le scanne avec un téléphone.'),
+    ('librafrica.impression.feuille', 'librafrica', 'À afficher à la mairie, à l’école, au marché. Sans connexion.'),
+    ('librafrica.impression.imprimer', 'librafrica', 'Imprimer'),
+    ('librafrica.impression.limite', 'librafrica', 'Sa limite : {texte}'),
+    ('librafrica.impression.par', 'librafrica', 'par {nom}'),
+    ('librafrica.impression.signature', 'librafrica', 'Librafrica, réseau AfricanS'),
+    ('librafrica.impression.texte_entier', 'librafrica', 'Le texte entier : africans-world.org/bibliotheque/numerique'),
+    ('librafrica.meta', 'librafrica', 'Mémoires, thèses, études et œuvres sur l’Afrique et sa diaspora, mis en ligne par leurs auteurs. Cherchez par pays, sujet, auteur ou métier.'),
+    ('librafrica.metiers.admin', 'librafrica', 'Administration'),
+    ('librafrica.metiers.asso', 'librafrica', 'Association'),
+    ('librafrica.metiers.dev', 'librafrica', 'Développement'),
+    ('librafrica.metiers.entre', 'librafrica', 'Entreprise'),
+    ('librafrica.metiers.etu', 'librafrica', 'Étudiant'),
+    ('librafrica.metiers.mairie', 'librafrica', 'Mairie'),
+    ('librafrica.metiers.presse', 'librafrica', 'Journaliste'),
+    ('librafrica.metiers.prof', 'librafrica', 'Enseignant'),
+    ('librafrica.pays.aucun', 'librafrica', 'Aucun pays à ce nom.'),
+    ('librafrica.pays.avec_titres', 'librafrica', 'Avec des titres'),
+    ('librafrica.pays.choisir', 'librafrica', 'Choisir un pays'),
+    ('librafrica.pays.ecrire', 'librafrica', 'Écrivez un pays'),
+    ('librafrica.pays.filtrer', 'librafrica', 'Filtrer les pays'),
+    ('librafrica.pays.tous', 'librafrica', 'Tous les pays'),
+    ('librafrica.place.agrandir', 'librafrica', 'Agrandir et imprimer le code QR'),
+    ('librafrica.place.code_qr', 'librafrica', 'Code QR'),
+    ('librafrica.place.en_bibliotheque', 'librafrica', 'En bibliothèque'),
+    ('librafrica.place.forme', 'librafrica', 'Forme'),
+    ('librafrica.place.ici', 'librafrica', 'Ici'),
+    ('librafrica.place.imprimer', 'librafrica', 'Imprimer l’étiquette'),
+    ('librafrica.place.ou', 'librafrica', 'Où le consulter'),
+    ('librafrica.place.rayon', 'librafrica', 'Rayon'),
+    ('librafrica.place.sans_cote', 'librafrica', 'Cote à venir'),
+    ('librafrica.place.sur_librafrica', 'librafrica', 'Sur Librafrica'),
+    ('librafrica.place.titre', 'librafrica', 'Sa place dans la bibliothèque'),
+    ('librafrica.rangs.a_classer', 'librafrica', 'À préciser par l’auteur'),
+    ('librafrica.rangs.domaine', 'librafrica', 'Domaine'),
+    ('librafrica.rangs.famille', 'librafrica', 'Type'),
+    ('librafrica.rangs.forme', 'librafrica', 'Forme'),
+    ('librafrica.rangs.garde', 'librafrica', 'Lieu où ils sont gardés'),
+    ('librafrica.rangs.nom', 'librafrica', 'Ranger par'),
+    ('librafrica.rangs.pays', 'librafrica', 'Pays'),
+    ('librafrica.rangs.rayon', 'librafrica', 'Rayon'),
+    ('librafrica.rayons.etude', 'librafrica', 'Travaux et études'),
+    ('librafrica.rayons.oeuvre', 'librafrica', 'Œuvres'),
+    ('librafrica.rayons.tout', 'librafrica', 'Tout'),
+    ('librafrica.recherche.a', 'librafrica', 'À l’année'),
+    ('librafrica.recherche.auteur', 'librafrica', 'Auteur'),
+    ('librafrica.recherche.champ', 'librafrica', 'Titre, auteur, pays, mot ou cote'),
+    ('librafrica.recherche.de', 'librafrica', 'De l’année'),
+    ('librafrica.recherche.essais', 'librafrica', 'Sujets à essayer'),
+    ('librafrica.recherche.forme', 'librafrica', 'Forme'),
+    ('librafrica.recherche.mots.bus', 'librafrica', 'Bus'),
+    ('librafrica.recherche.mots.conte', 'librafrica', 'Conte'),
+    ('librafrica.recherche.mots.dechets', 'librafrica', 'Déchets'),
+    ('librafrica.recherche.mots.ecole', 'librafrica', 'École'),
+    ('librafrica.recherche.mots.inondation', 'librafrica', 'Inondation'),
+    ('librafrica.recherche.mots.sante', 'librafrica', 'Santé'),
+    ('librafrica.recherche.mots.terre', 'librafrica', 'Terre'),
+    ('librafrica.recherche.nom', 'librafrica', 'Rechercher un travail ou une œuvre'),
+    ('librafrica.recherche.ou.auteur', 'librafrica', 'auteur'),
+    ('librafrica.recherche.ou.cote', 'librafrica', 'cote'),
+    ('librafrica.recherche.ou.lieu', 'librafrica', 'lieu'),
+    ('librafrica.recherche.ou.resume', 'librafrica', 'résumé'),
+    ('librafrica.recherche.ou.sujet', 'librafrica', 'sujet'),
+    ('librafrica.recherche.ou.titre', 'librafrica', 'titre'),
+    ('librafrica.recherche.precise', 'librafrica', 'Recherche précise'),
+    ('librafrica.recherche.toutes', 'librafrica', 'Toutes'),
+    ('librafrica.recherche.trouve_dans', 'librafrica', 'Trouvé dans : {ou}'),
+    ('librafrica.recherche.voisin', 'librafrica', 'Sujet voisin'),
+    ('librafrica.regions.afrique_australe', 'librafrica', 'Afrique australe'),
+    ('librafrica.regions.afrique_centrale', 'librafrica', 'Afrique centrale'),
+    ('librafrica.regions.afrique_de_l_est', 'librafrica', 'Afrique de l’Est'),
+    ('librafrica.regions.afrique_de_l_ouest', 'librafrica', 'Afrique de l’Ouest'),
+    ('librafrica.regions.afrique_du_nord', 'librafrica', 'Afrique du Nord'),
+    ('librafrica.regions.ameriques', 'librafrica', 'Amériques'),
+    ('librafrica.regions.caraibes', 'librafrica', 'Caraïbes'),
+    ('librafrica.regions.europe_et_ocean_indien', 'librafrica', 'Europe et océan Indien'),
+    ('librafrica.suite', 'librafrica', 'Voir la suite'),
+    ('librafrica.titre', 'librafrica', 'La bibliothèque numérique'),
+    ('librafrica.titres', 'librafrica', 'Aucun titre | {n} titre | {n} titres'),
+    ('librafrica.tris.anciens', 'librafrica', 'Les plus anciens'),
+    ('librafrica.tris.auteur', 'librafrica', 'Par auteur'),
+    ('librafrica.tris.pertinence', 'librafrica', 'Les plus pertinents'),
+    ('librafrica.tris.recents', 'librafrica', 'Les plus récents'),
+    ('librafrica.types.archive', 'librafrica', 'Archive'),
+    ('librafrica.types.article', 'librafrica', 'Article de revue'),
+    ('librafrica.types.autre', 'librafrica', 'Autre'),
+    ('librafrica.types.carte', 'librafrica', 'Carte ou atlas'),
+    ('librafrica.types.chapitre', 'librafrica', 'Chapitre d’ouvrage'),
+    ('librafrica.types.communication', 'librafrica', 'Communication'),
+    ('librafrica.types.conte', 'librafrica', 'Conte ou légende'),
+    ('librafrica.types.diagnostic', 'librafrica', 'Diagnostic local'),
+    ('librafrica.types.directeur', 'librafrica', 'Plan directeur'),
+    ('librafrica.types.doctorat', 'librafrica', 'Thèse de doctorat'),
+    ('librafrica.types.donnees', 'librafrica', 'Jeu de données'),
+    ('librafrica.types.enquete', 'librafrica', 'Enquête'),
+    ('librafrica.types.essai', 'librafrica', 'Essai'),
+    ('librafrica.types.evaluation', 'librafrica', 'Évaluation de projet'),
+    ('librafrica.types.exercice', 'librafrica', 'Thèse de médecine ou de pharmacie'),
+    ('librafrica.types.faisabilite', 'librafrica', 'Étude de faisabilité'),
+    ('librafrica.types.fin', 'librafrica', 'Autre mémoire de fin d’études'),
+    ('librafrica.types.impact', 'librafrica', 'Étude d’impact'),
+    ('librafrica.types.licence', 'librafrica', 'Mémoire de licence'),
+    ('librafrica.types.livre', 'librafrica', 'Livre'),
+    ('librafrica.types.maitrise', 'librafrica', 'Mémoire de maîtrise'),
+    ('librafrica.types.master', 'librafrica', 'Mémoire de master'),
+    ('librafrica.types.oral', 'librafrica', 'Parole recueillie'),
+    ('librafrica.types.ouvrage', 'librafrica', 'Ouvrage de recherche'),
+    ('librafrica.types.poesie', 'librafrica', 'Poésie'),
+    ('librafrica.types.rapport', 'librafrica', 'Rapport d’étude'),
+    ('librafrica.types.recit', 'librafrica', 'Récit de vie'),
+    ('librafrica.types.roman', 'librafrica', 'Roman'),
+    ('librafrica.types.stage', 'librafrica', 'Rapport de stage'),
+    ('librafrica.types.technique', 'librafrica', 'Étude technique'),
+    ('librafrica.types.theatre', 'librafrica', 'Théâtre'),
+    ('librafrica.vide.partager', 'librafrica', 'Partager le premier'),
+    ('librafrica.vide.rien_ici', 'librafrica', 'Rien encore ici.'),
+    ('librafrica.vide.texte', 'librafrica', 'Ici, seul l’auteur met son travail en ligne. Vous avez écrit un mémoire, une étude, un roman ? Il peut ouvrir la bibliothèque.'),
+    ('librafrica.vide.titre', 'librafrica', 'Les étagères attendent leurs premiers titres.'),
+    ('librafrica.vues.couvertures', 'librafrica', 'Couvertures'),
+    ('librafrica.vues.etageres', 'librafrica', 'Étagères'),
+    ('librafrica.vues.frise', 'librafrica', 'Frise'),
+    ('librafrica.vues.liste', 'librafrica', 'Liste'),
+    ('librafrica.vues.nom', 'librafrica', 'Façon de voir'),
     ('marche.bandeau.annonces_titre', 'marche', 'Annonces des membres'),
     ('marche.bandeau.filtre_pays', 'marche', 'Pays'),
     ('marche.bandeau.filtre_ville', 'marche', 'Ville'),
@@ -5336,7 +5558,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('marche.index.sous_titre', 'marche', 'Acheter, vendre, échanger et s''entraider à travers le continent'),
     ('marche.index.titre_page', 'marche', 'AfroZmarket : Place de marché panafricaine | AfricanS'),
     ('marche.index.tri_recentes', 'marche', 'Les plus récentes'),
-    ('marche.index.vide_texte', 'marche', 'Essayez de modifier vos filtres, ou publiez la première annonce.'),
+    ('marche.index.vide_texte', 'marche', 'Essayez de modifier vos filtres, ou publiez la première annonce.')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('marche.index.vide_titre', 'marche', 'Aucune annonce trouvée'),
     ('marche.mes_annonces.confirmer_conclure', 'marche', 'Marquer cette annonce comme conclue ? Elle ne sera plus visible publiquement.'),
     ('marche.mes_annonces.confirmer_supprimer', 'marche', 'Supprimer définitivement cette annonce ?'),
@@ -5558,10 +5783,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.gestion_equipe.rechercher', 'media', 'rechercher'),
     ('media.gestion_equipe.remonter', 'media', 'Remonter'),
     ('media.gestion_equipe.retirer', 'media', 'Retirer cette personne'),
-    ('media.gestion_equipe.suffixe_ordinal.few', 'media', 'e')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('media.gestion_equipe.suffixe_ordinal.few', 'media', 'e'),
     ('media.gestion_equipe.suffixe_ordinal.many', 'media', 'e'),
     ('media.gestion_equipe.suffixe_ordinal.one', 'media', 're'),
     ('media.gestion_equipe.suffixe_ordinal.other', 'media', 'e'),
@@ -5839,7 +6061,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.presentation_tele.outil_filtres', 'media', 'Filtres par territoire & catégorie'),
     ('media.presentation_tele.outil_grille', 'media', 'Grille des programmes'),
     ('media.presentation_tele.outil_streaming', 'media', 'Streaming vidéo'),
-    ('media.presentation_tele.outil_une', 'media', 'Programme à la une'),
+    ('media.presentation_tele.outil_une', 'media', 'Programme à la une')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.presentation_tele.regarder_texte', 'media', 'Émissions thématiques, débats, documentaires et chroniques à regarder à tout moment.'),
     ('media.presentation_tele.regarder_titre', 'media', 'Regarder les programmes'),
     ('media.presentation_tele.sous_titre', 'media', 'Regarder l''Afrique en images'),
@@ -6061,10 +6286,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('menu.appli.pied', 'menu', 'Vos amis, vos envies et vos notifications vous suivent d’un écran à l’autre.'),
     ('menu.appli.sur', 'menu', 'L’application AfricanS'),
     ('menu.appli.titre', 'menu', 'Partout avec vous'),
-    ('menu.appli.web', 'menu', 'Sur le web')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('menu.appli.web', 'menu', 'Sur le web'),
     ('menu.apps.africalive.description', 'menu', 'Des événements en direct pour l’intégration et l’entrepreneuriat en Afrique'),
     ('menu.apps.africalive.label', 'menu', 'Africalive'),
     ('menu.apps.africans_international.description', 'menu', 'Innovations et entrepreneuriat'),
@@ -6342,7 +6564,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('opportunite.decouverte.promotion_texte', 'opportunite', 'Sites emblématiques et destinations à faire découvrir dans chaque territoire africain.'),
     ('opportunite.decouverte.promotion_titre', 'opportunite', 'Promotion territoriale'),
     ('opportunite.decouverte.saveurs_texte', 'opportunite', 'Recettes culinaires et leurs procédés, pour voyager aussi par le goût.'),
-    ('opportunite.decouverte.saveurs_titre', 'opportunite', 'Saveurs d''Afrique'),
+    ('opportunite.decouverte.saveurs_titre', 'opportunite', 'Saveurs d''Afrique')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('opportunite.decouverte.sous_titre', 'opportunite', 'Faire rayonner les territoires et les richesses de l''Afrique'),
     ('opportunite.decouverte.tourisme_texte', 'opportunite', 'Sites touristiques et avis de visiteurs partagés par la communauté.'),
     ('opportunite.decouverte.tourisme_titre', 'opportunite', 'Tourisme collaboratif'),
@@ -6564,10 +6789,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('opportunite.sites.proposer_emblematique', 'opportunite', 'Proposer un site emblématique'),
     ('opportunite.sites.proposer_prive', 'opportunite', 'Proposer un site privé'),
     ('opportunite.sites.titre', 'opportunite', 'Sites touristiques'),
-    ('opportunite.sites.tous_types', 'opportunite', 'Tous les types')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('opportunite.sites.tous_types', 'opportunite', 'Tous les types'),
     ('opportunite.sites.tous_villages', 'opportunite', 'Tous les villages'),
     ('opportunite.sites.toutes_villes', 'opportunite', 'Toutes les villes'),
     ('opportunite.sous_types.agriculture_touristique', 'opportunite', 'Agriculture touristique'),
@@ -6845,7 +7067,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('projets.soumettre.champs.resultats_placeholder', 'projets', 'Quels changements concrets ce projet produira-t-il ?'),
     ('projets.soumettre.champs.retirer_image', 'projets', 'Retirer l''image'),
     ('projets.soumettre.champs.retirer_objectif', 'projets', 'Retirer l''objectif {n}'),
-    ('projets.soumettre.champs.risques', 'projets', 'Difficultés et risques'),
+    ('projets.soumettre.champs.risques', 'projets', 'Difficultés et risques')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('projets.soumettre.champs.risques_placeholder', 'projets', 'Ce qui pourrait compromettre le projet, et comment vous l''anticipez.'),
     ('projets.soumettre.champs.site_web', 'projets', 'Site web'),
     ('projets.soumettre.champs.telephone', 'projets', 'Téléphone'),
@@ -7067,10 +7292,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('sabbatique.liste.type_programme', 'sabbatique', 'Type de programme'),
     ('sabbatique.liste.zone', 'sabbatique', 'Zone'),
     ('sabbatique.liste.zones.afrique', 'sabbatique', 'Afrique'),
-    ('sabbatique.liste.zones.hors_afrique', 'sabbatique', 'Hors Afrique')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('sabbatique.liste.zones.hors_afrique', 'sabbatique', 'Hors Afrique'),
     ('sabbatique.liste.zones.tout', 'sabbatique', 'Mondial'),
     ('sabbatique.mes_echanges.gerer', 'sabbatique', 'Gérer les candidatures'),
     ('sabbatique.mes_echanges.nb_candidatures', 'sabbatique', 'aucune candidature | {n} candidature | {n} candidatures'),
@@ -7348,7 +7570,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('social.messagerie.rapides.b', 'social', 'On s’appelle ?'),
     ('social.messagerie.rapides.c', 'social', 'Je regarde ça.'),
     ('social.messagerie.rdv_video', 'social', 'Rendez-vous vidéo'),
-    ('social.messagerie.rechercher', 'social', 'Rechercher dans les messages'),
+    ('social.messagerie.rechercher', 'social', 'Rechercher dans les messages')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('social.messagerie.rechercher_ami_message', 'social', 'Rechercher un ami ou un message'),
     ('social.messagerie.reduire', 'social', 'Réduire'),
     ('social.messagerie.rendez_vous', 'social', 'Rendez-vous'),
@@ -7570,10 +7795,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('themes.noms.culture', 'themes', 'Culture'),
     ('themes.noms.cybersecurite', 'themes', 'Cybersécurité'),
     ('themes.noms.decentralisation', 'themes', 'Décentralisation'),
-    ('themes.noms.democratie', 'themes', 'Démocratie')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('themes.noms.democratie', 'themes', 'Démocratie'),
     ('themes.noms.demographie', 'themes', 'Démographie'),
     ('themes.noms.desertification_degradation_terres', 'themes', 'Désertification et dégradation des terres'),
     ('themes.noms.dette_publique', 'themes', 'Dette publique'),
@@ -7851,7 +8073,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('universite.gouvernance.decouverte.factcheck.fonctions.reagir.texte', 'universite', 'Aimez les volets, réagissez par emoji et signalez les contenus trompeurs.'),
     ('universite.gouvernance.decouverte.factcheck.fonctions.reagir.titre', 'universite', 'Réagir & signaler'),
     ('universite.gouvernance.decouverte.factcheck.fonctions.sources.texte', 'universite', 'Indiquez la source d''origine et joignez une preuve (photo ou PDF).'),
-    ('universite.gouvernance.decouverte.factcheck.fonctions.sources.titre', 'universite', 'Remonter aux sources'),
+    ('universite.gouvernance.decouverte.factcheck.fonctions.sources.titre', 'universite', 'Remonter aux sources')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('universite.gouvernance.decouverte.factcheck.fonctions.verifier.texte', 'universite', 'Passez au crible articles, images, vidéos et rumeurs, à plusieurs.'),
     ('universite.gouvernance.decouverte.factcheck.fonctions.verifier.titre', 'universite', 'Vérifier ensemble'),
     ('universite.gouvernance.decouverte.factcheck.intro', 'universite', 'Sur Internet, beaucoup d''idées reçues et de fausses informations circulent sur l''Afrique. {marque} est un espace où l''on vérifie {ensemble} les contenus qui circulent, articles, images, vidéos, rumeurs, pour distinguer le vrai du faux et raconter une Afrique {fiable}.'),
@@ -8073,10 +8298,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('universite.gouvernance.modale_ideaforces.urgence', 'universite', 'Urgence'),
     ('universite.gouvernance.modale_ideaforces.urgences.critique', 'universite', 'Critique'),
     ('universite.gouvernance.modale_ideaforces.urgences.elevee', 'universite', 'Élevée'),
-    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'universite', 'Faible')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'universite', 'Faible'),
     ('universite.gouvernance.niveaux.impact.exemplaire', 'universite', 'Exemplaire'),
     ('universite.gouvernance.niveaux.impact.faible', 'universite', 'Modeste'),
     ('universite.gouvernance.niveaux.impact.fort', 'universite', 'Fort'),
@@ -8309,7 +8531,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'vidafrica', 'Sous-titres enregistrés')
 ON CONFLICT (cle) DO NOTHING;
 
--- ── Traductions : am (8230) ────────────────────────────────────────────────
+-- ── Traductions : am (8219) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'am', 'ድርጅትዎ አፍሪካንና ዲያስፖራዋን ይደግፋል? የአጋርነት ሀሳብ ያቅርቡ፤ ቡድኑ ይመልስልዎታል።'),
     ('accueil.a_propos.titre', 'am', 'ስለ AfricanS'),
@@ -10695,18 +10917,8 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.interactions.recommander_nom', 'am', '{nom} ምከር'),
     ('bibliotheque.interactions.temoignage_aide', 'am', 'ምክርዎን ለመደገፍ ምስክርነት ያክሉ (አማራጭ)።'),
     ('bibliotheque.interactions.temoignage_placeholder', 'am', 'ለምሳሌ: የማይረሳ ግንኙነት፣ ውድ ምክሮች…'),
-    ('bibliotheque.numerique.aide', 'am', 'Librafrica ምንድን ነው?'),
-    ('bibliotheque.numerique.aucun_document', 'am', 'ምንም ሰነድ አልተገኘም'),
-    ('bibliotheque.numerique.aucun_document_aide', 'am', 'ሌላ ቁልፍ ቃል ወይም ሌላ የሰነድ ዓይነት ይሞክሩ።'),
-    ('bibliotheque.numerique.cliquer_consulter', 'am', 'ለማየት ጠቅ ያድርጉ'),
-    ('bibliotheque.numerique.contribuer_texte', 'am', 'የመመረቂያ ጽሑፍ፣ የዶክትሬት ጥናት፣ ሪፖርት፣ ጥናት ወይም ኅትመት፦ ሥራዎችዎ ለብዙዎች ተደራሽ እንዲሆኑ ያስገቡ።'),
-    ('bibliotheque.numerique.contribuer_titre', 'am', 'አስተዋጽኦ ያድርጉ'),
-    ('bibliotheque.numerique.deposer', 'am', 'ሰነድ አስገባ'),
     ('bibliotheque.numerique.erreur_creation', 'am', 'ሰነዱን በመፍጠር ላይ ስህተት ተፈጥሯል።'),
     ('bibliotheque.numerique.lecture_seule', 'am', 'ለንባብ ብቻ'),
-    ('bibliotheque.numerique.meta_description', 'am', 'በሺዎች የሚቆጠሩ የአፍሪካ መጻሕፍትን እና ሰነዶችን ያግኙ።'),
-    ('bibliotheque.numerique.recherche_placeholder', 'am', 'ርዕስ፣ ደራሲ፣ ቁልፍ ቃል…'),
-    ('bibliotheque.numerique.rechercher_sr', 'am', 'ሰነድ ፈልግ'),
     ('bibliotheque.numerique.recits.lien', 'am', 'ሕያው ቤተ መጻሕፍትን ይገናኙ'),
     ('bibliotheque.numerique.recits.plus', 'am', 'ተጨማሪ ታሪኮችን ይመልከቱ'),
     ('bibliotheque.numerique.recits.texte', 'am', 'ትውስታን የሚሸከሙ ሰዎች ድምፅ፣ በፈቃዳቸው በHumantech ላይ የተቀዳ።'),
@@ -10715,7 +10927,6 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.numerique.recits.voix', 'am', 'ድምፅ'),
     ('bibliotheque.numerique.sous_titre', 'am', 'ስለ አፍሪካ ያለው ዕውቀት ሁሉ፣ በአንድ ጠቅታ ርቀት'),
     ('bibliotheque.numerique.telechargeable', 'am', 'ሊወርድ የሚችል'),
-    ('bibliotheque.numerique.titre_page', 'am', 'Librafrica: ዲጂታል ቤተ መጻሕፍት | AfricanS'),
     ('bibliotheque.rapports.auteur', 'am', 'ደራሲ'),
     ('bibliotheque.rapports.co_auteur', 'am', 'ተባባሪ ደራሲ'),
     ('bibliotheque.types_document.article_revue', 'am', 'የመጽሔት ጽሑፍ'),
@@ -10822,10 +11033,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.notifications.toutes', 'am', 'ሁሉንም ማሳወቂያዎች ተቀበል'),
     ('centres.programmation.annuler_inscription', 'am', 'ምዝገባዬን ሰርዝ'),
     ('centres.programmation.complet', 'am', 'ሞልቷል'),
-    ('centres.programmation.connectez_vous', 'am', 'ለዚህ መርሃ ግብር ለመመዝገብ እባክዎ ይግቡ።')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('centres.programmation.connectez_vous', 'am', 'ለዚህ መርሃ ግብር ለመመዝገብ እባክዎ ይግቡ።'),
     ('centres.programmation.dates', 'am', 'ቀኖች'),
     ('centres.programmation.horaire', 'am', 'ሰዓት'),
     ('centres.programmation.infos_pratiques', 'am', 'ተግባራዊ መረጃ'),
@@ -10836,7 +11044,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.introuvable', 'am', 'መርሃ ግብሩ አልተገኘም'),
     ('centres.programmation.introuvable_texte', 'am', 'ይህ መርሃ ግብር የለም ወይም ተወግዷል።'),
     ('centres.programmation.le_centre', 'am', 'ማዕከሉ'),
-    ('centres.programmation.lien_participation', 'am', 'የተሳትፎ ሊንክ'),
+    ('centres.programmation.lien_participation', 'am', 'የተሳትፎ ሊንክ')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.lieu_non_precise', 'am', 'ቦታው አልተገለጸም'),
     ('centres.programmation.meta_description_defaut', 'am', 'የባህል መርሃ ግብሩ ዝርዝሮች'),
     ('centres.programmation.places_restantes', 'am', 'ከ{total} {nombre} ቦታ ቀርቷል | ከ{total} {nombre} ቦታ ቀርቷል | ከ{total} {nombre} ቦታዎች ቀርተዋል'),
@@ -11325,10 +11536,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.applis_sur', 'am', 'መተግበሪያዎቻችን'),
     ('coquille.fenetre_apropos.autre_question', 'am', 'ሌላ ጥያቄ? ይጻፉልን'),
     ('coquille.fenetre_apropos.cette_semaine', 'am', 'በዚህ ሳምንት'),
-    ('coquille.fenetre_apropos.contact_chapeau', 'am', 'ጥያቄ፣ አስተያየት፣ ትብብር?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('coquille.fenetre_apropos.contact_chapeau', 'am', 'ጥያቄ፣ አስተያየት፣ ትብብር?'),
     ('coquille.fenetre_apropos.contact_titre', 'am', 'ያግኙን'),
     ('coquille.fenetre_apropos.devenir_sponsor', 'am', 'ስፖንሰር ይሁኑ'),
     ('coquille.fenetre_apropos.devenir_tech', 'am', 'የቴክኒክና ስትራቴጂክ አጋር ይሁኑ'),
@@ -11339,7 +11547,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q1.q', 'am', 'AfricanS ምንድነው?'),
     ('coquille.fenetre_apropos.faq.q1.r', 'am', 'አፍሪካውያንንና የአፍሪካ ዝርያዎችን በአፍሪካ ባህላዊ፣ ኢኮኖሚያዊና ሳይንሳዊ እሴቶች ዙሪያ የሚያሰባስብ ዓለም አቀፍ መረብ፣ ለአህጉሩ ዘላቂ ልማት።'),
     ('coquille.fenetre_apropos.faq.q2.geste', 'am', 'መለያ ይፍጠሩ'),
-    ('coquille.fenetre_apropos.faq.q2.q', 'am', 'እንዴት መመዝገብ እችላለሁ?'),
+    ('coquille.fenetre_apropos.faq.q2.q', 'am', 'እንዴት መመዝገብ እችላለሁ?')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q2.r', 'am', '«ግባ»ን ይንኩ፣ ከዚያ «መለያ ይፍጠሩ»። የማረጋገጫ ኢሜይል መለያዎን ያነቃል።'),
     ('coquille.fenetre_apropos.faq.q3.q', 'am', 'መድረኩ ነጻ ነው?'),
     ('coquille.fenetre_apropos.faq.q3.r', 'am', 'አዎ፣ ለአባላት፦ ምዝገባና መሠረታዊ ተግባራት ነጻ ናቸው። መድረኩ በአባላቱ በጎ ፈቃደኝነትና በአጋሮቹ ድጋፍ ይኖራል።'),
@@ -11828,10 +12039,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forum.titre_page', 'am', 'ፎረም: ዝግጅቶች እና ስብሰባዎች | AfricanS'),
     ('evenements.forum.voir_evenements', 'am', 'ዝግጅቶችን አሳይ'),
     ('evenements.forums.aucune_publication', 'am', 'ምንም ልጥፍ አልተገኘም'),
-    ('evenements.forums.detail', 'am', 'ዝርዝር')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('evenements.forums.detail', 'am', 'ዝርዝር'),
     ('evenements.forums.faire_publication', 'am', 'ልጥፍ ለጥፍ'),
     ('evenements.forums.fil_evenements', 'am', 'ዝግጅቶች'),
     ('evenements.forums.fil_forums', 'am', 'ፎረሞች'),
@@ -11842,7 +12050,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forums.titre_page', 'am', 'ፎረሞች - የእሴቶች ምዝገባ | AfricanS'),
     ('evenements.forums.titre_page_detail', 'am', 'የፎረም ዝርዝር | AfricanS'),
     ('evenements.liste.annee', 'am', 'ዓመት'),
-    ('evenements.liste.aucun', 'am', 'ምንም ዝግጅት አልተገኘም'),
+    ('evenements.liste.aucun', 'am', 'ምንም ዝግጅት አልተገኘም')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.liste.aucun_aide', 'am', 'ማጣሪያዎችዎን ለመቀየር ይሞክሩ፣ ወይም አዲስ ዝግጅት ያቅርቡ።'),
     ('evenements.liste.carte', 'am', 'ካርታ'),
     ('evenements.liste.cliquez_territoire', 'am', 'ዝግጅቶቹን ለማየት ጎልቶ የሚታይ ግዛትን ጠቅ ያድርጉ።'),
@@ -12331,10 +12542,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.etat.suspendu', 'am', 'ታግዷል'),
     ('factcheck.etat.verification', 'am', 'En vérification'),
     ('factcheck.etat.vote', 'am', 'Vote ouvert'),
-    ('factcheck.fiche.aidez', 'am', 'Aidez à déconstruire cette idée')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('factcheck.fiche.aidez', 'am', 'Aidez à déconstruire cette idée'),
     ('factcheck.fiche.ajouter', 'am', 'Ajouter mon argument'),
     ('factcheck.fiche.argument', 'am', 'Votre argument, et le lien de votre source'),
     ('factcheck.fiche.cachee', 'am', 'L’auteur a déjà donné sa réponse. Elle reste cachée tant que vous ne la demandez pas, et jusqu’à la fin d’un vote ouvert.'),
@@ -12345,7 +12553,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.message', 'am', '« {phrase} » Vrai ou faux ? La réponse est sur Afrofactcheck.'),
     ('factcheck.fiche.motif', 'am', 'L’équipe écrit :'),
     ('factcheck.fiche.partager', 'am', 'ያጋሩ'),
-    ('factcheck.fiche.pas_vue', 'am', 'Vrai ou faux ? Faites-vous votre idée avant de voir la réponse.'),
+    ('factcheck.fiche.pas_vue', 'am', 'Vrai ou faux ? Faites-vous votre idée avant de voir la réponse.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.signaler', 'am', 'Signaler une erreur'),
     ('factcheck.fiche.source', 'am', 'ምንጩ፦'),
     ('factcheck.fiche.voir', 'am', 'መልሱን ይመልከቱ'),
@@ -12834,10 +13045,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.apercu', 'am', 'ታሪክዎ እዚህ ይጻፋል።'),
     ('goodways.raconter.bornes', 'am', 'ከ15 እስከ 500 ፊደላት'),
     ('goodways.raconter.carnet', 'am', 'የማስታወሻ ገጼ'),
-    ('goodways.raconter.change', 'am', 'ምን ተለወጠ?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('goodways.raconter.change', 'am', 'ምን ተለወጠ?'),
     ('goodways.raconter.change_ex', 'am', 'በየሳምንቱ 20 ልጆች ይመጣሉ።'),
     ('goodways.raconter.commencer', 'am', 'ለመጀመር'),
     ('goodways.raconter.compte', 'am', '{n} ከ500'),
@@ -12848,7 +13056,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.enlever', 'am', 'አስወግድ'),
     ('goodways.raconter.envoi', 'am', 'በመላክ ላይ…'),
     ('goodways.raconter.envoyer', 'am', 'ላክ'),
-    ('goodways.raconter.etape.effet', 'am', 'ውጤቱ'),
+    ('goodways.raconter.etape.effet', 'am', 'ውጤቱ')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.etape.preuve', 'am', 'ማስረጃው'),
     ('goodways.raconter.etape.recit', 'am', 'ታሪኩ'),
     ('goodways.raconter.etapes', 'am', 'ደረጃዎች'),
@@ -13337,10 +13548,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.ami_a_defier', 'am', 'የሚገጥሙት ጓደኛ'),
     ('jeu.proposer_duel.aucun_ami', 'am', 'ግጥሚያ የሚጋበዘው ጓደኛ ብቻ ነው፣ እና እስካሁን ጓደኛ የለዎትም።'),
     ('jeu.proposer_duel.chargement_amis', 'am', 'ጓደኞችዎን በመጫን ላይ…'),
-    ('jeu.proposer_duel.comment', 'am', 'እንዴት?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('jeu.proposer_duel.comment', 'am', 'እንዴት?'),
     ('jeu.proposer_duel.echec', 'am', 'ፈተናውን መላክ አልተቻለም።'),
     ('jeu.proposer_duel.intro', 'am', 'ተመሳሳይ ተከታታይ ትጫወታላችሁ፣ እያንዳንዱ በፈለገው ጊዜ። ውጤቱ ሁለታችሁም ስትጫወቱ ይወጣል።'),
     ('jeu.proposer_duel.lancer', 'am', 'ፈተናውን ጀምር'),
@@ -13351,7 +13559,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.module', 'am', 'በየትኛው ሞጁል?'),
     ('jeu.proposer_duel.qui', 'am', 'ማንን ይግጠሙ?'),
     ('jeu.proposer_duel.titre', 'am', 'ጓደኛን ግጠም'),
-    ('jeu.proposer_duel.trouver_membres', 'am', 'አባላትን ፈልግ'),
+    ('jeu.proposer_duel.trouver_membres', 'am', 'አባላትን ፈልግ')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.rang.suffixe.autre', 'am', 'ኛ'),
     ('jeu.rang.suffixe.deux', 'am', 'ኛ'),
     ('jeu.rang.suffixe.premier', 'am', 'ኛ'),
@@ -13840,10 +14051,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.rechercher', 'am', 'ፈልግ'),
     ('media.gestion_equipe.remonter', 'am', 'ወደ ላይ አንቀሳቅስ'),
     ('media.gestion_equipe.retirer', 'am', 'ይህን ሰው አንሳ'),
-    ('media.gestion_equipe.suffixe_ordinal.few', 'am', 'ኛ')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('media.gestion_equipe.suffixe_ordinal.few', 'am', 'ኛ'),
     ('media.gestion_equipe.suffixe_ordinal.many', 'am', 'ኛ'),
     ('media.gestion_equipe.suffixe_ordinal.one', 'am', 'ኛ'),
     ('media.gestion_equipe.suffixe_ordinal.other', 'am', 'ኛ'),
@@ -13854,7 +14062,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.videe', 'am', 'ቡድኑ ባዶ ሆኗል።'),
     ('media.grille.ajouter', 'am', 'የጊዜ ክፍተት አክል'),
     ('media.grille.ajouter_jour', 'am', 'በ{jour} የጊዜ ክፍተት አክል'),
-    ('media.grille.aucun', 'am', 'ምንም የጊዜ ክፍተት የለም።'),
+    ('media.grille.aucun', 'am', 'ምንም የጊዜ ክፍተት የለም።')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.grille.cadence', 'am', 'ድግግሞሽ {cadence}'),
     ('media.grille.chaque_semaine', 'am', 'በየሳምንቱ'),
     ('media.grille.choisir_programme', 'am', 'ፕሮግራም ይምረጡ…'),
@@ -14343,10 +14554,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.appli.pied', 'am', 'ጓደኞችዎ፣ ፍላጎቶችዎ እና ማሳወቂያዎችዎ ከማያ ገጽ ወደ ማያ ገጽ ይከተሉዎታል።'),
     ('menu.appli.sur', 'am', 'የAfricanS መተግበሪያ'),
     ('menu.appli.titre', 'am', 'በየቦታው ከእርስዎ ጋር'),
-    ('menu.appli.web', 'am', 'በድር ላይ')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('menu.appli.web', 'am', 'በድር ላይ'),
     ('menu.apps.africalive.description', 'am', 'ለአፍሪካ ውህደት እና ሥራ ፈጠራ የቀጥታ ዝግጅቶች'),
     ('menu.apps.africalive.label', 'am', 'Africalive'),
     ('menu.apps.africans_international.description', 'am', 'ፈጠራዎች እና ሥራ ፈጠራ'),
@@ -14357,7 +14565,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afripulse.label', 'am', 'Afripulse'),
     ('menu.apps.afroculture.description', 'am', 'ድንበር ተሻጋሪ የአፍሪካ ባህላዊ ቅርስን ማስተዋወቅ'),
     ('menu.apps.afroculture.label', 'am', 'Afroculture'),
-    ('menu.apps.afrolang.description', 'am', 'የአካባቢ ቋንቋዎችን መጠበቅ'),
+    ('menu.apps.afrolang.description', 'am', 'የአካባቢ ቋንቋዎችን መጠበቅ')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afrolang.label', 'am', 'Afrolang'),
     ('menu.apps.afrozmarket.description', 'am', 'AfCFTAን የሚያፋጥን ዲጂታል ገበያ'),
     ('menu.apps.afrozmarket.label', 'am', 'AfroZmarket'),
@@ -14846,10 +15057,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sites.proposer_emblematique', 'am', 'ታዋቂ ቦታ አቅርብ'),
     ('opportunite.sites.proposer_prive', 'am', 'የግል ቦታ አቅርብ'),
     ('opportunite.sites.titre', 'am', 'የቱሪስት መስህቦች'),
-    ('opportunite.sites.tous_types', 'am', 'ሁሉም ዓይነቶች')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('opportunite.sites.tous_types', 'am', 'ሁሉም ዓይነቶች'),
     ('opportunite.sites.tous_villages', 'am', 'ሁሉም መንደሮች'),
     ('opportunite.sites.toutes_villes', 'am', 'ሁሉም ከተሞች'),
     ('opportunite.sous_types.agriculture_touristique', 'am', 'የቱሪዝም ግብርና'),
@@ -14860,7 +15068,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.hotel', 'am', 'ሆቴል'),
     ('opportunite.sous_types.immeuble_edifice', 'am', 'ሕንጻ'),
     ('opportunite.sous_types.mer_riviere', 'am', 'ባሕር / ወንዝ'),
-    ('opportunite.sous_types.monument', 'am', 'ሐውልት'),
+    ('opportunite.sous_types.monument', 'am', 'ሐውልት')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.mosquee', 'am', 'መስጊድ'),
     ('opportunite.sous_types.parc_naturel', 'am', 'የተፈጥሮ ፓርክ'),
     ('opportunite.sous_types.plage', 'am', 'የባሕር ዳርቻ'),
@@ -15349,10 +15560,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.liste.type_programme', 'am', 'የፕሮግራም ዓይነት'),
     ('sabbatique.liste.zone', 'am', 'ቀጠና'),
     ('sabbatique.liste.zones.afrique', 'am', 'አፍሪካ'),
-    ('sabbatique.liste.zones.hors_afrique', 'am', 'ከአፍሪካ ውጭ')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('sabbatique.liste.zones.hors_afrique', 'am', 'ከአፍሪካ ውጭ'),
     ('sabbatique.liste.zones.tout', 'am', 'ዓለም አቀፍ'),
     ('sabbatique.mes_echanges.gerer', 'am', 'ማመልከቻዎችን አስተዳድር'),
     ('sabbatique.mes_echanges.nb_candidatures', 'am', 'ምንም ማመልከቻ የለም | {n} ማመልከቻ | {n} ማመልከቻዎች'),
@@ -15363,7 +15571,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.aide', 'am', 'Sabbafrica ምንድን ነው?'),
     ('sabbatique.presentation.ce_que_vous_pouvez', 'am', 'እዚህ ማድረግ የሚችሉት'),
     ('sabbatique.presentation.compris', 'am', 'ገብቶኛል'),
-    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'am', 'ማመልከቻዎን እና CVዎን በማስገባት ለፍላጎቱ ምላሽ ይስጡ።'),
+    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'am', 'ማመልከቻዎን እና CVዎን በማስገባት ለፍላጎቱ ምላሽ ይስጡ።')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.fonctionnalites.candidater_titre', 'am', 'ለተልዕኮ ያመልክቱ'),
     ('sabbatique.presentation.fonctionnalites.organiser_texte', 'am', 'የሥራውን ቆይታ፣ ቀናት እና የወጪ ሽፋን ሁኔታዎችን ይግለጹ።'),
     ('sabbatique.presentation.fonctionnalites.organiser_titre', 'am', 'ተልዕኮውን ያደራጁ'),
@@ -15852,10 +16063,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.culture', 'am', 'ባህል'),
     ('themes.noms.cybersecurite', 'am', 'የሳይበር ደህንነት'),
     ('themes.noms.decentralisation', 'am', 'ያልተማከለ አስተዳደር'),
-    ('themes.noms.democratie', 'am', 'ዴሞክራሲ')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('themes.noms.democratie', 'am', 'ዴሞክራሲ'),
     ('themes.noms.demographie', 'am', 'ሥነ ሕዝብ'),
     ('themes.noms.desertification_degradation_terres', 'am', 'በረሃማነት እና የመሬት መራቆት'),
     ('themes.noms.dette_publique', 'am', 'የመንግሥት ዕዳ'),
@@ -15866,7 +16074,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.droits_consommateurs', 'am', 'የሸማቾች መብት'),
     ('themes.noms.droits_humains', 'am', 'ሰብአዊ መብቶች'),
     ('themes.noms.eau_potable', 'am', 'የመጠጥ ውሃ'),
-    ('themes.noms.economie_bleue', 'am', 'ሰማያዊ ኢኮኖሚ (ውቅያኖሶች፣ ሐይቆች፣ ወንዞች)'),
+    ('themes.noms.economie_bleue', 'am', 'ሰማያዊ ኢኮኖሚ (ውቅያኖሶች፣ ሐይቆች፣ ወንዞች)')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.economie_circulaire', 'am', 'ክብ ኢኮኖሚ'),
     ('themes.noms.economie_culturelle_creative', 'am', 'የባህል እና የፈጠራ ኢኮኖሚ'),
     ('themes.noms.economie_numerique', 'am', 'ዲጂታል ኢኮኖሚ'),
@@ -16355,10 +16566,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.modale_ideaforces.urgence', 'am', 'አጣዳፊነት'),
     ('universite.gouvernance.modale_ideaforces.urgences.critique', 'am', 'እጅግ አሳሳቢ'),
     ('universite.gouvernance.modale_ideaforces.urgences.elevee', 'am', 'ከፍተኛ'),
-    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'am', 'ዝቅተኛ')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'am', 'ዝቅተኛ'),
     ('universite.gouvernance.niveaux.impact.exemplaire', 'am', 'አርአያ የሆነ'),
     ('universite.gouvernance.niveaux.impact.faible', 'am', 'መጠነኛ'),
     ('universite.gouvernance.niveaux.impact.fort', 'am', 'ጠንካራ'),
@@ -16369,7 +16577,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.partage.vous_partagez', 'am', '{titre}ን በማህበረሰቡ ግድግዳ ላይ እያጋሩ ነው።'),
     ('universite.gouvernance.reactions.coeur', 'am', 'ልብ'),
     ('universite.gouvernance.reactions.jaime_pas', 'am', 'አልወደድኩትም'),
-    ('universite.gouvernance.reactions.pouce', 'am', 'ወድጄዋለሁ'),
+    ('universite.gouvernance.reactions.pouce', 'am', 'ወድጄዋለሁ')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.reactions.rire', 'am', 'አሳቀኝ'),
     ('universite.gouvernance.signalement.confirmer', 'am', 'ይህንን ልጥፍ ተገቢ ያልሆነ ወይም አሳሳች ብለው ሪፖርት ያደርጋሉ?'),
     ('universite.gouvernance.signalement.deja_signale', 'am', 'ይህንን ልጥፍ ቀደም ሲል ሪፖርት አድርገዋል።'),
@@ -16591,7 +16802,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'am', 'የተቀመጡ የትርጉም ጽሑፎች')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : ar (8230) ────────────────────────────────────────────────
+-- ── Traductions : ar (8219) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'ar', 'هل تدعم منظمتكم أفريقيا ومغتربيها؟ اقترحوا شراكة وسيرد عليكم الفريق.'),
     ('accueil.a_propos.titre', 'ar', 'عن AfricanS'),
@@ -18977,18 +19188,8 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.interactions.recommander_nom', 'ar', 'التوصية بـ {nom}'),
     ('bibliotheque.interactions.temoignage_aide', 'ar', 'أضف شهادة (اختيارية) لدعم توصيتك.'),
     ('bibliotheque.interactions.temoignage_placeholder', 'ar', 'مثال: لقاء مؤثر، نصائح قيّمة…'),
-    ('bibliotheque.numerique.aide', 'ar', 'ما هو Librafrica؟'),
-    ('bibliotheque.numerique.aucun_document', 'ar', 'لم يُعثر على أي وثيقة'),
-    ('bibliotheque.numerique.aucun_document_aide', 'ar', 'جرّب كلمة مفتاحية أخرى أو نوع وثيقة آخر.'),
-    ('bibliotheque.numerique.cliquer_consulter', 'ar', 'انقر للاطلاع'),
-    ('bibliotheque.numerique.contribuer_texte', 'ar', 'مذكرة، أطروحة، تقرير، دراسة أو منشور: أودِع أعمالك لإتاحتها لأكبر عدد من الناس.'),
-    ('bibliotheque.numerique.contribuer_titre', 'ar', 'المساهمة'),
-    ('bibliotheque.numerique.deposer', 'ar', 'إيداع وثيقة'),
     ('bibliotheque.numerique.erreur_creation', 'ar', 'خطأ أثناء إنشاء الوثيقة.'),
     ('bibliotheque.numerique.lecture_seule', 'ar', 'للقراءة فقط'),
-    ('bibliotheque.numerique.meta_description', 'ar', 'اطّلع على آلاف الكتب والوثائق الأفريقية.'),
-    ('bibliotheque.numerique.recherche_placeholder', 'ar', 'العنوان، المؤلف، كلمة مفتاحية…'),
-    ('bibliotheque.numerique.rechercher_sr', 'ar', 'ابحث عن وثيقة'),
     ('bibliotheque.numerique.recits.lien', 'ar', 'التقِ بمكتبة حيّة'),
     ('bibliotheque.numerique.recits.plus', 'ar', 'عرض المزيد من الحكايات'),
     ('bibliotheque.numerique.recits.texte', 'ar', 'أصوات من يحملون الذاكرة، مسجّلة بموافقتهم على Humantech.'),
@@ -18997,7 +19198,6 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.numerique.recits.voix', 'ar', 'صوت'),
     ('bibliotheque.numerique.sous_titre', 'ar', 'كل المعرفة عن أفريقيا، على بُعد نقرة'),
     ('bibliotheque.numerique.telechargeable', 'ar', 'قابل للتنزيل'),
-    ('bibliotheque.numerique.titre_page', 'ar', 'Librafrica: المكتبة الرقمية | AfricanS'),
     ('bibliotheque.rapports.auteur', 'ar', 'مؤلف'),
     ('bibliotheque.rapports.co_auteur', 'ar', 'مؤلف مشارك'),
     ('bibliotheque.types_document.article_revue', 'ar', 'مقال في مجلة'),
@@ -19104,10 +19304,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.notifications.toutes', 'ar', 'تلقي جميع الإشعارات'),
     ('centres.programmation.annuler_inscription', 'ar', 'إلغاء تسجيلي'),
     ('centres.programmation.complet', 'ar', 'مكتمل'),
-    ('centres.programmation.connectez_vous', 'ar', 'سجّل الدخول للتسجيل في هذا البرنامج.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('centres.programmation.connectez_vous', 'ar', 'سجّل الدخول للتسجيل في هذا البرنامج.'),
     ('centres.programmation.dates', 'ar', 'التواريخ'),
     ('centres.programmation.horaire', 'ar', 'المواعيد'),
     ('centres.programmation.infos_pratiques', 'ar', 'معلومات عملية'),
@@ -19118,7 +19315,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.introuvable', 'ar', 'البرنامج غير موجود'),
     ('centres.programmation.introuvable_texte', 'ar', 'هذا البرنامج غير موجود أو تمت إزالته.'),
     ('centres.programmation.le_centre', 'ar', 'المركز'),
-    ('centres.programmation.lien_participation', 'ar', 'رابط المشاركة'),
+    ('centres.programmation.lien_participation', 'ar', 'رابط المشاركة')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.lieu_non_precise', 'ar', 'المكان غير محدد'),
     ('centres.programmation.meta_description_defaut', 'ar', 'تفاصيل البرنامج الثقافي'),
     ('centres.programmation.places_restantes', 'ar', '{nombre} مقعد متبقٍّ من {total} | {nombre} مقعد متبقٍّ من {total} | {nombre} مقاعد متبقية من {total}'),
@@ -19607,10 +19807,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.applis_sur', 'ar', 'تطبيقاتنا'),
     ('coquille.fenetre_apropos.autre_question', 'ar', 'سؤال آخر؟ راسلونا'),
     ('coquille.fenetre_apropos.cette_semaine', 'ar', 'هذا الأسبوع'),
-    ('coquille.fenetre_apropos.contact_chapeau', 'ar', 'سؤال، اقتراح، تعاون؟')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('coquille.fenetre_apropos.contact_chapeau', 'ar', 'سؤال، اقتراح، تعاون؟'),
     ('coquille.fenetre_apropos.contact_titre', 'ar', 'اتصل بنا'),
     ('coquille.fenetre_apropos.devenir_sponsor', 'ar', 'كن راعيًا'),
     ('coquille.fenetre_apropos.devenir_tech', 'ar', 'كن شريكًا تقنيًا واستراتيجيًا'),
@@ -19621,7 +19818,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q1.q', 'ar', 'ما هي AfricanS؟'),
     ('coquille.fenetre_apropos.faq.q1.r', 'ar', 'شبكة دولية تجمع الأفارقة والمنحدرين من أصل أفريقي حول القيم الثقافية والاقتصادية والعلمية لأفريقيا، من أجل تنمية مستدامة للقارة.'),
     ('coquille.fenetre_apropos.faq.q2.geste', 'ar', 'إنشاء حساب'),
-    ('coquille.fenetre_apropos.faq.q2.q', 'ar', 'كيف أسجّل؟'),
+    ('coquille.fenetre_apropos.faq.q2.q', 'ar', 'كيف أسجّل؟')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q2.r', 'ar', 'اضغط على «تسجيل الدخول» ثم «إنشاء حساب». رسالة تحقق بالبريد الإلكتروني تفعّل حسابك.'),
     ('coquille.fenetre_apropos.faq.q3.q', 'ar', 'هل المنصة مجانية؟'),
     ('coquille.fenetre_apropos.faq.q3.r', 'ar', 'نعم للأعضاء: التسجيل والوظائف الأساسية مجانية. تعيش المنصة من تطوع أعضائها ودعم شركائها.'),
@@ -20110,10 +20310,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forum.titre_page', 'ar', 'المنتدى: الفعاليات واللقاءات | AfricanS'),
     ('evenements.forum.voir_evenements', 'ar', 'عرض الفعاليات'),
     ('evenements.forums.aucune_publication', 'ar', 'لم يُعثر على أي منشور'),
-    ('evenements.forums.detail', 'ar', 'التفاصيل')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('evenements.forums.detail', 'ar', 'التفاصيل'),
     ('evenements.forums.faire_publication', 'ar', 'إنشاء منشور'),
     ('evenements.forums.fil_evenements', 'ar', 'الفعاليات'),
     ('evenements.forums.fil_forums', 'ar', 'المنتديات'),
@@ -20124,7 +20321,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forums.titre_page', 'ar', 'المنتديات - تدوين القيم | AfricanS'),
     ('evenements.forums.titre_page_detail', 'ar', 'تفاصيل المنتدى | AfricanS'),
     ('evenements.liste.annee', 'ar', 'السنة'),
-    ('evenements.liste.aucun', 'ar', 'لم يُعثر على أي فعالية'),
+    ('evenements.liste.aucun', 'ar', 'لم يُعثر على أي فعالية')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.liste.aucun_aide', 'ar', 'جرّب تعديل عوامل التصفية، أو اقترح فعالية جديدة.'),
     ('evenements.liste.carte', 'ar', 'خريطة'),
     ('evenements.liste.cliquez_territoire', 'ar', 'انقر على إقليم مُبرَز لعرض فعالياته.'),
@@ -20613,10 +20813,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.etat.suspendu', 'ar', 'موقوف'),
     ('factcheck.etat.verification', 'ar', 'قيد التحقق'),
     ('factcheck.etat.vote', 'ar', 'التصويت مفتوح'),
-    ('factcheck.fiche.aidez', 'ar', 'ساعد في تفكيك هذه الفكرة')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('factcheck.fiche.aidez', 'ar', 'ساعد في تفكيك هذه الفكرة'),
     ('factcheck.fiche.ajouter', 'ar', 'أضف حجتي'),
     ('factcheck.fiche.argument', 'ar', 'حجتك ورابط مصدرك'),
     ('factcheck.fiche.cachee', 'ar', 'قدّم صاحب الموضوع جوابه. يبقى مخفيا حتى تطلبه وحتى نهاية أي تصويت مفتوح.'),
@@ -20627,7 +20824,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.message', 'ar', '«{phrase}» صح أم خطأ؟ الجواب على Afrofactcheck.'),
     ('factcheck.fiche.motif', 'ar', 'يكتب الفريق:'),
     ('factcheck.fiche.partager', 'ar', 'شارك'),
-    ('factcheck.fiche.pas_vue', 'ar', 'صح أم خطأ؟ كوّن رأيك قبل رؤية الجواب.'),
+    ('factcheck.fiche.pas_vue', 'ar', 'صح أم خطأ؟ كوّن رأيك قبل رؤية الجواب.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.signaler', 'ar', 'أبلغ عن خطأ'),
     ('factcheck.fiche.source', 'ar', 'المصدر:'),
     ('factcheck.fiche.voir', 'ar', 'عرض الجواب'),
@@ -21116,10 +21316,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.apercu', 'ar', 'تُكتب حكايتكم هنا.'),
     ('goodways.raconter.bornes', 'ar', 'بين 15 و500 حرف'),
     ('goodways.raconter.carnet', 'ar', 'صفحتي في الدفتر'),
-    ('goodways.raconter.change', 'ar', 'ما الذي تغيّر؟')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('goodways.raconter.change', 'ar', 'ما الذي تغيّر؟'),
     ('goodways.raconter.change_ex', 'ar', 'يأتي 20 طفلًا كل أسبوع.'),
     ('goodways.raconter.commencer', 'ar', 'للبدء'),
     ('goodways.raconter.compte', 'ar', '{n} من 500'),
@@ -21130,7 +21327,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.enlever', 'ar', 'إزالة'),
     ('goodways.raconter.envoi', 'ar', 'جارٍ الإرسال…'),
     ('goodways.raconter.envoyer', 'ar', 'إرسال'),
-    ('goodways.raconter.etape.effet', 'ar', 'الأثر'),
+    ('goodways.raconter.etape.effet', 'ar', 'الأثر')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.etape.preuve', 'ar', 'الدليل'),
     ('goodways.raconter.etape.recit', 'ar', 'الحكاية'),
     ('goodways.raconter.etapes', 'ar', 'المراحل'),
@@ -21619,10 +21819,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.ami_a_defier', 'ar', 'الصديق المراد تحديه'),
     ('jeu.proposer_duel.aucun_ami', 'ar', 'لا يمكن تحدي إلا صديق أو صديقة، وليس لديك أصدقاء بعد.'),
     ('jeu.proposer_duel.chargement_amis', 'ar', 'جارٍ تحميل أصدقائك…'),
-    ('jeu.proposer_duel.comment', 'ar', 'كيف؟')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('jeu.proposer_duel.comment', 'ar', 'كيف؟'),
     ('jeu.proposer_duel.echec', 'ar', 'تعذّر إرسال التحدي.'),
     ('jeu.proposer_duel.intro', 'ar', 'تلعبان السلسلة نفسها، وكلٌّ متى شاء. تظهر النتيجة عندما تلعبان كلاكما.'),
     ('jeu.proposer_duel.lancer', 'ar', 'إطلاق التحدي'),
@@ -21633,7 +21830,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.module', 'ar', 'في أي وحدة؟'),
     ('jeu.proposer_duel.qui', 'ar', 'من تتحدى؟'),
     ('jeu.proposer_duel.titre', 'ar', 'تحدّي صديق'),
-    ('jeu.proposer_duel.trouver_membres', 'ar', 'البحث عن أعضاء'),
+    ('jeu.proposer_duel.trouver_membres', 'ar', 'البحث عن أعضاء')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.rang.suffixe.autre', 'ar', '‏'),
     ('jeu.rang.suffixe.deux', 'ar', '‏'),
     ('jeu.rang.suffixe.premier', 'ar', '‏'),
@@ -22122,10 +22322,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.rechercher', 'ar', 'بحث'),
     ('media.gestion_equipe.remonter', 'ar', 'رفع'),
     ('media.gestion_equipe.retirer', 'ar', 'إزالة هذا الشخص'),
-    ('media.gestion_equipe.suffixe_ordinal.few', 'ar', 'رقم')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('media.gestion_equipe.suffixe_ordinal.few', 'ar', 'رقم'),
     ('media.gestion_equipe.suffixe_ordinal.many', 'ar', 'رقم'),
     ('media.gestion_equipe.suffixe_ordinal.one', 'ar', 'رقم'),
     ('media.gestion_equipe.suffixe_ordinal.other', 'ar', 'رقم'),
@@ -22136,7 +22333,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.videe', 'ar', 'تم إفراغ الفريق.'),
     ('media.grille.ajouter', 'ar', 'إضافة فترة'),
     ('media.grille.ajouter_jour', 'ar', 'إضافة فترة يوم {jour}'),
-    ('media.grille.aucun', 'ar', 'لا توجد فترات.'),
+    ('media.grille.aucun', 'ar', 'لا توجد فترات.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.grille.cadence', 'ar', 'الإيقاع {cadence}'),
     ('media.grille.chaque_semaine', 'ar', 'كل أسبوع'),
     ('media.grille.choisir_programme', 'ar', 'اختر برنامجًا…'),
@@ -22625,10 +22825,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.appli.pied', 'ar', 'أصدقاؤك واهتماماتك وإشعاراتك تتبعك من شاشة إلى أخرى.'),
     ('menu.appli.sur', 'ar', 'تطبيق AfricanS'),
     ('menu.appli.titre', 'ar', 'معك في كل مكان'),
-    ('menu.appli.web', 'ar', 'على الويب')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('menu.appli.web', 'ar', 'على الويب'),
     ('menu.apps.africalive.description', 'ar', 'فعاليات مباشرة من أجل التكامل وريادة الأعمال في أفريقيا'),
     ('menu.apps.africalive.label', 'ar', 'Africalive'),
     ('menu.apps.africans_international.description', 'ar', 'ابتكارات وريادة أعمال'),
@@ -22639,7 +22836,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afripulse.label', 'ar', 'Afripulse'),
     ('menu.apps.afroculture.description', 'ar', 'تعزيز التراث الثقافي الأفريقي العابر للحدود'),
     ('menu.apps.afroculture.label', 'ar', 'Afroculture'),
-    ('menu.apps.afrolang.description', 'ar', 'صون اللغات المحلية'),
+    ('menu.apps.afrolang.description', 'ar', 'صون اللغات المحلية')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afrolang.label', 'ar', 'Afrolang'),
     ('menu.apps.afrozmarket.description', 'ar', 'سوق رقمية لتسريع منطقة التجارة الحرة القارية الأفريقية (ZLECAF)'),
     ('menu.apps.afrozmarket.label', 'ar', 'AfroZmarket'),
@@ -23128,10 +23328,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sites.proposer_emblematique', 'ar', 'اقتراح موقع رمزي'),
     ('opportunite.sites.proposer_prive', 'ar', 'اقتراح موقع خاص'),
     ('opportunite.sites.titre', 'ar', 'المواقع السياحية'),
-    ('opportunite.sites.tous_types', 'ar', 'جميع الأنواع')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('opportunite.sites.tous_types', 'ar', 'جميع الأنواع'),
     ('opportunite.sites.tous_villages', 'ar', 'جميع القرى'),
     ('opportunite.sites.toutes_villes', 'ar', 'جميع المدن'),
     ('opportunite.sous_types.agriculture_touristique', 'ar', 'زراعة سياحية'),
@@ -23142,7 +23339,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.hotel', 'ar', 'فندق'),
     ('opportunite.sous_types.immeuble_edifice', 'ar', 'مبنى / صرح'),
     ('opportunite.sous_types.mer_riviere', 'ar', 'بحر / نهر'),
-    ('opportunite.sous_types.monument', 'ar', 'معلم'),
+    ('opportunite.sous_types.monument', 'ar', 'معلم')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.mosquee', 'ar', 'مسجد'),
     ('opportunite.sous_types.parc_naturel', 'ar', 'منتزه طبيعي'),
     ('opportunite.sous_types.plage', 'ar', 'شاطئ'),
@@ -23631,10 +23831,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.liste.type_programme', 'ar', 'نوع البرنامج'),
     ('sabbatique.liste.zone', 'ar', 'المنطقة'),
     ('sabbatique.liste.zones.afrique', 'ar', 'أفريقيا'),
-    ('sabbatique.liste.zones.hors_afrique', 'ar', 'خارج أفريقيا')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('sabbatique.liste.zones.hors_afrique', 'ar', 'خارج أفريقيا'),
     ('sabbatique.liste.zones.tout', 'ar', 'عالمي'),
     ('sabbatique.mes_echanges.gerer', 'ar', 'إدارة الترشيحات'),
     ('sabbatique.mes_echanges.nb_candidatures', 'ar', 'لا ترشيحات | {n} ترشيح | {n} ترشيحات'),
@@ -23645,7 +23842,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.aide', 'ar', 'ما هي Sabbafrica؟'),
     ('sabbatique.presentation.ce_que_vous_pouvez', 'ar', 'ما يمكنك فعله'),
     ('sabbatique.presentation.compris', 'ar', 'فهمت'),
-    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'ar', 'استجب لاحتياج بتقديم ترشحك وسيرتك الذاتية.'),
+    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'ar', 'استجب لاحتياج بتقديم ترشحك وسيرتك الذاتية.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.fonctionnalites.candidater_titre', 'ar', 'الترشح لمهمة'),
     ('sabbatique.presentation.fonctionnalites.organiser_texte', 'ar', 'حدّد المدة والتواريخ وشروط التكفل بالتدخل.'),
     ('sabbatique.presentation.fonctionnalites.organiser_titre', 'ar', 'تنظيم المهمة'),
@@ -24134,10 +24334,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.culture', 'ar', 'الثقافة'),
     ('themes.noms.cybersecurite', 'ar', 'الأمن السيبراني'),
     ('themes.noms.decentralisation', 'ar', 'اللامركزية'),
-    ('themes.noms.democratie', 'ar', 'الديمقراطية')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('themes.noms.democratie', 'ar', 'الديمقراطية'),
     ('themes.noms.demographie', 'ar', 'السكان والديموغرافيا'),
     ('themes.noms.desertification_degradation_terres', 'ar', 'التصحر وتدهور الأراضي'),
     ('themes.noms.dette_publique', 'ar', 'الدين العام'),
@@ -24148,7 +24345,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.droits_consommateurs', 'ar', 'حقوق المستهلكين'),
     ('themes.noms.droits_humains', 'ar', 'حقوق الإنسان'),
     ('themes.noms.eau_potable', 'ar', 'مياه الشرب'),
-    ('themes.noms.economie_bleue', 'ar', 'الاقتصاد الأزرق (المحيطات والبحيرات والأنهار)'),
+    ('themes.noms.economie_bleue', 'ar', 'الاقتصاد الأزرق (المحيطات والبحيرات والأنهار)')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.economie_circulaire', 'ar', 'الاقتصاد الدائري'),
     ('themes.noms.economie_culturelle_creative', 'ar', 'الاقتصاد الثقافي والإبداعي'),
     ('themes.noms.economie_numerique', 'ar', 'الاقتصاد الرقمي'),
@@ -24637,10 +24837,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.modale_ideaforces.urgence', 'ar', 'الإلحاح'),
     ('universite.gouvernance.modale_ideaforces.urgences.critique', 'ar', 'حرج'),
     ('universite.gouvernance.modale_ideaforces.urgences.elevee', 'ar', 'مرتفع'),
-    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'ar', 'منخفض')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'ar', 'منخفض'),
     ('universite.gouvernance.niveaux.impact.exemplaire', 'ar', 'نموذجي'),
     ('universite.gouvernance.niveaux.impact.faible', 'ar', 'متواضع'),
     ('universite.gouvernance.niveaux.impact.fort', 'ar', 'قوي'),
@@ -24651,7 +24848,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.partage.vous_partagez', 'ar', 'أنت تشارك {titre} على حائط المجتمع.'),
     ('universite.gouvernance.reactions.coeur', 'ar', 'قلب'),
     ('universite.gouvernance.reactions.jaime_pas', 'ar', 'عدم إعجاب'),
-    ('universite.gouvernance.reactions.pouce', 'ar', 'إعجاب'),
+    ('universite.gouvernance.reactions.pouce', 'ar', 'إعجاب')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.reactions.rire', 'ar', 'مضحك'),
     ('universite.gouvernance.signalement.confirmer', 'ar', 'هل تريد الإبلاغ عن هذا المنشور باعتباره غير لائق أو مضللًا؟'),
     ('universite.gouvernance.signalement.deja_signale', 'ar', 'سبق أن أبلغت عن هذا المنشور.'),
@@ -24873,7 +25073,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'ar', 'الترجمات المصاحبة المحفوظة')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : en (8230) ────────────────────────────────────────────────
+-- ── Traductions : en (8452) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'en', 'Does your organisation support Africa and its diaspora? Propose a partnership: the team will reply.'),
     ('accueil.a_propos.titre', 'en', 'About AfricanS'),
@@ -27259,18 +27459,8 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.interactions.recommander_nom', 'en', 'Recommend {nom}'),
     ('bibliotheque.interactions.temoignage_aide', 'en', 'Add a testimonial (optional) to support your recommendation.'),
     ('bibliotheque.interactions.temoignage_placeholder', 'en', 'E.g. A memorable encounter, valuable advice…'),
-    ('bibliotheque.numerique.aide', 'en', 'What is Librafrica?'),
-    ('bibliotheque.numerique.aucun_document', 'en', 'No documents found'),
-    ('bibliotheque.numerique.aucun_document_aide', 'en', 'Try another keyword or another document type.'),
-    ('bibliotheque.numerique.cliquer_consulter', 'en', 'Click to view'),
-    ('bibliotheque.numerique.contribuer_texte', 'en', 'Dissertation, thesis, report, study or publication: submit your work to make it accessible to as many people as possible.'),
-    ('bibliotheque.numerique.contribuer_titre', 'en', 'Contribute'),
-    ('bibliotheque.numerique.deposer', 'en', 'Submit a document'),
     ('bibliotheque.numerique.erreur_creation', 'en', 'Error while creating the document.'),
     ('bibliotheque.numerique.lecture_seule', 'en', 'Read only'),
-    ('bibliotheque.numerique.meta_description', 'en', 'Access thousands of African books and documents.'),
-    ('bibliotheque.numerique.recherche_placeholder', 'en', 'Title, author, keyword…'),
-    ('bibliotheque.numerique.rechercher_sr', 'en', 'Search for a document'),
     ('bibliotheque.numerique.recits.lien', 'en', 'Meet a living library'),
     ('bibliotheque.numerique.recits.plus', 'en', 'See more stories'),
     ('bibliotheque.numerique.recits.texte', 'en', 'The voices of those who carry memory, recorded with their consent on Humantech.'),
@@ -27279,7 +27469,6 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.numerique.recits.voix', 'en', 'Audio'),
     ('bibliotheque.numerique.sous_titre', 'en', 'All knowledge about Africa, one click away'),
     ('bibliotheque.numerique.telechargeable', 'en', 'Downloadable'),
-    ('bibliotheque.numerique.titre_page', 'en', 'Librafrica: Digital library | AfricanS'),
     ('bibliotheque.rapports.auteur', 'en', 'Author'),
     ('bibliotheque.rapports.co_auteur', 'en', 'Co-author'),
     ('bibliotheque.types_document.article_revue', 'en', 'Journal article'),
@@ -27386,10 +27575,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.notifications.toutes', 'en', 'Receive all notifications'),
     ('centres.programmation.annuler_inscription', 'en', 'Cancel my registration'),
     ('centres.programmation.complet', 'en', 'Full'),
-    ('centres.programmation.connectez_vous', 'en', 'Log in to register for this programme.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('centres.programmation.connectez_vous', 'en', 'Log in to register for this programme.'),
     ('centres.programmation.dates', 'en', 'Dates'),
     ('centres.programmation.horaire', 'en', 'Time'),
     ('centres.programmation.infos_pratiques', 'en', 'Practical information'),
@@ -27400,7 +27586,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.introuvable', 'en', 'Programme not found'),
     ('centres.programmation.introuvable_texte', 'en', 'This programme does not exist or has been removed.'),
     ('centres.programmation.le_centre', 'en', 'The centre'),
-    ('centres.programmation.lien_participation', 'en', 'Participation link'),
+    ('centres.programmation.lien_participation', 'en', 'Participation link')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.lieu_non_precise', 'en', 'Location not specified'),
     ('centres.programmation.meta_description_defaut', 'en', 'Cultural programme details'),
     ('centres.programmation.places_restantes', 'en', '{nombre} place left out of {total} | {nombre} place left out of {total} | {nombre} places left out of {total}'),
@@ -27889,10 +28078,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.applis_sur', 'en', 'Our applications'),
     ('coquille.fenetre_apropos.autre_question', 'en', 'Another question? Write to us'),
     ('coquille.fenetre_apropos.cette_semaine', 'en', 'This week'),
-    ('coquille.fenetre_apropos.contact_chapeau', 'en', 'A question, a suggestion, a collaboration?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('coquille.fenetre_apropos.contact_chapeau', 'en', 'A question, a suggestion, a collaboration?'),
     ('coquille.fenetre_apropos.contact_titre', 'en', 'Contact us'),
     ('coquille.fenetre_apropos.devenir_sponsor', 'en', 'Become a sponsor'),
     ('coquille.fenetre_apropos.devenir_tech', 'en', 'Become a technical and strategic partner'),
@@ -27903,7 +28089,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q1.q', 'en', 'What is AfricanS?'),
     ('coquille.fenetre_apropos.faq.q1.r', 'en', 'An international network bringing Africans and people of African descent together around Africa’s cultural, economic and scientific values, for the continent’s sustainable development.'),
     ('coquille.fenetre_apropos.faq.q2.geste', 'en', 'Create an account'),
-    ('coquille.fenetre_apropos.faq.q2.q', 'en', 'How do I sign up?'),
+    ('coquille.fenetre_apropos.faq.q2.q', 'en', 'How do I sign up?')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q2.r', 'en', 'Tap “Sign in”, then “Create an account”. A verification e-mail activates your account.'),
     ('coquille.fenetre_apropos.faq.q3.q', 'en', 'Is the platform free?'),
     ('coquille.fenetre_apropos.faq.q3.r', 'en', 'Yes, for members: signing up and the basic features are free. The platform lives on its members’ volunteering and its partners’ support.'),
@@ -28392,10 +28581,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forum.titre_page', 'en', 'Forum: Events & meetups | AfricanS'),
     ('evenements.forum.voir_evenements', 'en', 'See events'),
     ('evenements.forums.aucune_publication', 'en', 'No posts found'),
-    ('evenements.forums.detail', 'en', 'Details')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('evenements.forums.detail', 'en', 'Details'),
     ('evenements.forums.faire_publication', 'en', 'Create a post'),
     ('evenements.forums.fil_evenements', 'en', 'Events'),
     ('evenements.forums.fil_forums', 'en', 'Forums'),
@@ -28406,7 +28592,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forums.titre_page', 'en', 'Forums - Codifying values | AfricanS'),
     ('evenements.forums.titre_page_detail', 'en', 'Forum details | AfricanS'),
     ('evenements.liste.annee', 'en', 'Year'),
-    ('evenements.liste.aucun', 'en', 'No events found'),
+    ('evenements.liste.aucun', 'en', 'No events found')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.liste.aucun_aide', 'en', 'Try changing your filters, or propose a new event.'),
     ('evenements.liste.carte', 'en', 'Map'),
     ('evenements.liste.cliquez_territoire', 'en', 'Click a highlighted territory to see its events.'),
@@ -28895,10 +29084,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.etat.suspendu', 'en', 'Suspended'),
     ('factcheck.etat.verification', 'en', 'Being checked'),
     ('factcheck.etat.vote', 'en', 'Vote open'),
-    ('factcheck.fiche.aidez', 'en', 'Help take this idea apart')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('factcheck.fiche.aidez', 'en', 'Help take this idea apart'),
     ('factcheck.fiche.ajouter', 'en', 'Add my argument'),
     ('factcheck.fiche.argument', 'en', 'Your argument, and the link to your source'),
     ('factcheck.fiche.cachee', 'en', 'The author has already given an answer. It stays hidden until you ask for it, and until any open vote ends.'),
@@ -28909,7 +29095,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.message', 'en', '“{phrase}” True or false? The answer is on Afrofactcheck.'),
     ('factcheck.fiche.motif', 'en', 'The team writes:'),
     ('factcheck.fiche.partager', 'en', 'Share'),
-    ('factcheck.fiche.pas_vue', 'en', 'True or false? Make up your mind before seeing the answer.'),
+    ('factcheck.fiche.pas_vue', 'en', 'True or false? Make up your mind before seeing the answer.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.signaler', 'en', 'Report an error'),
     ('factcheck.fiche.source', 'en', 'The source:'),
     ('factcheck.fiche.voir', 'en', 'See the answer'),
@@ -29398,10 +29587,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.apercu', 'en', 'Your story appears here.'),
     ('goodways.raconter.bornes', 'en', 'Between 15 and 500 characters'),
     ('goodways.raconter.carnet', 'en', 'My notebook page'),
-    ('goodways.raconter.change', 'en', 'What changed?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('goodways.raconter.change', 'en', 'What changed?'),
     ('goodways.raconter.change_ex', 'en', '20 children come every week.'),
     ('goodways.raconter.commencer', 'en', 'To get started'),
     ('goodways.raconter.compte', 'en', '{n} of 500'),
@@ -29412,7 +29598,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.enlever', 'en', 'Remove'),
     ('goodways.raconter.envoi', 'en', 'Sending…'),
     ('goodways.raconter.envoyer', 'en', 'Send'),
-    ('goodways.raconter.etape.effet', 'en', 'The effect'),
+    ('goodways.raconter.etape.effet', 'en', 'The effect')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.etape.preuve', 'en', 'The proof'),
     ('goodways.raconter.etape.recit', 'en', 'The story'),
     ('goodways.raconter.etapes', 'en', 'Steps'),
@@ -29901,10 +30090,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.ami_a_defier', 'en', 'Friend to challenge'),
     ('jeu.proposer_duel.aucun_ami', 'en', 'You can only challenge a friend, and you don''t have any yet.'),
     ('jeu.proposer_duel.chargement_amis', 'en', 'Loading your friends…'),
-    ('jeu.proposer_duel.comment', 'en', 'How?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('jeu.proposer_duel.comment', 'en', 'How?'),
     ('jeu.proposer_duel.echec', 'en', 'The challenge could not be sent.'),
     ('jeu.proposer_duel.intro', 'en', 'You play the same set, each whenever you like. The result comes in once you have both played.'),
     ('jeu.proposer_duel.lancer', 'en', 'Send the challenge'),
@@ -29915,7 +30101,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.module', 'en', 'Which module?'),
     ('jeu.proposer_duel.qui', 'en', 'Who do you want to challenge?'),
     ('jeu.proposer_duel.titre', 'en', 'Challenge a friend'),
-    ('jeu.proposer_duel.trouver_membres', 'en', 'Find members'),
+    ('jeu.proposer_duel.trouver_membres', 'en', 'Find members')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.rang.suffixe.autre', 'en', 'th'),
     ('jeu.rang.suffixe.deux', 'en', 'nd'),
     ('jeu.rang.suffixe.premier', 'en', 'st'),
@@ -29983,6 +30172,239 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.tableau_classement.vide', 'en', 'Nobody has a score here yet.'),
     ('jeu.tableau_classement.vous', 'en', '(you)'),
     ('jeu.titre_page', 'en', '{titre} | Activities | AfricanS'),
+    ('librafrica.acces.court.bibliotheque', 'en', 'In a library'),
+    ('librafrica.acces.court.extrait', 'en', 'Excerpt'),
+    ('librafrica.acces.court.lecture', 'en', 'Read online'),
+    ('librafrica.acces.court.libre', 'en', 'Open access'),
+    ('librafrica.acces.extrait_texte', 'en', 'The full text can be found in a library. Publisher: {editeur}. The excerpt is offered by the publisher.'),
+    ('librafrica.acces.garde_par', 'en', 'Text kept by {nom}'),
+    ('librafrica.acces.lecture_seule', 'en', 'The author allows online reading, not downloading.'),
+    ('librafrica.acces.lire', 'en', 'Read online'),
+    ('librafrica.acces.lire_extrait', 'en', 'Read an excerpt'),
+    ('librafrica.acces.papier', 'en', 'The full text can be found in a library.'),
+    ('librafrica.acces.papier_editeur', 'en', 'The full text can be found in a library. Publisher: {editeur}.'),
+    ('librafrica.acces.titre.bibliotheque', 'en', 'In a library'),
+    ('librafrica.acces.titre.extrait', 'en', 'Protected work'),
+    ('librafrica.acces.titre.lecture', 'en', 'Read online'),
+    ('librafrica.acces.titre.libre', 'en', 'Open access'),
+    ('librafrica.barre.bibliotheque', 'en', 'Library'),
+    ('librafrica.barre.menu', 'en', 'Librafrica menu'),
+    ('librafrica.barre.partager', 'en', 'Share'),
+    ('librafrica.barre.quoi', 'en', 'What is Librafrica?'),
+    ('librafrica.citer.bibtex', 'en', 'BibTeX'),
+    ('librafrica.citer.copie', 'en', 'Copied'),
+    ('librafrica.citer.reference', 'en', 'Reference'),
+    ('librafrica.citer.relire', 'en', 'Check it against your school’s rules.'),
+    ('librafrica.decors.banco', 'en', 'Mud-brick wall'),
+    ('librafrica.decors.bogolan', 'en', 'Bogolan'),
+    ('librafrica.decors.bois', 'en', 'Wood'),
+    ('librafrica.decors.creme', 'en', 'Cream'),
+    ('librafrica.decors.indigo', 'en', 'Indigo'),
+    ('librafrica.decors.nom', 'en', 'Décor'),
+    ('librafrica.decors.tissage', 'en', 'Weaving'),
+    ('librafrica.domaines.autre', 'en', 'Other field'),
+    ('librafrica.domaines.champs', 'en', 'Farming and livestock'),
+    ('librafrica.domaines.eau', 'en', 'Water, climate, nature'),
+    ('librafrica.domaines.eco', 'en', 'Economy and trades'),
+    ('librafrica.domaines.ecole', 'en', 'Schools and training'),
+    ('librafrica.domaines.hist', 'en', 'History and memory'),
+    ('librafrica.domaines.migr', 'en', 'Migration and diasporas'),
+    ('librafrica.domaines.num', 'en', 'Energy and digital'),
+    ('librafrica.domaines.patri', 'en', 'Languages, arts, heritage'),
+    ('librafrica.domaines.sante', 'en', 'Health'),
+    ('librafrica.domaines.terre', 'en', 'Land and rights'),
+    ('librafrica.domaines.vie', 'en', 'Decentralisation and public life'),
+    ('librafrica.domaines.ville', 'en', 'Cities and housing'),
+    ('librafrica.echelles.pays', 'en', 'A country'),
+    ('librafrica.echelles.plusieurs', 'en', 'Several countries'),
+    ('librafrica.echelles.region', 'en', 'A region'),
+    ('librafrica.echelles.ville', 'en', 'A town or village'),
+    ('librafrica.erreur', 'en', 'The library is not responding. Please try again in a moment.'),
+    ('librafrica.familles.commande', 'en', 'Commissioned studies'),
+    ('librafrica.familles.diplome', 'en', 'Dissertations and theses'),
+    ('librafrica.familles.donnees', 'en', 'Data and maps'),
+    ('librafrica.familles.litt', 'en', 'Novels, tales, poetry'),
+    ('librafrica.familles.livre', 'en', 'Essays, life stories, archives'),
+    ('librafrica.familles.recherche', 'en', 'Published research'),
+    ('librafrica.familles.terrain', 'en', 'Field work'),
+    ('librafrica.fiche.a_savoir', 'en', 'Good to know'),
+    ('librafrica.fiche.absente', 'en', 'This title is not in the library.'),
+    ('librafrica.fiche.arreter', 'en', 'Stop'),
+    ('librafrica.fiche.citer', 'en', 'Cite'),
+    ('librafrica.fiche.commandee_par', 'en', 'Study commissioned by {nom}'),
+    ('librafrica.fiche.cousins', 'en', 'Related studies'),
+    ('librafrica.fiche.cousins_oeuvre', 'en', 'Related titles on the shelves'),
+    ('librafrica.fiche.de_quoi', 'en', 'What this work is about'),
+    ('librafrica.fiche.decouvre', 'en', 'What you will discover'),
+    ('librafrica.fiche.ecouter', 'en', 'Listen to the minute'),
+    ('librafrica.fiche.en_faire', 'en', 'What you can do with it'),
+    ('librafrica.fiche.envoyer', 'en', 'Send the link'),
+    ('librafrica.fiche.feuille', 'en', 'The sheet to put up'),
+    ('librafrica.fiche.garde_a', 'en', 'Kept in'),
+    ('librafrica.fiche.garde_au', 'en', 'Kept in'),
+    ('librafrica.fiche.garde_sur', 'en', 'Kept on'),
+    ('librafrica.fiche.gardee_a', 'en', 'Kept in'),
+    ('librafrica.fiche.gardee_au', 'en', 'Kept in'),
+    ('librafrica.fiche.gardee_sur', 'en', 'Kept on'),
+    ('librafrica.fiche.ici', 'en', 'What can be done with it here'),
+    ('librafrica.fiche.limite', 'en', 'Its limits'),
+    ('librafrica.fiche.limite_absente', 'en', 'To be written by the author.'),
+    ('librafrica.fiche.meme_projet', 'en', 'Same project where you live?'),
+    ('librafrica.fiche.mis_en_ligne', 'en', 'Put this work online and keeps the rights to it.'),
+    ('librafrica.fiche.probleme', 'en', 'The problem'),
+    ('librafrica.fiche.refaites', 'en', 'Redo'),
+    ('librafrica.fiche.reprenez', 'en', 'Reuse'),
+    ('librafrica.fiche.resume', 'en', 'Summary'),
+    ('librafrica.fiche.sans_minute', 'en', 'Its minute has not been written yet'),
+    ('librafrica.fiche.sans_minute_texte', 'en', 'The author has not yet summed up this title in a few simple sentences.'),
+    ('librafrica.fiche.tout_le_pays', 'en', 'All titles: {pays}'),
+    ('librafrica.fiche.trouve', 'en', 'What was found'),
+    ('librafrica.fiche.voir_bibliotheque', 'en', 'See the library'),
+    ('librafrica.fiche.votre_metier', 'en', 'Your profession'),
+    ('librafrica.filtres.domaine', 'en', 'Which field?'),
+    ('librafrica.filtres.effacer', 'en', 'Clear all'),
+    ('librafrica.filtres.metier', 'en', 'For which profession?'),
+    ('librafrica.filtres.ouvrir', 'en', 'Choose a type, a field, a profession'),
+    ('librafrica.filtres.territoire', 'en', 'Which territory?'),
+    ('librafrica.filtres.type', 'en', 'Which type?'),
+    ('librafrica.formes.epub', 'en', 'E-book'),
+    ('librafrica.formes.html', 'en', 'Web page'),
+    ('librafrica.formes.papier', 'en', 'Paper only'),
+    ('librafrica.formes.pdf', 'en', 'PDF'),
+    ('librafrica.formes.photo', 'en', 'Photos of pages'),
+    ('librafrica.formes.son', 'en', 'Audio'),
+    ('librafrica.formes.word', 'en', 'Word or text'),
+    ('librafrica.frise.avant_2000', 'en', 'Before 2000'),
+    ('librafrica.frise.de_2000', 'en', '2000 to 2009'),
+    ('librafrica.frise.de_2010', 'en', '2010 to 2014'),
+    ('librafrica.frise.de_2015', 'en', '2015 to 2019'),
+    ('librafrica.frise.depuis_2020', 'en', 'Since 2020'),
+    ('librafrica.frise.rien', 'en', 'Nothing yet'),
+    ('librafrica.frise.sans_date', 'en', 'No year given'),
+    ('librafrica.impression.a_savoir', 'en', 'Good to know: {texte}'),
+    ('librafrica.impression.etiquette', 'en', 'To stick on a book, a poster or a shelf. Scan it with a phone.'),
+    ('librafrica.impression.feuille', 'en', 'To put up at the town hall, the school, the market. No connection needed.'),
+    ('librafrica.impression.imprimer', 'en', 'Print'),
+    ('librafrica.impression.limite', 'en', 'Its limits: {texte}'),
+    ('librafrica.impression.par', 'en', 'by {nom}'),
+    ('librafrica.impression.signature', 'en', 'Librafrica, AfricanS network'),
+    ('librafrica.impression.texte_entier', 'en', 'The full text: africans-world.org/bibliotheque/numerique'),
+    ('librafrica.meta', 'en', 'Dissertations, theses, studies and works about Africa and its diaspora, put online by their authors. Search by country, subject, author or profession.'),
+    ('librafrica.metiers.admin', 'en', 'Government'),
+    ('librafrica.metiers.asso', 'en', 'Association'),
+    ('librafrica.metiers.dev', 'en', 'Development'),
+    ('librafrica.metiers.entre', 'en', 'Business'),
+    ('librafrica.metiers.etu', 'en', 'Student'),
+    ('librafrica.metiers.mairie', 'en', 'Local council'),
+    ('librafrica.metiers.presse', 'en', 'Journalist'),
+    ('librafrica.metiers.prof', 'en', 'Teacher'),
+    ('librafrica.pays.aucun', 'en', 'No country by that name.'),
+    ('librafrica.pays.avec_titres', 'en', 'With titles'),
+    ('librafrica.pays.choisir', 'en', 'Choose a country'),
+    ('librafrica.pays.ecrire', 'en', 'Type a country'),
+    ('librafrica.pays.filtrer', 'en', 'Filter countries'),
+    ('librafrica.pays.tous', 'en', 'All countries'),
+    ('librafrica.place.agrandir', 'en', 'Enlarge and print the QR code'),
+    ('librafrica.place.code_qr', 'en', 'QR code'),
+    ('librafrica.place.en_bibliotheque', 'en', 'In a library'),
+    ('librafrica.place.forme', 'en', 'Format'),
+    ('librafrica.place.ici', 'en', 'Here'),
+    ('librafrica.place.imprimer', 'en', 'Print the label'),
+    ('librafrica.place.ou', 'en', 'Where to consult it'),
+    ('librafrica.place.rayon', 'en', 'Section'),
+    ('librafrica.place.sans_cote', 'en', 'Call number to come'),
+    ('librafrica.place.sur_librafrica', 'en', 'On Librafrica'),
+    ('librafrica.place.titre', 'en', 'Its place in the library'),
+    ('librafrica.rangs.a_classer', 'en', 'To be specified by the author'),
+    ('librafrica.rangs.domaine', 'en', 'Field'),
+    ('librafrica.rangs.famille', 'en', 'Type'),
+    ('librafrica.rangs.forme', 'en', 'Format'),
+    ('librafrica.rangs.garde', 'en', 'Where they are kept'),
+    ('librafrica.rangs.nom', 'en', 'Arrange by'),
+    ('librafrica.rangs.pays', 'en', 'Country'),
+    ('librafrica.rangs.rayon', 'en', 'Section'),
+    ('librafrica.rayons.etude', 'en', 'Research and studies'),
+    ('librafrica.rayons.oeuvre', 'en', 'Creative works'),
+    ('librafrica.rayons.tout', 'en', 'All'),
+    ('librafrica.recherche.a', 'en', 'To year'),
+    ('librafrica.recherche.auteur', 'en', 'Author'),
+    ('librafrica.recherche.champ', 'en', 'Title, author, country, word or call number'),
+    ('librafrica.recherche.de', 'en', 'From year'),
+    ('librafrica.recherche.essais', 'en', 'Subjects to try'),
+    ('librafrica.recherche.forme', 'en', 'Format'),
+    ('librafrica.recherche.mots.bus', 'en', 'Bus'),
+    ('librafrica.recherche.mots.conte', 'en', 'Conte'),
+    ('librafrica.recherche.mots.dechets', 'en', 'Déchets'),
+    ('librafrica.recherche.mots.ecole', 'en', 'École'),
+    ('librafrica.recherche.mots.inondation', 'en', 'Inondation'),
+    ('librafrica.recherche.mots.sante', 'en', 'Santé'),
+    ('librafrica.recherche.mots.terre', 'en', 'Terre'),
+    ('librafrica.recherche.nom', 'en', 'Search for a study or a work'),
+    ('librafrica.recherche.ou.auteur', 'en', 'author'),
+    ('librafrica.recherche.ou.cote', 'en', 'call number'),
+    ('librafrica.recherche.ou.lieu', 'en', 'place'),
+    ('librafrica.recherche.ou.resume', 'en', 'summary'),
+    ('librafrica.recherche.ou.sujet', 'en', 'subject'),
+    ('librafrica.recherche.ou.titre', 'en', 'title'),
+    ('librafrica.recherche.precise', 'en', 'Advanced search'),
+    ('librafrica.recherche.toutes', 'en', 'All'),
+    ('librafrica.recherche.trouve_dans', 'en', 'Found in: {ou}'),
+    ('librafrica.recherche.voisin', 'en', 'Related subject'),
+    ('librafrica.regions.afrique_australe', 'en', 'Southern Africa'),
+    ('librafrica.regions.afrique_centrale', 'en', 'Central Africa'),
+    ('librafrica.regions.afrique_de_l_est', 'en', 'East Africa'),
+    ('librafrica.regions.afrique_de_l_ouest', 'en', 'West Africa'),
+    ('librafrica.regions.afrique_du_nord', 'en', 'North Africa'),
+    ('librafrica.regions.ameriques', 'en', 'Americas'),
+    ('librafrica.regions.caraibes', 'en', 'Caribbean'),
+    ('librafrica.regions.europe_et_ocean_indien', 'en', 'Europe and Indian Ocean'),
+    ('librafrica.suite', 'en', 'Show more'),
+    ('librafrica.titre', 'en', 'The digital library'),
+    ('librafrica.titres', 'en', 'No titles | {n} title | {n} titles'),
+    ('librafrica.tris.anciens', 'en', 'Oldest'),
+    ('librafrica.tris.auteur', 'en', 'By author'),
+    ('librafrica.tris.pertinence', 'en', 'Most relevant'),
+    ('librafrica.tris.recents', 'en', 'Most recent'),
+    ('librafrica.types.archive', 'en', 'Archive'),
+    ('librafrica.types.article', 'en', 'Journal article'),
+    ('librafrica.types.autre', 'en', 'Other'),
+    ('librafrica.types.carte', 'en', 'Map or atlas'),
+    ('librafrica.types.chapitre', 'en', 'Book chapter'),
+    ('librafrica.types.communication', 'en', 'Conference paper'),
+    ('librafrica.types.conte', 'en', 'Tale or legend'),
+    ('librafrica.types.diagnostic', 'en', 'Local assessment'),
+    ('librafrica.types.directeur', 'en', 'Master plan'),
+    ('librafrica.types.doctorat', 'en', 'Doctoral thesis'),
+    ('librafrica.types.donnees', 'en', 'Dataset'),
+    ('librafrica.types.enquete', 'en', 'Survey'),
+    ('librafrica.types.essai', 'en', 'Essay'),
+    ('librafrica.types.evaluation', 'en', 'Project evaluation'),
+    ('librafrica.types.exercice', 'en', 'Medical or pharmacy thesis'),
+    ('librafrica.types.faisabilite', 'en', 'Feasibility study'),
+    ('librafrica.types.fin', 'en', 'Other final-year dissertation'),
+    ('librafrica.types.impact', 'en', 'Impact assessment'),
+    ('librafrica.types.licence', 'en', 'Bachelor’s dissertation'),
+    ('librafrica.types.livre', 'en', 'Book'),
+    ('librafrica.types.maitrise', 'en', 'Master’s thesis (maîtrise)'),
+    ('librafrica.types.master', 'en', 'Master’s thesis'),
+    ('librafrica.types.oral', 'en', 'Oral account'),
+    ('librafrica.types.ouvrage', 'en', 'Research book'),
+    ('librafrica.types.poesie', 'en', 'Poetry'),
+    ('librafrica.types.rapport', 'en', 'Study report'),
+    ('librafrica.types.recit', 'en', 'Life story'),
+    ('librafrica.types.roman', 'en', 'Novel'),
+    ('librafrica.types.stage', 'en', 'Internship report'),
+    ('librafrica.types.technique', 'en', 'Technical study'),
+    ('librafrica.types.theatre', 'en', 'Play'),
+    ('librafrica.vide.partager', 'en', 'Share the first one'),
+    ('librafrica.vide.rien_ici', 'en', 'Nothing here yet.'),
+    ('librafrica.vide.texte', 'en', 'Here, only authors put their own work online. Have you written a dissertation, a study, a novel? It could open the library.'),
+    ('librafrica.vide.titre', 'en', 'The shelves are waiting for their first titles.'),
+    ('librafrica.vues.couvertures', 'en', 'Covers'),
+    ('librafrica.vues.etageres', 'en', 'Shelves'),
+    ('librafrica.vues.frise', 'en', 'Timeline'),
+    ('librafrica.vues.liste', 'en', 'List'),
+    ('librafrica.vues.nom', 'en', 'View'),
     ('marche.bandeau.annonces_titre', 'en', 'Members’ listings'),
     ('marche.bandeau.filtre_pays', 'en', 'Country'),
     ('marche.bandeau.filtre_ville', 'en', 'City'),
@@ -30182,7 +30604,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('marche.index.sous_titre', 'en', 'Buy, sell, exchange and help each other across the continent'),
     ('marche.index.titre_page', 'en', 'AfroZmarket: Pan-African marketplace | AfricanS'),
     ('marche.index.tri_recentes', 'en', 'Most recent'),
-    ('marche.index.vide_texte', 'en', 'Try changing your filters, or post the first listing.'),
+    ('marche.index.vide_texte', 'en', 'Try changing your filters, or post the first listing.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('marche.index.vide_titre', 'en', 'No listings found'),
     ('marche.mes_annonces.confirmer_conclure', 'en', 'Mark this listing as completed? It will no longer be publicly visible.'),
     ('marche.mes_annonces.confirmer_supprimer', 'en', 'Permanently delete this listing?'),
@@ -30404,10 +30829,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.rechercher', 'en', 'search'),
     ('media.gestion_equipe.remonter', 'en', 'Move up'),
     ('media.gestion_equipe.retirer', 'en', 'Remove this person'),
-    ('media.gestion_equipe.suffixe_ordinal.few', 'en', 'rd')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('media.gestion_equipe.suffixe_ordinal.few', 'en', 'rd'),
     ('media.gestion_equipe.suffixe_ordinal.many', 'en', 'th'),
     ('media.gestion_equipe.suffixe_ordinal.one', 'en', 'st'),
     ('media.gestion_equipe.suffixe_ordinal.other', 'en', 'th'),
@@ -30685,7 +31107,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.presentation_tele.outil_filtres', 'en', 'Filters by territory & category'),
     ('media.presentation_tele.outil_grille', 'en', 'Programme schedule'),
     ('media.presentation_tele.outil_streaming', 'en', 'Video streaming'),
-    ('media.presentation_tele.outil_une', 'en', 'Featured show'),
+    ('media.presentation_tele.outil_une', 'en', 'Featured show')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.presentation_tele.regarder_texte', 'en', 'Themed shows, debates, documentaries and columns to watch anytime.'),
     ('media.presentation_tele.regarder_titre', 'en', 'Watch shows'),
     ('media.presentation_tele.sous_titre', 'en', 'Watching Africa on screen'),
@@ -30907,10 +31332,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.appli.pied', 'en', 'Your friends, interests and notifications follow you from screen to screen.'),
     ('menu.appli.sur', 'en', 'The AfricanS app'),
     ('menu.appli.titre', 'en', 'Everywhere with you'),
-    ('menu.appli.web', 'en', 'On the web')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('menu.appli.web', 'en', 'On the web'),
     ('menu.apps.africalive.description', 'en', 'Live events for integration and entrepreneurship in Africa'),
     ('menu.apps.africalive.label', 'en', 'Africalive'),
     ('menu.apps.africans_international.description', 'en', 'Innovations and entrepreneurship'),
@@ -31188,7 +31610,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.decouverte.promotion_texte', 'en', 'Iconic sites and destinations to discover in every African territory.'),
     ('opportunite.decouverte.promotion_titre', 'en', 'Territorial promotion'),
     ('opportunite.decouverte.saveurs_texte', 'en', 'Recipes and how to make them, to travel through taste too.'),
-    ('opportunite.decouverte.saveurs_titre', 'en', 'Flavours of Africa'),
+    ('opportunite.decouverte.saveurs_titre', 'en', 'Flavours of Africa')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.decouverte.sous_titre', 'en', 'Showcasing Africa''s territories and riches'),
     ('opportunite.decouverte.tourisme_texte', 'en', 'Tourist sites and visitor reviews shared by the community.'),
     ('opportunite.decouverte.tourisme_titre', 'en', 'Collaborative tourism'),
@@ -31410,10 +31835,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sites.proposer_emblematique', 'en', 'Suggest an iconic site'),
     ('opportunite.sites.proposer_prive', 'en', 'Suggest a private site'),
     ('opportunite.sites.titre', 'en', 'Tourist sites'),
-    ('opportunite.sites.tous_types', 'en', 'All types')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('opportunite.sites.tous_types', 'en', 'All types'),
     ('opportunite.sites.tous_villages', 'en', 'All villages'),
     ('opportunite.sites.toutes_villes', 'en', 'All cities'),
     ('opportunite.sous_types.agriculture_touristique', 'en', 'Agritourism'),
@@ -31691,7 +32113,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.soumettre.champs.resultats_placeholder', 'en', 'What concrete changes will this project bring about?'),
     ('projets.soumettre.champs.retirer_image', 'en', 'Remove image'),
     ('projets.soumettre.champs.retirer_objectif', 'en', 'Remove objective {n}'),
-    ('projets.soumettre.champs.risques', 'en', 'Challenges and risks'),
+    ('projets.soumettre.champs.risques', 'en', 'Challenges and risks')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.soumettre.champs.risques_placeholder', 'en', 'What could jeopardise the project, and how you plan for it.'),
     ('projets.soumettre.champs.site_web', 'en', 'Website'),
     ('projets.soumettre.champs.telephone', 'en', 'Phone'),
@@ -31913,10 +32338,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.liste.type_programme', 'en', 'Programme type'),
     ('sabbatique.liste.zone', 'en', 'Zone'),
     ('sabbatique.liste.zones.afrique', 'en', 'Africa'),
-    ('sabbatique.liste.zones.hors_afrique', 'en', 'Outside Africa')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('sabbatique.liste.zones.hors_afrique', 'en', 'Outside Africa'),
     ('sabbatique.liste.zones.tout', 'en', 'Worldwide'),
     ('sabbatique.mes_echanges.gerer', 'en', 'Manage applications'),
     ('sabbatique.mes_echanges.nb_candidatures', 'en', 'no applications | {n} application | {n} applications'),
@@ -32194,7 +32616,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.rapides.b', 'en', 'Shall we call?'),
     ('social.messagerie.rapides.c', 'en', 'I’ll look at it.'),
     ('social.messagerie.rdv_video', 'en', 'Video appointments'),
-    ('social.messagerie.rechercher', 'en', 'Search messages'),
+    ('social.messagerie.rechercher', 'en', 'Search messages')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.messagerie.rechercher_ami_message', 'en', 'Search a friend or a message'),
     ('social.messagerie.reduire', 'en', 'Minimise'),
     ('social.messagerie.rendez_vous', 'en', 'Appointments'),
@@ -32416,10 +32841,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.culture', 'en', 'Culture'),
     ('themes.noms.cybersecurite', 'en', 'Cybersecurity'),
     ('themes.noms.decentralisation', 'en', 'Decentralisation'),
-    ('themes.noms.democratie', 'en', 'Democracy')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('themes.noms.democratie', 'en', 'Democracy'),
     ('themes.noms.demographie', 'en', 'Demography'),
     ('themes.noms.desertification_degradation_terres', 'en', 'Desertification and land degradation'),
     ('themes.noms.dette_publique', 'en', 'Public debt'),
@@ -32697,7 +33119,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.decouverte.factcheck.fonctions.reagir.texte', 'en', 'Like the parts, react with emoji and report misleading content.'),
     ('universite.gouvernance.decouverte.factcheck.fonctions.reagir.titre', 'en', 'React & report'),
     ('universite.gouvernance.decouverte.factcheck.fonctions.sources.texte', 'en', 'Give the original source and attach evidence (photo or PDF).'),
-    ('universite.gouvernance.decouverte.factcheck.fonctions.sources.titre', 'en', 'Trace the sources'),
+    ('universite.gouvernance.decouverte.factcheck.fonctions.sources.titre', 'en', 'Trace the sources')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.decouverte.factcheck.fonctions.verifier.texte', 'en', 'Scrutinise articles, images, videos and rumours as a group.'),
     ('universite.gouvernance.decouverte.factcheck.fonctions.verifier.titre', 'en', 'Check together'),
     ('universite.gouvernance.decouverte.factcheck.intro', 'en', 'Online, many preconceptions and false stories circulate about Africa. {marque} is a space where we check {ensemble} the content going around — articles, images, videos, rumours — to separate fact from fiction and tell the story of a {fiable} Africa.'),
@@ -32919,10 +33344,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.modale_ideaforces.urgence', 'en', 'Urgency'),
     ('universite.gouvernance.modale_ideaforces.urgences.critique', 'en', 'Critical'),
     ('universite.gouvernance.modale_ideaforces.urgences.elevee', 'en', 'High'),
-    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'en', 'Low')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'en', 'Low'),
     ('universite.gouvernance.niveaux.impact.exemplaire', 'en', 'Exemplary'),
     ('universite.gouvernance.niveaux.impact.faible', 'en', 'Modest'),
     ('universite.gouvernance.niveaux.impact.fort', 'en', 'Strong'),
@@ -33155,7 +33577,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'en', 'Saved subtitles')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : es (8230) ────────────────────────────────────────────────
+-- ── Traductions : es (8219) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'es', '¿Tu organización apoya a África y su diáspora? Propón una colaboración: el equipo te responderá.'),
     ('accueil.a_propos.titre', 'es', 'Acerca de AfricanS'),
@@ -35541,18 +35963,8 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.interactions.recommander_nom', 'es', 'Recomendar a {nom}'),
     ('bibliotheque.interactions.temoignage_aide', 'es', 'Añade un testimonio (opcional) para respaldar tu recomendación.'),
     ('bibliotheque.interactions.temoignage_placeholder', 'es', 'Ej.: Un encuentro memorable, consejos valiosos…'),
-    ('bibliotheque.numerique.aide', 'es', '¿Qué es Librafrica?'),
-    ('bibliotheque.numerique.aucun_document', 'es', 'No se encontró ningún documento'),
-    ('bibliotheque.numerique.aucun_document_aide', 'es', 'Prueba otra palabra clave u otro tipo de documento.'),
-    ('bibliotheque.numerique.cliquer_consulter', 'es', 'Haz clic para consultar'),
-    ('bibliotheque.numerique.contribuer_texte', 'es', 'Trabajo de fin de estudios, tesis, informe, estudio o publicación: sube tus trabajos para hacerlos accesibles al mayor número de personas.'),
-    ('bibliotheque.numerique.contribuer_titre', 'es', 'Contribuir'),
-    ('bibliotheque.numerique.deposer', 'es', 'Subir un documento'),
     ('bibliotheque.numerique.erreur_creation', 'es', 'Error al crear el documento.'),
     ('bibliotheque.numerique.lecture_seule', 'es', 'Solo lectura'),
-    ('bibliotheque.numerique.meta_description', 'es', 'Accede a miles de libros y documentos africanos.'),
-    ('bibliotheque.numerique.recherche_placeholder', 'es', 'Título, autor, palabra clave…'),
-    ('bibliotheque.numerique.rechercher_sr', 'es', 'Buscar un documento'),
     ('bibliotheque.numerique.recits.lien', 'es', 'Conocer a una biblioteca viviente'),
     ('bibliotheque.numerique.recits.plus', 'es', 'Ver más relatos'),
     ('bibliotheque.numerique.recits.texte', 'es', 'La voz de quienes guardan la memoria, grabada con su consentimiento en Humantech.'),
@@ -35561,7 +35973,6 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.numerique.recits.voix', 'es', 'Voz'),
     ('bibliotheque.numerique.sous_titre', 'es', 'Todo el conocimiento sobre África, a un clic'),
     ('bibliotheque.numerique.telechargeable', 'es', 'Descargable'),
-    ('bibliotheque.numerique.titre_page', 'es', 'Librafrica: Biblioteca digital | AfricanS'),
     ('bibliotheque.rapports.auteur', 'es', 'Autor'),
     ('bibliotheque.rapports.co_auteur', 'es', 'Coautor'),
     ('bibliotheque.types_document.article_revue', 'es', 'Artículo de revista'),
@@ -35668,10 +36079,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.notifications.toutes', 'es', 'Recibir todas las notificaciones'),
     ('centres.programmation.annuler_inscription', 'es', 'Cancelar mi inscripción'),
     ('centres.programmation.complet', 'es', 'Completo'),
-    ('centres.programmation.connectez_vous', 'es', 'Inicia sesión para inscribirte en esta programación.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('centres.programmation.connectez_vous', 'es', 'Inicia sesión para inscribirte en esta programación.'),
     ('centres.programmation.dates', 'es', 'Fechas'),
     ('centres.programmation.horaire', 'es', 'Horario'),
     ('centres.programmation.infos_pratiques', 'es', 'Información práctica'),
@@ -35682,7 +36090,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.introuvable', 'es', 'Programación no encontrada'),
     ('centres.programmation.introuvable_texte', 'es', 'Esta programación no existe o ha sido retirada.'),
     ('centres.programmation.le_centre', 'es', 'El centro'),
-    ('centres.programmation.lien_participation', 'es', 'Enlace de participación'),
+    ('centres.programmation.lien_participation', 'es', 'Enlace de participación')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.lieu_non_precise', 'es', 'Lugar no especificado'),
     ('centres.programmation.meta_description_defaut', 'es', 'Detalles de la programación cultural'),
     ('centres.programmation.places_restantes', 'es', '{nombre} plaza restante de {total} | {nombre} plaza restante de {total} | {nombre} plazas restantes de {total}'),
@@ -36171,10 +36582,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.applis_sur', 'es', 'Nuestras aplicaciones'),
     ('coquille.fenetre_apropos.autre_question', 'es', '¿Otra pregunta? Escríbanos'),
     ('coquille.fenetre_apropos.cette_semaine', 'es', 'Esta semana'),
-    ('coquille.fenetre_apropos.contact_chapeau', 'es', '¿Una pregunta, una sugerencia, una colaboración?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('coquille.fenetre_apropos.contact_chapeau', 'es', '¿Una pregunta, una sugerencia, una colaboración?'),
     ('coquille.fenetre_apropos.contact_titre', 'es', 'Contáctenos'),
     ('coquille.fenetre_apropos.devenir_sponsor', 'es', 'Hacerse patrocinador'),
     ('coquille.fenetre_apropos.devenir_tech', 'es', 'Hacerse socio técnico y estratégico'),
@@ -36185,7 +36593,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q1.q', 'es', '¿Qué es AfricanS?'),
     ('coquille.fenetre_apropos.faq.q1.r', 'es', 'Una red internacional que reúne a africanos y afrodescendientes en torno a los valores culturales, económicos y científicos de África, para un desarrollo sostenible del continente.'),
     ('coquille.fenetre_apropos.faq.q2.geste', 'es', 'Crear una cuenta'),
-    ('coquille.fenetre_apropos.faq.q2.q', 'es', '¿Cómo me registro?'),
+    ('coquille.fenetre_apropos.faq.q2.q', 'es', '¿Cómo me registro?')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q2.r', 'es', 'Toque «Iniciar sesión» y luego «Crear una cuenta». Un correo de verificación activa su cuenta.'),
     ('coquille.fenetre_apropos.faq.q3.q', 'es', '¿Es gratuita la plataforma?'),
     ('coquille.fenetre_apropos.faq.q3.r', 'es', 'Sí, para los miembros: el registro y las funciones básicas son gratuitos. La plataforma vive del voluntariado de sus miembros y del apoyo de sus socios.'),
@@ -36674,10 +37085,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forum.titre_page', 'es', 'Foro: Eventos y encuentros | AfricanS'),
     ('evenements.forum.voir_evenements', 'es', 'Ver los eventos'),
     ('evenements.forums.aucune_publication', 'es', 'No se encontró ninguna publicación'),
-    ('evenements.forums.detail', 'es', 'Detalle')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('evenements.forums.detail', 'es', 'Detalle'),
     ('evenements.forums.faire_publication', 'es', 'Crear una publicación'),
     ('evenements.forums.fil_evenements', 'es', 'Eventos'),
     ('evenements.forums.fil_forums', 'es', 'Foros'),
@@ -36688,7 +37096,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forums.titre_page', 'es', 'Foros - Codificación de los valores | AfricanS'),
     ('evenements.forums.titre_page_detail', 'es', 'Detalle del foro | AfricanS'),
     ('evenements.liste.annee', 'es', 'Año'),
-    ('evenements.liste.aucun', 'es', 'No se encontró ningún evento'),
+    ('evenements.liste.aucun', 'es', 'No se encontró ningún evento')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.liste.aucun_aide', 'es', 'Prueba a modificar los filtros o propón un nuevo evento.'),
     ('evenements.liste.carte', 'es', 'Mapa'),
     ('evenements.liste.cliquez_territoire', 'es', 'Haz clic en un territorio resaltado para ver sus eventos.'),
@@ -37177,10 +37588,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.etat.suspendu', 'es', 'Suspendido'),
     ('factcheck.etat.verification', 'es', 'En verificación'),
     ('factcheck.etat.vote', 'es', 'Votación abierta'),
-    ('factcheck.fiche.aidez', 'es', 'Ayuda a desmontar esta idea')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('factcheck.fiche.aidez', 'es', 'Ayuda a desmontar esta idea'),
     ('factcheck.fiche.ajouter', 'es', 'Añadir mi argumento'),
     ('factcheck.fiche.argument', 'es', 'Tu argumento y el enlace de tu fuente'),
     ('factcheck.fiche.cachee', 'es', 'El autor ya ha dado su respuesta. Queda oculta hasta que la pidas y hasta el final de una votación abierta.'),
@@ -37191,7 +37599,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.message', 'es', '«{phrase}» ¿Verdadero o falso? La respuesta está en Afrofactcheck.'),
     ('factcheck.fiche.motif', 'es', 'El equipo escribe:'),
     ('factcheck.fiche.partager', 'es', 'Compartir'),
-    ('factcheck.fiche.pas_vue', 'es', '¿Verdadero o falso? Hazte una idea antes de ver la respuesta.'),
+    ('factcheck.fiche.pas_vue', 'es', '¿Verdadero o falso? Hazte una idea antes de ver la respuesta.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.signaler', 'es', 'Señalar un error'),
     ('factcheck.fiche.source', 'es', 'La fuente:'),
     ('factcheck.fiche.voir', 'es', 'Ver la respuesta'),
@@ -37680,10 +38091,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.apercu', 'es', 'Su relato se escribe aquí.'),
     ('goodways.raconter.bornes', 'es', 'Entre 15 y 500 caracteres'),
     ('goodways.raconter.carnet', 'es', 'Mi página de cuaderno'),
-    ('goodways.raconter.change', 'es', '¿Qué ha cambiado?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('goodways.raconter.change', 'es', '¿Qué ha cambiado?'),
     ('goodways.raconter.change_ex', 'es', '20 niños vienen cada semana.'),
     ('goodways.raconter.commencer', 'es', 'Para empezar'),
     ('goodways.raconter.compte', 'es', '{n} de 500'),
@@ -37694,7 +38102,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.enlever', 'es', 'Quitar'),
     ('goodways.raconter.envoi', 'es', 'Enviando…'),
     ('goodways.raconter.envoyer', 'es', 'Enviar'),
-    ('goodways.raconter.etape.effet', 'es', 'El efecto'),
+    ('goodways.raconter.etape.effet', 'es', 'El efecto')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.etape.preuve', 'es', 'La prueba'),
     ('goodways.raconter.etape.recit', 'es', 'El relato'),
     ('goodways.raconter.etapes', 'es', 'Etapas'),
@@ -38183,10 +38594,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.ami_a_defier', 'es', 'Amigo a desafiar'),
     ('jeu.proposer_duel.aucun_ami', 'es', 'Solo se puede desafiar a un amigo o una amiga, y todavía no tienes ninguno.'),
     ('jeu.proposer_duel.chargement_amis', 'es', 'Cargando tus amigos…'),
-    ('jeu.proposer_duel.comment', 'es', '¿Cómo?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('jeu.proposer_duel.comment', 'es', '¿Cómo?'),
     ('jeu.proposer_duel.echec', 'es', 'No se pudo enviar el desafío.'),
     ('jeu.proposer_duel.intro', 'es', 'Jugáis la misma serie, cada uno cuando quiera. El resultado llega cuando hayáis jugado los dos.'),
     ('jeu.proposer_duel.lancer', 'es', 'Lanzar el desafío'),
@@ -38197,7 +38605,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.module', 'es', '¿Con qué módulo?'),
     ('jeu.proposer_duel.qui', 'es', '¿A quién desafiar?'),
     ('jeu.proposer_duel.titre', 'es', 'Desafiar a un amigo'),
-    ('jeu.proposer_duel.trouver_membres', 'es', 'Buscar miembros'),
+    ('jeu.proposer_duel.trouver_membres', 'es', 'Buscar miembros')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.rang.suffixe.autre', 'es', 'º'),
     ('jeu.rang.suffixe.deux', 'es', 'º'),
     ('jeu.rang.suffixe.premier', 'es', 'º'),
@@ -38686,10 +39097,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.rechercher', 'es', 'buscar'),
     ('media.gestion_equipe.remonter', 'es', 'Subir'),
     ('media.gestion_equipe.retirer', 'es', 'Retirar a esta persona'),
-    ('media.gestion_equipe.suffixe_ordinal.few', 'es', 'ª')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('media.gestion_equipe.suffixe_ordinal.few', 'es', 'ª'),
     ('media.gestion_equipe.suffixe_ordinal.many', 'es', 'ª'),
     ('media.gestion_equipe.suffixe_ordinal.one', 'es', 'ª'),
     ('media.gestion_equipe.suffixe_ordinal.other', 'es', 'ª'),
@@ -38700,7 +39108,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.videe', 'es', 'Equipo vaciado.'),
     ('media.grille.ajouter', 'es', 'Añadir una franja'),
     ('media.grille.ajouter_jour', 'es', 'Añadir una franja el {jour}'),
-    ('media.grille.aucun', 'es', 'Ninguna franja.'),
+    ('media.grille.aucun', 'es', 'Ninguna franja.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.grille.cadence', 'es', 'frecuencia {cadence}'),
     ('media.grille.chaque_semaine', 'es', 'Cada semana'),
     ('media.grille.choisir_programme', 'es', 'Elegir un programa…'),
@@ -39189,10 +39600,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.appli.pied', 'es', 'Sus amistades, intereses y notificaciones le siguen de una pantalla a otra.'),
     ('menu.appli.sur', 'es', 'La aplicación AfricanS'),
     ('menu.appli.titre', 'es', 'En todas partes con usted'),
-    ('menu.appli.web', 'es', 'En la web')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('menu.appli.web', 'es', 'En la web'),
     ('menu.apps.africalive.description', 'es', 'Eventos en directo para la integración y el emprendimiento en África'),
     ('menu.apps.africalive.label', 'es', 'Africalive'),
     ('menu.apps.africans_international.description', 'es', 'Innovaciones y emprendimiento'),
@@ -39203,7 +39611,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afripulse.label', 'es', 'Afripulse'),
     ('menu.apps.afroculture.description', 'es', 'Promoción del patrimonio cultural africano transnacional'),
     ('menu.apps.afroculture.label', 'es', 'Afroculture'),
-    ('menu.apps.afrolang.description', 'es', 'Salvaguardia de las lenguas locales'),
+    ('menu.apps.afrolang.description', 'es', 'Salvaguardia de las lenguas locales')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afrolang.label', 'es', 'Afrolang'),
     ('menu.apps.afrozmarket.description', 'es', 'Mercado digital para acelerar la ZLECAF'),
     ('menu.apps.afrozmarket.label', 'es', 'AfroZmarket'),
@@ -39692,10 +40103,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sites.proposer_emblematique', 'es', 'Proponer un sitio emblemático'),
     ('opportunite.sites.proposer_prive', 'es', 'Proponer un sitio privado'),
     ('opportunite.sites.titre', 'es', 'Sitios turísticos'),
-    ('opportunite.sites.tous_types', 'es', 'Todos los tipos')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('opportunite.sites.tous_types', 'es', 'Todos los tipos'),
     ('opportunite.sites.tous_villages', 'es', 'Todos los pueblos'),
     ('opportunite.sites.toutes_villes', 'es', 'Todas las ciudades'),
     ('opportunite.sous_types.agriculture_touristique', 'es', 'Agroturismo'),
@@ -39706,7 +40114,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.hotel', 'es', 'Hotel'),
     ('opportunite.sous_types.immeuble_edifice', 'es', 'Inmueble / Edificio'),
     ('opportunite.sous_types.mer_riviere', 'es', 'Mar / Río'),
-    ('opportunite.sous_types.monument', 'es', 'Monumento'),
+    ('opportunite.sous_types.monument', 'es', 'Monumento')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.mosquee', 'es', 'Mezquita'),
     ('opportunite.sous_types.parc_naturel', 'es', 'Parque natural'),
     ('opportunite.sous_types.plage', 'es', 'Playa'),
@@ -40195,10 +40606,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.liste.type_programme', 'es', 'Tipo de programa'),
     ('sabbatique.liste.zone', 'es', 'Zona'),
     ('sabbatique.liste.zones.afrique', 'es', 'África'),
-    ('sabbatique.liste.zones.hors_afrique', 'es', 'Fuera de África')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('sabbatique.liste.zones.hors_afrique', 'es', 'Fuera de África'),
     ('sabbatique.liste.zones.tout', 'es', 'Mundial'),
     ('sabbatique.mes_echanges.gerer', 'es', 'Gestionar las candidaturas'),
     ('sabbatique.mes_echanges.nb_candidatures', 'es', 'ninguna candidatura | {n} candidatura | {n} candidaturas'),
@@ -40209,7 +40617,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.aide', 'es', '¿Qué es Sabbafrica?'),
     ('sabbatique.presentation.ce_que_vous_pouvez', 'es', 'Lo que puedes hacer'),
     ('sabbatique.presentation.compris', 'es', 'Entendido'),
-    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'es', 'Responde a una necesidad enviando tu candidatura y tu CV.'),
+    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'es', 'Responde a una necesidad enviando tu candidatura y tu CV.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.fonctionnalites.candidater_titre', 'es', 'Postularse a una misión'),
     ('sabbatique.presentation.fonctionnalites.organiser_texte', 'es', 'Indica la duración, las fechas y las condiciones de cobertura de la intervención.'),
     ('sabbatique.presentation.fonctionnalites.organiser_titre', 'es', 'Organizar la misión'),
@@ -40698,10 +41109,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.culture', 'es', 'Cultura'),
     ('themes.noms.cybersecurite', 'es', 'Ciberseguridad'),
     ('themes.noms.decentralisation', 'es', 'Descentralización'),
-    ('themes.noms.democratie', 'es', 'Democracia')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('themes.noms.democratie', 'es', 'Democracia'),
     ('themes.noms.demographie', 'es', 'Demografía'),
     ('themes.noms.desertification_degradation_terres', 'es', 'Desertificación y degradación de las tierras'),
     ('themes.noms.dette_publique', 'es', 'Deuda pública'),
@@ -40712,7 +41120,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.droits_consommateurs', 'es', 'Derechos de los consumidores'),
     ('themes.noms.droits_humains', 'es', 'Derechos humanos'),
     ('themes.noms.eau_potable', 'es', 'Agua potable'),
-    ('themes.noms.economie_bleue', 'es', 'Economía azul (océanos, lagos, ríos)'),
+    ('themes.noms.economie_bleue', 'es', 'Economía azul (océanos, lagos, ríos)')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.economie_circulaire', 'es', 'Economía circular'),
     ('themes.noms.economie_culturelle_creative', 'es', 'Economía cultural y creativa'),
     ('themes.noms.economie_numerique', 'es', 'Economía digital'),
@@ -41201,10 +41612,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.modale_ideaforces.urgence', 'es', 'Urgencia'),
     ('universite.gouvernance.modale_ideaforces.urgences.critique', 'es', 'Crítica'),
     ('universite.gouvernance.modale_ideaforces.urgences.elevee', 'es', 'Alta'),
-    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'es', 'Baja')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'es', 'Baja'),
     ('universite.gouvernance.niveaux.impact.exemplaire', 'es', 'Ejemplar'),
     ('universite.gouvernance.niveaux.impact.faible', 'es', 'Modesto'),
     ('universite.gouvernance.niveaux.impact.fort', 'es', 'Fuerte'),
@@ -41215,7 +41623,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.partage.vous_partagez', 'es', 'Compartes {titre} en el muro comunitario.'),
     ('universite.gouvernance.reactions.coeur', 'es', 'Corazón'),
     ('universite.gouvernance.reactions.jaime_pas', 'es', 'No me gusta'),
-    ('universite.gouvernance.reactions.pouce', 'es', 'Me gusta'),
+    ('universite.gouvernance.reactions.pouce', 'es', 'Me gusta')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.reactions.rire', 'es', 'Me hace reír'),
     ('universite.gouvernance.signalement.confirmer', 'es', '¿Denunciar esta publicación como inapropiada o engañosa?'),
     ('universite.gouvernance.signalement.deja_signale', 'es', 'Ya habías denunciado esta publicación.'),
@@ -41437,7 +41848,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'es', 'Subtítulos guardados')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : ff (8230) ────────────────────────────────────────────────
+-- ── Traductions : ff (8219) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'ff', 'Goomu mon ana walla Afirik e ɓiɓɓe mum wonɓe caggal leydi? Ɗaɓɓee kawtal gollal: goomu amen jaabotoo on.'),
     ('accueil.a_propos.titre', 'ff', 'Baɗte AfricanS'),
@@ -43823,18 +44234,8 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.interactions.recommander_nom', 'ff', 'Wasiyo {nom}'),
     ('bibliotheque.interactions.temoignage_aide', 'ff', 'Ɓeydee seedeeji (suɓaade) ngam semmbinde wasiyaare mon.'),
     ('bibliotheque.interactions.temoignage_placeholder', 'ff', 'Misal : Hawrannde mawnde, wasiyaaji tedduɗi…'),
-    ('bibliotheque.numerique.aide', 'ff', 'Ko woni Librafrica ?'),
-    ('bibliotheque.numerique.aucun_document', 'ff', 'Alaa dokimaa tawaa'),
-    ('bibliotheque.numerique.aucun_document_aide', 'ff', 'Eto konngol yiylorgol goo maa sifaa dokimaa goo.'),
-    ('bibliotheque.numerique.cliquer_consulter', 'ff', 'Ñoƴƴu ngam ndaarde'),
-    ('bibliotheque.numerique.contribuer_texte', 'ff', 'Memuwaar, teese, rapoor, ndaartol maa bayyinal : waɗee golle mon ngam ɓe heewɓe heɓa ɗe.'),
-    ('bibliotheque.numerique.contribuer_titre', 'ff', 'Wallit'),
-    ('bibliotheque.numerique.deposer', 'ff', 'Waɗ dokimaa'),
     ('bibliotheque.numerique.erreur_creation', 'ff', 'Juumre waɗii e tagugol dokimaa.'),
     ('bibliotheque.numerique.lecture_seule', 'ff', 'Jangugol tan'),
-    ('bibliotheque.numerique.meta_description', 'ff', 'Heɓee ujunaaje defte e dokimaaji Afirkankooji.'),
-    ('bibliotheque.numerique.recherche_placeholder', 'ff', 'Tiitoonde, binndoowo, konngol yiylorgol…'),
-    ('bibliotheque.numerique.rechercher_sr', 'ff', 'Yiylo dokimaa'),
     ('bibliotheque.numerique.recits.lien', 'ff', 'Hawru e defte-galle wuurɗo'),
     ('bibliotheque.numerique.recits.plus', 'ff', 'Yiy taariihi goɗɗi'),
     ('bibliotheque.numerique.recits.texte', 'ff', 'Hito ɓe njogii siftorde, winndaa e jaɓɓol maɓɓe e Humantech.'),
@@ -43843,7 +44244,6 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.numerique.recits.voix', 'ff', 'Hito'),
     ('bibliotheque.numerique.sous_titre', 'ff', 'Ganndal fof e dow Afirik, ina ɓadii on'),
     ('bibliotheque.numerique.telechargeable', 'ff', 'Ina jippinee'),
-    ('bibliotheque.numerique.titre_page', 'ff', 'Librafrica : Suudu defte numerik | AfricanS'),
     ('bibliotheque.rapports.auteur', 'ff', 'Binndoowo'),
     ('bibliotheque.rapports.co_auteur', 'ff', 'Kawtal binndoowo'),
     ('bibliotheque.types_document.article_revue', 'ff', 'Binndanɗe jaaynde'),
@@ -43950,10 +44350,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.notifications.toutes', 'ff', 'Heɓ tintine fof'),
     ('centres.programmation.annuler_inscription', 'ff', 'Firtu winndito am'),
     ('centres.programmation.complet', 'ff', 'Heewii'),
-    ('centres.programmation.connectez_vous', 'ff', 'Naatee ngam winnditaade e porogaram oo.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('centres.programmation.connectez_vous', 'ff', 'Naatee ngam winnditaade e porogaram oo.'),
     ('centres.programmation.dates', 'ff', 'Ñalɗe'),
     ('centres.programmation.horaire', 'ff', 'Waktu'),
     ('centres.programmation.infos_pratiques', 'ff', 'Kabaruuji nafooji'),
@@ -43964,7 +44361,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.introuvable', 'ff', 'Porogaram tawaaka'),
     ('centres.programmation.introuvable_texte', 'ff', 'Porogaram oo woodaani maa ittaama.'),
     ('centres.programmation.le_centre', 'ff', 'Suudu ndu'),
-    ('centres.programmation.lien_participation', 'ff', 'Jokkol tawtoragol'),
+    ('centres.programmation.lien_participation', 'ff', 'Jokkol tawtoragol')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.lieu_non_precise', 'ff', 'Nokku laɓɓinaaka'),
     ('centres.programmation.meta_description_defaut', 'ff', 'Kabaruuji porogaram pinal'),
     ('centres.programmation.places_restantes', 'ff', '{nombre} nokku heddii e {total} | {nombre} nokku heddii e {total} | {nombre} nokkuuje keddii e {total}'),
@@ -44453,10 +44853,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.applis_sur', 'ff', 'Jaaɓnirɗe amen'),
     ('coquille.fenetre_apropos.autre_question', 'ff', 'Naamne goɗɗo? Windanee min'),
     ('coquille.fenetre_apropos.cette_semaine', 'ff', 'Ndee yontere'),
-    ('coquille.fenetre_apropos.contact_chapeau', 'ff', 'Naamne, miijo, gollondiral?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('coquille.fenetre_apropos.contact_chapeau', 'ff', 'Naamne, miijo, gollondiral?'),
     ('coquille.fenetre_apropos.contact_titre', 'ff', 'Jokkondir e amen'),
     ('coquille.fenetre_apropos.devenir_sponsor', 'ff', 'Wonu walloowo'),
     ('coquille.fenetre_apropos.devenir_tech', 'ff', 'Wonu gollidiiɗo karallaagal e feere'),
@@ -44467,7 +44864,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q1.q', 'ff', 'Ko woni AfricanS?'),
     ('coquille.fenetre_apropos.faq.q1.r', 'ff', 'Ceŋol winndere mo hawrata yimɓe Afrik e lenyol mum e jikkuuji ndonu, faggudu e ganndal Afrik, ngam ɓamtaare duumiinde leydi ndii.'),
     ('coquille.fenetre_apropos.faq.q2.geste', 'ff', 'Sosu konte'),
-    ('coquille.fenetre_apropos.faq.q2.q', 'ff', 'Hol no mbinndirtee-mi?'),
+    ('coquille.fenetre_apropos.faq.q2.q', 'ff', 'Hol no mbinndirtee-mi?')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q2.r', 'ff', 'Ñoƴƴu « Naatu », refti « Sosu konte ». Iimeel ƴeewtingol ina huuwna konte maa.'),
     ('coquille.fenetre_apropos.faq.q3.q', 'ff', 'Hol tawi ndee jaaɓnirgal ko yeeso-yeeso?'),
     ('coquille.fenetre_apropos.faq.q3.r', 'ff', 'Eey, ngam terɗe: winndital e golle ɗe ɓadɗi ko yeeso-yeeso. Jaaɓnirgal ngal yeeƴtirta golle yiɗɗe terɗe mum e wallitte gollidiiɓe mum.'),
@@ -44956,10 +45356,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forum.titre_page', 'ff', 'Forum : Kewuuji & kawriiji | AfricanS'),
     ('evenements.forum.voir_evenements', 'ff', 'Ndaar kewuuji'),
     ('evenements.forums.aucune_publication', 'ff', 'Alaa bayyinal tawaangal'),
-    ('evenements.forums.detail', 'ff', 'Cikkitte')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('evenements.forums.detail', 'ff', 'Cikkitte'),
     ('evenements.forums.faire_publication', 'ff', 'Waɗ bayyinal'),
     ('evenements.forums.fil_evenements', 'ff', 'Kewuuji'),
     ('evenements.forums.fil_forums', 'ff', 'Forumuuji'),
@@ -44970,7 +45367,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forums.titre_page', 'ff', 'Forumuuji - Winndugol ngaandi | AfricanS'),
     ('evenements.forums.titre_page_detail', 'ff', 'Cikkitte Forum | AfricanS'),
     ('evenements.liste.annee', 'ff', 'Hitaande'),
-    ('evenements.liste.aucun', 'ff', 'Alaa kewu tawaaɗo'),
+    ('evenements.liste.aucun', 'ff', 'Alaa kewu tawaaɗo')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.liste.aucun_aide', 'ff', 'Eto waylude suɓorɗe mon, maa hollon kewu keso.'),
     ('evenements.liste.carte', 'ff', 'Karte'),
     ('evenements.liste.cliquez_territoire', 'ff', 'Ñoƴƴu e leydi ɓanngintaandi ngam ndaarde kewuuji mum.'),
@@ -45459,10 +45859,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.etat.suspendu', 'ff', 'Darnaama'),
     ('factcheck.etat.verification', 'ff', 'En vérification'),
     ('factcheck.etat.vote', 'ff', 'Vote ouvert'),
-    ('factcheck.fiche.aidez', 'ff', 'Aidez à déconstruire cette idée')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('factcheck.fiche.aidez', 'ff', 'Aidez à déconstruire cette idée'),
     ('factcheck.fiche.ajouter', 'ff', 'Ajouter mon argument'),
     ('factcheck.fiche.argument', 'ff', 'Votre argument, et le lien de votre source'),
     ('factcheck.fiche.cachee', 'ff', 'L’auteur a déjà donné sa réponse. Elle reste cachée tant que vous ne la demandez pas, et jusqu’à la fin d’un vote ouvert.'),
@@ -45473,7 +45870,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.message', 'ff', '« {phrase} » Vrai ou faux ? La réponse est sur Afrofactcheck.'),
     ('factcheck.fiche.motif', 'ff', 'L’équipe écrit :'),
     ('factcheck.fiche.partager', 'ff', 'Senndu'),
-    ('factcheck.fiche.pas_vue', 'ff', 'Vrai ou faux ? Faites-vous votre idée avant de voir la réponse.'),
+    ('factcheck.fiche.pas_vue', 'ff', 'Vrai ou faux ? Faites-vous votre idée avant de voir la réponse.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.signaler', 'ff', 'Signaler une erreur'),
     ('factcheck.fiche.source', 'ff', 'Iwdi:'),
     ('factcheck.fiche.voir', 'ff', 'Yiy jaabawol'),
@@ -45962,10 +46362,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.apercu', 'ff', 'Taariika mon ina feeña ɗoo.'),
     ('goodways.raconter.bornes', 'ff', 'Hakkunde alkule 15 e 500'),
     ('goodways.raconter.carnet', 'ff', 'Hello deftere am'),
-    ('goodways.raconter.change', 'ff', 'Ɗume waylii?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('goodways.raconter.change', 'ff', 'Ɗume waylii?'),
     ('goodways.raconter.change_ex', 'ff', 'Sukaaɓe 20 ngarata yontere fuu.'),
     ('goodways.raconter.commencer', 'ff', 'Ngam fuɗɗaade'),
     ('goodways.raconter.compte', 'ff', '{n} nder 500'),
@@ -45976,7 +46373,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.enlever', 'ff', 'Ittu'),
     ('goodways.raconter.envoi', 'ff', 'Ɗon yaha…'),
     ('goodways.raconter.envoyer', 'ff', 'Neldu'),
-    ('goodways.raconter.etape.effet', 'ff', 'Jeertinol'),
+    ('goodways.raconter.etape.effet', 'ff', 'Jeertinol')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.etape.preuve', 'ff', 'Seedee'),
     ('goodways.raconter.etape.recit', 'ff', 'Taariika'),
     ('goodways.raconter.etapes', 'ff', 'Taaɓe'),
@@ -46465,10 +46865,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.ami_a_defier', 'ff', 'Sehilaajo eeteteeɗo'),
     ('jeu.proposer_duel.aucun_ami', 'ff', 'Eetetaake si wonaa sehilaajo, on njogaa sehilaajo tawo.'),
     ('jeu.proposer_duel.chargement_amis', 'ff', 'Ina loowa sehilaaɓe mon…'),
-    ('jeu.proposer_duel.comment', 'ff', 'No honno?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('jeu.proposer_duel.comment', 'ff', 'No honno?'),
     ('jeu.proposer_duel.echec', 'ff', 'Eetannde neldaaka.'),
     ('jeu.proposer_duel.intro', 'ff', 'On fijan naamne gooto, kala neɗɗo e waktu mum. Battane ina wara so on ɗiɗo fof fijii.'),
     ('jeu.proposer_duel.lancer', 'ff', 'Fuɗɗo eetannde'),
@@ -46479,7 +46876,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.module', 'ff', 'E fannu honɗo?'),
     ('jeu.proposer_duel.qui', 'ff', 'Hol mo eetoto?'),
     ('jeu.proposer_duel.titre', 'ff', 'Eetu sehilaajo'),
-    ('jeu.proposer_duel.trouver_membres', 'ff', 'Tawu terɓe'),
+    ('jeu.proposer_duel.trouver_membres', 'ff', 'Tawu terɓe')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.rang.suffixe.autre', 'ff', '.'),
     ('jeu.rang.suffixe.deux', 'ff', '.'),
     ('jeu.rang.suffixe.premier', 'ff', '.'),
@@ -46968,10 +47368,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.rechercher', 'ff', 'yiylo'),
     ('media.gestion_equipe.remonter', 'ff', 'Ɓeydu dow'),
     ('media.gestion_equipe.retirer', 'ff', 'Itt neɗɗo oo'),
-    ('media.gestion_equipe.suffixe_ordinal.few', 'ff', '.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('media.gestion_equipe.suffixe_ordinal.few', 'ff', '.'),
     ('media.gestion_equipe.suffixe_ordinal.many', 'ff', '.'),
     ('media.gestion_equipe.suffixe_ordinal.one', 'ff', '.'),
     ('media.gestion_equipe.suffixe_ordinal.other', 'ff', '.'),
@@ -46982,7 +47379,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.videe', 'ff', 'Kawtal ɓoltaama.'),
     ('media.grille.ajouter', 'ff', 'Ɓeydu sahaa'),
     ('media.grille.ajouter_jour', 'ff', 'Ɓeydu sahaa ñalnde {jour}'),
-    ('media.grille.aucun', 'ff', 'Alaa sahaa.'),
+    ('media.grille.aucun', 'ff', 'Alaa sahaa.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.grille.cadence', 'ff', 'sahaa {cadence}'),
     ('media.grille.chaque_semaine', 'ff', 'Yontere kala'),
     ('media.grille.choisir_programme', 'ff', 'Suɓo porogaram…'),
@@ -47471,10 +47871,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.appli.pied', 'ff', 'Sehilaaɓe maa, faale maa e tintine maa ina ndewa ma gila e yiytirde haa e goɗɗunde.'),
     ('menu.appli.sur', 'ff', 'Jaaɓnirgal AfricanS'),
     ('menu.appli.titre', 'ff', 'E maa nokku kala'),
-    ('menu.appli.web', 'ff', 'E geese')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('menu.appli.web', 'ff', 'E geese'),
     ('menu.apps.africalive.description', 'ff', 'Kewuuji jonta ngam kawtal e sosgol golle e Afirik'),
     ('menu.apps.africalive.label', 'ff', 'Africalive'),
     ('menu.apps.africans_international.description', 'ff', 'Kesɗitinaaji e sosgol golle'),
@@ -47485,7 +47882,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afripulse.label', 'ff', 'Afripulse'),
     ('menu.apps.afroculture.description', 'ff', 'Ɓamtude ndonu pinal Afirik ɓennungu keeri'),
     ('menu.apps.afroculture.label', 'ff', 'Afroculture'),
-    ('menu.apps.afrolang.description', 'ff', 'Reenude ɗemɗe leydi'),
+    ('menu.apps.afrolang.description', 'ff', 'Reenude ɗemɗe leydi')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afrolang.label', 'ff', 'Afrolang'),
     ('menu.apps.afrozmarket.description', 'ff', 'Luumo dijitaal ngam yaawnude ZLECAF'),
     ('menu.apps.afrozmarket.label', 'ff', 'AfroZmarket'),
@@ -47974,10 +48374,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sites.proposer_emblematique', 'ff', 'Hollu nokku anndaaɗo'),
     ('opportunite.sites.proposer_prive', 'ff', 'Hollu nokku keeriiɗo'),
     ('opportunite.sites.titre', 'ff', 'Nokkuuji jahaangal'),
-    ('opportunite.sites.tous_types', 'ff', 'Noone fof')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('opportunite.sites.tous_types', 'ff', 'Noone fof'),
     ('opportunite.sites.tous_villages', 'ff', 'Cuuɗi fof'),
     ('opportunite.sites.toutes_villes', 'ff', 'Gure fof'),
     ('opportunite.sous_types.agriculture_touristique', 'ff', 'Ndemri jahaangal'),
@@ -47988,7 +48385,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.hotel', 'ff', 'Otel'),
     ('opportunite.sous_types.immeuble_edifice', 'ff', 'Mahdi mawndi'),
     ('opportunite.sous_types.mer_riviere', 'ff', 'Maayo mawngo / Maayo'),
-    ('opportunite.sous_types.monument', 'ff', 'Mahdi taariika'),
+    ('opportunite.sous_types.monument', 'ff', 'Mahdi taariika')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.mosquee', 'ff', 'Juulirde'),
     ('opportunite.sous_types.parc_naturel', 'ff', 'Ladde reenaande'),
     ('opportunite.sous_types.plage', 'ff', 'Weendu maayo'),
@@ -48477,10 +48877,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.liste.type_programme', 'ff', 'Noone porogaram'),
     ('sabbatique.liste.zone', 'ff', 'Diiwaan'),
     ('sabbatique.liste.zones.afrique', 'ff', 'Afirik'),
-    ('sabbatique.liste.zones.hors_afrique', 'ff', 'Yaasi Afirik')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('sabbatique.liste.zones.hors_afrique', 'ff', 'Yaasi Afirik'),
     ('sabbatique.liste.zones.tout', 'ff', 'Aduna fof'),
     ('sabbatique.mes_echanges.gerer', 'ff', 'Toppito ɗaɓɓitanɗe'),
     ('sabbatique.mes_echanges.nb_candidatures', 'ff', 'alaa ɗaɓɓitannde | ɗaɓɓitannde {n} | ɗaɓɓitanɗe {n}'),
@@ -48491,7 +48888,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.aide', 'ff', 'Ko woni Sabbafrica ?'),
     ('sabbatique.presentation.ce_que_vous_pouvez', 'ff', 'Ko mbaawon waɗde ɗoon'),
     ('sabbatique.presentation.compris', 'ff', 'Mi faamii'),
-    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'ff', 'Jaabee ko haajaa so ndokkon ɗaɓɓitannde mon e CV mon.'),
+    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'ff', 'Jaabee ko haajaa so ndokkon ɗaɓɓitannde mon e CV mon.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.fonctionnalites.candidater_titre', 'ff', 'Windito e golle'),
     ('sabbatique.presentation.fonctionnalites.organiser_texte', 'ff', 'Ɓanngine juutal, ñalɗe e laabi ɗi fedde ndee ronndotoo golle ɗee.'),
     ('sabbatique.presentation.fonctionnalites.organiser_titre', 'ff', 'Yuɓɓin golle ɗee'),
@@ -48980,10 +49380,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.culture', 'ff', 'Pinal'),
     ('themes.noms.cybersecurite', 'ff', 'Kisal enternet'),
     ('themes.noms.decentralisation', 'ff', 'Feccugol laamu'),
-    ('themes.noms.democratie', 'ff', 'Demokaraasi')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('themes.noms.democratie', 'ff', 'Demokaraasi'),
     ('themes.noms.demographie', 'ff', 'Limoore yimɓe'),
     ('themes.noms.desertification_degradation_terres', 'ff', 'Ladde yoornde e bonugol leydi'),
     ('themes.noms.dette_publique', 'ff', 'Ñamaale laamu'),
@@ -48994,7 +49391,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.droits_consommateurs', 'ff', 'Hakkeeji soodooɓe'),
     ('themes.noms.droits_humains', 'ff', 'Hakkeeji aadee'),
     ('themes.noms.eau_potable', 'ff', 'Ndiyam yaram'),
-    ('themes.noms.economie_bleue', 'ff', 'Faggudu ndiyam (geec, beeli, maaje)'),
+    ('themes.noms.economie_bleue', 'ff', 'Faggudu ndiyam (geec, beeli, maaje)')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.economie_circulaire', 'ff', 'Faggudu jiiloowu'),
     ('themes.noms.economie_culturelle_creative', 'ff', 'Faggudu pinal e feewnugol'),
     ('themes.noms.economie_numerique', 'ff', 'Faggudu dijital'),
@@ -49483,10 +49883,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.modale_ideaforces.urgence', 'ff', 'Yaawre'),
     ('universite.gouvernance.modale_ideaforces.urgences.critique', 'ff', 'Ina hulɓinii'),
     ('universite.gouvernance.modale_ideaforces.urgences.elevee', 'ff', 'Toownde'),
-    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'ff', 'Famɗunde')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'ff', 'Famɗunde'),
     ('universite.gouvernance.niveaux.impact.exemplaire', 'ff', 'Yeeyoowo'),
     ('universite.gouvernance.niveaux.impact.faible', 'ff', 'Famɗuɗo'),
     ('universite.gouvernance.niveaux.impact.fort', 'ff', 'Semmbiiɗo'),
@@ -49497,7 +49894,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.partage.vous_partagez', 'ff', 'Ina on sennda {titre} e mahol renndo.'),
     ('universite.gouvernance.reactions.coeur', 'ff', 'Ɓernde'),
     ('universite.gouvernance.reactions.jaime_pas', 'ff', 'Mi yiɗaa'),
-    ('universite.gouvernance.reactions.pouce', 'ff', 'Mi yiɗi'),
+    ('universite.gouvernance.reactions.pouce', 'ff', 'Mi yiɗi')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.reactions.rire', 'ff', 'Ina jalnii kam'),
     ('universite.gouvernance.signalement.confirmer', 'ff', 'Habru ngol bayyinal no ngol haanaani maa ngol juutii ?'),
     ('universite.gouvernance.signalement.deja_signale', 'ff', 'On habrii ngol bayyinal gilla.'),
@@ -49719,7 +50119,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'ff', 'Binndi les danndaaɗi')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : ha (8230) ────────────────────────────────────────────────
+-- ── Traductions : ha (8219) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'ha', 'Ƙungiyarku tana goyon bayan Afirka da ''yan Afirka mazauna waje? Ku gabatar da haɗin gwiwa: tawagar za ta ba ku amsa.'),
     ('accueil.a_propos.titre', 'ha', 'Game da AfricanS'),
@@ -52105,18 +52505,8 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.interactions.recommander_nom', 'ha', 'Ba da shawarar {nom}'),
     ('bibliotheque.interactions.temoignage_aide', 'ha', 'Ƙara shaida (na zaɓi) don goyon bayan shawararku.'),
     ('bibliotheque.interactions.temoignage_placeholder', 'ha', 'Misali: Haɗuwa mai muhimmanci, shawarwari masu amfani…'),
-    ('bibliotheque.numerique.aide', 'ha', 'Mene ne Librafrica?'),
-    ('bibliotheque.numerique.aucun_document', 'ha', 'Ba a sami takarda ba'),
-    ('bibliotheque.numerique.aucun_document_aide', 'ha', 'Ku gwada wata kalmar bincike ko wani nau''in takarda.'),
-    ('bibliotheque.numerique.cliquer_consulter', 'ha', 'Danna don dubawa'),
-    ('bibliotheque.numerique.contribuer_texte', 'ha', 'Kundin bincike, digirin digirgir, rahoto, nazari ko wallafa: ku ɗora ayyukanku don mutane da yawa su same su.'),
-    ('bibliotheque.numerique.contribuer_titre', 'ha', 'Ba da gudummawa'),
-    ('bibliotheque.numerique.deposer', 'ha', 'Ɗora takarda'),
     ('bibliotheque.numerique.erreur_creation', 'ha', 'Kuskure yayin ƙirƙirar takardar.'),
     ('bibliotheque.numerique.lecture_seule', 'ha', 'Karatu kawai'),
-    ('bibliotheque.numerique.meta_description', 'ha', 'Ku sami dubban littattafai da takardun Afirka.'),
-    ('bibliotheque.numerique.recherche_placeholder', 'ha', 'Take, marubuci, kalmar bincike…'),
-    ('bibliotheque.numerique.rechercher_sr', 'ha', 'Bincika takarda'),
     ('bibliotheque.numerique.recits.lien', 'ha', 'Haɗu da ɗakin karatu mai rai'),
     ('bibliotheque.numerique.recits.plus', 'ha', 'Duba ƙarin labarai'),
     ('bibliotheque.numerique.recits.texte', 'ha', 'Muryoyin masu ɗauke da tarihi, an naɗa su da izininsu a Humantech.'),
@@ -52125,7 +52515,6 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.numerique.recits.voix', 'ha', 'Murya'),
     ('bibliotheque.numerique.sous_titre', 'ha', 'Duk ilimi game da Afirka, a kusa da hannunku'),
     ('bibliotheque.numerique.telechargeable', 'ha', 'Ana iya saukewa'),
-    ('bibliotheque.numerique.titre_page', 'ha', 'Librafrica: Ɗakin karatu na intanet | AfricanS'),
     ('bibliotheque.rapports.auteur', 'ha', 'Marubuci'),
     ('bibliotheque.rapports.co_auteur', 'ha', 'Abokin rubutu'),
     ('bibliotheque.types_document.article_revue', 'ha', 'Maƙalar mujalla'),
@@ -52232,10 +52621,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.notifications.toutes', 'ha', 'Karɓi duk sanarwa'),
     ('centres.programmation.annuler_inscription', 'ha', 'Soke rajistata'),
     ('centres.programmation.complet', 'ha', 'Ya cika'),
-    ('centres.programmation.connectez_vous', 'ha', 'Ku shiga don yin rajista a wannan shiri.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('centres.programmation.connectez_vous', 'ha', 'Ku shiga don yin rajista a wannan shiri.'),
     ('centres.programmation.dates', 'ha', 'Kwanakin wata'),
     ('centres.programmation.horaire', 'ha', 'Lokaci'),
     ('centres.programmation.infos_pratiques', 'ha', 'Bayanai masu amfani'),
@@ -52246,7 +52632,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.introuvable', 'ha', 'Ba a sami shirin ba'),
     ('centres.programmation.introuvable_texte', 'ha', 'Wannan shiri babu shi ko an cire shi.'),
     ('centres.programmation.le_centre', 'ha', 'Cibiyar'),
-    ('centres.programmation.lien_participation', 'ha', 'Mahaɗin shiga'),
+    ('centres.programmation.lien_participation', 'ha', 'Mahaɗin shiga')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.lieu_non_precise', 'ha', 'Ba a fayyace wuri ba'),
     ('centres.programmation.meta_description_defaut', 'ha', 'Cikakken bayani game da shirin al''adu'),
     ('centres.programmation.places_restantes', 'ha', 'Gurbi {nombre} ya rage cikin {total} | Gurbi {nombre} ya rage cikin {total} | Gurabe {nombre} sun rage cikin {total}'),
@@ -52735,10 +53124,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.applis_sur', 'ha', 'Manhajojinmu'),
     ('coquille.fenetre_apropos.autre_question', 'ha', 'Wata tambaya? Ku rubuto mana'),
     ('coquille.fenetre_apropos.cette_semaine', 'ha', 'Wannan makon'),
-    ('coquille.fenetre_apropos.contact_chapeau', 'ha', 'Tambaya, shawara, haɗin gwiwa?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('coquille.fenetre_apropos.contact_chapeau', 'ha', 'Tambaya, shawara, haɗin gwiwa?'),
     ('coquille.fenetre_apropos.contact_titre', 'ha', 'Tuntuɓe mu'),
     ('coquille.fenetre_apropos.devenir_sponsor', 'ha', 'Zama mai ɗaukar nauyi'),
     ('coquille.fenetre_apropos.devenir_tech', 'ha', 'Zama abokin hulɗa na fasaha da dabaru'),
@@ -52749,7 +53135,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q1.q', 'ha', 'Menene AfricanS?'),
     ('coquille.fenetre_apropos.faq.q1.r', 'ha', 'Cibiya ta ƙasa da ƙasa da ke haɗa ’yan Afirka da zuriyarsu a kan dabi’un al’ada, tattalin arziki da kimiyya na Afirka, don ci gaban nahiyar mai ɗorewa.'),
     ('coquille.fenetre_apropos.faq.q2.geste', 'ha', 'Ƙirƙiri asusu'),
-    ('coquille.fenetre_apropos.faq.q2.q', 'ha', 'Ta yaya zan yi rajista?'),
+    ('coquille.fenetre_apropos.faq.q2.q', 'ha', 'Ta yaya zan yi rajista?')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q2.r', 'ha', 'Danna “Shiga”, sannan “Ƙirƙiri asusu”. Imel na tabbatarwa zai kunna asusunka.'),
     ('coquille.fenetre_apropos.faq.q3.q', 'ha', 'Shin dandalin kyauta ne?'),
     ('coquille.fenetre_apropos.faq.q3.r', 'ha', 'I, ga mambobi: rajista da ayyukan farko kyauta ne. Dandalin yana rayuwa ne ta aikin sa-kai na mambobinsa da tallafin abokan hulɗarsa.'),
@@ -53238,10 +53627,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forum.titre_page', 'ha', 'Dandali: Taruka & haɗuwa | AfricanS'),
     ('evenements.forum.voir_evenements', 'ha', 'Duba taruka'),
     ('evenements.forums.aucune_publication', 'ha', 'Ba a sami wallafa ba'),
-    ('evenements.forums.detail', 'ha', 'Cikakken bayani')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('evenements.forums.detail', 'ha', 'Cikakken bayani'),
     ('evenements.forums.faire_publication', 'ha', 'Yi wallafa'),
     ('evenements.forums.fil_evenements', 'ha', 'Taruka'),
     ('evenements.forums.fil_forums', 'ha', 'Dandali'),
@@ -53252,7 +53638,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forums.titre_page', 'ha', 'Dandali - Tsara darajoji | AfricanS'),
     ('evenements.forums.titre_page_detail', 'ha', 'Cikakken bayanin Dandali | AfricanS'),
     ('evenements.liste.annee', 'ha', 'Shekara'),
-    ('evenements.liste.aucun', 'ha', 'Ba a sami taro ba'),
+    ('evenements.liste.aucun', 'ha', 'Ba a sami taro ba')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.liste.aucun_aide', 'ha', 'Ku gwada gyara matattararku, ko ku gabatar da sabon taro.'),
     ('evenements.liste.carte', 'ha', 'Taswira'),
     ('evenements.liste.cliquez_territoire', 'ha', 'Ku danna yankin da aka haskaka don ganin tarukansa.'),
@@ -53741,10 +54130,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.etat.suspendu', 'ha', 'An dakatar'),
     ('factcheck.etat.verification', 'ha', 'En vérification'),
     ('factcheck.etat.vote', 'ha', 'Vote ouvert'),
-    ('factcheck.fiche.aidez', 'ha', 'Aidez à déconstruire cette idée')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('factcheck.fiche.aidez', 'ha', 'Aidez à déconstruire cette idée'),
     ('factcheck.fiche.ajouter', 'ha', 'Ajouter mon argument'),
     ('factcheck.fiche.argument', 'ha', 'Votre argument, et le lien de votre source'),
     ('factcheck.fiche.cachee', 'ha', 'L’auteur a déjà donné sa réponse. Elle reste cachée tant que vous ne la demandez pas, et jusqu’à la fin d’un vote ouvert.'),
@@ -53755,7 +54141,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.message', 'ha', '« {phrase} » Vrai ou faux ? La réponse est sur Afrofactcheck.'),
     ('factcheck.fiche.motif', 'ha', 'L’équipe écrit :'),
     ('factcheck.fiche.partager', 'ha', 'Raba'),
-    ('factcheck.fiche.pas_vue', 'ha', 'Vrai ou faux ? Faites-vous votre idée avant de voir la réponse.'),
+    ('factcheck.fiche.pas_vue', 'ha', 'Vrai ou faux ? Faites-vous votre idée avant de voir la réponse.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.signaler', 'ha', 'Signaler une erreur'),
     ('factcheck.fiche.source', 'ha', 'Tushe:'),
     ('factcheck.fiche.voir', 'ha', 'Duba amsa'),
@@ -54244,10 +54633,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.apercu', 'ha', 'Labarinku yana fitowa a nan.'),
     ('goodways.raconter.bornes', 'ha', 'Tsakanin haruffa 15 da 500'),
     ('goodways.raconter.carnet', 'ha', 'Shafin littafina'),
-    ('goodways.raconter.change', 'ha', 'Me ya canza?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('goodways.raconter.change', 'ha', 'Me ya canza?'),
     ('goodways.raconter.change_ex', 'ha', 'Yara 20 suna zuwa kowane mako.'),
     ('goodways.raconter.commencer', 'ha', 'Don farawa'),
     ('goodways.raconter.compte', 'ha', '{n} cikin 500'),
@@ -54258,7 +54644,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.enlever', 'ha', 'Cire'),
     ('goodways.raconter.envoi', 'ha', 'Ana aikawa…'),
     ('goodways.raconter.envoyer', 'ha', 'Aika'),
-    ('goodways.raconter.etape.effet', 'ha', 'Tasirin'),
+    ('goodways.raconter.etape.effet', 'ha', 'Tasirin')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.etape.preuve', 'ha', 'Hujjar'),
     ('goodways.raconter.etape.recit', 'ha', 'Labarin'),
     ('goodways.raconter.etapes', 'ha', 'Matakai'),
@@ -54747,10 +55136,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.ami_a_defier', 'ha', 'Abokin da za a ƙalubalanta'),
     ('jeu.proposer_duel.aucun_ami', 'ha', 'Aboki ko aminiya kawai ake ƙalubalanta, kuma ba ku da su tukuna.'),
     ('jeu.proposer_duel.chargement_amis', 'ha', 'Ana lodawa abokanku…'),
-    ('jeu.proposer_duel.comment', 'ha', 'Ta yaya?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('jeu.proposer_duel.comment', 'ha', 'Ta yaya?'),
     ('jeu.proposer_duel.echec', 'ha', 'Ba a iya aika ƙalubale ba.'),
     ('jeu.proposer_duel.intro', 'ha', 'Kuna buga jerin gwaji ɗaya, kowa a lokacin da yake so. Sakamako yana fitowa idan ku biyu kun buga.'),
     ('jeu.proposer_duel.lancer', 'ha', 'Fara ƙalubale'),
@@ -54761,7 +55147,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.module', 'ha', 'A kan wane sashe?'),
     ('jeu.proposer_duel.qui', 'ha', 'Wa za a ƙalubalanta?'),
     ('jeu.proposer_duel.titre', 'ha', 'Ƙalubalanci aboki'),
-    ('jeu.proposer_duel.trouver_membres', 'ha', 'Nemo membobi'),
+    ('jeu.proposer_duel.trouver_membres', 'ha', 'Nemo membobi')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.rang.suffixe.autre', 'ha', '⁠'),
     ('jeu.rang.suffixe.deux', 'ha', '⁠'),
     ('jeu.rang.suffixe.premier', 'ha', '⁠'),
@@ -55250,10 +55639,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.rechercher', 'ha', 'bincika'),
     ('media.gestion_equipe.remonter', 'ha', 'Hau sama'),
     ('media.gestion_equipe.retirer', 'ha', 'Cire wannan mutum'),
-    ('media.gestion_equipe.suffixe_ordinal.few', 'ha', '.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('media.gestion_equipe.suffixe_ordinal.few', 'ha', '.'),
     ('media.gestion_equipe.suffixe_ordinal.many', 'ha', '.'),
     ('media.gestion_equipe.suffixe_ordinal.one', 'ha', '.'),
     ('media.gestion_equipe.suffixe_ordinal.other', 'ha', '.'),
@@ -55264,7 +55650,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.videe', 'ha', 'An share tawagar.'),
     ('media.grille.ajouter', 'ha', 'Ƙara lokaci'),
     ('media.grille.ajouter_jour', 'ha', 'Ƙara lokaci a ranar {jour}'),
-    ('media.grille.aucun', 'ha', 'Babu lokaci.'),
+    ('media.grille.aucun', 'ha', 'Babu lokaci.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.grille.cadence', 'ha', 'yawan fitowa {cadence}'),
     ('media.grille.chaque_semaine', 'ha', 'Kowane mako'),
     ('media.grille.choisir_programme', 'ha', 'Zaɓi shiri…'),
@@ -55753,10 +56142,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.appli.pied', 'ha', 'Abokanka, sha’awarka da sanarwarka suna bin ka daga allo zuwa allo.'),
     ('menu.appli.sur', 'ha', 'Manhajar AfricanS'),
     ('menu.appli.titre', 'ha', 'Tare da kai ko’ina'),
-    ('menu.appli.web', 'ha', 'A yanar gizo')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('menu.appli.web', 'ha', 'A yanar gizo'),
     ('menu.apps.africalive.description', 'ha', 'Taruka kai tsaye don haɗin kai da kasuwanci a Afirka'),
     ('menu.apps.africalive.label', 'ha', 'Africalive'),
     ('menu.apps.africans_international.description', 'ha', 'Ƙirƙire-ƙirƙire da kasuwanci'),
@@ -55767,7 +56153,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afripulse.label', 'ha', 'Afripulse'),
     ('menu.apps.afroculture.description', 'ha', 'Ɗaukaka gadon al''adun Afirka da ya ketare iyakoki'),
     ('menu.apps.afroculture.label', 'ha', 'Afroculture'),
-    ('menu.apps.afrolang.description', 'ha', 'Kiyaye harsunan gida'),
+    ('menu.apps.afrolang.description', 'ha', 'Kiyaye harsunan gida')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afrolang.label', 'ha', 'Afrolang'),
     ('menu.apps.afrozmarket.description', 'ha', 'Kasuwar intanet don hanzarta ZLECAF'),
     ('menu.apps.afrozmarket.label', 'ha', 'AfroZmarket'),
@@ -56256,10 +56645,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sites.proposer_emblematique', 'ha', 'Gabatar da fitaccen wuri'),
     ('opportunite.sites.proposer_prive', 'ha', 'Gabatar da wuri mai zaman kansa'),
     ('opportunite.sites.titre', 'ha', 'Wuraren yawon buɗe ido'),
-    ('opportunite.sites.tous_types', 'ha', 'Duk iri')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('opportunite.sites.tous_types', 'ha', 'Duk iri'),
     ('opportunite.sites.tous_villages', 'ha', 'Duk ƙauyuka'),
     ('opportunite.sites.toutes_villes', 'ha', 'Duk garuruwa'),
     ('opportunite.sous_types.agriculture_touristique', 'ha', 'Noman yawon buɗe ido'),
@@ -56270,7 +56656,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.hotel', 'ha', 'Otal'),
     ('opportunite.sous_types.immeuble_edifice', 'ha', 'Gini / Babban gini'),
     ('opportunite.sous_types.mer_riviere', 'ha', 'Teku / Kogi'),
-    ('opportunite.sous_types.monument', 'ha', 'Abin tarihi'),
+    ('opportunite.sous_types.monument', 'ha', 'Abin tarihi')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.mosquee', 'ha', 'Masallaci'),
     ('opportunite.sous_types.parc_naturel', 'ha', 'Wurin shakatawa na halitta'),
     ('opportunite.sous_types.plage', 'ha', 'Bakin teku'),
@@ -56759,10 +57148,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.liste.type_programme', 'ha', 'Irin shiri'),
     ('sabbatique.liste.zone', 'ha', 'Shiyya'),
     ('sabbatique.liste.zones.afrique', 'ha', 'Afirka'),
-    ('sabbatique.liste.zones.hors_afrique', 'ha', 'Wajen Afirka')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('sabbatique.liste.zones.hors_afrique', 'ha', 'Wajen Afirka'),
     ('sabbatique.liste.zones.tout', 'ha', 'Duniya'),
     ('sabbatique.mes_echanges.gerer', 'ha', 'Sarrafa takardun nema'),
     ('sabbatique.mes_echanges.nb_candidatures', 'ha', 'babu takardar nema | takardar nema {n} | takardun nema {n}'),
@@ -56773,7 +57159,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.aide', 'ha', 'Menene Sabbafrica?'),
     ('sabbatique.presentation.ce_que_vous_pouvez', 'ha', 'Abin da za ku iya yi a nan'),
     ('sabbatique.presentation.compris', 'ha', 'Na fahimta'),
-    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'ha', 'Ku amsa buƙata ta hanyar aika takardar neman aiki da CV ɗinku.'),
+    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'ha', 'Ku amsa buƙata ta hanyar aika takardar neman aiki da CV ɗinku.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.fonctionnalites.candidater_titre', 'ha', 'Nemi shiga aiki'),
     ('sabbatique.presentation.fonctionnalites.organiser_texte', 'ha', 'Ku bayyana tsawon lokaci, kwanakin wata da sharuɗɗan ɗaukar nauyin aikin.'),
     ('sabbatique.presentation.fonctionnalites.organiser_titre', 'ha', 'Shirya aikin'),
@@ -57262,10 +57651,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.culture', 'ha', 'Al''adu'),
     ('themes.noms.cybersecurite', 'ha', 'Tsaron intanet'),
     ('themes.noms.decentralisation', 'ha', 'Rarraba iko'),
-    ('themes.noms.democratie', 'ha', 'Dimokuraɗiyya')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('themes.noms.democratie', 'ha', 'Dimokuraɗiyya'),
     ('themes.noms.demographie', 'ha', 'Yawan jama''a'),
     ('themes.noms.desertification_degradation_terres', 'ha', 'Hamada da lalacewar ƙasa'),
     ('themes.noms.dette_publique', 'ha', 'Bashin gwamnati'),
@@ -57276,7 +57662,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.droits_consommateurs', 'ha', 'Haƙƙin masu saye'),
     ('themes.noms.droits_humains', 'ha', 'Haƙƙin ɗan Adam'),
     ('themes.noms.eau_potable', 'ha', 'Ruwan sha'),
-    ('themes.noms.economie_bleue', 'ha', 'Tattalin arzikin ruwa (tekuna, tafkuna, koguna)'),
+    ('themes.noms.economie_bleue', 'ha', 'Tattalin arzikin ruwa (tekuna, tafkuna, koguna)')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.economie_circulaire', 'ha', 'Tattalin arziki mai zagayawa'),
     ('themes.noms.economie_culturelle_creative', 'ha', 'Tattalin arzikin al''adu da ƙirƙira'),
     ('themes.noms.economie_numerique', 'ha', 'Tattalin arzikin dijital'),
@@ -57765,10 +58154,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.modale_ideaforces.urgence', 'ha', 'Gaggawa'),
     ('universite.gouvernance.modale_ideaforces.urgences.critique', 'ha', 'Mai tsanani ƙwarai'),
     ('universite.gouvernance.modale_ideaforces.urgences.elevee', 'ha', 'Babba'),
-    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'ha', 'Ƙarami')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'ha', 'Ƙarami'),
     ('universite.gouvernance.niveaux.impact.exemplaire', 'ha', 'Abin koyi'),
     ('universite.gouvernance.niveaux.impact.faible', 'ha', 'Ɗan kaɗan'),
     ('universite.gouvernance.niveaux.impact.fort', 'ha', 'Mai ƙarfi'),
@@ -57779,7 +58165,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.partage.vous_partagez', 'ha', 'Kuna raba {titre} a bangon al''umma.'),
     ('universite.gouvernance.reactions.coeur', 'ha', 'Zuciya'),
     ('universite.gouvernance.reactions.jaime_pas', 'ha', 'Ba na so'),
-    ('universite.gouvernance.reactions.pouce', 'ha', 'Ina so'),
+    ('universite.gouvernance.reactions.pouce', 'ha', 'Ina so')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.reactions.rire', 'ha', 'Ya ba ni dariya'),
     ('universite.gouvernance.signalement.confirmer', 'ha', 'Bayar da rahoton wannan wallafa a matsayin wadda ba ta dace ba ko ta yaudara?'),
     ('universite.gouvernance.signalement.deja_signale', 'ha', 'Kun riga kun bayar da rahoton wannan wallafa.'),
@@ -58001,7 +58390,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'ha', 'Rubutun fassara da aka ajiye')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : ig (8230) ────────────────────────────────────────────────
+-- ── Traductions : ig (8219) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'ig', 'Nzukọ gị ọ na-akwado Afrịka na ụmụ ya bi ná mba ọzọ? Tụọ aro mmekọ: ndị otu anyị ga-aza gị.'),
     ('accueil.a_propos.titre', 'ig', 'Maka AfricanS'),
@@ -60387,18 +60776,8 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.interactions.recommander_nom', 'ig', 'Tụọ aro {nom}'),
     ('bibliotheque.interactions.temoignage_aide', 'ig', 'Tinye akaebe (Ọ bụghị iwu) iji kwado ntụnye aro gị.'),
     ('bibliotheque.interactions.temoignage_placeholder', 'ig', 'Ọmụmaatụ: Nzute dị ịrịba ama, ndụmọdụ bara uru…'),
-    ('bibliotheque.numerique.aide', 'ig', 'Gịnị bụ Librafrica?'),
-    ('bibliotheque.numerique.aucun_document', 'ig', 'Achọtaghị dọkụmentị ọ bụla'),
-    ('bibliotheque.numerique.aucun_document_aide', 'ig', 'Nwaa okwu isi ọzọ ma ọ bụ ụdị dọkụmentị ọzọ.'),
-    ('bibliotheque.numerique.cliquer_consulter', 'ig', 'Pịa ka ị lelee'),
-    ('bibliotheque.numerique.contribuer_texte', 'ig', 'Edemede nzere, tesis, akụkọ, nnyocha ma ọ bụ mbipụta: bulite ọrụ gị ka ọtụtụ mmadụ nweta ya.'),
-    ('bibliotheque.numerique.contribuer_titre', 'ig', 'Nye onyinye'),
-    ('bibliotheque.numerique.deposer', 'ig', 'Bulite dọkụmentị'),
     ('bibliotheque.numerique.erreur_creation', 'ig', 'Njehie mere mgbe a na-emepụta dọkụmentị ahụ.'),
     ('bibliotheque.numerique.lecture_seule', 'ig', 'Naanị ịgụ'),
-    ('bibliotheque.numerique.meta_description', 'ig', 'Nweta ọtụtụ puku akwụkwọ na dọkụmentị Afrịka.'),
-    ('bibliotheque.numerique.recherche_placeholder', 'ig', 'Aha, onye dere ya, okwu isi…'),
-    ('bibliotheque.numerique.rechercher_sr', 'ig', 'Chọọ dọkụmentị'),
     ('bibliotheque.numerique.recits.lien', 'ig', 'Zute ọbá akwụkwọ dị ndụ'),
     ('bibliotheque.numerique.recits.plus', 'ig', 'Hụ akụkọ ndị ọzọ'),
     ('bibliotheque.numerique.recits.texte', 'ig', 'Olu ndị na-ebu ncheta, e dekọrọ ya na nkwenye ha na Humantech.'),
@@ -60407,7 +60786,6 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.numerique.recits.voix', 'ig', 'Olu'),
     ('bibliotheque.numerique.sous_titre', 'ig', 'Ihe ọmụma niile gbasara Afrịka, dị gị nso'),
     ('bibliotheque.numerique.telechargeable', 'ig', 'Enwere ike ibudata'),
-    ('bibliotheque.numerique.titre_page', 'ig', 'Librafrica: Ọbá akwụkwọ dijitalụ | AfricanS'),
     ('bibliotheque.rapports.auteur', 'ig', 'Onye dere ya'),
     ('bibliotheque.rapports.co_auteur', 'ig', 'Onye so dee ya'),
     ('bibliotheque.types_document.article_revue', 'ig', 'Edemede magazin'),
@@ -60514,10 +60892,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.notifications.toutes', 'ig', 'Nata ọkwa niile'),
     ('centres.programmation.annuler_inscription', 'ig', 'Kagbuo ndebanye aha m'),
     ('centres.programmation.complet', 'ig', 'Ọ jupụtala'),
-    ('centres.programmation.connectez_vous', 'ig', 'Banye ka ị debanye aha maka mmemme a.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('centres.programmation.connectez_vous', 'ig', 'Banye ka ị debanye aha maka mmemme a.'),
     ('centres.programmation.dates', 'ig', 'Ụbọchị'),
     ('centres.programmation.horaire', 'ig', 'Oge'),
     ('centres.programmation.infos_pratiques', 'ig', 'Ozi bara uru'),
@@ -60528,7 +60903,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.introuvable', 'ig', 'Achọtaghị mmemme ahụ'),
     ('centres.programmation.introuvable_texte', 'ig', 'Mmemme a adịghị ma ọ bụ e wepụla ya.'),
     ('centres.programmation.le_centre', 'ig', 'Ebe omenala ahụ'),
-    ('centres.programmation.lien_participation', 'ig', 'Njikọ isonye'),
+    ('centres.programmation.lien_participation', 'ig', 'Njikọ isonye')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.lieu_non_precise', 'ig', 'A kọwaghị ebe'),
     ('centres.programmation.meta_description_defaut', 'ig', 'Nkọwa zuru ezu nke mmemme omenala'),
     ('centres.programmation.places_restantes', 'ig', 'oghere {nombre} fọdụrụ n''ime {total} | oghere {nombre} fọdụrụ n''ime {total} | oghere {nombre} fọdụrụ n''ime {total}'),
@@ -61017,10 +61395,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.applis_sur', 'ig', 'Ngwa anyị'),
     ('coquille.fenetre_apropos.autre_question', 'ig', 'Ajụjụ ọzọ? Dee anyị'),
     ('coquille.fenetre_apropos.cette_semaine', 'ig', 'N’izu a'),
-    ('coquille.fenetre_apropos.contact_chapeau', 'ig', 'Ajụjụ, aro, mmekọrịta?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('coquille.fenetre_apropos.contact_chapeau', 'ig', 'Ajụjụ, aro, mmekọrịta?'),
     ('coquille.fenetre_apropos.contact_titre', 'ig', 'Kpọtụrụ anyị'),
     ('coquille.fenetre_apropos.devenir_sponsor', 'ig', 'Bụrụ onye nkwado'),
     ('coquille.fenetre_apropos.devenir_tech', 'ig', 'Bụrụ onye mmekọ teknụzụ na atụmatụ'),
@@ -61031,7 +61406,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q1.q', 'ig', 'Gịnị bụ AfricanS?'),
     ('coquille.fenetre_apropos.faq.q1.r', 'ig', 'Netwọk mba ụwa na-ezukọta ndị Africa na ndị sitere na Africa gburugburu ụkpụrụ omenala, akụ na ụba na sayensị nke Africa, maka mmepe na-adigide nke kọntinent ahụ.'),
     ('coquille.fenetre_apropos.faq.q2.geste', 'ig', 'Mepụta akaụntụ'),
-    ('coquille.fenetre_apropos.faq.q2.q', 'ig', 'Kedu ka m ga-esi deba aha?'),
+    ('coquille.fenetre_apropos.faq.q2.q', 'ig', 'Kedu ka m ga-esi deba aha?')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q2.r', 'ig', 'Pịa “Banye”, wee pịa “Mepụta akaụntụ”. Ozi-e nyocha ga-eme ka akaụntụ gị rụọ ọrụ.'),
     ('coquille.fenetre_apropos.faq.q3.q', 'ig', 'Ikpo okwu a ọ̀ bụ n’efu?'),
     ('coquille.fenetre_apropos.faq.q3.r', 'ig', 'Ee, maka ndị otu: ndebanye aha na ọrụ ndị bụ isi bụ n’efu. Ikpo okwu a na-adị ndụ site n’ọrụ afọ ofufo nke ndị otu ya na nkwado nke ndị mmekọ ya.'),
@@ -61520,10 +61898,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forum.titre_page', 'ig', 'Fọrụm: Ihe omume & nzukọ | AfricanS'),
     ('evenements.forum.voir_evenements', 'ig', 'Hụ ihe omume'),
     ('evenements.forums.aucune_publication', 'ig', 'A hụghị mbipụta ọ bụla'),
-    ('evenements.forums.detail', 'ig', 'Nkọwa')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('evenements.forums.detail', 'ig', 'Nkọwa'),
     ('evenements.forums.faire_publication', 'ig', 'Mee mbipụta'),
     ('evenements.forums.fil_evenements', 'ig', 'Ihe omume'),
     ('evenements.forums.fil_forums', 'ig', 'Fọrụm'),
@@ -61534,7 +61909,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forums.titre_page', 'ig', 'Fọrụm - Ndekọ ụkpụrụ | AfricanS'),
     ('evenements.forums.titre_page_detail', 'ig', 'Nkọwa Fọrụm | AfricanS'),
     ('evenements.liste.annee', 'ig', 'Afọ'),
-    ('evenements.liste.aucun', 'ig', 'A hụghị ihe omume ọ bụla'),
+    ('evenements.liste.aucun', 'ig', 'A hụghị ihe omume ọ bụla')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.liste.aucun_aide', 'ig', 'Nwaa ịgbanwe nhọcha gị, ma ọ bụ tụọ aro ihe omume ọhụrụ.'),
     ('evenements.liste.carte', 'ig', 'Maapụ'),
     ('evenements.liste.cliquez_territoire', 'ig', 'Pịa mpaghara egosipụtara iji hụ ihe omume ya.'),
@@ -62023,10 +62401,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.etat.suspendu', 'ig', 'A kwụsịrị ya'),
     ('factcheck.etat.verification', 'ig', 'En vérification'),
     ('factcheck.etat.vote', 'ig', 'Vote ouvert'),
-    ('factcheck.fiche.aidez', 'ig', 'Aidez à déconstruire cette idée')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('factcheck.fiche.aidez', 'ig', 'Aidez à déconstruire cette idée'),
     ('factcheck.fiche.ajouter', 'ig', 'Ajouter mon argument'),
     ('factcheck.fiche.argument', 'ig', 'Votre argument, et le lien de votre source'),
     ('factcheck.fiche.cachee', 'ig', 'L’auteur a déjà donné sa réponse. Elle reste cachée tant que vous ne la demandez pas, et jusqu’à la fin d’un vote ouvert.'),
@@ -62037,7 +62412,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.message', 'ig', '« {phrase} » Vrai ou faux ? La réponse est sur Afrofactcheck.'),
     ('factcheck.fiche.motif', 'ig', 'L’équipe écrit :'),
     ('factcheck.fiche.partager', 'ig', 'Kesaa'),
-    ('factcheck.fiche.pas_vue', 'ig', 'Vrai ou faux ? Faites-vous votre idée avant de voir la réponse.'),
+    ('factcheck.fiche.pas_vue', 'ig', 'Vrai ou faux ? Faites-vous votre idée avant de voir la réponse.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.signaler', 'ig', 'Signaler une erreur'),
     ('factcheck.fiche.source', 'ig', 'Isi mmalite:'),
     ('factcheck.fiche.voir', 'ig', 'Lee azịza'),
@@ -62526,10 +62904,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.apercu', 'ig', 'Akụkọ gị na-apụta ebe a.'),
     ('goodways.raconter.bornes', 'ig', 'N’agbata mkpụrụedemede 15 na 500'),
     ('goodways.raconter.carnet', 'ig', 'Ibe akwụkwọ m'),
-    ('goodways.raconter.change', 'ig', 'Gịnị gbanwere?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('goodways.raconter.change', 'ig', 'Gịnị gbanwere?'),
     ('goodways.raconter.change_ex', 'ig', 'Ụmụaka 20 na-abịa kwa izu.'),
     ('goodways.raconter.commencer', 'ig', 'Iji malite'),
     ('goodways.raconter.compte', 'ig', '{n} n’ime 500'),
@@ -62540,7 +62915,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.enlever', 'ig', 'Wepụ'),
     ('goodways.raconter.envoi', 'ig', 'Na-eziga…'),
     ('goodways.raconter.envoyer', 'ig', 'Ziga'),
-    ('goodways.raconter.etape.effet', 'ig', 'Mmetụta'),
+    ('goodways.raconter.etape.effet', 'ig', 'Mmetụta')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.etape.preuve', 'ig', 'Ihe akaebe'),
     ('goodways.raconter.etape.recit', 'ig', 'Akụkọ'),
     ('goodways.raconter.etapes', 'ig', 'Nzọụkwụ'),
@@ -63029,10 +63407,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.ami_a_defier', 'ig', 'Enyi ị ga-ama aka'),
     ('jeu.proposer_duel.aucun_ami', 'ig', 'Naanị enyi ka a na-ama aka, i nwebeghịkwa enyi.'),
     ('jeu.proposer_duel.chargement_amis', 'ig', 'Ọ na-ebu ndị enyi gị…'),
-    ('jeu.proposer_duel.comment', 'ig', 'Kedu ka?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('jeu.proposer_duel.comment', 'ig', 'Kedu ka?'),
     ('jeu.proposer_duel.echec', 'ig', 'Enweghị ike iziga ịma aka ahụ.'),
     ('jeu.proposer_duel.intro', 'ig', 'Unu na-egwu otu usoro ajụjụ, onye ọ bụla mgbe ọ chọrọ. Nsonaazụ ga-apụta mgbe unu abụọ gwuchara.'),
     ('jeu.proposer_duel.lancer', 'ig', 'Malite ịma aka'),
@@ -63043,7 +63418,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.module', 'ig', 'Na modul ole?'),
     ('jeu.proposer_duel.qui', 'ig', 'Onye ka ị ga-ama aka?'),
     ('jeu.proposer_duel.titre', 'ig', 'Maa enyi aka'),
-    ('jeu.proposer_duel.trouver_membres', 'ig', 'Chọta ndị otu'),
+    ('jeu.proposer_duel.trouver_membres', 'ig', 'Chọta ndị otu')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.rang.suffixe.autre', 'ig', '.'),
     ('jeu.rang.suffixe.deux', 'ig', '.'),
     ('jeu.rang.suffixe.premier', 'ig', '.'),
@@ -63532,10 +63910,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.rechercher', 'ig', 'chọọ'),
     ('media.gestion_equipe.remonter', 'ig', 'Bulie elu'),
     ('media.gestion_equipe.retirer', 'ig', 'Wepụ onye a'),
-    ('media.gestion_equipe.suffixe_ordinal.few', 'ig', ' nke ')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('media.gestion_equipe.suffixe_ordinal.few', 'ig', ' nke '),
     ('media.gestion_equipe.suffixe_ordinal.many', 'ig', ' nke '),
     ('media.gestion_equipe.suffixe_ordinal.one', 'ig', ' nke '),
     ('media.gestion_equipe.suffixe_ordinal.other', 'ig', ' nke '),
@@ -63546,7 +63921,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.videe', 'ig', 'E hichapụla ndị otu.'),
     ('media.grille.ajouter', 'ig', 'Tinye oge mmemme'),
     ('media.grille.ajouter_jour', 'ig', 'Tinye oge mmemme na {jour}'),
-    ('media.grille.aucun', 'ig', 'Enweghị oge mmemme.'),
+    ('media.grille.aucun', 'ig', 'Enweghị oge mmemme.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.grille.cadence', 'ig', 'usoro oge {cadence}'),
     ('media.grille.chaque_semaine', 'ig', 'Kwa izu'),
     ('media.grille.choisir_programme', 'ig', 'Họrọ mmemme…'),
@@ -64035,10 +64413,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.appli.pied', 'ig', 'Ndị enyi gị, ihe ị na-achọ na ọkwa gị na-eso gị site n’otu ihuenyo gaa n’ọzọ.'),
     ('menu.appli.sur', 'ig', 'Ngwa AfricanS'),
     ('menu.appli.titre', 'ig', 'Ya na gị ebe niile'),
-    ('menu.appli.web', 'ig', 'Na weebụ')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('menu.appli.web', 'ig', 'Na weebụ'),
     ('menu.apps.africalive.description', 'ig', 'Ihe omume na ndụ maka njikọ na ịchụ nta ego n''Afrịka'),
     ('menu.apps.africalive.label', 'ig', 'Africalive'),
     ('menu.apps.africans_international.description', 'ig', 'Ihe ọhụrụ na ịchụ nta ego'),
@@ -64049,7 +64424,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afripulse.label', 'ig', 'Afripulse'),
     ('menu.apps.afroculture.description', 'ig', 'Ịkwalite ihe nketa omenala Afrịka gafere ókèala'),
     ('menu.apps.afroculture.label', 'ig', 'Afroculture'),
-    ('menu.apps.afrolang.description', 'ig', 'Nchekwa asụsụ obodo'),
+    ('menu.apps.afrolang.description', 'ig', 'Nchekwa asụsụ obodo')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afrolang.label', 'ig', 'Afrolang'),
     ('menu.apps.afrozmarket.description', 'ig', 'Ahịa dijitalụ iji mee ka ZLECAF gaa ngwa ngwa'),
     ('menu.apps.afrozmarket.label', 'ig', 'AfroZmarket'),
@@ -64538,10 +64916,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sites.proposer_emblematique', 'ig', 'Tụọ aro ebe a ma ama'),
     ('opportunite.sites.proposer_prive', 'ig', 'Tụọ aro ebe nkeonwe'),
     ('opportunite.sites.titre', 'ig', 'Ebe njem nleta'),
-    ('opportunite.sites.tous_types', 'ig', 'Ụdị niile')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('opportunite.sites.tous_types', 'ig', 'Ụdị niile'),
     ('opportunite.sites.tous_villages', 'ig', 'Obodo nta niile'),
     ('opportunite.sites.toutes_villes', 'ig', 'Obodo mepere emepe niile'),
     ('opportunite.sous_types.agriculture_touristique', 'ig', 'Ọrụ ugbo njem nleta'),
@@ -64552,7 +64927,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.hotel', 'ig', 'Họtel'),
     ('opportunite.sous_types.immeuble_edifice', 'ig', 'Ụlọ elu / Ụlọ ukwu'),
     ('opportunite.sous_types.mer_riviere', 'ig', 'Oké osimiri / Osimiri'),
-    ('opportunite.sous_types.monument', 'ig', 'Ihe ncheta'),
+    ('opportunite.sous_types.monument', 'ig', 'Ihe ncheta')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.mosquee', 'ig', 'Ụlọ alakụba'),
     ('opportunite.sous_types.parc_naturel', 'ig', 'Ogige okike'),
     ('opportunite.sous_types.plage', 'ig', 'Ụsọ osimiri'),
@@ -65041,10 +65419,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.liste.type_programme', 'ig', 'Ụdị mmemme'),
     ('sabbatique.liste.zone', 'ig', 'Mpaghara ụwa'),
     ('sabbatique.liste.zones.afrique', 'ig', 'Afrịka'),
-    ('sabbatique.liste.zones.hors_afrique', 'ig', 'Na-abụghị Afrịka')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('sabbatique.liste.zones.hors_afrique', 'ig', 'Na-abụghị Afrịka'),
     ('sabbatique.liste.zones.tout', 'ig', 'Ụwa niile'),
     ('sabbatique.mes_echanges.gerer', 'ig', 'Jikwaa arịrịọ'),
     ('sabbatique.mes_echanges.nb_candidatures', 'ig', 'enweghị arịrịọ | arịrịọ {n} | arịrịọ {n}'),
@@ -65055,7 +65430,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.aide', 'ig', 'Gịnị bụ Sabbafrica?'),
     ('sabbatique.presentation.ce_que_vous_pouvez', 'ig', 'Ihe ị nwere ike ime ebe a'),
     ('sabbatique.presentation.compris', 'ig', 'Aghọtara m'),
-    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'ig', 'Zaa mkpa site n''iziga arịrịọ gị na CV gị.'),
+    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'ig', 'Zaa mkpa site n''iziga arịrịọ gị na CV gị.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.fonctionnalites.candidater_titre', 'ig', 'Tinye akwụkwọ maka ọrụ'),
     ('sabbatique.presentation.fonctionnalites.organiser_texte', 'ig', 'Kọwaa ogologo oge, ụbọchị na ọnọdụ nkwado maka ọrụ ahụ.'),
     ('sabbatique.presentation.fonctionnalites.organiser_titre', 'ig', 'Hazie ọrụ ahụ'),
@@ -65544,10 +65922,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.culture', 'ig', 'Omenala'),
     ('themes.noms.cybersecurite', 'ig', 'Nchekwa ịntanetị'),
     ('themes.noms.decentralisation', 'ig', 'Nkesa ike ọchịchị'),
-    ('themes.noms.democratie', 'ig', 'Ọchịchị onye kwuo uche ya')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('themes.noms.democratie', 'ig', 'Ọchịchị onye kwuo uche ya'),
     ('themes.noms.demographie', 'ig', 'Ọnụ ọgụgụ mmadụ'),
     ('themes.noms.desertification_degradation_terres', 'ig', 'Ịghọ ọzara na mmebi ala'),
     ('themes.noms.dette_publique', 'ig', 'Ụgwọ ọha'),
@@ -65558,7 +65933,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.droits_consommateurs', 'ig', 'Ikike ndị na-azụ ahịa'),
     ('themes.noms.droits_humains', 'ig', 'Ikike mmadụ'),
     ('themes.noms.eau_potable', 'ig', 'Mmiri ọṅụṅụ'),
-    ('themes.noms.economie_bleue', 'ig', 'Akụnụba mmiri (oké osimiri, ọdọ, osimiri)'),
+    ('themes.noms.economie_bleue', 'ig', 'Akụnụba mmiri (oké osimiri, ọdọ, osimiri)')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.economie_circulaire', 'ig', 'Akụnụba na-agba gburugburu'),
     ('themes.noms.economie_culturelle_creative', 'ig', 'Akụnụba omenala na imepụta ihe'),
     ('themes.noms.economie_numerique', 'ig', 'Akụnụba dijitalụ'),
@@ -66047,10 +66425,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.modale_ideaforces.urgence', 'ig', 'Ngwa ngwa'),
     ('universite.gouvernance.modale_ideaforces.urgences.critique', 'ig', 'Dị oke mkpa'),
     ('universite.gouvernance.modale_ideaforces.urgences.elevee', 'ig', 'Dị elu'),
-    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'ig', 'Dị ala')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'ig', 'Dị ala'),
     ('universite.gouvernance.niveaux.impact.exemplaire', 'ig', 'Nlereanya'),
     ('universite.gouvernance.niveaux.impact.faible', 'ig', 'Dị obere'),
     ('universite.gouvernance.niveaux.impact.fort', 'ig', 'Dị ike'),
@@ -66061,7 +66436,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.partage.vous_partagez', 'ig', 'Ị na-ekesa {titre} na mgbidi obodo.'),
     ('universite.gouvernance.reactions.coeur', 'ig', 'Obi'),
     ('universite.gouvernance.reactions.jaime_pas', 'ig', 'Ọ masịghị m'),
-    ('universite.gouvernance.reactions.pouce', 'ig', 'Ọ masịrị m'),
+    ('universite.gouvernance.reactions.pouce', 'ig', 'Ọ masịrị m')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.reactions.rire', 'ig', 'Ọ na-eme m ọchị'),
     ('universite.gouvernance.signalement.confirmer', 'ig', 'Kọọ mbipụta a dịka ihe na-ekwesịghị ekwesị ma ọ bụ na-aghọgbu?'),
     ('universite.gouvernance.signalement.deja_signale', 'ig', 'Ị kọọlarị mbipụta a.'),
@@ -66283,7 +66661,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'ig', 'Ndepụta okwu echekwara')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : ln (8230) ────────────────────────────────────────────────
+-- ── Traductions : ln (8219) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'ln', 'Lisanga na bino ezali kosunga Afrika mpe bana na yango na mikili mosusu? Bósɛnga kosala elongo: ekipi ekoyanola bino.'),
     ('accueil.a_propos.titre', 'ln', 'Mpo na AfricanS'),
@@ -68669,18 +69047,8 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.interactions.recommander_nom', 'ln', 'Kopendekisa {nom}'),
     ('bibliotheque.interactions.temoignage_aide', 'ln', 'Bobakisa litatoli (ezali na bopusi te) mpo na kolendisa bopendekisi na bino.'),
     ('bibliotheque.interactions.temoignage_placeholder', 'ln', 'Ndakisa : Bokutani ya ntina, toli ya motuya…'),
-    ('bibliotheque.numerique.aide', 'ln', 'Librafrica ezali nini ?'),
-    ('bibliotheque.numerique.aucun_document', 'ln', 'Mokanda moko te emonani'),
-    ('bibliotheque.numerique.aucun_document_aide', 'ln', 'Bomeka liloba mosusu to ndenge mosusu ya mokanda.'),
-    ('bibliotheque.numerique.cliquer_consulter', 'ln', 'Bofina mpo na kotala'),
-    ('bibliotheque.numerique.contribuer_texte', 'ln', 'Memwar, these, lapolo, boyekoli to bopanzi : botia misala na bino mpo bato mingi bakoka kozwa yango.'),
-    ('bibliotheque.numerique.contribuer_titre', 'ln', 'Kosalisa'),
-    ('bibliotheque.numerique.deposer', 'ln', 'Kotia mokanda'),
     ('bibliotheque.numerique.erreur_creation', 'ln', 'Libunga ntango ya kosala mokanda.'),
     ('bibliotheque.numerique.lecture_seule', 'ln', 'Kotanga kaka'),
-    ('bibliotheque.numerique.meta_description', 'ln', 'Bozwa nkoto ya babuku mpe mikanda ya Afrika.'),
-    ('bibliotheque.numerique.recherche_placeholder', 'ln', 'Motó ya likambo, mokomi, liloba ya ntina…'),
-    ('bibliotheque.numerique.rechercher_sr', 'ln', 'Koluka mokanda'),
     ('bibliotheque.numerique.recits.lien', 'ln', 'Kutana na biblioteke ya bomoi'),
     ('bibliotheque.numerique.recits.plus', 'ln', 'Tala masolo mosusu'),
     ('bibliotheque.numerique.recits.texte', 'ln', 'Mongongo ya baoyo bazali komema bokundoli, ekangami na ndingisa na bango na Humantech.'),
@@ -68689,7 +69057,6 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.numerique.recits.voix', 'ln', 'Mongongo'),
     ('bibliotheque.numerique.sous_titre', 'ln', 'Boyebi nyonso na ntina ya Afrika, na nsɔngɛ ya mosapi'),
     ('bibliotheque.numerique.telechargeable', 'ln', 'Ekoki kokitisama'),
-    ('bibliotheque.numerique.titre_page', 'ln', 'Librafrica : Bibliotɛki ya numeriki | AfricanS'),
     ('bibliotheque.rapports.auteur', 'ln', 'Mokomi'),
     ('bibliotheque.rapports.co_auteur', 'ln', 'Mokomi ya mibale'),
     ('bibliotheque.types_document.article_revue', 'ln', 'Lisolo ya zulunalo'),
@@ -68796,10 +69163,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.notifications.toutes', 'ln', 'Kozwa mayebisi nyonso'),
     ('centres.programmation.annuler_inscription', 'ln', 'Kotika bomikomisi na ngai'),
     ('centres.programmation.complet', 'ln', 'Etondi'),
-    ('centres.programmation.connectez_vous', 'ln', 'Bokota mpo na komikomisa na eponi ya misala oyo.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('centres.programmation.connectez_vous', 'ln', 'Bokota mpo na komikomisa na eponi ya misala oyo.'),
     ('centres.programmation.dates', 'ln', 'Ba dati'),
     ('centres.programmation.horaire', 'ln', 'Ngonga'),
     ('centres.programmation.infos_pratiques', 'ln', 'Makambo ya kosalela'),
@@ -68810,7 +69174,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.introuvable', 'ln', 'Eponi ya misala emonani te'),
     ('centres.programmation.introuvable_texte', 'ln', 'Eponi ya misala oyo ezali te to elongolami.'),
     ('centres.programmation.le_centre', 'ln', 'Ndako'),
-    ('centres.programmation.lien_participation', 'ln', 'Lien ya kosangana'),
+    ('centres.programmation.lien_participation', 'ln', 'Lien ya kosangana')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.lieu_non_precise', 'ln', 'Esika elimbolami te'),
     ('centres.programmation.meta_description_defaut', 'ln', 'Makambo ya sikisiki ya eponi ya misala ya bonkoko'),
     ('centres.programmation.places_restantes', 'ln', '{nombre} esika etikali na {total} | {nombre} esika etikali na {total} | {nombre} bisika etikali na {total}'),
@@ -69299,10 +69666,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.applis_sur', 'ln', 'Ba application na biso'),
     ('coquille.fenetre_apropos.autre_question', 'ln', 'Motuna mosusu? Bokomela biso'),
     ('coquille.fenetre_apropos.cette_semaine', 'ln', 'Pɔsɔ oyo'),
-    ('coquille.fenetre_apropos.contact_chapeau', 'ln', 'Motuna, likanisi, mosala elongo?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('coquille.fenetre_apropos.contact_chapeau', 'ln', 'Motuna, likanisi, mosala elongo?'),
     ('coquille.fenetre_apropos.contact_titre', 'ln', 'Benga biso'),
     ('coquille.fenetre_apropos.devenir_sponsor', 'ln', 'Kokóma mosungi'),
     ('coquille.fenetre_apropos.devenir_tech', 'ln', 'Kokóma moninga ya tekiniki mpe ya mayele'),
@@ -69313,7 +69677,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q1.q', 'ln', 'AfricanS ezali nini?'),
     ('coquille.fenetre_apropos.faq.q1.r', 'ln', 'Réseau ya mokili mobimba oyo esangisaka bato ya Afrika mpe bana na bango zingazinga ya valɛ́ri ya bonkɔ́kɔ, ya nkita mpe ya siansi ya Afrika, mpo na bokóli oyo ekowumela ya mokili.'),
     ('coquille.fenetre_apropos.faq.q2.geste', 'ln', 'Kosala compte'),
-    ('coquille.fenetre_apropos.faq.q2.q', 'ln', 'Ndenge nini nakoki komikomisa?'),
+    ('coquille.fenetre_apropos.faq.q2.q', 'ln', 'Ndenge nini nakoki komikomisa?')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q2.r', 'ln', 'Finá « Kokɔta », na sima « Kosala compte ». E-mail ya kondima ekofungola compte na yo.'),
     ('coquille.fenetre_apropos.faq.q3.q', 'ln', 'Esika oyo ezali ofele?'),
     ('coquille.fenetre_apropos.faq.q3.r', 'ln', 'Ɛɛ, mpo na bato ya lisanga: komikomisa mpe misala ya ebandeli ezali ofele. Esika oyo ezali na bomoi na mosala ya bolingo ya bato na yango mpe lisungi ya baninga na yango.'),
@@ -69802,10 +70169,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forum.titre_page', 'ln', 'Forum : Makita & bokutani | AfricanS'),
     ('evenements.forum.voir_evenements', 'ln', 'Komona makita'),
     ('evenements.forums.aucune_publication', 'ln', 'Bopanzi moko te emonani'),
-    ('evenements.forums.detail', 'ln', 'Makambo na mozindo')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('evenements.forums.detail', 'ln', 'Makambo na mozindo'),
     ('evenements.forums.faire_publication', 'ln', 'Kosala bopanzi'),
     ('evenements.forums.fil_evenements', 'ln', 'Makita'),
     ('evenements.forums.fil_forums', 'ln', 'Bafɔrɔmu'),
@@ -69816,7 +70180,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forums.titre_page', 'ln', 'Bafɔrɔmu - Bokomi ya mibeko ya bonkoko | AfricanS'),
     ('evenements.forums.titre_page_detail', 'ln', 'Makambo ya Forum | AfricanS'),
     ('evenements.liste.annee', 'ln', 'Mobu'),
-    ('evenements.liste.aucun', 'ln', 'Likita moko te emonani'),
+    ('evenements.liste.aucun', 'ln', 'Likita moko te emonani')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.liste.aucun_aide', 'ln', 'Bomeka kobongola bopono na bino, to bopendekisa likita ya sika.'),
     ('evenements.liste.carte', 'ln', 'Karti'),
     ('evenements.liste.cliquez_territoire', 'ln', 'Bofina etuka oyo emonisami mpo na komona makita na yango.'),
@@ -70305,10 +70672,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.etat.suspendu', 'ln', 'Etelemisami'),
     ('factcheck.etat.verification', 'ln', 'En vérification'),
     ('factcheck.etat.vote', 'ln', 'Vote ouvert'),
-    ('factcheck.fiche.aidez', 'ln', 'Aidez à déconstruire cette idée')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('factcheck.fiche.aidez', 'ln', 'Aidez à déconstruire cette idée'),
     ('factcheck.fiche.ajouter', 'ln', 'Ajouter mon argument'),
     ('factcheck.fiche.argument', 'ln', 'Votre argument, et le lien de votre source'),
     ('factcheck.fiche.cachee', 'ln', 'L’auteur a déjà donné sa réponse. Elle reste cachée tant que vous ne la demandez pas, et jusqu’à la fin d’un vote ouvert.'),
@@ -70319,7 +70683,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.message', 'ln', '« {phrase} » Vrai ou faux ? La réponse est sur Afrofactcheck.'),
     ('factcheck.fiche.motif', 'ln', 'L’équipe écrit :'),
     ('factcheck.fiche.partager', 'ln', 'Kokabola'),
-    ('factcheck.fiche.pas_vue', 'ln', 'Vrai ou faux ? Faites-vous votre idée avant de voir la réponse.'),
+    ('factcheck.fiche.pas_vue', 'ln', 'Vrai ou faux ? Faites-vous votre idée avant de voir la réponse.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.signaler', 'ln', 'Signaler une erreur'),
     ('factcheck.fiche.source', 'ln', 'Liziba:'),
     ('factcheck.fiche.voir', 'ln', 'Tala eyano'),
@@ -70808,10 +71175,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.apercu', 'ln', 'Lisolo na bino ebimaka awa.'),
     ('goodways.raconter.bornes', 'ln', 'Kati na bilembo 15 na 500'),
     ('goodways.raconter.carnet', 'ln', 'Lokasa ya buku na ngai'),
-    ('goodways.raconter.change', 'ln', 'Nini ebongwanaki?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('goodways.raconter.change', 'ln', 'Nini ebongwanaki?'),
     ('goodways.raconter.change_ex', 'ln', 'Bana 20 bayaka pɔsɔ nyonso.'),
     ('goodways.raconter.commencer', 'ln', 'Mpo na kobanda'),
     ('goodways.raconter.compte', 'ln', '{n} na 500'),
@@ -70822,7 +71186,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.enlever', 'ln', 'Longola'),
     ('goodways.raconter.envoi', 'ln', 'Ezali kokende…'),
     ('goodways.raconter.envoyer', 'ln', 'Tinda'),
-    ('goodways.raconter.etape.effet', 'ln', 'Mbano'),
+    ('goodways.raconter.etape.effet', 'ln', 'Mbano')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.etape.preuve', 'ln', 'Elembeteli'),
     ('goodways.raconter.etape.recit', 'ln', 'Lisolo'),
     ('goodways.raconter.etapes', 'ln', 'Bitambe'),
@@ -71311,10 +71678,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.ami_a_defier', 'ln', 'Moninga ya kobenga'),
     ('jeu.proposer_duel.aucun_ami', 'ln', 'Tobengaka kaka moninga na duel, mpe bozali naino na moninga te.'),
     ('jeu.proposer_duel.chargement_amis', 'ln', 'Baninga na bino bazali koya…'),
-    ('jeu.proposer_duel.comment', 'ln', 'Ndenge nini ?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('jeu.proposer_duel.comment', 'ln', 'Ndenge nini ?'),
     ('jeu.proposer_duel.echec', 'ln', 'Mokakatano ekoki kotindama te.'),
     ('jeu.proposer_duel.intro', 'ln', 'Bosakanaka molongo moko, moko na moko ntango alingi. Mbano ekoya soki bino mibale bosakani.'),
     ('jeu.proposer_duel.lancer', 'ln', 'Kobanda mokakatano'),
@@ -71325,7 +71689,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.module', 'ln', 'Na eteni nini ?'),
     ('jeu.proposer_duel.qui', 'ln', 'Kobenga nani ?'),
     ('jeu.proposer_duel.titre', 'ln', 'Kobenga moninga na duel'),
-    ('jeu.proposer_duel.trouver_membres', 'ln', 'Koluka basangani'),
+    ('jeu.proposer_duel.trouver_membres', 'ln', 'Koluka basangani')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.rang.suffixe.autre', 'ln', '.'),
     ('jeu.rang.suffixe.deux', 'ln', '.'),
     ('jeu.rang.suffixe.premier', 'ln', '.'),
@@ -71814,10 +72181,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.rechercher', 'ln', 'koluka'),
     ('media.gestion_equipe.remonter', 'ln', 'Kotombola'),
     ('media.gestion_equipe.retirer', 'ln', 'Kolongola moto oyo'),
-    ('media.gestion_equipe.suffixe_ordinal.few', 'ln', ' ya')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('media.gestion_equipe.suffixe_ordinal.few', 'ln', ' ya'),
     ('media.gestion_equipe.suffixe_ordinal.many', 'ln', ' ya'),
     ('media.gestion_equipe.suffixe_ordinal.one', 'ln', ' ya'),
     ('media.gestion_equipe.suffixe_ordinal.other', 'ln', ' ya'),
@@ -71828,7 +72192,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.videe', 'ln', 'Ekip ezali mpamba.'),
     ('media.grille.ajouter', 'ln', 'Kobakisa ntango'),
     ('media.grille.ajouter_jour', 'ln', 'Kobakisa ntango na {jour}'),
-    ('media.grille.aucun', 'ln', 'Ntango moko te.'),
+    ('media.grille.aucun', 'ln', 'Ntango moko te.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.grille.cadence', 'ln', 'mbala {cadence}'),
     ('media.grille.chaque_semaine', 'ln', 'Poso na poso'),
     ('media.grille.choisir_programme', 'ln', 'Kopona emisio…'),
@@ -72317,10 +72684,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.appli.pied', 'ln', 'Baninga, bamposa mpe bansango na yo elandaka yo uta na écran moko tii na mosusu.'),
     ('menu.appli.sur', 'ln', 'Application AfricanS'),
     ('menu.appli.titre', 'ln', 'Elongo na yo bisika nyonso'),
-    ('menu.appli.web', 'ln', 'Na web')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('menu.appli.web', 'ln', 'Na web'),
     ('menu.apps.africalive.description', 'ln', 'Makita na direct mpo na bosangani mpe bosali mombongo na Afrika'),
     ('menu.apps.africalive.label', 'ln', 'Africalive'),
     ('menu.apps.africans_international.description', 'ln', 'Makambo ya sika mpe bosali mombongo'),
@@ -72331,7 +72695,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afripulse.label', 'ln', 'Afripulse'),
     ('menu.apps.afroculture.description', 'ln', 'Kotombola libula ya bonkoko ya Afrika oyo eleki bandelo'),
     ('menu.apps.afroculture.label', 'ln', 'Afroculture'),
-    ('menu.apps.afrolang.description', 'ln', 'Kobatela nkota ya mboka'),
+    ('menu.apps.afrolang.description', 'ln', 'Kobatela nkota ya mboka')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afrolang.label', 'ln', 'Afrolang'),
     ('menu.apps.afrozmarket.description', 'ln', 'Zando ya internet mpo na kotombola noki ZLECAF'),
     ('menu.apps.afrozmarket.label', 'ln', 'AfroZmarket'),
@@ -72820,10 +73187,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sites.proposer_emblematique', 'ln', 'Kopendekisa esika ya lokumu'),
     ('opportunite.sites.proposer_prive', 'ln', 'Kopendekisa esika ya moto moko'),
     ('opportunite.sites.titre', 'ln', 'Bisika ya mobembo'),
-    ('opportunite.sites.tous_types', 'ln', 'Mitindo nyonso')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('opportunite.sites.tous_types', 'ln', 'Mitindo nyonso'),
     ('opportunite.sites.tous_villages', 'ln', 'Bamboka nyonso'),
     ('opportunite.sites.toutes_villes', 'ln', 'Bingumba nyonso'),
     ('opportunite.sous_types.agriculture_touristique', 'ln', 'Bilanga ya mobembo'),
@@ -72834,7 +73198,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.hotel', 'ln', 'Otele'),
     ('opportunite.sous_types.immeuble_edifice', 'ln', 'Ndako ya etazi / Ndako monene'),
     ('opportunite.sous_types.mer_riviere', 'ln', 'Mbu / Ebale'),
-    ('opportunite.sous_types.monument', 'ln', 'Ekeko ya ndakisa'),
+    ('opportunite.sous_types.monument', 'ln', 'Ekeko ya ndakisa')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.mosquee', 'ln', 'Moskeya'),
     ('opportunite.sous_types.parc_naturel', 'ln', 'Zamba ya kobatela'),
     ('opportunite.sous_types.plage', 'ln', 'Libongo'),
@@ -73323,10 +73690,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.liste.type_programme', 'ln', 'Lolenge ya programɛ'),
     ('sabbatique.liste.zone', 'ln', 'Esika'),
     ('sabbatique.liste.zones.afrique', 'ln', 'Afrika'),
-    ('sabbatique.liste.zones.hors_afrique', 'ln', 'Libanda ya Afrika')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('sabbatique.liste.zones.hors_afrique', 'ln', 'Libanda ya Afrika'),
     ('sabbatique.liste.zones.tout', 'ln', 'Mokili mobimba'),
     ('sabbatique.mes_echanges.gerer', 'ln', 'Kokamba masɛngi'),
     ('sabbatique.mes_echanges.nb_candidatures', 'ln', 'lisɛngi moko te | lisɛngi {n} | masɛngi {n}'),
@@ -73337,7 +73701,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.aide', 'ln', 'Sabbafrica ezali nini ?'),
     ('sabbatique.presentation.ce_que_vous_pouvez', 'ln', 'Oyo bokoki kosala kuna'),
     ('sabbatique.presentation.compris', 'ln', 'Nasosoli'),
-    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'ln', 'Boyanola na bosenga na kotia lisɛngi na bino mpe CV na bino.'),
+    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'ln', 'Boyanola na bosenga na kotia lisɛngi na bino mpe CV na bino.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.fonctionnalites.candidater_titre', 'ln', 'Kotia nkombo na mosala'),
     ('sabbatique.presentation.fonctionnalites.organiser_texte', 'ln', 'Bolakisa ntango ya mosala, badati mpe makambo oyo bakofuta mpo na mosala.'),
     ('sabbatique.presentation.fonctionnalites.organiser_titre', 'ln', 'Kobongisa mosala'),
@@ -73826,10 +74193,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.culture', 'ln', 'Bonkoko'),
     ('themes.noms.cybersecurite', 'ln', 'Libateli na internet'),
     ('themes.noms.decentralisation', 'ln', 'Kokabola bokonzi'),
-    ('themes.noms.democratie', 'ln', 'Demokrasi')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('themes.noms.democratie', 'ln', 'Demokrasi'),
     ('themes.noms.demographie', 'ln', 'Motango ya bato'),
     ('themes.noms.desertification_degradation_terres', 'ln', 'Bokaoki mpe kobeba ya mabele'),
     ('themes.noms.dette_publique', 'ln', 'Nyongo ya Leta'),
@@ -73840,7 +74204,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.droits_consommateurs', 'ln', 'Makoki ya basombi'),
     ('themes.noms.droits_humains', 'ln', 'Makoki ya bato'),
     ('themes.noms.eau_potable', 'ln', 'Mai ya komela'),
-    ('themes.noms.economie_bleue', 'ln', 'Nkita ya mai (mbu, laki, ebale)'),
+    ('themes.noms.economie_bleue', 'ln', 'Nkita ya mai (mbu, laki, ebale)')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.economie_circulaire', 'ln', 'Nkita ya kozongela biloko'),
     ('themes.noms.economie_culturelle_creative', 'ln', 'Nkita ya bonkoko mpe bokeli'),
     ('themes.noms.economie_numerique', 'ln', 'Nkita ya numerike'),
@@ -74329,10 +74696,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.modale_ideaforces.urgence', 'ln', 'Mbangu'),
     ('universite.gouvernance.modale_ideaforces.urgences.critique', 'ln', 'Ya likama'),
     ('universite.gouvernance.modale_ideaforces.urgences.elevee', 'ln', 'Makasi'),
-    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'ln', 'Moke')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'ln', 'Moke'),
     ('universite.gouvernance.niveaux.impact.exemplaire', 'ln', 'Ya ndakisa'),
     ('universite.gouvernance.niveaux.impact.faible', 'ln', 'Moke'),
     ('universite.gouvernance.niveaux.impact.fort', 'ln', 'Makasi'),
@@ -74343,7 +74707,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.partage.vous_partagez', 'ln', 'Bozali kokabola {titre} na efelo ya lisanga.'),
     ('universite.gouvernance.reactions.coeur', 'ln', 'Motema'),
     ('universite.gouvernance.reactions.jaime_pas', 'ln', 'Nalingi te'),
-    ('universite.gouvernance.reactions.pouce', 'ln', 'Nalingi'),
+    ('universite.gouvernance.reactions.pouce', 'ln', 'Nalingi')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.reactions.rire', 'ln', 'Ezali kosekisa ngai'),
     ('universite.gouvernance.signalement.confirmer', 'ln', 'Kofunda bopanzi oyo lokola ebongi te to ekosaka ?'),
     ('universite.gouvernance.signalement.deja_signale', 'ln', 'Bosilaki kofunda bopanzi oyo.'),
@@ -74565,7 +74932,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'ln', 'Makomi na nse ebombami')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : mg (8230) ────────────────────────────────────────────────
+-- ── Traductions : mg (8219) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'mg', 'Manohana an''i Afrika sy ny diasporany ve ny fikambananareo? Manolora fiaraha-miombon''antoka: hamaly anareo ny ekipa.'),
     ('accueil.a_propos.titre', 'mg', 'Mombamomba ny AfricanS'),
@@ -76951,18 +77318,8 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.interactions.recommander_nom', 'mg', 'Hanoro an''i {nom}'),
     ('bibliotheque.interactions.temoignage_aide', 'mg', 'Ampio fijoroana vavolombelona (tsy voatery) hanohanana ny torolalanao.'),
     ('bibliotheque.interactions.temoignage_placeholder', 'mg', 'Ohatra: fihaonana nahatsiahy, torohevitra sarobidy…'),
-    ('bibliotheque.numerique.aide', 'mg', 'Inona no atao hoe Librafrica?'),
-    ('bibliotheque.numerique.aucun_document', 'mg', 'Tsy nisy antontan-taratasy hita'),
-    ('bibliotheque.numerique.aucun_document_aide', 'mg', 'Andramo teny fototra hafa na karazana antontan-taratasy hafa.'),
-    ('bibliotheque.numerique.cliquer_consulter', 'mg', 'Tsindrio mba hijerena'),
-    ('bibliotheque.numerique.contribuer_texte', 'mg', 'Asa fikarohana, tezy, tatitra, fandalinana na famoahana: apetraho ny asanao mba ho azon''ny maro an''isa idirana.'),
-    ('bibliotheque.numerique.contribuer_titre', 'mg', 'Handray anjara'),
-    ('bibliotheque.numerique.deposer', 'mg', 'Hametraka antontan-taratasy'),
     ('bibliotheque.numerique.erreur_creation', 'mg', 'Nisy hadisoana nandritra ny famoronana ny antontan-taratasy.'),
     ('bibliotheque.numerique.lecture_seule', 'mg', 'Vakiana ihany'),
-    ('bibliotheque.numerique.meta_description', 'mg', 'Midira amin''ireo boky sy antontan-taratasy afrikana an''arivony.'),
-    ('bibliotheque.numerique.recherche_placeholder', 'mg', 'Lohateny, mpanoratra, teny fototra…'),
-    ('bibliotheque.numerique.rechercher_sr', 'mg', 'Hikaroka antontan-taratasy'),
     ('bibliotheque.numerique.recits.lien', 'mg', 'Hihaona amin’ny tranomboky velona'),
     ('bibliotheque.numerique.recits.plus', 'mg', 'Hijery tantara hafa'),
     ('bibliotheque.numerique.recits.texte', 'mg', 'Ny feon’ireo mitondra ny fahatsiarovana, voarakitra tamin’ny fanekeny tao amin’ny Humantech.'),
@@ -76971,7 +77328,6 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.numerique.recits.voix', 'mg', 'Feo'),
     ('bibliotheque.numerique.sous_titre', 'mg', 'Ny fahalalana rehetra momba an''i Afrika, iray tsindry fotsiny'),
     ('bibliotheque.numerique.telechargeable', 'mg', 'Azo sintonina'),
-    ('bibliotheque.numerique.titre_page', 'mg', 'Librafrica: Tranomboky nomerika | AfricanS'),
     ('bibliotheque.rapports.auteur', 'mg', 'Mpanoratra'),
     ('bibliotheque.rapports.co_auteur', 'mg', 'Mpiara-manoratra'),
     ('bibliotheque.types_document.article_revue', 'mg', 'Lahatsoratra an-gazety'),
@@ -77078,10 +77434,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.notifications.toutes', 'mg', 'Handray ny fampandrenesana rehetra'),
     ('centres.programmation.annuler_inscription', 'mg', 'Hanafoana ny fisoratako anarana'),
     ('centres.programmation.complet', 'mg', 'Feno'),
-    ('centres.programmation.connectez_vous', 'mg', 'Midira mba hisoratana anarana amin''ity fandaharana ity.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('centres.programmation.connectez_vous', 'mg', 'Midira mba hisoratana anarana amin''ity fandaharana ity.'),
     ('centres.programmation.dates', 'mg', 'Daty'),
     ('centres.programmation.horaire', 'mg', 'Fotoana'),
     ('centres.programmation.infos_pratiques', 'mg', 'Fampahalalana ilaina'),
@@ -77092,7 +77445,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.introuvable', 'mg', 'Tsy hita ny fandaharana'),
     ('centres.programmation.introuvable_texte', 'mg', 'Tsy misy na nesorina ity fandaharana ity.'),
     ('centres.programmation.le_centre', 'mg', 'Ny foibe'),
-    ('centres.programmation.lien_participation', 'mg', 'Rohy handraisana anjara'),
+    ('centres.programmation.lien_participation', 'mg', 'Rohy handraisana anjara')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.lieu_non_precise', 'mg', 'Tsy voalaza ny toerana'),
     ('centres.programmation.meta_description_defaut', 'mg', 'Antsipirian''ny fandaharana ara-kolontsaina'),
     ('centres.programmation.places_restantes', 'mg', '{nombre} toerana sisa amin''ny {total} | {nombre} toerana sisa amin''ny {total} | {nombre} toerana sisa amin''ny {total}'),
@@ -77581,10 +77937,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.applis_sur', 'mg', 'Ireo rindranasanay'),
     ('coquille.fenetre_apropos.autre_question', 'mg', 'Fanontaniana hafa? Manorata aminay'),
     ('coquille.fenetre_apropos.cette_semaine', 'mg', 'Amin’ity herinandro ity'),
-    ('coquille.fenetre_apropos.contact_chapeau', 'mg', 'Fanontaniana, soso-kevitra, fiaraha-miasa?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('coquille.fenetre_apropos.contact_chapeau', 'mg', 'Fanontaniana, soso-kevitra, fiaraha-miasa?'),
     ('coquille.fenetre_apropos.contact_titre', 'mg', 'Mifandraisa aminay'),
     ('coquille.fenetre_apropos.devenir_sponsor', 'mg', 'Lasa mpanohana'),
     ('coquille.fenetre_apropos.devenir_tech', 'mg', 'Lasa mpiara-miasa ara-teknika sy stratejika'),
@@ -77595,7 +77948,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q1.q', 'mg', 'Inona no atao hoe AfricanS?'),
     ('coquille.fenetre_apropos.faq.q1.r', 'mg', 'Tambajotra iraisam-pirenena mampivondrona ny Afrikana sy ny taranaka afrikana manodidina ny soatoavina ara-kolontsaina, ara-toekarena ary ara-tsiansa an’i Afrika, ho fampandrosoana maharitra ny kaontinanta.'),
     ('coquille.fenetre_apropos.faq.q2.geste', 'mg', 'Hamorona kaonty'),
-    ('coquille.fenetre_apropos.faq.q2.q', 'mg', 'Ahoana no hisoratako anarana?'),
+    ('coquille.fenetre_apropos.faq.q2.q', 'mg', 'Ahoana no hisoratako anarana?')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q2.r', 'mg', 'Tsindrio ny « Hiditra », avy eo « Hamorona kaonty ». Mailaka fanamarinana no mampandeha ny kaontinao.'),
     ('coquille.fenetre_apropos.faq.q3.q', 'mg', 'Maimaim-poana ve ny sehatra?'),
     ('coquille.fenetre_apropos.faq.q3.r', 'mg', 'Eny, ho an’ny mpikambana: maimaim-poana ny fisoratana anarana sy ny asa fototra. Velona amin’ny asa an-tsitrapon’ny mpikambana sy ny fanohanan’ny mpiara-miasa ny sehatra.'),
@@ -78084,10 +78440,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forum.titre_page', 'mg', 'Foroma: Hetsika sy fihaonana | AfricanS'),
     ('evenements.forum.voir_evenements', 'mg', 'Hijery ireo hetsika'),
     ('evenements.forums.aucune_publication', 'mg', 'Tsy nisy famoahana hita'),
-    ('evenements.forums.detail', 'mg', 'Antsipiriany')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('evenements.forums.detail', 'mg', 'Antsipiriany'),
     ('evenements.forums.faire_publication', 'mg', 'Hamoaka zavatra'),
     ('evenements.forums.fil_evenements', 'mg', 'Hetsika'),
     ('evenements.forums.fil_forums', 'mg', 'Foroma'),
@@ -78098,7 +78451,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forums.titre_page', 'mg', 'Foroma - Fandrafetana ny soatoavina | AfricanS'),
     ('evenements.forums.titre_page_detail', 'mg', 'Antsipirian''ny foroma | AfricanS'),
     ('evenements.liste.annee', 'mg', 'Taona'),
-    ('evenements.liste.aucun', 'mg', 'Tsy nisy hetsika hita'),
+    ('evenements.liste.aucun', 'mg', 'Tsy nisy hetsika hita')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.liste.aucun_aide', 'mg', 'Andramo ovaina ny sivanao, na manolora hetsika vaovao.'),
     ('evenements.liste.carte', 'mg', 'Sarintany'),
     ('evenements.liste.cliquez_territoire', 'mg', 'Tsindrio ny faritra misongadina mba hijerena ny hetsika ao.'),
@@ -78587,10 +78943,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.etat.suspendu', 'mg', 'Naato'),
     ('factcheck.etat.verification', 'mg', 'En vérification'),
     ('factcheck.etat.vote', 'mg', 'Vote ouvert'),
-    ('factcheck.fiche.aidez', 'mg', 'Aidez à déconstruire cette idée')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('factcheck.fiche.aidez', 'mg', 'Aidez à déconstruire cette idée'),
     ('factcheck.fiche.ajouter', 'mg', 'Ajouter mon argument'),
     ('factcheck.fiche.argument', 'mg', 'Votre argument, et le lien de votre source'),
     ('factcheck.fiche.cachee', 'mg', 'L’auteur a déjà donné sa réponse. Elle reste cachée tant que vous ne la demandez pas, et jusqu’à la fin d’un vote ouvert.'),
@@ -78601,7 +78954,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.message', 'mg', '« {phrase} » Vrai ou faux ? La réponse est sur Afrofactcheck.'),
     ('factcheck.fiche.motif', 'mg', 'L’équipe écrit :'),
     ('factcheck.fiche.partager', 'mg', 'Hizara'),
-    ('factcheck.fiche.pas_vue', 'mg', 'Vrai ou faux ? Faites-vous votre idée avant de voir la réponse.'),
+    ('factcheck.fiche.pas_vue', 'mg', 'Vrai ou faux ? Faites-vous votre idée avant de voir la réponse.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.signaler', 'mg', 'Signaler une erreur'),
     ('factcheck.fiche.source', 'mg', 'Ny loharano:'),
     ('factcheck.fiche.voir', 'mg', 'Jereo ny valiny'),
@@ -79090,10 +79446,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.apercu', 'mg', 'Miseho eto ny tantaranao.'),
     ('goodways.raconter.bornes', 'mg', 'Eo anelanelan’ny litera 15 sy 500'),
     ('goodways.raconter.carnet', 'mg', 'Ny pejin’ny kahieko'),
-    ('goodways.raconter.change', 'mg', 'Inona no niova?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('goodways.raconter.change', 'mg', 'Inona no niova?'),
     ('goodways.raconter.change_ex', 'mg', 'Ankizy 20 no tonga isan-kerinandro.'),
     ('goodways.raconter.commencer', 'mg', 'Hanombohana'),
     ('goodways.raconter.compte', 'mg', '{n} amin’ny 500'),
@@ -79104,7 +79457,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.enlever', 'mg', 'Hanala'),
     ('goodways.raconter.envoi', 'mg', 'Mandefa…'),
     ('goodways.raconter.envoyer', 'mg', 'Handefa'),
-    ('goodways.raconter.etape.effet', 'mg', 'Ny vokany'),
+    ('goodways.raconter.etape.effet', 'mg', 'Ny vokany')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.etape.preuve', 'mg', 'Ny porofo'),
     ('goodways.raconter.etape.recit', 'mg', 'Ny tantara'),
     ('goodways.raconter.etapes', 'mg', 'Dingana'),
@@ -79593,10 +79949,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.ami_a_defier', 'mg', 'Namana hohitsahina'),
     ('jeu.proposer_duel.aucun_ami', 'mg', 'Namana ihany no azo hohitsahina, ary mbola tsy manana ianao.'),
     ('jeu.proposer_duel.chargement_amis', 'mg', 'Eo am-pakana ny namanao…'),
-    ('jeu.proposer_duel.comment', 'mg', 'Ahoana?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('jeu.proposer_duel.comment', 'mg', 'Ahoana?'),
     ('jeu.proposer_duel.echec', 'mg', 'Tsy lasa ny fanamby.'),
     ('jeu.proposer_duel.intro', 'mg', 'Andian-dalao iray ihany no lalaovinareo, samy amin''izay tiany. Mivoaka ny valiny rehefa samy nilalao ianareo roa.'),
     ('jeu.proposer_duel.lancer', 'mg', 'Handefa ny fanamby'),
@@ -79607,7 +79960,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.module', 'mg', 'Amin''ny sampana inona?'),
     ('jeu.proposer_duel.qui', 'mg', 'Iza no hohitsahina?'),
     ('jeu.proposer_duel.titre', 'mg', 'Hanohitra namana iray'),
-    ('jeu.proposer_duel.trouver_membres', 'mg', 'Hitady mpikambana'),
+    ('jeu.proposer_duel.trouver_membres', 'mg', 'Hitady mpikambana')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.rang.suffixe.autre', 'mg', '.'),
     ('jeu.rang.suffixe.deux', 'mg', '.'),
     ('jeu.rang.suffixe.premier', 'mg', '.'),
@@ -80096,10 +80452,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.rechercher', 'mg', 'hikaroka'),
     ('media.gestion_equipe.remonter', 'mg', 'Hampiakatra'),
     ('media.gestion_equipe.retirer', 'mg', 'Hanala ity olona ity'),
-    ('media.gestion_equipe.suffixe_ordinal.few', 'mg', '.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('media.gestion_equipe.suffixe_ordinal.few', 'mg', '.'),
     ('media.gestion_equipe.suffixe_ordinal.many', 'mg', '.'),
     ('media.gestion_equipe.suffixe_ordinal.one', 'mg', '.'),
     ('media.gestion_equipe.suffixe_ordinal.other', 'mg', '.'),
@@ -80110,7 +80463,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.videe', 'mg', 'Voafoana ny ekipa.'),
     ('media.grille.ajouter', 'mg', 'Hanampy fotoam-pandefasana'),
     ('media.grille.ajouter_jour', 'mg', 'Hanampy fotoam-pandefasana amin''ny {jour}'),
-    ('media.grille.aucun', 'mg', 'Tsy misy fotoam-pandefasana.'),
+    ('media.grille.aucun', 'mg', 'Tsy misy fotoam-pandefasana.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.grille.cadence', 'mg', 'fahafahana {cadence}'),
     ('media.grille.chaque_semaine', 'mg', 'Isan-kerinandro'),
     ('media.grille.choisir_programme', 'mg', 'Misafidiana fandaharana…'),
@@ -80599,10 +80955,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.appli.pied', 'mg', 'Ny namanao, ny fanirianao ary ny fampahafantaranao dia manaraka anao amin’ny efijery rehetra.'),
     ('menu.appli.sur', 'mg', 'Ny rindranasa AfricanS'),
     ('menu.appli.titre', 'mg', 'Miaraka aminao na aiza na aiza'),
-    ('menu.appli.web', 'mg', 'Amin’ny tranonkala')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('menu.appli.web', 'mg', 'Amin’ny tranonkala'),
     ('menu.apps.africalive.description', 'mg', 'Hetsika mivantana ho an''ny firaisana sy ny fandraharahana any Afrika'),
     ('menu.apps.africalive.label', 'mg', 'Africalive'),
     ('menu.apps.africans_international.description', 'mg', 'Fanavaozana sy fandraharahana'),
@@ -80613,7 +80966,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afripulse.label', 'mg', 'Afripulse'),
     ('menu.apps.afroculture.description', 'mg', 'Fampiroboroboana ny lova ara-kolontsaina afrikanina tsy voafetran''ny sisintany'),
     ('menu.apps.afroculture.label', 'mg', 'Afroculture'),
-    ('menu.apps.afrolang.description', 'mg', 'Fiarovana ny fiteny eo an-toerana'),
+    ('menu.apps.afrolang.description', 'mg', 'Fiarovana ny fiteny eo an-toerana')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afrolang.label', 'mg', 'Afrolang'),
     ('menu.apps.afrozmarket.description', 'mg', 'Tsena nomerika hanafainganana ny ZLECAF'),
     ('menu.apps.afrozmarket.label', 'mg', 'AfroZmarket'),
@@ -81102,10 +81458,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sites.proposer_emblematique', 'mg', 'Hanolotra toerana malaza'),
     ('opportunite.sites.proposer_prive', 'mg', 'Hanolotra toerana manokana'),
     ('opportunite.sites.titre', 'mg', 'Toerana fizahan-tany'),
-    ('opportunite.sites.tous_types', 'mg', 'Karazany rehetra')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('opportunite.sites.tous_types', 'mg', 'Karazany rehetra'),
     ('opportunite.sites.tous_villages', 'mg', 'Vohitra rehetra'),
     ('opportunite.sites.toutes_villes', 'mg', 'Tanàna rehetra'),
     ('opportunite.sous_types.agriculture_touristique', 'mg', 'Fambolena ho fizahan-tany'),
@@ -81116,7 +81469,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.hotel', 'mg', 'Hotely'),
     ('opportunite.sous_types.immeuble_edifice', 'mg', 'Trano avo / Fananganana'),
     ('opportunite.sous_types.mer_riviere', 'mg', 'Ranomasina / Renirano'),
-    ('opportunite.sous_types.monument', 'mg', 'Tsangambato'),
+    ('opportunite.sous_types.monument', 'mg', 'Tsangambato')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.mosquee', 'mg', 'Moske'),
     ('opportunite.sous_types.parc_naturel', 'mg', 'Valan-javaboary'),
     ('opportunite.sous_types.plage', 'mg', 'Morontsiraka'),
@@ -81605,10 +81961,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.liste.type_programme', 'mg', 'Karazana fandaharana'),
     ('sabbatique.liste.zone', 'mg', 'Faritra'),
     ('sabbatique.liste.zones.afrique', 'mg', 'Afrika'),
-    ('sabbatique.liste.zones.hors_afrique', 'mg', 'Ivelan''i Afrika')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('sabbatique.liste.zones.hors_afrique', 'mg', 'Ivelan''i Afrika'),
     ('sabbatique.liste.zones.tout', 'mg', 'Eran-tany'),
     ('sabbatique.mes_echanges.gerer', 'mg', 'Hitantana ny firotsahana'),
     ('sabbatique.mes_echanges.nb_candidatures', 'mg', 'tsy misy firotsahana | firotsahana {n} | firotsahana {n}'),
@@ -81619,7 +81972,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.aide', 'mg', 'Inona no atao hoe Sabbafrica?'),
     ('sabbatique.presentation.ce_que_vous_pouvez', 'mg', 'Izay azonao atao ao'),
     ('sabbatique.presentation.compris', 'mg', 'Azoko'),
-    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'mg', 'Valio ny filàna amin''ny fametrahana ny firotsahanao sy ny CV-nao.'),
+    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'mg', 'Valio ny filàna amin''ny fametrahana ny firotsahanao sy ny CV-nao.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.fonctionnalites.candidater_titre', 'mg', 'Hilatsaka amin''ny iraka'),
     ('sabbatique.presentation.fonctionnalites.organiser_texte', 'mg', 'Lazao ny faharetany, ny daty ary ny fepetra fiantohana ny asa.'),
     ('sabbatique.presentation.fonctionnalites.organiser_titre', 'mg', 'Handamina ny iraka'),
@@ -82108,10 +82464,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.culture', 'mg', 'Kolontsaina'),
     ('themes.noms.cybersecurite', 'mg', 'Fiarovana an-tserasera'),
     ('themes.noms.decentralisation', 'mg', 'Fitsinjaram-pahefana'),
-    ('themes.noms.democratie', 'mg', 'Demokrasia')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('themes.noms.democratie', 'mg', 'Demokrasia'),
     ('themes.noms.demographie', 'mg', 'Fitomboan''ny mponina'),
     ('themes.noms.desertification_degradation_terres', 'mg', 'Fihitaran''ny tany efitra sy fahasimban''ny tany'),
     ('themes.noms.dette_publique', 'mg', 'Trosam-panjakana'),
@@ -82122,7 +82475,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.droits_consommateurs', 'mg', 'Zon''ny mpanjifa'),
     ('themes.noms.droits_humains', 'mg', 'Zon''olombelona'),
     ('themes.noms.eau_potable', 'mg', 'Rano fisotro madio'),
-    ('themes.noms.economie_bleue', 'mg', 'Toekarena manga (ranomasina, farihy, renirano)'),
+    ('themes.noms.economie_bleue', 'mg', 'Toekarena manga (ranomasina, farihy, renirano)')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.economie_circulaire', 'mg', 'Toekarena mihodina'),
     ('themes.noms.economie_culturelle_creative', 'mg', 'Toekaren''ny kolontsaina sy famoronana'),
     ('themes.noms.economie_numerique', 'mg', 'Toekarena nomerika'),
@@ -82611,10 +82967,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.modale_ideaforces.urgence', 'mg', 'Maika'),
     ('universite.gouvernance.modale_ideaforces.urgences.critique', 'mg', 'Tena maika'),
     ('universite.gouvernance.modale_ideaforces.urgences.elevee', 'mg', 'Ambony'),
-    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'mg', 'Ambany')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'mg', 'Ambany'),
     ('universite.gouvernance.niveaux.impact.exemplaire', 'mg', 'Modely'),
     ('universite.gouvernance.niveaux.impact.faible', 'mg', 'Kely'),
     ('universite.gouvernance.niveaux.impact.fort', 'mg', 'Lehibe'),
@@ -82625,7 +82978,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.partage.vous_partagez', 'mg', 'Mizara ny {titre} eo amin''ny rindrin''ny vondrom-piarahamonina ianao.'),
     ('universite.gouvernance.reactions.coeur', 'mg', 'Fo'),
     ('universite.gouvernance.reactions.jaime_pas', 'mg', 'Tsy tiako'),
-    ('universite.gouvernance.reactions.pouce', 'mg', 'Tiako'),
+    ('universite.gouvernance.reactions.pouce', 'mg', 'Tiako')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.reactions.rire', 'mg', 'Mampihomehy ahy'),
     ('universite.gouvernance.signalement.confirmer', 'mg', 'Hitatitra ity famoahana ity ho tsy mety na mamitaka?'),
     ('universite.gouvernance.signalement.deja_signale', 'mg', 'Efa nitatitra ity famoahana ity ianao.'),
@@ -82847,7 +83203,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'mg', 'Dika an-tsoratra voatahiry')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : pt (8230) ────────────────────────────────────────────────
+-- ── Traductions : pt (8219) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'pt', 'A sua organização apoia África e a sua diáspora? Proponha uma parceria: a equipa responde-lhe.'),
     ('accueil.a_propos.titre', 'pt', 'Sobre a AfricanS'),
@@ -85233,18 +85589,8 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.interactions.recommander_nom', 'pt', 'Recomendar {nom}'),
     ('bibliotheque.interactions.temoignage_aide', 'pt', 'Adicione um testemunho (opcional) para apoiar a sua recomendação.'),
     ('bibliotheque.interactions.temoignage_placeholder', 'pt', 'Ex.: Um encontro marcante, conselhos preciosos…'),
-    ('bibliotheque.numerique.aide', 'pt', 'O que é a Librafrica?'),
-    ('bibliotheque.numerique.aucun_document', 'pt', 'Nenhum documento encontrado'),
-    ('bibliotheque.numerique.aucun_document_aide', 'pt', 'Experimente outra palavra-chave ou outro tipo de documento.'),
-    ('bibliotheque.numerique.cliquer_consulter', 'pt', 'Clique para consultar'),
-    ('bibliotheque.numerique.contribuer_texte', 'pt', 'Dissertação, tese, relatório, estudo ou publicação: deposite os seus trabalhos para os tornar acessíveis ao maior número possível de pessoas.'),
-    ('bibliotheque.numerique.contribuer_titre', 'pt', 'Contribuir'),
-    ('bibliotheque.numerique.deposer', 'pt', 'Depositar um documento'),
     ('bibliotheque.numerique.erreur_creation', 'pt', 'Erro ao criar o documento.'),
     ('bibliotheque.numerique.lecture_seule', 'pt', 'Só leitura'),
-    ('bibliotheque.numerique.meta_description', 'pt', 'Aceda a milhares de livros e documentos africanos.'),
-    ('bibliotheque.numerique.recherche_placeholder', 'pt', 'Título, autor, palavra-chave…'),
-    ('bibliotheque.numerique.rechercher_sr', 'pt', 'Procurar um documento'),
     ('bibliotheque.numerique.recits.lien', 'pt', 'Conhecer uma biblioteca viva'),
     ('bibliotheque.numerique.recits.plus', 'pt', 'Ver mais relatos'),
     ('bibliotheque.numerique.recits.texte', 'pt', 'A voz de quem guarda a memória, gravada com o seu consentimento no Humantech.'),
@@ -85253,7 +85599,6 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.numerique.recits.voix', 'pt', 'Voz'),
     ('bibliotheque.numerique.sous_titre', 'pt', 'Todo o conhecimento sobre África, à distância de um clique'),
     ('bibliotheque.numerique.telechargeable', 'pt', 'Transferível'),
-    ('bibliotheque.numerique.titre_page', 'pt', 'Librafrica: Biblioteca digital | AfricanS'),
     ('bibliotheque.rapports.auteur', 'pt', 'Autor'),
     ('bibliotheque.rapports.co_auteur', 'pt', 'Coautor'),
     ('bibliotheque.types_document.article_revue', 'pt', 'Artigo de revista'),
@@ -85360,10 +85705,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.notifications.toutes', 'pt', 'Receber todas as notificações'),
     ('centres.programmation.annuler_inscription', 'pt', 'Cancelar a minha inscrição'),
     ('centres.programmation.complet', 'pt', 'Esgotado'),
-    ('centres.programmation.connectez_vous', 'pt', 'Inicie sessão para se inscrever nesta programação.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('centres.programmation.connectez_vous', 'pt', 'Inicie sessão para se inscrever nesta programação.'),
     ('centres.programmation.dates', 'pt', 'Datas'),
     ('centres.programmation.horaire', 'pt', 'Horário'),
     ('centres.programmation.infos_pratiques', 'pt', 'Informações práticas'),
@@ -85374,7 +85716,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.introuvable', 'pt', 'Programação não encontrada'),
     ('centres.programmation.introuvable_texte', 'pt', 'Esta programação não existe ou foi retirada.'),
     ('centres.programmation.le_centre', 'pt', 'O centro'),
-    ('centres.programmation.lien_participation', 'pt', 'Ligação de participação'),
+    ('centres.programmation.lien_participation', 'pt', 'Ligação de participação')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.lieu_non_precise', 'pt', 'Local não especificado'),
     ('centres.programmation.meta_description_defaut', 'pt', 'Detalhes da programação cultural'),
     ('centres.programmation.places_restantes', 'pt', '{nombre} lugar restante de {total} | {nombre} lugar restante de {total} | {nombre} lugares restantes de {total}'),
@@ -85863,10 +86208,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.applis_sur', 'pt', 'As nossas aplicações'),
     ('coquille.fenetre_apropos.autre_question', 'pt', 'Outra pergunta? Escreva-nos'),
     ('coquille.fenetre_apropos.cette_semaine', 'pt', 'Esta semana'),
-    ('coquille.fenetre_apropos.contact_chapeau', 'pt', 'Uma pergunta, uma sugestão, uma colaboração?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('coquille.fenetre_apropos.contact_chapeau', 'pt', 'Uma pergunta, uma sugestão, uma colaboração?'),
     ('coquille.fenetre_apropos.contact_titre', 'pt', 'Contacte-nos'),
     ('coquille.fenetre_apropos.devenir_sponsor', 'pt', 'Tornar-se patrocinador'),
     ('coquille.fenetre_apropos.devenir_tech', 'pt', 'Tornar-se parceiro técnico e estratégico'),
@@ -85877,7 +86219,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q1.q', 'pt', 'O que é a AfricanS?'),
     ('coquille.fenetre_apropos.faq.q1.r', 'pt', 'Uma rede internacional que reúne africanos e afrodescendentes em torno dos valores culturais, económicos e científicos de África, para um desenvolvimento sustentável do continente.'),
     ('coquille.fenetre_apropos.faq.q2.geste', 'pt', 'Criar uma conta'),
-    ('coquille.fenetre_apropos.faq.q2.q', 'pt', 'Como me inscrevo?'),
+    ('coquille.fenetre_apropos.faq.q2.q', 'pt', 'Como me inscrevo?')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q2.r', 'pt', 'Toque em «Entrar» e depois em «Criar uma conta». Um e-mail de verificação ativa a sua conta.'),
     ('coquille.fenetre_apropos.faq.q3.q', 'pt', 'A plataforma é gratuita?'),
     ('coquille.fenetre_apropos.faq.q3.r', 'pt', 'Sim, para os membros: a inscrição e as funções básicas são gratuitas. A plataforma vive do voluntariado dos seus membros e do apoio dos seus parceiros.'),
@@ -86366,10 +86711,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forum.titre_page', 'pt', 'Fórum: Eventos e encontros | AfricanS'),
     ('evenements.forum.voir_evenements', 'pt', 'Ver os eventos'),
     ('evenements.forums.aucune_publication', 'pt', 'Nenhuma publicação encontrada'),
-    ('evenements.forums.detail', 'pt', 'Detalhe')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('evenements.forums.detail', 'pt', 'Detalhe'),
     ('evenements.forums.faire_publication', 'pt', 'Fazer uma publicação'),
     ('evenements.forums.fil_evenements', 'pt', 'Eventos'),
     ('evenements.forums.fil_forums', 'pt', 'Fóruns'),
@@ -86380,7 +86722,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forums.titre_page', 'pt', 'Fóruns - Codificação dos valores | AfricanS'),
     ('evenements.forums.titre_page_detail', 'pt', 'Detalhe do fórum | AfricanS'),
     ('evenements.liste.annee', 'pt', 'Ano'),
-    ('evenements.liste.aucun', 'pt', 'Nenhum evento encontrado'),
+    ('evenements.liste.aucun', 'pt', 'Nenhum evento encontrado')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.liste.aucun_aide', 'pt', 'Experimente alterar os filtros ou proponha um novo evento.'),
     ('evenements.liste.carte', 'pt', 'Mapa'),
     ('evenements.liste.cliquez_territoire', 'pt', 'Clique num território destacado para ver os seus eventos.'),
@@ -86869,10 +87214,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.etat.suspendu', 'pt', 'Suspenso'),
     ('factcheck.etat.verification', 'pt', 'Em verificação'),
     ('factcheck.etat.vote', 'pt', 'Votação aberta'),
-    ('factcheck.fiche.aidez', 'pt', 'Ajude a desconstruir esta ideia')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('factcheck.fiche.aidez', 'pt', 'Ajude a desconstruir esta ideia'),
     ('factcheck.fiche.ajouter', 'pt', 'Juntar o meu argumento'),
     ('factcheck.fiche.argument', 'pt', 'O seu argumento, e a ligação da sua fonte'),
     ('factcheck.fiche.cachee', 'pt', 'O autor já deu a sua resposta. Fica escondida até a pedir e até ao fim de uma votação aberta.'),
@@ -86883,7 +87225,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.message', 'pt', '«{phrase}» Verdadeiro ou falso? A resposta está no Afrofactcheck.'),
     ('factcheck.fiche.motif', 'pt', 'A equipa escreve:'),
     ('factcheck.fiche.partager', 'pt', 'Partilhar'),
-    ('factcheck.fiche.pas_vue', 'pt', 'Verdadeiro ou falso? Forme a sua opinião antes de ver a resposta.'),
+    ('factcheck.fiche.pas_vue', 'pt', 'Verdadeiro ou falso? Forme a sua opinião antes de ver a resposta.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.signaler', 'pt', 'Assinalar um erro'),
     ('factcheck.fiche.source', 'pt', 'A fonte:'),
     ('factcheck.fiche.voir', 'pt', 'Ver a resposta'),
@@ -87372,10 +87717,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.apercu', 'pt', 'O seu relato escreve-se aqui.'),
     ('goodways.raconter.bornes', 'pt', 'Entre 15 e 500 caracteres'),
     ('goodways.raconter.carnet', 'pt', 'A minha página de caderno'),
-    ('goodways.raconter.change', 'pt', 'O que mudou?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('goodways.raconter.change', 'pt', 'O que mudou?'),
     ('goodways.raconter.change_ex', 'pt', '20 crianças vêm todas as semanas.'),
     ('goodways.raconter.commencer', 'pt', 'Para começar'),
     ('goodways.raconter.compte', 'pt', '{n} de 500'),
@@ -87386,7 +87728,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.enlever', 'pt', 'Retirar'),
     ('goodways.raconter.envoi', 'pt', 'A enviar…'),
     ('goodways.raconter.envoyer', 'pt', 'Enviar'),
-    ('goodways.raconter.etape.effet', 'pt', 'O efeito'),
+    ('goodways.raconter.etape.effet', 'pt', 'O efeito')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.etape.preuve', 'pt', 'A prova'),
     ('goodways.raconter.etape.recit', 'pt', 'O relato'),
     ('goodways.raconter.etapes', 'pt', 'Etapas'),
@@ -87875,10 +88220,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.ami_a_defier', 'pt', 'Amigo a desafiar'),
     ('jeu.proposer_duel.aucun_ami', 'pt', 'Só se pode desafiar um amigo ou uma amiga, e ainda não tem nenhum.'),
     ('jeu.proposer_duel.chargement_amis', 'pt', 'A carregar os seus amigos…'),
-    ('jeu.proposer_duel.comment', 'pt', 'Como?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('jeu.proposer_duel.comment', 'pt', 'Como?'),
     ('jeu.proposer_duel.echec', 'pt', 'Não foi possível enviar o desafio.'),
     ('jeu.proposer_duel.intro', 'pt', 'Jogam a mesma série, cada um quando quiser. O resultado sai quando ambos tiverem jogado.'),
     ('jeu.proposer_duel.lancer', 'pt', 'Lançar o desafio'),
@@ -87889,7 +88231,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.module', 'pt', 'Em que módulo?'),
     ('jeu.proposer_duel.qui', 'pt', 'Quem desafiar?'),
     ('jeu.proposer_duel.titre', 'pt', 'Desafiar um amigo'),
-    ('jeu.proposer_duel.trouver_membres', 'pt', 'Encontrar membros'),
+    ('jeu.proposer_duel.trouver_membres', 'pt', 'Encontrar membros')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.rang.suffixe.autre', 'pt', 'º'),
     ('jeu.rang.suffixe.deux', 'pt', 'º'),
     ('jeu.rang.suffixe.premier', 'pt', 'º'),
@@ -88378,10 +88723,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.rechercher', 'pt', 'pesquisar'),
     ('media.gestion_equipe.remonter', 'pt', 'Subir'),
     ('media.gestion_equipe.retirer', 'pt', 'Retirar esta pessoa'),
-    ('media.gestion_equipe.suffixe_ordinal.few', 'pt', '.ª')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('media.gestion_equipe.suffixe_ordinal.few', 'pt', '.ª'),
     ('media.gestion_equipe.suffixe_ordinal.many', 'pt', '.ª'),
     ('media.gestion_equipe.suffixe_ordinal.one', 'pt', '.ª'),
     ('media.gestion_equipe.suffixe_ordinal.other', 'pt', '.ª'),
@@ -88392,7 +88734,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.videe', 'pt', 'Equipa esvaziada.'),
     ('media.grille.ajouter', 'pt', 'Adicionar um horário'),
     ('media.grille.ajouter_jour', 'pt', 'Adicionar um horário na {jour}'),
-    ('media.grille.aucun', 'pt', 'Nenhum horário.'),
+    ('media.grille.aucun', 'pt', 'Nenhum horário.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.grille.cadence', 'pt', 'cadência {cadence}'),
     ('media.grille.chaque_semaine', 'pt', 'Todas as semanas'),
     ('media.grille.choisir_programme', 'pt', 'Escolher um programa…'),
@@ -88881,10 +89226,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.appli.pied', 'pt', 'Os seus amigos, interesses e notificações seguem-no de ecrã em ecrã.'),
     ('menu.appli.sur', 'pt', 'A aplicação AfricanS'),
     ('menu.appli.titre', 'pt', 'Em todo o lado consigo'),
-    ('menu.appli.web', 'pt', 'Na web')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('menu.appli.web', 'pt', 'Na web'),
     ('menu.apps.africalive.description', 'pt', 'Eventos em direto para a integração e o empreendedorismo em África'),
     ('menu.apps.africalive.label', 'pt', 'Africalive'),
     ('menu.apps.africans_international.description', 'pt', 'Inovações e empreendedorismo'),
@@ -88895,7 +89237,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afripulse.label', 'pt', 'Afripulse'),
     ('menu.apps.afroculture.description', 'pt', 'Promoção do património cultural africano transnacional'),
     ('menu.apps.afroculture.label', 'pt', 'Afroculture'),
-    ('menu.apps.afrolang.description', 'pt', 'Salvaguarda das línguas locais'),
+    ('menu.apps.afrolang.description', 'pt', 'Salvaguarda das línguas locais')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afrolang.label', 'pt', 'Afrolang'),
     ('menu.apps.afrozmarket.description', 'pt', 'Mercado digital para acelerar a ZCLCA'),
     ('menu.apps.afrozmarket.label', 'pt', 'AfroZmarket'),
@@ -89384,10 +89729,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sites.proposer_emblematique', 'pt', 'Propor um local emblemático'),
     ('opportunite.sites.proposer_prive', 'pt', 'Propor um local privado'),
     ('opportunite.sites.titre', 'pt', 'Locais turísticos'),
-    ('opportunite.sites.tous_types', 'pt', 'Todos os tipos')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('opportunite.sites.tous_types', 'pt', 'Todos os tipos'),
     ('opportunite.sites.tous_villages', 'pt', 'Todas as aldeias'),
     ('opportunite.sites.toutes_villes', 'pt', 'Todas as cidades'),
     ('opportunite.sous_types.agriculture_touristique', 'pt', 'Agroturismo'),
@@ -89398,7 +89740,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.hotel', 'pt', 'Hotel'),
     ('opportunite.sous_types.immeuble_edifice', 'pt', 'Imóvel / Edifício'),
     ('opportunite.sous_types.mer_riviere', 'pt', 'Mar / Rio'),
-    ('opportunite.sous_types.monument', 'pt', 'Monumento'),
+    ('opportunite.sous_types.monument', 'pt', 'Monumento')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.mosquee', 'pt', 'Mesquita'),
     ('opportunite.sous_types.parc_naturel', 'pt', 'Parque natural'),
     ('opportunite.sous_types.plage', 'pt', 'Praia'),
@@ -89887,10 +90232,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.liste.type_programme', 'pt', 'Tipo de programa'),
     ('sabbatique.liste.zone', 'pt', 'Zona'),
     ('sabbatique.liste.zones.afrique', 'pt', 'África'),
-    ('sabbatique.liste.zones.hors_afrique', 'pt', 'Fora de África')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('sabbatique.liste.zones.hors_afrique', 'pt', 'Fora de África'),
     ('sabbatique.liste.zones.tout', 'pt', 'Mundial'),
     ('sabbatique.mes_echanges.gerer', 'pt', 'Gerir as candidaturas'),
     ('sabbatique.mes_echanges.nb_candidatures', 'pt', 'nenhuma candidatura | {n} candidatura | {n} candidaturas'),
@@ -89901,7 +90243,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.aide', 'pt', 'O que é o Sabbafrica?'),
     ('sabbatique.presentation.ce_que_vous_pouvez', 'pt', 'O que pode fazer aqui'),
     ('sabbatique.presentation.compris', 'pt', 'Compreendi'),
-    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'pt', 'Responda a uma necessidade submetendo a sua candidatura e o seu CV.'),
+    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'pt', 'Responda a uma necessidade submetendo a sua candidatura e o seu CV.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.fonctionnalites.candidater_titre', 'pt', 'Candidatar-se a uma missão'),
     ('sabbatique.presentation.fonctionnalites.organiser_texte', 'pt', 'Indique a duração, as datas e as condições de cobertura das despesas da intervenção.'),
     ('sabbatique.presentation.fonctionnalites.organiser_titre', 'pt', 'Organizar a missão'),
@@ -90390,10 +90735,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.culture', 'pt', 'Cultura'),
     ('themes.noms.cybersecurite', 'pt', 'Cibersegurança'),
     ('themes.noms.decentralisation', 'pt', 'Descentralização'),
-    ('themes.noms.democratie', 'pt', 'Democracia')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('themes.noms.democratie', 'pt', 'Democracia'),
     ('themes.noms.demographie', 'pt', 'Demografia'),
     ('themes.noms.desertification_degradation_terres', 'pt', 'Desertificação e degradação dos solos'),
     ('themes.noms.dette_publique', 'pt', 'Dívida pública'),
@@ -90404,7 +90746,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.droits_consommateurs', 'pt', 'Direitos dos consumidores'),
     ('themes.noms.droits_humains', 'pt', 'Direitos humanos'),
     ('themes.noms.eau_potable', 'pt', 'Água potável'),
-    ('themes.noms.economie_bleue', 'pt', 'Economia azul (oceanos, lagos, rios)'),
+    ('themes.noms.economie_bleue', 'pt', 'Economia azul (oceanos, lagos, rios)')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.economie_circulaire', 'pt', 'Economia circular'),
     ('themes.noms.economie_culturelle_creative', 'pt', 'Economia cultural e criativa'),
     ('themes.noms.economie_numerique', 'pt', 'Economia digital'),
@@ -90893,10 +91238,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.modale_ideaforces.urgence', 'pt', 'Urgência'),
     ('universite.gouvernance.modale_ideaforces.urgences.critique', 'pt', 'Crítica'),
     ('universite.gouvernance.modale_ideaforces.urgences.elevee', 'pt', 'Elevada'),
-    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'pt', 'Baixa')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'pt', 'Baixa'),
     ('universite.gouvernance.niveaux.impact.exemplaire', 'pt', 'Exemplar'),
     ('universite.gouvernance.niveaux.impact.faible', 'pt', 'Modesto'),
     ('universite.gouvernance.niveaux.impact.fort', 'pt', 'Forte'),
@@ -90907,7 +91249,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.partage.vous_partagez', 'pt', 'Está a partilhar {titre} no mural comunitário.'),
     ('universite.gouvernance.reactions.coeur', 'pt', 'Coração'),
     ('universite.gouvernance.reactions.jaime_pas', 'pt', 'Não gosto'),
-    ('universite.gouvernance.reactions.pouce', 'pt', 'Gosto'),
+    ('universite.gouvernance.reactions.pouce', 'pt', 'Gosto')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.reactions.rire', 'pt', 'Acho graça'),
     ('universite.gouvernance.signalement.confirmer', 'pt', 'Denunciar esta publicação como imprópria ou enganadora?'),
     ('universite.gouvernance.signalement.deja_signale', 'pt', 'Já tinha denunciado esta publicação.'),
@@ -91129,7 +91474,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'pt', 'Legendas guardadas')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : wo (8230) ────────────────────────────────────────────────
+-- ── Traductions : wo (8219) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'wo', 'Seen mbootaay dafa jàppale Afrig ak doomam yi nekk bitim réew? Digleleen ànd ci liggéey: kuréel gi dina leen tontu.'),
     ('accueil.a_propos.titre', 'wo', 'Ci mbirum AfricanS'),
@@ -93515,18 +93860,8 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.interactions.recommander_nom', 'wo', 'Digal {nom}'),
     ('bibliotheque.interactions.temoignage_aide', 'wo', 'Yokkal benn seede (warul) ngir dëgëral sa digal.'),
     ('bibliotheque.interactions.temoignage_placeholder', 'wo', 'Mel ni : Gise gu am solo, ay digal yu am njariñ…'),
-    ('bibliotheque.numerique.aide', 'wo', 'Lan mooy Librafrica ?'),
-    ('bibliotheque.numerique.aucun_document', 'wo', 'Gisuñu benn kayit'),
-    ('bibliotheque.numerique.aucun_document_aide', 'wo', 'Jéemal beneen baat walla beneen xeetu kayit.'),
-    ('bibliotheque.numerique.cliquer_consulter', 'wo', 'Bësal ngir xool'),
-    ('bibliotheque.numerique.contribuer_texte', 'wo', 'Memwaar, tees, rapoor, gëstu walla siiwal : yebal say liggéey ngir ñu bare mën leen a jot.'),
-    ('bibliotheque.numerique.contribuer_titre', 'wo', 'Indil sa wàll'),
-    ('bibliotheque.numerique.deposer', 'wo', 'Yebal benn kayit'),
     ('bibliotheque.numerique.erreur_creation', 'wo', 'Njuumte am na bi ñuy sos kayit bi.'),
     ('bibliotheque.numerique.lecture_seule', 'wo', 'Jàng rekk'),
-    ('bibliotheque.numerique.meta_description', 'wo', 'Jotal ay junniy téere ak kayit yu Afrig.'),
-    ('bibliotheque.numerique.recherche_placeholder', 'wo', 'Tur, bindkat, baat bu am solo…'),
-    ('bibliotheque.numerique.rechercher_sr', 'wo', 'Seetal benn kayit'),
     ('bibliotheque.numerique.recits.lien', 'wo', 'Gis ak bibliyoteek bu dund'),
     ('bibliotheque.numerique.recits.plus', 'wo', 'Gis yeneen léeb'),
     ('bibliotheque.numerique.recits.texte', 'wo', 'Baatu ñi yor fàttaliku yi, ñu denc ko ak seen nangu ci Humantech.'),
@@ -93535,7 +93870,6 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.numerique.recits.voix', 'wo', 'Baat'),
     ('bibliotheque.numerique.sous_titre', 'wo', 'Xam-xam yépp ci mbiri Afrig, ci sa loxo'),
     ('bibliotheque.numerique.telechargeable', 'wo', 'Mën nañu ko yebbi'),
-    ('bibliotheque.numerique.titre_page', 'wo', 'Librafrica : Dencukaay téere bu nimerig | AfricanS'),
     ('bibliotheque.rapports.auteur', 'wo', 'Bindkat'),
     ('bibliotheque.rapports.co_auteur', 'wo', 'Bindaale'),
     ('bibliotheque.types_document.article_revue', 'wo', 'Mbind ci revi'),
@@ -93642,10 +93976,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.notifications.toutes', 'wo', 'Jot xibaar yépp'),
     ('centres.programmation.annuler_inscription', 'wo', 'Neenal sama bindu'),
     ('centres.programmation.complet', 'wo', 'Fees na'),
-    ('centres.programmation.connectez_vous', 'wo', 'Duggal ngir bindu ci porogaraam bii.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('centres.programmation.connectez_vous', 'wo', 'Duggal ngir bindu ci porogaraam bii.'),
     ('centres.programmation.dates', 'wo', 'Taariix'),
     ('centres.programmation.horaire', 'wo', 'Waxtu'),
     ('centres.programmation.infos_pratiques', 'wo', 'Xibaar yu am njariñ'),
@@ -93656,7 +93987,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.introuvable', 'wo', 'Gisuñu porogaraam bi'),
     ('centres.programmation.introuvable_texte', 'wo', 'Porogaraam bii amul walla dañu ko far.'),
     ('centres.programmation.le_centre', 'wo', 'Kër gi'),
-    ('centres.programmation.lien_participation', 'wo', 'Lëkkalekaayu bokk'),
+    ('centres.programmation.lien_participation', 'wo', 'Lëkkalekaayu bokk')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.lieu_non_precise', 'wo', 'Wàxuñu bérab bi'),
     ('centres.programmation.meta_description_defaut', 'wo', 'Leeral ci porogaraamu aada bi'),
     ('centres.programmation.places_restantes', 'wo', '{nombre} palaas des na ci {total} | {nombre} palaas des na ci {total} | {nombre} palaas des nañu ci {total}'),
@@ -94145,10 +94479,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.applis_sur', 'wo', 'Sunu jumtukaay yi'),
     ('coquille.fenetre_apropos.autre_question', 'wo', 'Beneen laaj? Bindal nu'),
     ('coquille.fenetre_apropos.cette_semaine', 'wo', 'Ayubés bii'),
-    ('coquille.fenetre_apropos.contact_chapeau', 'wo', 'Laaj, xalaat, liggéey ànd?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('coquille.fenetre_apropos.contact_chapeau', 'wo', 'Laaj, xalaat, liggéey ànd?'),
     ('coquille.fenetre_apropos.contact_titre', 'wo', 'Jokkool ak nun'),
     ('coquille.fenetre_apropos.devenir_sponsor', 'wo', 'Nekk ñiy jàppale'),
     ('coquille.fenetre_apropos.devenir_tech', 'wo', 'Nekk àndandoo ci xarala ak pexe'),
@@ -94159,7 +94490,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q1.q', 'wo', 'Lan la AfricanS?'),
     ('coquille.fenetre_apropos.faq.q1.r', 'wo', 'Lëkkalekaay bu àddina bu dajale doomi Afrig ak seen askan ci gëm-gëmu aada, koom ak xam-xamu Afrig, ngir suqali gu yàgg ci kontinaa bi.'),
     ('coquille.fenetre_apropos.faq.q2.geste', 'wo', 'Sos kont'),
-    ('coquille.fenetre_apropos.faq.q2.q', 'wo', 'Naka laa mana bindu?'),
+    ('coquille.fenetre_apropos.faq.q2.q', 'wo', 'Naka laa mana bindu?')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q2.r', 'wo', 'Bësal « Dugg », te « Sos kont ». Imeel bu firndeel day taal sa kont.'),
     ('coquille.fenetre_apropos.faq.q3.q', 'wo', 'Ndax jëfandikoo bi dafa ñàkk pey?'),
     ('coquille.fenetre_apropos.faq.q3.r', 'wo', 'Waaw, ngir ñi bokk: bindu ak liggéey yu njëkk yi amul pey. Jëfandikoo bi dafay dund ci liggéeyu bopp ñi ko bokk ak ndimbalu àndandoo yi.'),
@@ -94648,10 +94982,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forum.titre_page', 'wo', 'Foorom : Xew-xew & ndaje | AfricanS'),
     ('evenements.forum.voir_evenements', 'wo', 'Gis xew-xew yi'),
     ('evenements.forums.aucune_publication', 'wo', 'Gisuñu benn siiwal'),
-    ('evenements.forums.detail', 'wo', 'Leeral')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('evenements.forums.detail', 'wo', 'Leeral'),
     ('evenements.forums.faire_publication', 'wo', 'Siiwalal'),
     ('evenements.forums.fil_evenements', 'wo', 'Xew-xew'),
     ('evenements.forums.fil_forums', 'wo', 'Foorom'),
@@ -94662,7 +94993,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forums.titre_page', 'wo', 'Foorom - Bind céru aada | AfricanS'),
     ('evenements.forums.titre_page_detail', 'wo', 'Leeralu foorom | AfricanS'),
     ('evenements.liste.annee', 'wo', 'At'),
-    ('evenements.liste.aucun', 'wo', 'Gisuñu benn xew-xew'),
+    ('evenements.liste.aucun', 'wo', 'Gisuñu benn xew-xew')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.liste.aucun_aide', 'wo', 'Jéemal a soppi say tànn, walla digalal xew-xew bu bees.'),
     ('evenements.liste.carte', 'wo', 'Kaart'),
     ('evenements.liste.cliquez_territoire', 'wo', 'Bësal ci réew mu leer ngir gis ay xew-xewam.'),
@@ -95151,10 +95485,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.etat.suspendu', 'wo', 'Taxawalees na'),
     ('factcheck.etat.verification', 'wo', 'En vérification'),
     ('factcheck.etat.vote', 'wo', 'Vote ouvert'),
-    ('factcheck.fiche.aidez', 'wo', 'Aidez à déconstruire cette idée')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('factcheck.fiche.aidez', 'wo', 'Aidez à déconstruire cette idée'),
     ('factcheck.fiche.ajouter', 'wo', 'Ajouter mon argument'),
     ('factcheck.fiche.argument', 'wo', 'Votre argument, et le lien de votre source'),
     ('factcheck.fiche.cachee', 'wo', 'L’auteur a déjà donné sa réponse. Elle reste cachée tant que vous ne la demandez pas, et jusqu’à la fin d’un vote ouvert.'),
@@ -95165,7 +95496,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.message', 'wo', '« {phrase} » Vrai ou faux ? La réponse est sur Afrofactcheck.'),
     ('factcheck.fiche.motif', 'wo', 'L’équipe écrit :'),
     ('factcheck.fiche.partager', 'wo', 'Séddoo'),
-    ('factcheck.fiche.pas_vue', 'wo', 'Vrai ou faux ? Faites-vous votre idée avant de voir la réponse.'),
+    ('factcheck.fiche.pas_vue', 'wo', 'Vrai ou faux ? Faites-vous votre idée avant de voir la réponse.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.signaler', 'wo', 'Signaler une erreur'),
     ('factcheck.fiche.source', 'wo', 'Gongikuwaay bi:'),
     ('factcheck.fiche.voir', 'wo', 'Gis tontu bi'),
@@ -95654,10 +95988,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.apercu', 'wo', 'Seen nettali fii lay feeñ.'),
     ('goodways.raconter.bornes', 'wo', 'Diggante 15 ak 500 araf'),
     ('goodways.raconter.carnet', 'wo', 'Sama xëtu kaye'),
-    ('goodways.raconter.change', 'wo', 'Lan moo soppeeku?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('goodways.raconter.change', 'wo', 'Lan moo soppeeku?'),
     ('goodways.raconter.change_ex', 'wo', '20 xale dañuy ñëw ayu-bés bu nekk.'),
     ('goodways.raconter.commencer', 'wo', 'Ngir tàmbali'),
     ('goodways.raconter.compte', 'wo', '{n} ci 500'),
@@ -95668,7 +95999,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.enlever', 'wo', 'Dindi'),
     ('goodways.raconter.envoi', 'wo', 'Mu ngi dem…'),
     ('goodways.raconter.envoyer', 'wo', 'Yónnee'),
-    ('goodways.raconter.etape.effet', 'wo', 'Njariñ li'),
+    ('goodways.raconter.etape.effet', 'wo', 'Njariñ li')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.etape.preuve', 'wo', 'Firnde bi'),
     ('goodways.raconter.etape.recit', 'wo', 'Nettali bi'),
     ('goodways.raconter.etapes', 'wo', 'Jéego yi'),
@@ -96157,10 +96491,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.ami_a_defier', 'wo', 'Xarit bi ngay defi'),
     ('jeu.proposer_duel.aucun_ami', 'wo', 'Benn xarit rekk lañuy defi, te amagoo benn.'),
     ('jeu.proposer_duel.chargement_amis', 'wo', 'Mi ngi yeb say xarit…'),
-    ('jeu.proposer_duel.comment', 'wo', 'Naka ?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('jeu.proposer_duel.comment', 'wo', 'Naka ?'),
     ('jeu.proposer_duel.echec', 'wo', 'Defi bi mënuñu koo yónnee.'),
     ('jeu.proposer_duel.intro', 'wo', 'Ngeen fo benn toftaloo bi, ku nekk bu la neexee. Njeexital bi dina ñëw bu ngeen fowee ñaar ñépp.'),
     ('jeu.proposer_duel.lancer', 'wo', 'Tàmbalil defi bi'),
@@ -96171,7 +96502,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.module', 'wo', 'Ci ban modil ?'),
     ('jeu.proposer_duel.qui', 'wo', 'Kan ngay defi ?'),
     ('jeu.proposer_duel.titre', 'wo', 'Defil benn xarit'),
-    ('jeu.proposer_duel.trouver_membres', 'wo', 'Wutal ay cër'),
+    ('jeu.proposer_duel.trouver_membres', 'wo', 'Wutal ay cër')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.rang.suffixe.autre', 'wo', 'eel'),
     ('jeu.rang.suffixe.deux', 'wo', 'eel'),
     ('jeu.rang.suffixe.premier', 'wo', 'eel'),
@@ -96660,10 +96994,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.rechercher', 'wo', 'seet'),
     ('media.gestion_equipe.remonter', 'wo', 'Yéegal'),
     ('media.gestion_equipe.retirer', 'wo', 'Dindil nit kii'),
-    ('media.gestion_equipe.suffixe_ordinal.few', 'wo', 'eel')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('media.gestion_equipe.suffixe_ordinal.few', 'wo', 'eel'),
     ('media.gestion_equipe.suffixe_ordinal.many', 'wo', 'eel'),
     ('media.gestion_equipe.suffixe_ordinal.one', 'wo', 'eel'),
     ('media.gestion_equipe.suffixe_ordinal.other', 'wo', 'eel'),
@@ -96674,7 +97005,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.videe', 'wo', 'Ekib bi dindi nañu ñépp.'),
     ('media.grille.ajouter', 'wo', 'Yokkal ab waxtu'),
     ('media.grille.ajouter_jour', 'wo', 'Yokkal ab waxtu ci {jour}'),
-    ('media.grille.aucun', 'wo', 'Amul benn waxtu.'),
+    ('media.grille.aucun', 'wo', 'Amul benn waxtu.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.grille.cadence', 'wo', 'ndoxte {cadence}'),
     ('media.grille.chaque_semaine', 'wo', 'Ayu-bés bu nekk'),
     ('media.grille.choisir_programme', 'wo', 'Tànnal ab porogaraam…'),
@@ -97163,10 +97497,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.appli.pied', 'wo', 'Say xarit, say bëgg-bëgg ak say yëgle dañu lay topp ci benn écran ba ci beneen.'),
     ('menu.appli.sur', 'wo', 'Appli AfricanS'),
     ('menu.appli.titre', 'wo', 'Ak yaw fépp'),
-    ('menu.appli.web', 'wo', 'Ci web bi')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('menu.appli.web', 'wo', 'Ci web bi'),
     ('menu.apps.africalive.description', 'wo', 'Xew-xew ci saa si ngir bennoo ak sos liggéey ci Afrig'),
     ('menu.apps.africalive.label', 'wo', 'Africalive'),
     ('menu.apps.africans_international.description', 'wo', 'Xeltu yu bees ak sos liggéey'),
@@ -97177,7 +97508,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afripulse.label', 'wo', 'Afripulse'),
     ('menu.apps.afroculture.description', 'wo', 'Siiwal ndono aada Afrig ju jéggi dig yi'),
     ('menu.apps.afroculture.label', 'wo', 'Afroculture'),
-    ('menu.apps.afrolang.description', 'wo', 'Aar làkki réew mi'),
+    ('menu.apps.afrolang.description', 'wo', 'Aar làkki réew mi')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afrolang.label', 'wo', 'Afrolang'),
     ('menu.apps.afrozmarket.description', 'wo', 'Marse nimerik ngir gaawal ZLECAF'),
     ('menu.apps.afrozmarket.label', 'wo', 'AfroZmarket'),
@@ -97666,10 +98000,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sites.proposer_emblematique', 'wo', 'Digalal barab bu siiw'),
     ('opportunite.sites.proposer_prive', 'wo', 'Digalal barab bu am boroom'),
     ('opportunite.sites.titre', 'wo', 'Barabu tuurism yi'),
-    ('opportunite.sites.tous_types', 'wo', 'Xeet yépp')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('opportunite.sites.tous_types', 'wo', 'Xeet yépp'),
     ('opportunite.sites.tous_villages', 'wo', 'Dëkk yu ndaw yépp'),
     ('opportunite.sites.toutes_villes', 'wo', 'Dëkk yépp'),
     ('opportunite.sous_types.agriculture_touristique', 'wo', 'Mbay bu tuurism'),
@@ -97680,7 +98011,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.hotel', 'wo', 'Otel'),
     ('opportunite.sous_types.immeuble_edifice', 'wo', 'Taax / Tabax'),
     ('opportunite.sous_types.mer_riviere', 'wo', 'Géej / Dex'),
-    ('opportunite.sous_types.monument', 'wo', 'Monimaa'),
+    ('opportunite.sous_types.monument', 'wo', 'Monimaa')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.mosquee', 'wo', 'Jumaa'),
     ('opportunite.sous_types.parc_naturel', 'wo', 'Park bu tabiyaa'),
     ('opportunite.sous_types.plage', 'wo', 'Tefes'),
@@ -98169,10 +98503,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.liste.type_programme', 'wo', 'Xeetu porogaraam'),
     ('sabbatique.liste.zone', 'wo', 'Barab'),
     ('sabbatique.liste.zones.afrique', 'wo', 'Afrig'),
-    ('sabbatique.liste.zones.hors_afrique', 'wo', 'Bitimu Afrig')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('sabbatique.liste.zones.hors_afrique', 'wo', 'Bitimu Afrig'),
     ('sabbatique.liste.zones.tout', 'wo', 'Àddina bépp'),
     ('sabbatique.mes_echanges.gerer', 'wo', 'Saytul ñaan yi'),
     ('sabbatique.mes_echanges.nb_candidatures', 'wo', 'amul ñaan | {n} ñaan | {n} ñaan'),
@@ -98183,7 +98514,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.aide', 'wo', 'Lan mooy Sabbafrica ?'),
     ('sabbatique.presentation.ce_que_vous_pouvez', 'wo', 'Li nga fiy mën a def'),
     ('sabbatique.presentation.compris', 'wo', 'Dégg naa'),
-    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'wo', 'Tontul ab soxla, nga yónnee sa ñaan ak sa CV.'),
+    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'wo', 'Tontul ab soxla, nga yónnee sa ñaan ak sa CV.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.fonctionnalites.candidater_titre', 'wo', 'Ñaan liggéey'),
     ('sabbatique.presentation.fonctionnalites.organiser_texte', 'wo', 'Waxal diir bi, taariix yi ak li ñuy fay ci liggéey bi.'),
     ('sabbatique.presentation.fonctionnalites.organiser_titre', 'wo', 'Waajal liggéey bi'),
@@ -98672,10 +99006,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.culture', 'wo', 'Aada'),
     ('themes.noms.cybersecurite', 'wo', 'Kaaraangeg internet'),
     ('themes.noms.decentralisation', 'wo', 'Tas doole nguur'),
-    ('themes.noms.democratie', 'wo', 'Demokaraasi')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('themes.noms.democratie', 'wo', 'Demokaraasi'),
     ('themes.noms.demographie', 'wo', 'Limu nit ñi'),
     ('themes.noms.desertification_degradation_terres', 'wo', 'Màndiŋ ak yàqute suuf'),
     ('themes.noms.dette_publique', 'wo', 'Boru réew mi'),
@@ -98686,7 +99017,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.droits_consommateurs', 'wo', 'Àqi jëndkat yi'),
     ('themes.noms.droits_humains', 'wo', 'Àqi nit'),
     ('themes.noms.eau_potable', 'wo', 'Ndoxu naan'),
-    ('themes.noms.economie_bleue', 'wo', 'Koom-koomu ndox (géej, déeg, dex)'),
+    ('themes.noms.economie_bleue', 'wo', 'Koom-koomu ndox (géej, déeg, dex)')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.economie_circulaire', 'wo', 'Koom-koom guy wër'),
     ('themes.noms.economie_culturelle_creative', 'wo', 'Koom-koomu aada ak sos'),
     ('themes.noms.economie_numerique', 'wo', 'Koom-koomu nimerik'),
@@ -99175,10 +99509,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.modale_ideaforces.urgence', 'wo', 'Gaawaay'),
     ('universite.gouvernance.modale_ideaforces.urgences.critique', 'wo', 'Lu metti lool'),
     ('universite.gouvernance.modale_ideaforces.urgences.elevee', 'wo', 'Lu kawe'),
-    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'wo', 'Lu néew')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'wo', 'Lu néew'),
     ('universite.gouvernance.niveaux.impact.exemplaire', 'wo', 'Am misaal'),
     ('universite.gouvernance.niveaux.impact.faible', 'wo', 'Tuuti'),
     ('universite.gouvernance.niveaux.impact.fort', 'wo', 'Bari'),
@@ -99189,7 +99520,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.partage.vous_partagez', 'wo', 'Yaa ngi séddoo {titre} ci miiru mbooloo mi.'),
     ('universite.gouvernance.reactions.coeur', 'wo', 'Xol'),
     ('universite.gouvernance.reactions.jaime_pas', 'wo', 'Bëggu ma ko'),
-    ('universite.gouvernance.reactions.pouce', 'wo', 'Bëgg naa'),
+    ('universite.gouvernance.reactions.pouce', 'wo', 'Bëgg naa')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.reactions.rire', 'wo', 'Dafa ma reeloo'),
     ('universite.gouvernance.signalement.confirmer', 'wo', 'Yégleel siiwal bii ni lu jekkul walla luy nax ?'),
     ('universite.gouvernance.signalement.deja_signale', 'wo', 'Yégle nga siiwal bii ba noppi.'),
@@ -99411,7 +99745,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'wo', 'Mbind ci suuf yi ñu denc')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : yo (8230) ────────────────────────────────────────────────
+-- ── Traductions : yo (8219) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'yo', 'Ṣé àjọ yín ń ṣàtìlẹ́yìn fún Áfíríkà àti àwọn ọmọ rẹ̀ ní òkèèrè? Ẹ dábàá àjọṣepọ̀: ẹgbẹ́ wa yóò dá yín lóhùn.'),
     ('accueil.a_propos.titre', 'yo', 'Nípa AfricanS'),
@@ -101797,18 +102131,8 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.interactions.recommander_nom', 'yo', 'Dámọ̀ràn {nom}'),
     ('bibliotheque.interactions.temoignage_aide', 'yo', 'Ẹ fi ẹ̀rí kan kún un (Àṣàyàn) láti ti ìdámọ̀ràn yín lẹ́yìn.'),
     ('bibliotheque.interactions.temoignage_placeholder', 'yo', 'Àpẹẹrẹ : Ìpàdé mánigbàgbé kan, àwọn ìmọ̀ràn iyebíye…'),
-    ('bibliotheque.numerique.aide', 'yo', 'Kí ni Librafrica ?'),
-    ('bibliotheque.numerique.aucun_document', 'yo', 'A kò rí ìwé àkọsílẹ̀ kankan'),
-    ('bibliotheque.numerique.aucun_document_aide', 'yo', 'Ẹ gbìyànjú ọ̀rọ̀ pàtàkì mìíràn tàbí irú ìwé àkọsílẹ̀ mìíràn.'),
-    ('bibliotheque.numerique.cliquer_consulter', 'yo', 'Tẹ̀ ẹ́ láti wò ó'),
-    ('bibliotheque.numerique.contribuer_texte', 'yo', 'Àròkọ, ìwé ìwádìí ọ̀mọ̀wé, ìjábọ̀ iṣẹ́, ìwádìí tàbí àtẹ̀jáde : ẹ fi àwọn iṣẹ́ yín sílẹ̀ kí ọ̀pọ̀lọpọ̀ ènìyàn lè rí wọn.'),
-    ('bibliotheque.numerique.contribuer_titre', 'yo', 'Ṣe ìdásí'),
-    ('bibliotheque.numerique.deposer', 'yo', 'Fi ìwé àkọsílẹ̀ kan sílẹ̀'),
     ('bibliotheque.numerique.erreur_creation', 'yo', 'Àṣìṣe nígbà ṣíṣẹ̀dá ìwé àkọsílẹ̀ náà.'),
     ('bibliotheque.numerique.lecture_seule', 'yo', 'Kíkà nìkan'),
-    ('bibliotheque.numerique.meta_description', 'yo', 'Ẹ ka ẹgbẹẹgbẹ̀rún ìwé àti ìwé àkọsílẹ̀ ti Áfíríkà.'),
-    ('bibliotheque.numerique.recherche_placeholder', 'yo', 'Àkọlé, òǹkọ̀wé, ọ̀rọ̀ pàtàkì…'),
-    ('bibliotheque.numerique.rechercher_sr', 'yo', 'Wá ìwé àkọsílẹ̀ kan'),
     ('bibliotheque.numerique.recits.lien', 'yo', 'Pàdé ilé-ìkàwé alààyè kan'),
     ('bibliotheque.numerique.recits.plus', 'yo', 'Wo àwọn ìtàn míràn'),
     ('bibliotheque.numerique.recits.texte', 'yo', 'Ohùn àwọn tí ó ń gbé ìrántí, tí a gbà sílẹ̀ pẹ̀lú ìfọwọ́sí wọn lórí Humantech.'),
@@ -101817,7 +102141,6 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.numerique.recits.voix', 'yo', 'Ohùn'),
     ('bibliotheque.numerique.sous_titre', 'yo', 'Gbogbo ìmọ̀ nípa Áfíríkà, ní ìkan-ìka yín'),
     ('bibliotheque.numerique.telechargeable', 'yo', 'Ó ṣeé gbà sílẹ̀'),
-    ('bibliotheque.numerique.titre_page', 'yo', 'Librafrica : Ilé ìkàwé oní-nọ́ńbà | AfricanS'),
     ('bibliotheque.rapports.auteur', 'yo', 'Òǹkọ̀wé'),
     ('bibliotheque.rapports.co_auteur', 'yo', 'Alájọkọ̀wé'),
     ('bibliotheque.types_document.article_revue', 'yo', 'Àpilẹ̀kọ ìwé ìròyìn ẹ̀kọ́'),
@@ -101924,10 +102247,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.notifications.toutes', 'yo', 'Gba gbogbo ìfitónilétí'),
     ('centres.programmation.annuler_inscription', 'yo', 'Fagilé ìforúkọsílẹ̀ mi'),
     ('centres.programmation.complet', 'yo', 'Ó ti kún'),
-    ('centres.programmation.connectez_vous', 'yo', 'Ẹ wọlé láti forúkọsílẹ̀ fún ètò yìí.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('centres.programmation.connectez_vous', 'yo', 'Ẹ wọlé láti forúkọsílẹ̀ fún ètò yìí.'),
     ('centres.programmation.dates', 'yo', 'Àwọn ọjọ́'),
     ('centres.programmation.horaire', 'yo', 'Àkókò'),
     ('centres.programmation.infos_pratiques', 'yo', 'Ìsọfúnni tó wúlò'),
@@ -101938,7 +102258,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.introuvable', 'yo', 'A kò rí ètò náà'),
     ('centres.programmation.introuvable_texte', 'yo', 'Ètò yìí kò sí tàbí a ti yọ ọ́ kúrò.'),
     ('centres.programmation.le_centre', 'yo', 'Ibùdó náà'),
-    ('centres.programmation.lien_participation', 'yo', 'Lìǹkì ìkópa'),
+    ('centres.programmation.lien_participation', 'yo', 'Lìǹkì ìkópa')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.lieu_non_precise', 'yo', 'A kò sọ ibi'),
     ('centres.programmation.meta_description_defaut', 'yo', 'Àlàyé nípa ètò àṣà náà'),
     ('centres.programmation.places_restantes', 'yo', 'Àyè {nombre} ló kù nínú {total} | Àyè {nombre} ló kù nínú {total} | Àwọn àyè {nombre} ló kù nínú {total}'),
@@ -102427,10 +102750,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.applis_sur', 'yo', 'Àwọn ohun èlò wa'),
     ('coquille.fenetre_apropos.autre_question', 'yo', 'Ìbéèrè mìíràn? Ẹ kọ̀wé sí wa'),
     ('coquille.fenetre_apropos.cette_semaine', 'yo', 'Ọ̀sẹ̀ yìí'),
-    ('coquille.fenetre_apropos.contact_chapeau', 'yo', 'Ìbéèrè, àbá, àjọṣepọ̀?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('coquille.fenetre_apropos.contact_chapeau', 'yo', 'Ìbéèrè, àbá, àjọṣepọ̀?'),
     ('coquille.fenetre_apropos.contact_titre', 'yo', 'Ẹ kàn sí wa'),
     ('coquille.fenetre_apropos.devenir_sponsor', 'yo', 'Di onígbọ̀wọ́'),
     ('coquille.fenetre_apropos.devenir_tech', 'yo', 'Di alábàáṣiṣẹ́pọ̀ ìmọ̀-ẹ̀rọ àti ọgbọ́n'),
@@ -102441,7 +102761,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q1.q', 'yo', 'Kí ni AfricanS?'),
     ('coquille.fenetre_apropos.faq.q1.r', 'yo', 'Ìkànnì àgbáyé tó ń kó àwọn ọmọ Áfíríkà àti ìran wọn jọ yíká àṣà, ọrọ̀ ajé àti sáyẹ́ǹsì Áfíríkà, fún ìdàgbàsókè tó lọ́jọ́ pípẹ́ ti ilẹ̀ náà.'),
     ('coquille.fenetre_apropos.faq.q2.geste', 'yo', 'Ṣẹ̀dá àkọọ́lẹ̀'),
-    ('coquille.fenetre_apropos.faq.q2.q', 'yo', 'Báwo ni mo ṣe lè forúkọ sílẹ̀?'),
+    ('coquille.fenetre_apropos.faq.q2.q', 'yo', 'Báwo ni mo ṣe lè forúkọ sílẹ̀?')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q2.r', 'yo', 'Tẹ “Wọlé”, lẹ́yìn náà “Ṣẹ̀dá àkọọ́lẹ̀”. Ímeèlì ìjẹ́rìísí yóò mú àkọọ́lẹ̀ yín ṣiṣẹ́.'),
     ('coquille.fenetre_apropos.faq.q3.q', 'yo', 'Ṣé ọ̀fẹ́ ni pèpéle náà?'),
     ('coquille.fenetre_apropos.faq.q3.r', 'yo', 'Bẹ́ẹ̀ ni, fún àwọn ọmọ ẹgbẹ́: ìforúkọsílẹ̀ àti àwọn iṣẹ́ ìpìlẹ̀ jẹ́ ọ̀fẹ́. Pèpéle náà ń gbé nípa iṣẹ́ àṣesínú àwọn ọmọ ẹgbẹ́ àti àtìlẹ́yìn àwọn alábàáṣiṣẹ́pọ̀.'),
@@ -102930,10 +103253,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forum.titre_page', 'yo', 'Àpéjọ : Àwọn ìṣẹ̀lẹ̀ & ìpàdé | AfricanS'),
     ('evenements.forum.voir_evenements', 'yo', 'Wo àwọn ìṣẹ̀lẹ̀'),
     ('evenements.forums.aucune_publication', 'yo', 'A kò rí àtẹ̀jáde kankan'),
-    ('evenements.forums.detail', 'yo', 'Àlàyé')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('evenements.forums.detail', 'yo', 'Àlàyé'),
     ('evenements.forums.faire_publication', 'yo', 'Ṣe àtẹ̀jáde kan'),
     ('evenements.forums.fil_evenements', 'yo', 'Àwọn ìṣẹ̀lẹ̀'),
     ('evenements.forums.fil_forums', 'yo', 'Àwọn àpéjọ'),
@@ -102944,7 +103264,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forums.titre_page', 'yo', 'Àwọn àpéjọ - Kíkọ àwọn iye sílẹ̀ | AfricanS'),
     ('evenements.forums.titre_page_detail', 'yo', 'Àlàyé Àpéjọ | AfricanS'),
     ('evenements.liste.annee', 'yo', 'Ọdún'),
-    ('evenements.liste.aucun', 'yo', 'A kò rí ìṣẹ̀lẹ̀ kankan'),
+    ('evenements.liste.aucun', 'yo', 'A kò rí ìṣẹ̀lẹ̀ kankan')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.liste.aucun_aide', 'yo', 'Ẹ gbìyànjú láti ṣàtúnṣe àwọn àṣẹ́ yín, tàbí kí ẹ dábàá ìṣẹ̀lẹ̀ tuntun.'),
     ('evenements.liste.carte', 'yo', 'Máàpù'),
     ('evenements.liste.cliquez_territoire', 'yo', 'Ẹ tẹ agbègbè tí a fi hàn láti wo àwọn ìṣẹ̀lẹ̀ rẹ̀.'),
@@ -103433,10 +103756,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.etat.suspendu', 'yo', 'Ti dá dúró'),
     ('factcheck.etat.verification', 'yo', 'En vérification'),
     ('factcheck.etat.vote', 'yo', 'Vote ouvert'),
-    ('factcheck.fiche.aidez', 'yo', 'Aidez à déconstruire cette idée')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('factcheck.fiche.aidez', 'yo', 'Aidez à déconstruire cette idée'),
     ('factcheck.fiche.ajouter', 'yo', 'Ajouter mon argument'),
     ('factcheck.fiche.argument', 'yo', 'Votre argument, et le lien de votre source'),
     ('factcheck.fiche.cachee', 'yo', 'L’auteur a déjà donné sa réponse. Elle reste cachée tant que vous ne la demandez pas, et jusqu’à la fin d’un vote ouvert.'),
@@ -103447,7 +103767,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.message', 'yo', '« {phrase} » Vrai ou faux ? La réponse est sur Afrofactcheck.'),
     ('factcheck.fiche.motif', 'yo', 'L’équipe écrit :'),
     ('factcheck.fiche.partager', 'yo', 'Pín'),
-    ('factcheck.fiche.pas_vue', 'yo', 'Vrai ou faux ? Faites-vous votre idée avant de voir la réponse.'),
+    ('factcheck.fiche.pas_vue', 'yo', 'Vrai ou faux ? Faites-vous votre idée avant de voir la réponse.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.signaler', 'yo', 'Signaler une erreur'),
     ('factcheck.fiche.source', 'yo', 'Orísun:'),
     ('factcheck.fiche.voir', 'yo', 'Wo ìdáhùn'),
@@ -103936,10 +104259,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.apercu', 'yo', 'Ìtàn yín ń hàn níhìn-ín.'),
     ('goodways.raconter.bornes', 'yo', 'Láàárín lẹ́tà 15 sí 500'),
     ('goodways.raconter.carnet', 'yo', 'Ojúewé ìwé mi'),
-    ('goodways.raconter.change', 'yo', 'Kí ló yí padà?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('goodways.raconter.change', 'yo', 'Kí ló yí padà?'),
     ('goodways.raconter.change_ex', 'yo', 'Ọmọ 20 ń wá lọ́sọ̀ọ̀sẹ̀.'),
     ('goodways.raconter.commencer', 'yo', 'Láti bẹ̀rẹ̀'),
     ('goodways.raconter.compte', 'yo', '{n} nínú 500'),
@@ -103950,7 +104270,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.enlever', 'yo', 'Yọ kúrò'),
     ('goodways.raconter.envoi', 'yo', 'Ó ń lọ…'),
     ('goodways.raconter.envoyer', 'yo', 'Fi ránṣẹ́'),
-    ('goodways.raconter.etape.effet', 'yo', 'Ipa'),
+    ('goodways.raconter.etape.effet', 'yo', 'Ipa')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.etape.preuve', 'yo', 'Ẹ̀rí'),
     ('goodways.raconter.etape.recit', 'yo', 'Ìtàn'),
     ('goodways.raconter.etapes', 'yo', 'Àwọn ìgbésẹ̀'),
@@ -104439,10 +104762,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.ami_a_defier', 'yo', 'Ọ̀rẹ́ láti pè níjà'),
     ('jeu.proposer_duel.aucun_ami', 'yo', 'Ọ̀rẹ́ nìkan la lè pè níjà, ẹ kò sì tíì ní ọ̀rẹ́ kankan.'),
     ('jeu.proposer_duel.chargement_amis', 'yo', 'Ń gbé àwọn ọ̀rẹ́ yín wọlé…'),
-    ('jeu.proposer_duel.comment', 'yo', 'Báwo?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('jeu.proposer_duel.comment', 'yo', 'Báwo?'),
     ('jeu.proposer_duel.echec', 'yo', 'A kò lè fi ìpèníjà náà ránṣẹ́.'),
     ('jeu.proposer_duel.intro', 'yo', 'Ẹ ń ṣe ọ̀wọ́ kan náà, ẹnìkọ̀ọ̀kan nígbà tó bá fẹ́. Àbájáde yóò jáde nígbà tí ẹ̀yin méjèèjì bá ti ṣeré.'),
     ('jeu.proposer_duel.lancer', 'yo', 'Bẹ̀rẹ̀ ìpèníjà'),
@@ -104453,7 +104773,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.module', 'yo', 'Lórí ẹ̀ka wo?'),
     ('jeu.proposer_duel.qui', 'yo', 'Ta ni kí ẹ pè níjà?'),
     ('jeu.proposer_duel.titre', 'yo', 'Pe ọ̀rẹ́ kan níjà'),
-    ('jeu.proposer_duel.trouver_membres', 'yo', 'Wá àwọn ọmọ ẹgbẹ́'),
+    ('jeu.proposer_duel.trouver_membres', 'yo', 'Wá àwọn ọmọ ẹgbẹ́')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.rang.suffixe.autre', 'yo', '.'),
     ('jeu.rang.suffixe.deux', 'yo', '.'),
     ('jeu.rang.suffixe.premier', 'yo', '.'),
@@ -104942,10 +105265,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.rechercher', 'yo', 'wá'),
     ('media.gestion_equipe.remonter', 'yo', 'Gbé sókè'),
     ('media.gestion_equipe.retirer', 'yo', 'Yọ ènìyàn yìí kúrò'),
-    ('media.gestion_equipe.suffixe_ordinal.few', 'yo', '.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('media.gestion_equipe.suffixe_ordinal.few', 'yo', '.'),
     ('media.gestion_equipe.suffixe_ordinal.many', 'yo', '.'),
     ('media.gestion_equipe.suffixe_ordinal.one', 'yo', '.'),
     ('media.gestion_equipe.suffixe_ordinal.other', 'yo', '.'),
@@ -104956,7 +105276,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.videe', 'yo', 'A ti ṣófo ẹgbẹ́.'),
     ('media.grille.ajouter', 'yo', 'Fi àkókò kan kún'),
     ('media.grille.ajouter_jour', 'yo', 'Fi àkókò kan kún ní {jour}'),
-    ('media.grille.aucun', 'yo', 'Kò sí àkókò kankan.'),
+    ('media.grille.aucun', 'yo', 'Kò sí àkókò kankan.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.grille.cadence', 'yo', 'ìgbà {cadence}'),
     ('media.grille.chaque_semaine', 'yo', 'Ọ̀sẹ̀ kọ̀ọ̀kan'),
     ('media.grille.choisir_programme', 'yo', 'Yan ètò kan…'),
@@ -105445,10 +105768,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.appli.pied', 'yo', 'Àwọn ọ̀rẹ́, ìfẹ́ àti ìfitónilétí rẹ ń tẹ̀lé ọ láti ojú-ìbòjú kan sí èkejì.'),
     ('menu.appli.sur', 'yo', 'Ohun èlò AfricanS'),
     ('menu.appli.titre', 'yo', 'Pẹ̀lú rẹ níbi gbogbo'),
-    ('menu.appli.web', 'yo', 'Lórí wẹ́ẹ̀bù')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('menu.appli.web', 'yo', 'Lórí wẹ́ẹ̀bù'),
     ('menu.apps.africalive.description', 'yo', 'Àwọn ìṣẹ̀lẹ̀ ní tààrà fún ìṣọ̀kan àti iṣẹ́ òwò ní Áfíríkà'),
     ('menu.apps.africalive.label', 'yo', 'Africalive'),
     ('menu.apps.africans_international.description', 'yo', 'Ìmọ̀tuntun àti iṣẹ́ òwò'),
@@ -105459,7 +105779,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afripulse.label', 'yo', 'Afripulse'),
     ('menu.apps.afroculture.description', 'yo', 'Ìgbélárugẹ ogún àṣà Áfíríkà tó kọjá ààlà'),
     ('menu.apps.afroculture.label', 'yo', 'Afroculture'),
-    ('menu.apps.afrolang.description', 'yo', 'Ìdáàbòbò àwọn èdè ìbílẹ̀'),
+    ('menu.apps.afrolang.description', 'yo', 'Ìdáàbòbò àwọn èdè ìbílẹ̀')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afrolang.label', 'yo', 'Afrolang'),
     ('menu.apps.afrozmarket.description', 'yo', 'Ọjà dìjítà láti mú ZLECAF yára'),
     ('menu.apps.afrozmarket.label', 'yo', 'AfroZmarket'),
@@ -105948,10 +106271,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sites.proposer_emblematique', 'yo', 'Dábàá ibi olókìkí kan'),
     ('opportunite.sites.proposer_prive', 'yo', 'Dábàá ibi àdáni kan'),
     ('opportunite.sites.titre', 'yo', 'Àwọn ibi ìrìn-àjò afẹ́'),
-    ('opportunite.sites.tous_types', 'yo', 'Gbogbo irú')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('opportunite.sites.tous_types', 'yo', 'Gbogbo irú'),
     ('opportunite.sites.tous_villages', 'yo', 'Gbogbo abúlé'),
     ('opportunite.sites.toutes_villes', 'yo', 'Gbogbo ìlú'),
     ('opportunite.sous_types.agriculture_touristique', 'yo', 'Iṣẹ́ àgbẹ̀ ìrìn-àjò afẹ́'),
@@ -105962,7 +106282,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.hotel', 'yo', 'Ilé ìtura'),
     ('opportunite.sous_types.immeuble_edifice', 'yo', 'Ilé gíga / Ilé ńlá'),
     ('opportunite.sous_types.mer_riviere', 'yo', 'Òkun / Odò'),
-    ('opportunite.sous_types.monument', 'yo', 'Ohun ìrántí'),
+    ('opportunite.sous_types.monument', 'yo', 'Ohun ìrántí')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.mosquee', 'yo', 'Mọ́ṣáláṣí'),
     ('opportunite.sous_types.parc_naturel', 'yo', 'Ọgbà àdáyébá'),
     ('opportunite.sous_types.plage', 'yo', 'Etíkun'),
@@ -106451,10 +106774,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.liste.type_programme', 'yo', 'Irú ètò'),
     ('sabbatique.liste.zone', 'yo', 'Ẹkùn'),
     ('sabbatique.liste.zones.afrique', 'yo', 'Áfíríkà'),
-    ('sabbatique.liste.zones.hors_afrique', 'yo', 'Lẹ́yìn Áfíríkà')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('sabbatique.liste.zones.hors_afrique', 'yo', 'Lẹ́yìn Áfíríkà'),
     ('sabbatique.liste.zones.tout', 'yo', 'Àgbáyé'),
     ('sabbatique.mes_echanges.gerer', 'yo', 'Ṣàkóso àwọn ìbéèrè'),
     ('sabbatique.mes_echanges.nb_candidatures', 'yo', 'kò sí ìbéèrè | ìbéèrè {n} | ìbéèrè {n}'),
@@ -106465,7 +106785,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.aide', 'yo', 'Kí ni Sabbafrica ?'),
     ('sabbatique.presentation.ce_que_vous_pouvez', 'yo', 'Ohun tí ẹ lè ṣe níbẹ̀'),
     ('sabbatique.presentation.compris', 'yo', 'Ó yé mi'),
-    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'yo', 'Ẹ dáhùn sí àìní kan nípa fífi ìbéèrè yín àti CV yín sílẹ̀.'),
+    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'yo', 'Ẹ dáhùn sí àìní kan nípa fífi ìbéèrè yín àti CV yín sílẹ̀.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.fonctionnalites.candidater_titre', 'yo', 'Béèrè fún iṣẹ́ kan'),
     ('sabbatique.presentation.fonctionnalites.organiser_texte', 'yo', 'Ẹ sọ gígùn àkókò, àwọn ọjọ́ àti àwọn ohun tí a ó bójú tó fún iṣẹ́ náà.'),
     ('sabbatique.presentation.fonctionnalites.organiser_titre', 'yo', 'Ṣètò iṣẹ́ náà'),
@@ -106954,10 +107277,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.culture', 'yo', 'Àṣà'),
     ('themes.noms.cybersecurite', 'yo', 'Ààbò orí ayélujára'),
     ('themes.noms.decentralisation', 'yo', 'Pínpín agbára ìjọba'),
-    ('themes.noms.democratie', 'yo', 'Ìjọba tiwantiwa')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('themes.noms.democratie', 'yo', 'Ìjọba tiwantiwa'),
     ('themes.noms.demographie', 'yo', 'Ètò iye ènìyàn'),
     ('themes.noms.desertification_degradation_terres', 'yo', 'Ìsọdi-aṣálẹ̀ àti ìbàjẹ́ ilẹ̀'),
     ('themes.noms.dette_publique', 'yo', 'Gbèsè ìjọba'),
@@ -106968,7 +107288,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.droits_consommateurs', 'yo', 'Ẹ̀tọ́ àwọn oníbàárà'),
     ('themes.noms.droits_humains', 'yo', 'Ẹ̀tọ́ ọmọnìyàn'),
     ('themes.noms.eau_potable', 'yo', 'Omi mímu'),
-    ('themes.noms.economie_bleue', 'yo', 'Ọrọ̀ ajé omi (òkun, adágún, odò)'),
+    ('themes.noms.economie_bleue', 'yo', 'Ọrọ̀ ajé omi (òkun, adágún, odò)')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.economie_circulaire', 'yo', 'Ọrọ̀ ajé alátùnlò'),
     ('themes.noms.economie_culturelle_creative', 'yo', 'Ọrọ̀ ajé àṣà àti ìṣẹ̀dá'),
     ('themes.noms.economie_numerique', 'yo', 'Ọrọ̀ ajé díjítà'),
@@ -107457,10 +107780,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.modale_ideaforces.urgence', 'yo', 'Kánjúkánjú'),
     ('universite.gouvernance.modale_ideaforces.urgences.critique', 'yo', 'Ó le gidigidi'),
     ('universite.gouvernance.modale_ideaforces.urgences.elevee', 'yo', 'Ó ga'),
-    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'yo', 'Ó kéré')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'yo', 'Ó kéré'),
     ('universite.gouvernance.niveaux.impact.exemplaire', 'yo', 'Àwòkọ́ṣe'),
     ('universite.gouvernance.niveaux.impact.faible', 'yo', 'Díẹ̀'),
     ('universite.gouvernance.niveaux.impact.fort', 'yo', 'Ó lágbára'),
@@ -107471,7 +107791,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.partage.vous_partagez', 'yo', 'Ẹ ń pín {titre} sórí ògiri àwùjọ.'),
     ('universite.gouvernance.reactions.coeur', 'yo', 'Ọkàn'),
     ('universite.gouvernance.reactions.jaime_pas', 'yo', 'Èmi kò fẹ́ràn rẹ̀'),
-    ('universite.gouvernance.reactions.pouce', 'yo', 'Mo fẹ́ràn rẹ̀'),
+    ('universite.gouvernance.reactions.pouce', 'yo', 'Mo fẹ́ràn rẹ̀')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.reactions.rire', 'yo', 'Ó pa mí lẹ́rìn-ín'),
     ('universite.gouvernance.signalement.confirmer', 'yo', 'Ẹ fẹ́ jábọ̀ àtẹ̀jáde yìí pé kò bójú mu tàbí pé ó jẹ́ ẹ̀tàn ?'),
     ('universite.gouvernance.signalement.deja_signale', 'yo', 'Ẹ ti jábọ̀ àtẹ̀jáde yìí tẹ́lẹ̀.'),
@@ -107693,7 +108016,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'yo', 'Àwọn àkọlé ìsàlẹ̀ tí a fipamọ́')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : zu (8230) ────────────────────────────────────────────────
+-- ── Traductions : zu (8219) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'zu', 'Ingabe inhlangano yakho isekela i-Afrika nabantu bayo abaphesheya? Phakamisa ukubambisana: ithimba lizokuphendula.'),
     ('accueil.a_propos.titre', 'zu', 'Mayelana ne-AfricanS'),
@@ -110079,18 +110402,8 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.interactions.recommander_nom', 'zu', 'Ncoma u-{nom}'),
     ('bibliotheque.interactions.temoignage_aide', 'zu', 'Engeza ubufakazi (kuyazikhethela) ukuze usekele isincomo sakho.'),
     ('bibliotheque.interactions.temoignage_placeholder', 'zu', 'Isib.: Umhlangano ongakhohlakali, izeluleko eziyigugu…'),
-    ('bibliotheque.numerique.aide', 'zu', 'Yini i-Librafrica?'),
-    ('bibliotheque.numerique.aucun_document', 'zu', 'Awukho umbhalo otholakele'),
-    ('bibliotheque.numerique.aucun_document_aide', 'zu', 'Zama elinye igama elingukhiye noma olunye uhlobo lombhalo.'),
-    ('bibliotheque.numerique.cliquer_consulter', 'zu', 'Chofoza ukuze ubuke'),
-    ('bibliotheque.numerique.contribuer_texte', 'zu', 'Idiserteshini, ithisisi, umbiko, ucwaningo noma okushicilelwe: layisha imisebenzi yakho ukuze ifinyeleleke kubantu abaningi ngangokunokwenzeka.'),
-    ('bibliotheque.numerique.contribuer_titre', 'zu', 'Nikela'),
-    ('bibliotheque.numerique.deposer', 'zu', 'Layisha umbhalo'),
     ('bibliotheque.numerique.erreur_creation', 'zu', 'Iphutha ekwakheni umbhalo.'),
     ('bibliotheque.numerique.lecture_seule', 'zu', 'Ukufunda kuphela'),
-    ('bibliotheque.numerique.meta_description', 'zu', 'Thola izinkulungwane zezincwadi nemibhalo yase-Afrika.'),
-    ('bibliotheque.numerique.recherche_placeholder', 'zu', 'Isihloko, umbhali, igama elingukhiye…'),
-    ('bibliotheque.numerique.rechercher_sr', 'zu', 'Sesha umbhalo'),
     ('bibliotheque.numerique.recits.lien', 'zu', 'Hlangana nomtapo wolwazi ophilayo'),
     ('bibliotheque.numerique.recits.plus', 'zu', 'Bona ezinye izindaba'),
     ('bibliotheque.numerique.recits.texte', 'zu', 'Amazwi alabo abaphethe inkumbulo, aqoshwe ngemvume yabo ku-Humantech.'),
@@ -110099,7 +110412,6 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.numerique.recits.voix', 'zu', 'Izwi'),
     ('bibliotheque.numerique.sous_titre', 'zu', 'Lonke ulwazi nge-Afrika, lisekuchofozeni nje'),
     ('bibliotheque.numerique.telechargeable', 'zu', 'Kungalandwa'),
-    ('bibliotheque.numerique.titre_page', 'zu', 'Librafrica: Umtapo wolwazi wedijithali | AfricanS'),
     ('bibliotheque.rapports.auteur', 'zu', 'Umbhali'),
     ('bibliotheque.rapports.co_auteur', 'zu', 'Umbhali ohlanganyelayo'),
     ('bibliotheque.types_document.article_revue', 'zu', 'I-athikili yephephabhuku'),
@@ -110206,10 +110518,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.notifications.toutes', 'zu', 'Thola zonke izaziso'),
     ('centres.programmation.annuler_inscription', 'zu', 'Khansela ukubhalisa kwami'),
     ('centres.programmation.complet', 'zu', 'Kugcwele'),
-    ('centres.programmation.connectez_vous', 'zu', 'Ngena ngemvume ukuze ubhalisele lolu hlelo.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('centres.programmation.connectez_vous', 'zu', 'Ngena ngemvume ukuze ubhalisele lolu hlelo.'),
     ('centres.programmation.dates', 'zu', 'Izinsuku'),
     ('centres.programmation.horaire', 'zu', 'Isikhathi'),
     ('centres.programmation.infos_pratiques', 'zu', 'Imininingwane ewusizo'),
@@ -110220,7 +110529,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.introuvable', 'zu', 'Uhlelo alutholakalanga'),
     ('centres.programmation.introuvable_texte', 'zu', 'Lolu hlelo alukho noma lususiwe.'),
     ('centres.programmation.le_centre', 'zu', 'Isikhungo'),
-    ('centres.programmation.lien_participation', 'zu', 'Isixhumanisi sokubamba iqhaza'),
+    ('centres.programmation.lien_participation', 'zu', 'Isixhumanisi sokubamba iqhaza')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.programmation.lieu_non_precise', 'zu', 'Indawo ayichaziwe'),
     ('centres.programmation.meta_description_defaut', 'zu', 'Imininingwane yohlelo lwamasiko'),
     ('centres.programmation.places_restantes', 'zu', '{nombre} indawo esele kwezingu-{total} | {nombre} indawo esele kwezingu-{total} | {nombre} izindawo ezisele kwezingu-{total}'),
@@ -110709,10 +111021,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.applis_sur', 'zu', 'Izinhlelo zethu'),
     ('coquille.fenetre_apropos.autre_question', 'zu', 'Omunye umbuzo? Sibhalele'),
     ('coquille.fenetre_apropos.cette_semaine', 'zu', 'Kuleli sonto'),
-    ('coquille.fenetre_apropos.contact_chapeau', 'zu', 'Umbuzo, isiphakamiso, ukubambisana?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('coquille.fenetre_apropos.contact_chapeau', 'zu', 'Umbuzo, isiphakamiso, ukubambisana?'),
     ('coquille.fenetre_apropos.contact_titre', 'zu', 'Xhumana nathi'),
     ('coquille.fenetre_apropos.devenir_sponsor', 'zu', 'Yiba umxhasi'),
     ('coquille.fenetre_apropos.devenir_tech', 'zu', 'Yiba umlingani wezobuchwepheshe namasu'),
@@ -110723,7 +111032,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q1.q', 'zu', 'Yini i-AfricanS?'),
     ('coquille.fenetre_apropos.faq.q1.r', 'zu', 'Inethiwekhi yamazwe ngamazwe ehlanganisa abantu base-Afrika nenzalo yabo mayelana nezimiso zamasiko, zomnotho nezesayensi zase-Afrika, ukuze izwekazi lithuthuke ngokuzinzile.'),
     ('coquille.fenetre_apropos.faq.q2.geste', 'zu', 'Dala i-akhawunti'),
-    ('coquille.fenetre_apropos.faq.q2.q', 'zu', 'Ngingabhalisa kanjani?'),
+    ('coquille.fenetre_apropos.faq.q2.q', 'zu', 'Ngingabhalisa kanjani?')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fenetre_apropos.faq.q2.r', 'zu', 'Thinta “Ngena”, bese uthi “Dala i-akhawunti”. I-imeyili yokuqinisekisa ivula i-akhawunti yakho.'),
     ('coquille.fenetre_apropos.faq.q3.q', 'zu', 'Ingabe inkundla imahhala?'),
     ('coquille.fenetre_apropos.faq.q3.r', 'zu', 'Yebo, kumalungu: ukubhalisa nemisebenzi eyisisekelo kumahhala. Inkundla iphila ngokuzinikela kwamalungu ayo nangokwesekwa ngabalingani bayo.'),
@@ -111212,10 +111524,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forum.titre_page', 'zu', 'Inkundla: Imicimbi nemihlangano | AfricanS'),
     ('evenements.forum.voir_evenements', 'zu', 'Bona imicimbi'),
     ('evenements.forums.aucune_publication', 'zu', 'Akukho okuthunyelwe okutholakele'),
-    ('evenements.forums.detail', 'zu', 'Imininingwane')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('evenements.forums.detail', 'zu', 'Imininingwane'),
     ('evenements.forums.faire_publication', 'zu', 'Thumela okuthunyelwe'),
     ('evenements.forums.fil_evenements', 'zu', 'Imicimbi'),
     ('evenements.forums.fil_forums', 'zu', 'Izinkundla'),
@@ -111226,7 +111535,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forums.titre_page', 'zu', 'Izinkundla - Ukuhlelwa kwamagugu | AfricanS'),
     ('evenements.forums.titre_page_detail', 'zu', 'Imininingwane yenkundla | AfricanS'),
     ('evenements.liste.annee', 'zu', 'Unyaka'),
-    ('evenements.liste.aucun', 'zu', 'Awukho umcimbi otholakele'),
+    ('evenements.liste.aucun', 'zu', 'Awukho umcimbi otholakele')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.liste.aucun_aide', 'zu', 'Zama ukushintsha izihlungi zakho, noma uphakamise umcimbi omusha.'),
     ('evenements.liste.carte', 'zu', 'Ibalazwe'),
     ('evenements.liste.cliquez_territoire', 'zu', 'Chofoza indawo egqanyisiwe ukuze ubone imicimbi yayo.'),
@@ -111715,10 +112027,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.etat.suspendu', 'zu', 'Kumisiwe'),
     ('factcheck.etat.verification', 'zu', 'En vérification'),
     ('factcheck.etat.vote', 'zu', 'Vote ouvert'),
-    ('factcheck.fiche.aidez', 'zu', 'Aidez à déconstruire cette idée')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('factcheck.fiche.aidez', 'zu', 'Aidez à déconstruire cette idée'),
     ('factcheck.fiche.ajouter', 'zu', 'Ajouter mon argument'),
     ('factcheck.fiche.argument', 'zu', 'Votre argument, et le lien de votre source'),
     ('factcheck.fiche.cachee', 'zu', 'L’auteur a déjà donné sa réponse. Elle reste cachée tant que vous ne la demandez pas, et jusqu’à la fin d’un vote ouvert.'),
@@ -111729,7 +112038,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.message', 'zu', '« {phrase} » Vrai ou faux ? La réponse est sur Afrofactcheck.'),
     ('factcheck.fiche.motif', 'zu', 'L’équipe écrit :'),
     ('factcheck.fiche.partager', 'zu', 'Yabelana'),
-    ('factcheck.fiche.pas_vue', 'zu', 'Vrai ou faux ? Faites-vous votre idée avant de voir la réponse.'),
+    ('factcheck.fiche.pas_vue', 'zu', 'Vrai ou faux ? Faites-vous votre idée avant de voir la réponse.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.fiche.signaler', 'zu', 'Signaler une erreur'),
     ('factcheck.fiche.source', 'zu', 'Umthombo:'),
     ('factcheck.fiche.voir', 'zu', 'Bona impendulo'),
@@ -112218,10 +112530,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.apercu', 'zu', 'Indaba yakho ibhalwa lapha.'),
     ('goodways.raconter.bornes', 'zu', 'Phakathi kwezinhlamvu ezingu-15 no-500'),
     ('goodways.raconter.carnet', 'zu', 'Ikhasi lencwadi yami'),
-    ('goodways.raconter.change', 'zu', 'Yini eshintshile?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('goodways.raconter.change', 'zu', 'Yini eshintshile?'),
     ('goodways.raconter.change_ex', 'zu', 'Izingane ezingu-20 ziza masonto onke.'),
     ('goodways.raconter.commencer', 'zu', 'Ukuze uqale'),
     ('goodways.raconter.compte', 'zu', '{n} kwezingu-500'),
@@ -112232,7 +112541,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.enlever', 'zu', 'Susa'),
     ('goodways.raconter.envoi', 'zu', 'Iyathunyelwa…'),
     ('goodways.raconter.envoyer', 'zu', 'Thumela'),
-    ('goodways.raconter.etape.effet', 'zu', 'Umphumela'),
+    ('goodways.raconter.etape.effet', 'zu', 'Umphumela')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.etape.preuve', 'zu', 'Ubufakazi'),
     ('goodways.raconter.etape.recit', 'zu', 'Indaba'),
     ('goodways.raconter.etapes', 'zu', 'Izigaba'),
@@ -112721,10 +113033,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.ami_a_defier', 'zu', 'Umngane ozomphonsela inselelo'),
     ('jeu.proposer_duel.aucun_ami', 'zu', 'Ungaphonsela inselelo umngane kuphela, futhi awukabi nabo.'),
     ('jeu.proposer_duel.chargement_amis', 'zu', 'Ilayisha abangane bakho…'),
-    ('jeu.proposer_duel.comment', 'zu', 'Kanjani?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('jeu.proposer_duel.comment', 'zu', 'Kanjani?'),
     ('jeu.proposer_duel.echec', 'zu', 'Inselelo ayikwazanga ukuthunyelwa.'),
     ('jeu.proposer_duel.intro', 'zu', 'Nidlala uchungechunge olufanayo, ngamunye uma efuna. Umphumela uvela lapho nobabili senidlalile.'),
     ('jeu.proposer_duel.lancer', 'zu', 'Qala inselelo'),
@@ -112735,7 +113044,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.proposer_duel.module', 'zu', 'Kuyiphi ingxenye?'),
     ('jeu.proposer_duel.qui', 'zu', 'Uphonsela bani inselelo?'),
     ('jeu.proposer_duel.titre', 'zu', 'Phonsela umngane inselelo'),
-    ('jeu.proposer_duel.trouver_membres', 'zu', 'Thola amalungu'),
+    ('jeu.proposer_duel.trouver_membres', 'zu', 'Thola amalungu')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.rang.suffixe.autre', 'zu', '⁠'),
     ('jeu.rang.suffixe.deux', 'zu', '⁠'),
     ('jeu.rang.suffixe.premier', 'zu', '⁠'),
@@ -113224,10 +113536,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.rechercher', 'zu', 'sesha'),
     ('media.gestion_equipe.remonter', 'zu', 'Khuphula'),
     ('media.gestion_equipe.retirer', 'zu', 'Susa lo muntu'),
-    ('media.gestion_equipe.suffixe_ordinal.few', 'zu', 'sesi-')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('media.gestion_equipe.suffixe_ordinal.few', 'zu', 'sesi-'),
     ('media.gestion_equipe.suffixe_ordinal.many', 'zu', 'sesi-'),
     ('media.gestion_equipe.suffixe_ordinal.one', 'zu', 'sesi-'),
     ('media.gestion_equipe.suffixe_ordinal.other', 'zu', 'sesi-'),
@@ -113238,7 +113547,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.videe', 'zu', 'Ithimba lisuliwe.'),
     ('media.grille.ajouter', 'zu', 'Engeza isikhathi'),
     ('media.grille.ajouter_jour', 'zu', 'Engeza isikhathi ngo-{jour}'),
-    ('media.grille.aucun', 'zu', 'Asikho isikhathi.'),
+    ('media.grille.aucun', 'zu', 'Asikho isikhathi.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.grille.cadence', 'zu', 'isikhathi {cadence}'),
     ('media.grille.chaque_semaine', 'zu', 'Iviki ngalinye'),
     ('media.grille.choisir_programme', 'zu', 'Khetha uhlelo…'),
@@ -113727,10 +114039,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.appli.pied', 'zu', 'Abangane bakho, izintshisekelo nezaziso zikulandela kusuka kwesinye isikrini kuya kwesinye.'),
     ('menu.appli.sur', 'zu', 'Uhlelo lwe-AfricanS'),
     ('menu.appli.titre', 'zu', 'Nawe yonke indawo'),
-    ('menu.appli.web', 'zu', 'Kuwebhu')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('menu.appli.web', 'zu', 'Kuwebhu'),
     ('menu.apps.africalive.description', 'zu', 'Imicimbi ebukhoma yokuhlanganiswa nobusomabhizinisi e-Afrika'),
     ('menu.apps.africalive.label', 'zu', 'Africalive'),
     ('menu.apps.africans_international.description', 'zu', 'Imisungulo nobusomabhizinisi'),
@@ -113741,7 +114050,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afripulse.label', 'zu', 'Afripulse'),
     ('menu.apps.afroculture.description', 'zu', 'Ukuqhakanjiswa kwefa lamasiko ase-Afrika eleqa imingcele'),
     ('menu.apps.afroculture.label', 'zu', 'Afroculture'),
-    ('menu.apps.afrolang.description', 'zu', 'Ukulondolozwa kwezilimi zendawo'),
+    ('menu.apps.afrolang.description', 'zu', 'Ukulondolozwa kwezilimi zendawo')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.apps.afrolang.label', 'zu', 'Afrolang'),
     ('menu.apps.afrozmarket.description', 'zu', 'Imakethe yedijithali yokusheshisa i-ZLECAF'),
     ('menu.apps.afrozmarket.label', 'zu', 'AfroZmarket'),
@@ -114230,10 +114542,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sites.proposer_emblematique', 'zu', 'Phakamisa indawo edumile'),
     ('opportunite.sites.proposer_prive', 'zu', 'Phakamisa indawo ezimele'),
     ('opportunite.sites.titre', 'zu', 'Izindawo zokuvakasha'),
-    ('opportunite.sites.tous_types', 'zu', 'Zonke izinhlobo')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('opportunite.sites.tous_types', 'zu', 'Zonke izinhlobo'),
     ('opportunite.sites.tous_villages', 'zu', 'Zonke izigodi'),
     ('opportunite.sites.toutes_villes', 'zu', 'Wonke amadolobha'),
     ('opportunite.sous_types.agriculture_touristique', 'zu', 'Ezolimo zokuvakasha'),
@@ -114244,7 +114553,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.hotel', 'zu', 'Ihhotela'),
     ('opportunite.sous_types.immeuble_edifice', 'zu', 'Isakhiwo'),
     ('opportunite.sous_types.mer_riviere', 'zu', 'Ulwandle / Umfula'),
-    ('opportunite.sous_types.monument', 'zu', 'Isikhumbuzo'),
+    ('opportunite.sous_types.monument', 'zu', 'Isikhumbuzo')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sous_types.mosquee', 'zu', 'I-mosque'),
     ('opportunite.sous_types.parc_naturel', 'zu', 'Ipaki yemvelo'),
     ('opportunite.sous_types.plage', 'zu', 'Ibhishi'),
@@ -114733,10 +115045,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.liste.type_programme', 'zu', 'Uhlobo lohlelo'),
     ('sabbatique.liste.zone', 'zu', 'Isifunda'),
     ('sabbatique.liste.zones.afrique', 'zu', 'I-Afrika'),
-    ('sabbatique.liste.zones.hors_afrique', 'zu', 'Ngaphandle kwe-Afrika')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('sabbatique.liste.zones.hors_afrique', 'zu', 'Ngaphandle kwe-Afrika'),
     ('sabbatique.liste.zones.tout', 'zu', 'Umhlaba wonke'),
     ('sabbatique.mes_echanges.gerer', 'zu', 'Phatha izicelo'),
     ('sabbatique.mes_echanges.nb_candidatures', 'zu', 'asikho isicelo | isicelo esi-{n} | izicelo ezi-{n}'),
@@ -114747,7 +115056,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.aide', 'zu', 'Iyini i-Sabbafrica?'),
     ('sabbatique.presentation.ce_que_vous_pouvez', 'zu', 'Ongakwenza lapha'),
     ('sabbatique.presentation.compris', 'zu', 'Ngiyaqonda'),
-    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'zu', 'Phendula isidingo ngokufaka isicelo sakho ne-CV yakho.'),
+    ('sabbatique.presentation.fonctionnalites.candidater_texte', 'zu', 'Phendula isidingo ngokufaka isicelo sakho ne-CV yakho.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.presentation.fonctionnalites.candidater_titre', 'zu', 'Faka isicelo somsebenzi'),
     ('sabbatique.presentation.fonctionnalites.organiser_texte', 'zu', 'Cacisa isikhathi, izinsuku kanye nemibandela yokukhokhelwa kwezindleko zomsebenzi.'),
     ('sabbatique.presentation.fonctionnalites.organiser_titre', 'zu', 'Hlela umsebenzi'),
@@ -115236,10 +115548,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.culture', 'zu', 'Isiko'),
     ('themes.noms.cybersecurite', 'zu', 'Ukuphepha ku-inthanethi'),
     ('themes.noms.decentralisation', 'zu', 'Ukwabiwa kwamandla ombuso'),
-    ('themes.noms.democratie', 'zu', 'Intando yeningi')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('themes.noms.democratie', 'zu', 'Intando yeningi'),
     ('themes.noms.demographie', 'zu', 'Ezenani labantu'),
     ('themes.noms.desertification_degradation_terres', 'zu', 'Ukuba ugwadule nokonakala komhlaba'),
     ('themes.noms.dette_publique', 'zu', 'Isikweletu sikahulumeni'),
@@ -115250,7 +115559,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.droits_consommateurs', 'zu', 'Amalungelo abathengi'),
     ('themes.noms.droits_humains', 'zu', 'Amalungelo abantu'),
     ('themes.noms.eau_potable', 'zu', 'Amanzi okuphuza'),
-    ('themes.noms.economie_bleue', 'zu', 'Umnotho oluhlaza okwesibhakabhaka (izilwandle, amachibi, imifula)'),
+    ('themes.noms.economie_bleue', 'zu', 'Umnotho oluhlaza okwesibhakabhaka (izilwandle, amachibi, imifula)')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.economie_circulaire', 'zu', 'Umnotho ojikelezayo'),
     ('themes.noms.economie_culturelle_creative', 'zu', 'Umnotho wamasiko nobuciko'),
     ('themes.noms.economie_numerique', 'zu', 'Umnotho wedijithali'),
@@ -115739,10 +116051,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.modale_ideaforces.urgence', 'zu', 'Ukuphuthuma'),
     ('universite.gouvernance.modale_ideaforces.urgences.critique', 'zu', 'Kubucayi'),
     ('universite.gouvernance.modale_ideaforces.urgences.elevee', 'zu', 'Kuphezulu'),
-    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'zu', 'Kuphansi')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.modale_ideaforces.urgences.faible', 'zu', 'Kuphansi'),
     ('universite.gouvernance.niveaux.impact.exemplaire', 'zu', 'Kuyisibonelo'),
     ('universite.gouvernance.niveaux.impact.faible', 'zu', 'Kuncane'),
     ('universite.gouvernance.niveaux.impact.fort', 'zu', 'Kunamandla'),
@@ -115753,7 +116062,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.partage.vous_partagez', 'zu', 'Wabelana nge-{titre} odongeni lomphakathi.'),
     ('universite.gouvernance.reactions.coeur', 'zu', 'Inhliziyo'),
     ('universite.gouvernance.reactions.jaime_pas', 'zu', 'Angikuthandi'),
-    ('universite.gouvernance.reactions.pouce', 'zu', 'Ngiyakuthanda'),
+    ('universite.gouvernance.reactions.pouce', 'zu', 'Ngiyakuthanda')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.reactions.rire', 'zu', 'Kuyangihlekisa'),
     ('universite.gouvernance.signalement.confirmer', 'zu', 'Bika lokhu okuthunyelwe njengokungafanele noma okudukisayo?'),
     ('universite.gouvernance.signalement.deja_signale', 'zu', 'Wawusukubikile lokhu okuthunyelwe.'),

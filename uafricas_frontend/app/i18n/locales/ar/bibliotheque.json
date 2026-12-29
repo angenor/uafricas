@@ -28,20 +28,9 @@
     }
   },
   "numerique": {
-    "titre_page": "Librafrica: المكتبة الرقمية | AfricanS",
-    "meta_description": "اطّلع على آلاف الكتب والوثائق الأفريقية.",
     "sous_titre": "كل المعرفة عن أفريقيا، على بُعد نقرة",
-    "aide": "ما هو Librafrica؟",
-    "deposer": "إيداع وثيقة",
-    "rechercher_sr": "ابحث عن وثيقة",
-    "recherche_placeholder": "العنوان، المؤلف، كلمة مفتاحية…",
-    "cliquer_consulter": "انقر للاطلاع",
     "lecture_seule": "للقراءة فقط",
     "telechargeable": "قابل للتنزيل",
-    "aucun_document": "لم يُعثر على أي وثيقة",
-    "aucun_document_aide": "جرّب كلمة مفتاحية أخرى أو نوع وثيقة آخر.",
-    "contribuer_titre": "المساهمة",
-    "contribuer_texte": "مذكرة، أطروحة، تقرير، دراسة أو منشور: أودِع أعمالك لإتاحتها لأكبر عدد من الناس.",
     "erreur_creation": "خطأ أثناء إنشاء الوثيقة.",
     "recits": {
       "titre": "حكايات المكتبات الحيّة",

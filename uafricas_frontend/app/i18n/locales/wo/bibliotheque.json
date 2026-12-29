@@ -28,20 +28,9 @@
     }
   },
   "numerique": {
-    "titre_page": "Librafrica : Dencukaay téere bu nimerig | AfricanS",
-    "meta_description": "Jotal ay junniy téere ak kayit yu Afrig.",
     "sous_titre": "Xam-xam yépp ci mbiri Afrig, ci sa loxo",
-    "aide": "Lan mooy Librafrica ?",
-    "deposer": "Yebal benn kayit",
-    "rechercher_sr": "Seetal benn kayit",
-    "recherche_placeholder": "Tur, bindkat, baat bu am solo…",
-    "cliquer_consulter": "Bësal ngir xool",
     "lecture_seule": "Jàng rekk",
     "telechargeable": "Mën nañu ko yebbi",
-    "aucun_document": "Gisuñu benn kayit",
-    "aucun_document_aide": "Jéemal beneen baat walla beneen xeetu kayit.",
-    "contribuer_titre": "Indil sa wàll",
-    "contribuer_texte": "Memwaar, tees, rapoor, gëstu walla siiwal : yebal say liggéey ngir ñu bare mën leen a jot.",
     "erreur_creation": "Njuumte am na bi ñuy sos kayit bi.",
     "recits": {
       "titre": "Léeb yi ci bibliyoteek yu dund yi",

@@ -28,20 +28,9 @@
     }
   },
   "numerique": {
-    "titre_page": "Librafrica: Umtapo wolwazi wedijithali | AfricanS",
-    "meta_description": "Thola izinkulungwane zezincwadi nemibhalo yase-Afrika.",
     "sous_titre": "Lonke ulwazi nge-Afrika, lisekuchofozeni nje",
-    "aide": "Yini i-Librafrica?",
-    "deposer": "Layisha umbhalo",
-    "rechercher_sr": "Sesha umbhalo",
-    "recherche_placeholder": "Isihloko, umbhali, igama elingukhiye…",
-    "cliquer_consulter": "Chofoza ukuze ubuke",
     "lecture_seule": "Ukufunda kuphela",
     "telechargeable": "Kungalandwa",
-    "aucun_document": "Awukho umbhalo otholakele",
-    "aucun_document_aide": "Zama elinye igama elingukhiye noma olunye uhlobo lombhalo.",
-    "contribuer_titre": "Nikela",
-    "contribuer_texte": "Idiserteshini, ithisisi, umbiko, ucwaningo noma okushicilelwe: layisha imisebenzi yakho ukuze ifinyeleleke kubantu abaningi ngangokunokwenzeka.",
     "erreur_creation": "Iphutha ekwakheni umbhalo.",
     "recits": {
       "titre": "Izindaba zemitapo yolwazi ephilayo",

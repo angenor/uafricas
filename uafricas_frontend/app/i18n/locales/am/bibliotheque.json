@@ -28,20 +28,9 @@
     }
   },
   "numerique": {
-    "titre_page": "Librafrica: ዲጂታል ቤተ መጻሕፍት | AfricanS",
-    "meta_description": "በሺዎች የሚቆጠሩ የአፍሪካ መጻሕፍትን እና ሰነዶችን ያግኙ።",
     "sous_titre": "ስለ አፍሪካ ያለው ዕውቀት ሁሉ፣ በአንድ ጠቅታ ርቀት",
-    "aide": "Librafrica ምንድን ነው?",
-    "deposer": "ሰነድ አስገባ",
-    "rechercher_sr": "ሰነድ ፈልግ",
-    "recherche_placeholder": "ርዕስ፣ ደራሲ፣ ቁልፍ ቃል…",
-    "cliquer_consulter": "ለማየት ጠቅ ያድርጉ",
     "lecture_seule": "ለንባብ ብቻ",
     "telechargeable": "ሊወርድ የሚችል",
-    "aucun_document": "ምንም ሰነድ አልተገኘም",
-    "aucun_document_aide": "ሌላ ቁልፍ ቃል ወይም ሌላ የሰነድ ዓይነት ይሞክሩ።",
-    "contribuer_titre": "አስተዋጽኦ ያድርጉ",
-    "contribuer_texte": "የመመረቂያ ጽሑፍ፣ የዶክትሬት ጥናት፣ ሪፖርት፣ ጥናት ወይም ኅትመት፦ ሥራዎችዎ ለብዙዎች ተደራሽ እንዲሆኑ ያስገቡ።",
     "erreur_creation": "ሰነዱን በመፍጠር ላይ ስህተት ተፈጥሯል።",
     "recits": {
       "titre": "የሕያው ቤተ መጻሕፍት ታሪኮች",
