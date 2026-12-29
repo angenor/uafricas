@@ -31,7 +31,6 @@
     "sous_titre": "ስለ አፍሪካ ያለው ዕውቀት ሁሉ፣ በአንድ ጠቅታ ርቀት",
     "lecture_seule": "ለንባብ ብቻ",
     "telechargeable": "ሊወርድ የሚችል",
-    "erreur_creation": "ሰነዱን በመፍጠር ላይ ስህተት ተፈጥሯል።",
     "recits": {
       "titre": "የሕያው ቤተ መጻሕፍት ታሪኮች",
       "texte": "ትውስታን የሚሸከሙ ሰዎች ድምፅ፣ በፈቃዳቸው በHumantech ላይ የተቀዳ።",
@@ -49,55 +48,6 @@
     "these": "የዶክትሬት ጥናት",
     "memoire": "የመመረቂያ ጽሑፍ",
     "autre": "ሌላ"
-  },
-  "rapports": {
-    "auteur": "ደራሲ",
-    "co_auteur": "ተባባሪ ደራሲ"
-  },
-  "depot": {
-    "titre": "ሰነድ አስገባ",
-    "sous_titre": "ደረጃ {n} ከ{total}: {etape}",
-    "etapes_aria": "የማስገባት ደረጃዎች",
-    "utilisateur": "ተጠቃሚ",
-    "etapes": {
-      "document": "ሰነዱ",
-      "classement": "ምደባው",
-      "auteur": "ደራሲው"
-    },
-    "champs": {
-      "titre": "የሰነዱ ርዕስ *",
-      "titre_placeholder": "ርዕሱን ያስገቡ",
-      "description": "መግለጫ *",
-      "description_placeholder": "የሰነዱን ይዘት ይግለጹ",
-      "pdf": "የPDF ሰነድ *",
-      "televerser": "ለመጫን ጠቅ ያድርጉ",
-      "couverture": "የሽፋን ምስል",
-      "facultative": "አማራጭ",
-      "type": "የሰነድ ዓይነት *",
-      "type_choisir": "ዓይነት ይምረጡ",
-      "acces": "ተደራሽነት *",
-      "acces_choisir": "የተደራሽነት ዓይነት ይምረጡ",
-      "date": "የኅትመት ቀን *",
-      "auteur": "ስለ ደራሲው መረጃ *",
-      "auteur_placeholder": "የደራሲው የሕይወት ታሪክ እና መረጃ",
-      "rapport": "ከሰነዱ ጋር ያለዎት ግንኙነት",
-      "rapport_choisir": "ግንኙነትዎን ይምረጡ",
-      "consentement": "እኔ {nom}፣ ይህ ኅትመት እንዲሰራጭ እስማማለሁ።"
-    },
-    "manques": {
-      "titre": "የሰነዱ ርዕስ ያስፈልጋል።",
-      "description": "መግለጫው ያስፈልጋል።",
-      "pdf": "የPDF ሰነዱ ያስፈልጋል።",
-      "type": "የሰነድ ዓይነት ይምረጡ።",
-      "acces": "የተደራሽነት ዓይነት ይምረጡ።",
-      "date": "የኅትመት ቀኑ ያስፈልጋል።",
-      "auteur": "ስለ ደራሲው መረጃ ያስፈልጋል።",
-      "consentement": "ይህ ኅትመት እንዲሰራጭ መስማማት አለብዎት።",
-      "rapport": "ደራሲው ወይም ተባባሪ ደራሲ መሆንዎን ይግለጹ።"
-    },
-    "envoi_en_cours": "በመላክ ላይ…",
-    "deposer": "አስገባ",
-    "auteur_seul": "ሰነድን መስመር ላይ ማስቀመጥ የሚችለው ደራሲው ወይም ተባባሪ ደራሲ ብቻ ነው።"
   },
   "humaine": {
     "titre_page": "Humantech: ሰብዓዊ ቤተ መጻሕፍት | AfricanS",
@@ -201,7 +151,6 @@
     "reseau": "የአውታረ መረብ ስህተት",
     "chargement_livres": "መጻሕፍትን በመጫን ላይ ስህተት ተፈጥሯል",
     "livre_introuvable": "መጽሐፉ አልተገኘም",
-    "creation_livre": "መጽሐፉን በመፍጠር ላይ ስህተት ተፈጥሯል",
     "chargement_biblios": "ሰብዓዊ ቤተ መጻሕፍትን በመጫን ላይ ስህተት ተፈጥሯል",
     "biblio_introuvable": "ሰብዓዊ ቤተ መጻሕፍቱ አልተገኘም",
     "inscription": "በምዝገባ ላይ ስህተት ተፈጥሯል",

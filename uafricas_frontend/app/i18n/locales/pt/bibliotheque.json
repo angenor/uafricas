@@ -31,7 +31,6 @@
     "sous_titre": "Todo o conhecimento sobre África, à distância de um clique",
     "lecture_seule": "Só leitura",
     "telechargeable": "Transferível",
-    "erreur_creation": "Erro ao criar o documento.",
     "recits": {
       "titre": "Relatos das bibliotecas vivas",
       "texte": "A voz de quem guarda a memória, gravada com o seu consentimento no Humantech.",
@@ -49,55 +48,6 @@
     "these": "Tese",
     "memoire": "Dissertação",
     "autre": "Outro"
-  },
-  "rapports": {
-    "auteur": "Autor",
-    "co_auteur": "Coautor"
-  },
-  "depot": {
-    "titre": "Depositar um documento",
-    "sous_titre": "Passo {n} de {total}: {etape}",
-    "etapes_aria": "Passos do depósito",
-    "utilisateur": "Utilizador",
-    "etapes": {
-      "document": "O documento",
-      "classement": "A classificação",
-      "auteur": "O autor"
-    },
-    "champs": {
-      "titre": "Título do documento *",
-      "titre_placeholder": "Introduza o título",
-      "description": "Descrição *",
-      "description_placeholder": "Descreva o conteúdo do documento",
-      "pdf": "Documento PDF *",
-      "televerser": "Clique para carregar",
-      "couverture": "Imagem de capa",
-      "facultative": "Opcional",
-      "type": "Tipo de documento *",
-      "type_choisir": "Selecione um tipo",
-      "acces": "Acesso *",
-      "acces_choisir": "Selecione um tipo de acesso",
-      "date": "Data de publicação *",
-      "auteur": "Informações sobre o autor *",
-      "auteur_placeholder": "Biografia e informações sobre o autor",
-      "rapport": "A sua relação com o documento",
-      "rapport_choisir": "Selecione a sua relação",
-      "consentement": "Eu, {nom}, aceito a difusão desta publicação."
-    },
-    "manques": {
-      "titre": "O título do documento é obrigatório.",
-      "description": "A descrição é obrigatória.",
-      "pdf": "O documento PDF é obrigatório.",
-      "type": "Escolha um tipo de documento.",
-      "acces": "Escolha um tipo de acesso.",
-      "date": "A data de publicação é obrigatória.",
-      "auteur": "As informações sobre o autor são obrigatórias.",
-      "consentement": "Tem de aceitar a difusão desta publicação.",
-      "rapport": "Indique se é o autor ou um coautor."
-    },
-    "envoi_en_cours": "A enviar…",
-    "deposer": "Depositar",
-    "auteur_seul": "Só o autor ou um coautor pode colocar um documento em linha."
   },
   "humaine": {
     "titre_page": "Humantech: Bibliotecas humanas | AfricanS",
@@ -201,7 +151,6 @@
     "reseau": "Erro de rede",
     "chargement_livres": "Erro ao carregar os livros",
     "livre_introuvable": "Livro não encontrado",
-    "creation_livre": "Erro ao criar o livro",
     "chargement_biblios": "Erro ao carregar as bibliotecas humanas",
     "biblio_introuvable": "Biblioteca humana não encontrada",
     "inscription": "Erro na inscrição",

@@ -1,9 +1,8 @@
 <script setup lang="ts">
 /**
- * Librafrica (maquette `Bouillons/librafrica-v2`, étapes 2 et 3) : une seule page,
+ * Librafrica (maquette `Bouillons/librafrica-v2`, étapes 2 à 4) : une seule page,
  * l'écran est dans l'adresse. `?cote=` est imprimée sur les étiquettes : elle
- * ne change jamais. La lecture passe toujours par `CommonPdfViewer`, le dépôt
- * par sa fenêtre à neuf champs (l'étape 4 la remplacera).
+ * ne change jamais. La lecture passe toujours par `CommonPdfViewer`.
  */
 definePageMeta({ layout: false })
 
@@ -20,6 +19,7 @@ const lu = (cle: string) => (typeof route.query[cle] === 'string' ? route.query[
 const territoire = computed(() => (/^[a-z]{2}$/i.test(lu('territoire')) ? lu('territoire').toLowerCase() : ''))
 const ecran = computed(() => {
   if (reference.value) return 'fiche'
+  if (lu('vue') === 'partager' || lu('depot') || lu('accord') || lu('signer')) return 'depot'
   if (territoire.value || lu('vue') === 'pays') return 'pays'
   return lu('vue') || FILTRES_LIBRAFRICA.some(lu) ? 'bibliotheque' : 'accueil'
 })
@@ -42,36 +42,27 @@ useHead({ title: () => `${t('librafrica.titre')} | Librafrica` })
 useSeoMeta({ description: () => t('librafrica.meta') })
 
 // ─── Partager ───────────────────────────────────────────────────────────────
-const { creerLivre, erreur } = useBibliotheque()
 const userStore = useUserStore()
 const { redirigerVersConnexion } = useAuth()
-const depot = ref(false)
-const enCours = ref(false)
-const erreurDepot = ref<string | null>(null)
 const quoi = ref(false)
 
 /** Un compte est nécessaire pour déposer : on le dit avant la saisie, pas après. */
-const partager = () => { if (userStore.isAuthenticated) depot.value = true; else redirigerVersConnexion() }
+const partager = () => (userStore.isAuthenticated ? navigateTo({ path: route.path, query: { vue: 'partager' } }) : redirigerVersConnexion())
 useOuvrirDepuisAdresse(partager, 'deposer')
-
-async function deposer(charge: { formulaire: any, image: File | null, fichier: File | null }) {
-  enCours.value = true
-  erreurDepot.value = null
-  const livre = await creerLivre(charge.formulaire, charge.image, charge.fichier as File)
-  enCours.value = false
-  if (!livre) { erreurDepot.value = erreur.value || t('bibliotheque.numerique.erreur_creation'); return }
-  depot.value = false
-  clearNuxtData(cle => cle.startsWith('librafrica-'))
-  await navigateTo({ path: route.path, query: { titre: livre.slug ?? livre.id } })
-}
 </script>
 
 <template>
   <NuxtLayout name="africans-large">
-    <LibrafricaBarre :ecran="ecran" :sans-partage="ecran === 'accueil' && grandPartage" @partager="partager" @quoi="quoi = true" />
+    <LibrafricaBarre :ecran="ecran" :sans-partage="ecran === 'depot' || (ecran === 'accueil' && grandPartage)" @partager="partager" @quoi="quoi = true" />
 
     <LibrafricaImpression v-if="reference && sorte" :key="`${sorte}-${reference}`" :reference="reference" :sorte="sorte" />
     <LibrafricaFiche v-else-if="reference" :key="reference" :reference="reference" />
+    <template v-else-if="ecran === 'depot'">
+      <LibrafricaSigner v-if="lu('signer')" :key="lu('signer')" :jeton="lu('signer')" />
+      <LibrafricaAccordSigne v-else-if="lu('accord')" :key="lu('accord')" :numero="lu('accord')" />
+      <LibrafricaMonDepot v-else-if="lu('depot')" :key="lu('depot')" :numero="lu('depot')" :merci="lu('merci') === '1'" />
+      <LibrafricaDepot v-else />
+    </template>
     <template v-else>
       <LibrafricaTerritoire v-if="territoire" :key="territoire" :code="territoire" @partager="partager" />
       <LibrafricaPays v-else-if="ecran === 'pays'" />
@@ -84,7 +75,6 @@ async function deposer(charge: { formulaire: any, image: File | null, fichier: F
       </div>
     </template>
 
-    <BibliothequeProposerDocumentModale v-model="depot" :en-cours="enCours" :erreur="erreurDepot" @soumettre="deposer" />
     <BibliothequeDecouverteLibrafrica v-model="quoi" />
   </NuxtLayout>
 </template>

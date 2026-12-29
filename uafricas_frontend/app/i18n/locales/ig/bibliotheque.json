@@ -31,7 +31,6 @@
     "sous_titre": "Ihe ọmụma niile gbasara Afrịka, dị gị nso",
     "lecture_seule": "Naanị ịgụ",
     "telechargeable": "Enwere ike ibudata",
-    "erreur_creation": "Njehie mere mgbe a na-emepụta dọkụmentị ahụ.",
     "recits": {
       "titre": "Akụkọ sitere n’ọbá akwụkwọ ndị dị ndụ",
       "texte": "Olu ndị na-ebu ncheta, e dekọrọ ya na nkwenye ha na Humantech.",
@@ -49,55 +48,6 @@
     "these": "Tesis",
     "memoire": "Edemede nzere",
     "autre": "Ọzọ"
-  },
-  "rapports": {
-    "auteur": "Onye dere ya",
-    "co_auteur": "Onye so dee ya"
-  },
-  "depot": {
-    "titre": "Bulite dọkụmentị",
-    "sous_titre": "Nzọụkwụ {n} n'ime {total}: {etape}",
-    "etapes_aria": "Nzọụkwụ nbulite",
-    "utilisateur": "Onye ọrụ",
-    "etapes": {
-      "document": "Dọkụmentị ahụ",
-      "classement": "Nhazi",
-      "auteur": "Onye dere ya"
-    },
-    "champs": {
-      "titre": "Aha dọkụmentị *",
-      "titre_placeholder": "Tinye aha ya",
-      "description": "Nkọwa *",
-      "description_placeholder": "Kọwaa ihe dị na dọkụmentị ahụ",
-      "pdf": "Dọkụmentị PDF *",
-      "televerser": "Pịa ka ị bulite",
-      "couverture": "Foto mkpuchi",
-      "facultative": "Ọ bụghị iwu",
-      "type": "Ụdị dọkụmentị *",
-      "type_choisir": "Họrọ ụdị",
-      "acces": "Ohere *",
-      "acces_choisir": "Họrọ ụdị ohere",
-      "date": "Ụbọchị mbipụta *",
-      "auteur": "Ozi gbasara onye dere ya *",
-      "auteur_placeholder": "Akụkọ ndụ na ozi gbasara onye dere ya",
-      "rapport": "Njikọ gị na dọkụmentị ahụ",
-      "rapport_choisir": "Họrọ njikọ gị",
-      "consentement": "Mụ onwe m {nom}, ekwenyere m ka e kesaa mbipụta a."
-    },
-    "manques": {
-      "titre": "Aha dọkụmentị dị mkpa.",
-      "description": "Nkọwa dị mkpa.",
-      "pdf": "Dọkụmentị PDF dị mkpa.",
-      "type": "Biko, họrọ ụdị dọkụmentị.",
-      "acces": "Biko, họrọ ụdị ohere.",
-      "date": "Ụbọchị mbipụta dị mkpa.",
-      "auteur": "Ozi gbasara onye dere ya dị mkpa.",
-      "consentement": "Ị ga-ekwenyerịrị ka e kesaa mbipụta a.",
-      "rapport": "Kwuo ma ị bụ onye dere ya ma ọ bụ onye so dee ya."
-    },
-    "envoi_en_cours": "Ọ na-ezipu…",
-    "deposer": "Bulite",
-    "auteur_seul": "Naanị onye dere ya ma ọ bụ onye so dee ya nwere ike itinye akwụkwọ n’ịntanetị."
   },
   "humaine": {
     "titre_page": "Humantech: Ọbá akwụkwọ mmadụ | AfricanS",
@@ -201,7 +151,6 @@
     "reseau": "Njehie netwọk",
     "chargement_livres": "Njehie mere mgbe a na-ebu akwụkwọ",
     "livre_introuvable": "Achọtaghị akwụkwọ ahụ",
-    "creation_livre": "Njehie mere mgbe a na-emepụta akwụkwọ ahụ",
     "chargement_biblios": "Njehie mere mgbe a na-ebu ọbá akwụkwọ mmadụ",
     "biblio_introuvable": "Achọtaghị ọbá akwụkwọ mmadụ ahụ",
     "inscription": "Njehie mere mgbe a na-edebanye aha",

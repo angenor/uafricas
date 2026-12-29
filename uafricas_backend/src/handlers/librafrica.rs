@@ -88,7 +88,13 @@ SELECT l.id, l.slug, l.cote, l.titre, l.titre_court,
               WHERE lt.livre_id = l.id ORDER BY lt.rang, lt.code) AS territoires_noms,
        l.lieu, l.carte_x, l.carte_y, l.garde_a, l.echelle,
        COALESCE(l.forme, CASE WHEN l.document_pdf_url IS NOT NULL THEN 'pdf' WHEN l.lien IS NOT NULL THEN 'html' ELSE 'papier' END) AS forme,
-       CASE WHEN l.document_pdf_url IS NOT NULL AND l.acces::TEXT = 'lecture_telechargement' THEN 'libre'
+       CASE WHEN l.ouvert_a IS NOT NULL THEN
+                 CASE WHEN l.fichier IS NULL AND l.lien IS NULL THEN 'bibliotheque'
+                      WHEN NOT media_content.librafrica_en_regle(l.id) THEN 'attente'
+                      WHEN l.ouvert_a = 'lire' OR (l.ouvert_a = 'date' AND l.ouvert_le <= CURRENT_DATE)
+                      THEN CASE WHEN l.telechargement = 'fichier' OR l.lien IS NOT NULL THEN 'libre' ELSE 'lecture' END
+                      ELSE l.ouvert_a END
+            WHEN l.document_pdf_url IS NOT NULL AND l.acces::TEXT = 'lecture_telechargement' THEN 'libre'
             WHEN l.document_pdf_url IS NOT NULL THEN 'lecture'
             WHEN l.lien IS NOT NULL AND l.editeur IS NOT NULL THEN 'extrait'
             WHEN l.lien IS NOT NULL THEN 'libre'
@@ -462,6 +468,10 @@ struct Detail {
     lien: Option<String>,
     editeur: Option<String>,
     document_pdf_url: Option<String>,
+    fichier: Option<String>,
+    ouvert_a: Option<String>,
+    ouvert_le: Option<NaiveDate>,
+    telechargement: String,
     a_refaire: Vec<String>,
     info_auteur: String,
     origine: String,
@@ -474,6 +484,7 @@ struct Ligne { metier: String, texte: String }
 
 #[derive(Serialize)]
 struct Fiche {
+    id: Uuid,
     #[serde(flatten)]
     carte: Carte,
     probleme: Option<String>,
@@ -487,7 +498,12 @@ struct Fiche {
     a_refaire: Vec<String>,
     depot: Option<String>,
     editeur: Option<String>,
-    /// Lien du dépôt d'origine (https).
+    /// Vrai pour un dépôt signé ici : `/titres/{id}/acces` dit ce que CE lecteur peut ouvrir.
+    signe: bool,
+    /// « À partir d'une date » : quand le texte s'ouvrira.
+    ouvert_le: Option<NaiveDate>,
+    telechargement: String,
+    /// Lien du dépôt d'origine (https), si le texte est ouvert à tous.
     lien: Option<String>,
     /// Fichier déposé sur Librafrica.
     document: Option<String>,
@@ -516,7 +532,7 @@ pub async fn fiche(pool: web::Data<PgPool>, chemin: web::Path<String>) -> Result
     let t = tous.remove(i);
 
     let d: Detail = sqlx::query_as(
-        "SELECT limite, depot, lien, editeur, document_pdf_url, a_refaire, info_auteur, origine, auteur_accord_le, date_publication
+        "SELECT limite, depot, lien, editeur, document_pdf_url, fichier, ouvert_a, ouvert_le, telechargement, a_refaire, info_auteur, origine, auteur_accord_le, date_publication
            FROM media_content.livre WHERE id = $1",
     ).bind(t.id).fetch_one(p).await?;
     let metiers: Vec<Metier> = sqlx::query_as(
@@ -557,9 +573,20 @@ pub async fn fiche(pool: web::Data<PgPool>, chemin: web::Path<String>) -> Result
     let (probleme, trouve, en_faire) = (t.probleme.clone(), t.trouve.clone(), t.en_faire.clone());
     let (description, commandee_par, a_reprendre, ajoute_le) =
         (t.description.clone(), t.commandee_par.clone(), t.a_reprendre.clone(), t.created_at);
+    let id = t.id;
     let carte = t.carte(None);
+    // Fermé, un texte ne laisse sortir ni son fichier ni son lien.
+    let ouvert = d.ouvert_a.is_none() || matches!(carte.acces.as_str(), "libre" | "lecture");
+    let lisible = d.telechargement == "fichier" || !matches!(carte.forme.as_str(), "word" | "epub");
+    let document = d.document_pdf_url.or_else(|| {
+        d.fichier.filter(|_| ouvert && lisible).map(|_| format!("/api/librafrica/titres/{id}/texte"))
+    });
     Ok(ok(Fiche {
-        telechargeable: d.document_pdf_url.is_some() && carte.acces == "libre",
+        id,
+        signe: d.ouvert_a.is_some(),
+        ouvert_le: d.ouvert_le,
+        telechargement: d.telechargement,
+        telechargeable: document.is_some() && carte.acces == "libre",
         carte,
         probleme,
         trouve,
@@ -572,8 +599,8 @@ pub async fn fiche(pool: web::Data<PgPool>, chemin: web::Path<String>) -> Result
         a_refaire: d.a_refaire,
         depot: d.depot,
         editeur: d.editeur,
-        lien: d.lien,
-        document: d.document_pdf_url,
+        lien: d.lien.filter(|_| ouvert),
+        document,
         a_propos_auteur,
         accord_le: if d.origine == "ancien" { None } else { d.auteur_accord_le },
         date_publication: d.date_publication,

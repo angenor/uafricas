@@ -31,7 +31,6 @@
     "sous_titre": "Boyebi nyonso na ntina ya Afrika, na nsɔngɛ ya mosapi",
     "lecture_seule": "Kotanga kaka",
     "telechargeable": "Ekoki kokitisama",
-    "erreur_creation": "Libunga ntango ya kosala mokanda.",
     "recits": {
       "titre": "Masolo ya babiblioteke ya bomoi",
       "texte": "Mongongo ya baoyo bazali komema bokundoli, ekangami na ndingisa na bango na Humantech.",
@@ -49,55 +48,6 @@
     "these": "These",
     "memoire": "Memwar",
     "autre": "Mosusu"
-  },
-  "rapports": {
-    "auteur": "Mokomi",
-    "co_auteur": "Mokomi ya mibale"
-  },
-  "depot": {
-    "titre": "Kotia mokanda",
-    "sous_titre": "Eteni {n} na {total} : {etape}",
-    "etapes_aria": "Biteni ya kotia mokanda",
-    "utilisateur": "Mosaleli",
-    "etapes": {
-      "document": "Mokanda",
-      "classement": "Molongo",
-      "auteur": "Mokomi"
-    },
-    "champs": {
-      "titre": "Motó ya mokanda *",
-      "titre_placeholder": "Bokoma motó ya likambo",
-      "description": "Bolimboli *",
-      "description_placeholder": "Bolimbola oyo ezali na kati ya mokanda",
-      "pdf": "Mokanda PDF *",
-      "televerser": "Bofina mpo na kotinda",
-      "couverture": "Elili ya libanda",
-      "facultative": "Ezali na bopusi te",
-      "type": "Ndenge ya mokanda *",
-      "type_choisir": "Bopona ndenge",
-      "acces": "Bokoti *",
-      "acces_choisir": "Bopona ndenge ya bokoti",
-      "date": "Dati ya bopanzi *",
-      "auteur": "Makambo na ntina ya mokomi *",
-      "auteur_placeholder": "Lisolo ya bomoi mpe makambo na ntina ya mokomi",
-      "rapport": "Boyokani na bino na mokanda",
-      "rapport_choisir": "Bopona boyokani na bino",
-      "consentement": "Ngai {nom}, nandimi ete bopanzi oyo epanzama."
-    },
-    "manques": {
-      "titre": "Motó ya mokanda esengeli.",
-      "description": "Bolimboli esengeli.",
-      "pdf": "Mokanda PDF esengeli.",
-      "type": "Bopona ndenge ya mokanda.",
-      "acces": "Bopona ndenge ya bokoti.",
-      "date": "Dati ya bopanzi esengeli.",
-      "auteur": "Makambo na ntina ya mokomi esengeli.",
-      "consentement": "Bosengeli kondima ete bopanzi oyo epanzama.",
-      "rapport": "Yebisa soki ozali mokomi to moto akomaki na ye elongo."
-    },
-    "envoi_en_cours": "Ezali kotindama…",
-    "deposer": "Kotia",
-    "auteur_seul": "Kaka mokomi to moto akomaki na ye elongo nde akoki kotya mokanda na internet."
   },
   "humaine": {
     "titre_page": "Humantech : Bibliotɛki ya bato | AfricanS",
@@ -201,7 +151,6 @@
     "reseau": "Libunga ya rezo",
     "chargement_livres": "Libunga ntango ya koyeisa babuku",
     "livre_introuvable": "Buku emonani te",
-    "creation_livre": "Libunga ntango ya kosala buku",
     "chargement_biblios": "Libunga ntango ya koyeisa bibliotɛki ya bato",
     "biblio_introuvable": "Bibliotɛki ya bato emonani te",
     "inscription": "Libunga ntango ya komikomisa",

@@ -19,6 +19,8 @@ const type = computed(() => (fiche.value ? nomType(fiche.value) : ''))
 const oeuvre = computed(() => fiche.value?.rayon === 'oeuvre')
 const teinte = computed(() => (fiche.value ? couleurs(fiche.value) : undefined))
 const feminin = computed(() => classement.value?.types.find(x => x.cle === fiche.value?.type)?.feminin ?? fiche.value?.type_document === 'Thèse')
+/** Numéro de ma preuve de dépôt : le serveur ne le donne qu'à l'auteur. */
+const monDepot = ref<string | null>(null)
 const minute = computed(() => !!(fiche.value?.probleme && fiche.value.trouve))
 const gardee = computed(() => {
   const g = fiche.value?.garde_a
@@ -92,7 +94,7 @@ const BOUTON = 'inline-flex min-h-[46px] items-center gap-2 rounded border borde
     </header>
 
     <div class="mx-auto grid max-w-[1160px] items-start gap-7 px-4 pt-6 pb-10 md:px-6 md:pt-9 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-[50px] [&_h2]:font-(family-name:--font-af-titre) [&_h2]:leading-tight [&_h2]:text-af-chocolat-fonce">
-      <LibrafricaAcces :fiche="fiche" class="lg:sticky lg:top-[calc(var(--spacing-af-barre)+96px)] lg:order-2 lg:-mt-[84px]" />
+      <LibrafricaAcces :fiche="fiche" @auteur="monDepot = $event" class="lg:sticky lg:top-[calc(var(--spacing-af-barre)+96px)] lg:order-2 lg:-mt-[84px]" />
 
       <div class="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-[22px]">
         <div class="flex flex-wrap gap-3">
@@ -111,6 +113,7 @@ const BOUTON = 'inline-flex min-h-[46px] items-center gap-2 rounded border borde
             <h2>{{ t(fiche.description ? 'librafrica.fiche.resume' : 'librafrica.fiche.sans_minute') }}</h2>
             <CommonTexteRepliable v-if="fiche.description" :texte="fiche.description" class="text-[18px] leading-[1.5]" />
             <p v-else>{{ t('librafrica.fiche.sans_minute_texte') }}</p>
+            <NuxtLink v-if="monDepot" class="mt-4" :to="{ path: '/bibliotheque/numerique', query: { depot: monDepot } }" :class="BOUTON">{{ t('librafrica.depot.ecrire_mien') }}</NuxtLink>
           </section>
           <section class="border-dashed !border-af-atone-2"><h2>{{ t(oeuvre ? 'librafrica.fiche.a_savoir' : 'librafrica.fiche.limite') }}</h2><p class="text-[18px] leading-[1.45] text-af-atone">{{ fiche.limite ?? t('librafrica.fiche.limite_absente') }}</p></section>
         </div>
@@ -149,7 +152,7 @@ const BOUTON = 'inline-flex min-h-[46px] items-center gap-2 rounded border borde
     <section v-if="fiche.cousins.length" class="mx-auto max-w-[1160px] px-4 pb-14 md:px-6">
       <h2 class="mb-5 font-(family-name:--font-af-titre) text-[28px] leading-tight text-af-chocolat-fonce md:text-[34px]">{{ t(oeuvre ? 'librafrica.fiche.cousins_oeuvre' : 'librafrica.fiche.cousins') }}</h2>
       <div class="grid grid-cols-2 gap-x-3.5 gap-y-6 md:grid-cols-4 md:gap-6">
-        <NuxtLink v-for="c in fiche.cousins" :key="c.ref" :to="lien(c)" class="group"><LibrafricaCouverture :titre="c" /><h3 class="mt-3.5 font-(family-name:--font-af-titre) text-[19px] leading-tight text-af-chocolat-fonce group-hover:text-af-chocolat md:text-[21px]">{{ c.titre_court ?? c.titre }}</h3><p class="mt-1 text-af-atone">{{ c.auteurs }}</p></NuxtLink>
+        <NuxtLink v-for="c in fiche.cousins" :key="c.ref" :to="lien(c)" class="group"><LibrafricaCouverture :titre="c" /><h3 class="mt-3.5 [overflow-wrap:anywhere] font-(family-name:--font-af-titre) text-[19px] leading-tight text-af-chocolat-fonce group-hover:text-af-chocolat md:text-[21px]">{{ c.titre_court ?? c.titre }}</h3><p class="mt-1 text-af-atone">{{ c.auteurs }}</p></NuxtLink>
       </div>
     </section>
 

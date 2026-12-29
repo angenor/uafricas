@@ -2,7 +2,8 @@
  * Librafrica (`/bibliotheque/numerique`) : classement, bibliothèque, fiche.
  * L'écran est dans l'adresse : rien pour l'accueil, `?vue=pays` pour chercher
  * par pays, `?territoire=` pour un pays, `?vue=etageres` et les filtres pour la bibliothèque, `?cote=` (celle du
- * code QR) ou `?titre=` pour une fiche, `?vue=feuille|etiquette` à imprimer.
+ * code QR) ou `?titre=` pour une fiche, `?vue=feuille|etiquette` à imprimer ; `?vue=partager` pour
+ * déposer, `?depot=` et `?accord=` pour l'auteur, `?signer=` pour un co-auteur.
  */
 import type { InjectionKey, Ref } from 'vue'
 
@@ -18,7 +19,7 @@ export interface ClassementLibrafrica {
   metiers: { cle: string, nom: string, ligne_par_defaut: string | null }[]
   territoires: { code: string, nom: string, region: string, titres: number }[]
 }
-export type AccesLibrafrica = 'libre' | 'lecture' | 'extrait' | 'bibliotheque'
+export type AccesLibrafrica = 'libre' | 'lecture' | 'extrait' | 'bibliotheque' | 'attente' | 'membres' | 'date' | 'personnes' | 'demande' | 'fiche'
 export interface CarteLibrafrica {
   ref: string
   cote: string | null
@@ -48,6 +49,11 @@ export interface CarteLibrafrica {
   trouvaille?: { passage: string | null, ou: string[], voisin: boolean }
 }
 export interface FicheLibrafrica extends CarteLibrafrica {
+  id: string
+  /** L'auteur a signé un accord : lui seul en change les termes. */
+  signe: boolean
+  ouvert_le: string | null
+  telechargement: string
   probleme: string | null
   trouve: string | null
   en_faire: string | null

@@ -4,6 +4,8 @@
  * pays qui en ont d'abord. Tout se fait au clavier ; sur téléphone, la fenêtre
  * monte du bas de l'écran.
  */
+/** `obligatoire` : pas de « Tous les pays », c'est un dépôt. */
+defineProps<{ obligatoire?: boolean }>()
 const choix = defineModel<string>({ default: '' })
 const { t } = useI18n()
 const { classement, nomPays, nomRegion } = useLibrafrica()
@@ -67,7 +69,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dehors))
     <button ref="bouton" type="button" class="flex min-h-[58px] w-full items-center gap-3 rounded-lg bg-af-fond px-3.5 text-start font-semibold text-af-chocolat-fonce hover:bg-af-sable" aria-haspopup="dialog" :aria-expanded="ouvert" @click="ouvrir">
       <LibrafricaSilhouette v-if="choix" :code="choix" class="size-8 text-af-chocolat" />
       <LibrafricaIcone v-else nom="globe" class="text-af-chocolat" />
-      <span class="min-w-0 flex-1 truncate">{{ choix ? nomPays(choix) : t('librafrica.pays.tous') }}</span>
+      <span class="min-w-0 flex-1 truncate">{{ choix ? nomPays(choix) : t(obligatoire ? 'librafrica.pays.choisir' : 'librafrica.pays.tous') }}</span>
       <LibrafricaIcone nom="chevron" class="size-5" />
     </button>
     <div v-if="ouvert" class="fixed inset-0 z-50 bg-black/40 md:hidden" @click="fermer()" />
@@ -78,7 +80,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dehors))
       <div class="flex items-center gap-3 border-b border-af-bordure px-5 py-3">
         <LibrafricaIcone nom="loupe" class="text-af-chocolat" />
         <input ref="champ" v-model="cherche" autocomplete="off" class="min-h-[46px] min-w-0 flex-1 bg-transparent text-[18px] placeholder:text-af-atone focus:outline-none" :placeholder="t('librafrica.pays.ecrire')" :aria-label="t('librafrica.pays.filtrer')">
-        <button type="button" class="min-h-11 font-semibold text-af-chocolat underline underline-offset-4" @click="choisir('')">{{ t('librafrica.pays.tous') }}</button>
+        <button v-if="!obligatoire" type="button" class="min-h-11 font-semibold text-af-chocolat underline underline-offset-4" @click="choisir('')">{{ t('librafrica.pays.tous') }}</button>
       </div>
       <div class="max-h-[62vh] overflow-y-auto overscroll-contain px-[18px] pb-5 md:max-h-[430px]">
         <template v-for="g in groupes" :key="g.nom">

@@ -31,7 +31,6 @@
     "sous_titre": "Xam-xam yépp ci mbiri Afrig, ci sa loxo",
     "lecture_seule": "Jàng rekk",
     "telechargeable": "Mën nañu ko yebbi",
-    "erreur_creation": "Njuumte am na bi ñuy sos kayit bi.",
     "recits": {
       "titre": "Léeb yi ci bibliyoteek yu dund yi",
       "texte": "Baatu ñi yor fàttaliku yi, ñu denc ko ak seen nangu ci Humantech.",
@@ -49,55 +48,6 @@
     "these": "Tees",
     "memoire": "Memwaar",
     "autre": "Leneen"
-  },
-  "rapports": {
-    "auteur": "Bindkat",
-    "co_auteur": "Bindaale"
-  },
-  "depot": {
-    "titre": "Yebal benn kayit",
-    "sous_titre": "Tappa {n} ci {total} : {etape}",
-    "etapes_aria": "Tappay yebal gi",
-    "utilisateur": "Jëfandikukat",
-    "etapes": {
-      "document": "Kayit bi",
-      "classement": "Xeet wi",
-      "auteur": "Bindkat bi"
-    },
-    "champs": {
-      "titre": "Turu kayit bi *",
-      "titre_placeholder": "Bindal tur wi",
-      "description": "Melokaan *",
-      "description_placeholder": "Melokaanal li nekk ci kayit bi",
-      "pdf": "Kayit PDF *",
-      "televerser": "Bësal ngir yebal",
-      "couverture": "Nataalu kaw",
-      "facultative": "Warul",
-      "type": "Xeetu kayit *",
-      "type_choisir": "Tànnal benn xeet",
-      "acces": "Jot *",
-      "acces_choisir": "Tànnal ni ñu koy jote",
-      "date": "Taariixu siiwal *",
-      "auteur": "Xibaar ci bindkat bi *",
-      "auteur_placeholder": "Jaar-jaar ak xibaar ci bindkat bi",
-      "rapport": "Sa diggante ak kayit bi",
-      "rapport_choisir": "Tànnal sa diggante",
-      "consentement": "Man {nom}, nangu naa ñu siiwal siiwal bii."
-    },
-    "manques": {
-      "titre": "Turu kayit bi war na.",
-      "description": "Melokaan bi war na.",
-      "pdf": "Kayit PDF bi war na.",
-      "type": "Tànnal benn xeetu kayit.",
-      "acces": "Tànnal ni ñu koy jote.",
-      "date": "Taariixu siiwal bi war na.",
-      "auteur": "Xibaar ci bindkat bi war nañu.",
-      "consentement": "War nga nangu ñu siiwal siiwal bii.",
-      "rapport": "Waxal ndax yaa di bindkat bi walla ki mu bokk bind."
-    },
-    "envoi_en_cours": "Mi ngi yónnee…",
-    "deposer": "Yebal",
-    "auteur_seul": "Bindkat bi walla ki mu bokk bind rekk moo mën a yeb këyit ci internet."
   },
   "humaine": {
     "titre_page": "Humantech : Dencukaay téere yu nit | AfricanS",
@@ -201,7 +151,6 @@
     "reseau": "Njuumte ci rezo bi",
     "chargement_livres": "Njuumte am na bi ñuy yeb téere yi",
     "livre_introuvable": "Gisuñu téere bi",
-    "creation_livre": "Njuumte am na bi ñuy sos téere bi",
     "chargement_biblios": "Njuumte am na bi ñuy yeb dencukaay téere yu nit yi",
     "biblio_introuvable": "Gisuñu dencukaay téere bu nit bi",
     "inscription": "Njuumte am na ci bindu bi",

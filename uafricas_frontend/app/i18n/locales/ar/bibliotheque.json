@@ -31,7 +31,6 @@
     "sous_titre": "كل المعرفة عن أفريقيا، على بُعد نقرة",
     "lecture_seule": "للقراءة فقط",
     "telechargeable": "قابل للتنزيل",
-    "erreur_creation": "خطأ أثناء إنشاء الوثيقة.",
     "recits": {
       "titre": "حكايات المكتبات الحيّة",
       "texte": "أصوات من يحملون الذاكرة، مسجّلة بموافقتهم على Humantech.",
@@ -49,55 +48,6 @@
     "these": "أطروحة",
     "memoire": "مذكرة",
     "autre": "آخر"
-  },
-  "rapports": {
-    "auteur": "مؤلف",
-    "co_auteur": "مؤلف مشارك"
-  },
-  "depot": {
-    "titre": "إيداع وثيقة",
-    "sous_titre": "الخطوة {n} من {total}: {etape}",
-    "etapes_aria": "خطوات الإيداع",
-    "utilisateur": "مستخدم",
-    "etapes": {
-      "document": "الوثيقة",
-      "classement": "التصنيف",
-      "auteur": "المؤلف"
-    },
-    "champs": {
-      "titre": "عنوان الوثيقة *",
-      "titre_placeholder": "أدخل العنوان",
-      "description": "الوصف *",
-      "description_placeholder": "صف محتوى الوثيقة",
-      "pdf": "وثيقة PDF *",
-      "televerser": "انقر للرفع",
-      "couverture": "صورة الغلاف",
-      "facultative": "اختيارية",
-      "type": "نوع الوثيقة *",
-      "type_choisir": "اختر نوعًا",
-      "acces": "الوصول *",
-      "acces_choisir": "اختر نوع الوصول",
-      "date": "تاريخ النشر *",
-      "auteur": "معلومات عن المؤلف *",
-      "auteur_placeholder": "السيرة الذاتية ومعلومات عن المؤلف",
-      "rapport": "علاقتك بالوثيقة",
-      "rapport_choisir": "اختر علاقتك",
-      "consentement": "أنا {nom}، أوافق على نشر هذا المنشور."
-    },
-    "manques": {
-      "titre": "عنوان الوثيقة مطلوب.",
-      "description": "الوصف مطلوب.",
-      "pdf": "وثيقة PDF مطلوبة.",
-      "type": "اختر نوع الوثيقة.",
-      "acces": "اختر نوع الوصول.",
-      "date": "تاريخ النشر مطلوب.",
-      "auteur": "معلومات المؤلف مطلوبة.",
-      "consentement": "يجب أن توافق على نشر هذا المنشور.",
-      "rapport": "اذكر هل أنت المؤلف أم مؤلف مشارك."
-    },
-    "envoi_en_cours": "جارٍ الإرسال…",
-    "deposer": "إيداع",
-    "auteur_seul": "لا يمكن وضع وثيقة على الإنترنت إلا من قِبل مؤلفها أو مؤلف مشارك."
   },
   "humaine": {
     "titre_page": "Humantech: المكتبات البشرية | AfricanS",
@@ -201,7 +151,6 @@
     "reseau": "خطأ في الشبكة",
     "chargement_livres": "خطأ أثناء تحميل الكتب",
     "livre_introuvable": "الكتاب غير موجود",
-    "creation_livre": "خطأ أثناء إنشاء الكتاب",
     "chargement_biblios": "خطأ أثناء تحميل المكتبات البشرية",
     "biblio_introuvable": "المكتبة البشرية غير موجودة",
     "inscription": "خطأ أثناء التسجيل",

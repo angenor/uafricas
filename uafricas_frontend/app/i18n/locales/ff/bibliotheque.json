@@ -31,7 +31,6 @@
     "sous_titre": "Ganndal fof e dow Afirik, ina ɓadii on",
     "lecture_seule": "Jangugol tan",
     "telechargeable": "Ina jippinee",
-    "erreur_creation": "Juumre waɗii e tagugol dokimaa.",
     "recits": {
       "titre": "Taariihi defte-galle wuurɗe",
       "texte": "Hito ɓe njogii siftorde, winndaa e jaɓɓol maɓɓe e Humantech.",
@@ -49,55 +48,6 @@
     "these": "Teese",
     "memoire": "Memuwaar",
     "autre": "Goo"
-  },
-  "rapports": {
-    "auteur": "Binndoowo",
-    "co_auteur": "Kawtal binndoowo"
-  },
-  "depot": {
-    "titre": "Waɗ dokimaa",
-    "sous_titre": "Daawal {n} e {total} : {etape}",
-    "etapes_aria": "Daawe waɗgol",
-    "utilisateur": "Kuutoroowo",
-    "etapes": {
-      "document": "Dokimaa",
-      "classement": "Fawongol",
-      "auteur": "Binndoowo"
-    },
-    "champs": {
-      "titre": "Tiitoonde dokimaa *",
-      "titre_placeholder": "Winndu tiitoonde",
-      "description": "Sifaa *",
-      "description_placeholder": "Sifo ko woni e dokimaa",
-      "pdf": "Dokimaa PDF *",
-      "televerser": "Ñoƴƴu ngam ƴettinde",
-      "couverture": "Foto kuɓtu",
-      "facultative": "Suɓaade",
-      "type": "Sifaa dokimaa *",
-      "type_choisir": "Suɓo sifaa",
-      "acces": "Naatgol *",
-      "acces_choisir": "Suɓo sifaa naatgol",
-      "date": "Ñalnde bayyingol *",
-      "auteur": "Kabaruuji binndoowo *",
-      "auteur_placeholder": "Daartol nguurndam e kabaruuji binndoowo",
-      "rapport": "Jokkondiral mon e dokimaa",
-      "rapport_choisir": "Suɓo jokkondiral mon",
-      "consentement": "Miin {nom}, mi jaɓii yaajnugol bayyinal ngal."
-    },
-    "manques": {
-      "titre": "Tiitoonde dokimaa ina waɗi.",
-      "description": "Sifaa ina waɗi.",
-      "pdf": "Dokimaa PDF ina waɗi.",
-      "type": "Suɓee sifaa dokimaa.",
-      "acces": "Suɓee sifaa naatgol.",
-      "date": "Ñalnde bayyingol ina waɗi.",
-      "auteur": "Kabaruuji binndoowo ina waɗi.",
-      "consentement": "Ina haani on jaɓa yaajnugol bayyinal ngal.",
-      "rapport": "Haal so a ko binndoowo walla binndidoowo."
-    },
-    "envoi_en_cours": "Ina nelda…",
-    "deposer": "Waɗ",
-    "auteur_seul": "Binndoowo walla binndidoowo tan waawi yowde winndannde e internet."
   },
   "humaine": {
     "titre_page": "Humantech : Cuuɗi defte aadee | AfricanS",
@@ -201,7 +151,6 @@
     "reseau": "Juumre reseau",
     "chargement_livres": "Juumre waɗii e loowgol defte",
     "livre_introuvable": "Deftere tawaaka",
-    "creation_livre": "Juumre waɗii e tagugol deftere",
     "chargement_biblios": "Juumre waɗii e loowgol cuuɗi defte aadee",
     "biblio_introuvable": "Suudu defte aadee tawaaka",
     "inscription": "Juumre waɗii e winndito",

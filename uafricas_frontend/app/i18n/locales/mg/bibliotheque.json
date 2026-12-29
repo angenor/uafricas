@@ -31,7 +31,6 @@
     "sous_titre": "Ny fahalalana rehetra momba an'i Afrika, iray tsindry fotsiny",
     "lecture_seule": "Vakiana ihany",
     "telechargeable": "Azo sintonina",
-    "erreur_creation": "Nisy hadisoana nandritra ny famoronana ny antontan-taratasy.",
     "recits": {
       "titre": "Tantaran’ireo tranomboky velona",
       "texte": "Ny feon’ireo mitondra ny fahatsiarovana, voarakitra tamin’ny fanekeny tao amin’ny Humantech.",
@@ -49,55 +48,6 @@
     "these": "Tezy",
     "memoire": "Asa fikarohana",
     "autre": "Hafa"
-  },
-  "rapports": {
-    "auteur": "Mpanoratra",
-    "co_auteur": "Mpiara-manoratra"
-  },
-  "depot": {
-    "titre": "Hametraka antontan-taratasy",
-    "sous_titre": "Dingana {n} amin'ny {total}: {etape}",
-    "etapes_aria": "Dingan'ny fametrahana",
-    "utilisateur": "Mpampiasa",
-    "etapes": {
-      "document": "Ny antontan-taratasy",
-      "classement": "Ny fanasokajiana",
-      "auteur": "Ny mpanoratra"
-    },
-    "champs": {
-      "titre": "Lohatenin'ny antontan-taratasy *",
-      "titre_placeholder": "Soraty ny lohateny",
-      "description": "Famaritana *",
-      "description_placeholder": "Farito ny votoatin'ny antontan-taratasy",
-      "pdf": "Antontan-taratasy PDF *",
-      "televerser": "Tsindrio mba handefasana",
-      "couverture": "Sary fonony",
-      "facultative": "Tsy voatery",
-      "type": "Karazana antontan-taratasy *",
-      "type_choisir": "Fidio ny karazany",
-      "acces": "Fidirana *",
-      "acces_choisir": "Fidio ny karazana fidirana",
-      "date": "Datin'ny famoahana *",
-      "auteur": "Momba ny mpanoratra *",
-      "auteur_placeholder": "Tantaram-piainana sy fampahalalana momba ny mpanoratra",
-      "rapport": "Ny fifandraisanao amin'ny antontan-taratasy",
-      "rapport_choisir": "Fidio ny fifandraisanao",
-      "consentement": "Izaho {nom}, manaiky ny fampielezana ity famoahana ity."
-    },
-    "manques": {
-      "titre": "Ilaina ny lohatenin'ny antontan-taratasy.",
-      "description": "Ilaina ny famaritana.",
-      "pdf": "Ilaina ny antontan-taratasy PDF.",
-      "type": "Fidio ny karazana antontan-taratasy.",
-      "acces": "Fidio ny karazana fidirana.",
-      "date": "Ilaina ny datin'ny famoahana.",
-      "auteur": "Ilaina ny fampahalalana momba ny mpanoratra.",
-      "consentement": "Tsy maintsy manaiky ny fampielezana ity famoahana ity ianao.",
-      "rapport": "Lazao raha ianao no mpanoratra na mpiara-manoratra."
-    },
-    "envoi_en_cours": "Eo am-pandefasana…",
-    "deposer": "Hametraka",
-    "auteur_seul": "Ny mpanoratra na ny mpiara-manoratra ihany no afaka mametraka tahirin-kevitra an-tserasera."
   },
   "humaine": {
     "titre_page": "Humantech: Tranomboky olombelona | AfricanS",
@@ -201,7 +151,6 @@
     "reseau": "Hadisoana amin'ny tambajotra",
     "chargement_livres": "Nisy hadisoana nandritra ny fakana ny boky",
     "livre_introuvable": "Tsy hita ny boky",
-    "creation_livre": "Nisy hadisoana nandritra ny famoronana ny boky",
     "chargement_biblios": "Nisy hadisoana nandritra ny fakana ny tranomboky olombelona",
     "biblio_introuvable": "Tsy hita ny tranomboky olombelona",
     "inscription": "Nisy hadisoana nandritra ny fisoratana anarana",

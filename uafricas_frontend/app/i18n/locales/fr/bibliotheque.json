@@ -31,7 +31,6 @@
     "sous_titre": "Toute la connaissance sur l'Afrique, à portée de clic",
     "lecture_seule": "Lecture seule",
     "telechargeable": "Téléchargeable",
-    "erreur_creation": "Erreur lors de la création du document.",
     "recits": {
       "titre": "Récits des bibliothèques vivantes",
       "texte": "La voix de celles et ceux qui portent la mémoire, enregistrée avec leur accord sur Humantech.",
@@ -49,55 +48,6 @@
     "these": "Thèse",
     "memoire": "Mémoire",
     "autre": "Autre"
-  },
-  "rapports": {
-    "auteur": "Auteur",
-    "co_auteur": "Co-auteur"
-  },
-  "depot": {
-    "titre": "Déposer un document",
-    "sous_titre": "Étape {n} sur {total} : {etape}",
-    "etapes_aria": "Étapes du dépôt",
-    "utilisateur": "Utilisateur",
-    "etapes": {
-      "document": "Le document",
-      "classement": "Le classement",
-      "auteur": "L'auteur"
-    },
-    "champs": {
-      "titre": "Titre du document *",
-      "titre_placeholder": "Saisissez le titre",
-      "description": "Description *",
-      "description_placeholder": "Décrivez le contenu du document",
-      "pdf": "Document PDF *",
-      "televerser": "Cliquez pour téléverser",
-      "couverture": "Image de couverture",
-      "facultative": "Facultative",
-      "type": "Type de document *",
-      "type_choisir": "Sélectionnez un type",
-      "acces": "Accès *",
-      "acces_choisir": "Sélectionnez un type d'accès",
-      "date": "Date de publication *",
-      "auteur": "Informations sur l'auteur *",
-      "auteur_placeholder": "Biographie et informations sur l'auteur",
-      "rapport": "Votre rapport avec le document",
-      "rapport_choisir": "Sélectionnez votre rapport",
-      "consentement": "Moi {nom}, j'accepte la diffusion de cette publication."
-    },
-    "manques": {
-      "titre": "Le titre du document est nécessaire.",
-      "description": "La description est nécessaire.",
-      "pdf": "Le document PDF est nécessaire.",
-      "type": "Choisissez un type de document.",
-      "acces": "Choisissez un type d'accès.",
-      "date": "La date de publication est nécessaire.",
-      "auteur": "Les informations sur l'auteur sont nécessaires.",
-      "consentement": "Vous devez accepter la diffusion de cette publication.",
-      "rapport": "Dites si vous êtes l’auteur ou un co-auteur."
-    },
-    "envoi_en_cours": "Envoi en cours…",
-    "deposer": "Déposer",
-    "auteur_seul": "Seul l’auteur ou un co-auteur peut mettre un document en ligne."
   },
   "humaine": {
     "titre_page": "Humantech : Bibliothèques humaines | AfricanS",
@@ -201,7 +151,6 @@
     "reseau": "Erreur réseau",
     "chargement_livres": "Erreur lors du chargement des livres",
     "livre_introuvable": "Livre non trouvé",
-    "creation_livre": "Erreur lors de la création du livre",
     "chargement_biblios": "Erreur lors du chargement des bibliothèques humaines",
     "biblio_introuvable": "Bibliothèque humaine non trouvée",
     "inscription": "Erreur lors de l'inscription",

@@ -31,7 +31,6 @@
     "sous_titre": "Gbogbo ìmọ̀ nípa Áfíríkà, ní ìkan-ìka yín",
     "lecture_seule": "Kíkà nìkan",
     "telechargeable": "Ó ṣeé gbà sílẹ̀",
-    "erreur_creation": "Àṣìṣe nígbà ṣíṣẹ̀dá ìwé àkọsílẹ̀ náà.",
     "recits": {
       "titre": "Àwọn ìtàn láti ilé-ìkàwé alààyè",
       "texte": "Ohùn àwọn tí ó ń gbé ìrántí, tí a gbà sílẹ̀ pẹ̀lú ìfọwọ́sí wọn lórí Humantech.",
@@ -49,55 +48,6 @@
     "these": "Ìwé ìwádìí ọ̀mọ̀wé",
     "memoire": "Àròkọ ìparí ẹ̀kọ́",
     "autre": "Òmíràn"
-  },
-  "rapports": {
-    "auteur": "Òǹkọ̀wé",
-    "co_auteur": "Alájọkọ̀wé"
-  },
-  "depot": {
-    "titre": "Fi ìwé àkọsílẹ̀ kan sílẹ̀",
-    "sous_titre": "Ìgbésẹ̀ {n} nínú {total} : {etape}",
-    "etapes_aria": "Àwọn ìgbésẹ̀ ìfisílẹ̀",
-    "utilisateur": "Olùlò",
-    "etapes": {
-      "document": "Ìwé àkọsílẹ̀ náà",
-      "classement": "Ìpínsísọ̀rí",
-      "auteur": "Òǹkọ̀wé náà"
-    },
-    "champs": {
-      "titre": "Àkọlé ìwé àkọsílẹ̀ *",
-      "titre_placeholder": "Ẹ kọ àkọlé náà",
-      "description": "Àpèjúwe *",
-      "description_placeholder": "Ẹ ṣàpèjúwe àkóónú ìwé àkọsílẹ̀ náà",
-      "pdf": "Ìwé àkọsílẹ̀ PDF *",
-      "televerser": "Tẹ̀ ẹ́ láti gbé e sókè",
-      "couverture": "Àwòrán èèpo ìwé",
-      "facultative": "Àṣàyàn",
-      "type": "Irú ìwé àkọsílẹ̀ *",
-      "type_choisir": "Ẹ yan irú kan",
-      "acces": "Ìwọlé *",
-      "acces_choisir": "Ẹ yan irú ìwọlé kan",
-      "date": "Ọjọ́ àtẹ̀jáde *",
-      "auteur": "Ìsọfúnni nípa òǹkọ̀wé *",
-      "auteur_placeholder": "Ìtàn ìgbésí ayé àti ìsọfúnni nípa òǹkọ̀wé",
-      "rapport": "Ìbáṣepọ̀ yín pẹ̀lú ìwé àkọsílẹ̀ náà",
-      "rapport_choisir": "Ẹ yan ìbáṣepọ̀ yín",
-      "consentement": "Èmi {nom}, mo gbà kí a tan àtẹ̀jáde yìí kálẹ̀."
-    },
-    "manques": {
-      "titre": "Àkọlé ìwé àkọsílẹ̀ jẹ́ dandan.",
-      "description": "Àpèjúwe jẹ́ dandan.",
-      "pdf": "Ìwé àkọsílẹ̀ PDF jẹ́ dandan.",
-      "type": "Ẹ yan irú ìwé àkọsílẹ̀ kan.",
-      "acces": "Ẹ yan irú ìwọlé kan.",
-      "date": "Ọjọ́ àtẹ̀jáde jẹ́ dandan.",
-      "auteur": "Ìsọfúnni nípa òǹkọ̀wé jẹ́ dandan.",
-      "consentement": "Ẹ gbọ́dọ̀ gbà kí a tan àtẹ̀jáde yìí kálẹ̀.",
-      "rapport": "Sọ bóyá ìwọ ni òǹkọ̀wé tàbí alájọkọ."
-    },
-    "envoi_en_cours": "Ń fi ránṣẹ́…",
-    "deposer": "Fi sílẹ̀",
-    "auteur_seul": "Òǹkọ̀wé tàbí alájọkọ nìkan ló lè gbé ìwé sórí ayélujára."
   },
   "humaine": {
     "titre_page": "Humantech : Àwọn ilé ìkàwé ti ènìyàn | AfricanS",
@@ -201,7 +151,6 @@
     "reseau": "Àṣìṣe nẹ́tíwọ̀ọ̀kì",
     "chargement_livres": "Àṣìṣe nígbà gbígbé àwọn ìwé wọlé",
     "livre_introuvable": "A kò rí ìwé náà",
-    "creation_livre": "Àṣìṣe nígbà ṣíṣẹ̀dá ìwé náà",
     "chargement_biblios": "Àṣìṣe nígbà gbígbé àwọn ilé ìkàwé ti ènìyàn wọlé",
     "biblio_introuvable": "A kò rí ilé ìkàwé ti ènìyàn náà",
     "inscription": "Àṣìṣe nígbà ìforúkọsílẹ̀",

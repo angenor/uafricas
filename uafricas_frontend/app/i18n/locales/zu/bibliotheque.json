@@ -31,7 +31,6 @@
     "sous_titre": "Lonke ulwazi nge-Afrika, lisekuchofozeni nje",
     "lecture_seule": "Ukufunda kuphela",
     "telechargeable": "Kungalandwa",
-    "erreur_creation": "Iphutha ekwakheni umbhalo.",
     "recits": {
       "titre": "Izindaba zemitapo yolwazi ephilayo",
       "texte": "Amazwi alabo abaphethe inkumbulo, aqoshwe ngemvume yabo ku-Humantech.",
@@ -49,55 +48,6 @@
     "these": "Ithisisi",
     "memoire": "Idiserteshini",
     "autre": "Okunye"
-  },
-  "rapports": {
-    "auteur": "Umbhali",
-    "co_auteur": "Umbhali ohlanganyelayo"
-  },
-  "depot": {
-    "titre": "Layisha umbhalo",
-    "sous_titre": "Isinyathelo {n} kokungu-{total}: {etape}",
-    "etapes_aria": "Izinyathelo zokulayisha",
-    "utilisateur": "Umsebenzisi",
-    "etapes": {
-      "document": "Umbhalo",
-      "classement": "Ukuhlukanisa",
-      "auteur": "Umbhali"
-    },
-    "champs": {
-      "titre": "Isihloko sombhalo *",
-      "titre_placeholder": "Faka isihloko",
-      "description": "Incazelo *",
-      "description_placeholder": "Chaza okuqukethwe ngumbhalo",
-      "pdf": "Umbhalo we-PDF *",
-      "televerser": "Chofoza ukuze ulayishe",
-      "couverture": "Isithombe sekhava",
-      "facultative": "Kuyazikhethela",
-      "type": "Uhlobo lombhalo *",
-      "type_choisir": "Khetha uhlobo",
-      "acces": "Ukufinyelela *",
-      "acces_choisir": "Khetha uhlobo lokufinyelela",
-      "date": "Usuku lokushicilelwa *",
-      "auteur": "Imininingwane ngombhali *",
-      "auteur_placeholder": "Umlando nemininingwane ngombhali",
-      "rapport": "Ubudlelwano bakho nombhalo",
-      "rapport_choisir": "Khetha ubudlelwano bakho",
-      "consentement": "Mina {nom}, ngiyavuma ukuthi lokhu okushicilelwe kusatshalaliswe."
-    },
-    "manques": {
-      "titre": "Isihloko sombhalo siyadingeka.",
-      "description": "Incazelo iyadingeka.",
-      "pdf": "Umbhalo we-PDF uyadingeka.",
-      "type": "Khetha uhlobo lombhalo.",
-      "acces": "Khetha uhlobo lokufinyelela.",
-      "date": "Usuku lokushicilelwa luyadingeka.",
-      "auteur": "Imininingwane ngombhali iyadingeka.",
-      "consentement": "Kufanele uvume ukuthi lokhu okushicilelwe kusatshalaliswe.",
-      "rapport": "Sho ukuthi ungumbhali noma umbhali ohlanganyele."
-    },
-    "envoi_en_cours": "Iyathumela…",
-    "deposer": "Layisha",
-    "auteur_seul": "Umbhali noma umbhali ohlanganyele kuphela ongafaka idokhumenti ku-inthanethi."
   },
   "humaine": {
     "titre_page": "Humantech: Imitapo yolwazi yabantu | AfricanS",
@@ -201,7 +151,6 @@
     "reseau": "Iphutha lenethiwekhi",
     "chargement_livres": "Iphutha ekulayisheni izincwadi",
     "livre_introuvable": "Incwadi ayitholakalanga",
-    "creation_livre": "Iphutha ekwakheni incwadi",
     "chargement_biblios": "Iphutha ekulayisheni imitapo yolwazi yabantu",
     "biblio_introuvable": "Umtapo wolwazi wabantu awutholakalanga",
     "inscription": "Iphutha ekubhaliseni",

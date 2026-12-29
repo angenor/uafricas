@@ -33,6 +33,24 @@ export const TRAITS_LIBRAFRICA: Record<string, string> = {
   'vue-carte': 'M9 4L3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.500V20',
   'vue-frise': 'M2 12h20M6 12V6M12 12v6M18 12V7M6 6a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM12 21a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM18 7a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z',
   'vue-liste': 'M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11',
+  'seul': 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3-7 8-7s8 3 8 7',
+  'ensemble': 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-4 3-6 6-6s6 2 6 6M15 14c4 0 7 2 7 6',
+  'courrier': 'M3 6h18v12H3zM3 7l9 7 9-7',
+  'deposer': 'M12 16V4M7 9l5-5 5 5M4 16v4h16v-4',
+  'lien': 'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1',
+  'cadenas': 'M6 11h12v10H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11',
+  'epingle': 'M12 21c-4-5-7-8-7-12a7 7 0 0 1 14 0c0 4-3 7-7 12zM9.5 9l2 2 3.5-3.5',
+  'signer': 'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4',
+  'acces-lire': 'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14',
+  'acces-demande': 'M4 5h16v11H10l-5 4v-4H4zM9 10l2 2 4-4',
+  'acces-fiche': 'M5 3h10l4 4v14H5zM15 3v4h4M8 13h8',
+  'acces-membres': 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3-6 8-6s8 2 8 6',
+  'acces-date': 'M4 6h16v15H4zM4 10h16M8 3v4M16 3v4',
+  'acces-personnes': 'M3 6h18v12H3zM3 7l9 7 9-7',
+  'tele-non': 'M6 6l12 12M18 6L6 18',
+  'tele-demande': 'M4 5h16v11H10l-5 4v-4H4zM9 10l2 2 4-4',
+  'tele-protegee': 'M6 11h12v10H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11',
+  'tele-fichier': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5v8M8.5 12l3.5 3.5 3.5-3.5',
   'pluie': 'M7 13a4 4 0 0 1 .5-8A5 5 0 0 1 17 6a3.5 3.5 0 0 1 0 7zM8 17l-1 3M12 17l-1 3M16 17l-1 3',
   'bus': 'M5 4h14v13H5zM5 11h14M8 17v3M16 17v3M8 14h.1M16 14h.1',
   'dechets': 'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6',
@@ -75,4 +93,28 @@ export function enDeuxLignes(texte: string, premiere: number, seconde: number): 
   const coupe = espace > 0 ? espace : premiere
   const reste = texte.slice(coupe).trim()
   return [texte.slice(0, coupe), reste.length > seconde ? `${reste.slice(0, seconde - 1)}…` : reste]
+}
+
+export const ACCES_LIBRAFRICA = ['lire', 'demande', 'fiche'] as const
+export const AUTRES_ACCES_LIBRAFRICA = ['membres', 'date', 'personnes'] as const
+export const TELECHARGEMENTS_LIBRAFRICA = ['non', 'demande', 'protegee', 'fichier'] as const
+export const USAGES_LIBRAFRICA = ['impr', 'cours', 'trad', 'audio', 'ia'] as const
+
+/** Styles communs au dépôt : champ, intitulé, bloc, boutons. */
+export const CHAMP_LIBRAFRICA = 'font-af mt-2 block min-h-14 w-full rounded-lg border border-af-atone-2 bg-af-surface px-[18px] py-3 text-[18px] text-af-encre placeholder:text-af-atone hover:border-af-chocolat focus:border-af-chocolat focus:outline-3 focus:outline-af-or'
+export const INTITULE_LIBRAFRICA = 'block font-(family-name:--font-af-titre) text-[21px] leading-tight text-af-chocolat-fonce'
+export const BLOC_LIBRAFRICA = 'mb-5 min-w-0 rounded-lg border border-af-bordure bg-af-surface px-4 pt-[22px] pb-6 md:px-[30px] md:pt-7 md:pb-[30px] [&>h2]:mb-[18px] [&>h2]:font-(family-name:--font-af-titre) [&>h2]:text-[25px] [&>h2]:leading-tight [&>h2]:text-af-chocolat-fonce md:[&>h2]:text-[28px]'
+export const BOUTON_LIBRAFRICA = 'inline-flex min-h-[46px] items-center justify-center gap-2 rounded border border-af-atone-2 bg-af-surface px-[18px] font-semibold hover:border-af-chocolat hover:text-af-chocolat-fonce disabled:opacity-60'
+export const BOUTON_PLEIN_LIBRAFRICA = 'inline-flex min-h-[46px] items-center justify-center gap-2 rounded bg-af-chocolat px-[18px] font-semibold text-af-surface hover:bg-af-chocolat-fonce disabled:opacity-60'
+
+const EXTENSIONS: Record<string, string> = { pdf: 'pdf', epub: 'epub', doc: 'word', docx: 'word', odt: 'word', rtf: 'word', jpg: 'photo', jpeg: 'photo', png: 'photo', webp: 'photo', mp3: 'son', m4a: 'son', wav: 'son', ogg: 'son' }
+/** La forme se devine au nom du fichier ; le serveur, lui, lit son contenu. */
+export const formeDuFichier = (nom: string) => EXTENSIONS[nom.split('.').pop()?.toLowerCase() ?? '']
+
+/** Un texte se lit-il facilement ? Phrases de plus de 20 mots et mots savants. */
+export function clarteLibrafrica(texte: string, savants: Record<string, string>) {
+  const mots = texte.toLowerCase().match(/[\p{L}]+(?:-[\p{L}]+)*/gu) ?? []
+  const longues = texte.split(/[.!?]+/).filter(p => p.trim().split(/\s+/).length > 20).length
+  const trouves = [...new Set(mots.filter(m => Object.hasOwn(savants, m)))]
+  return { score: mots.length < 8 ? 0 : Math.max(8, 100 - 18 * longues - 12 * trouves.length), longues, savants: trouves }
 }
