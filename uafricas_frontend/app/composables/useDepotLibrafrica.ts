@@ -3,6 +3,8 @@
  * signature d'un co-auteur. Tout ce qui compte (auteur, dates, empreinte, texte
  * de l'accord) vient du serveur.
  */
+import type { PersonnelLibrafrica } from '~/composables/useAccesLibrafrica'
+
 export interface TexteAccord {
   version: string, langue: string, titre: string, sous_titre: string
   clauses: string[], protections: string[]
@@ -31,7 +33,7 @@ export interface DepotLibrafrica {
 export interface InvitationCoauteur {
   titre: string, auteurs: string | null, auteur: string, reponse: 'oui' | 'non' | null, nom: string | null, accord: AccordGarde
 }
-export interface AccesLecteur { ouvert: boolean, texte: string | null, telechargeable: boolean, lien: string | null, depot: string | null }
+export interface AccesLecteur { ouvert: boolean, texte: string | null, telechargeable: boolean, lien: string | null, depot: string | null, personnel: PersonnelLibrafrica | null }
 
 export const choixVides = (): ChoixLibrafrica => ({ ouvert_a: '', ouvert_le: null, telechargement: 'demande', usages: [], lecteurs: [] })
 export const resumeVide = (): ResumeLibrafrica => ({ probleme: '', trouve: '', en_faire: '', limite: '', metiers: [] })
@@ -63,6 +65,8 @@ export function useDepotLibrafrica() {
   }
 
   return {
+    appel,
+    refreshAccessToken,
     messageErreur,
     langue: computed(() => (locale.value === 'en' ? 'en' : 'fr')),
     lireAccord: (query: { ensemble: boolean, commandee: boolean, langue: string }) =>

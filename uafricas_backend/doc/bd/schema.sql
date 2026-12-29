@@ -349,6 +349,7 @@
 -- Librafrica : classement, cote, accord de l’auteur avant toute mise en ligne
 \ir schemas/105_librafrica.sql
 \ir schemas/106_librafrica_depot.sql
+\ir schemas/107_librafrica_acces.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

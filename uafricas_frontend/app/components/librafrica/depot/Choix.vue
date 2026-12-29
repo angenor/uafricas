@@ -47,6 +47,7 @@ const LEGENDE = 'mb-4 font-(family-name:--font-af-titre) text-[25px] leading-tig
           <LibrafricaDepotCarreau v-for="k in telechargements" :key="k" v-model="choix.telechargement" :nom="`${id}-tele`" :valeur="k" :icone="`tele-${k}`" :titre="t(`librafrica.depot.tele.${k}`)" :texte="t(`librafrica.depot.tele_texte.${k}`)" :conseil="k === 'demande' ? t('librafrica.depot.conseille') : undefined" />
         </div>
       </fieldset>
+      <p v-if="choix.telechargement === 'protegee' || choix.telechargement === 'demande'" class="mt-3.5 text-af-atone">{{ t('librafrica.copie.franchise') }}</p>
       <p v-if="illisible" class="mt-3.5 border-s-4 border-af-or ps-3.5">{{ t('librafrica.depot.illisible') }}</p>
       <LibrafricaDepotPli v-model="usages" dans :titre="t('librafrica.depot.usages_titre')" :texte="t('librafrica.depot.usages_texte')">
         <div class="grid gap-2.5 md:grid-cols-2" role="group" :aria-label="t('librafrica.depot.usages_titre')">

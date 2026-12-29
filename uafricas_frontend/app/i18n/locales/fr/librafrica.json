@@ -248,7 +248,8 @@
       "date": "Ouvert le {date}",
       "personnes": "Réservé à quelques personnes",
       "demande": "Privé, sur demande",
-      "fiche": "Fiche seulement"
+      "fiche": "Fiche seulement",
+      "signale": "Fermé pour l’instant"
     },
     "court": {
       "libre": "Accès libre",
@@ -260,7 +261,8 @@
       "date": "Pas encore ouvert",
       "personnes": "Accès réservé",
       "demande": "Sur demande",
-      "fiche": "Fiche seulement"
+      "fiche": "Fiche seulement",
+      "signale": "Fermé pour l’instant"
     },
     "lire": "Lire en ligne",
     "lire_extrait": "Lire un extrait",
@@ -273,15 +275,40 @@
       "attente": "L’accord des auteurs n’est pas encore complet.",
       "membres": "Il faut un compte AfricanS pour lire ce texte.",
       "date": "L’auteur ouvrira le texte ce jour-là.",
-      "personnes": "L’auteur a choisi qui peut lire ce texte.",
-      "demande": "L’auteur dit oui ou non à chaque lecteur.",
-      "fiche": "L’auteur montre le titre et le résumé, pas le texte."
+      "personnes": "L’auteur a choisi qui peut lire ce texte. Connectez-vous s’il vous a nommé.",
+      "demande": "Un clic suffit. L’auteur accepte ou refuse, en privé. Il choisit : lire, ou lire et garder une copie.",
+      "fiche": "L’auteur montre le titre et le résumé, pas le texte.",
+      "signale": "Une question de droits est posée sur ce texte. La fiche reste."
     },
     "connexion": "Se connecter pour lire",
     "changer": "Changer mes choix",
     "a_vous": "Vous êtes l’auteur : ce texte vous reste ouvert.",
     "sans_page": "Ce format ne s’affiche pas dans la page.",
-    "depot_ou": "À consulter : {lieu}"
+    "depot_ou": "À consulter : {lieu}",
+    "demander": "Demander l’accès",
+    "envoyee": "Demande envoyée",
+    "repond": "L’auteur répond oui ou non.",
+    "copie_possible": "Vous pouvez garder une copie protégée, depuis la page de lecture.",
+    "copie_demande": "Pour garder une copie, demandez à l’auteur depuis la page de lecture.",
+    "ouvert_pour_vous": "Ouvert pour vous jusqu’au {date}.",
+    "demander_auteur": "Demander à l’auteur",
+    "votre_demande": "Votre demande à {nom}",
+    "pour_quoi": "Dites pour quoi, et pour qui.",
+    "usage": {
+      "trad": "Traduire",
+      "cours": "Enseigner",
+      "impr": "Imprimer"
+    },
+    "suite": {
+      "attente": "Demande envoyée",
+      "oui": "Accepté",
+      "non": "Refusé"
+    },
+    "droit": {
+      "oui": "Oui",
+      "demande": "Sur demande",
+      "non": "Non"
+    }
   },
   "place": {
     "titre": "Sa place dans la bibliothèque",
@@ -437,7 +464,7 @@
     "titre_auteur": "Son titre et son auteur",
     "exemple": "Voir un exemple rempli",
     "exemple_cacher": "Cacher l’exemple",
-    "exemple_texte": "Exemple inventé. Titre : « La conservation du mil dans les greniers de terre ». Auteur : le prénom, puis le nom. Année : celle écrite sur la couverture.",
+    "exemple_texte": "Exemple inventé. Titre : « La conservation du mil dans les greniers de terre ». Auteur : le prénom, puis le nom. Année : celle écrite sur la couverture.",
     "titre": "Titre",
     "titre_place": "Le titre exact, comme sur la couverture",
     "commandee": "Qui l’a commandée ?",
@@ -570,7 +597,7 @@
       "clair": "Tout le monde peut lire",
       "presque": "Presque clair",
       "savant": "Encore trop savant",
-      "dites": "« {mot} » : dites plutôt « {plutot} »",
+      "dites": "« {mot} » : dites plutôt « {plutot} »",
       "longues": "Une phrase dépasse 20 mots. Coupez-la en deux. | {n} phrases dépassent 20 mots. Coupez-les en deux."
     },
     "limite": "Une limite à connaître",
@@ -588,7 +615,7 @@
     "copie": "Message copié",
     "inviter": "Envoyer l’invitation",
     "invite": "L’invitation est partie.",
-    "invitation_message": "Bonjour {nom}, votre travail « {titre} » mérite d’être lu. Vous seul pouvez le déposer dans Librafrica, la bibliothèque d’AfricanS, et vous décidez qui le lit : {lien}",
+    "invitation_message": "Bonjour {nom}, votre travail « {titre} » mérite d’être lu. Vous seul pouvez le déposer dans Librafrica, la bibliothèque d’AfricanS, et vous décidez qui le lit : {lien}",
     "revenu": "Revenu au pays",
     "revenue": "Revenue au pays",
     "mon_depot": "Mon dépôt",
@@ -658,5 +685,148 @@
     "reprendre": "Reprendre mon accord",
     "je_dis_oui": "Je signe",
     "je_dis_non": "Je refuse"
+  },
+  "lecture": {
+    "ouvre": "Le texte s’ouvre.",
+    "ferme": "Ce texte est fermé.",
+    "erreur": "Ce texte ne s’ouvre pas. Réessayez dans un instant.",
+    "pages": "{n} page | {n} pages",
+    "agrandir": "Agrandir le texte",
+    "reduire": "Réduire le texte",
+    "consulte": "Consulté par {nom}",
+    "consulte_ici": "Consulté en ligne",
+    "retour": "Retour à la fiche",
+    "imprimer": "Imprimer",
+    "pied": "© {auteur}. Reproduction interdite sans l’accord de l’auteur, sauf courte citation avec son nom.",
+    "garder": "Garder une copie ?",
+    "un_clic": "Un clic suffit. L’auteur reçoit votre demande, et répond en privé.",
+    "partie": "Votre demande est partie. L’auteur répond oui ou non.",
+    "refus": "L’auteur a répondu non pour l’instant.",
+    "demander": "Demander une copie",
+    "pas_de_copie": "L’auteur n’autorise pas de copie."
+  },
+  "copie": {
+    "titre": "Lire sans connexion",
+    "texte": "Une copie protégée reste sur cet appareil. Envoyée par courriel, elle ne s’ouvre pas chez quelqu’un d’autre.",
+    "personne": "Une personne",
+    "appareil": "Un seul appareil",
+    "fermer": "L’auteur peut la fermer",
+    "garder": "Garder sur cet appareil",
+    "en_cours": "La copie se prépare",
+    "gardee": "Copie gardée sur cet appareil",
+    "essayez": "Essayez vous-même la protection :",
+    "ici": "Ouvrir ici",
+    "ailleurs": "Ouvrir comme un autre appareil",
+    "enregistrer": "Enregistrer le fichier",
+    "recu": "Ouvrir un fichier reçu",
+    "ouvert": "Ouvert. « {titre} », {auteur}. C’est votre appareil.",
+    "envoyez": "Envoyez ce fichier à quelqu’un : il ne pourra pas l’ouvrir.",
+    "nouveau": "Nouveau téléphone ou ordinateur ?",
+    "deplacer": "Déplacer ma copie",
+    "deplacer_texte": "Connectez-vous sur le nouvel appareil, ouvrez l’œuvre et gardez-la. La copie d’ici se ferme. Vous pouvez le faire deux fois par an.",
+    "refus": {
+      "illisible": "Ce fichier n’est pas une copie de Librafrica.",
+      "ailleurs": "Refusé. Cette copie appartient à une autre personne ou à un autre appareil.",
+      "fermee": "Cette copie est fermée. L’auteur l’a refermée, ou vous l’avez gardée sur un autre appareil.",
+      "suspendue": "Une question de droits est posée sur ce texte. Votre copie attend la réponse.",
+      "reconnecter": "Connectez-vous à internet pour ouvrir cette copie : il faut vérifier que l’auteur la permet encore.",
+      "connexion": "Connectez-vous à votre compte pour ouvrir cette copie.",
+      "navigateur": "Ce navigateur ne permet pas la copie protégée."
+    },
+    "mes_copies": "Mes copies gardées",
+    "mes_copies_texte": "Elles s’ouvrent sur cet appareil, même sans connexion.",
+    "aucune": "Aucune copie sur cet appareil. Quand un auteur le permet, « Garder sur cet appareil » est sous le texte.",
+    "sans_reseau": "Sans connexion jusqu’au {date}",
+    "lire": "Lire",
+    "effacer": "Effacer d’ici",
+    "personnelle": "Copie personnelle",
+    "franchise": "Une copie protégée ne s’ouvre que sur l’appareil du lecteur. Rien n’empêche une photo de l’écran : le nom et la date écrits sur chaque page disent d’où elle vient."
+  },
+  "droits": {
+    "titre": "Un problème de droits ?",
+    "signaler": "Signaler un problème de droits",
+    "vous_etes": "Vous êtes",
+    "choisir": "Choisir",
+    "qualite": {
+      "auteur": "L’auteur",
+      "coauteur": "Un co-auteur",
+      "editeur": "L’éditeur ou la revue",
+      "commanditaire": "Celui qui a commandé l’étude",
+      "cite": "Une personne citée dans le texte"
+    },
+    "motif": "Que se passe-t-il ?",
+    "vrai": "Je déclare que c’est vrai.",
+    "suite": "Le texte est fermé dès que votre courriel est confirmé. Celui qui l’a déposé a 14 jours pour répondre. Sans réponse, le texte est retiré.",
+    "code_texte": "Un code est parti à {courriel}. Le texte se ferme quand vous le confirmez.",
+    "recu": "Signalement reçu, le texte est fermé. Une copie part à votre courriel."
+  },
+  "contributions": {
+    "titre": "Mes contributions",
+    "chemin": "Vous êtes ici",
+    "profil": "Profil AfricanS",
+    "contributions": "Contributions",
+    "depuis_compte": "Vos travaux, les demandes des lecteurs et les accès ouverts.",
+    "vide": "Rien pour l’instant. Vos travaux et les demandes des lecteurs seront ici.",
+    "demandes": "Une demande | {n} demande | {n} demandes",
+    "objet": {
+      "lire": "demande à lire « {titre} ».",
+      "copie": "demande à garder une copie de « {titre} ».",
+      "trad": "demande à traduire « {titre} ».",
+      "cours": "demande à utiliser en cours « {titre} ».",
+      "impr": "demande à imprimer « {titre} »."
+    },
+    "pendant": "Pendant",
+    "duree": {
+      "7": "7 jours",
+      "30": "30 jours",
+      "365": "un an"
+    },
+    "lire": "Lire",
+    "copie": "Lire et garder une copie",
+    "non": "Pas maintenant",
+    "oui": "Oui",
+    "ouvert_lire": "Accès ouvert : lecture.",
+    "ouvert_copie": "Accès ouvert : lecture et copie protégée.",
+    "refuse": "Refus envoyé, avec un mot poli.",
+    "accepte": "Votre accord est envoyé.",
+    "droits": "Un problème de droits",
+    "signale_par": "{qui} ({qualite}) signale « {titre} ».",
+    "etat_recu": {
+      "attente": "Le texte est fermé. Répondez avant le {date}, sinon il est retiré.",
+      "repondu": "Votre réponse est envoyée. Le texte reste fermé tant que vous n’êtes pas d’accord.",
+      "retire": "Pas de réponse en 14 jours : le texte est retiré.",
+      "abandonne": "Réglé. Vos choix s’appliquent de nouveau.",
+      "faux": "Signalement écarté. Vos choix s’appliquent de nouveau.",
+      "fonde": "Problème reconnu. Le texte reste fermé.",
+      "a_confirmer": "En attente"
+    },
+    "votre_reponse": "Votre réponse",
+    "reponse_partie": "Votre réponse est envoyée.",
+    "acces": "Les accès ouverts",
+    "jusqu": "Lire, jusqu’au {date}",
+    "jusqu_copie": "Lire et garder une copie, jusqu’au {date}",
+    "refermer": "Refermer l’accès",
+    "referme": "Accès refermé. La copie gardée se ferme aussi.",
+    "mes_travaux": "Mes travaux",
+    "j_ai_demande": "J’ai demandé",
+    "mien": {
+      "lire": "Lire",
+      "copie": "Garder une copie :",
+      "trad": "Traduire",
+      "cours": "Utiliser en cours",
+      "impr": "Imprimer",
+      "droits": "Problème de droits :"
+    },
+    "etat_envoye": {
+      "a_confirmer": "Votre courriel n’est pas encore confirmé : le texte n’est pas fermé.",
+      "attente": "Le texte est fermé. Celui qui l’a déposé a 14 jours pour répondre.",
+      "repondu": "Il a répondu. Le texte reste fermé.",
+      "retire": "Pas de réponse : le texte est retiré.",
+      "abandonne": "Vous avez dit que c’est réglé.",
+      "faux": "Signalement écarté.",
+      "fonde": "Problème reconnu. Le texte reste fermé."
+    },
+    "c_est_regle": "C’est réglé, rouvrir le texte",
+    "regle": "Merci. Le signalement est retiré."
   }
 }

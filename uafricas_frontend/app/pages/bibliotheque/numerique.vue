@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
- * Librafrica (maquette `Bouillons/librafrica-v2`, étapes 2 à 4) : une seule page,
+ * Librafrica (maquette `Bouillons/librafrica-v2`, étapes 2 à 5) : une seule page,
  * l'écran est dans l'adresse. `?cote=` est imprimée sur les étiquettes : elle
- * ne change jamais. La lecture passe toujours par `CommonPdfViewer`.
+ * ne change jamais. Un texte signé se lit dans `LibrafricaLecture`.
  */
 definePageMeta({ layout: false })
 
@@ -15,10 +15,13 @@ provide(CLE_LIBRAFRICA, { classement })
 const reference = computed(() => { const r = route.query.cote ?? route.query.titre; return typeof r === 'string' ? r.trim().replace(/\s+/g, '-') : '' })
 const sorte = computed(() => (route.query.vue === 'feuille' || route.query.vue === 'etiquette' ? route.query.vue : null))
 
+const lecture = computed(() => !!reference.value && route.query.vue === 'lire')
+
 const lu = (cle: string) => (typeof route.query[cle] === 'string' ? route.query[cle] as string : '')
 const territoire = computed(() => (/^[a-z]{2}$/i.test(lu('territoire')) ? lu('territoire').toLowerCase() : ''))
 const ecran = computed(() => {
   if (reference.value) return 'fiche'
+  if (lu('vue') === 'contributions' || lu('vue') === 'copies') return lu('vue') as 'contributions' | 'copies'
   if (lu('vue') === 'partager' || lu('depot') || lu('accord') || lu('signer')) return 'depot'
   if (territoire.value || lu('vue') === 'pays') return 'pays'
   return lu('vue') || FILTRES_LIBRAFRICA.some(lu) ? 'bibliotheque' : 'accueil'
@@ -32,7 +35,7 @@ onBeforeRouteUpdate((vers, de) => {
   const surFiche = (q: typeof vers.query) => !!(q.cote ?? q.titre)
   if (!surFiche(de.query) && surFiche(vers.query)) place.value = window.scrollY
 })
-watch([reference, sorte], async ([r]) => {
+watch([reference, sorte, lecture], async ([r]) => {
   if (!import.meta.client) return
   await nextTick()
   requestAnimationFrame(() => window.scrollTo(0, r ? 0 : place.value))
@@ -53,10 +56,13 @@ useOuvrirDepuisAdresse(partager, 'deposer')
 
 <template>
   <NuxtLayout name="africans-large">
-    <LibrafricaBarre :ecran="ecran" :sans-partage="ecran === 'depot' || (ecran === 'accueil' && grandPartage)" @partager="partager" @quoi="quoi = true" />
+    <LibrafricaBarre :ecran="ecran" :sans-partage="['depot', 'contributions', 'copies'].includes(ecran) || (ecran === 'accueil' && grandPartage)" @partager="partager" @quoi="quoi = true" />
 
     <LibrafricaImpression v-if="reference && sorte" :key="`${sorte}-${reference}`" :reference="reference" :sorte="sorte" />
+    <LibrafricaLecture v-else-if="lecture" :key="`lire-${reference}`" :reference="reference" />
     <LibrafricaFiche v-else-if="reference" :key="reference" :reference="reference" />
+    <LibrafricaContributions v-else-if="ecran === 'contributions'" />
+    <LibrafricaCopies v-else-if="ecran === 'copies'" />
     <template v-else-if="ecran === 'depot'">
       <LibrafricaSigner v-if="lu('signer')" :key="lu('signer')" :jeton="lu('signer')" />
       <LibrafricaAccordSigne v-else-if="lu('accord')" :key="lu('accord')" :numero="lu('accord')" />

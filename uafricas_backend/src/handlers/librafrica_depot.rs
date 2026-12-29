@@ -29,26 +29,26 @@ use crate::ApiResponse;
 
 /// Espace des adresses signées : une signature d'une autre page n'ouvre rien ici.
 const ESPACE: &str = "librafrica";
-const PAGE: &str = "/bibliotheque/numerique";
+pub(crate) const PAGE: &str = "/bibliotheque/numerique";
 const DEPOTS_PAR_JOUR: i64 = 10;
 const COAUTEURS_MAX: usize = 10;
-const ENVOIS_MAX: i16 = 3;
+pub(crate) const ENVOIS_MAX: i16 = 3;
 const CODES_PAR_JOUR: i64 = 5;
-const CODE_ESSAIS: i16 = 5;
-const CODE_MINUTES: i32 = 30;
+pub(crate) const CODE_ESSAIS: i16 = 5;
+pub(crate) const CODE_MINUTES: i32 = 30;
 const INVITATIONS_PAR_JOUR: i64 = 5;
 const COUVERTURE_MAX: usize = 10 * 1024 * 1024;
 
-fn ok<T: Serialize>(data: T) -> HttpResponse {
+pub(crate) fn ok<T: Serialize>(data: T) -> HttpResponse {
     HttpResponse::Ok().json(ApiResponse { success: true, data: Some(data), error: None })
 }
-fn invalide(m: &str) -> ApiErreur {
+pub(crate) fn invalide(m: &str) -> ApiErreur {
     ApiErreur::Validation(m.into())
 }
-fn echapper(s: &str) -> String {
+pub(crate) fn echapper(s: &str) -> String {
     s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
 }
-fn borne(valeur: &str, max: usize, message: &str) -> Result<Option<String>, ApiErreur> {
+pub(crate) fn borne(valeur: &str, max: usize, message: &str) -> Result<Option<String>, ApiErreur> {
     let v = ligne(valeur);
     if v.chars().count() > max { Err(invalide(message)) } else { Ok((!v.is_empty()).then_some(v)) }
 }
@@ -109,12 +109,12 @@ fn accord_html(accord: &Value, nom: &str, le: DateTime<Utc>, pied: &str) -> Stri
     )
 }
 
-fn page(smtp: &SmtpConfig, requete: &str) -> String {
+pub(crate) fn page(smtp: &SmtpConfig, requete: &str) -> String {
     format!("{}{PAGE}?{requete}", smtp.frontend_url.trim_end_matches('/'))
 }
 
 /// Un courriel qui part après la réponse ; un échec est journalisé, sans adresse.
-fn envoyer_plus_tard(smtp: &SmtpConfig, vers: String, sujet: String, html: String) {
+pub(crate) fn envoyer_plus_tard(smtp: &SmtpConfig, vers: String, sujet: String, html: String) {
     let smtp = smtp.clone();
     actix_web::rt::spawn(async move {
         if let Err(e) = crate::email::envoyer_html(&smtp, &vers, &sujet, html).await {
@@ -1048,26 +1048,30 @@ pub async fn inviter_auteur(
 // ── Lire le texte ───────────────────────────────────────────────────────────
 
 #[derive(FromRow)]
-struct Porte {
-    cree_par: Uuid,
-    fichier: Option<String>,
-    fichier_mime: Option<String>,
-    forme: Option<String>,
+pub(crate) struct Porte {
+    pub cree_par: Uuid,
+    pub fichier: Option<String>,
+    pub fichier_mime: Option<String>,
+    pub forme: Option<String>,
     lien: Option<String>,
-    ouvert_a: String,
-    telechargement: String,
+    pub ouvert_a: String,
+    pub telechargement: String,
+    pub usages: Vec<String>,
     /// La date choisie est arrivée (ou il n'y en a pas).
     date_passee: bool,
-    en_regle: bool,
-    en_ligne: bool,
-    titre: String,
+    /// L'accord est complet, et aucun signalement de droits ne ferme le texte.
+    pub en_regle: bool,
+    pub en_ligne: bool,
+    pub titre: String,
+    pub auteurs: Option<String>,
+    pub annee: Option<i16>,
 }
 
-async fn porte(pool: &PgPool, id: Uuid) -> Result<Porte, ApiErreur> {
+pub(crate) async fn porte(pool: &PgPool, id: Uuid) -> Result<Porte, ApiErreur> {
     sqlx::query_as(
-        "SELECT cree_par, fichier, fichier_mime, forme, lien, ouvert_a, telechargement, titre,
+        "SELECT cree_par, fichier, fichier_mime, forme, lien, ouvert_a, telechargement, usages, titre, auteurs, annee,
                 COALESCE(ouvert_le <= CURRENT_DATE, TRUE) AS date_passee,
-                media_content.librafrica_en_regle(id) AS en_regle, etat::TEXT = 'publie' AS en_ligne
+                media_content.librafrica_en_regle(id) AND NOT media_content.librafrica_bloque(id) AS en_regle, etat::TEXT = 'publie' AS en_ligne
            FROM media_content.livre WHERE id = $1 AND deleted_at IS NULL AND ouvert_a IS NOT NULL",
     )
     .bind(id)
@@ -1082,7 +1086,7 @@ impl Porte {
     }
 
     /// CE lecteur peut-il lire, maintenant ? L'auteur relit toujours le sien.
-    async fn ouverte(&self, pool: &PgPool, id: Uuid, lecteur: Option<Uuid>) -> Result<bool, ApiErreur> {
+    pub async fn ouverte(&self, pool: &PgPool, id: Uuid, lecteur: Option<Uuid>) -> Result<bool, ApiErreur> {
         if self.pour_tous() {
             return Ok(true);
         }
@@ -1090,16 +1094,20 @@ impl Porte {
         if l == self.cree_par {
             return Ok(true);
         }
-        if !self.en_ligne || !self.en_regle || !matches!(self.ouvert_a.as_str(), "membres" | "personnes") {
+        if !self.en_ligne || !self.en_regle || !matches!(self.ouvert_a.as_str(), "membres" | "personnes" | "demande") {
             return Ok(false);
         }
         Ok(sqlx::query_scalar(
             "SELECT EXISTS (SELECT 1 FROM iam.utilisateur u WHERE u.id = $1 AND u.etat::TEXT = 'actif' AND u.deleted_at IS NULL
-                AND ($3 OR u.email_verifie AND EXISTS (SELECT 1 FROM media_content.librafrica_lecteur r WHERE r.livre_id = $2 AND r.courriel = LOWER(u.email))))",
+                AND CASE $3
+                    WHEN 'membres' THEN TRUE
+                    WHEN 'personnes' THEN u.email_verifie AND EXISTS (SELECT 1 FROM media_content.librafrica_lecteur r WHERE r.livre_id = $2 AND r.courriel = LOWER(u.email))
+                    ELSE EXISTS (SELECT 1 FROM media_content.librafrica_acces a WHERE a.livre_id = $2 AND a.membre_id = u.id AND a.ferme_le IS NULL AND a.jusqu_au > NOW())
+                    END)",
         )
         .bind(l)
         .bind(id)
-        .bind(self.ouvert_a == "membres")
+        .bind(&self.ouvert_a)
         .fetch_one(pool)
         .await?)
     }
@@ -1128,6 +1136,7 @@ pub async fn acces(pool: web::Data<PgPool>, req: HttpRequest, chemin: web::Path<
             _ => base,
         }
     });
+    let personnel = super::librafrica_acces::pour_ce_lecteur(pool.get_ref(), &p, id, lecteur).await?;
     let numero: Option<String> = if auteur {
         sqlx::query_scalar("SELECT numero FROM media_content.librafrica_depot WHERE livre_id = $1 AND remplace_le IS NULL").bind(id).fetch_optional(pool.get_ref()).await?
     } else {
@@ -1135,7 +1144,7 @@ pub async fn acces(pool: web::Data<PgPool>, req: HttpRequest, chemin: web::Path<
     };
     Ok(ok(json!({
         "ouvert": ouvert, "texte": adresse, "telechargeable": adresse.is_some() && garder,
-        "lien": p.lien.filter(|_| ouvert), "depot": numero,
+        "lien": p.lien.filter(|_| ouvert), "depot": numero, "personnel": personnel,
     })))
 }
 
@@ -1163,7 +1172,10 @@ pub async fn texte(pool: web::Data<PgPool>, req: HttpRequest, chemin: web::Path<
     }
     let garder = q.garder.is_some();
     let permis = lecteur == Some(p.cree_par) || p.telechargement == "fichier";
-    if (garder || p.a_telecharger()) && !permis {
+    // Sans permission de garder, le texte se lit dans la page de lecture, pas
+    // dans un onglet qui l'enregistrerait d'un geste.
+    let onglet = req.headers().get("sec-fetch-dest").is_some_and(|d| ["document", "iframe", "frame", "embed", "object"].iter().any(|x| d == x));
+    if (garder || onglet || p.a_telecharger()) && !permis {
         return Err(ferme());
     }
     let fichier = actix_files::NamedFile::open_async(regle::dossier().join(&nom))

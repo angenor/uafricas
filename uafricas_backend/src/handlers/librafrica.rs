@@ -88,7 +88,8 @@ SELECT l.id, l.slug, l.cote, l.titre, l.titre_court,
               WHERE lt.livre_id = l.id ORDER BY lt.rang, lt.code) AS territoires_noms,
        l.lieu, l.carte_x, l.carte_y, l.garde_a, l.echelle,
        COALESCE(l.forme, CASE WHEN l.document_pdf_url IS NOT NULL THEN 'pdf' WHEN l.lien IS NOT NULL THEN 'html' ELSE 'papier' END) AS forme,
-       CASE WHEN l.ouvert_a IS NOT NULL THEN
+       CASE WHEN media_content.librafrica_bloque(l.id) THEN 'signale'
+            WHEN l.ouvert_a IS NOT NULL THEN
                  CASE WHEN l.fichier IS NULL AND l.lien IS NULL THEN 'bibliotheque'
                       WHEN NOT media_content.librafrica_en_regle(l.id) THEN 'attente'
                       WHEN l.ouvert_a = 'lire' OR (l.ouvert_a = 'date' AND l.ouvert_le <= CURRENT_DATE)
@@ -472,6 +473,7 @@ struct Detail {
     ouvert_a: Option<String>,
     ouvert_le: Option<NaiveDate>,
     telechargement: String,
+    usages: Vec<String>,
     a_refaire: Vec<String>,
     info_auteur: String,
     origine: String,
@@ -503,6 +505,8 @@ struct Fiche {
     /// « À partir d'une date » : quand le texte s'ouvrira.
     ouvert_le: Option<NaiveDate>,
     telechargement: String,
+    /// Ce que l'auteur permet sans qu'on lui demande.
+    usages: Vec<String>,
     /// Lien du dépôt d'origine (https), si le texte est ouvert à tous.
     lien: Option<String>,
     /// Fichier déposé sur Librafrica.
@@ -532,7 +536,7 @@ pub async fn fiche(pool: web::Data<PgPool>, chemin: web::Path<String>) -> Result
     let t = tous.remove(i);
 
     let d: Detail = sqlx::query_as(
-        "SELECT limite, depot, lien, editeur, document_pdf_url, fichier, ouvert_a, ouvert_le, telechargement, a_refaire, info_auteur, origine, auteur_accord_le, date_publication
+        "SELECT limite, depot, lien, editeur, document_pdf_url, fichier, ouvert_a, ouvert_le, telechargement, usages, a_refaire, info_auteur, origine, auteur_accord_le, date_publication
            FROM media_content.livre WHERE id = $1",
     ).bind(t.id).fetch_one(p).await?;
     let metiers: Vec<Metier> = sqlx::query_as(
@@ -576,9 +580,9 @@ pub async fn fiche(pool: web::Data<PgPool>, chemin: web::Path<String>) -> Result
     let id = t.id;
     let carte = t.carte(None);
     // Fermé, un texte ne laisse sortir ni son fichier ni son lien.
-    let ouvert = d.ouvert_a.is_none() || matches!(carte.acces.as_str(), "libre" | "lecture");
+    let ouvert = carte.acces != "signale" && (d.ouvert_a.is_none() || matches!(carte.acces.as_str(), "libre" | "lecture"));
     let lisible = d.telechargement == "fichier" || !matches!(carte.forme.as_str(), "word" | "epub");
-    let document = d.document_pdf_url.or_else(|| {
+    let document = d.document_pdf_url.filter(|_| ouvert).or_else(|| {
         d.fichier.filter(|_| ouvert && lisible).map(|_| format!("/api/librafrica/titres/{id}/texte"))
     });
     Ok(ok(Fiche {
@@ -586,6 +590,7 @@ pub async fn fiche(pool: web::Data<PgPool>, chemin: web::Path<String>) -> Result
         signe: d.ouvert_a.is_some(),
         ouvert_le: d.ouvert_le,
         telechargement: d.telechargement,
+        usages: d.usages,
         telechargeable: document.is_some() && carte.acces == "libre",
         carte,
         probleme,

@@ -13,6 +13,8 @@ export const TRAITS_LIBRAFRICA: Record<string, string> = {
   'chevron': 'M6 9l6 6 6-6',
   'fermer': 'M6 6l12 12M18 6L6 18',
   'coche': 'M5 12l5 5 9-11',
+  'langue': 'M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6',
+  'imprimer': 'M7 8V3h10v5M5 8h14v9H5zM8 14h8v7H8z',
   'refaire': 'M20 11a8 8 0 1 0-2 6M20 5v6h-6',
   'lire': 'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14',
   'telecharger': 'M12 3v12M7 10l5 5 5-5M4 20h16',
@@ -98,6 +100,8 @@ export function enDeuxLignes(texte: string, premiere: number, seconde: number): 
 export const ACCES_LIBRAFRICA = ['lire', 'demande', 'fiche'] as const
 export const AUTRES_ACCES_LIBRAFRICA = ['membres', 'date', 'personnes'] as const
 export const TELECHARGEMENTS_LIBRAFRICA = ['non', 'demande', 'protegee', 'fichier'] as const
+export const QUALITES_DROITS = ['auteur', 'coauteur', 'editeur', 'commanditaire', 'cite'] as const
+export const USAGES_DEMANDABLES = ['trad', 'cours', 'impr'] as const
 export const USAGES_LIBRAFRICA = ['impr', 'cours', 'trad', 'audio', 'ia'] as const
 
 /** Styles communs au dépôt : champ, intitulé, bloc, boutons. */

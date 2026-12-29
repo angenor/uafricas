@@ -55,6 +55,7 @@ pub mod jeu_ligue;
 pub mod jeu_defi;
 pub mod jeu_duel;
 pub mod librafrica;
+pub mod librafrica_acces;
 pub mod librafrica_depot;
 pub mod livres;
 pub mod membres;

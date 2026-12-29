@@ -138,7 +138,10 @@ const envoi = ref(false)
         </ol>
         <p v-if="message" role="status" class="my-2 font-semibold text-af-vert">{{ message }}</p>
         <p v-if="erreur && !plis.choix" role="alert" class="my-2 font-semibold text-af-faux">{{ erreur }}</p>
-        <NuxtLink class="mt-3" :to="{ path: '/bibliotheque/numerique', query: { accord: depot.numero } }" :class="BOUTON_LIBRAFRICA">{{ t('librafrica.depot.voir_accord') }}</NuxtLink>
+        <div class="mt-3 flex flex-wrap gap-3">
+          <NuxtLink :to="{ path: '/bibliotheque/numerique', query: { accord: depot.numero } }" :class="BOUTON_LIBRAFRICA">{{ t('librafrica.depot.voir_accord') }}</NuxtLink>
+          <NuxtLink :to="{ path: '/bibliotheque/numerique', query: { vue: 'contributions' } }" :class="BOUTON_LIBRAFRICA">{{ t('librafrica.contributions.titre') }}</NuxtLink>
+        </div>
       </section>
 
       <div v-if="vivant" class="mx-auto mt-5 max-w-[760px]">

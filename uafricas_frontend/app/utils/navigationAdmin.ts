@@ -151,6 +151,7 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
           { libelle: 'Médias signalés', icone: 'flag', route: '/admin/medias/signalements', file: 'medias_signales', attente: ['média suspendu par ses signalements', 'médias suspendus par leurs signalements'] },
           { libelle: 'Vidafrica', icone: 'closed-captioning', route: '/admin/vidafrica', acces: ['media_content.voir'], motsCles: ['vidéos', 'sous-titres'] },
           { libelle: 'Bibliothèque', icone: 'book', route: '/admin/livres', acces: ['livre.voir'], motsCles: ['livres', 'publications'] },
+          { libelle: 'Librafrica : droits', icone: 'flag', route: '/admin/librafrica/droits', acces: ['livre.voir'], motsCles: ['librafrica', 'signalement', 'droit d’auteur'] },
         ],
       },
       {

@@ -248,7 +248,8 @@
       "date": "Opens on {date}",
       "personnes": "For a few people only",
       "demande": "Private, on request",
-      "fiche": "Page only"
+      "fiche": "Page only",
+      "signale": "Closed for now"
     },
     "court": {
       "libre": "Open access",
@@ -260,7 +261,8 @@
       "date": "Not open yet",
       "personnes": "Restricted",
       "demande": "On request",
-      "fiche": "Page only"
+      "fiche": "Page only",
+      "signale": "Closed for now"
     },
     "lire": "Read online",
     "lire_extrait": "Read an excerpt",
@@ -273,15 +275,40 @@
       "attente": "The authors’ agreement is not complete yet.",
       "membres": "You need an AfricanS account to read this text.",
       "date": "The author will open the text on that day.",
-      "personnes": "The author chose who can read this text.",
-      "demande": "The author says yes or no to each reader.",
-      "fiche": "The author shows the title and summary, not the text."
+      "personnes": "The author has chosen who may read this text. Sign in if you were named.",
+      "demande": "One click is enough. The author accepts or declines, in private, and chooses: read, or read and keep a copy.",
+      "fiche": "The author shows the title and summary, not the text.",
+      "signale": "A rights question has been raised about this text. The record stays."
     },
     "connexion": "Log in to read",
     "changer": "Change my choices",
     "a_vous": "You are the author: this text stays open to you.",
     "sans_page": "This format cannot be shown on the page.",
-    "depot_ou": "Read it at: {lieu}"
+    "depot_ou": "Read it at: {lieu}",
+    "demander": "Ask for access",
+    "envoyee": "Request sent",
+    "repond": "The author answers yes or no.",
+    "copie_possible": "You can keep a protected copy, from the reading page.",
+    "copie_demande": "To keep a copy, ask the author from the reading page.",
+    "ouvert_pour_vous": "Open for you until {date}.",
+    "demander_auteur": "Ask the author",
+    "votre_demande": "Your request to {nom}",
+    "pour_quoi": "Say what for, and for whom.",
+    "usage": {
+      "trad": "Translate",
+      "cours": "Teach",
+      "impr": "Print"
+    },
+    "suite": {
+      "attente": "Request sent",
+      "oui": "Accepted",
+      "non": "Declined"
+    },
+    "droit": {
+      "oui": "Yes",
+      "demande": "On request",
+      "non": "No"
+    }
   },
   "place": {
     "titre": "Its place in the library",
@@ -658,5 +685,148 @@
     "reprendre": "Withdraw my agreement",
     "je_dis_oui": "I sign",
     "je_dis_non": "I decline"
+  },
+  "lecture": {
+    "ouvre": "The text is opening.",
+    "ferme": "This text is closed.",
+    "erreur": "This text will not open. Try again in a moment.",
+    "pages": "{n} page | {n} pages",
+    "agrandir": "Enlarge the text",
+    "reduire": "Shrink the text",
+    "consulte": "Read by {nom}",
+    "consulte_ici": "Read online",
+    "retour": "Back to the record",
+    "imprimer": "Print",
+    "pied": "© {auteur}. No reproduction without the author’s consent, except a short quotation with their name.",
+    "garder": "Keep a copy?",
+    "un_clic": "One click is enough. The author receives your request and answers in private.",
+    "partie": "Your request has been sent. The author answers yes or no.",
+    "refus": "The author has said no for now.",
+    "demander": "Ask for a copy",
+    "pas_de_copie": "The author does not allow copies."
+  },
+  "copie": {
+    "titre": "Read offline",
+    "texte": "A protected copy stays on this device. Sent by e-mail, it does not open for anyone else.",
+    "personne": "One person",
+    "appareil": "A single device",
+    "fermer": "The author can close it",
+    "garder": "Keep on this device",
+    "en_cours": "Preparing the copy",
+    "gardee": "Copy kept on this device",
+    "essayez": "Try the protection yourself:",
+    "ici": "Open here",
+    "ailleurs": "Open as another device",
+    "enregistrer": "Save the file",
+    "recu": "Open a file you received",
+    "ouvert": "Opened. “{titre}”, {auteur}. This is your device.",
+    "envoyez": "Send this file to someone: they will not be able to open it.",
+    "nouveau": "New phone or computer?",
+    "deplacer": "Move my copy",
+    "deplacer_texte": "Sign in on the new device, open the work and keep it. The copy here closes. You can do this twice a year.",
+    "refus": {
+      "illisible": "This file is not a Librafrica copy.",
+      "ailleurs": "Refused. This copy belongs to another person or another device.",
+      "fermee": "This copy is closed. The author has closed it, or you kept it on another device.",
+      "suspendue": "A rights question has been raised about this text. Your copy is waiting for the answer.",
+      "reconnecter": "Go online to open this copy: we need to check that the author still allows it.",
+      "connexion": "Sign in to your account to open this copy.",
+      "navigateur": "This browser does not support protected copies."
+    },
+    "mes_copies": "My saved copies",
+    "mes_copies_texte": "They open on this device, even offline.",
+    "aucune": "No copy on this device. When an author allows it, “Keep on this device” is below the text.",
+    "sans_reseau": "Offline until {date}",
+    "lire": "Read",
+    "effacer": "Remove from here",
+    "personnelle": "Personal copy",
+    "franchise": "A protected copy only opens on the reader’s device. Nothing prevents a photo of the screen: the name and date on every page show where it came from."
+  },
+  "droits": {
+    "titre": "A rights issue?",
+    "signaler": "Report a rights issue",
+    "vous_etes": "You are",
+    "choisir": "Choose",
+    "qualite": {
+      "auteur": "The author",
+      "coauteur": "A co-author",
+      "editeur": "The publisher or journal",
+      "commanditaire": "Whoever commissioned the study",
+      "cite": "A person named in the text"
+    },
+    "motif": "What is the issue?",
+    "vrai": "I declare that this is true.",
+    "suite": "The text is closed as soon as your e-mail is confirmed. The person who deposited it has 14 days to answer. Without an answer, the text is withdrawn.",
+    "code_texte": "A code has been sent to {courriel}. The text closes when you confirm it.",
+    "recu": "Report received, the text is closed. A copy is on its way to your e-mail."
+  },
+  "contributions": {
+    "titre": "My contributions",
+    "chemin": "You are here",
+    "profil": "AfricanS profile",
+    "contributions": "Contributions",
+    "depuis_compte": "Your works, readers’ requests and the access you have given.",
+    "vide": "Nothing yet. Your works and readers’ requests will be here.",
+    "demandes": "A request | {n} request | {n} requests",
+    "objet": {
+      "lire": "asks to read “{titre}”.",
+      "copie": "asks to keep a copy of “{titre}”.",
+      "trad": "asks to translate “{titre}”.",
+      "cours": "asks to use “{titre}” in class.",
+      "impr": "asks to print “{titre}”."
+    },
+    "pendant": "For",
+    "duree": {
+      "7": "7 days",
+      "30": "30 days",
+      "365": "one year"
+    },
+    "lire": "Read",
+    "copie": "Read and keep a copy",
+    "non": "Not now",
+    "oui": "Yes",
+    "ouvert_lire": "Access open: reading.",
+    "ouvert_copie": "Access open: reading and protected copy.",
+    "refuse": "Declined, with a polite note.",
+    "accepte": "Your consent has been sent.",
+    "droits": "A rights issue",
+    "signale_par": "{qui} ({qualite}) reports “{titre}”.",
+    "etat_recu": {
+      "attente": "The text is closed. Answer before {date}, otherwise it is withdrawn.",
+      "repondu": "Your answer has been sent. The text stays closed until you agree.",
+      "retire": "No answer within 14 days: the text is withdrawn.",
+      "abandonne": "Settled. Your choices apply again.",
+      "faux": "Report dismissed. Your choices apply again.",
+      "fonde": "Issue confirmed. The text stays closed.",
+      "a_confirmer": "Waiting"
+    },
+    "votre_reponse": "Your answer",
+    "reponse_partie": "Your answer has been sent.",
+    "acces": "Access you have given",
+    "jusqu": "Read, until {date}",
+    "jusqu_copie": "Read and keep a copy, until {date}",
+    "refermer": "Close access",
+    "referme": "Access closed. The saved copy closes too.",
+    "mes_travaux": "My works",
+    "j_ai_demande": "I have asked",
+    "mien": {
+      "lire": "Read",
+      "copie": "Keep a copy:",
+      "trad": "Translate",
+      "cours": "Use in class",
+      "impr": "Print",
+      "droits": "Rights issue:"
+    },
+    "etat_envoye": {
+      "a_confirmer": "Your e-mail is not confirmed yet: the text is not closed.",
+      "attente": "The text is closed. The person who deposited it has 14 days to answer.",
+      "repondu": "They have answered. The text stays closed.",
+      "retire": "No answer: the text is withdrawn.",
+      "abandonne": "You said it is settled.",
+      "faux": "Report dismissed.",
+      "fonde": "Issue confirmed. The text stays closed."
+    },
+    "c_est_regle": "It is settled, reopen the text",
+    "regle": "Thank you. The report is withdrawn."
   }
 }

@@ -12,7 +12,7 @@
 --  (es, pt) et 39c_i18n_langues_africaines.sql (ar, ha, am, zu, yo, mg, ig,
 --  wo, ln, ff).
 --
---  - shared.cle_traduction : 8728 clés, valeur_source = texte français.
+--  - shared.cle_traduction : 8870 clés, valeur_source = texte français.
 --  - shared.traduction     : langue(s) am, ar, en, es, ff, ha, ig, ln, mg, pt, wo, yo, zu. Le français n'y est pas semé :
 --    une ligne fr y est une SURCHARGE du texte source faite au back-office.
 --
@@ -5088,6 +5088,8 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.acces.a_vous', 'librafrica', 'Vous êtes l’auteur : ce texte vous reste ouvert.'),
     ('librafrica.acces.changer', 'librafrica', 'Changer mes choix'),
     ('librafrica.acces.connexion', 'librafrica', 'Se connecter pour lire'),
+    ('librafrica.acces.copie_demande', 'librafrica', 'Pour garder une copie, demandez à l’auteur depuis la page de lecture.'),
+    ('librafrica.acces.copie_possible', 'librafrica', 'Vous pouvez garder une copie protégée, depuis la page de lecture.'),
     ('librafrica.acces.court.attente', 'librafrica', 'Fermé pour l’instant'),
     ('librafrica.acces.court.bibliotheque', 'librafrica', 'En bibliothèque'),
     ('librafrica.acces.court.date', 'librafrica', 'Pas encore ouvert'),
@@ -5098,21 +5100,35 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.acces.court.libre', 'librafrica', 'Accès libre'),
     ('librafrica.acces.court.membres', 'librafrica', 'Pour les membres'),
     ('librafrica.acces.court.personnes', 'librafrica', 'Accès réservé'),
+    ('librafrica.acces.court.signale', 'librafrica', 'Fermé pour l’instant'),
+    ('librafrica.acces.demander', 'librafrica', 'Demander l’accès'),
+    ('librafrica.acces.demander_auteur', 'librafrica', 'Demander à l’auteur'),
     ('librafrica.acces.depot_ou', 'librafrica', 'À consulter : {lieu}'),
+    ('librafrica.acces.droit.demande', 'librafrica', 'Sur demande'),
+    ('librafrica.acces.droit.non', 'librafrica', 'Non'),
+    ('librafrica.acces.droit.oui', 'librafrica', 'Oui'),
+    ('librafrica.acces.envoyee', 'librafrica', 'Demande envoyée'),
     ('librafrica.acces.extrait_texte', 'librafrica', 'Le texte entier se trouve en bibliothèque. Éditeur : {editeur}. L’extrait est offert par l’éditeur.'),
     ('librafrica.acces.ferme.attente', 'librafrica', 'L’accord des auteurs n’est pas encore complet.'),
     ('librafrica.acces.ferme.date', 'librafrica', 'L’auteur ouvrira le texte ce jour-là.'),
-    ('librafrica.acces.ferme.demande', 'librafrica', 'L’auteur dit oui ou non à chaque lecteur.'),
+    ('librafrica.acces.ferme.demande', 'librafrica', 'Un clic suffit. L’auteur accepte ou refuse, en privé. Il choisit : lire, ou lire et garder une copie.'),
     ('librafrica.acces.ferme.fiche', 'librafrica', 'L’auteur montre le titre et le résumé, pas le texte.'),
     ('librafrica.acces.ferme.membres', 'librafrica', 'Il faut un compte AfricanS pour lire ce texte.'),
-    ('librafrica.acces.ferme.personnes', 'librafrica', 'L’auteur a choisi qui peut lire ce texte.'),
+    ('librafrica.acces.ferme.personnes', 'librafrica', 'L’auteur a choisi qui peut lire ce texte. Connectez-vous s’il vous a nommé.'),
+    ('librafrica.acces.ferme.signale', 'librafrica', 'Une question de droits est posée sur ce texte. La fiche reste.'),
     ('librafrica.acces.garde_par', 'librafrica', 'Texte gardé par {nom}'),
     ('librafrica.acces.lecture_seule', 'librafrica', 'L’auteur permet la lecture en ligne, pas le téléchargement.'),
     ('librafrica.acces.lire', 'librafrica', 'Lire en ligne'),
     ('librafrica.acces.lire_extrait', 'librafrica', 'Lire un extrait'),
+    ('librafrica.acces.ouvert_pour_vous', 'librafrica', 'Ouvert pour vous jusqu’au {date}.'),
     ('librafrica.acces.papier', 'librafrica', 'Le texte entier se trouve en bibliothèque.'),
     ('librafrica.acces.papier_editeur', 'librafrica', 'Le texte entier se trouve en bibliothèque. Éditeur : {editeur}.'),
+    ('librafrica.acces.pour_quoi', 'librafrica', 'Dites pour quoi, et pour qui.'),
+    ('librafrica.acces.repond', 'librafrica', 'L’auteur répond oui ou non.'),
     ('librafrica.acces.sans_page', 'librafrica', 'Ce format ne s’affiche pas dans la page.'),
+    ('librafrica.acces.suite.attente', 'librafrica', 'Demande envoyée'),
+    ('librafrica.acces.suite.non', 'librafrica', 'Refusé'),
+    ('librafrica.acces.suite.oui', 'librafrica', 'Accepté'),
     ('librafrica.acces.titre.attente', 'librafrica', 'Fermé pour l’instant'),
     ('librafrica.acces.titre.bibliotheque', 'librafrica', 'En bibliothèque'),
     ('librafrica.acces.titre.date', 'librafrica', 'Ouvert le {date}'),
@@ -5123,6 +5139,11 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.acces.titre.libre', 'librafrica', 'En accès libre'),
     ('librafrica.acces.titre.membres', 'librafrica', 'Réservé aux membres'),
     ('librafrica.acces.titre.personnes', 'librafrica', 'Réservé à quelques personnes'),
+    ('librafrica.acces.titre.signale', 'librafrica', 'Fermé pour l’instant'),
+    ('librafrica.acces.usage.cours', 'librafrica', 'Enseigner'),
+    ('librafrica.acces.usage.impr', 'librafrica', 'Imprimer'),
+    ('librafrica.acces.usage.trad', 'librafrica', 'Traduire'),
+    ('librafrica.acces.votre_demande', 'librafrica', 'Votre demande à {nom}'),
     ('librafrica.accueil.a_qui', 'librafrica', 'À qui cela sert ?'),
     ('librafrica.accueil.a_qui_texte', 'librafrica', 'Choisissez votre métier. Chaque travail vous dira ce que vous pouvez en faire.'),
     ('librafrica.accueil.champ', 'librafrica', 'Un titre, un auteur, un pays…'),
@@ -5188,6 +5209,96 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.citer.copie', 'librafrica', 'Copié'),
     ('librafrica.citer.reference', 'librafrica', 'Référence'),
     ('librafrica.citer.relire', 'librafrica', 'À relire avec les règles de votre école.'),
+    ('librafrica.contributions.accepte', 'librafrica', 'Votre accord est envoyé.'),
+    ('librafrica.contributions.acces', 'librafrica', 'Les accès ouverts'),
+    ('librafrica.contributions.c_est_regle', 'librafrica', 'C’est réglé, rouvrir le texte'),
+    ('librafrica.contributions.chemin', 'librafrica', 'Vous êtes ici'),
+    ('librafrica.contributions.contributions', 'librafrica', 'Contributions'),
+    ('librafrica.contributions.copie', 'librafrica', 'Lire et garder une copie'),
+    ('librafrica.contributions.demandes', 'librafrica', 'Une demande | {n} demande | {n} demandes'),
+    ('librafrica.contributions.depuis_compte', 'librafrica', 'Vos travaux, les demandes des lecteurs et les accès ouverts.'),
+    ('librafrica.contributions.droits', 'librafrica', 'Un problème de droits'),
+    ('librafrica.contributions.duree.30', 'librafrica', '30 jours'),
+    ('librafrica.contributions.duree.365', 'librafrica', 'un an'),
+    ('librafrica.contributions.duree.7', 'librafrica', '7 jours'),
+    ('librafrica.contributions.etat_envoye.a_confirmer', 'librafrica', 'Votre courriel n’est pas encore confirmé : le texte n’est pas fermé.'),
+    ('librafrica.contributions.etat_envoye.abandonne', 'librafrica', 'Vous avez dit que c’est réglé.'),
+    ('librafrica.contributions.etat_envoye.attente', 'librafrica', 'Le texte est fermé. Celui qui l’a déposé a 14 jours pour répondre.'),
+    ('librafrica.contributions.etat_envoye.faux', 'librafrica', 'Signalement écarté.'),
+    ('librafrica.contributions.etat_envoye.fonde', 'librafrica', 'Problème reconnu. Le texte reste fermé.'),
+    ('librafrica.contributions.etat_envoye.repondu', 'librafrica', 'Il a répondu. Le texte reste fermé.'),
+    ('librafrica.contributions.etat_envoye.retire', 'librafrica', 'Pas de réponse : le texte est retiré.'),
+    ('librafrica.contributions.etat_recu.a_confirmer', 'librafrica', 'En attente'),
+    ('librafrica.contributions.etat_recu.abandonne', 'librafrica', 'Réglé. Vos choix s’appliquent de nouveau.'),
+    ('librafrica.contributions.etat_recu.attente', 'librafrica', 'Le texte est fermé. Répondez avant le {date}, sinon il est retiré.'),
+    ('librafrica.contributions.etat_recu.faux', 'librafrica', 'Signalement écarté. Vos choix s’appliquent de nouveau.'),
+    ('librafrica.contributions.etat_recu.fonde', 'librafrica', 'Problème reconnu. Le texte reste fermé.'),
+    ('librafrica.contributions.etat_recu.repondu', 'librafrica', 'Votre réponse est envoyée. Le texte reste fermé tant que vous n’êtes pas d’accord.'),
+    ('librafrica.contributions.etat_recu.retire', 'librafrica', 'Pas de réponse en 14 jours : le texte est retiré.'),
+    ('librafrica.contributions.j_ai_demande', 'librafrica', 'J’ai demandé'),
+    ('librafrica.contributions.jusqu', 'librafrica', 'Lire, jusqu’au {date}'),
+    ('librafrica.contributions.jusqu_copie', 'librafrica', 'Lire et garder une copie, jusqu’au {date}'),
+    ('librafrica.contributions.lire', 'librafrica', 'Lire'),
+    ('librafrica.contributions.mes_travaux', 'librafrica', 'Mes travaux'),
+    ('librafrica.contributions.mien.copie', 'librafrica', 'Garder une copie :'),
+    ('librafrica.contributions.mien.cours', 'librafrica', 'Utiliser en cours'),
+    ('librafrica.contributions.mien.droits', 'librafrica', 'Problème de droits :'),
+    ('librafrica.contributions.mien.impr', 'librafrica', 'Imprimer'),
+    ('librafrica.contributions.mien.lire', 'librafrica', 'Lire'),
+    ('librafrica.contributions.mien.trad', 'librafrica', 'Traduire'),
+    ('librafrica.contributions.non', 'librafrica', 'Pas maintenant'),
+    ('librafrica.contributions.objet.copie', 'librafrica', 'demande à garder une copie de « {titre} ».'),
+    ('librafrica.contributions.objet.cours', 'librafrica', 'demande à utiliser en cours « {titre} ».'),
+    ('librafrica.contributions.objet.impr', 'librafrica', 'demande à imprimer « {titre} ».'),
+    ('librafrica.contributions.objet.lire', 'librafrica', 'demande à lire « {titre} ».'),
+    ('librafrica.contributions.objet.trad', 'librafrica', 'demande à traduire « {titre} ».'),
+    ('librafrica.contributions.oui', 'librafrica', 'Oui'),
+    ('librafrica.contributions.ouvert_copie', 'librafrica', 'Accès ouvert : lecture et copie protégée.'),
+    ('librafrica.contributions.ouvert_lire', 'librafrica', 'Accès ouvert : lecture.'),
+    ('librafrica.contributions.pendant', 'librafrica', 'Pendant'),
+    ('librafrica.contributions.profil', 'librafrica', 'Profil AfricanS'),
+    ('librafrica.contributions.referme', 'librafrica', 'Accès refermé. La copie gardée se ferme aussi.'),
+    ('librafrica.contributions.refermer', 'librafrica', 'Refermer l’accès'),
+    ('librafrica.contributions.refuse', 'librafrica', 'Refus envoyé, avec un mot poli.'),
+    ('librafrica.contributions.regle', 'librafrica', 'Merci. Le signalement est retiré.'),
+    ('librafrica.contributions.reponse_partie', 'librafrica', 'Votre réponse est envoyée.'),
+    ('librafrica.contributions.signale_par', 'librafrica', '{qui} ({qualite}) signale « {titre} ».'),
+    ('librafrica.contributions.titre', 'librafrica', 'Mes contributions'),
+    ('librafrica.contributions.vide', 'librafrica', 'Rien pour l’instant. Vos travaux et les demandes des lecteurs seront ici.'),
+    ('librafrica.contributions.votre_reponse', 'librafrica', 'Votre réponse'),
+    ('librafrica.copie.ailleurs', 'librafrica', 'Ouvrir comme un autre appareil'),
+    ('librafrica.copie.appareil', 'librafrica', 'Un seul appareil'),
+    ('librafrica.copie.aucune', 'librafrica', 'Aucune copie sur cet appareil. Quand un auteur le permet, « Garder sur cet appareil » est sous le texte.'),
+    ('librafrica.copie.deplacer', 'librafrica', 'Déplacer ma copie'),
+    ('librafrica.copie.deplacer_texte', 'librafrica', 'Connectez-vous sur le nouvel appareil, ouvrez l’œuvre et gardez-la. La copie d’ici se ferme. Vous pouvez le faire deux fois par an.'),
+    ('librafrica.copie.effacer', 'librafrica', 'Effacer d’ici'),
+    ('librafrica.copie.en_cours', 'librafrica', 'La copie se prépare'),
+    ('librafrica.copie.enregistrer', 'librafrica', 'Enregistrer le fichier'),
+    ('librafrica.copie.envoyez', 'librafrica', 'Envoyez ce fichier à quelqu’un : il ne pourra pas l’ouvrir.'),
+    ('librafrica.copie.essayez', 'librafrica', 'Essayez vous-même la protection :'),
+    ('librafrica.copie.fermer', 'librafrica', 'L’auteur peut la fermer'),
+    ('librafrica.copie.franchise', 'librafrica', 'Une copie protégée ne s’ouvre que sur l’appareil du lecteur. Rien n’empêche une photo de l’écran : le nom et la date écrits sur chaque page disent d’où elle vient.'),
+    ('librafrica.copie.gardee', 'librafrica', 'Copie gardée sur cet appareil'),
+    ('librafrica.copie.garder', 'librafrica', 'Garder sur cet appareil'),
+    ('librafrica.copie.ici', 'librafrica', 'Ouvrir ici'),
+    ('librafrica.copie.lire', 'librafrica', 'Lire'),
+    ('librafrica.copie.mes_copies', 'librafrica', 'Mes copies gardées'),
+    ('librafrica.copie.mes_copies_texte', 'librafrica', 'Elles s’ouvrent sur cet appareil, même sans connexion.'),
+    ('librafrica.copie.nouveau', 'librafrica', 'Nouveau téléphone ou ordinateur ?'),
+    ('librafrica.copie.ouvert', 'librafrica', 'Ouvert. « {titre} », {auteur}. C’est votre appareil.'),
+    ('librafrica.copie.personne', 'librafrica', 'Une personne'),
+    ('librafrica.copie.personnelle', 'librafrica', 'Copie personnelle'),
+    ('librafrica.copie.recu', 'librafrica', 'Ouvrir un fichier reçu'),
+    ('librafrica.copie.refus.ailleurs', 'librafrica', 'Refusé. Cette copie appartient à une autre personne ou à un autre appareil.'),
+    ('librafrica.copie.refus.connexion', 'librafrica', 'Connectez-vous à votre compte pour ouvrir cette copie.'),
+    ('librafrica.copie.refus.fermee', 'librafrica', 'Cette copie est fermée. L’auteur l’a refermée, ou vous l’avez gardée sur un autre appareil.'),
+    ('librafrica.copie.refus.illisible', 'librafrica', 'Ce fichier n’est pas une copie de Librafrica.'),
+    ('librafrica.copie.refus.navigateur', 'librafrica', 'Ce navigateur ne permet pas la copie protégée.'),
+    ('librafrica.copie.refus.reconnecter', 'librafrica', 'Connectez-vous à internet pour ouvrir cette copie : il faut vérifier que l’auteur la permet encore.'),
+    ('librafrica.copie.refus.suspendue', 'librafrica', 'Une question de droits est posée sur ce texte. Votre copie attend la réponse.'),
+    ('librafrica.copie.sans_reseau', 'librafrica', 'Sans connexion jusqu’au {date}'),
+    ('librafrica.copie.texte', 'librafrica', 'Une copie protégée reste sur cet appareil. Envoyée par courriel, elle ne s’ouvre pas chez quelqu’un d’autre.'),
+    ('librafrica.copie.titre', 'librafrica', 'Lire sans connexion'),
     ('librafrica.decors.banco', 'librafrica', 'Mur de banco'),
     ('librafrica.decors.bogolan', 'librafrica', 'Bogolan'),
     ('librafrica.decors.bois', 'librafrica', 'Bois'),
@@ -5223,7 +5334,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.depot.changer_fichier', 'librafrica', '{forme}, {poids}. Touchez pour changer.'),
     ('librafrica.depot.changer_resume', 'librafrica', 'Changer le résumé'),
     ('librafrica.depot.clarte.clair', 'librafrica', 'Tout le monde peut lire'),
-    ('librafrica.depot.clarte.dites', 'librafrica', '« {mot} » : dites plutôt « {plutot} »'),
+    ('librafrica.depot.clarte.dites', 'librafrica', '« {mot} » : dites plutôt « {plutot} »'),
     ('librafrica.depot.clarte.longues', 'librafrica', 'Une phrase dépasse 20 mots. Coupez-la en deux. | {n} phrases dépassent 20 mots. Coupez-les en deux.'),
     ('librafrica.depot.clarte.presque', 'librafrica', 'Presque clair'),
     ('librafrica.depot.clarte.savant', 'librafrica', 'Encore trop savant'),
@@ -5282,7 +5393,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.depot.etes_vous', 'librafrica', 'Êtes-vous l’auteur ?'),
     ('librafrica.depot.exemple', 'librafrica', 'Voir un exemple rempli'),
     ('librafrica.depot.exemple_cacher', 'librafrica', 'Cacher l’exemple'),
-    ('librafrica.depot.exemple_texte', 'librafrica', 'Exemple inventé. Titre : « La conservation du mil dans les greniers de terre ». Auteur : le prénom, puis le nom. Année : celle écrite sur la couverture.'),
+    ('librafrica.depot.exemple_texte', 'librafrica', 'Exemple inventé. Titre : « La conservation du mil dans les greniers de terre ». Auteur : le prénom, puis le nom. Année : celle écrite sur la couverture.'),
     ('librafrica.depot.facultatif', 'librafrica', '(facultatif)'),
     ('librafrica.depot.garde', 'librafrica', 'Où est-il gardé ?'),
     ('librafrica.depot.garde_place', 'librafrica', 'La ville, si vous la connaissez'),
@@ -5294,7 +5405,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.depot.il_parle_de', 'librafrica', 'Il parle de'),
     ('librafrica.depot.illisible', 'librafrica', 'Ce format ne s’affiche pas dans la page : sans téléchargement, personne ne pourra le lire. Donnez plutôt un PDF.'),
     ('librafrica.depot.imprimer', 'librafrica', 'Imprimer ou enregistrer'),
-    ('librafrica.depot.invitation_message', 'librafrica', 'Bonjour {nom}, votre travail « {titre} » mérite d’être lu. Vous seul pouvez le déposer dans Librafrica, la bibliothèque d’AfricanS, et vous décidez qui le lit : {lien}'),
+    ('librafrica.depot.invitation_message', 'librafrica', 'Bonjour {nom}, votre travail « {titre} » mérite d’être lu. Vous seul pouvez le déposer dans Librafrica, la bibliothèque d’AfricanS, et vous décidez qui le lit : {lien}'),
     ('librafrica.depot.invitation_partie', 'librafrica', 'L’invitation est repartie.'),
     ('librafrica.depot.invite', 'librafrica', 'L’invitation est partie.'),
     ('librafrica.depot.inviter', 'librafrica', 'Envoyer l’invitation'),
@@ -5436,6 +5547,23 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.domaines.terre', 'librafrica', 'Terre et droits'),
     ('librafrica.domaines.vie', 'librafrica', 'Décentralisation et vie publique'),
     ('librafrica.domaines.ville', 'librafrica', 'Villes et habitat'),
+    ('librafrica.droits.choisir', 'librafrica', 'Choisir'),
+    ('librafrica.droits.code_texte', 'librafrica', 'Un code est parti à {courriel}. Le texte se ferme quand vous le confirmez.'),
+    ('librafrica.droits.motif', 'librafrica', 'Que se passe-t-il ?'),
+    ('librafrica.droits.qualite.auteur', 'librafrica', 'L’auteur'),
+    ('librafrica.droits.qualite.cite', 'librafrica', 'Une personne citée dans le texte'),
+    ('librafrica.droits.qualite.coauteur', 'librafrica', 'Un co-auteur'),
+    ('librafrica.droits.qualite.commanditaire', 'librafrica', 'Celui qui a commandé l’étude'),
+    ('librafrica.droits.qualite.editeur', 'librafrica', 'L’éditeur ou la revue'),
+    ('librafrica.droits.recu', 'librafrica', 'Signalement reçu, le texte est fermé. Une copie part à votre courriel.'),
+    ('librafrica.droits.signaler', 'librafrica', 'Signaler un problème de droits'),
+    ('librafrica.droits.suite', 'librafrica', 'Le texte est fermé dès que votre courriel est confirmé. Celui qui l’a déposé a 14 jours pour répondre. Sans réponse, le texte est retiré.'),
+    ('librafrica.droits.titre', 'librafrica', 'Un problème de droits ?')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('librafrica.droits.vous_etes', 'librafrica', 'Vous êtes'),
+    ('librafrica.droits.vrai', 'librafrica', 'Je déclare que c’est vrai.'),
     ('librafrica.echelles.pays', 'librafrica', 'Un pays'),
     ('librafrica.echelles.plusieurs', 'librafrica', 'Plusieurs pays'),
     ('librafrica.echelles.region', 'librafrica', 'Une région'),
@@ -5510,6 +5638,23 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.impression.par', 'librafrica', 'par {nom}'),
     ('librafrica.impression.signature', 'librafrica', 'Librafrica, réseau AfricanS'),
     ('librafrica.impression.texte_entier', 'librafrica', 'Le texte entier : africans-world.org/bibliotheque/numerique'),
+    ('librafrica.lecture.agrandir', 'librafrica', 'Agrandir le texte'),
+    ('librafrica.lecture.consulte', 'librafrica', 'Consulté par {nom}'),
+    ('librafrica.lecture.consulte_ici', 'librafrica', 'Consulté en ligne'),
+    ('librafrica.lecture.demander', 'librafrica', 'Demander une copie'),
+    ('librafrica.lecture.erreur', 'librafrica', 'Ce texte ne s’ouvre pas. Réessayez dans un instant.'),
+    ('librafrica.lecture.ferme', 'librafrica', 'Ce texte est fermé.'),
+    ('librafrica.lecture.garder', 'librafrica', 'Garder une copie ?'),
+    ('librafrica.lecture.imprimer', 'librafrica', 'Imprimer'),
+    ('librafrica.lecture.ouvre', 'librafrica', 'Le texte s’ouvre.'),
+    ('librafrica.lecture.pages', 'librafrica', '{n} page | {n} pages'),
+    ('librafrica.lecture.partie', 'librafrica', 'Votre demande est partie. L’auteur répond oui ou non.'),
+    ('librafrica.lecture.pas_de_copie', 'librafrica', 'L’auteur n’autorise pas de copie.'),
+    ('librafrica.lecture.pied', 'librafrica', '© {auteur}. Reproduction interdite sans l’accord de l’auteur, sauf courte citation avec son nom.'),
+    ('librafrica.lecture.reduire', 'librafrica', 'Réduire le texte'),
+    ('librafrica.lecture.refus', 'librafrica', 'L’auteur a répondu non pour l’instant.'),
+    ('librafrica.lecture.retour', 'librafrica', 'Retour à la fiche'),
+    ('librafrica.lecture.un_clic', 'librafrica', 'Un clic suffit. L’auteur reçoit votre demande, et répond en privé.'),
     ('librafrica.meta', 'librafrica', 'Mémoires, thèses, études et œuvres sur l’Afrique et sa diaspora, mis en ligne par leurs auteurs. Cherchez par pays, sujet, auteur ou métier.'),
     ('librafrica.metiers.admin', 'librafrica', 'Administration'),
     ('librafrica.metiers.asso', 'librafrica', 'Association'),
@@ -5558,10 +5703,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.recherche.mots.dechets', 'librafrica', 'Déchets'),
     ('librafrica.recherche.mots.ecole', 'librafrica', 'École'),
     ('librafrica.recherche.mots.inondation', 'librafrica', 'Inondation'),
-    ('librafrica.recherche.mots.sante', 'librafrica', 'Santé')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('librafrica.recherche.mots.sante', 'librafrica', 'Santé'),
     ('librafrica.recherche.mots.terre', 'librafrica', 'Terre'),
     ('librafrica.recherche.nom', 'librafrica', 'Rechercher un travail ou une œuvre'),
     ('librafrica.recherche.ou.auteur', 'librafrica', 'auteur'),
@@ -5919,7 +6061,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.cadence_aide.ponctuelle', 'media', 'Aucune périodicité déclarée : aucune alerte de cadence.'),
     ('media.cadence_aide.quotidienne', 'media', 'Un épisode attendu chaque jour, alerte 6 h avant l’échéance.'),
     ('media.cadence_courte.hebdomadaire', 'media', 'Hebdo'),
-    ('media.cadence_courte.mensuelle', 'media', 'Mensuel'),
+    ('media.cadence_courte.mensuelle', 'media', 'Mensuel')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.cadence_courte.ponctuelle', 'media', 'Ponctuel'),
     ('media.cadence_courte.quotidienne', 'media', 'Quotidien'),
     ('media.carte_contenu.lire', 'media', 'Lire {titre}'),
@@ -6061,10 +6206,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.gestion_equipe.retirer', 'media', 'Retirer cette personne'),
     ('media.gestion_equipe.suffixe_ordinal.few', 'media', 'e'),
     ('media.gestion_equipe.suffixe_ordinal.many', 'media', 'e'),
-    ('media.gestion_equipe.suffixe_ordinal.one', 'media', 're')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('media.gestion_equipe.suffixe_ordinal.one', 'media', 're'),
     ('media.gestion_equipe.suffixe_ordinal.other', 'media', 'e'),
     ('media.gestion_equipe.suffixe_ordinal.two', 'media', 'e'),
     ('media.gestion_equipe.suffixe_ordinal.zero', 'media', 'e'),
@@ -6422,7 +6564,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.proposer_media.theme_phare', 'media', 'Thème phare'),
     ('media.proposition_support.en_attente_decision', 'media', 'en attente de décision'),
     ('media.proposition_support.succes_texte', 'media', 'Elle est {attente} de l''équipe de {nom}. Rien n''est publié tant que la décision n''est pas prise. Suivez son avancement depuis {lien}.'),
-    ('media.proposition_support.vos_propositions', 'media', 'vos propositions'),
+    ('media.proposition_support.vos_propositions', 'media', 'vos propositions')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.rangee_contenus.precedents', 'media', 'Contenus précédents'),
     ('media.rangee_contenus.suivants', 'media', 'Contenus suivants'),
     ('media.reactions.je_n_aime_pas', 'media', 'Je n''aime pas'),
@@ -6564,10 +6709,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('menu.appli.titre', 'menu', 'Partout avec vous'),
     ('menu.appli.web', 'menu', 'Sur le web'),
     ('menu.apps.africalive.description', 'menu', 'Des événements en direct pour l’intégration et l’entrepreneuriat en Afrique'),
-    ('menu.apps.africalive.label', 'menu', 'Africalive')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('menu.apps.africalive.label', 'menu', 'Africalive'),
     ('menu.apps.africans_international.description', 'menu', 'Innovations et entrepreneuriat'),
     ('menu.apps.africans_international.label', 'menu', 'Africans International'),
     ('menu.apps.africonnect.description', 'menu', 'Retrouvailles entre personnes'),
@@ -6925,7 +7067,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('opportunite.nouvelle_fiche.hors_perimetre', 'opportunite', 'Territoire hors périmètre Afripulse'),
     ('opportunite.nouvelle_fiche.hors_perimetre_texte', 'opportunite', 'Afripulse couvre uniquement les 54 territoires africains (codes ISO 2).'),
     ('opportunite.nouvelle_fiche.justification', 'opportunite', 'Justification (optionnelle)'),
-    ('opportunite.nouvelle_fiche.justification_placeholder', 'opportunite', 'Expliquez brièvement vos sources…'),
+    ('opportunite.nouvelle_fiche.justification_placeholder', 'opportunite', 'Expliquez brièvement vos sources…')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('opportunite.nouvelle_fiche.proposez_modification', 'opportunite', 'Proposez plutôt une modification depuis la page du territoire.'),
     ('opportunite.nouvelle_fiche.selectionnez_territoire', 'opportunite', 'Sélectionnez un territoire africain'),
     ('opportunite.nouvelle_fiche.soumettre', 'opportunite', 'Soumettre pour modération'),
@@ -7067,10 +7212,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('opportunite.sites.titre', 'opportunite', 'Sites touristiques'),
     ('opportunite.sites.tous_types', 'opportunite', 'Tous les types'),
     ('opportunite.sites.tous_villages', 'opportunite', 'Tous les villages'),
-    ('opportunite.sites.toutes_villes', 'opportunite', 'Toutes les villes')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('opportunite.sites.toutes_villes', 'opportunite', 'Toutes les villes'),
     ('opportunite.sous_types.agriculture_touristique', 'opportunite', 'Agriculture touristique'),
     ('opportunite.sous_types.bar_maquis', 'opportunite', 'Bar / Maquis'),
     ('opportunite.sous_types.discotheque', 'opportunite', 'Discothèque'),
@@ -7428,7 +7570,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('publications.element.site.article', 'publications', 'un site touristique'),
     ('publications.element.site.label', 'publications', 'Site'),
     ('publications.element.site.pied', 'publications', 'Site touristique'),
-    ('publications.media.chaine_tv.badge', 'publications', 'Chaîne'),
+    ('publications.media.chaine_tv.badge', 'publications', 'Chaîne')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('publications.media.chaine_tv.verbe', 'publications', 'a partagé une chaîne de télévision'),
     ('publications.media.emission_radio.badge', 'publications', 'Programme radio'),
     ('publications.media.emission_radio.verbe', 'publications', 'a partagé un programme de radio'),
@@ -7570,10 +7715,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('sabbatique.liste.zones.afrique', 'sabbatique', 'Afrique'),
     ('sabbatique.liste.zones.hors_afrique', 'sabbatique', 'Hors Afrique'),
     ('sabbatique.liste.zones.tout', 'sabbatique', 'Mondial'),
-    ('sabbatique.mes_echanges.gerer', 'sabbatique', 'Gérer les candidatures')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('sabbatique.mes_echanges.gerer', 'sabbatique', 'Gérer les candidatures'),
     ('sabbatique.mes_echanges.nb_candidatures', 'sabbatique', 'aucune candidature | {n} candidature | {n} candidatures'),
     ('sabbatique.mes_echanges.proposer', 'sabbatique', 'Proposer un projet'),
     ('sabbatique.mes_echanges.vide', 'sabbatique', 'Vous n''avez pas encore proposé de projet d''échange sabbatique.'),
@@ -7931,7 +8073,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('social.notifications.types.contact', 'social', 'Contacts'),
     ('social.notifications.types.coordonnees_partagees', 'social', 'Africonnect : coordonnées partagées'),
     ('social.notifications.types.correspondance_archivee', 'social', 'Africonnect : correspondances archivées'),
-    ('social.notifications.types.defaut', 'social', 'Notification'),
+    ('social.notifications.types.defaut', 'social', 'Notification')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('social.notifications.types.demande_retrait', 'social', 'Africonnect : demandes de retrait'),
     ('social.notifications.types.engagement_badge_debloque', 'social', 'Badges'),
     ('social.notifications.types.engagement_cadeau_recu', 'social', 'Cadeaux reçus'),
@@ -8073,10 +8218,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('themes.noms.decentralisation', 'themes', 'Décentralisation'),
     ('themes.noms.democratie', 'themes', 'Démocratie'),
     ('themes.noms.demographie', 'themes', 'Démographie'),
-    ('themes.noms.desertification_degradation_terres', 'themes', 'Désertification et dégradation des terres')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('themes.noms.desertification_degradation_terres', 'themes', 'Désertification et dégradation des terres'),
     ('themes.noms.dette_publique', 'themes', 'Dette publique'),
     ('themes.noms.developpement_rural', 'themes', 'Développement rural'),
     ('themes.noms.diaspora_afrodescendants', 'themes', 'Diaspora et afrodescendants'),
@@ -8434,7 +8576,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('universite.gouvernance.ideaforces.sous_titre', 'universite', 'Partager des idées et des orientations sur les enjeux de développement'),
     ('universite.gouvernance.ideaforces.vide', 'universite', 'Les propositions publiées apparaîtront ici.'),
     ('universite.gouvernance.index.aucune', 'universite', 'Aucune contribution pour le moment'),
-    ('universite.gouvernance.index.contributions', 'universite', 'Contributions'),
+    ('universite.gouvernance.index.contributions', 'universite', 'Contributions')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('universite.gouvernance.index.dernieres', 'universite', 'Dernières contributions'),
     ('universite.gouvernance.index.espaces_titre', 'universite', 'Les trois espaces citoyens'),
     ('universite.gouvernance.index.explorer', 'universite', 'Explorer'),
@@ -8576,10 +8721,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('universite.gouvernance.modale_ideaforces.urgences.elevee', 'universite', 'Élevée'),
     ('universite.gouvernance.modale_ideaforces.urgences.faible', 'universite', 'Faible'),
     ('universite.gouvernance.niveaux.impact.exemplaire', 'universite', 'Exemplaire'),
-    ('universite.gouvernance.niveaux.impact.faible', 'universite', 'Modeste')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('universite.gouvernance.niveaux.impact.faible', 'universite', 'Modeste'),
     ('universite.gouvernance.niveaux.impact.fort', 'universite', 'Fort'),
     ('universite.gouvernance.partage.email', 'universite', 'E-mail'),
     ('universite.gouvernance.partage.partager_mur', 'universite', 'Partager sur le mur'),
@@ -25270,7 +25412,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'ar', 'الترجمات المصاحبة المحفوظة')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : en (8728) ────────────────────────────────────────────────
+-- ── Traductions : en (8870) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'en', 'Does your organisation support Africa and its diaspora? Propose a partnership: the team will reply.'),
     ('accueil.a_propos.titre', 'en', 'About AfricanS'),
@@ -30331,6 +30473,8 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.acces.a_vous', 'en', 'You are the author: this text stays open to you.'),
     ('librafrica.acces.changer', 'en', 'Change my choices'),
     ('librafrica.acces.connexion', 'en', 'Log in to read'),
+    ('librafrica.acces.copie_demande', 'en', 'To keep a copy, ask the author from the reading page.'),
+    ('librafrica.acces.copie_possible', 'en', 'You can keep a protected copy, from the reading page.'),
     ('librafrica.acces.court.attente', 'en', 'Closed for now'),
     ('librafrica.acces.court.bibliotheque', 'en', 'In a library'),
     ('librafrica.acces.court.date', 'en', 'Not open yet'),
@@ -30341,21 +30485,35 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.acces.court.libre', 'en', 'Open access'),
     ('librafrica.acces.court.membres', 'en', 'For members'),
     ('librafrica.acces.court.personnes', 'en', 'Restricted'),
+    ('librafrica.acces.court.signale', 'en', 'Closed for now'),
+    ('librafrica.acces.demander', 'en', 'Ask for access'),
+    ('librafrica.acces.demander_auteur', 'en', 'Ask the author'),
     ('librafrica.acces.depot_ou', 'en', 'Read it at: {lieu}'),
+    ('librafrica.acces.droit.demande', 'en', 'On request'),
+    ('librafrica.acces.droit.non', 'en', 'No'),
+    ('librafrica.acces.droit.oui', 'en', 'Yes'),
+    ('librafrica.acces.envoyee', 'en', 'Request sent'),
     ('librafrica.acces.extrait_texte', 'en', 'The full text can be found in a library. Publisher: {editeur}. The excerpt is offered by the publisher.'),
     ('librafrica.acces.ferme.attente', 'en', 'The authors’ agreement is not complete yet.'),
     ('librafrica.acces.ferme.date', 'en', 'The author will open the text on that day.'),
-    ('librafrica.acces.ferme.demande', 'en', 'The author says yes or no to each reader.'),
+    ('librafrica.acces.ferme.demande', 'en', 'One click is enough. The author accepts or declines, in private, and chooses: read, or read and keep a copy.'),
     ('librafrica.acces.ferme.fiche', 'en', 'The author shows the title and summary, not the text.'),
     ('librafrica.acces.ferme.membres', 'en', 'You need an AfricanS account to read this text.'),
-    ('librafrica.acces.ferme.personnes', 'en', 'The author chose who can read this text.'),
+    ('librafrica.acces.ferme.personnes', 'en', 'The author has chosen who may read this text. Sign in if you were named.'),
+    ('librafrica.acces.ferme.signale', 'en', 'A rights question has been raised about this text. The record stays.'),
     ('librafrica.acces.garde_par', 'en', 'Text kept by {nom}'),
     ('librafrica.acces.lecture_seule', 'en', 'The author allows online reading, not downloading.'),
     ('librafrica.acces.lire', 'en', 'Read online'),
     ('librafrica.acces.lire_extrait', 'en', 'Read an excerpt'),
+    ('librafrica.acces.ouvert_pour_vous', 'en', 'Open for you until {date}.'),
     ('librafrica.acces.papier', 'en', 'The full text can be found in a library.'),
     ('librafrica.acces.papier_editeur', 'en', 'The full text can be found in a library. Publisher: {editeur}.'),
+    ('librafrica.acces.pour_quoi', 'en', 'Say what for, and for whom.'),
+    ('librafrica.acces.repond', 'en', 'The author answers yes or no.'),
     ('librafrica.acces.sans_page', 'en', 'This format cannot be shown on the page.'),
+    ('librafrica.acces.suite.attente', 'en', 'Request sent'),
+    ('librafrica.acces.suite.non', 'en', 'Declined'),
+    ('librafrica.acces.suite.oui', 'en', 'Accepted'),
     ('librafrica.acces.titre.attente', 'en', 'Closed for now'),
     ('librafrica.acces.titre.bibliotheque', 'en', 'In a library'),
     ('librafrica.acces.titre.date', 'en', 'Opens on {date}'),
@@ -30366,6 +30524,11 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.acces.titre.libre', 'en', 'Open access'),
     ('librafrica.acces.titre.membres', 'en', 'Members only'),
     ('librafrica.acces.titre.personnes', 'en', 'For a few people only'),
+    ('librafrica.acces.titre.signale', 'en', 'Closed for now'),
+    ('librafrica.acces.usage.cours', 'en', 'Teach'),
+    ('librafrica.acces.usage.impr', 'en', 'Print'),
+    ('librafrica.acces.usage.trad', 'en', 'Translate'),
+    ('librafrica.acces.votre_demande', 'en', 'Your request to {nom}'),
     ('librafrica.accueil.a_qui', 'en', 'Who is it for?'),
     ('librafrica.accueil.a_qui_texte', 'en', 'Choose your profession. Each study will tell you what you can do with it.'),
     ('librafrica.accueil.champ', 'en', 'A title, an author, a country…'),
@@ -30431,6 +30594,96 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.citer.copie', 'en', 'Copied'),
     ('librafrica.citer.reference', 'en', 'Reference'),
     ('librafrica.citer.relire', 'en', 'Check it against your school’s rules.'),
+    ('librafrica.contributions.accepte', 'en', 'Your consent has been sent.'),
+    ('librafrica.contributions.acces', 'en', 'Access you have given'),
+    ('librafrica.contributions.c_est_regle', 'en', 'It is settled, reopen the text'),
+    ('librafrica.contributions.chemin', 'en', 'You are here'),
+    ('librafrica.contributions.contributions', 'en', 'Contributions'),
+    ('librafrica.contributions.copie', 'en', 'Read and keep a copy'),
+    ('librafrica.contributions.demandes', 'en', 'A request | {n} request | {n} requests'),
+    ('librafrica.contributions.depuis_compte', 'en', 'Your works, readers’ requests and the access you have given.'),
+    ('librafrica.contributions.droits', 'en', 'A rights issue'),
+    ('librafrica.contributions.duree.30', 'en', '30 days'),
+    ('librafrica.contributions.duree.365', 'en', 'one year'),
+    ('librafrica.contributions.duree.7', 'en', '7 days'),
+    ('librafrica.contributions.etat_envoye.a_confirmer', 'en', 'Your e-mail is not confirmed yet: the text is not closed.'),
+    ('librafrica.contributions.etat_envoye.abandonne', 'en', 'You said it is settled.'),
+    ('librafrica.contributions.etat_envoye.attente', 'en', 'The text is closed. The person who deposited it has 14 days to answer.'),
+    ('librafrica.contributions.etat_envoye.faux', 'en', 'Report dismissed.'),
+    ('librafrica.contributions.etat_envoye.fonde', 'en', 'Issue confirmed. The text stays closed.'),
+    ('librafrica.contributions.etat_envoye.repondu', 'en', 'They have answered. The text stays closed.'),
+    ('librafrica.contributions.etat_envoye.retire', 'en', 'No answer: the text is withdrawn.'),
+    ('librafrica.contributions.etat_recu.a_confirmer', 'en', 'Waiting'),
+    ('librafrica.contributions.etat_recu.abandonne', 'en', 'Settled. Your choices apply again.'),
+    ('librafrica.contributions.etat_recu.attente', 'en', 'The text is closed. Answer before {date}, otherwise it is withdrawn.'),
+    ('librafrica.contributions.etat_recu.faux', 'en', 'Report dismissed. Your choices apply again.'),
+    ('librafrica.contributions.etat_recu.fonde', 'en', 'Issue confirmed. The text stays closed.'),
+    ('librafrica.contributions.etat_recu.repondu', 'en', 'Your answer has been sent. The text stays closed until you agree.'),
+    ('librafrica.contributions.etat_recu.retire', 'en', 'No answer within 14 days: the text is withdrawn.'),
+    ('librafrica.contributions.j_ai_demande', 'en', 'I have asked'),
+    ('librafrica.contributions.jusqu', 'en', 'Read, until {date}'),
+    ('librafrica.contributions.jusqu_copie', 'en', 'Read and keep a copy, until {date}'),
+    ('librafrica.contributions.lire', 'en', 'Read'),
+    ('librafrica.contributions.mes_travaux', 'en', 'My works'),
+    ('librafrica.contributions.mien.copie', 'en', 'Keep a copy:'),
+    ('librafrica.contributions.mien.cours', 'en', 'Use in class'),
+    ('librafrica.contributions.mien.droits', 'en', 'Rights issue:'),
+    ('librafrica.contributions.mien.impr', 'en', 'Print'),
+    ('librafrica.contributions.mien.lire', 'en', 'Read'),
+    ('librafrica.contributions.mien.trad', 'en', 'Translate'),
+    ('librafrica.contributions.non', 'en', 'Not now'),
+    ('librafrica.contributions.objet.copie', 'en', 'asks to keep a copy of “{titre}”.'),
+    ('librafrica.contributions.objet.cours', 'en', 'asks to use “{titre}” in class.'),
+    ('librafrica.contributions.objet.impr', 'en', 'asks to print “{titre}”.'),
+    ('librafrica.contributions.objet.lire', 'en', 'asks to read “{titre}”.'),
+    ('librafrica.contributions.objet.trad', 'en', 'asks to translate “{titre}”.'),
+    ('librafrica.contributions.oui', 'en', 'Yes'),
+    ('librafrica.contributions.ouvert_copie', 'en', 'Access open: reading and protected copy.'),
+    ('librafrica.contributions.ouvert_lire', 'en', 'Access open: reading.'),
+    ('librafrica.contributions.pendant', 'en', 'For'),
+    ('librafrica.contributions.profil', 'en', 'AfricanS profile'),
+    ('librafrica.contributions.referme', 'en', 'Access closed. The saved copy closes too.'),
+    ('librafrica.contributions.refermer', 'en', 'Close access'),
+    ('librafrica.contributions.refuse', 'en', 'Declined, with a polite note.'),
+    ('librafrica.contributions.regle', 'en', 'Thank you. The report is withdrawn.'),
+    ('librafrica.contributions.reponse_partie', 'en', 'Your answer has been sent.'),
+    ('librafrica.contributions.signale_par', 'en', '{qui} ({qualite}) reports “{titre}”.'),
+    ('librafrica.contributions.titre', 'en', 'My contributions'),
+    ('librafrica.contributions.vide', 'en', 'Nothing yet. Your works and readers’ requests will be here.'),
+    ('librafrica.contributions.votre_reponse', 'en', 'Your answer'),
+    ('librafrica.copie.ailleurs', 'en', 'Open as another device'),
+    ('librafrica.copie.appareil', 'en', 'A single device'),
+    ('librafrica.copie.aucune', 'en', 'No copy on this device. When an author allows it, “Keep on this device” is below the text.'),
+    ('librafrica.copie.deplacer', 'en', 'Move my copy'),
+    ('librafrica.copie.deplacer_texte', 'en', 'Sign in on the new device, open the work and keep it. The copy here closes. You can do this twice a year.'),
+    ('librafrica.copie.effacer', 'en', 'Remove from here'),
+    ('librafrica.copie.en_cours', 'en', 'Preparing the copy'),
+    ('librafrica.copie.enregistrer', 'en', 'Save the file'),
+    ('librafrica.copie.envoyez', 'en', 'Send this file to someone: they will not be able to open it.'),
+    ('librafrica.copie.essayez', 'en', 'Try the protection yourself:'),
+    ('librafrica.copie.fermer', 'en', 'The author can close it'),
+    ('librafrica.copie.franchise', 'en', 'A protected copy only opens on the reader’s device. Nothing prevents a photo of the screen: the name and date on every page show where it came from.'),
+    ('librafrica.copie.gardee', 'en', 'Copy kept on this device'),
+    ('librafrica.copie.garder', 'en', 'Keep on this device'),
+    ('librafrica.copie.ici', 'en', 'Open here'),
+    ('librafrica.copie.lire', 'en', 'Read'),
+    ('librafrica.copie.mes_copies', 'en', 'My saved copies'),
+    ('librafrica.copie.mes_copies_texte', 'en', 'They open on this device, even offline.'),
+    ('librafrica.copie.nouveau', 'en', 'New phone or computer?'),
+    ('librafrica.copie.ouvert', 'en', 'Opened. “{titre}”, {auteur}. This is your device.'),
+    ('librafrica.copie.personne', 'en', 'One person'),
+    ('librafrica.copie.personnelle', 'en', 'Personal copy'),
+    ('librafrica.copie.recu', 'en', 'Open a file you received'),
+    ('librafrica.copie.refus.ailleurs', 'en', 'Refused. This copy belongs to another person or another device.'),
+    ('librafrica.copie.refus.connexion', 'en', 'Sign in to your account to open this copy.'),
+    ('librafrica.copie.refus.fermee', 'en', 'This copy is closed. The author has closed it, or you kept it on another device.'),
+    ('librafrica.copie.refus.illisible', 'en', 'This file is not a Librafrica copy.'),
+    ('librafrica.copie.refus.navigateur', 'en', 'This browser does not support protected copies.'),
+    ('librafrica.copie.refus.reconnecter', 'en', 'Go online to open this copy: we need to check that the author still allows it.'),
+    ('librafrica.copie.refus.suspendue', 'en', 'A rights question has been raised about this text. Your copy is waiting for the answer.'),
+    ('librafrica.copie.sans_reseau', 'en', 'Offline until {date}'),
+    ('librafrica.copie.texte', 'en', 'A protected copy stays on this device. Sent by e-mail, it does not open for anyone else.'),
+    ('librafrica.copie.titre', 'en', 'Read offline'),
     ('librafrica.decors.banco', 'en', 'Mud-brick wall'),
     ('librafrica.decors.bogolan', 'en', 'Bogolan'),
     ('librafrica.decors.bois', 'en', 'Wood'),
@@ -30679,6 +30932,23 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.domaines.terre', 'en', 'Land and rights'),
     ('librafrica.domaines.vie', 'en', 'Decentralisation and public life'),
     ('librafrica.domaines.ville', 'en', 'Cities and housing'),
+    ('librafrica.droits.choisir', 'en', 'Choose'),
+    ('librafrica.droits.code_texte', 'en', 'A code has been sent to {courriel}. The text closes when you confirm it.'),
+    ('librafrica.droits.motif', 'en', 'What is the issue?'),
+    ('librafrica.droits.qualite.auteur', 'en', 'The author'),
+    ('librafrica.droits.qualite.cite', 'en', 'A person named in the text'),
+    ('librafrica.droits.qualite.coauteur', 'en', 'A co-author'),
+    ('librafrica.droits.qualite.commanditaire', 'en', 'Whoever commissioned the study'),
+    ('librafrica.droits.qualite.editeur', 'en', 'The publisher or journal'),
+    ('librafrica.droits.recu', 'en', 'Report received, the text is closed. A copy is on its way to your e-mail.'),
+    ('librafrica.droits.signaler', 'en', 'Report a rights issue'),
+    ('librafrica.droits.suite', 'en', 'The text is closed as soon as your e-mail is confirmed. The person who deposited it has 14 days to answer. Without an answer, the text is withdrawn.'),
+    ('librafrica.droits.titre', 'en', 'A rights issue?')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('librafrica.droits.vous_etes', 'en', 'You are'),
+    ('librafrica.droits.vrai', 'en', 'I declare that this is true.'),
     ('librafrica.echelles.pays', 'en', 'A country'),
     ('librafrica.echelles.plusieurs', 'en', 'Several countries'),
     ('librafrica.echelles.region', 'en', 'A region'),
@@ -30753,6 +31023,23 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.impression.par', 'en', 'by {nom}'),
     ('librafrica.impression.signature', 'en', 'Librafrica, AfricanS network'),
     ('librafrica.impression.texte_entier', 'en', 'The full text: africans-world.org/bibliotheque/numerique'),
+    ('librafrica.lecture.agrandir', 'en', 'Enlarge the text'),
+    ('librafrica.lecture.consulte', 'en', 'Read by {nom}'),
+    ('librafrica.lecture.consulte_ici', 'en', 'Read online'),
+    ('librafrica.lecture.demander', 'en', 'Ask for a copy'),
+    ('librafrica.lecture.erreur', 'en', 'This text will not open. Try again in a moment.'),
+    ('librafrica.lecture.ferme', 'en', 'This text is closed.'),
+    ('librafrica.lecture.garder', 'en', 'Keep a copy?'),
+    ('librafrica.lecture.imprimer', 'en', 'Print'),
+    ('librafrica.lecture.ouvre', 'en', 'The text is opening.'),
+    ('librafrica.lecture.pages', 'en', '{n} page | {n} pages'),
+    ('librafrica.lecture.partie', 'en', 'Your request has been sent. The author answers yes or no.'),
+    ('librafrica.lecture.pas_de_copie', 'en', 'The author does not allow copies.'),
+    ('librafrica.lecture.pied', 'en', '© {auteur}. No reproduction without the author’s consent, except a short quotation with their name.'),
+    ('librafrica.lecture.reduire', 'en', 'Shrink the text'),
+    ('librafrica.lecture.refus', 'en', 'The author has said no for now.'),
+    ('librafrica.lecture.retour', 'en', 'Back to the record'),
+    ('librafrica.lecture.un_clic', 'en', 'One click is enough. The author receives your request and answers in private.'),
     ('librafrica.meta', 'en', 'Dissertations, theses, studies and works about Africa and its diaspora, put online by their authors. Search by country, subject, author or profession.'),
     ('librafrica.metiers.admin', 'en', 'Government'),
     ('librafrica.metiers.asso', 'en', 'Association'),
@@ -30801,10 +31088,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.recherche.mots.dechets', 'en', 'Déchets'),
     ('librafrica.recherche.mots.ecole', 'en', 'École'),
     ('librafrica.recherche.mots.inondation', 'en', 'Inondation'),
-    ('librafrica.recherche.mots.sante', 'en', 'Santé')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('librafrica.recherche.mots.sante', 'en', 'Santé'),
     ('librafrica.recherche.mots.terre', 'en', 'Terre'),
     ('librafrica.recherche.nom', 'en', 'Search for a study or a work'),
     ('librafrica.recherche.ou.auteur', 'en', 'author'),
@@ -31162,7 +31446,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.cadence_aide.ponctuelle', 'en', 'No recurrence declared: no schedule alerts.'),
     ('media.cadence_aide.quotidienne', 'en', 'One episode expected every day, alert 6 hours before the deadline.'),
     ('media.cadence_courte.hebdomadaire', 'en', 'Weekly'),
-    ('media.cadence_courte.mensuelle', 'en', 'Monthly'),
+    ('media.cadence_courte.mensuelle', 'en', 'Monthly')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.cadence_courte.ponctuelle', 'en', 'One-off'),
     ('media.cadence_courte.quotidienne', 'en', 'Daily'),
     ('media.carte_contenu.lire', 'en', 'Play {titre}'),
@@ -31304,10 +31591,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.gestion_equipe.retirer', 'en', 'Remove this person'),
     ('media.gestion_equipe.suffixe_ordinal.few', 'en', 'rd'),
     ('media.gestion_equipe.suffixe_ordinal.many', 'en', 'th'),
-    ('media.gestion_equipe.suffixe_ordinal.one', 'en', 'st')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('media.gestion_equipe.suffixe_ordinal.one', 'en', 'st'),
     ('media.gestion_equipe.suffixe_ordinal.other', 'en', 'th'),
     ('media.gestion_equipe.suffixe_ordinal.two', 'en', 'nd'),
     ('media.gestion_equipe.suffixe_ordinal.zero', 'en', 'th'),
@@ -31665,7 +31949,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.proposer_media.theme_phare', 'en', 'Main theme'),
     ('media.proposition_support.en_attente_decision', 'en', 'awaiting a decision'),
     ('media.proposition_support.succes_texte', 'en', 'It is {attente} by the {nom} team. Nothing is published until a decision is made. Track its progress from {lien}.'),
-    ('media.proposition_support.vos_propositions', 'en', 'your submissions'),
+    ('media.proposition_support.vos_propositions', 'en', 'your submissions')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.rangee_contenus.precedents', 'en', 'Previous items'),
     ('media.rangee_contenus.suivants', 'en', 'Next items'),
     ('media.reactions.je_n_aime_pas', 'en', 'Dislike'),
@@ -31807,10 +32094,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.appli.titre', 'en', 'Everywhere with you'),
     ('menu.appli.web', 'en', 'On the web'),
     ('menu.apps.africalive.description', 'en', 'Live events for integration and entrepreneurship in Africa'),
-    ('menu.apps.africalive.label', 'en', 'Africalive')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('menu.apps.africalive.label', 'en', 'Africalive'),
     ('menu.apps.africans_international.description', 'en', 'Innovations and entrepreneurship'),
     ('menu.apps.africans_international.label', 'en', 'Africans International'),
     ('menu.apps.africonnect.description', 'en', 'Reuniting people who have lost touch'),
@@ -32168,7 +32452,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.nouvelle_fiche.hors_perimetre', 'en', 'Territory outside Afripulse''s scope'),
     ('opportunite.nouvelle_fiche.hors_perimetre_texte', 'en', 'Afripulse only covers the 54 African territories (ISO 2 codes).'),
     ('opportunite.nouvelle_fiche.justification', 'en', 'Justification (optional)'),
-    ('opportunite.nouvelle_fiche.justification_placeholder', 'en', 'Briefly explain your sources…'),
+    ('opportunite.nouvelle_fiche.justification_placeholder', 'en', 'Briefly explain your sources…')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.nouvelle_fiche.proposez_modification', 'en', 'Suggest an edit from the territory page instead.'),
     ('opportunite.nouvelle_fiche.selectionnez_territoire', 'en', 'Select an African territory'),
     ('opportunite.nouvelle_fiche.soumettre', 'en', 'Submit for moderation'),
@@ -32310,10 +32597,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.sites.titre', 'en', 'Tourist sites'),
     ('opportunite.sites.tous_types', 'en', 'All types'),
     ('opportunite.sites.tous_villages', 'en', 'All villages'),
-    ('opportunite.sites.toutes_villes', 'en', 'All cities')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('opportunite.sites.toutes_villes', 'en', 'All cities'),
     ('opportunite.sous_types.agriculture_touristique', 'en', 'Agritourism'),
     ('opportunite.sous_types.bar_maquis', 'en', 'Bar / Maquis'),
     ('opportunite.sous_types.discotheque', 'en', 'Nightclub'),
@@ -32671,7 +32955,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('publications.element.site.article', 'en', 'a tourist site'),
     ('publications.element.site.label', 'en', 'Site'),
     ('publications.element.site.pied', 'en', 'Tourist site'),
-    ('publications.media.chaine_tv.badge', 'en', 'Channel'),
+    ('publications.media.chaine_tv.badge', 'en', 'Channel')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('publications.media.chaine_tv.verbe', 'en', 'shared a TV channel'),
     ('publications.media.emission_radio.badge', 'en', 'Radio show'),
     ('publications.media.emission_radio.verbe', 'en', 'shared a radio show'),
@@ -32813,10 +33100,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.liste.zones.afrique', 'en', 'Africa'),
     ('sabbatique.liste.zones.hors_afrique', 'en', 'Outside Africa'),
     ('sabbatique.liste.zones.tout', 'en', 'Worldwide'),
-    ('sabbatique.mes_echanges.gerer', 'en', 'Manage applications')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('sabbatique.mes_echanges.gerer', 'en', 'Manage applications'),
     ('sabbatique.mes_echanges.nb_candidatures', 'en', 'no applications | {n} application | {n} applications'),
     ('sabbatique.mes_echanges.proposer', 'en', 'Propose a project'),
     ('sabbatique.mes_echanges.vide', 'en', 'You have not proposed a sabbatical exchange project yet.'),
@@ -33174,7 +33458,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.notifications.types.contact', 'en', 'Contacts'),
     ('social.notifications.types.coordonnees_partagees', 'en', 'Africonnect: shared details'),
     ('social.notifications.types.correspondance_archivee', 'en', 'Africonnect: archived matches'),
-    ('social.notifications.types.defaut', 'en', 'Notification'),
+    ('social.notifications.types.defaut', 'en', 'Notification')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.notifications.types.demande_retrait', 'en', 'Africonnect: removal requests'),
     ('social.notifications.types.engagement_badge_debloque', 'en', 'Badges'),
     ('social.notifications.types.engagement_cadeau_recu', 'en', 'Gifts received'),
@@ -33316,10 +33603,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.decentralisation', 'en', 'Decentralisation'),
     ('themes.noms.democratie', 'en', 'Democracy'),
     ('themes.noms.demographie', 'en', 'Demography'),
-    ('themes.noms.desertification_degradation_terres', 'en', 'Desertification and land degradation')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('themes.noms.desertification_degradation_terres', 'en', 'Desertification and land degradation'),
     ('themes.noms.dette_publique', 'en', 'Public debt'),
     ('themes.noms.developpement_rural', 'en', 'Rural development'),
     ('themes.noms.diaspora_afrodescendants', 'en', 'Diaspora and people of African descent'),
@@ -33677,7 +33961,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.ideaforces.sous_titre', 'en', 'Sharing ideas and directions on development challenges'),
     ('universite.gouvernance.ideaforces.vide', 'en', 'Published proposals will appear here.'),
     ('universite.gouvernance.index.aucune', 'en', 'No contributions yet'),
-    ('universite.gouvernance.index.contributions', 'en', 'Contributions'),
+    ('universite.gouvernance.index.contributions', 'en', 'Contributions')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.index.dernieres', 'en', 'Latest contributions'),
     ('universite.gouvernance.index.espaces_titre', 'en', 'The three citizen spaces'),
     ('universite.gouvernance.index.explorer', 'en', 'Explore'),
@@ -33819,10 +34106,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.modale_ideaforces.urgences.elevee', 'en', 'High'),
     ('universite.gouvernance.modale_ideaforces.urgences.faible', 'en', 'Low'),
     ('universite.gouvernance.niveaux.impact.exemplaire', 'en', 'Exemplary'),
-    ('universite.gouvernance.niveaux.impact.faible', 'en', 'Modest')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.niveaux.impact.faible', 'en', 'Modest'),
     ('universite.gouvernance.niveaux.impact.fort', 'en', 'Strong'),
     ('universite.gouvernance.partage.email', 'en', 'Email'),
     ('universite.gouvernance.partage.partager_mur', 'en', 'Share on the wall'),

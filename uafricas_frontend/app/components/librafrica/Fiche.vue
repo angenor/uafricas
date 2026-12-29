@@ -94,7 +94,7 @@ const BOUTON = 'inline-flex min-h-[46px] items-center gap-2 rounded border borde
     </header>
 
     <div class="mx-auto grid max-w-[1160px] items-start gap-7 px-4 pt-6 pb-10 md:px-6 md:pt-9 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-[50px] [&_h2]:font-(family-name:--font-af-titre) [&_h2]:leading-tight [&_h2]:text-af-chocolat-fonce">
-      <LibrafricaAcces :fiche="fiche" @auteur="monDepot = $event" class="lg:sticky lg:top-[calc(var(--spacing-af-barre)+96px)] lg:order-2 lg:-mt-[84px]" />
+      <LibrafricaAcces :fiche="fiche" @auteur="monDepot = $event" @ferme="refresh()" class="lg:sticky lg:top-[calc(var(--spacing-af-barre)+96px)] lg:order-2 lg:-mt-[84px]" />
 
       <div class="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-[22px]">
         <div class="flex flex-wrap gap-3">
