@@ -52,7 +52,7 @@ fn reglage(min: f64, max: f64) -> (f64, f64) {
 }
 
 /// Les cartes des titres demandés, dans l'ordre demandé.
-async fn cartes(pool: &PgPool, ids: &[Uuid]) -> Result<Vec<(Uuid, Carte)>, ApiErreur> {
+pub(crate) async fn cartes(pool: &PgPool, ids: &[Uuid]) -> Result<Vec<(Uuid, Carte)>, ApiErreur> {
     let mut l: Vec<_> = titres_en_ligne(pool).await?.into_iter().filter(|t| ids.contains(&t.id)).collect();
     l.sort_by_key(|t| ids.iter().position(|i| *i == t.id));
     Ok(l.into_iter().map(|t| (t.id, t.carte(None))).collect())

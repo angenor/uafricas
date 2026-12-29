@@ -956,6 +956,16 @@
         "1": "Lisez le résultat",
         "2": "Comparez avec ce que vous voyez",
         "3": "Donnez votre avis"
+      },
+      "partage": {
+        "1": "Vous réunissez de 4 à 20 lecteurs",
+        "2": "Chacun lit sa part",
+        "3": "Trois lignes chacun, et la synthèse est faite"
+      },
+      "langue": {
+        "1": "Choisissez votre langue",
+        "2": "Lisez le résumé à voix haute",
+        "3": "L’auteur donne son accord"
       }
     },
     "titre": "Faire vivre un travail",
@@ -1074,7 +1084,8 @@
     "quoi_place": "À l’école, pour…",
     "public": "Votre nom et votre phrase paraissent sur la fiche.",
     "merci": "Merci. L’auteur va le savoir.",
-    "retire": "C’est retiré."
+    "retire": "C’est retiré.",
+    "plusieurs": "Lire à plusieurs"
   },
   "adopter": {
     "titre": "Adopter un travail",
@@ -1215,5 +1226,139 @@
     "fort": "Une traduction trop forte",
     "cote": "Une traduction à côté du sujet",
     "garde": "C’est enregistré."
+  },
+  "partage": {
+    "texte": "Personne n’a le temps de lire {pages} pages. À {n}, si.",
+    "compte": "{n} lecteurs, {pages} pages chacun, environ {minutes} minutes",
+    "lecteurs": "lecteurs",
+    "choisir": "Choisir une part",
+    "part": "Prendre les pages {de} à {a}",
+    "part_prise": "Pages {de} à {a}, déjà prises",
+    "part_mienne": "Pages {de} à {a}, votre part",
+    "touchez": "Touchez une part pour la prendre. Le chiffre est sa première page.",
+    "prises": "{n} part prise. Invitez les autres. | {n} part prise. Invitez les autres. | {n} parts prises. Invitez les autres.",
+    "tout_pris": "Tout est pris. Chacun écrit trois lignes, et le groupe a sa synthèse.",
+    "finie": "Tout est lu. Voici ce que le groupe en retient.",
+    "votre_part": "Votre part : pages {de} à {a}",
+    "jusqu": "Elle est à vous jusqu’au {date}. Après, un autre lecteur peut la reprendre.",
+    "trois_lignes": "Trois lignes : ce que dit votre part",
+    "ligne": "Ligne {n}",
+    "donner_lignes": "Donner mes trois lignes",
+    "rendre": "Rendre ma part",
+    "synthese": "La synthèse du groupe",
+    "deja_lu": "Déjà lu",
+    "pages": "Pages {de} à {a}",
+    "inviter": "Inviter des lecteurs",
+    "arreter": "Arrêter cette lecture",
+    "absente": "Cette lecture n’existe plus. Vous pouvez en former une autre.",
+    "combien_pages": "Combien de pages a-t-il ?",
+    "combien": "Combien êtes-vous ?",
+    "manque_pages": "Dites combien de pages il a : au moins une par lecteur.",
+    "invitation": "Nous lisons un travail à plusieurs. Il te revient une part."
+  },
+  "langue": {
+    "texte": "Ceux que le travail concerne ne lisent pas tous le français. Prêtez votre voix.",
+    "votre": "Votre langue",
+    "nom": {
+      "wo": "Wolof",
+      "ff": "Pulaar",
+      "bm": "Bambara",
+      "mos": "Mooré",
+      "ha": "Haoussa",
+      "ln": "Lingala",
+      "kg": "Kikongo",
+      "sw": "Swahili",
+      "ht": "Créole haïtien",
+      "mg": "Malgache",
+      "ee": "Éwé"
+    },
+    "une_autre": "Autre langue",
+    "laquelle": "Laquelle ?",
+    "enregistrer": "Enregistrer ma voix",
+    "arreter": "Arrêter ({s} s)",
+    "recommencer": "Recommencer",
+    "ecrivez": "Ou écrivez-la",
+    "donner": "Donner ma version",
+    "manque": "Enregistrez ou écrivez d’abord.",
+    "manque_langue": "Dites quelle langue.",
+    "sans_micro": "Le micro n’est pas disponible ici. Écrivez votre version.",
+    "attente": "Votre version attend l’accord de l’auteur. Elle paraîtra sur la fiche dès qu’il aura dit oui.",
+    "acceptee": "Votre version est sur la fiche.",
+    "autre_langue": "Une autre langue",
+    "sans_resume": "Ce titre n’a pas encore de résumé à dire. Choisissez-en un autre.",
+    "ecouter": "Écouter",
+    "absente": "Cette voix n’est plus là.",
+    "titre": "Dans d’autres langues",
+    "par": "Voix de {nom}"
+  },
+  "cherche": {
+    "un_travail": "Un travail ou une œuvre",
+    "un_travail_texte": "Une thèse, une étude, un roman. Celui qui l’a vous répond.",
+    "document": "Le document cherché",
+    "place": "Son titre, son auteur ou son sujet",
+    "envoyer": "Envoyer ma demande",
+    "deja": "Déjà dans la bibliothèque",
+    "ils": "Ils cherchent un document",
+    "vide": "Personne ne cherche de document en ce moment. Dites ce que vous cherchez : un membre l’a peut-être.",
+    "lancee": "C’est lancé. Vous serez prévenu à la première réponse.",
+    "etape": {
+      "1": "Vous demandez",
+      "2": "Un membre répond",
+      "3": "C’est retrouvé"
+    },
+    "etape_texte": {
+      "1": "Le document, et pourquoi.",
+      "2": "Il dit où il se trouve. Vous seul le lisez.",
+      "3": "Vous le dites, et ceux qui ont aidé l’apprennent."
+    },
+    "qui": {
+      "per": "Une personne",
+      "mai": "Une mairie",
+      "min": "Un ministère",
+      "uni": "Une université, une école",
+      "aso": "Une association"
+    },
+    "cherche": {
+      "travail": "Cherche un travail",
+      "etude": "Cherche une étude",
+      "oeuvre": "Cherche une œuvre",
+      "perdu": "Cherche un titre perdu"
+    },
+    "genre": {
+      "travail": "Un travail : thèse, mémoire, article",
+      "etude": "Une étude commandée",
+      "oeuvre": "Une œuvre : roman, conte, essai",
+      "perdu": "Un titre perdu, introuvable"
+    },
+    "plutot": "C’est plutôt",
+    "pourquoi": "Pourquoi le cherchez-vous ?",
+    "sans_nom": "Votre nom ne paraît pas. Les réponses ne sont vues que par vous.",
+    "la_votre": "Votre demande",
+    "retrouve": "Retrouvé",
+    "je_sais": "Je sais où il est",
+    "ou": "Où se trouve-t-il ?",
+    "ou_place": "Une bibliothèque, un lien, le nom de l’auteur",
+    "piste_privee": "Seule cette personne lit votre réponse. Ni courriel ni téléphone.",
+    "prevenue": "Merci. La personne est prévenue.",
+    "piste_envoyee": "Piste envoyée",
+    "je_l_ai_trouve": "Je l’ai trouvé",
+    "retirer": "Retirer ma demande"
+  },
+  "participations": {
+    "a_decider": "Des voix pour vos travaux",
+    "a_dit": "{qui} a dit dans sa langue le résumé de",
+    "accepter": "Mettre sur la fiche",
+    "en_ligne": "Cette version est sur la fiche.",
+    "ecartee": "Cette version ne paraîtra pas.",
+    "lectures": "Mes lectures à plusieurs",
+    "finie": "La synthèse est prête",
+    "avant": "Vos trois lignes avant le {date}",
+    "faites": "{n} parts lues sur {total}",
+    "voix": "Mes voix",
+    "etat": {
+      "attente": "Attend l’auteur",
+      "acceptee": "En ligne",
+      "refusee": "Pas retenue"
+    }
   }
 }

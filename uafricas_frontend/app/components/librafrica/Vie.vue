@@ -45,6 +45,8 @@ const LIEN = 'inline-flex min-h-11 items-center text-af-atone underline underlin
     <h2 class="mb-[18px] text-[28px]">{{ t('librafrica.vie.titre', { ce: ce(fiche) }) }}</h2>
     <div class="grid grid-cols-2 gap-2.5 md:grid-cols-4">
       <NuxtLink v-if="fiche.trouve" :to="vers('vrai')" :class="TUILE"><LibrafricaIcone nom="vrai" :class="ROND" />{{ t('librafrica.vrai.tuile') }}</NuxtLink>
+      <NuxtLink v-if="fiche.trouve && !vie?.a_reconnaitre" :to="vers('langue')" :class="TUILE"><LibrafricaIcone nom="langue" :class="ROND" />{{ t('librafrica.activites.nom.langue') }}</NuxtLink>
+      <NuxtLink :to="vers('partage')" :class="TUILE"><LibrafricaIcone nom="partage" :class="ROND" />{{ t('librafrica.vie.plusieurs') }}</NuxtLink>
       <NuxtLink :to="vers('adopter')" :class="TUILE"><LibrafricaIcone nom="adopter" :class="ROND" />{{ t('librafrica.vie.adopter') }}{{ vie?.promesses.length ? ` · ${vie.promesses.length}` : '' }}</NuxtLink>
       <button v-if="!auteur" type="button" :class="TUILE" @click="ouvrir"><LibrafricaIcone nom="concours" :class="ROND" />{{ t(feminin(fiche) ? 'librafrica.vie.servi_f' : 'librafrica.vie.servi') }}{{ vie?.usages.length ? ` · ${vie.usages.length}` : '' }}</button>
       <button v-if="vie?.a_reconnaitre" type="button" :class="TUILE" @click="mien = true"><LibrafricaIcone nom="etu" :class="ROND" />{{ t('librafrica.vie.mien') }}</button>
@@ -65,6 +67,11 @@ const LIEN = 'inline-flex min-h-11 items-center text-af-atone underline underlin
           <p class="flex flex-wrap items-center gap-x-4 text-af-atone">{{ t('librafrica.vie.par', { nom: x.qui, date: formaterDate(x.le) }) }}<button type="button" :class="LIEN" :disabled="enCours" @click="agir('usage', x)">{{ t(x.mien ? 'librafrica.questions.retirer' : 'librafrica.questions.signaler') }}</button></p>
         </li>
       </ul>
+    </template>
+
+    <template v-if="vie?.voix.length">
+      <h3 class="mt-7 mb-1 font-(family-name:--font-af-titre) text-[22px] leading-tight text-af-chocolat-fonce">{{ t('librafrica.langue.titre') }}</h3>
+      <ul><li v-for="x in vie.voix" :key="x.id" class="border-af-bordure py-3 not-first:border-t"><LibrafricaVoix v-bind="x" /><p class="flex flex-wrap items-center gap-x-4 text-af-atone">{{ t('librafrica.langue.par', { nom: x.qui }) }}<button type="button" :class="LIEN" :disabled="enCours" @click="agir('voix', x)">{{ t(x.mien ? 'librafrica.questions.retirer' : 'librafrica.questions.signaler') }}</button></p></li></ul>
     </template>
 
     <template v-if="vie && (vie.avis.oui || vie.avis.non)">

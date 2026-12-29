@@ -56,7 +56,7 @@ pub async fn vie(pool: web::Data<PgPool>, req: HttpRequest, chemin: web::Path<Uu
     let p = pool.get_ref();
     let (id, moi) = (chemin.into_inner(), extraire_utilisateur_id(&req));
     en_ligne(p, id).await?;
-    let (usages, promesses, avis, a_reconnaitre): (Value, Value, Value, bool) = sqlx::query_as(&format!(
+    let (usages, promesses, avis, voix, a_reconnaitre): (Value, Value, Value, Value, bool) = sqlx::query_as(&format!(
         "SELECT COALESCE((SELECT jsonb_agg(jsonb_build_object('id', x.id, 'qui', {NOM}, 'lieu', x.lieu, 'texte', x.texte, 'le', x.created_at,
                           'mien', x.membre_id IS NOT DISTINCT FROM $2) ORDER BY x.created_at DESC)
                   FROM media_content.librafrica_usage x JOIN iam.utilisateur u ON u.id = x.membre_id
@@ -74,16 +74,21 @@ pub async fn vie(pool: web::Data<PgPool>, req: HttpRequest, chemin: web::Path<Uu
                    FROM (SELECT DISTINCT ON (x.membre_id) x.*, {NOM} AS qui FROM media_content.librafrica_avis x JOIN iam.utilisateur u ON u.id = x.membre_id
                           WHERE x.livre_id = $1 AND x.masque_le IS NULL AND x.retire_le IS NULL AND u.deleted_at IS NULL
                           ORDER BY x.membre_id, x.annee DESC) x),
+                -- Dans d'autres langues : seulement ce que l'auteur a accepté.
+                COALESCE((SELECT jsonb_agg(jsonb_build_object('id', x.id, 'qui', {NOM}, 'langue', x.langue, 'texte', x.texte, 'son', x.fichier IS NOT NULL,
+                          'mien', x.membre_id IS NOT DISTINCT FROM $2) ORDER BY x.decide_le DESC)
+                  FROM media_content.librafrica_voix x JOIN iam.utilisateur u ON u.id = x.membre_id
+                 WHERE x.livre_id = $1 AND x.etat = 'acceptee' AND x.masque_le IS NULL AND x.retire_le IS NULL AND u.deleted_at IS NULL), '[]'),
                 (SELECT NOT EXISTS (SELECT 1 FROM media_content.librafrica_depot d WHERE d.livre_id = $1 AND d.remplace_le IS NULL))"
     ))
     .bind(id)
     .bind(moi)
     .fetch_one(p)
     .await?;
-    Ok(ok(json!({ "usages": usages, "promesses": promesses, "avis": avis, "a_reconnaitre": a_reconnaitre })))
+    Ok(ok(json!({ "usages": usages, "promesses": promesses, "avis": avis, "voix": voix, "a_reconnaitre": a_reconnaitre })))
 }
 
-async fn pas_trop(pool: &PgPool, table: &str, moi: Uuid) -> Result<(), ApiErreur> {
+pub(crate) async fn pas_trop(pool: &PgPool, table: &str, moi: Uuid) -> Result<(), ApiErreur> {
     let n: i64 = sqlx::query_scalar(&format!(
         "SELECT COUNT(*) FROM media_content.{table} WHERE membre_id = $1 AND created_at > NOW() - INTERVAL '24 hours'"
     ))
@@ -211,6 +216,8 @@ fn geste(genre: &str) -> Result<(&'static str, &'static str), ApiErreur> {
         "usage" => Ok(("librafrica_usage", "texte")),
         "promesse" => Ok(("librafrica_promesse", "nom")),
         "avis" => Ok(("librafrica_avis", "COALESCE(texte, avis)")),
+        "voix" => Ok(("librafrica_voix", "COALESCE(texte, langue)")),
+        "recherche" => Ok(("librafrica_recherche", "texte")),
         _ => Err(ApiErreur::NonTrouve("Rien ici.".into())),
     }
 }
@@ -219,6 +226,10 @@ fn geste(genre: &str) -> Result<(&'static str, &'static str), ApiErreur> {
 pub async fn retirer(pool: web::Data<PgPool>, req: HttpRequest, chemin: web::Path<(String, Uuid)>) -> Result<HttpResponse, ApiErreur> {
     let (genre, id) = chemin.into_inner();
     let moi = membre_actif(pool.get_ref(), &req).await?;
+    if genre == "voix" {
+        // Le son s'efface avec elle.
+        return super::librafrica_lecture::retirer_voix(pool, req, web::Path::from(id)).await;
+    }
     let (table, _) = geste(&genre)?;
     let n = sqlx::query(&format!("UPDATE media_content.{table} SET retire_le = NOW() WHERE id = $1 AND membre_id = $2 AND retire_le IS NULL"))
         .bind(id)

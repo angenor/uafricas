@@ -43,7 +43,8 @@ const versTitre = (ref: string) => ({ path: PAGE, query: { titre: ref } })
 /** Mes questions, sujets et alertes comptent aussi. `null` : pas encore lus. */
 const suivis = ref<boolean | null>(null)
 const recus = ref<boolean | null>(null)
-const vide = computed(() => suivis.value === false && recus.value === false && !!c.value && Object.values(c.value).every(x => !x.length))
+const participe = ref<boolean | null>(null)
+const vide = computed(() => suivis.value === false && recus.value === false && participe.value === false && !!c.value && Object.values(c.value).every(x => !x.length))
 const deLecture = (o: string) => o === 'lire' || o === 'copie'
 useHead({ title: () => `${t('librafrica.contributions.titre')} | Librafrica` })
 const H2 = 'mt-9 mb-3 font-(family-name:--font-af-titre) text-[28px] leading-tight text-af-chocolat-fonce'
@@ -85,6 +86,8 @@ const LIEN = 'inline-flex min-h-11 items-center font-semibold text-af-chocolat u
           </li>
         </ul>
       </section>
+
+      <LibrafricaParticipations @lu="participe = $event" />
 
       <section v-if="c.signalements_recus.length">
         <h2 :class="H2">{{ t('librafrica.contributions.droits') }}</h2>

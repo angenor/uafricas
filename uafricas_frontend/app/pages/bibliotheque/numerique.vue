@@ -20,12 +20,12 @@ const lecture = computed(() => !!reference.value && route.query.vue === 'lire')
 const lu = (cle: string) => (typeof route.query[cle] === 'string' ? route.query[cle] as string : '')
 const territoire = computed(() => (/^[a-z]{2}$/i.test(lu('territoire')) ? lu('territoire').toLowerCase() : ''))
 /** Écrans qui parlent d'un titre choisi : `?vue=adopter&titre=…`. */
-const surTitre = computed(() => (['adopter', 'vrai'] as const).find(v => v === lu('vue')))
+const surTitre = computed(() => (['adopter', 'vrai', 'partage', 'langue'] as const).find(v => v === lu('vue')))
 const ecran = computed(() => {
   if (lu('reprendre')) return 'reprendre'
   if (surTitre.value) return surTitre.value
   if (reference.value) return 'fiche'
-  const seul = (['contributions', 'copies', 'demandes', 'sujet', 'activites', 'deviner', 'clair', 'cousins', 'concours'] as const).find(v => v === lu('vue'))
+  const seul = (['contributions', 'copies', 'demandes', 'sujet', 'activites', 'deviner', 'clair', 'cousins', 'concours', 'cherche', 'perdu'] as const).find(v => v === lu('vue'))
   if (seul) return seul
   if (lu('vue') === 'partager' || lu('depot') || lu('accord') || lu('signer')) return 'depot'
   if (territoire.value || lu('vue') === 'pays') return 'pays'
@@ -73,6 +73,9 @@ useOuvrirDepuisAdresse(partager, 'deposer')
     <LibrafricaCousins v-else-if="ecran === 'cousins'" />
     <LibrafricaEncoreVrai v-else-if="ecran === 'vrai'" />
     <LibrafricaConcours v-else-if="ecran === 'concours'" />
+    <LibrafricaPartage v-else-if="ecran === 'partage'" />
+    <LibrafricaLangue v-else-if="ecran === 'langue'" />
+    <LibrafricaCherche v-else-if="ecran === 'cherche' || ecran === 'perdu'" />
     <div v-else-if="ecran === 'reprendre'" class="mx-auto w-full max-w-[760px] px-4 pt-10 pb-16 md:px-6 md:pt-[50px]"><h1 class="mb-6 font-(family-name:--font-af-titre) text-[clamp(34px,5vw,52px)] leading-tight text-af-chocolat-fonce">{{ t('librafrica.mien.titre') }}</h1><LibrafricaMonTravail :key="lu('reprendre')" :livre="lu('reprendre')" entier /></div>
     <LibrafricaFiche v-else-if="reference" :key="reference" :reference="reference" />
     <LibrafricaContributions v-else-if="ecran === 'contributions'" />

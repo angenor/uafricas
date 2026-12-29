@@ -6,7 +6,7 @@
 export const INSTITUTIONS_LIBRAFRICA = ['mairie', 'universite', 'ecole', 'radio', 'association', 'cooperative'] as const
 export const PROMESSES_LIBRAFRICA = ['catalogue', 'reunion', 'essai', 'inviter', 'feuille'] as const
 
-export type GesteLibrafrica = 'usage' | 'promesse' | 'avis'
+export type GesteLibrafrica = 'usage' | 'promesse' | 'avis' | 'voix' | 'recherche'
 export interface UsageLibrafrica { id: string, qui: string, lieu: string, texte: string, le: string, mien: boolean }
 export interface PromesseLibrafrica { id: string, par: string, qui: string, nom: string, promesse: string, resultat: string | null, le: string, mien: boolean }
 export interface VieLibrafrica {
@@ -14,6 +14,8 @@ export interface VieLibrafrica {
   promesses: PromesseLibrafrica[]
   /** Un avis par personne, le plus récent. `mien` : celui de cette année. */
   avis: { oui: number, non: number, nsp: number, mien: 'oui' | 'non' | 'nsp' | null, textes: { id: string, qui: string, texte: string, le: string, mien: boolean }[] }
+  /** Le résumé dans d'autres langues : seulement ce que l'auteur a accepté. */
+  voix: { id: string, qui: string, langue: string, texte: string | null, son: boolean, mien: boolean }[]
   /** Personne n'a encore signé pour ce titre : son auteur peut le reprendre. */
   a_reconnaitre: boolean
 }

@@ -47,15 +47,18 @@ export function useDepotLibrafrica() {
   const { t, locale } = useI18n({ useScope: 'global' })
 
   /** Le jeton est renouvelé une fois sur 401. */
-  async function appel<T>(chemin: string, options: { method?: 'GET' | 'POST' | 'PUT' | 'DELETE', body?: FormData | object, base?: string } = {}): Promise<T> {
-    const { base = '/api/librafrica', ...reste } = options
+  async function appel<T>(chemin: string, options: { method?: 'GET' | 'POST' | 'PUT' | 'DELETE', body?: FormData | object, base?: string, blob?: boolean } = {}): Promise<T> {
+    const { base = '/api/librafrica', blob, ...reste } = options
+    // Un fichier est rendu tel quel, le reste vient dans `data`.
     const lancer = () => $fetch<{ data: T }>(`${apiBaseUrl}${base}${chemin}`, {
       ...reste,
+      ...(blob ? { responseType: 'blob' as 'json' } : {}),
       headers: userStore.accessToken ? { Authorization: `Bearer ${userStore.accessToken}` } : {},
     })
-    try { return (await lancer()).data }
+    const rendre = (r: { data: T }) => (blob ? r as T : r.data)
+    try { return rendre(await lancer()) }
     catch (e) {
-      if ((e as { status?: number }).status === 401 && await refreshAccessToken()) return (await lancer()).data
+      if ((e as { status?: number }).status === 401 && await refreshAccessToken()) return rendre(await lancer())
       throw e
     }
   }

@@ -956,6 +956,16 @@
         "1": "Read the result",
         "2": "Compare it with what you see",
         "3": "Give your view"
+      },
+      "partage": {
+        "1": "You bring together 4 to 20 readers",
+        "2": "Everyone reads their part",
+        "3": "Three lines each, and the summary is done"
+      },
+      "langue": {
+        "1": "Choose your language",
+        "2": "Read the summary aloud",
+        "3": "The author gives their agreement"
       }
     },
     "titre": "Bring a work to life",
@@ -1074,7 +1084,8 @@
     "quoi_place": "At school, for…",
     "public": "Your name and your sentence appear on the record.",
     "merci": "Thank you. The author will know.",
-    "retire": "It is removed."
+    "retire": "It is removed.",
+    "plusieurs": "Read together"
   },
   "adopter": {
     "titre": "Adopt a work",
@@ -1215,5 +1226,139 @@
     "fort": "A translation that is too strong",
     "cote": "A translation that misses the point",
     "garde": "Saved."
+  },
+  "partage": {
+    "texte": "No one has time to read {pages} pages. {n} of you do.",
+    "compte": "{n} readers, {pages} pages each, about {minutes} minutes",
+    "lecteurs": "readers",
+    "choisir": "Choose a part",
+    "part": "Take pages {de} to {a}",
+    "part_prise": "Pages {de} to {a}, already taken",
+    "part_mienne": "Pages {de} to {a}, your part",
+    "touchez": "Touch a part to take it. The number is its first page.",
+    "prises": "{n} part taken. Invite the others. | {n} part taken. Invite the others. | {n} parts taken. Invite the others.",
+    "tout_pris": "Every part is taken. Everyone writes three lines, and the group has its summary.",
+    "finie": "Everything has been read. Here is what the group remembers.",
+    "votre_part": "Your part: pages {de} to {a}",
+    "jusqu": "It is yours until {date}. After that, another reader can take it.",
+    "trois_lignes": "Three lines: what your part says",
+    "ligne": "Line {n}",
+    "donner_lignes": "Give my three lines",
+    "rendre": "Give my part back",
+    "synthese": "The group’s summary",
+    "deja_lu": "Already read",
+    "pages": "Pages {de} to {a}",
+    "inviter": "Invite readers",
+    "arreter": "Stop this reading",
+    "absente": "This reading no longer exists. You can start another one.",
+    "combien_pages": "How many pages does it have?",
+    "combien": "How many are you?",
+    "manque_pages": "Say how many pages it has: at least one per reader.",
+    "invitation": "We are reading a work together. One part is for you."
+  },
+  "langue": {
+    "texte": "The people a work is about do not all read French. Lend your voice.",
+    "votre": "Your language",
+    "nom": {
+      "wo": "Wolof",
+      "ff": "Pulaar",
+      "bm": "Bambara",
+      "mos": "Mooré",
+      "ha": "Hausa",
+      "ln": "Lingala",
+      "kg": "Kikongo",
+      "sw": "Swahili",
+      "ht": "Haitian Creole",
+      "mg": "Malagasy",
+      "ee": "Ewe"
+    },
+    "une_autre": "Another language",
+    "laquelle": "Which one?",
+    "enregistrer": "Record my voice",
+    "arreter": "Stop ({s} s)",
+    "recommencer": "Start again",
+    "ecrivez": "Or write it",
+    "donner": "Give my version",
+    "manque": "Record or write first.",
+    "manque_langue": "Say which language.",
+    "sans_micro": "The microphone is not available here. Write your version.",
+    "attente": "Your version is waiting for the author’s agreement. It will appear on the page as soon as they say yes.",
+    "acceptee": "Your version is on the page.",
+    "autre_langue": "Another language",
+    "sans_resume": "This title has no summary to say yet. Choose another one.",
+    "ecouter": "Listen",
+    "absente": "This voice is no longer here.",
+    "titre": "In other languages",
+    "par": "Voice of {nom}"
+  },
+  "cherche": {
+    "un_travail": "A study or a literary work",
+    "un_travail_texte": "A thesis, a study, a novel. Whoever has it answers you.",
+    "document": "The document you are looking for",
+    "place": "Its title, its author or its topic",
+    "envoyer": "Send my request",
+    "deja": "Already in the library",
+    "ils": "They are looking for a document",
+    "vide": "No one is looking for a document right now. Say what you are looking for: a member may have it.",
+    "lancee": "It is posted. You will be told of the first answer.",
+    "etape": {
+      "1": "You ask",
+      "2": "A member answers",
+      "3": "It is found"
+    },
+    "etape_texte": {
+      "1": "For the document, and why.",
+      "2": "They say where it is. Only you read it.",
+      "3": "You say so, and those who helped are told."
+    },
+    "qui": {
+      "per": "A person",
+      "mai": "A town hall",
+      "min": "A ministry",
+      "uni": "A university, a school",
+      "aso": "An association"
+    },
+    "cherche": {
+      "travail": "Looking for a study",
+      "etude": "Looking for a commissioned study",
+      "oeuvre": "Looking for a literary work",
+      "perdu": "Looking for a lost title"
+    },
+    "genre": {
+      "travail": "A work: thesis, dissertation, article",
+      "etude": "A commissioned study",
+      "oeuvre": "A literary work: novel, tale, essay",
+      "perdu": "A lost title, nowhere to be found"
+    },
+    "plutot": "It is more like",
+    "pourquoi": "Why are you looking for it?",
+    "sans_nom": "Your name does not appear. Only you see the answers.",
+    "la_votre": "Your request",
+    "retrouve": "Found",
+    "je_sais": "I know where it is",
+    "ou": "Where is it?",
+    "ou_place": "A library, a link, the author’s name",
+    "piste_privee": "Only this person reads your answer. No email address or phone number.",
+    "prevenue": "Thank you. The person has been told.",
+    "piste_envoyee": "Lead sent",
+    "je_l_ai_trouve": "I have found it",
+    "retirer": "Withdraw my request"
+  },
+  "participations": {
+    "a_decider": "Voices for your works",
+    "a_dit": "{qui} has said in their language the summary of",
+    "accepter": "Put it on the page",
+    "en_ligne": "This version is on the page.",
+    "ecartee": "This version will not appear.",
+    "lectures": "My shared readings",
+    "finie": "The summary is ready",
+    "avant": "Your three lines before {date}",
+    "faites": "{n} of {total} parts read",
+    "voix": "My voices",
+    "etat": {
+      "attente": "Waiting for the author",
+      "acceptee": "Online",
+      "refusee": "Not kept"
+    }
   }
 }

@@ -8,9 +8,12 @@ export const ACTIVITES_LIBRAFRICA: readonly { cle: string, activites: readonly A
   { cle: 'comprendre', activites: [
     { cle: 'deviner', vue: 'deviner', profils: ['etu', 'prof', 'habitant'] },
     { cle: 'clair', vue: 'clair', profils: ['etu', 'prof', 'presse', 'auteur'] },
+    { cle: 'partage', vue: 'partage', grande: true, profils: ['etu', 'prof', 'asso', 'dev', 'habitant'] },
     { cle: 'cousins', vue: 'cousins', grande: true, profils: ['mairie', 'admin', 'dev', 'prof', 'etu', 'entre', 'auteur'] },
   ] },
   { cle: 'revenir', activites: [
+    { cle: 'langue', vue: 'langue', profils: ['mairie', 'asso', 'presse', 'auteur', 'habitant'] },
+    { cle: 'perdu', vue: 'perdu', profils: ['prof', 'etu', 'asso', 'admin', 'habitant'] },
     { cle: 'adopter', vue: 'adopter', grande: true, profils: ['mairie', 'admin', 'dev', 'prof', 'asso', 'entre', 'presse'] },
   ] },
   { cle: 'loin', activites: [
