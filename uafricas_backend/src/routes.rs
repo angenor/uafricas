@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrodiapertise, humantech, factcheck, goodways, ideaforces, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, codimoi_memoire, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, librafrica, librafrica_acces, librafrica_depot, librafrica_jeux, librafrica_questions, librafrica_usages, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, fil_jeux, fil_questions, guide, aujourdhui, cloche, reactions, publications, coffre, coffre_acces, i18n, identite, contact};
+use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrodiapertise, humantech, factcheck, goodways, ideaforces, afrolang, afrolang_ressources, afrolang_lexique, afrolang_moderation, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, codimoi_memoire, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, librafrica, librafrica_acces, librafrica_depot, librafrica_jeux, librafrica_questions, librafrica_usages, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, fil_jeux, fil_questions, guide, aujourdhui, cloche, reactions, publications, coffre, coffre_acces, i18n, identite, contact};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -495,6 +495,10 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/afrolang/salles/{salle_id}/moderateurs", web::get().to(admin::moderateurs_afrolang::lister_moderateurs_attitres))
                     .route("/afrolang/salles/{salle_id}/moderateurs", web::post().to(admin::moderateurs_afrolang::designer_moderateur))
                     .route("/afrolang/salles/{salle_id}/moderateurs/{utilisateur_id}", web::delete().to(admin::moderateurs_afrolang::retirer_moderateur))
+                    // AfroLang - Modérateurs proposés par les membres (migration 104)
+                    .route("/afrolang/suggestions-moderateur", web::get().to(admin::suggestions_moderateur::lister))
+                    .route("/afrolang/suggestions-moderateur/{id}/accepter", web::post().to(admin::suggestions_moderateur::accepter))
+                    .route("/afrolang/suggestions-moderateur/{id}/refuser", web::post().to(admin::suggestions_moderateur::refuser))
                     // AfroLang - Ressources & liens externes (feature 005, US6)
                     .route("/afrolang/publications", web::get().to(admin::publications_afrolang::lister_publications))
                     .route("/afrolang/publications/{id}/retirer", web::post().to(admin::publications_afrolang::retirer_publication))
@@ -1777,6 +1781,11 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/lexique/langues", web::get().to(afrolang_lexique::lister_langues_lexique))
                     .route("/lexique/moi", web::get().to(afrolang_lexique::lister_mes_mots))
                     .route("/lexique/mots/{id}", web::delete().to(afrolang_lexique::retirer_mon_mot))
+                    // Proposer un modérateur pour une salle publique (migration 104)
+                    .route("/moderation/suggestions", web::get().to(afrolang_moderation::lister_les_miennes))
+                    .route("/moderation/suggestions", web::post().to(afrolang_moderation::proposer))
+                    .route("/moderation/suggestions/{id}/repondre", web::post().to(afrolang_moderation::repondre))
+                    .route("/moderation/suggestions/{id}", web::delete().to(afrolang_moderation::retirer))
                     // Propositions communautaires (feature 001-admin-salles-publiques, US1)
                     .route("/propositions", web::post().to(afrolang::soumettre_proposition))
                     .route("/propositions/moi", web::get().to(afrolang::lister_mes_propositions))

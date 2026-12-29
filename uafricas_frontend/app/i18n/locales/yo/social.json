@@ -328,7 +328,10 @@
       "defaut": "Ìfitónilétí",
       "jeu_ligue": "League results",
       "jeu_serie": "Streaks at risk",
-      "jeu_tournoi": "Tournament matches"
+      "jeu_tournoi": "Tournament matches",
+      "afrolang_moderateur_propose": "Afrolang: àwọn àbá alábòójútó",
+      "afrolang_moderateur_designe": "Afrolang: a fi àbójútó yàrá léni lọ́wọ́",
+      "afrolang_moderateur_refuse": "Afrolang: àwọn àbá alábòójútó tí a kò yàn"
     },
     "africonnect": {
       "nouvelle_correspondance": "A ti rí ìbáramu kan fún ọ̀kan lára àwọn ìkéde ìwákiri yín.",

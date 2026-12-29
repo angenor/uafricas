@@ -354,6 +354,9 @@
 \ir schemas/109_librafrica_usages.sql
 \ir schemas/110_librafrica_jeux.sql
 
+-- AfroLang : les membres proposent des modérateurs pour les salles publiques.
+\ir schemas/111_afrolang_suggestions_moderateur.sql
+
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- FIN DU SCHÉMA

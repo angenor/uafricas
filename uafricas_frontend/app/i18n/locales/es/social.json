@@ -328,7 +328,10 @@
       "defaut": "Notificación",
       "jeu_ligue": "Resultados de liga",
       "jeu_serie": "Rachas en peligro",
-      "jeu_tournoi": "Partidos de torneo"
+      "jeu_tournoi": "Partidos de torneo",
+      "afrolang_moderateur_propose": "Afrolang: propuestas de moderación",
+      "afrolang_moderateur_designe": "Afrolang: moderación de una sala confiada",
+      "afrolang_moderateur_refuse": "Afrolang: propuestas de moderación no seleccionadas"
     },
     "africonnect": {
       "nouvelle_correspondance": "Se ha encontrado una coincidencia para uno de tus avisos de búsqueda.",

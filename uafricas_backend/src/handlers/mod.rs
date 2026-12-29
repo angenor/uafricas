@@ -13,6 +13,7 @@ pub mod africantives;
 pub mod afrolang;
 pub mod afrolang_ressources;
 pub mod afrolang_lexique;
+pub mod afrolang_moderation;
 pub mod afrolang_espace;
 pub mod afrolang_parole;
 pub mod amitie;

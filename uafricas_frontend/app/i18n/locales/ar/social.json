@@ -328,7 +328,10 @@
       "defaut": "إشعار",
       "jeu_ligue": "نتائج الدوري",
       "jeu_serie": "سلاسل مهددة",
-      "jeu_tournoi": "مباريات البطولة"
+      "jeu_tournoi": "مباريات البطولة",
+      "afrolang_moderateur_propose": "Afrolang: اقتراحات الإشراف",
+      "afrolang_moderateur_designe": "Afrolang: إسناد الإشراف على قاعة",
+      "afrolang_moderateur_refuse": "Afrolang: اقتراحات إشراف لم تُقبل"
     },
     "africonnect": {
       "nouvelle_correspondance": "تم العثور على تطابق لأحد إعلانات البحث الخاصة بك.",

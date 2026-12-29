@@ -328,7 +328,10 @@
       "defaut": "Xibaar",
       "jeu_ligue": "Résultats de ligue",
       "jeu_serie": "Séries en danger",
-      "jeu_tournoi": "Matchs de tournoi"
+      "jeu_tournoi": "Matchs de tournoi",
+      "afrolang_moderateur_propose": "Afrolang : digley saytukat",
+      "afrolang_moderateur_designe": "Afrolang : jox nañu saytug néeg",
+      "afrolang_moderateur_refuse": "Afrolang : digley saytukat yu ñu tànnul"
     },
     "africonnect": {
       "nouvelle_correspondance": "Gis nañu dëppoo ci benn ci say yéeneb seet.",
