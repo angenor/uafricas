@@ -1467,5 +1467,15 @@
     "rencontrez": "Meet the authors live",
     "rencontrez_texte": "Invite an author, elected officials, experts. Anyone can sign up and ask questions.",
     "voir_africalive": "See Africalive"
+  },
+  "notices": {
+    "de_vous": "Is this work yours? | Is this work yours? | Are these works yours?",
+    "de_vous_texte": "An open repository holds a work under your name. Nobody but you sees it here.",
+    "oui": "Yes, share it",
+    "choisi": "Selected",
+    "lire": "Fill in from this link",
+    "lecture": "Reading the link…",
+    "depots": "With a DOI, theses.fr, HAL, DUMAS, DICAMES, ORBi, Papyrus or Archipel. The text stays in its repository.",
+    "rempli": "Page filled in from {source}. Please check it."
   }
 }

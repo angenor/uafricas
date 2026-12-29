@@ -30,6 +30,11 @@ export interface DepotLibrafrica {
   choix: ChoixLibrafrica
   resume: { [k in 'probleme' | 'trouve' | 'en_faire' | 'limite']: string | null } & { metiers: ResumeLibrafrica['metiers'] }
 }
+/** Ce qu'un dépôt ouvert dit d'un travail : jamais son texte. */
+export interface NoticeLibrafrica {
+  source: string, lien: string, titre: string, auteurs: string, annee: number | null
+  type: string | null, etablissement: string | null, pays?: string[]
+}
 export interface InvitationCoauteur {
   titre: string, auteurs: string | null, auteur: string, reponse: 'oui' | 'non' | null, nom: string | null, accord: AccordGarde
 }
@@ -75,6 +80,8 @@ export function useDepotLibrafrica() {
     lireAccord: (query: { ensemble: boolean, commandee: boolean, langue: string }) =>
       appel<TexteAccord>(`/accord?${new URLSearchParams({ langue: query.langue, ensemble: String(query.ensemble), commandee: String(query.commandee) })}`),
     deposer: (body: FormData) => appel<{ numero: string, code_parti: boolean }>('/depots', { method: 'POST', body }),
+    lireNotice: (lien: string) => appel<NoticeLibrafrica>(`/notices?${new URLSearchParams({ lien })}`),
+    mesNotices: () => appel<NoticeLibrafrica[]>('/notices/moi'),
     lireDepot: (numero: string) => appel<DepotLibrafrica>(`/depots/${encodeURIComponent(numero)}`),
     changerChoix: (numero: string, body: object) => appel<{ numero: string, code_parti: boolean }>(`/depots/${encodeURIComponent(numero)}/choix`, { method: 'PUT', body }),
     ecrireResume: (numero: string, body: ResumeLibrafrica) => appel(`/depots/${encodeURIComponent(numero)}/resume`, { method: 'PUT', body }),

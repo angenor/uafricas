@@ -5,13 +5,13 @@
  * reste sur l'appareil, sans le fichier ni aucun courriel.
  */
 import type { CarteLibrafrica } from '~/composables/useLibrafrica'
-import type { TexteAccord } from '~/composables/useDepotLibrafrica'
+import type { NoticeLibrafrica, TexteAccord } from '~/composables/useDepotLibrafrica'
 
 const { t } = useI18n()
 const userStore = useUserStore()
 const { redirigerVersConnexion, initAuth } = useAuth()
 const { classement, nommer } = useLibrafrica()
-const { deposer, lireAccord, langue, messageErreur } = useDepotLibrafrica()
+const { deposer, lireAccord, lireNotice, mesNotices, langue, messageErreur } = useDepotLibrafrica()
 const { lireReconnaissance } = useVieLibrafrica()
 /** « C'est mon travail » : la fiche que l'auteur reprend, déjà remplie. Elle ne passe pas par le brouillon. */
 const repris = ref('')
@@ -89,10 +89,30 @@ onMounted(async () => {
   nom.value = userStore.fullName ?? ''
   courriel.value = userStore.user?.email ?? ''
   pret.value = true
+  if (!repris.value) notices.value = await mesNotices().catch(() => [])
 })
 watch([d, resume], () => {
   if (pret.value && !repris.value) localStorage.setItem(CLE, JSON.stringify({ d, resume: resume.value }))
 }, { deep: true })
+
+// ─── Les notices des dépôts ouverts ─────────────────────────────────────────
+const notices = shallowRef<NoticeLibrafrica[]>([])
+const lecture = ref(false)
+const lu = ref('')
+function remplir(n: NoticeLibrafrica) {
+  Object.assign(d, { sorte: 'lien', lien: n.lien, titre: n.titre }, n.auteurs && { auteurs: n.auteurs }, n.annee && { annee: String(n.annee) },
+    n.type && classement.value?.types.some(x => x.cle === n.type) && { type: n.type }, n.pays?.[0] && { pays: n.pays[0] })
+  erreur.value = ''
+  lu.value = t('librafrica.notices.rempli', { source: n.source })
+}
+async function lireLien() {
+  lu.value = erreur.value = ''
+  if (!d.lien.trim()) { erreur.value = t('librafrica.depot.erreurs.lien'); return }
+  lecture.value = true
+  try { remplir({ ...await lireNotice(d.lien.trim()), lien: /^https:\/\//.test(d.lien.trim()) ? d.lien.trim() : `https://doi.org/${d.lien.trim().replace(/^doi:\s*/i, '')}` }) }
+  catch (e) { erreur.value = messageErreur(e) }
+  finally { lecture.value = false }
+}
 
 // ─── Le fichier ─────────────────────────────────────────────────────────────
 const survole = ref(false)
@@ -217,13 +237,25 @@ const PAS = [['document', 'forme-pdf'], ['pays', 'epingle'], ['accord', 'signer'
         </fieldset>
 
         <template v-if="d.qui !== 'non'">
+          <section v-if="notices.length" :class="BLOC_LIBRAFRICA">
+            <h2>{{ t('librafrica.notices.de_vous', notices.length) }}</h2>
+            <p class="-mt-2 mb-4 text-af-atone">{{ t('librafrica.notices.de_vous_texte') }}</p>
+            <ul class="grid gap-3">
+              <li v-for="n in notices" :key="n.lien" class="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 rounded-lg bg-af-fond px-[18px] py-3.5">
+                <span class="min-w-0 flex-1 basis-64"><a :href="n.lien" target="_blank" rel="noopener" class="font-semibold underline underline-offset-3 wrap-anywhere hover:text-af-chocolat">{{ n.titre }}</a><small class="block text-[16px] text-af-atone">{{ [n.annee, n.etablissement, n.source].filter(Boolean).join(', ') }}</small></span>
+                <button type="button" :class="BOUTON_LIBRAFRICA" :aria-pressed="d.lien === n.lien" @click="remplir(n)">{{ t(d.lien === n.lien ? 'librafrica.notices.choisi' : 'librafrica.notices.oui') }}</button>
+              </li>
+            </ul>
+          </section>
           <section :class="BLOC_LIBRAFRICA">
             <h2>{{ t('librafrica.depot.votre_document') }}</h2>
             <div class="mb-4 grid grid-cols-3 gap-2" role="group" :aria-label="t('librafrica.depot.comment')">
               <button v-for="[k, icone] in SORTES" :key="k" type="button" class="flex min-h-14 flex-col items-center justify-center gap-1.5 rounded-lg bg-af-fond px-1 py-3 font-(family-name:--font-af-titre) text-[17px] leading-tight text-af-chocolat-fonce hover:bg-af-sable aria-pressed:bg-af-or md:flex-row md:gap-2.5 md:p-2 md:text-[19px]" :aria-pressed="d.sorte === k" @click="d.sorte = k"><LibrafricaIcone :nom="icone" />{{ t(`librafrica.depot.sorte.${k}`) }}</button>
             </div>
             <label v-if="d.sorte === 'papier'" :class="INTITULE_LIBRAFRICA">{{ t('librafrica.depot.ou_consulter') }}<input v-model="d.ou_consulter" maxlength="200" :class="CHAMP_LIBRAFRICA" :placeholder="t('librafrica.depot.ou_place')"></label>
-            <label v-else-if="d.sorte === 'lien'" :class="INTITULE_LIBRAFRICA">{{ t('librafrica.depot.adresse') }}<input v-model="d.lien" type="url" inputmode="url" maxlength="500" dir="ltr" :class="CHAMP_LIBRAFRICA" placeholder="https://"></label>
+            <div v-else-if="d.sorte === 'lien'"><label :class="INTITULE_LIBRAFRICA">{{ t('librafrica.depot.adresse') }}<input v-model="d.lien" type="url" inputmode="url" maxlength="500" dir="ltr" :class="CHAMP_LIBRAFRICA" placeholder="https://" @keydown.enter.prevent="lireLien"></label>
+              <button type="button" class="mt-3.5" :class="BOUTON_LIBRAFRICA" :disabled="lecture" @click="lireLien">{{ t(lecture ? 'librafrica.notices.lecture' : 'librafrica.notices.lire') }}</button>
+              <p class="mt-2.5 text-[16px] text-af-atone">{{ t('librafrica.notices.depots') }}</p></div>
             <label
               v-else class="relative flex cursor-pointer items-center gap-[15px] rounded-lg border-2 px-4 py-5 has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-af-chocolat md:gap-[22px] md:px-7 md:py-[26px]"
               :class="fichier ? 'border-af-vert bg-af-vert/10' : ['border-dashed border-af-or hover:bg-af-or/30', survole ? 'bg-af-or/30' : 'bg-af-sable']"
@@ -234,6 +266,8 @@ const PAS = [['document', 'forme-pdf'], ['pays', 'epingle'], ['accord', 'signer'
               <span class="min-w-0"><b class="block font-(family-name:--font-af-titre) text-[21px] leading-tight font-normal text-af-chocolat-fonce [overflow-wrap:anywhere] md:text-[25px]">{{ fichier?.name ?? t('librafrica.depot.glissez') }}</b><small class="text-[17px] text-af-atone">{{ fichier ? t('librafrica.depot.changer_fichier', { forme: t(`librafrica.formes.${forme}`), poids: poids(fichier.size) }) : t('librafrica.depot.touchez') }}</small></span>
             </label>
           </section>
+
+          <p role="status" class="mb-5 font-semibold text-af-vert empty:hidden">{{ lu }}</p>
 
           <section :class="BLOC_LIBRAFRICA">
             <h2>{{ t('librafrica.depot.quel_genre') }}</h2>

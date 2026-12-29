@@ -1467,5 +1467,15 @@
     "rencontrez": "Rencontrez les auteurs en direct",
     "rencontrez_texte": "Invitez un auteur, des élus, des experts. Tout le monde peut s’inscrire et poser ses questions.",
     "voir_africalive": "Voir Africalive"
+  },
+  "notices": {
+    "de_vous": "Ce travail est-il de vous ? | Ce travail est-il de vous ? | Ces travaux sont-ils de vous ?",
+    "de_vous_texte": "Un dépôt ouvert garde un travail à votre nom. Personne d’autre que vous ne le voit ici.",
+    "oui": "Oui, le partager",
+    "choisi": "Choisi",
+    "lire": "Remplir depuis ce lien",
+    "lecture": "Lecture du lien…",
+    "depots": "Avec un DOI, theses.fr, HAL, DUMAS, DICAMES, ORBi, Papyrus ou Archipel. Le texte reste dans son dépôt.",
+    "rempli": "Fiche remplie depuis {source}. Relisez-la."
   }
 }

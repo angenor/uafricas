@@ -12,6 +12,7 @@ pub mod librafrica;
 pub mod librafrica_acces;
 pub mod librafrica_alertes;
 pub mod librafrica_depot;
+pub mod librafrica_notices;
 pub mod livekit_moderation;
 pub mod image_validation;
 /// Moteur des activités ludiques (feature 013) : épreuve servable, série, partie, score.

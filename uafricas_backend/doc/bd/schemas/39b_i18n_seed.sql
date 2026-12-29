@@ -12,7 +12,7 @@
 --  (es, pt) et 39c_i18n_langues_africaines.sql (ar, ha, am, zu, yo, mg, ig,
 --  wo, ln, ff).
 --
---  - shared.cle_traduction : 9526 clés, valeur_source = texte français.
+--  - shared.cle_traduction : 9534 clés, valeur_source = texte français.
 --  - shared.traduction     : langue(s) am, ar, en, es, ff, ha, ig, ln, mg, pt, wo, yo, zu. Le français n'y est pas semé :
 --    une ligne fr y est une SURCHARGE du texte source faite au back-office.
 --
@@ -6076,6 +6076,14 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.mien.sinon', 'librafrica', 'Si vous ne voulez pas de cette fiche, elle est retirée tout de suite.'),
     ('librafrica.mien.texte', 'librafrica', 'Un code part à l’adresse de votre université, ou à celle inscrite dans le document. Avec ce code, la fiche est à vous : minute, limite, accès.'),
     ('librafrica.mien.titre', 'librafrica', 'C’est votre travail ?'),
+    ('librafrica.notices.choisi', 'librafrica', 'Choisi'),
+    ('librafrica.notices.de_vous', 'librafrica', 'Ce travail est-il de vous ? | Ce travail est-il de vous ? | Ces travaux sont-ils de vous ?'),
+    ('librafrica.notices.de_vous_texte', 'librafrica', 'Un dépôt ouvert garde un travail à votre nom. Personne d’autre que vous ne le voit ici.'),
+    ('librafrica.notices.depots', 'librafrica', 'Avec un DOI, theses.fr, HAL, DUMAS, DICAMES, ORBi, Papyrus ou Archipel. Le texte reste dans son dépôt.'),
+    ('librafrica.notices.lecture', 'librafrica', 'Lecture du lien…'),
+    ('librafrica.notices.lire', 'librafrica', 'Remplir depuis ce lien'),
+    ('librafrica.notices.oui', 'librafrica', 'Oui, le partager'),
+    ('librafrica.notices.rempli', 'librafrica', 'Fiche remplie depuis {source}. Relisez-la.'),
     ('librafrica.partage.absente', 'librafrica', 'Cette lecture n’existe plus. Vous pouvez en former une autre.'),
     ('librafrica.partage.arreter', 'librafrica', 'Arrêter cette lecture'),
     ('librafrica.partage.choisir', 'librafrica', 'Choisir une part'),
@@ -6556,7 +6564,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('marche.form.afrique', 'marche', 'Afrique'),
     ('marche.form.ajouter_photos', 'marche', 'Ajouter des photos'),
     ('marche.form.apercu', 'marche', 'aperçu'),
-    ('marche.form.aucun_secteur', 'marche', 'Aucun secteur'),
+    ('marche.form.aucun_secteur', 'marche', 'Aucun secteur')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('marche.form.aucune_filiere', 'marche', 'Aucune filière'),
     ('marche.form.budget', 'marche', 'Budget'),
     ('marche.form.categorie', 'marche', 'Catégorie'),
@@ -6564,10 +6575,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('marche.form.description_placeholder', 'marche', 'Décrivez l''article, son état, les détails utiles…'),
     ('marche.form.devise', 'marche', 'Devise'),
     ('marche.form.email', 'marche', 'E-mail'),
-    ('marche.form.email_placeholder', 'marche', 'contact{''@''}entreprise.com')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('marche.form.email_placeholder', 'marche', 'contact{''@''}entreprise.com'),
     ('marche.form.entreprise', 'marche', 'Au nom d''une entreprise'),
     ('marche.form.entreprise_aide', 'marche', 'Coordonnées affichées publiquement'),
     ('marche.form.erreurs.categorie', 'marche', 'Veuillez choisir une catégorie.'),
@@ -7059,7 +7067,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.page_radio_nationales.titre', 'media', 'Radios Nationales'),
     ('media.page_radio_nationales.vide_texte', 'media', 'Les stations des territoires apparaîtront ici.'),
     ('media.page_radio_nationales.vide_titre', 'media', 'Aucune station nationale n’est encore publiée'),
-    ('media.page_radios.c_est_quoi', 'media', 'C''est quoi Africans Radio ?'),
+    ('media.page_radios.c_est_quoi', 'media', 'C''est quoi Africans Radio ?')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.page_radios.categories.africans.badge', 'media', 'International'),
     ('media.page_radios.categories.africans.description', 'media', 'Découvrez les meilleures stations de radio africaines internationales diffusant de la musique et des programmes culturels.'),
     ('media.page_radios.categories.africans.titre', 'media', 'Radios Africans'),
@@ -7067,10 +7078,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.page_radios.categories.nationales.description', 'media', 'Écoutez les radios nationales de chaque territoire africain avec des programmes locaux et des informations régionales.'),
     ('media.page_radios.categories.nationales.titre', 'media', 'Radios Nationales'),
     ('media.page_radios.explorer_compte', 'media', 'Explorer, {compte}'),
-    ('media.page_radios.meta_description', 'media', 'Découvrez les meilleures stations de radio africaines. Écoutez en direct les radios africaines internationales et nationales.')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('media.page_radios.meta_description', 'media', 'Découvrez les meilleures stations de radio africaines. Écoutez en direct les radios africaines internationales et nationales.'),
     ('media.page_radios.meta_titre', 'media', 'Africans Radio : Radios africaines | AfricanS'),
     ('media.page_radios.passerelle_texte', 'media', 'Plongez dans la diversité musicale et culturelle de l''Afrique à travers nos stations de radio. Des rythmes traditionnels aux hits afrobeats les plus récents, découvrez la richesse sonore du continent.'),
     ('media.page_radios.passerelle_titre', 'media', 'Votre passerelle vers les sons africains'),
@@ -7562,7 +7570,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('opportunite.contribution.erreur_obligatoires', 'opportunite', 'Veuillez remplir les champs obligatoires.'),
     ('opportunite.contribution.erreur_section', 'opportunite', 'Veuillez sélectionner une section.'),
     ('opportunite.contribution.exemple_opt', 'opportunite', 'Exemple (optionnel)'),
-    ('opportunite.contribution.explication_req', 'opportunite', 'Explication *'),
+    ('opportunite.contribution.explication_req', 'opportunite', 'Explication *')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('opportunite.contribution.gestionnaire', 'opportunite', 'Gestionnaire *'),
     ('opportunite.contribution.histoire', 'opportunite', 'Petite histoire ou présentation'),
     ('opportunite.contribution.image_illustrative', 'opportunite', 'Image illustrative (optionnel)'),
@@ -7570,10 +7581,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('opportunite.contribution.images_site', 'opportunite', 'Images du site (5 max) : la 1re sert de couverture'),
     ('opportunite.contribution.info_pertinente', 'opportunite', 'Information pertinente *'),
     ('opportunite.contribution.ingredients', 'opportunite', 'Ingrédients nécessaires'),
-    ('opportunite.contribution.justification_opt', 'opportunite', 'Justification (optionnel)')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('opportunite.contribution.justification_opt', 'opportunite', 'Justification (optionnel)'),
     ('opportunite.contribution.latitude', 'opportunite', 'Latitude (GPS) *'),
     ('opportunite.contribution.lien_opt', 'opportunite', 'Lien (optionnel)'),
     ('opportunite.contribution.lien_reference_opt', 'opportunite', 'Lien de référence (optionnel)'),
@@ -8065,7 +8073,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('projets.partenaire.erreurs.document_trop_lourd', 'projets', 'Le document ne doit pas dépasser 10 Mo.'),
     ('projets.partenaire.erreurs.logo_trop_lourd', 'projets', 'Le logo ne doit pas dépasser 5 Mo.'),
     ('projets.partenaire.erreurs.soumission_demande', 'projets', 'Une erreur est survenue lors de la soumission de votre demande.'),
-    ('projets.partenaire.form.adresse', 'projets', 'Adresse complète'),
+    ('projets.partenaire.form.adresse', 'projets', 'Adresse complète')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('projets.partenaire.form.adresse_placeholder', 'projets', 'Ex: Plateau, Rue du Commerce, Immeuble Alpha, 3e étage'),
     ('projets.partenaire.form.champs_obligatoires', 'projets', 'Les champs marqués d''un {etoile} sont obligatoires.'),
     ('projets.partenaire.form.choisir_type', 'projets', 'Choisir un type'),
@@ -8073,10 +8084,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('projets.partenaire.form.document_legal', 'projets', 'Document légal : PDF (10 Mo max)'),
     ('projets.partenaire.form.documents', 'projets', 'Documents'),
     ('projets.partenaire.form.email', 'projets', 'Email de l''organisation'),
-    ('projets.partenaire.form.infos_organisation', 'projets', 'Informations de l''organisation')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('projets.partenaire.form.infos_organisation', 'projets', 'Informations de l''organisation'),
     ('projets.partenaire.form.intro', 'projets', 'Remplissez ce formulaire pour soumettre votre demande de partenariat avec AfricanS.'),
     ('projets.partenaire.form.localisation', 'projets', 'Localisation'),
     ('projets.partenaire.form.logo', 'projets', 'Logo de l''organisation (5 Mo max)'),
@@ -8568,7 +8576,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('social.guide.ouvrir', 'social', 'Ouvrir Africans IA'),
     ('social.guide.partout', 'social', 'Partout en Afrique'),
     ('social.guide.pas_compris', 'social', 'Je n’ai pas compris. Choisissez une envie :'),
-    ('social.guide.pense', 'social', 'Africans IA cherche…'),
+    ('social.guide.pense', 'social', 'Africans IA cherche…')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('social.guide.quelle_envie', 'social', 'Que souhaitez-vous faire ?'),
     ('social.guide.recommencer', 'social', 'Recommencer'),
     ('social.guide.refus', 'social', 'Je ne lis que les contenus publics : ni vos messages, ni votre coffre, ni vos mots de passe. Choisissez une envie :'),
@@ -8576,10 +8587,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('social.guide.source', 'social', 'D’après les contenus publics de {applis}.'),
     ('social.guide.sous', 'social', 'Répond à partir des contenus publics'),
     ('social.guide.surprise', 'social', 'Surprenez-moi'),
-    ('social.guide.themes.cuisine', 'social', 'Cuisiner un plat')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('social.guide.themes.cuisine', 'social', 'Cuisiner un plat'),
     ('social.guide.themes.evenement', 'social', 'Suivre un événement'),
     ('social.guide.themes.expert', 'social', 'Trouver un expert'),
     ('social.guide.themes.formation', 'social', 'Se former'),
@@ -9071,7 +9079,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('universite.faculte.meta_titre', 'universite', 'Faculté | Muniversa'),
     ('universite.faculte.non_chargee', 'universite', 'Cette faculté n’a pas pu être chargée'),
     ('universite.faculte.periodes', 'universite', 'Périodes d''inscription'),
-    ('universite.faculte.points_forts', 'universite', 'Points forts'),
+    ('universite.faculte.points_forts', 'universite', 'Points forts')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('universite.faculte.programmes.certificats', 'universite', 'Certificats'),
     ('universite.faculte.programmes.doctorats', 'universite', 'Doctorats'),
     ('universite.faculte.programmes.licences', 'universite', 'Licences'),
@@ -9079,10 +9090,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('universite.faculte.programmes_proposes', 'universite', 'Programmes proposés'),
     ('universite.faculte.retour', 'universite', 'Retour aux facultés'),
     ('universite.faculte.site', 'universite', 'Site de l''établissement'),
-    ('universite.facultes.aucune', 'universite', 'Aucune faculté partenaire pour le moment')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('universite.facultes.aucune', 'universite', 'Aucune faculté partenaire pour le moment'),
     ('universite.facultes.aucune_critere', 'universite', 'Aucune faculté ne correspond à vos critères'),
     ('universite.facultes.candidature_fermee', 'universite', 'La candidature en ligne n''est pas encore ouverte. En attendant, contactez directement l''établissement partenaire.'),
     ('universite.facultes.compteur', 'universite', 'aucune faculté | {n} faculté | {n} facultés'),
@@ -9574,7 +9582,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('vidafrica.proposer.fichier_video', 'vidafrica', 'Fichier vidéo'),
     ('vidafrica.proposer.fichier_video_aide', 'vidafrica', 'MP4 ou WebM, 500 Mo maximum.'),
     ('vidafrica.proposer.langue_aide', 'vidafrica', 'Langue parlée ou chantée dans la vidéo.'),
-    ('vidafrica.proposer.langue_initiale', 'vidafrica', 'Langue initiale de la vidéo'),
+    ('vidafrica.proposer.langue_initiale', 'vidafrica', 'Langue initiale de la vidéo')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('vidafrica.proposer.preciser_langue', 'vidafrica', 'Précisez la langue de la vidéo'),
     ('vidafrica.proposer.selectionner_langue', 'vidafrica', 'Sélectionner la langue…'),
     ('vidafrica.proposer.succes_texte', 'vidafrica', 'Votre vidéo a été soumise et sera publiée après validation par un administrateur.'),
@@ -9582,10 +9593,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('vidafrica.proposer.territoires', 'vidafrica', 'Territoires'),
     ('vidafrica.proposer.titre', 'vidafrica', 'Proposer une vidéo'),
     ('vidafrica.proposer.titre_placeholder', 'vidafrica', 'Titre de la vidéo'),
-    ('vidafrica.proposer.vignette', 'vidafrica', 'Vignette')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('vidafrica.proposer.vignette', 'vidafrica', 'Vignette'),
     ('vidafrica.proposer.vignette_aide', 'vidafrica', 'JPG, PNG ou WebP, 5 Mo maximum (optionnel).'),
     ('vidafrica.reactions.connectez_vous', 'vidafrica', 'Connectez-vous'),
     ('vidafrica.reactions.connexion_requise', 'vidafrica', '{lien} pour aimer ou partager cette vidéo.'),
@@ -26336,7 +26344,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'ar', 'الترجمات المصاحبة المحفوظة')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : en (9526) ────────────────────────────────────────────────
+-- ── Traductions : en (9534) ────────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'en', 'Does your organisation support Africa and its diaspora? Propose a partnership: the team will reply.'),
     ('accueil.a_propos.titre', 'en', 'About AfricanS'),
@@ -32385,6 +32393,14 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.mien.sinon', 'en', 'If you do not want this record, it is removed at once.'),
     ('librafrica.mien.texte', 'en', 'A code goes to your university address, or to the one written in the document. With this code, the record is yours: minute, limit, access.'),
     ('librafrica.mien.titre', 'en', 'Is this your work?'),
+    ('librafrica.notices.choisi', 'en', 'Selected'),
+    ('librafrica.notices.de_vous', 'en', 'Is this work yours? | Is this work yours? | Are these works yours?'),
+    ('librafrica.notices.de_vous_texte', 'en', 'An open repository holds a work under your name. Nobody but you sees it here.'),
+    ('librafrica.notices.depots', 'en', 'With a DOI, theses.fr, HAL, DUMAS, DICAMES, ORBi, Papyrus or Archipel. The text stays in its repository.'),
+    ('librafrica.notices.lecture', 'en', 'Reading the link…'),
+    ('librafrica.notices.lire', 'en', 'Fill in from this link'),
+    ('librafrica.notices.oui', 'en', 'Yes, share it'),
+    ('librafrica.notices.rempli', 'en', 'Page filled in from {source}. Please check it.'),
     ('librafrica.partage.absente', 'en', 'This reading no longer exists. You can start another one.'),
     ('librafrica.partage.arreter', 'en', 'Stop this reading'),
     ('librafrica.partage.choisir', 'en', 'Choose a part'),
@@ -32865,7 +32881,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('marche.form.afrique', 'en', 'Africa'),
     ('marche.form.ajouter_photos', 'en', 'Add photos'),
     ('marche.form.apercu', 'en', 'preview'),
-    ('marche.form.aucun_secteur', 'en', 'No sector'),
+    ('marche.form.aucun_secteur', 'en', 'No sector')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('marche.form.aucune_filiere', 'en', 'No sector'),
     ('marche.form.budget', 'en', 'Budget'),
     ('marche.form.categorie', 'en', 'Category'),
@@ -32873,10 +32892,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('marche.form.description_placeholder', 'en', 'Describe the item, its condition, any useful details…'),
     ('marche.form.devise', 'en', 'Currency'),
     ('marche.form.email', 'en', 'Email'),
-    ('marche.form.email_placeholder', 'en', 'contact{''@''}company.com')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('marche.form.email_placeholder', 'en', 'contact{''@''}company.com'),
     ('marche.form.entreprise', 'en', 'A company'),
     ('marche.form.entreprise_aide', 'en', 'Contact details shown publicly'),
     ('marche.form.erreurs.categorie', 'en', 'Please choose a category.'),
@@ -33368,7 +33384,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.page_radio_nationales.titre', 'en', 'National Radio'),
     ('media.page_radio_nationales.vide_texte', 'en', 'Territory stations will appear here.'),
     ('media.page_radio_nationales.vide_titre', 'en', 'No national station has been published yet'),
-    ('media.page_radios.c_est_quoi', 'en', 'What is Africans Radio?'),
+    ('media.page_radios.c_est_quoi', 'en', 'What is Africans Radio?')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.page_radios.categories.africans.badge', 'en', 'International'),
     ('media.page_radios.categories.africans.description', 'en', 'Discover the best international African radio stations broadcasting music and cultural shows.'),
     ('media.page_radios.categories.africans.titre', 'en', 'Africans Radio'),
@@ -33376,10 +33395,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.page_radios.categories.nationales.description', 'en', 'Listen to the national radio stations of each African territory, with local shows and regional news.'),
     ('media.page_radios.categories.nationales.titre', 'en', 'National Radio'),
     ('media.page_radios.explorer_compte', 'en', 'Explore, {compte}'),
-    ('media.page_radios.meta_description', 'en', 'Discover the best African radio stations. Listen live to international and national African radio.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('media.page_radios.meta_description', 'en', 'Discover the best African radio stations. Listen live to international and national African radio.'),
     ('media.page_radios.meta_titre', 'en', 'Africans Radio: African radio stations | AfricanS'),
     ('media.page_radios.passerelle_texte', 'en', 'Dive into Africa''s musical and cultural diversity through our radio stations. From traditional rhythms to the latest Afrobeats hits, discover the continent''s rich soundscape.'),
     ('media.page_radios.passerelle_titre', 'en', 'Your gateway to African sounds'),
@@ -33871,7 +33887,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.contribution.erreur_obligatoires', 'en', 'Please fill in the required fields.'),
     ('opportunite.contribution.erreur_section', 'en', 'Please select a section.'),
     ('opportunite.contribution.exemple_opt', 'en', 'Example (optional)'),
-    ('opportunite.contribution.explication_req', 'en', 'Explanation *'),
+    ('opportunite.contribution.explication_req', 'en', 'Explanation *')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.contribution.gestionnaire', 'en', 'Manager *'),
     ('opportunite.contribution.histoire', 'en', 'Short story or introduction'),
     ('opportunite.contribution.image_illustrative', 'en', 'Illustrative image (optional)'),
@@ -33879,10 +33898,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.contribution.images_site', 'en', 'Site images (5 max): the first one is the cover'),
     ('opportunite.contribution.info_pertinente', 'en', 'Useful information *'),
     ('opportunite.contribution.ingredients', 'en', 'Ingredients needed'),
-    ('opportunite.contribution.justification_opt', 'en', 'Justification (optional)')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('opportunite.contribution.justification_opt', 'en', 'Justification (optional)'),
     ('opportunite.contribution.latitude', 'en', 'Latitude (GPS) *'),
     ('opportunite.contribution.lien_opt', 'en', 'Link (optional)'),
     ('opportunite.contribution.lien_reference_opt', 'en', 'Reference link (optional)'),
@@ -34374,7 +34390,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.partenaire.erreurs.document_trop_lourd', 'en', 'The document must not exceed 10 MB.'),
     ('projets.partenaire.erreurs.logo_trop_lourd', 'en', 'The logo must not exceed 5 MB.'),
     ('projets.partenaire.erreurs.soumission_demande', 'en', 'An error occurred while submitting your request.'),
-    ('projets.partenaire.form.adresse', 'en', 'Full address'),
+    ('projets.partenaire.form.adresse', 'en', 'Full address')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.partenaire.form.adresse_placeholder', 'en', 'E.g. Plateau, Rue du Commerce, Alpha Building, 3rd floor'),
     ('projets.partenaire.form.champs_obligatoires', 'en', 'Fields marked with {etoile} are required.'),
     ('projets.partenaire.form.choisir_type', 'en', 'Choose a type'),
@@ -34382,10 +34401,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.partenaire.form.document_legal', 'en', 'Legal document: PDF (10 MB max)'),
     ('projets.partenaire.form.documents', 'en', 'Documents'),
     ('projets.partenaire.form.email', 'en', 'Organisation email'),
-    ('projets.partenaire.form.infos_organisation', 'en', 'Organisation details')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('projets.partenaire.form.infos_organisation', 'en', 'Organisation details'),
     ('projets.partenaire.form.intro', 'en', 'Fill in this form to submit your partnership request to AfricanS.'),
     ('projets.partenaire.form.localisation', 'en', 'Location'),
     ('projets.partenaire.form.logo', 'en', 'Organisation logo (5 MB max)'),
@@ -34877,7 +34893,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.guide.ouvrir', 'en', 'Open Africans IA'),
     ('social.guide.partout', 'en', 'All over Africa'),
     ('social.guide.pas_compris', 'en', 'I didn’t understand. Pick a wish:'),
-    ('social.guide.pense', 'en', 'Africans IA is searching…'),
+    ('social.guide.pense', 'en', 'Africans IA is searching…')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.guide.quelle_envie', 'en', 'What would you like to do?'),
     ('social.guide.recommencer', 'en', 'Start again'),
     ('social.guide.refus', 'en', 'I only read public content: not your messages, your vault or your passwords. Pick a wish:'),
@@ -34885,10 +34904,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.guide.source', 'en', 'From the public content of {applis}.'),
     ('social.guide.sous', 'en', 'Answers from public content'),
     ('social.guide.surprise', 'en', 'Surprise me'),
-    ('social.guide.themes.cuisine', 'en', 'Cook a dish')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('social.guide.themes.cuisine', 'en', 'Cook a dish'),
     ('social.guide.themes.evenement', 'en', 'Follow an event'),
     ('social.guide.themes.expert', 'en', 'Find an expert'),
     ('social.guide.themes.formation', 'en', 'Get trained'),
@@ -35380,7 +35396,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.faculte.meta_titre', 'en', 'Faculty | Muniversa'),
     ('universite.faculte.non_chargee', 'en', 'This faculty could not be loaded'),
     ('universite.faculte.periodes', 'en', 'Registration periods'),
-    ('universite.faculte.points_forts', 'en', 'Strengths'),
+    ('universite.faculte.points_forts', 'en', 'Strengths')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.faculte.programmes.certificats', 'en', 'Certificates'),
     ('universite.faculte.programmes.doctorats', 'en', 'PhDs'),
     ('universite.faculte.programmes.licences', 'en', 'Bachelor''s degrees'),
@@ -35388,10 +35407,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.faculte.programmes_proposes', 'en', 'Programmes offered'),
     ('universite.faculte.retour', 'en', 'Back to faculties'),
     ('universite.faculte.site', 'en', 'Institution website'),
-    ('universite.facultes.aucune', 'en', 'No partner faculties at the moment')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.facultes.aucune', 'en', 'No partner faculties at the moment'),
     ('universite.facultes.aucune_critere', 'en', 'No faculties match your criteria'),
     ('universite.facultes.candidature_fermee', 'en', 'Online applications are not open yet. In the meantime, please contact the partner institution directly.'),
     ('universite.facultes.compteur', 'en', 'no faculties | {n} faculty | {n} faculties'),
@@ -35883,7 +35899,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.proposer.fichier_video', 'en', 'Video file'),
     ('vidafrica.proposer.fichier_video_aide', 'en', 'MP4 or WebM, 500 MB max.'),
     ('vidafrica.proposer.langue_aide', 'en', 'Language spoken or sung in the video.'),
-    ('vidafrica.proposer.langue_initiale', 'en', 'Original language of the video'),
+    ('vidafrica.proposer.langue_initiale', 'en', 'Original language of the video')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.proposer.preciser_langue', 'en', 'Specify the language of the video'),
     ('vidafrica.proposer.selectionner_langue', 'en', 'Select the language…'),
     ('vidafrica.proposer.succes_texte', 'en', 'Your video has been submitted and will be published once an administrator approves it.'),
@@ -35891,10 +35910,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.proposer.territoires', 'en', 'Territories'),
     ('vidafrica.proposer.titre', 'en', 'Propose a video'),
     ('vidafrica.proposer.titre_placeholder', 'en', 'Video title'),
-    ('vidafrica.proposer.vignette', 'en', 'Thumbnail')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('vidafrica.proposer.vignette', 'en', 'Thumbnail'),
     ('vidafrica.proposer.vignette_aide', 'en', 'JPG, PNG or WebP, 5 MB max (optional).'),
     ('vidafrica.reactions.connectez_vous', 'en', 'Sign in'),
     ('vidafrica.reactions.connexion_requise', 'en', '{lien} to like or share this video.'),
