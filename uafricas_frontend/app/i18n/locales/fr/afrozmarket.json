@@ -183,6 +183,15 @@
     "marche_titre": "Un marché existe",
     "marche": "{LeB} achète {total} par an de ce produit en Afrique. Ce n’est pas un produit phare {duA} : à vous de le prouver. | {LeB} achètent {total} par an de ce produit en Afrique. Ce n’est pas un produit phare {duA} : à vous de le prouver."
   },
+  "grande": {
+    "agrandir": "Agrandir",
+    "titre": "La carte en grand",
+    "aide": "Zoomez, glissez, puis touchez un pays.",
+    "clavier": "Carte : flèches pour se déplacer, plus et moins pour zoomer",
+    "plus": "Zoomer",
+    "moins": "Dézoomer",
+    "tout": "Toute l’Afrique"
+  },
   "accueil": {
     "titre_page": "AfroZmarket, le marché numérique sans frontières",
     "description": "Ce que chaque pays d’Afrique vend et achète, les routes à ouvrir, les annonces des membres et les bons contacts de la ZLECAf.",

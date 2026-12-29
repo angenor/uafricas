@@ -2,7 +2,7 @@
 /** Un produit en tuile : sa photo créditée, sinon son pictogramme. */
 import { photoFiliere } from '~/utils/photosFilieres'
 
-const props = defineProps<{ filiere?: string, sous?: string, sur?: string, titre?: string, vers?: string, icone?: string, plus?: boolean, inerte?: boolean }>()
+const props = defineProps<{ filiere?: string, sous?: string, sur?: string, titre?: string, vers?: string | Record<string, unknown>, icone?: string, plus?: boolean, inerte?: boolean }>()
 const { nomFiliere } = useMarche()
 const photo = computed(() => (props.filiere ? photoFiliere(props.filiere) : null))
 const lien = resolveComponent('NuxtLink')

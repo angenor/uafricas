@@ -29,10 +29,18 @@ const total = (r: Ratifications, k: Feu) => CODES.filter(c => feu(r, c) === k).l
   <div>
     <MarcheAzmBandeau :titre="x('guide.titre')" :texte="x('guide.texte')"><NuxtLink class="b" :to="`${R}/zlecaf`"><MarcheAzmIcone nom="help" />{{ x('zlecaf.quoi') }}</NuxtLink></MarcheAzmBandeau>
     <div class="w s2">
-      <ol class="c g g4" style="list-style: none"><li v-for="([i, k, u], n) in QUESTIONS" :key="k" class="form" style="gap: .4rem; align-content: start; grid-template-rows: auto auto auto 1fr auto"><span class="rang serre"><span class="rond"><MarcheAzmIcone :nom="i" /></span><b class="gros">{{ n + 1 }}</b></span><small>{{ x(`route.${k}`) }}</small><h2 style="font-size: 1.35rem">{{ x(`guide.${k}`) }}</h2><p>{{ x(`guide.${k}_t`) }}</p><div><NuxtLink class="b" :to="u" :target="u.startsWith('http') ? '_blank' : undefined">{{ x(`guide.${k}_b`) }}</NuxtLink></div></li></ol>
+      <ol class="chemin">
+        <li v-for="([i, k, u], n) in QUESTIONS" :key="k">
+          <span class="jalon"><MarcheAzmIcone :nom="i" /><b>{{ n + 1 }}</b></span>
+          <small>{{ x(`route.${k}`) }}</small>
+          <h2>{{ x(`guide.${k}`) }}</h2>
+          <p>{{ x(`guide.${k}_t`) }}</p>
+          <NuxtLink class="b" :to="u" :target="u.startsWith('http') ? '_blank' : undefined">{{ x(`guide.${k}_b`) }}<MarcheAzmIcone :nom="u.startsWith('http') ? 'external-link' : 'arrow-right'" /></NuxtLink>
+        </li>
+      </ol>
 
-      <section class="c pale s2"><div class="tt cote"><div><h2>{{ x('guide.dossier') }}</h2><p>{{ x('guide.dossier_t') }}</p></div><p role="status"><b class="gros vert">{{ prets }}</b> {{ x('guide.sur_4') }}<b v-if="prets === 4" class="vert"> {{ x('guide.pret') }}</b></p></div>
-        <div class="g g3"><button v-for="([i, k], n) in PAPIERS" :key="k" type="button" class="outil" :aria-pressed="!!dossier[n]" @click="cocher(n)"><span class="rang serre" style="width: 100%; justify-content: space-between"><MarcheAzmIcone class="gd" :nom="i!" /><span class="case"><MarcheAzmIcone v-if="dossier[n]" nom="check" /></span></span><b>{{ x(`guide.p_${k}`) }}</b><small>{{ x(`guide.p_${k}_t`) }}</small><small style="color: var(--azm-terre); font-weight: 600">{{ x(n < 4 ? 'guide.pour_tous' : n === 4 ? 'guide.vegetaux' : 'guide.animaux') }}</small></button></div></section>
+      <section class="c pale s2"><div class="tt cote"><div><h2>{{ x('guide.dossier') }}</h2><p>{{ x('guide.dossier_t') }}</p></div><div class="avance"><p role="status"><b class="gros vert">{{ prets }}</b> {{ x('guide.sur_4') }}<b v-if="prets === 4" class="vert"> {{ x('guide.pret') }}</b></p><span aria-hidden="true"><i v-for="n in 4" :key="n" :class="{ fait: n <= prets }" /></span></div></div>
+        <div class="g g3"><button v-for="([i, k], n) in PAPIERS" :key="k" type="button" class="outil papier" :aria-pressed="!!dossier[n]" @click="cocher(n)"><span class="rang serre" style="width: 100%; justify-content: space-between"><MarcheAzmIcone class="gd" :nom="i!" /><span class="case"><MarcheAzmIcone v-if="dossier[n]" nom="check" /></span></span><b>{{ x(`guide.p_${k}`) }}</b><small>{{ x(`guide.p_${k}_t`) }}</small><small class="pour">{{ x(n < 4 ? 'guide.pour_tous' : n === 4 ? 'guide.vegetaux' : 'guide.animaux') }}</small></button></div></section>
 
       <MarcheAzmPret v-slot="{ rat }">
         <section class="s"><div class="tt"><h2>{{ x('guide.fiches') }}</h2><p>{{ x('guide.fiches_t') }}</p></div><p class="av" style="margin-bottom: 1rem"><MarcheAzmIcone nom="info-circle" /><span><b>{{ x('guide.note') }}</b> {{ x('guide.note_t') }}</span></p>

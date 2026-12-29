@@ -20,20 +20,23 @@ const props = withDefaults(defineProps<{
   /** Centre la carte sur un pays et écrit le nom de ses voisins. */
   sur?: string
   camion?: boolean
-}>(), { teintes: () => ({}), routes: () => [], fixe: false, cadre: '', cadrer: undefined, sur: '', camion: false })
+  /** Carte ouverte en grand (`CarteGrande`) : taille des noms, dans l'unité de la carte ; 0 sinon. */
+  loupe?: number
+}>(), { teintes: () => ({}), routes: () => [], fixe: false, cadre: '', cadrer: undefined, sur: '', camion: false, loupe: 0 })
 const emit = defineEmits<{ choisir: [pays: string], ouvrir: [pays: string] }>()
 
-const { nom: nomPays } = useMarche()
+const { nom: nomPays, x: texte } = useMarche()
+const grande = ref(false)
 const TRACES: Record<string, string> = Object.fromEntries((World as { locations: Lieu[] }).locations.map(l => [l.id, l.path]))
 const pays = CODES.filter(c => TRACES[c])
 const ILES: Record<string, number> = { cv: 5.6, km: 5, mu: 5, sc: 5, st: 4.6 }
 /** Centre lisible des pays dont la boîte englobante trompe. */
 const CENTRES: Record<string, [number, number]> = { sn: [424, 420], bj: [482, 436], tg: [476, 440], cm: [499, 452], gm: [422, 425], gw: [424, 430], cg: [506, 467], so: [602, 446], ml: [458, 418], cd: [531, 468] }
 
-/** Boîte d'un tracé, calculée sans le navigateur (chemins relatifs « m … l … z »). */
-const boite = (d: string): [number, number, number, number] => {
+/** Contours d'un tracé, lus sans le navigateur (chemins relatifs « m … l … z »). */
+const contours = (d: string): Array<Array<[number, number]>> => {
+  const tous: Array<Array<[number, number]>> = []
   let x = 0; let y = 0; let x0 = 0; let y0 = 0
-  let [g, h, r, b] = [Infinity, Infinity, -Infinity, -Infinity]
   // « e » est un exposant (-10e-4), jamais une commande.
   for (const [, cmd, suite] of d.matchAll(/([a-df-z])([^a-df-z]*)/gi)) {
     const n = (suite!.match(/-?\d*\.?\d+(?:e-?\d+)?/g) ?? []).map(Number)
@@ -46,11 +49,27 @@ const boite = (d: string): [number, number, number, number] => {
       const py = c === 'h' ? (rel ? 0 : y) : n[i + pas - 1]!
       x = rel ? x + px : px
       y = rel ? y + py : py
-      if (c === 'm' && i === 0) { x0 = x; y0 = y }
-      g = Math.min(g, x); h = Math.min(h, y); r = Math.max(r, x); b = Math.max(b, y)
+      if (c === 'm' && i === 0) { x0 = x; y0 = y; tous.push([]) }
+      tous.at(-1)!.push([x, y])
     }
   }
-  return [g, h, r - g, b - h]
+  return tous
+}
+const boite = (d: string): [number, number, number, number] => {
+  const p = contours(d).flat()
+  const [xs, ys] = [p.map(q => q[0]), p.map(q => q[1])]
+  const [g, h] = [Math.min(...xs), Math.min(...ys)]
+  return [g, h, Math.max(...xs) - g, Math.max(...ys) - h]
+}
+/** Centre de gravité du plus grand morceau d'un pays : là où son nom se lit le mieux. */
+const milieu = (c: string): [number, number] => {
+  let mieux = { a: 0, x: 0, y: 0 }
+  for (const p of contours(TRACES[c]!)) {
+    let [a, sx, sy] = [0, 0, 0]
+    p.forEach(([u, v], i) => { const [w, z] = p[(i + 1) % p.length]!; const k = u * z - w * v; a += k; sx += (u + w) * k; sy += (v + z) * k })
+    if (Math.abs(a) > Math.abs(mieux.a)) mieux = { a, x: sx / (3 * a), y: sy / (3 * a) }
+  }
+  return mieux.a ? [mieux.x, mieux.y] : centre(c)
 }
 const BOITES = Object.fromEntries(pays.map(c => [c, boite(TRACES[c]!)]))
 const centre = (c: string): [number, number] => CENTRES[c] ?? [BOITES[c]![0] + BOITES[c]![2] / 2, BOITES[c]![1] + BOITES[c]![3] / 2]
@@ -80,7 +99,7 @@ const vue = computed(() => {
   return '397 340 253 240'
 })
 const largeur = computed(() => Number(vue.value.split(' ')[2]))
-const cercle = (c: string) => !!ILES[c] && largeur.value > 200
+const cercle = (c: string) => !!ILES[c] && largeur.value > (props.loupe ? 90 : 200)
 const grossir = (c: string) => {
   const [x, y] = centre(c)
   const k = Math.max(1, ILES[c]! * 1.2 / Math.max(BOITES[c]![2], BOITES[c]![3]))
@@ -88,13 +107,14 @@ const grossir = (c: string) => {
 }
 /** Noms des voisins, quand ils tiennent dans leur pays. */
 const etiquettes = computed(() => {
-  if (!props.sur) return []
+  if (!props.sur && !props.loupe) return []
   const [X, Y, W, H] = vue.value.split(' ').map(Number) as [number, number, number, number]
-  const taille = H * 0.043
+  const taille = props.loupe || H * 0.043
+  const marge = props.loupe ? 0.03 : 0.15
   return pays.filter(c => c !== props.sur).map((c) => {
-    const [x, y] = centre(c)
+    const [x, y] = props.loupe ? milieu(c) : centre(c)
     return { c, x, y, taille, texte: nomPays(c), l: nomPays(c).length * taille * 0.53 }
-  }).filter(e => e.l < BOITES[e.c]![2] * 1.02 && e.x - e.l / 2 > X + taille / 2 && e.x + e.l / 2 < X + W - taille / 2 && e.y > Y + H * 0.15 && e.y < Y + H * 0.85)
+  }).filter(e => e.l < BOITES[e.c]![2] * 1.02 && e.x - e.l / 2 > X + taille / 2 && e.x + e.l / 2 < X + W - taille / 2 && e.y > Y + H * marge && e.y < Y + H * (1 - marge))
 })
 const cible = (e: Event) => (e.target as Element).closest('[data-pays]')?.getAttribute('data-pays')
 const cliquer = (e: Event) => { const c = !props.fixe && cible(e); if (c) emit('choisir', c) }
@@ -102,8 +122,9 @@ const doubler = (e: Event) => { const c = !props.fixe && cible(e); if (c) emit('
 </script>
 
 <template>
+  <div class="carte">
   <svg
-    class="map" :class="{ fixe }" :viewBox="vue" :role="fixe ? 'img' : 'group'" :aria-label="nom"
+    class="map" :class="{ fixe, loupe: !!loupe }" :viewBox="vue" :role="fixe ? 'img' : 'group'" :aria-label="nom"
     :preserveAspectRatio="sur ? 'xMidYMid slice' : 'xMidYMid meet'" @click="cliquer" @dblclick="doubler"
   >
     <template v-for="c in pays" :key="c">
@@ -121,4 +142,7 @@ const doubler = (e: Event) => { const c = !props.fixe && cible(e); if (c) emit('
       <g v-if="camion" class="mob"><circle r="7" /><path d="M-4-2h5v4h-5zM1-1h2l1.5 1.5v1.5h-3.5z" /><animateMotion dur="5s" repeatCount="indefinite" :path="arc(a, b)" /></g>
     </template>
   </svg>
+  <button v-if="!fixe && !sur && !loupe" type="button" class="agrandir sans-papier" :aria-label="texte('grande.titre')" :title="texte('grande.titre')" @click="grande = true"><MarcheAzmIcone nom="maximize" /><span>{{ texte('grande.agrandir') }}</span></button>
+  <LazyMarcheAzmCarteGrande v-if="grande" :nom="nom" :teintes="teintes" :routes="routes" @choisir="emit('choisir', $event)" @fermer="grande = false" />
+  </div>
 </template>
