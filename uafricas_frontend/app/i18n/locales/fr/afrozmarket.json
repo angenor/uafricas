@@ -157,7 +157,8 @@
     "b_officiels": "Les institutions relevées",
     "b_officiels_t": "{n} institution, avec sa source. | {n} institutions, avec leur source.",
     "b_membres": "Les membres du réseau",
-    "b_membres_t": "{n} organisation inscrite et vérifiée. | {n} organisations inscrites et vérifiées."
+    "b_membres_t": "{n} organisation inscrite et vérifiée. | {n} organisations inscrites et vérifiées.",
+    "site": "Site officiel"
   },
   "signaler": {
     "titre": "Signaler {nom}",
@@ -1347,7 +1348,11 @@
     "date_depart": "Date de départ",
     "camion_cree": "Votre camion est en ligne.",
     "place_prise": "Votre place est notée.",
-    "place_laissee": "C’est fait."
+    "place_laissee": "C’est fait.",
+    "bourses": "Les bourses d’Afrique",
+    "bourses_t": "Chaque marché, avec son site officiel.",
+    "bourses_d": "1 minute",
+    "bourses_g": "Des repères de prix"
   },
   "bloque": {
     "texte": "Décrivez l’obstacle. Le texte est prêt à envoyer aux autorités.",
