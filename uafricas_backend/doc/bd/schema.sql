@@ -344,6 +344,8 @@
 \ir schemas/101_goodways.sql
 \ir schemas/102_i18n_goodways.sql
 \ir schemas/103_codimoi_memoire.sql
+-- AfroLang : les membres proposent des modérateurs pour les salles publiques.
+\ir schemas/104_afrolang_suggestions_moderateur.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

@@ -47,7 +47,7 @@ import Alliances from './Alliances.vue';
 import Academie from './Academie.vue';
 import Dictionnaire from './Dictionnaire.vue';
 import Deposer from './Deposer.vue';
-import Accueil from './Accueil.vue';
+import Accueil from '../afrolang-pont/accueil/Accueil.vue';
 import Decouvrir from './Decouvrir.vue';
 import Atlas from './Atlas.vue';
 import Fiche from './Fiche.vue';

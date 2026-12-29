@@ -328,7 +328,10 @@
       "defaut": "Fampandrenesana",
       "jeu_ligue": "Résultats de ligue",
       "jeu_serie": "Séries en danger",
-      "jeu_tournoi": "Matchs de tournoi"
+      "jeu_tournoi": "Matchs de tournoi",
+      "afrolang_moderateur_propose": "Afrolang: tolotra mpandrindra",
+      "afrolang_moderateur_designe": "Afrolang: fandrindrana efitrano nomena",
+      "afrolang_moderateur_refuse": "Afrolang: tolotra mpandrindra tsy voafidy"
     },
     "africonnect": {
       "nouvelle_correspondance": "Nisy fifanarahana hita ho an'ny iray amin'ireo filazana fikarohanao.",

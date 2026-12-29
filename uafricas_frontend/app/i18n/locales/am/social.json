@@ -328,7 +328,10 @@
       "defaut": "ማሳወቂያ",
       "jeu_ligue": "League results",
       "jeu_serie": "Streaks at risk",
-      "jeu_tournoi": "Tournament matches"
+      "jeu_tournoi": "Tournament matches",
+      "afrolang_moderateur_propose": "Afrolang፦ የአወያይ ጥቆማዎች",
+      "afrolang_moderateur_designe": "Afrolang፦ የክፍል አወያይነት ተሰጥቷል",
+      "afrolang_moderateur_refuse": "Afrolang፦ ያልተመረጡ የአወያይ ጥቆማዎች"
     },
     "africonnect": {
       "nouvelle_correspondance": "ከፍለጋ ማስታወቂያዎችዎ ለአንዱ ተዛማጅ ተገኝቷል።",

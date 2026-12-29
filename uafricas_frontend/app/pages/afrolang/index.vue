@@ -4,7 +4,8 @@
 // « # » : /afrolang#/langues, /afrolang#/langue/wol… La page relie ici le compte,
 // le jeton, la langue du site et le gabarit ; le reste vit dans le composant, qui
 // ne parle au serveur que par `app/afrolang/services.js` (routes
-// `/api/afrolang/espace`, `handlers/afrolang_espace.rs`).
+// `/api/afrolang/espace`, `handlers/afrolang_espace.rs`). L'accueil fait exception :
+// la carte qui dit bonjour est écrite pour le site (`app/afrolang-pont/accueil/`).
 //
 // Étape 1 de la note : lire. Les salles publiques sont celles qui existaient,
 // rattachées à leur langue (migration 78, seed 028) ; y entrer ouvre la
@@ -140,14 +141,10 @@ useHead({
   --orange: var(--color-af-orange);
   --indigo: var(--color-af-indigo);
 }
+/* Aplat au lieu du dégradé de la maquette (DESIGN.md). */
+:root .afrolang .collier-haut { background: var(--color-af-or); color: var(--color-af-encre); }
 /* La maquette retourne toute caméra en miroir ; sur le site, les tuiles
    montrent aussi les caméras des autres : seule la sienne, quand le réglage
    « miroir » est choisi, reste retournée (`app/afrolang-pont/direct.js`). */
 :root .afrolang .video figure video.ma-camera:not(.miroir) { transform: none; }
-/* La salle en direct de l'accueil change toutes les 8 secondes : fondu court. */
-.afrolang .direct-tour-enter-active, .afrolang .direct-tour-leave-active { transition: opacity 250ms ease-out; }
-.afrolang .direct-tour-enter-from, .afrolang .direct-tour-leave-to { opacity: 0; }
-@media (prefers-reduced-motion: reduce) {
-  .afrolang .direct-tour-enter-active, .afrolang .direct-tour-leave-active { transition: none; }
-}
 </style>

@@ -328,7 +328,10 @@
       "defaut": "Notification",
       "jeu_ligue": "Résultats de ligue",
       "jeu_serie": "Séries en danger",
-      "jeu_tournoi": "Matchs de tournoi"
+      "jeu_tournoi": "Matchs de tournoi",
+      "afrolang_moderateur_propose": "Afrolang : propositions de modération",
+      "afrolang_moderateur_designe": "Afrolang : modération d’une salle confiée",
+      "afrolang_moderateur_refuse": "Afrolang : propositions de modération non retenues"
     },
     "africonnect": {
       "nouvelle_correspondance": "Une correspondance a été trouvée pour un de vos avis de recherche.",

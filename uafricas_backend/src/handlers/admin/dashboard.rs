@@ -396,6 +396,8 @@ SELECT cle, nombre, plus_ancien FROM (
    WHERE type = 'lien_externe' AND etat = 'en_attente_validation' AND deleted_at IS NULL
   UNION ALL SELECT 'mots_lexique', COUNT(*), MIN(created_at)
     FROM afrolang.mot_lexique WHERE etat = 'en_attente'
+  UNION ALL SELECT 'suggestions_moderateur', COUNT(*), MIN(soumise_at)
+    FROM afrolang.suggestion_moderateur WHERE etat = 'en_attente'
   UNION ALL SELECT 'videos_africalive', COUNT(*), MIN(created_at)
     FROM media_content.video_africalive
    WHERE etat = 'en_attente' AND traitement = 'pret' AND deleted_at IS NULL
@@ -452,6 +454,7 @@ fn permissions_de_la_file(cle: &str) -> &'static [(&'static str, &'static str)] 
         "episodes" | "propositions_medias" | "medias_signales" => &[("media", "voir")],
         "propositions_afrolang" => &[("afrolang", "voir")],
         "liens_afrolang" | "mots_lexique" => &[("afrolang_publication", "moderer"), ("afrolang", "modifier")],
+        "suggestions_moderateur" => &[("afrolang", "modifier")],
         "videos_africalive" => &[("evenement", "modifier")],
         "candidatures" => &[("programme", "voir")],
         // Même règle que `afrodiapertise::peut_verifier`.

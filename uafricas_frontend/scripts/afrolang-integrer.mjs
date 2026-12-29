@@ -17,6 +17,7 @@
 //                             plateforme et pose elle-même `$al` (la maquette touche au
 //                             navigateur dès le chargement de ses modules : elle ne doit
 //                             être importée que côté client).
+import { createHash } from 'node:crypto'
 import { cpSync, readFileSync, rmSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
@@ -160,19 +161,19 @@ raccorder('Afrolang.vue', [
   ['    creee(s) { this.creation = null; ', '    creee(s) { this.creation = null; if (s.adresse) { this.$emit(\'naviguer\', s.adresse); return; } '],
 ])
 
-// 6. Accueil : la carte des perles couvre tout le haut de page et l'Afrique s'y
-//    cale à droite, à une taille tirée de la HAUTEUR seule. Sur un écran haut
-//    par rapport à sa largeur, elle grandit vers la gauche et passe sous le
-//    texte. Ici, elle ne dépasse plus le bord droit de la colonne de texte
-//    (`.appel`) quand les deux sont côte à côte ; l'arc de la diaspora, qui
-//    passe sous le texte, garde sa place. Sur téléphone (texte au-dessus de la
-//    carte), rien ne change.
-raccorder('Perles.vue', [
-  ['k = Math.min((this.l - 2 * marge) / (e - o), (this.h - 2 * marge) / 73.5)',
-    'k = Math.min((this.l - 2 * marge) / (e - o), (this.h - 2 * marge) / 73.5, this.collier ? this.placeLibre(r, marge) / (e - o) : Infinity)'],
-  ['methods: {',
-    'methods: { placeLibre(r, marge) { const t = this.$el.parentElement && this.$el.parentElement.querySelector(\'.appel\'); if (!t) return this.l - 2 * marge; const a = t.getBoundingClientRect(); if (!a.width || a.bottom <= r.top || a.top >= r.bottom) return this.l - 2 * marge; return Math.max(260, this.l - marge - (a.right - r.left) - 32); },'],
+// 6. Accueil : la carte qui dit bonjour (maquette validée le 28/12/2026) est écrite
+//    pour la plateforme dans `app/afrolang-pont/accueil/`, au même contrat que
+//    l'accueil de l'équipe design (`aide`, `entrer`, `annonce`, `creer`). Celui de
+//    la maquette n'est plus chargé : si l'équipe design le change, le script le
+//    dit, à relire avant de décider s'il faut reprendre quelque chose.
+raccorder('Afrolang.vue', [
+  [`import Accueil from './Accueil.vue';`, `import Accueil from '../afrolang-pont/accueil/Accueil.vue';`],
 ])
+const EMPREINTE_ACCUEIL = 'def4fe4127b0de4a'
+const accueilMaquette = join(composants, 'Accueil.vue')
+const empreinte = createHash('sha256').update(readFileSync(accueilMaquette)).digest('hex').slice(0, 16)
+if (empreinte !== EMPREINTE_ACCUEIL) console.warn(`Accueil.vue de la maquette a changé (empreinte ${empreinte}) : à relire.`)
+rmSync(accueilMaquette)
 
 // 7. La salle en direct (`Direct.vue`) sur la visioconférence du site. La
 //    définition de la maquette passe par `brancherDirect` (`app/afrolang-pont/
@@ -224,23 +225,4 @@ raccorder('Afrolang.vue', [
   ['    creer(code) { this.rendre = document.activeElement;',
     '    async ouvrirParAdresse(id) { if (!this.pret) await new Promise((ok) => { const fin = this.$watch(\'pret\', (v) => { if (v) { fin(); ok(); } }); }); let s = null; try { s = await trouverSalle(id); } catch (e) { this.annoncer(e.message); } location.replace(s ? \'#/langue/\' + s.code : \'#/accueil\'); if (s) this.salle = s; },\n    creer(code) { this.rendre = document.activeElement;'],
 ])
-// L'accueil ne montre qu'une salle en direct à la fois (décision du 21/12),
-// prise parmi celles où l'on parle en ce moment (une salle publique compte
-// quand quelqu'un y est) et changée toutes les 8 secondes, au lieu d'une
-// seule par jour. Le premier tirage est au hasard : deux visiteurs ne voient
-// pas la même. La rotation s'arrête quand l'onglet est caché.
-raccorder('Accueil.vue', [
-  ['directs: () => toutesSalles().filter((s) => s.dans <= 0),',
-    'directs: () => toutesSalles().filter((s) => s.dans <= 0 && (!s.publique || s.pris > 0)).sort((a, b) => (b.pris || 0) - (a.pris || 0)),'],
-  ['enDirect() { const d = this.directs; if (!d.length) return null; const j = Math.floor(Date.now() / 864e5); return d[j % d.length]; },',
-    'enDirect() { const d = this.directs; if (!d.length) return null; return d[this.tourDirect % d.length]; },'],
-  ['data: () => ({ PAR_CODE, ETAT, PAS, q: \'\', plus: false, joue: false, entendu: false }),\n  computed: {',
-    'data: () => ({ PAR_CODE, ETAT, PAS, q: \'\', plus: false, joue: false, entendu: false, tourDirect: Math.floor(Math.random() * 1000) }),\n  mounted() { this.tDirect = setInterval(() => { if (!document.hidden && this.directs.length > 1) this.tourDirect += 1; }, 8000); },\n  unmounted() { clearInterval(this.tDirect); },\n  computed: {'],
-  [`<div v-if="enDirect" class="direct-v52"><a class="direct-une" :href="'#/langue/' + enDirect.code">`,
-    `<div v-if="enDirect" class="direct-v52"><Transition name="direct-tour" mode="out-in"><a :key="enDirect.id" class="direct-une" :href="'#/langue/' + enDirect.code">`],
-  ['<em>Entrer<Trait nom="suite"></Trait></em></a></div>', '<em>Entrer<Trait nom="suite"></Trait></em></a></Transition></div>'],
-  ['<template v-if="enDirect.pris"> · {{ enDirect.pris }} personnes</template>',
-    '<template v-if="enDirect.pris"> · {{ enDirect.pris }} {{ enDirect.pris > 1 ? \'personnes\' : \'personne\' }}</template>'],
-])
-
 console.log('AfroLang installé dans app/afrolang et public/afrolang (images et voix).')

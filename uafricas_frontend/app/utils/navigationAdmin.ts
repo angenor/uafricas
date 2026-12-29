@@ -42,6 +42,7 @@ export type CleFileAdmin =
   | 'propositions_afrolang'
   | 'liens_afrolang'
   | 'mots_lexique'
+  | 'suggestions_moderateur'
   | 'videos_africalive'
   | 'candidatures'
   | 'factcheck_signales'
@@ -181,6 +182,7 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
           { libelle: 'Salles privées', icone: 'lock', route: '/admin/salles-privees', acces: ['afrolang.modifier'] },
           { libelle: 'Sessions', icone: 'display', route: '/admin/sessions' },
           { libelle: 'Propositions de salles', icone: 'circle-check', route: '/admin/afrolang/propositions', file: 'propositions_afrolang', attente: ['proposition de salle AfroLang', 'propositions de salles AfroLang'] },
+          { libelle: 'Modérateurs proposés', icone: 'user-plus', route: '/admin/afrolang/suggestions-moderateur', file: 'suggestions_moderateur', attente: ['modérateur AfroLang proposé', 'modérateurs AfroLang proposés'], acces: ['afrolang.modifier'], motsCles: ['candidats', 'suggestions'] },
           { libelle: 'Modérateurs attitrés', icone: 'user-shield', route: '/admin/afrolang/moderateurs', acces: ['afrolang.modifier'] },
           { libelle: 'Publications des salles', icone: 'file-lines', route: '/admin/afrolang/publications', acces: ['afrolang_publication.moderer', 'afrolang.modifier'], motsCles: ['documents', 'vidéos', 'ressources'] },
           { libelle: 'Liens à valider', icone: 'link', route: '/admin/afrolang/liens-externes', file: 'liens_afrolang', attente: ['lien Afrolang à valider', 'liens Afrolang à valider'], acces: ['afrolang_publication.moderer', 'afrolang.modifier'] },
