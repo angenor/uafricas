@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** Nom de l'application, ses entrées, « Partager ». Une entrée paraît quand son écran existe. */
-defineProps<{ ecran: 'accueil' | 'bibliotheque' | 'pays' | 'fiche' | 'depot' | 'contributions' | 'copies' | 'demandes' | 'sujet', sansPartage?: boolean }>()
+defineProps<{ ecran: 'accueil' | 'bibliotheque' | 'pays' | 'fiche' | 'depot' | 'contributions' | 'copies' | 'demandes' | 'sujet' | 'adopter' | 'reprendre', sansPartage?: boolean }>()
 defineEmits<{ partager: [], quoi: [] }>()
 const { t } = useI18n()
 const router = useRouter()

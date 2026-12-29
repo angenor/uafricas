@@ -351,6 +351,7 @@
 \ir schemas/106_librafrica_depot.sql
 \ir schemas/107_librafrica_acces.sql
 \ir schemas/108_librafrica_questions.sql
+\ir schemas/109_librafrica_usages.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

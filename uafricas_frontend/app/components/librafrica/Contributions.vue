@@ -40,7 +40,8 @@ async function faire(action: () => Promise<unknown>, dit: string) {
 const versTitre = (ref: string) => ({ path: PAGE, query: { titre: ref } })
 /** Mes questions, sujets et alertes comptent aussi. `null` : pas encore lus. */
 const suivis = ref<boolean | null>(null)
-const vide = computed(() => suivis.value === false && !!c.value && Object.values(c.value).every(x => !x.length))
+const recus = ref<boolean | null>(null)
+const vide = computed(() => suivis.value === false && recus.value === false && !!c.value && Object.values(c.value).every(x => !x.length))
 const deLecture = (o: string) => o === 'lire' || o === 'copie'
 useHead({ title: () => `${t('librafrica.contributions.titre')} | Librafrica` })
 const H2 = 'mt-9 mb-3 font-(family-name:--font-af-titre) text-[28px] leading-tight text-af-chocolat-fonce'
@@ -132,6 +133,7 @@ const LIEN = 'inline-flex min-h-11 items-center font-semibold text-af-chocolat u
           </li>
         </ul>
       </section>
+      <LibrafricaRecus @lu="recus = $event" />
       <LibrafricaSuivis @lu="suivis = $event" />
       <NuxtLink :to="{ path: PAGE, query: { vue: 'copies' } }" class="mt-7" :class="LIEN">{{ t('librafrica.copie.mes_copies') }}</NuxtLink>
     </template>

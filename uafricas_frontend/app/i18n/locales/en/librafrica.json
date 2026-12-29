@@ -236,7 +236,9 @@
     "refaites": "Redo",
     "mis_en_ligne": "Put this work online and keeps the rights to it.",
     "cousins": "Related studies",
-    "cousins_oeuvre": "Related titles on the shelves"
+    "cousins_oeuvre": "Related titles on the shelves",
+    "pas_encore": "Not on Librafrica yet",
+    "c_est_moi": "That is me"
   },
   "acces": {
     "titre": {
@@ -925,5 +927,110 @@
     "jusqu": "until {date}",
     "recherche": "“{q}”",
     "arreter": "Stop"
+  },
+  "activites": {
+    "comment": "How it works",
+    "autre_titre": "Choose another title",
+    "quel_titre": "Which work is it?",
+    "quel_titre_place": "A title, an author, a country…",
+    "rien_trouve": "No title matches. Try another word.",
+    "rien_encore": "The library is waiting for its first titles.",
+    "pas": {
+      "adopter": {
+        "1": "An institution chooses a work",
+        "2": "It says what it will do with it",
+        "3": "Six months later, it tells the result"
+      }
+    }
+  },
+  "vie": {
+    "titre": "Bring {ce} to life",
+    "ce_travail": "this work",
+    "ce_f": "this {type}",
+    "ce_m": "this {type}",
+    "ce_v": "this {type}",
+    "mot_entier": "1",
+    "adopter": "Adopt",
+    "servi": "It helped us",
+    "servi_f": "It helped us",
+    "mien": "This is my work",
+    "ils": "They use it",
+    "par": "{nom}, {date}",
+    "ou": "Where?",
+    "ou_place": "A school, a town hall, a neighbourhood…",
+    "quoi": "What for?",
+    "quoi_place": "At school, for…",
+    "public": "Your name and your sentence appear on the record.",
+    "merci": "Thank you. The author will know.",
+    "retire": "It is removed."
+  },
+  "adopter": {
+    "titre": "Adopt a work",
+    "texte": "An institution takes it under its wing and makes a promise.",
+    "qui": "Who adopts?",
+    "promet": "What does it promise?",
+    "institution": {
+      "mairie": "A town hall",
+      "universite": "A university",
+      "ecole": "A school",
+      "radio": "A radio station",
+      "association": "An association",
+      "cooperative": "A cooperative"
+    },
+    "promesse": {
+      "catalogue": "Add it to its catalogue",
+      "reunion": "Discuss it at a public meeting",
+      "essai": "Try it on a site",
+      "inviter": "Invite the author",
+      "feuille": "Post the sheet"
+    },
+    "engagement": {
+      "catalogue": "add it to its catalogue",
+      "reunion": "discuss it at a public meeting",
+      "essai": "try it on a site",
+      "inviter": "invite the author",
+      "feuille": "post the sheet"
+    },
+    "promesse_mot": "Promise",
+    "engage": "{qui} promises to {promesse}.",
+    "six_mois": "In six months, we will ask what came of it.",
+    "nom": "Its name",
+    "nom_place": "Kaolack town hall",
+    "au_nom": "I speak for this institution. My name appears next to its name.",
+    "manque_nom": "Give the name of the institution.",
+    "manque_au_nom": "Confirm that you speak for this institution.",
+    "signer": "Sign the promise",
+    "signee": "Promise signed.",
+    "signee_texte": "The author is told. In six months, we will ask you, only once, what came of it."
+  },
+  "mien": {
+    "titre": "Is this your work?",
+    "texte": "A code goes to your university address, or to the one written in the document. With this code, the record is yours: minute, limit, access.",
+    "sinon": "If you do not want this record, it is removed at once.",
+    "sans_adresse": "We do not have your address yet. Write to us and give the one written in the document: the code will go there.",
+    "nous_ecrire": "Write to us",
+    "recevoir": "Get my code",
+    "part_a": "It goes to {courriel}.",
+    "parti": "The code has gone to {courriel}. It is valid for 30 minutes.",
+    "reprendre": "The record is mine",
+    "se_connecter": "Sign in to take it over",
+    "retirer": "Remove the record",
+    "retirer_sur": "The record disappears at once, and does not come back.",
+    "retirer_oui": "Yes, remove it",
+    "renvoyer": "Get another code",
+    "retiree": "The record is removed.",
+    "a_vous": "This record is yours. Read it again, choose who can read, then sign: it appears only after that.",
+    "continuer": "Review my record",
+    "signe": "The author has already signed for this title. A rights problem can be reported from the record.",
+    "absente": "This record does not exist, or no longer exists."
+  },
+  "recus": {
+    "titre": "What they were used for",
+    "texte": "The proof to show your university.",
+    "promesses": "My promises",
+    "six_mois": "Six months have passed. What came of it?",
+    "deja": "You can already tell what came of it",
+    "raconter": "Tell",
+    "raconte": "Thank you. The author will know."
   }
 }

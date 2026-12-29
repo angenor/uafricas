@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Librafrica (maquette `Bouillons/librafrica-v2`, étapes 2 à 6) : une seule page,
+ * Librafrica (maquette `Bouillons/librafrica-v2`, étapes 2 à 7) : une seule page,
  * l'écran est dans l'adresse. `?cote=` est imprimée sur les étiquettes : elle
  * ne change jamais. Un texte signé se lit dans `LibrafricaLecture`.
  */
@@ -19,7 +19,11 @@ const lecture = computed(() => !!reference.value && route.query.vue === 'lire')
 
 const lu = (cle: string) => (typeof route.query[cle] === 'string' ? route.query[cle] as string : '')
 const territoire = computed(() => (/^[a-z]{2}$/i.test(lu('territoire')) ? lu('territoire').toLowerCase() : ''))
+/** Écrans qui parlent d'un titre choisi : `?vue=adopter&titre=…`. */
+const surTitre = computed(() => (['adopter'] as const).find(v => v === lu('vue')))
 const ecran = computed(() => {
+  if (lu('reprendre')) return 'reprendre'
+  if (surTitre.value) return surTitre.value
   if (reference.value) return 'fiche'
   const seul = (['contributions', 'copies', 'demandes', 'sujet'] as const).find(v => v === lu('vue'))
   if (seul) return seul
@@ -43,7 +47,7 @@ watch([reference, sorte, lecture], async ([r]) => {
 })
 
 // Sur téléphone, les entrées de Librafrica tiennent en bas de l'écran.
-useHead({ title: () => `${t('librafrica.titre')} | Librafrica`, bodyAttrs: { class: 'max-md:pb-[68px] max-md:[--af-reserve-bas:68px]' } })
+useHead({ title: () => `${t(ecran.value === 'reprendre' ? 'librafrica.mien.titre' : 'librafrica.titre')} | Librafrica`, bodyAttrs: { class: 'max-md:pb-[68px] max-md:[--af-reserve-bas:68px]' } })
 useSeoMeta({ description: () => t('librafrica.meta') })
 
 // ─── Partager ───────────────────────────────────────────────────────────────
@@ -58,10 +62,12 @@ useOuvrirDepuisAdresse(partager, 'deposer')
 
 <template>
   <NuxtLayout name="africans-large">
-    <LibrafricaBarre :ecran="ecran" :sans-partage="['depot', 'contributions', 'copies'].includes(ecran) || (ecran === 'accueil' && grandPartage)" @partager="partager" @quoi="quoi = true" />
+    <LibrafricaBarre :ecran="ecran" :sans-partage="['depot', 'contributions', 'copies', 'reprendre'].includes(ecran) || (ecran === 'accueil' && grandPartage)" @partager="partager" @quoi="quoi = true" />
 
     <LibrafricaImpression v-if="reference && sorte" :key="`${sorte}-${reference}`" :reference="reference" :sorte="sorte" />
     <LibrafricaLecture v-else-if="lecture" :key="`lire-${reference}`" :reference="reference" />
+    <LibrafricaAdopter v-else-if="ecran === 'adopter'" />
+    <div v-else-if="ecran === 'reprendre'" class="mx-auto w-full max-w-[760px] px-4 pt-10 pb-16 md:px-6 md:pt-[50px]"><h1 class="mb-6 font-(family-name:--font-af-titre) text-[clamp(34px,5vw,52px)] leading-tight text-af-chocolat-fonce">{{ t('librafrica.mien.titre') }}</h1><LibrafricaMonTravail :key="lu('reprendre')" :livre="lu('reprendre')" entier /></div>
     <LibrafricaFiche v-else-if="reference" :key="reference" :reference="reference" />
     <LibrafricaContributions v-else-if="ecran === 'contributions'" />
     <LibrafricaCopies v-else-if="ecran === 'copies'" />

@@ -624,8 +624,8 @@ pub async fn abandonner(pool: web::Data<PgPool>, req: HttpRequest, chemin: web::
 /// a_confirmer, attente, repondu, retire (délai passé), abandonne, faux, fonde.
 const ETAT_SIGNALEMENT: &str = "CASE WHEN s.issue IS NOT NULL THEN s.issue WHEN s.confirme_le IS NULL THEN 'a_confirmer'
       WHEN s.repondu_le IS NOT NULL THEN 'repondu' WHEN s.confirme_le < NOW() - INTERVAL '14 days' THEN 'retire' ELSE 'attente' END";
-const REF: &str = "COALESCE(REPLACE(l.cote, ' ', '-'), l.slug, l.id::TEXT)";
-const NOM: &str = "COALESCE(NULLIF(btrim(concat_ws(' ', u.prenom, u.nom)), ''), 'Un membre')";
+pub(crate) const REF: &str = "COALESCE(REPLACE(l.cote, ' ', '-'), l.slug, l.id::TEXT)";
+pub(crate) const NOM: &str = "COALESCE(NULLIF(btrim(concat_ws(' ', u.prenom, u.nom)), ''), 'Un membre')";
 
 #[derive(FromRow)]
 struct Contributions {

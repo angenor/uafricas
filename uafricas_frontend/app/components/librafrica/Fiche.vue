@@ -2,7 +2,7 @@
 /** La fiche d'un titre : son vrai nom, sa minute, sa limite, son accès, sa place. */
 const props = defineProps<{ reference: string }>()
 const { t } = useI18n()
-const { nomType, nomDomaine, nomLieu, nomPays, couleurs, lien, lienPays, adresse, chargerFiche, nommer, classement } = useLibrafrica()
+const { nomType, nomDomaine, nomLieu, nomPays, couleurs, lien, lienPays, adresse, chargerFiche, nommer, feminin: estFeminin } = useLibrafrica()
 
 const evenement = import.meta.server ? useRequestEvent() : undefined
 const { data: fiche, error, refresh } = useAsyncData(`librafrica-fiche-${props.reference}`, async () => {
@@ -18,7 +18,7 @@ const nom = computed(() => fiche.value?.titre_court ?? fiche.value?.titre ?? '')
 const type = computed(() => (fiche.value ? nomType(fiche.value) : ''))
 const oeuvre = computed(() => fiche.value?.rayon === 'oeuvre')
 const teinte = computed(() => (fiche.value ? couleurs(fiche.value) : undefined))
-const feminin = computed(() => classement.value?.types.find(x => x.cle === fiche.value?.type)?.feminin ?? fiche.value?.type_document === 'Thèse')
+const feminin = computed(() => !!fiche.value && estFeminin(fiche.value))
 /** Numéro de ma preuve de dépôt : le serveur ne le donne qu'à l'auteur. */
 const monDepot = ref<string | null>(null)
 const minute = computed(() => !!(fiche.value?.probleme && fiche.value.trouve))
@@ -49,6 +49,7 @@ onBeforeUnmount(() => { if (parle.value) speechSynthesis.cancel() })
 
 const citation = ref(false)
 const envoi = ref(false)
+const mien = ref(false)
 const phrase = computed(() => `${nom.value} : ${[type.value, fiche.value && nomLieu(fiche.value)].filter(Boolean).join(', ')}.`)
 
 useHead({ title: () => `${fiche.value ? nom.value : t('librafrica.titre')} | Librafrica` })
@@ -136,13 +137,17 @@ const BOUTON = 'inline-flex min-h-[46px] items-center gap-2 rounded border borde
           </div>
         </section>
 
-        <section v-if="fiche.auteurs && (fiche.a_propos_auteur || fiche.accord_le)" class="flex items-start gap-[18px] rounded-lg border border-af-bordure bg-af-surface px-5 py-[22px] md:px-[26px]">
+        <LibrafricaVie :fiche="fiche" :auteur="!!monDepot" />
+
+        <section v-if="fiche.auteurs" class="flex items-start gap-[18px] rounded-lg border border-af-bordure bg-af-surface px-5 py-[22px] md:px-[26px]">
           <i class="grid size-[74px] shrink-0 place-items-center rounded-full bg-af-chocolat-fonce font-(family-name:--font-af-titre) text-[28px] text-af-surface not-italic" aria-hidden="true">{{ initialesAuteur(fiche.auteurs) }}</i>
           <div class="min-w-0">
             <h2 class="text-[25px]">{{ fiche.auteurs }}</h2>
             <p v-if="fiche.accord_le" class="mt-1 flex items-start gap-1.5 text-af-atone"><LibrafricaIcone nom="coche" class="mt-0.5 size-5 text-af-vert" />{{ t('librafrica.fiche.mis_en_ligne') }}</p>
+            <p v-else class="mt-1 text-af-atone">{{ t('librafrica.fiche.pas_encore') }}</p>
             <CommonTexteRepliable v-if="fiche.a_propos_auteur" :texte="fiche.a_propos_auteur" class="mt-2" />
           </div>
+          <button v-if="!fiche.accord_le" type="button" class="ms-auto shrink-0" :class="BOUTON" @click="mien = true">{{ t('librafrica.fiche.c_est_moi') }}</button>
         </section>
 
         <LibrafricaPlace :fiche="fiche" />
@@ -156,6 +161,7 @@ const BOUTON = 'inline-flex min-h-[46px] items-center gap-2 rounded border borde
       </div>
     </section>
 
+    <AfricansModale v-model="mien" :titre="t('librafrica.mien.titre')" ton="chocolat"><LibrafricaMonTravail v-if="mien" :livre="fiche.id" /></AfricansModale>
     <LibrafricaCiter v-model="citation" :fiche="fiche" />
     <AfricansModalePartage :is-open="envoi" :titre="t('librafrica.fiche.envoyer')" :texte-partage="phrase" :url="adresse(fiche)" sans-mur @close="envoi = false">{{ phrase }}</AfricansModalePartage>
   </article>

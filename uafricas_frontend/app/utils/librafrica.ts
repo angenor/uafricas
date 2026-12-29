@@ -109,6 +109,7 @@ export const USAGES_LIBRAFRICA = ['impr', 'cours', 'trad', 'audio', 'ia'] as con
 export const CHAMP_LIBRAFRICA = 'font-af mt-2 block min-h-14 w-full rounded-lg border border-af-atone-2 bg-af-surface px-[18px] py-3 text-[18px] text-af-encre placeholder:text-af-atone hover:border-af-chocolat focus:border-af-chocolat focus:outline-3 focus:outline-af-or'
 export const INTITULE_LIBRAFRICA = 'block font-(family-name:--font-af-titre) text-[21px] leading-tight text-af-chocolat-fonce'
 export const BLOC_LIBRAFRICA = 'mb-5 min-w-0 rounded-lg border border-af-bordure bg-af-surface px-4 pt-[22px] pb-6 md:px-[30px] md:pt-7 md:pb-[30px] [&>h2]:mb-[18px] [&>h2]:font-(family-name:--font-af-titre) [&>h2]:text-[25px] [&>h2]:leading-tight [&>h2]:text-af-chocolat-fonce md:[&>h2]:text-[28px]'
+export const PASTILLE_LIBRAFRICA = 'min-h-11 rounded-full border border-af-bordure bg-af-surface px-4 py-2 text-[17px] font-semibold hover:border-af-chocolat aria-pressed:border-af-chocolat aria-pressed:bg-af-chocolat aria-pressed:text-af-surface'
 export const BOUTON_LIBRAFRICA = 'inline-flex min-h-[46px] items-center justify-center gap-2 rounded border border-af-atone-2 bg-af-surface px-[18px] font-semibold hover:border-af-chocolat hover:text-af-chocolat-fonce disabled:opacity-60'
 export const BOUTON_PLEIN_LIBRAFRICA = 'inline-flex min-h-[46px] items-center justify-center gap-2 rounded bg-af-chocolat px-[18px] font-semibold text-af-surface hover:bg-af-chocolat-fonce disabled:opacity-60'
 

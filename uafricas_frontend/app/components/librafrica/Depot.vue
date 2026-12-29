@@ -12,6 +12,9 @@ const userStore = useUserStore()
 const { redirigerVersConnexion, initAuth } = useAuth()
 const { classement, nommer } = useLibrafrica()
 const { deposer, lireAccord, langue, messageErreur } = useDepotLibrafrica()
+const { lireReconnaissance } = useVieLibrafrica()
+/** « C'est mon travail » : la fiche que l'auteur reprend, déjà remplie. Elle ne passe pas par le brouillon. */
+const repris = ref('')
 
 const CLE = 'librafrica-brouillon'
 const d = reactive({
@@ -56,7 +59,21 @@ const pret = ref(false)
 onMounted(async () => {
   await initAuth()
   if (!userStore.isAuthenticated) { redirigerVersConnexion(); return }
-  try {
+  const { pays, domaine, livre } = useRoute().query
+  if (typeof livre === 'string') {
+    try {
+      const { fiche } = await lireReconnaissance(livre)
+      if (!fiche) { await navigateTo({ path: '/bibliotheque/numerique', query: { reprendre: livre } }, { replace: true }); return }
+      const { metiers, annee, probleme, trouve, en_faire, limite, ...reste } = fiche
+      Object.assign(d, Object.fromEntries(Object.entries(reste).filter(([, v]) => v)), { annee: annee ? String(annee) : '' })
+      resume.value = { probleme: probleme ?? '', trouve: trouve ?? '', en_faire: en_faire ?? '', limite: limite ?? '', metiers }
+      if (d.lien) d.sorte = 'lien'
+      plis.minute = !!probleme
+      repris.value = livre
+    }
+    catch (e) { erreur.value = messageErreur(e) }
+  }
+  else try {
     const garde = JSON.parse(localStorage.getItem(CLE) ?? 'null')
     if (garde?.d) {
       Object.assign(d, Object.fromEntries(Object.entries(garde.d).filter(([k]) => k in d)))
@@ -66,7 +83,6 @@ onMounted(async () => {
   }
   catch { localStorage.removeItem(CLE) }
   // « J'ai un travail » sur une question : son pays et son sujet sont déjà choisis.
-  const { pays, domaine } = useRoute().query
   if (typeof pays === 'string' && /^[a-z]{2}$/i.test(pays)) d.pays = pays.toUpperCase()
   if (typeof domaine === 'string' && classement.value?.domaines.some(x => x.cle === domaine)) d.domaine = domaine
   d.auteurs ||= userStore.fullName ?? ''
@@ -75,7 +91,7 @@ onMounted(async () => {
   pret.value = true
 })
 watch([d, resume], () => {
-  if (pret.value) localStorage.setItem(CLE, JSON.stringify({ d, resume: resume.value }))
+  if (pret.value && !repris.value) localStorage.setItem(CLE, JSON.stringify({ d, resume: resume.value }))
 }, { deep: true })
 
 // ─── Le fichier ─────────────────────────────────────────────────────────────
@@ -151,7 +167,7 @@ async function continuer() {
   const { annee, ...reste } = d
   const envoi = new FormData()
   envoi.append('donnees', JSON.stringify({
-    ...reste, ...resume.value, ...choix.value, annee: Number(annee) || null,
+    ...(repris.value ? { livre: repris.value } : {}), ...reste, ...resume.value, ...choix.value, annee: Number(annee) || null,
     nom: nom.value, courriel: courriel.value, coauteurs: d.qui === 'ensemble' ? lignesCourriel(coauteurs.value) : [],
     accord: accepte.value, version: accord.value.version, langue: accord.value.langue,
   }))
@@ -160,7 +176,7 @@ async function continuer() {
   try {
     const { numero } = await deposer(envoi)
     pret.value = false
-    localStorage.removeItem(CLE)
+    if (!repris.value) localStorage.removeItem(CLE)
     clearNuxtData(cle => cle.startsWith('librafrica-'))
     await navigateTo({ path: '/bibliotheque/numerique', query: { depot: numero, merci: '1' } }, { replace: true })
   }
@@ -171,7 +187,6 @@ async function continuer() {
 const QUI = [['seul', 'seul'], ['ensemble', 'ensemble'], ['non', 'courrier']] as const
 const SORTES = [['fichier', 'deposer'], ['lien', 'lien'], ['papier', 'forme-papier']] as const
 const PAS = [['document', 'forme-pdf'], ['pays', 'epingle'], ['accord', 'signer']] as const
-const PASTILLE = 'min-h-11 rounded-full border border-af-bordure bg-af-surface px-4 py-2 text-[17px] font-semibold hover:border-af-chocolat aria-pressed:border-af-chocolat aria-pressed:bg-af-chocolat aria-pressed:text-af-surface'
 </script>
 
 <template>
@@ -228,7 +243,7 @@ const PASTILLE = 'min-h-11 rounded-full border border-af-bordure bg-af-surface p
               </button>
             </div>
             <div class="flex flex-wrap gap-2" role="group" :aria-label="nommer('familles', famille)">
-              <button v-for="x in typesDeFamille" :key="x.cle" type="button" :class="PASTILLE" :aria-pressed="d.type === x.cle" @click="d.type = x.cle">{{ nommer('types', x.cle) }}</button>
+              <button v-for="x in typesDeFamille" :key="x.cle" type="button" :class="PASTILLE_LIBRAFRICA" :aria-pressed="d.type === x.cle" @click="d.type = x.cle">{{ nommer('types', x.cle) }}</button>
             </div>
           </section>
 
@@ -265,7 +280,7 @@ const PASTILLE = 'min-h-11 rounded-full border border-af-bordure bg-af-surface p
         <LibrafricaDepotPli v-model="plis.precisions" :titre="t('librafrica.depot.precisions')" :texte="t('librafrica.depot.precisions_texte')">
           <h3 class="mb-3 font-(family-name:--font-af-titre) text-[21px] text-af-chocolat-fonce">{{ t('librafrica.depot.il_parle_de') }}</h3>
           <div class="flex flex-wrap gap-2" role="group" :aria-label="t('librafrica.depot.il_parle_de')">
-            <button v-for="k in ECHELLES_LIBRAFRICA" :key="k" type="button" :class="PASTILLE" :aria-pressed="d.echelle === k" @click="d.echelle = d.echelle === k ? '' : k">{{ t(`librafrica.echelles.${k}`) }}</button>
+            <button v-for="k in ECHELLES_LIBRAFRICA" :key="k" type="button" :class="PASTILLE_LIBRAFRICA" :aria-pressed="d.echelle === k" @click="d.echelle = d.echelle === k ? '' : k">{{ t(`librafrica.echelles.${k}`) }}</button>
           </div>
           <label class="mt-5" :class="INTITULE_LIBRAFRICA">{{ t('librafrica.depot.garde') }}<input v-model="d.garde_a" maxlength="120" list="librafrica-villes" :class="CHAMP_LIBRAFRICA" :placeholder="t('librafrica.depot.garde_place')"></label>
           <datalist id="librafrica-villes"><option v-for="v in Object.keys(VILLES_LIBRAFRICA).sort()" :key="v" :value="v" /></datalist>

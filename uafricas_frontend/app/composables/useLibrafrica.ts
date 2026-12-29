@@ -123,6 +123,14 @@ export function useLibrafrica() {
     const cle = CLES_TYPE_DOCUMENT[c.type_document]
     return cle ? t(cle) : c.type_document
   }
+  const feminin = (c: CarteLibrafrica) => classement.value?.types.find(x => x.cle === c.type)?.feminin ?? c.type_document === 'Thèse'
+  /** « cette thèse », « ce mémoire », « cet article ». */
+  const ce = (c: CarteLibrafrica) => {
+    if (!c.type || c.type === 'autre') return t('librafrica.vie.ce_travail')
+    const nom = nomType(c).replace(/^Autre /, '')
+    const court = (t('librafrica.vie.mot_entier') === '1' ? nom : c.famille === 'diplome' ? nom.split(' ')[0]! : nom).toLowerCase()
+    return t(`librafrica.vie.ce_${feminin(c) ? 'f' : /^[aeiouyéèêhœ]/.test(court) ? 'v' : 'm'}`, { type: court })
+  }
   const nomDomaine = (c: CarteLibrafrica) =>
     c.domaine === 'autre' && c.domaine_libre ? c.domaine_libre : c.domaine ? nommer('domaines', c.domaine) : ''
   const nomPays = (code: string) =>
@@ -155,7 +163,7 @@ export function useLibrafrica() {
     `${String(siteUrl).replace(/\/$/, '')}/bibliotheque/numerique?${c.cote ? 'cote' : 'titre'}=${encodeURIComponent(c.ref)}`
 
   return {
-    classement, nommer, nomType, nomDomaine, nomPays, nomLieu, lieuCourt, couleurs, lien, lienPays, nomRegion, adresse,
+    classement, nommer, nomType, feminin, ce, nomDomaine, nomPays, nomLieu, lieuCourt, couleurs, lien, lienPays, nomRegion, adresse,
     fichier: (url: string) => (url.startsWith('/') ? `${apiBase}${url}` : url),
     chargerClassement: () => lire<ClassementLibrafrica>('/classement'),
     chargerTitres: (query: Record<string, unknown>) => lire<ResultatsLibrafrica>('/titres', query),

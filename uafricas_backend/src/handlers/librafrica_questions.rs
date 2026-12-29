@@ -178,7 +178,7 @@ async fn connus(pool: &PgPool, pays: &str, domaine: &str, metier: Option<&str>) 
 }
 
 /// Ni adresse, ni courriel, ni numéro : la question est publique.
-fn propre(texte: &str) -> bool {
+pub(crate) fn propre(texte: &str) -> bool {
     let chiffres = texte.chars().filter(char::is_ascii_digit).count();
     !texte.contains('@') && !texte.contains("://") && !texte.to_lowercase().contains("www.") && chiffres < 8
 }

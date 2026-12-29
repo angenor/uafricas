@@ -31,6 +31,9 @@ pub fn demarrer(pool: PgPool, smtp: SmtpConfig) {
                 Ok(_) => {}
                 Err(e) => log::error!("Librafrica, alertes : tournée en échec : {e}"),
             }
+            if let Err(e) = crate::handlers::librafrica_usages::relancer(&pool).await {
+                log::error!("Librafrica, promesses : relance en échec : {e}");
+            }
         }
     });
 }

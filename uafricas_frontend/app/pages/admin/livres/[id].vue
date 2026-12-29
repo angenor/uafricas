@@ -234,6 +234,8 @@ onMounted(() => charger())
         <template v-if="!publiable"> · Seul l'auteur peut mettre ce titre en ligne.</template>
       </p>
 
+      <AdminAdresseAuteur v-if="livreDetail.origine === 'releve'" :livre-id="id" />
+
       <!-- Onglets -->
       <div role="tablist" class="tabs tabs-bordered">
         <button role="tab" class="tab" :class="{ 'tab-active': ongletActif === 'infos' }" @click="ongletActif = 'infos'">

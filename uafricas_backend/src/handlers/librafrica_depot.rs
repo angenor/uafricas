@@ -155,6 +155,9 @@ struct MetierRecu {
 
 #[derive(Deserialize)]
 struct Donnees {
+    /// La fiche reprise par son auteur (« C'est mon travail ») ; vide pour un dépôt neuf.
+    #[serde(default)]
+    livre: Option<Uuid>,
     /// « seul » ou « ensemble » : personne d'autre que l'auteur ne dépose.
     qui: String,
     sorte: String,
@@ -390,6 +393,20 @@ pub async fn deposer(
         }
     }
     let d: Donnees = serde_json::from_str(&donnees).map_err(|_| invalide("Envoi illisible."))?;
+    // Reprendre une fiche : seulement celle dont ce membre a donné le code, et une seule fois.
+    let ancien_document: Option<String> = match d.livre {
+        None => None,
+        Some(l) => sqlx::query_scalar::<_, Option<String>>(
+            "SELECT document_pdf_url FROM media_content.livre l
+              WHERE id = $1 AND cree_par = $2 AND auteur_reconnu_le IS NOT NULL AND deleted_at IS NULL
+                AND NOT EXISTS (SELECT 1 FROM media_content.librafrica_depot d WHERE d.livre_id = l.id)",
+        )
+        .bind(l)
+        .bind(membre)
+        .fetch_optional(pool.get_ref())
+        .await?
+        .ok_or_else(|| ApiErreur::NonTrouve("Cette fiche n’est pas à reprendre.".into()))?,
+    };
 
     // 1. Le document
     let ensemble = match d.qui.as_str() {
@@ -506,10 +523,11 @@ pub async fn deposer(
         _ => None,
     };
 
-    let id = Uuid::new_v4();
+    let id = d.livre.unwrap_or_else(Uuid::new_v4);
+    let nom_couverture = Uuid::new_v4();
     let ecrit = async {
         let image = match couverture {
-            Some(o) => Some(enregistrer(upload_dir.get_ref(), "couvertures", &format!("{id}.jpg"), o).await?),
+            Some(o) => Some(enregistrer(upload_dir.get_ref(), "couvertures", &format!("{nom_couverture}.jpg"), o).await?),
             None => None,
         };
         let base: String = generer_slug(&titre).chars().take(500).collect();
@@ -518,7 +536,7 @@ pub async fn deposer(
         let mut tx = pool.begin().await?;
         let [probleme, trouve, en_faire] = resume.phrases.map(|p| p.map(Some)).unwrap_or_default();
         // Sans année, pas de cote : elle ne s'invente pas.
-        sqlx::query(
+        let ecrites = sqlx::query(
             "INSERT INTO media_content.livre
                 (id, titre, titre_court, slug, description, image_couverture_url, type_document, type_cle, acces, info_auteur,
                  rapport_auteur, acceptation_diffusion, etat, cree_par, origine, auteur_accord_le,
@@ -526,7 +544,20 @@ pub async fn deposer(
                  probleme, trouve, en_faire, limite, fichier, fichier_mime, ouvert_a, ouvert_le, telechargement, usages, cote)
              VALUES ($1, $2, $3, $4, '', $5, $6, $7, 'lecture_seule', $8, $9, TRUE, 'publie', $10, 'auteur', NOW(),
                      $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31,
-                     CASE WHEN $12::SMALLINT IS NOT NULL THEN media_content.librafrica_cote($32, $7, $13, $11, $12::INTEGER) END)",
+                     CASE WHEN $12::SMALLINT IS NOT NULL THEN media_content.librafrica_cote($32, $7, $13, $11, $12::INTEGER) END)
+             ON CONFLICT (id) DO UPDATE SET
+                titre = EXCLUDED.titre, titre_court = COALESCE(livre.titre_court, EXCLUDED.titre_court), slug = COALESCE(livre.slug, EXCLUDED.slug),
+                image_couverture_url = COALESCE(EXCLUDED.image_couverture_url, livre.image_couverture_url), document_pdf_url = NULL,
+                type_document = EXCLUDED.type_document, type_cle = EXCLUDED.type_cle, info_auteur = EXCLUDED.info_auteur,
+                rapport_auteur = EXCLUDED.rapport_auteur, acceptation_diffusion = TRUE, etat = 'publie', origine = 'auteur', auteur_accord_le = NOW(),
+                auteurs = EXCLUDED.auteurs, annee = EXCLUDED.annee, domaine_cle = EXCLUDED.domaine_cle, domaine_libre = EXCLUDED.domaine_libre,
+                forme = EXCLUDED.forme, echelle = EXCLUDED.echelle, lieu = EXCLUDED.lieu, garde_a = EXCLUDED.garde_a, depot = EXCLUDED.depot,
+                lien = EXCLUDED.lien, commandee_par = EXCLUDED.commandee_par, probleme = EXCLUDED.probleme, trouve = EXCLUDED.trouve,
+                en_faire = EXCLUDED.en_faire, limite = EXCLUDED.limite, fichier = EXCLUDED.fichier, fichier_mime = EXCLUDED.fichier_mime,
+                ouvert_a = EXCLUDED.ouvert_a, ouvert_le = EXCLUDED.ouvert_le, telechargement = EXCLUDED.telechargement, usages = EXCLUDED.usages,
+                cote = COALESCE(livre.cote, EXCLUDED.cote), updated_at = NOW()
+              WHERE livre.cree_par = EXCLUDED.cree_par AND livre.auteur_reconnu_le IS NOT NULL AND livre.deleted_at IS NULL
+                AND NOT EXISTS (SELECT 1 FROM media_content.librafrica_depot x WHERE x.livre_id = livre.id)",
         )
         .bind(id)
         .bind(&titre)
@@ -561,8 +592,18 @@ pub async fn deposer(
         .bind(&choix.usages)
         .bind(&pays)
         .execute(&mut *tx)
-        .await?;
-        sqlx::query("INSERT INTO media_content.livre_territoire (livre_id, code) VALUES ($1, $2)").bind(id).bind(&pays).execute(&mut *tx).await?;
+        .await?
+        .rows_affected();
+        if ecrites == 0 {
+            return Err(ApiErreur::NonTrouve("Cette fiche n’est pas à reprendre.".into()));
+        }
+        // Le pays de l'auteur passe devant ; ceux que la fiche citait déjà restent.
+        sqlx::query("UPDATE media_content.livre_territoire SET rang = rang + 1 WHERE livre_id = $1 AND code <> $2").bind(id).bind(&pays).execute(&mut *tx).await?;
+        sqlx::query("INSERT INTO media_content.livre_territoire (livre_id, code) VALUES ($1, $2) ON CONFLICT (livre_id, code) DO UPDATE SET rang = 0")
+            .bind(id)
+            .bind(&pays)
+            .execute(&mut *tx)
+            .await?;
         poser_metiers(&mut tx, id, &resume.metiers).await?;
         poser_lecteurs(&mut tx, id, &choix.lecteurs).await?;
         let pose = poser_accord(&mut tx, id, membre, &signe, ensemble, &empreinte_texte, langue, &garde).await?;
@@ -577,10 +618,11 @@ pub async fn deposer(
             if let Some(n) = &nom_fichier {
                 regle::effacer(n);
             }
-            let _ = std::fs::remove_file(std::path::Path::new(upload_dir.get_ref()).join("couvertures").join(format!("{id}.jpg")));
+            let _ = std::fs::remove_file(std::path::Path::new(upload_dir.get_ref()).join("couvertures").join(format!("{nom_couverture}.jpg")));
             return Err(e);
         }
     };
+    crate::handlers::librafrica_usages::effacer_public(pool.get_ref(), upload_dir.get_ref(), ancien_document.as_deref()).await;
     let code_parti = courriels_du_depot(pool.get_ref(), &smtp, &pose, &signe, &titre, &garde, &empreinte_texte).await;
     Ok(HttpResponse::Created().json(ApiResponse {
         success: true,

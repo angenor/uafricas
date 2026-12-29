@@ -58,6 +58,7 @@ pub mod librafrica;
 pub mod librafrica_acces;
 pub mod librafrica_questions;
 pub mod librafrica_depot;
+pub mod librafrica_usages;
 pub mod livres;
 pub mod membres;
 pub mod messagerie;

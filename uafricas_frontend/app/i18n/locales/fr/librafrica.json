@@ -236,7 +236,9 @@
     "refaites": "Refaites",
     "mis_en_ligne": "A mis ce travail en ligne et en garde les droits.",
     "cousins": "Ses travaux cousins",
-    "cousins_oeuvre": "Ses cousins sur les étagères"
+    "cousins_oeuvre": "Ses cousins sur les étagères",
+    "pas_encore": "Pas encore sur Librafrica",
+    "c_est_moi": "C’est moi"
   },
   "acces": {
     "titre": {
@@ -925,5 +927,110 @@
     "jusqu": "jusqu’au {date}",
     "recherche": "« {q} »",
     "arreter": "Arrêter"
+  },
+  "activites": {
+    "comment": "Comment ça se passe",
+    "autre_titre": "Choisir un autre titre",
+    "quel_titre": "De quel travail s’agit-il ?",
+    "quel_titre_place": "Un titre, un auteur, un pays…",
+    "rien_trouve": "Aucun titre ne répond. Essayez un autre mot.",
+    "rien_encore": "La bibliothèque attend ses premiers titres.",
+    "pas": {
+      "adopter": {
+        "1": "Une institution choisit un travail",
+        "2": "Elle dit ce qu’elle va en faire",
+        "3": "Six mois après, elle raconte le résultat"
+      }
+    }
+  },
+  "vie": {
+    "titre": "Faire vivre {ce}",
+    "ce_travail": "ce travail",
+    "ce_f": "cette {type}",
+    "ce_m": "ce {type}",
+    "ce_v": "cet {type}",
+    "mot_entier": "0",
+    "adopter": "Adopter",
+    "servi": "Il nous a servi",
+    "servi_f": "Elle nous a servi",
+    "mien": "C’est mon travail",
+    "ils": "Ils s’en servent",
+    "par": "{nom}, le {date}",
+    "ou": "Où ?",
+    "ou_place": "Une école, une mairie, un quartier…",
+    "quoi": "Pour faire quoi ?",
+    "quoi_place": "À l’école, pour…",
+    "public": "Votre nom et votre phrase paraissent sur la fiche.",
+    "merci": "Merci. L’auteur va le savoir.",
+    "retire": "C’est retiré."
+  },
+  "adopter": {
+    "titre": "Adopter un travail",
+    "texte": "Une institution le prend sous son aile et fait une promesse.",
+    "qui": "Qui adopte ?",
+    "promet": "Que promet-elle ?",
+    "institution": {
+      "mairie": "Une mairie",
+      "universite": "Une université",
+      "ecole": "Une école",
+      "radio": "Une radio",
+      "association": "Une association",
+      "cooperative": "Une coopérative"
+    },
+    "promesse": {
+      "catalogue": "L’inscrire à son catalogue",
+      "reunion": "En parler dans une réunion publique",
+      "essai": "L’essayer sur un site",
+      "inviter": "Inviter l’auteur",
+      "feuille": "Afficher la feuille"
+    },
+    "engagement": {
+      "catalogue": "l’inscrire à son catalogue",
+      "reunion": "en parler dans une réunion publique",
+      "essai": "l’essayer sur un site",
+      "inviter": "inviter l’auteur",
+      "feuille": "afficher la feuille"
+    },
+    "promesse_mot": "Promesse",
+    "engage": "{qui} s’engage à {promesse}.",
+    "six_mois": "Dans six mois, on lui demandera ce que cela a donné.",
+    "nom": "Son nom",
+    "nom_place": "Mairie de Kaolack",
+    "au_nom": "Je parle au nom de cette institution. Mon nom paraît à côté du sien.",
+    "manque_nom": "Donnez le nom de l’institution.",
+    "manque_au_nom": "Cochez que vous parlez au nom de cette institution.",
+    "signer": "Signer la promesse",
+    "signee": "Promesse signée.",
+    "signee_texte": "L’auteur est prévenu. Dans six mois, nous vous demanderons, une seule fois, ce que cela a donné."
+  },
+  "mien": {
+    "titre": "C’est votre travail ?",
+    "texte": "Un code part à l’adresse de votre université, ou à celle inscrite dans le document. Avec ce code, la fiche est à vous : minute, limite, accès.",
+    "sinon": "Si vous ne voulez pas de cette fiche, elle est retirée tout de suite.",
+    "sans_adresse": "Nous n’avons pas encore votre adresse. Écrivez-nous en donnant celle inscrite dans le document : le code partira là.",
+    "nous_ecrire": "Nous écrire",
+    "recevoir": "Recevoir mon code",
+    "part_a": "Il part à {courriel}.",
+    "parti": "Le code est parti à {courriel}. Il est valable 30 minutes.",
+    "reprendre": "La fiche est à moi",
+    "se_connecter": "Me connecter pour la reprendre",
+    "retirer": "Retirer la fiche",
+    "retirer_sur": "La fiche disparaît tout de suite, et ne revient pas.",
+    "retirer_oui": "Oui, retirer",
+    "renvoyer": "Recevoir un autre code",
+    "retiree": "La fiche est retirée.",
+    "a_vous": "Cette fiche est à vous. Relisez-la, choisissez qui peut lire, puis signez : elle paraît seulement après.",
+    "continuer": "Relire ma fiche",
+    "signe": "L’auteur a déjà signé pour ce titre. Un problème de droits se signale depuis la fiche.",
+    "absente": "Cette fiche n’existe pas, ou n’existe plus."
+  },
+  "recus": {
+    "titre": "À quoi ils ont servi",
+    "texte": "La preuve à montrer à votre université.",
+    "promesses": "Mes promesses",
+    "six_mois": "Six mois ont passé. Qu’est-ce que cela a donné ?",
+    "deja": "Vous pouvez déjà raconter ce que cela a donné",
+    "raconter": "Raconter",
+    "raconte": "Merci. L’auteur va le savoir."
   }
 }
