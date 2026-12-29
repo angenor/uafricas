@@ -529,6 +529,8 @@
 .azm .agrandir:hover { border-color: var(--azm-terre); }
 .azm .agrandir .ic { width: 20px; height: 20px; color: var(--azm-terre); }
 @container (max-width: 459px) { .azm .agrandir span { display: none; } }
+/* À gauche sous 1024 px : la bulle « Activités » occupe le bord droit */
+@media (max-width: 1023px) { .azm .agrandir { inset-inline: 0 auto; } }
 .azm .grande { position: relative; width: min(100%, calc((100dvh - 230px) * 253 / 240)); min-width: min(100%, 280px); margin: .75rem auto 0; background: var(--azm-pale); border-radius: 8px; overflow: hidden; }
 .azm .grande .zone { touch-action: none; cursor: grab; user-select: none; }
 .azm .grande .zone:active { cursor: grabbing; }
