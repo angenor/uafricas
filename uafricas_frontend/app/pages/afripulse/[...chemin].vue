@@ -25,6 +25,8 @@ const api = `${apiBase}/api`
 reglerBaseMedias(apiBase)
 
 const chemin = computed(() => [route.params.chemin || []].flat().join('/'))
+/** Code du pays quand sa fiche est ouverte : elle finit par « Commercer avec ce pays ». */
+const paysOuvert = computed(() => chemin.value.match(/^pays\/([a-z]{2})(?:\/|$)/)?.[1] ?? '')
 
 // Les fiches de la maquette sont un relevé du 16/12 : on y fond celles de la base
 // (`utils/afripulseFiches.ts`) avant le premier rendu, la maquette les lisant sans réactivité.
@@ -84,6 +86,7 @@ useHead({
         @naviguer="aller"
         @connexion="seConnecter"
       />
+      <MarcheBlocCommercer v-if="fichesPretes && paysOuvert" :key="paysOuvert" :pays="paysOuvert" />
     </ClientOnly>
   </NuxtLayout>
 </template>

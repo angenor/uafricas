@@ -281,6 +281,8 @@ mod tests {
         // La liste des types vit désormais dans la 84, qui redéfinit le CHECK.
         let types = include_str!("../../doc/bd/schemas/84_social_africanite_defis.sql");
         let types = &types[types.find("ADD CONSTRAINT ck_reaction_type_objet").expect("CHECK des types")..];
+        // La 95 y ajoute les offres d'emploi d'Afrodiapertise.
+        let types = &format!("{types}{}", include_str!("../../doc/bd/schemas/95_afrodiapertise.sql"));
         for t in TYPES {
             assert!(types.contains(&format!("'{}'", t.nom)), "type absent du CHECK : {}", t.nom);
         }

@@ -152,6 +152,7 @@ const BOUTON = 'inline-flex min-h-[46px] items-center gap-2 rounded border borde
         </section>
 
         <LibrafricaMercisTitre :fiche="fiche" :auteur="!!monDepot" />
+        <MarcheBlocFiliere :titre="fiche.titre" />
         <LibrafricaPlace :fiche="fiche" />
       </div>
     </div>

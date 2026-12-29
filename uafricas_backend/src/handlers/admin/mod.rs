@@ -116,6 +116,7 @@ pub async fn admin_me(
 }
 pub mod media_proposition;
 pub mod zlecaf;
+pub mod marche;
 pub mod partenaires_publicites;
 pub mod i18n;
 pub mod publications_fil;

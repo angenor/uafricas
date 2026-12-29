@@ -797,7 +797,24 @@ async fn collecter(
         f.sensible = Some(Sensible::Personne);
         fiches.push(f);
     }
-    for d in tableau(annonces_, "annonces") {
+    // Sur le fil complet, une annonce du marché par jour : du pays du membre si
+    // possible, la même toute la journée. Sous une envie ou un mot, elles y sont toutes.
+    let mut du_marche = tableau(annonces_, "annonces");
+    if choix.fil_complet() && !du_marche.is_empty() {
+        let chez_moi: Vec<Value> = du_marche
+            .iter()
+            .filter(|d| texte(d, &["pays"]).and_then(|n| ctx.pays.get(&n.to_lowercase())).is_some_and(|iso| ctx.lecteur.ici.as_ref() == Some(iso)))
+            .cloned()
+            .collect();
+        if !chez_moi.is_empty() {
+            du_marche = chez_moi;
+        }
+        let jour = Utc::now().timestamp() / 86_400;
+        let graine = lecteur.map_or(0, |u| u.as_u128() as i64).wrapping_add(jour);
+        let i = graine.rem_euclid(du_marche.len() as i64) as usize;
+        du_marche = vec![du_marche.swap_remove(i)];
+    }
+    for d in du_marche {
         let id = texte(&d, &["id"]).unwrap_or_default().to_string();
         let (le, auteur) = (date(&d, &["created_at"]), uuid(&d, &["user", "uid"]));
         let pays = texte(&d, &["pays"]).map(str::to_string);

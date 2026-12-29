@@ -410,6 +410,9 @@ onMounted(async () => {
 
       <FilPublier @ecrire="ouvrirPublication($event)" @proverbe="ouvrirComposeur()" />
 
+      <!-- AfroZmarket : vendre ou acheter en une phrase. Sur le fil complet seulement. -->
+      <FilPhraseMarche v-if="!filtre" />
+
       <!-- Téléphone et tablette : les envies en pastilles, au nom seul. -->
       <FilMesEnvies
         class="lg:hidden"

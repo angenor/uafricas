@@ -362,6 +362,9 @@
 -- AfroLang : les membres proposent des modérateurs pour les salles publiques.
 \ir schemas/111_afrolang_suggestions_moderateur.sql
 
+-- AfroZmarket v2 (Bouillons/afrozmarket-v2) : routes, comptes, échanges, activités
+\ir schemas/120_afrozmarket.sql
+
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- FIN DU SCHÉMA

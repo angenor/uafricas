@@ -463,6 +463,8 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
         </div>
       </section>
 
+      <MarcheTampons :membre="profil.id" />
+
       <!-- Onglets : « À propos » toujours, les deux autres selon les rôles -->
       <section class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
         <AfricansOnglets

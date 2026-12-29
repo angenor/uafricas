@@ -120,7 +120,7 @@ interface Geste {
  */
 const GESTES: Geste[] = [
   { cle: 'lieu', icone: 'decouvrir', long: 'accueil.publier.envois.lieu', court: 'accueil.publier.envois.lieu', detail: 'accueil.publier.lieu_detail', vers: '/afripulse/contribuer' },
-  { cle: 'annonce', icone: 'nid', long: 'accueil.publier.envois.annonce', court: 'accueil.publier.envois.annonce', vers: '/marche-africain/annonces?publier=1' },
+  { cle: 'annonce', icone: 'nid', long: 'accueil.publier.envois.annonce', court: 'accueil.publier.envois.annonce', vers: '/marche-africain/publier' },
   { cle: 'proverbe', icone: 'bulles', long: 'accueil.publier.envois.proverbe', court: 'accueil.publier.court.proverbe', formulaire: 'proverbe' },
   { cle: 'mot', icone: 'ecouter', long: 'accueil.publier.envois.mot', court: 'accueil.publier.court.mot', formulaire: 'mot' },
   { cle: 'idee', icone: 'apprendre', long: 'accueil.publier.envois.idee', court: 'accueil.publier.court.idee', formulaire: 'idee' },

@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrodiapertise, humantech, factcheck, goodways, ideaforces, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, codimoi_memoire, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, librafrica, librafrica_acces, librafrica_depot, librafrica_jeux, librafrica_lecture, librafrica_notice, librafrica_projet, librafrica_questions, librafrica_rencontre, librafrica_reponse, librafrica_usages, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, fil_jeux, fil_questions, guide, aujourdhui, cloche, reactions, publications, coffre, coffre_acces, i18n, identite, contact, afrolang_moderation};
+use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrodiapertise, humantech, factcheck, goodways, ideaforces, afrolang, afrolang_ressources, afrolang_lexique, afrolang_moderation, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, codimoi_memoire, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, librafrica, librafrica_acces, librafrica_depot, librafrica_jeux, librafrica_questions, librafrica_usages, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, marche, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, fil_jeux, fil_questions, guide, aujourdhui, cloche, reactions, publications, coffre, coffre_acces, i18n, identite, contact, librafrica_lecture, librafrica_notice, librafrica_projet, librafrica_rencontre, librafrica_reponse};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -32,6 +32,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
             // Routes d'administration
             .service(
                 web::scope("/admin")
+                    .configure(admin::marche::routes)
                     .route("/me", web::get().to(admin::admin_me))
                     // Contrôle des pièces d'identité
                     .route("/identites", web::get().to(admin::identites::lister))
@@ -1259,6 +1260,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
             // `/acteurs/miens` est déclarée AVANT `/acteurs/{id}`.
             .service(
                 web::scope("/zlecaf")
+                    .configure(marche::routes)
                     .route("/filieres", web::get().to(zlecaf::lister_filieres))
                     .route("/filieres/{slug}", web::get().to(zlecaf::obtenir_filiere))
                     .route("/carte", web::get().to(zlecaf::carte))

@@ -66,6 +66,10 @@ services:
       COFFRE_DIR: /app/coffre
       # Traduction des messages (API Claude) : vide = bouton « Traduire » absent.
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # AfroZmarket : codes de confirmation par SMS. Vide = e-mail vérifié et téléphone déclaré.
+      SMS_URL: ${SMS_URL:-}
+      SMS_JETON: ${SMS_JETON:-}
+      SMS_EXPEDITEUR: ${SMS_EXPEDITEUR:-AfricanS}
     volumes:
       - uploads_data:/app/uploads
       - coffre_data:/app/coffre

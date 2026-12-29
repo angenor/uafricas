@@ -140,6 +140,8 @@ async fn main() -> std::io::Result<()> {
     services::librafrica_alertes::demarrer(pool.clone(), smtp_config.clone());
     // Ideaforces : synthèses, gagnants des récompenses, baromètre du mois (migration 100).
     services::ideaforces::demarrer(pool.clone());
+    // AfroZmarket : la base sait si un code par téléphone peut partir (migration 120).
+    tokio::spawn(services::marche::noter_passerelle(pool.clone()));
 
     // Vidéos d'Africalive dont la conversion a été coupée par un arrêt.
     tokio::spawn(services::videos_africalive::reprendre(pool.clone(), upload_dir.clone()));

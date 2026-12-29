@@ -51,6 +51,7 @@ pub mod humantech_recit;
 pub mod humantech_rappels;
 pub mod factcheck;
 pub mod goodways;
+pub mod marche;
 pub mod ideaforces;
 pub mod ideaforces_agent;
 pub mod controle_sujet;

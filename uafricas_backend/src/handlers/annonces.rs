@@ -782,6 +782,7 @@ pub async fn creer_annonce_membre(
     payload: Multipart,
 ) -> Result<HttpResponse, ApiErreur> {
     let moi = utilisateur_courant(&req)?;
+    crate::handlers::marche::exiger_orange(pool.get_ref(), moi).await?;
     let (champs, photos) = parser_multipart_annonce(payload).await?;
 
     // ── Validations (frontière) ──
@@ -979,6 +980,7 @@ pub async fn contacter_auteur(
     body: web::Json<ContacterAuteurRequest>,
 ) -> Result<HttpResponse, ApiErreur> {
     let moi = utilisateur_courant(&req)?;
+    crate::handlers::marche::exiger_orange(pool.get_ref(), moi).await?;
     let annonce_id = chemin.into_inner();
 
     let contenu = body.message.trim().to_string();
@@ -1774,6 +1776,7 @@ pub async fn mes_favoris(
          FROM marketplace.annonce_favori f
          JOIN marketplace.annonce a ON a.id = f.annonce_id
          LEFT JOIN shared.categorie c ON c.id = a.categorie_id
+         LEFT JOIN shared.domaine_secteur ds ON ds.id = a.secteur_id
          JOIN iam.utilisateur u ON u.id = a.cree_par
          WHERE f.utilisateur_id = $1 AND a.etat = 'publiee' AND a.deleted_at IS NULL
          ORDER BY f.created_at DESC

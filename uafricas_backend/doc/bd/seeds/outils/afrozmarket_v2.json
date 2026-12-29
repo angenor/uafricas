@@ -1,0 +1,344 @@
+{
+ "releve_le": "2026-12-28",
+ "note": "Relevé de la maquette afrozmarket-v2. Contact absent d’une source officielle : laissé vide. Les opérateurs naissent « à valider » ; l’état des routes d’après la presse est « à confirmer ».",
+ "institutions": [
+  {
+   "iso": "ci",
+   "type": "autorite_commerce",
+   "nom": "Comité national de la ZLECAf (CN-ZLECAf)",
+   "ville": "Abidjan",
+   "site": "https://www.cnzlecaf.gouv.ci/",
+   "tel": "",
+   "mail": "",
+   "source": "https://www.cnzlecaf.gouv.ci/",
+   "description": "Il informe, coordonne et suit la mise en œuvre de la ZLECAf en Côte d’Ivoire."
+  },
+  {
+   "iso": "ci",
+   "type": "port_chargeur",
+   "nom": "Office Ivoirien des Chargeurs (OIC)",
+   "ville": "Abidjan",
+   "site": "",
+   "tel": "+225 27 21 59 87 77",
+   "mail": "ctbsc@oic.ci",
+   "source": "https://bsci.sgs.com/",
+   "description": "Il défend et forme ceux qui expédient ou reçoivent des marchandises."
+  },
+  {
+   "iso": "ci",
+   "type": "promotion_export",
+   "nom": "Agence Côte d’Ivoire Export",
+   "ville": "Abidjan",
+   "site": "",
+   "tel": "",
+   "mail": "",
+   "source": "https://www.economie-ivoirienne.ci/node/241",
+   "description": "Elle accompagne les entreprises ivoiriennes vers les marchés extérieurs."
+  },
+  {
+   "iso": "ci",
+   "type": "sante_vegetale",
+   "nom": "Direction de la Protection des Végétaux, du Contrôle et de la Qualité",
+   "ville": "Abidjan",
+   "site": "",
+   "tel": "",
+   "mail": "",
+   "source": "https://www.ippc.int/static/media/files/reportingobligation/2019/05/29/Charte_DPVCQ.pdf",
+   "description": "Elle contrôle la santé des plantes et des produits végétaux."
+  },
+  {
+   "iso": "sn",
+   "type": "port_chargeur",
+   "nom": "Conseil Sénégalais des Chargeurs (COSEC)",
+   "ville": "Dakar",
+   "site": "",
+   "tel": "+221 33 849 07 07",
+   "mail": "",
+   "source": "https://www.goafricaonline.com/sn/385691-cosec-transport-maritime-shipping-dakar-senegal",
+   "description": "Établissement public qui défend les importateurs et les exportateurs."
+  },
+  {
+   "iso": "sn",
+   "type": "promotion_export",
+   "nom": "Agence Sénégalaise de Promotion des Exportations (ASEPEX)",
+   "ville": "Dakar",
+   "site": "",
+   "tel": "",
+   "mail": "",
+   "source": "https://au-senegal.com/agence-senegalaise-de-promotion-des-exportations-asepex,2602.html",
+   "description": "Elle met en œuvre la politique nationale d’exportation."
+  },
+  {
+   "iso": "gn",
+   "type": "autorite_commerce",
+   "nom": "Ministère de l’Industrie et du Commerce",
+   "ville": "Conakry",
+   "site": "https://mic.gov.gn/",
+   "tel": "+224 625 677 107",
+   "mail": "info@mic.gov.gn",
+   "source": "https://mic.gov.gn/",
+   "description": "Ministère guinéen chargé du commerce et de l’industrie."
+  },
+  {
+   "iso": "gw",
+   "type": "autorite_commerce",
+   "nom": "Ministério do Comércio, Indústria, Turismo e Artesanato",
+   "ville": "Bissau",
+   "site": "",
+   "tel": "",
+   "mail": "",
+   "source": "https://bissaugov.com/ministerios/comercio-turismo",
+   "description": "Ministère bissau-guinéen chargé du commerce et des petites entreprises."
+  },
+  {
+   "iso": "st",
+   "type": "chambre_commerce",
+   "nom": "Câmara do Comércio, Indústria, Agricultura e Serviços (CCIAS)",
+   "ville": "São Tomé",
+   "site": "https://ccias.st/",
+   "tel": "+239 9920826",
+   "mail": "geral@ccias.st",
+   "source": "https://ccias.st/",
+   "description": "Association d’utilité publique qui défend les entreprises de Sao Tomé-et-Principe."
+  },
+  {
+   "iso": "cf",
+   "type": "autorite_commerce",
+   "nom": "Commission nationale pour le suivi de l’accord sur la ZLECAf",
+   "ville": "Bangui",
+   "site": "",
+   "tel": "",
+   "mail": "",
+   "source": "https://www.tradebarriers.africa/fr/contacts",
+   "description": "Point focal officiel de la ZLECAf pour les obstacles au commerce."
+  },
+  {
+   "iso": "km",
+   "type": "autorite_commerce",
+   "nom": "Ministère du Commerce",
+   "ville": "Moroni",
+   "site": "",
+   "tel": "",
+   "mail": "",
+   "source": "https://www.tradebarriers.africa/fr/contacts",
+   "description": "Point focal officiel de la ZLECAf pour les obstacles au commerce."
+  },
+  {
+   "iso": "gq",
+   "type": "autorite_commerce",
+   "nom": "Ministerio de Comercio",
+   "ville": "Malabo",
+   "site": "",
+   "tel": "",
+   "mail": "",
+   "source": "https://www.tradebarriers.africa/fr/contacts",
+   "description": "Point focal officiel de la ZLECAf pour les obstacles au commerce."
+  },
+  {
+   "iso": "td",
+   "type": "autorite_commerce",
+   "nom": "Ministère du Commerce, de l’Industrie et de la Promotion du secteur privé",
+   "ville": "N’Djamena",
+   "site": "",
+   "tel": "",
+   "mail": "",
+   "source": "https://www.tradebarriers.africa/fr/contacts",
+   "description": "Point focal officiel de la ZLECAf pour les obstacles au commerce."
+  },
+  {
+   "iso": "cv",
+   "type": "autorite_commerce",
+   "nom": "Ministério da Indústria, Comércio e Energia",
+   "ville": "Praia",
+   "site": "",
+   "tel": "",
+   "mail": "",
+   "source": "https://www.tradebarriers.africa/fr/contacts",
+   "description": "Point focal officiel de la ZLECAf pour les obstacles au commerce."
+  },
+  {
+   "iso": "ml",
+   "type": "autorite_commerce",
+   "nom": "Ministère de l’Industrie et du Commerce",
+   "ville": "Bamako",
+   "site": "",
+   "tel": "",
+   "mail": "",
+   "source": "https://www.tradebarriers.africa/fr/contacts",
+   "description": "Point focal officiel de la ZLECAf pour les obstacles au commerce."
+  }
+ ],
+ "operateurs": [
+  {
+   "nom": "M-PESA",
+   "genre": "mob",
+   "pays": [
+    "ke",
+    "tz",
+    "cd",
+    "mz",
+    "ls",
+    "eg",
+    "et",
+    "gh"
+   ],
+   "nb_pays": null,
+   "source": "https://africa-hr.com/blog/mobile-money-in-africa-2026/"
+  },
+  {
+   "nom": "MTN MoMo",
+   "genre": "mob",
+   "pays": [
+    "bj",
+    "cm",
+    "cg",
+    "gh",
+    "ci",
+    "lr",
+    "ng",
+    "rw",
+    "za",
+    "sz",
+    "ug",
+    "zm"
+   ],
+   "nb_pays": null,
+   "source": "https://africa-hr.com/blog/mobile-money-in-africa-2026/"
+  },
+  {
+   "nom": "Orange Money",
+   "genre": "mob",
+   "pays": [
+    "bf",
+    "cm",
+    "ci",
+    "gn",
+    "lr",
+    "ml",
+    "cd",
+    "sn"
+   ],
+   "nb_pays": null,
+   "source": "https://www.nyongesasande.com/list-of-mobile-money-services-in-africa/"
+  },
+  {
+   "nom": "Airtel Money",
+   "genre": "mob",
+   "pays": [
+    "cg",
+    "cd",
+    "ga",
+    "ke",
+    "ne",
+    "ug",
+    "rw",
+    "tz",
+    "td",
+    "zm"
+   ],
+   "nb_pays": null,
+   "source": "https://www.nyongesasande.com/list-of-mobile-money-services-in-africa/"
+  },
+  {
+   "nom": "Wave",
+   "genre": "mob",
+   "pays": [
+    "sn",
+    "ci",
+    "ml",
+    "bf",
+    "gm",
+    "ug",
+    "ne",
+    "sl",
+    "cm"
+   ],
+   "nb_pays": null,
+   "source": "https://www.nilos.io/blog/payment-providers-in-africa"
+  },
+  {
+   "nom": "Moov Money",
+   "genre": "mob",
+   "pays": [
+    "bj",
+    "bf",
+    "ci",
+    "ga",
+    "ml",
+    "ne",
+    "td"
+   ],
+   "nb_pays": null,
+   "source": "https://www.nyongesasande.com/list-of-mobile-money-services-in-africa/"
+  },
+  {
+   "nom": "PAPSS",
+   "genre": "ban",
+   "pays": [
+    "dj",
+    "gm",
+    "gh",
+    "gn",
+    "ke",
+    "lr",
+    "mw",
+    "ng",
+    "rw",
+    "sl",
+    "tz",
+    "ug",
+    "zm",
+    "zw"
+   ],
+   "nb_pays": null,
+   "source": "https://papss.com/"
+  },
+  {
+   "nom": "Ecobank",
+   "genre": "ban",
+   "pays": [],
+   "nb_pays": 34,
+   "source": "https://gfmag.com/award/award-winners/worlds-best-banks-2026-africa/"
+  },
+  {
+   "nom": "Flutterwave",
+   "genre": "lig",
+   "pays": [],
+   "nb_pays": 34,
+   "source": "https://thepaypers.com/payments/news/flutterwave-secures-digital-payment-licence-in-cameroon"
+  },
+  {
+   "nom": "Onafriq",
+   "genre": "lig",
+   "pays": [],
+   "nb_pays": 40,
+   "source": "https://onafriq.com/about"
+  }
+ ],
+ "routes": [
+  {
+   "cle": "dz-ma",
+   "etat": "fermee",
+   "texte": "Frontière terrestre fermée depuis 1994, d’après la presse.",
+   "source": "https://en.wikipedia.org/wiki/Algeria%E2%80%93Morocco_border"
+  },
+  {
+   "cle": "bi-rw",
+   "etat": "fermee",
+   "texte": "Fermée par le Burundi depuis janvier 2024, d’après la presse.",
+   "source": "https://www.riotimesonline.com/burundi-in-east-africa-explained-2026/"
+  },
+  {
+   "cle": "bj-ne",
+   "etat": "fermee",
+   "texte": "Fermée depuis juillet 2023, d’après la presse. Les deux pays en discutent depuis juin 2026.",
+   "source": "https://www.riotimesonline.com/benin-port-of-cotonou-burkina-faso-2026/"
+  },
+  {
+   "cle": "er-et",
+   "etat": "fermee",
+   "texte": "Relations rompues en octobre 2026, d’après la presse.",
+   "source": "https://www.aljazeera.com/news/2026/10/1/eritrea-severs-diplomatic-ties-with-ethiopia-in-tit-for-tat-move"
+  }
+ ]
+}
