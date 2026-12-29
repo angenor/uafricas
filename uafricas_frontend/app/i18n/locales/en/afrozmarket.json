@@ -157,7 +157,8 @@
     "b_officiels": "Recorded institutions",
     "b_officiels_t": "{n} institution, with its source. | {n} institutions, with their source.",
     "b_membres": "Members of the network",
-    "b_membres_t": "{n} listed and checked organisation. | {n} listed and checked organisations."
+    "b_membres_t": "{n} listed and checked organisation. | {n} listed and checked organisations.",
+    "site": "Official site"
   },
   "signaler": {
     "titre": "Report {nom}",
@@ -1347,7 +1348,11 @@
     "date_depart": "Departure date",
     "camion_cree": "Your truck is online.",
     "place_prise": "Your place is noted.",
-    "place_laissee": "Done."
+    "place_laissee": "Done.",
+    "bourses": "Africa’s exchanges",
+    "bourses_t": "Every exchange, with its official site.",
+    "bourses_d": "1 minute",
+    "bourses_g": "Price benchmarks"
   },
   "bloque": {
     "texte": "Describe the obstacle. The text is ready to send to the authorities.",

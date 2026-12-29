@@ -12,7 +12,7 @@
 --  (es, pt) et 39c_i18n_langues_africaines.sql (ar, ha, am, zu, yo, mg, ig,
 --  wo, ln, ff).
 --
---  - shared.cle_traduction : 11342 clés, valeur_source = texte français.
+--  - shared.cle_traduction : 11347 clés, valeur_source = texte français.
 --  - shared.traduction     : langue(s) am, ar, en, es, ff, ha, ig, ln, mg, pt, wo, yo, zu. Le français n'y est pas semé :
 --    une ligne fr y est une SURCHARGE du texte source faite au back-office.
 --
@@ -1661,6 +1661,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afrozmarket.annuaire.o_visa', 'afrozmarket', 'Qui peut entrer où'),
     ('afrozmarket.annuaire.ouvert', 'afrozmarket', 'Ouvert'),
     ('afrozmarket.annuaire.pour_afrique', 'afrozmarket', 'Pour toute l’Afrique'),
+    ('afrozmarket.annuaire.site', 'afrozmarket', 'Site officiel'),
     ('afrozmarket.annuaire.texte', 'afrozmarket', 'D’abord les officiels, puis les membres du réseau.'),
     ('afrozmarket.annuaire.titre', 'afrozmarket', 'À qui s’adresser ?'),
     ('afrozmarket.annuaire.titre_pays', 'afrozmarket', 'À qui s’adresser {ou} ?'),
@@ -2036,11 +2037,11 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afrozmarket.guide.l_accord', 'afrozmarket', 'L’accord'),
     ('afrozmarket.guide.l_bourses', 'afrozmarket', 'Bourses'),
     ('afrozmarket.guide.l_droits', 'afrozmarket', 'Droits de douane'),
-    ('afrozmarket.guide.l_financer', 'afrozmarket', 'Financer'),
-    ('afrozmarket.guide.l_obstacle', 'afrozmarket', 'Un obstacle ?')
+    ('afrozmarket.guide.l_financer', 'afrozmarket', 'Financer')
 ON CONFLICT (cle) DO NOTHING;
 
 INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('afrozmarket.guide.l_obstacle', 'afrozmarket', 'Un obstacle ?'),
     ('afrozmarket.guide.l_origine', 'afrozmarket', 'Preuve d’origine'),
     ('afrozmarket.guide.l_payer', 'afrozmarket', 'Payer'),
     ('afrozmarket.guide.l_visas', 'afrozmarket', 'Visas'),
@@ -2272,6 +2273,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afrozmarket.jeux.bloque_d', 'afrozmarket', '2 minutes'),
     ('afrozmarket.jeux.bloque_g', 'afrozmarket', 'Une réponse officielle'),
     ('afrozmarket.jeux.bloque_t', 'afrozmarket', 'Racontez l’obstacle. Le texte est prêt pour les États.'),
+    ('afrozmarket.jeux.bourses', 'afrozmarket', 'Les bourses d’Afrique'),
+    ('afrozmarket.jeux.bourses_d', 'afrozmarket', '1 minute'),
+    ('afrozmarket.jeux.bourses_g', 'afrozmarket', 'Des repères de prix'),
+    ('afrozmarket.jeux.bourses_t', 'afrozmarket', 'Chaque marché, avec son site officiel.'),
     ('afrozmarket.jeux.bravo', 'afrozmarket', 'Bien joué !'),
     ('afrozmarket.jeux.camion_cree', 'afrozmarket', 'Votre camion est en ligne.'),
     ('afrozmarket.jeux.camions', 'afrozmarket', 'Remplir un camion'),
@@ -2535,15 +2540,15 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afrozmarket.pays.carte', 'afrozmarket', '{pays} sur la carte : choisir un autre pays'),
     ('afrozmarket.pays.ce_quil_achete', 'afrozmarket', 'Ce qu’il achète en Afrique | Ce qu’ils achètent en Afrique'),
     ('afrozmarket.pays.ce_quil_vend', 'afrozmarket', 'Ce qu’il vend | Ce qu’ils vendent'),
-    ('afrozmarket.pays.cest_quoi', 'afrozmarket', 'C’est quoi ?'),
+    ('afrozmarket.pays.cest_quoi', 'afrozmarket', 'C’est quoi ?')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afrozmarket.pays.choisir_partenaire', 'afrozmarket', 'Choisissez d’abord un autre pays.'),
     ('afrozmarket.pays.choisissez', 'afrozmarket', 'Dites où vous vivez : la page se règle sur votre pays.'),
     ('afrozmarket.pays.cinq_nouveaux', 'afrozmarket', 'Les cinq nouveaux'),
     ('afrozmarket.pays.circuler', 'afrozmarket', 'Circuler librement'),
-    ('afrozmarket.pays.co_activite', 'afrozmarket', 'J’ai une activité ici')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('afrozmarket.pays.co_activite', 'afrozmarket', 'J’ai une activité ici'),
     ('afrozmarket.pays.co_activite_t', 'afrozmarket', 'Inscrire mon organisation'),
     ('afrozmarket.pays.co_atelier', 'afrozmarket', 'Je peux expliquer un métier'),
     ('afrozmarket.pays.co_atelier_t', 'afrozmarket', 'Proposer un atelier Africalive'),
@@ -3038,15 +3043,15 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afrozmarket.tarifs.inconnu', 'afrozmarket', 'pas relevés'),
     ('afrozmarket.tarifs.publies', 'afrozmarket', 'publiés'),
     ('afrozmarket.tarifs.vote', 'afrozmarket', 'texte voté'),
-    ('afrozmarket.transport.air', 'afrozmarket', 'Par avion'),
+    ('afrozmarket.transport.air', 'afrozmarket', 'Par avion')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afrozmarket.transport.air_banane', 'afrozmarket', 'Pour l’urgent'),
     ('afrozmarket.transport.air_banane_t', 'afrozmarket', 'La banane est lourde et peu chère : gardez l’avion pour les échantillons.'),
     ('afrozmarket.transport.air_rare', 'afrozmarket', 'Rarement utile'),
     ('afrozmarket.transport.air_rare_t', 'afrozmarket', 'Gardez-le pour les échantillons.'),
-    ('afrozmarket.transport.air_urgent', 'afrozmarket', 'Pour l’urgent')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('afrozmarket.transport.air_urgent', 'afrozmarket', 'Pour l’urgent'),
     ('afrozmarket.transport.air_urgent_t', 'afrozmarket', 'Utile si le produit est fragile ou de grande valeur.'),
     ('afrozmarket.transport.eazy', 'afrozmarket', 'Cabotage de Lomé à Dakar par Abidjan'),
     ('afrozmarket.transport.eolis', 'afrozmarket', 'Ligne régulière, fruits, conteneurs frigorifiques'),
@@ -3541,15 +3546,15 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('amis.public.vos_correspondances', 'amis', 'vos correspondances'),
     ('amis.public.vous_auteur', 'amis', 'Vous êtes l''auteur de cet avis. Les réponses vous parviennent dans {lien}.'),
     ('amis.rechercher.aucun', 'amis', 'Aucun avis ne correspond'),
-    ('amis.rechercher.aucun_texte', 'amis', 'Essayez de modifier vos critères de recherche ou de réinitialiser les filtres.'),
+    ('amis.rechercher.aucun_texte', 'amis', 'Essayez de modifier vos critères de recherche ou de réinitialiser les filtres.')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('amis.rechercher.chargement', 'amis', 'Chargement des avis…'),
     ('amis.rechercher.ecole_placeholder', 'amis', 'École…'),
     ('amis.rechercher.og_description', 'amis', 'Parcourez les avis de recherche publics et aidez à retrouver des amis perdus de vue.'),
     ('amis.rechercher.placeholder', 'amis', 'Rechercher par nom, prénom, école, ville…'),
-    ('amis.rechercher.plus_partages', 'amis', 'Plus partagés')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('amis.rechercher.plus_partages', 'amis', 'Plus partagés'),
     ('amis.rechercher.plus_recents', 'amis', 'Plus récents'),
     ('amis.rechercher.seo_description', 'amis', 'Parcourez les avis de recherche publics sur AfricanS. Aidez les gens à retrouver des amis perdus de vue en Afrique et dans le monde.'),
     ('amis.rechercher.seo_titre', 'amis', 'Rechercher un avis de recherche | AfricanS'),
@@ -4044,15 +4049,15 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('bibliotheque.decouverte.librafrica.faciles', 'bibliotheque', 'faciles à trouver, à lire et à télécharger'),
     ('bibliotheque.decouverte.librafrica.fonctionnalites.lire_texte', 'bibliotheque', 'Consultez les documents directement depuis votre navigateur, sans rien installer.'),
     ('bibliotheque.decouverte.librafrica.fonctionnalites.lire_titre', 'bibliotheque', 'Lire en ligne'),
-    ('bibliotheque.decouverte.librafrica.fonctionnalites.publier_texte', 'bibliotheque', 'Déposez mémoires, thèses, rapports, études et articles avec les informations sur l''auteur.'),
+    ('bibliotheque.decouverte.librafrica.fonctionnalites.publier_texte', 'bibliotheque', 'Déposez mémoires, thèses, rapports, études et articles avec les informations sur l''auteur.')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('bibliotheque.decouverte.librafrica.fonctionnalites.publier_titre', 'bibliotheque', 'Publier vos travaux'),
     ('bibliotheque.decouverte.librafrica.fonctionnalites.rechercher_texte', 'bibliotheque', 'Retrouvez la bonne ressource grâce à la recherche par titre et au filtre par type de document.'),
     ('bibliotheque.decouverte.librafrica.fonctionnalites.rechercher_titre', 'bibliotheque', 'Rechercher facilement'),
     ('bibliotheque.decouverte.librafrica.fonctionnalites.telecharger_texte', 'bibliotheque', 'Récupérez les fichiers lorsque l''auteur l''autorise.'),
-    ('bibliotheque.decouverte.librafrica.fonctionnalites.telecharger_titre', 'bibliotheque', 'Télécharger')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('bibliotheque.decouverte.librafrica.fonctionnalites.telecharger_titre', 'bibliotheque', 'Télécharger'),
     ('bibliotheque.decouverte.librafrica.intro', 'bibliotheque', '{marque} rassemble les travaux qui font avancer la connaissance sur l''Afrique : mémoires, thèses, études, rapports et publications. L''idée est simple : rendre ces ressources {faciles}, pour que la recherche africaine et sur l''Afrique profite au plus grand nombre.'),
     ('bibliotheque.decouverte.librafrica.objectif', 'bibliotheque', 'Élargir l''accès à la connaissance, valoriser la recherche africaine et sur l''Afrique, et faire circuler largement les savoirs stratégiques et les travaux de référence.'),
     ('bibliotheque.decouverte.librafrica.outils.bibliotheque', 'bibliotheque', 'Bibliothèque numérique'),
@@ -4547,15 +4552,15 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('compte.identification.envoi', 'compte', 'Envoi…'),
     ('compte.identification.envoyer', 'compte', 'Envoyer ma pièce'),
     ('compte.identification.ferme', 'compte', 'Le dépôt de pièces d''identité n''est pas encore ouvert.'),
-    ('compte.identification.intro', 'compte', 'Un point de couleur près de votre nom dit aux autres membres comment votre compte est identifié. Votre numéro et votre pièce ne sont jamais affichés.'),
+    ('compte.identification.intro', 'compte', 'Un point de couleur près de votre nom dit aux autres membres comment votre compte est identifié. Votre numéro et votre pièce ne sont jamais affichés.')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('compte.identification.page_photo', 'compte', 'Page avec la photo'),
     ('compte.identification.passeport', 'compte', 'Passeport'),
     ('compte.identification.recto', 'compte', 'Recto'),
     ('compte.identification.refusee', 'compte', 'Pièce refusée.'),
-    ('compte.identification.renseigner_numero', 'compte', 'Renseigner mon numéro')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('compte.identification.renseigner_numero', 'compte', 'Renseigner mon numéro'),
     ('compte.identification.retirer', 'compte', 'Retirer ma pièce'),
     ('compte.identification.telephone_dabord', 'compte', 'Renseignez d''abord votre numéro de téléphone.'),
     ('compte.identification.titre', 'compte', 'Niveau d''identification'),
@@ -5050,15 +5055,15 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('engagement.commun.cadeaux', 'engagement', '{n} cadeau | {n} cadeau | {n} cadeaux'),
     ('engagement.erreurs.chargement_compte', 'engagement', 'Impossible de charger votre compte d''engagement.'),
     ('engagement.erreurs.chargement_page', 'engagement', 'Impossible de charger votre engagement pour le moment.'),
-    ('engagement.familles.biblio_humaine', 'engagement', 'Bibliothèque humaine'),
+    ('engagement.familles.biblio_humaine', 'engagement', 'Bibliothèque humaine')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('engagement.familles.cadeau', 'engagement', 'Cadeau virtuel'),
     ('engagement.familles.chaine_tv', 'engagement', 'Chaîne TV'),
     ('engagement.familles.codimoi', 'engagement', 'Codi-moi'),
     ('engagement.familles.emission_radio', 'engagement', 'Programme radio'),
-    ('engagement.familles.emission_tele', 'engagement', 'Programme TV')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('engagement.familles.emission_tele', 'engagement', 'Programme TV'),
     ('engagement.familles.episode_radio', 'engagement', 'Épisode radio'),
     ('engagement.familles.episode_tele', 'engagement', 'Épisode TV'),
     ('engagement.familles.factcheck', 'engagement', 'Vérification de faits'),
@@ -5553,15 +5558,15 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('experts.hero.recherche_placeholder', 'experts', 'Rechercher un(e) expert(e), une compétence…'),
     ('experts.hero.sous_titre', 'experts', 'Connectez-vous avec les meilleurs experts africains et afrodescendants'),
     ('experts.hero.stat_domaines', 'experts', 'Domaines'),
-    ('experts.hero.stat_experts', 'experts', 'Experts'),
+    ('experts.hero.stat_experts', 'experts', 'Experts')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('experts.hero.stat_territoires', 'experts', 'Territoires'),
     ('experts.hero.texte', 'experts', 'Valoriser en un seul endroit l''expertise africaine et afrodescendante et encourager les entreprises en Afrique à recourir aux ressources pertinentes sur le continent et au-delà.'),
     ('experts.hero.titre', 'experts', 'Mobiliser une expertise de pointe'),
     ('experts.index.aucun_texte', 'experts', 'Essayez de modifier vos critères de recherche ou explorez d''autres domaines d''expertise.'),
-    ('experts.index.aucun_titre', 'experts', 'Aucun(e) expert(e) trouvé(e)')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('experts.index.aucun_titre', 'experts', 'Aucun(e) expert(e) trouvé(e)'),
     ('experts.index.description_page', 'experts', 'Trouvez les meilleurs experts africains et afrodescendants dans tous les domaines'),
     ('experts.index.faire_connaitre', 'experts', 'Faire connaître mon expertise'),
     ('experts.index.page_precedente', 'experts', 'Page précédente'),
@@ -6056,15 +6061,15 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('goodways.agir.titre', 'goodways', 'Agir maintenant'),
     ('goodways.agir.troc', 'goodways', 'Le troc'),
     ('goodways.agir.troc_dit', 'goodways', 'Un savoir contre un autre'),
-    ('goodways.arbre.ajouter', 'goodways', 'Ajouter ma branche'),
+    ('goodways.arbre.ajouter', 'goodways', 'Ajouter ma branche')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('goodways.arbre.aucune', 'goodways', 'Pas encore de reprise connue. La première branche peut être la vôtre.'),
     ('goodways.arbre.chez_vous', 'goodways', 'Chez vous'),
     ('goodways.arbre.nee_ici', 'goodways', 'née ici'),
     ('goodways.arbre.reprises', 'goodways', 'reprise ailleurs | reprises ailleurs'),
-    ('goodways.arbre.titre', 'goodways', 'L’arbre de l’idée')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('goodways.arbre.titre', 'goodways', 'L’arbre de l’idée'),
     ('goodways.carte.apres', 'goodways', 'Solution suivante'),
     ('goodways.carte.avant', 'goodways', 'Solution précédente'),
     ('goodways.carte.defi', 'goodways', 'Le défi'),
@@ -6559,15 +6564,15 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('jeu.confrontation.choisir_gauche', 'jeu', 'Choisir la photo de gauche'),
     ('jeu.confrontation.clavier', 'jeu', 'Au clavier : ← pour la photo de gauche, → pour celle de droite.'),
     ('jeu.confrontation.echec_chargement', 'jeu', 'Le vote n''a pas pu être chargé.'),
-    ('jeu.confrontation.echec_vote', 'jeu', 'Votre vote n''a pas pu être enregistré.'),
+    ('jeu.confrontation.echec_vote', 'jeu', 'Votre vote n''a pas pu être enregistré.')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('jeu.confrontation.je_prefere', 'jeu', 'Je préfère'),
     ('jeu.confrontation.merci', 'jeu', 'Merci ! Revenez à la clôture du vote pour découvrir le podium.'),
     ('jeu.confrontation.plafond', 'jeu', 'Vous avez donné tous vos votes.'),
     ('jeu.confrontation.question', 'jeu', 'Quelle photo préférez-vous ?'),
-    ('jeu.confrontation.sans_legende', 'jeu', 'Sans légende')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('jeu.confrontation.sans_legende', 'jeu', 'Sans légende'),
     ('jeu.confrontation.sur', 'jeu', 'sur {max}'),
     ('jeu.confrontation.toutes_vues', 'jeu', 'Vous avez départagé toutes les paires.'),
     ('jeu.confrontation.votes', 'jeu', '0 vote | {n} vote | {n} votes'),
@@ -7062,15 +7067,15 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.activites.rien_encore', 'librafrica', 'La bibliothèque attend ses premiers titres.'),
     ('librafrica.activites.rien_trouve', 'librafrica', 'Aucun titre ne répond. Essayez un autre mot.'),
     ('librafrica.activites.texte.adopter', 'librafrica', 'Une mairie, une école ou une radio s’engage à s’en servir.'),
-    ('librafrica.activites.texte.clair', 'librafrica', 'Une phrase savante, trois traductions. Laquelle est juste ?'),
+    ('librafrica.activites.texte.clair', 'librafrica', 'Une phrase savante, trois traductions. Laquelle est juste ?')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.activites.texte.concours', 'librafrica', 'Deux résumés face à face. Votez pour le plus facile à comprendre.'),
     ('librafrica.activites.texte.cousins', 'librafrica', 'Votre problème existe aussi ailleurs. Voyez qui l’a étudié.'),
     ('librafrica.activites.texte.demandes', 'librafrica', 'Posez une question sur votre pays ou votre ville. Un travail y répond peut-être déjà.'),
     ('librafrica.activites.texte.deviner', 'librafrica', 'Devinez un chiffre. Le travail vous donne le vrai.'),
-    ('librafrica.activites.texte.langue', 'librafrica', 'Enregistrez le résumé d’un travail en wolof, en lingala, en créole…')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('librafrica.activites.texte.langue', 'librafrica', 'Enregistrez le résumé d’un travail en wolof, en lingala, en créole…'),
     ('librafrica.activites.texte.partage', 'librafrica', 'À dix, vous lisez une thèse en une heure. Chacun prend quelques pages.'),
     ('librafrica.activites.texte.perdu', 'librafrica', 'Un titre introuvable ? Décrivez-le. Celui qui l’a peut vous répondre en privé.'),
     ('librafrica.activites.texte.seconde', 'librafrica', 'Votre localité invite l’auteur. La rencontre se tient sur Africalive, ou chez vous.'),
@@ -7565,15 +7570,15 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.familles.commande', 'librafrica', 'Études commandées'),
     ('librafrica.familles.diplome', 'librafrica', 'Mémoires et thèses'),
     ('librafrica.familles.donnees', 'librafrica', 'Données et cartes'),
-    ('librafrica.familles.litt', 'librafrica', 'Romans, contes, poésie'),
+    ('librafrica.familles.litt', 'librafrica', 'Romans, contes, poésie')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.familles.livre', 'librafrica', 'Essais, récits, archives'),
     ('librafrica.familles.recherche', 'librafrica', 'Recherche publiée'),
     ('librafrica.familles.terrain', 'librafrica', 'Travail de terrain'),
     ('librafrica.fiche.a_savoir', 'librafrica', 'À savoir'),
-    ('librafrica.fiche.absente', 'librafrica', 'Ce titre n’est pas dans la bibliothèque.')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('librafrica.fiche.absente', 'librafrica', 'Ce titre n’est pas dans la bibliothèque.'),
     ('librafrica.fiche.arreter', 'librafrica', 'Arrêter'),
     ('librafrica.fiche.c_est_moi', 'librafrica', 'C’est moi'),
     ('librafrica.fiche.citer', 'librafrica', 'Citer'),
@@ -8068,15 +8073,15 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.seconde.autres', 'librafrica', 'D’autres personnes'),
     ('librafrica.seconde.autres_note', 'librafrica', 'Envoyez-leur vous-même le lien de la rencontre. Leurs noms ne paraissent pas sur Africalive.'),
     ('librafrica.seconde.autres_place', 'librafrica', 'Des noms, séparés par des virgules'),
-    ('librafrica.seconde.avec', 'librafrica', 'Avec Africalive'),
+    ('librafrica.seconde.avec', 'librafrica', 'Avec Africalive')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.seconde.badge.deux', 'librafrica', 'En salle et sur Africalive'),
     ('librafrica.seconde.badge.ligne', 'librafrica', 'En direct sur Africalive'),
     ('librafrica.seconde.badge.place', 'librafrica', 'Sur place, annoncée sur Africalive'),
     ('librafrica.seconde.badge.rien', 'librafrica', 'Africalive'),
-    ('librafrica.seconde.compte', 'librafrica', 'Le compte rendu')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('librafrica.seconde.compte', 'librafrica', 'Le compte rendu'),
     ('librafrica.seconde.compte_accord', 'librafrica', 'Il paraîtra sur la fiche quand l’auteur aura dit oui.'),
     ('librafrica.seconde.compte_attend', 'librafrica', 'Il attend l’accord de l’auteur. Vous pouvez encore le corriger.'),
     ('librafrica.seconde.compte_quoi', 'librafrica', 'Que s’est-il dit ?'),
@@ -8571,15 +8576,15 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.commentaires.aucun', 'media', 'Aucun commentaire pour l’instant : soyez le premier à réagir.'),
     ('media.commentaires.connectez_vous', 'media', 'Connectez-vous'),
     ('media.commentaires.connexion', 'media', '{lien} pour laisser un commentaire.'),
-    ('media.commentaires.erreur_envoi', 'media', 'Erreur lors de l’envoi. Veuillez réessayer.'),
+    ('media.commentaires.erreur_envoi', 'media', 'Erreur lors de l’envoi. Veuillez réessayer.')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.commentaires.membre', 'media', 'Membre'),
     ('media.commentaires.placeholder', 'media', 'Partagez votre avis sur ce contenu…'),
     ('media.commentaires.trop_long', 'media', 'Le commentaire ne doit pas dépasser {max} caractères.'),
     ('media.commentaires.vide_erreur', 'media', 'Votre commentaire est vide.'),
-    ('media.contacter_support.connexion_requise', 'media', 'Vous devez être connecté pour envoyer un message.')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('media.contacter_support.connexion_requise', 'media', 'Vous devez être connecté pour envoyer un message.'),
     ('media.contacter_support.envoye', 'media', 'Message envoyé'),
     ('media.contacter_support.envoye_texte', 'media', 'La conversation est ouverte : la suite des échanges se poursuit dans votre messagerie.'),
     ('media.contacter_support.ouvrir_messagerie', 'media', 'Ouvrir la messagerie'),
@@ -9074,15 +9079,15 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.regles.retrait', 'media', 'automatiquement retiré de l''antenne'),
     ('media.regles.signaler_texte', 'media', 'Tout membre connecté peut signaler un contenu, une fois par contenu. Au-delà d''un certain nombre de signalements distincts, le contenu est {retrait} le temps qu''un administrateur l''examine : il peut alors le rétablir ou le supprimer définitivement.'),
     ('media.regles.signaler_titre', 'media', 'Signaler un contenu'),
-    ('media.regles.sous_titre', 'media', 'Ce qui n''a pas sa place sur nos antennes'),
+    ('media.regles.sous_titre', 'media', 'Ce qui n''a pas sa place sur nos antennes')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.regles.violence_detail', 'media', 'Apologie, incitation ou banalisation de la violence sous toutes ses formes.'),
     ('media.regles.violence_titre', 'media', 'Violence'),
     ('media.role_detenteur.co_detenteur', 'media', 'Co-détenteur'),
     ('media.role_detenteur.programmateur', 'media', 'Programmateur'),
-    ('media.role_detenteur.proprietaire', 'media', 'Propriétaire')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('media.role_detenteur.proprietaire', 'media', 'Propriétaire'),
     ('media.role_detenteur_description.co_detenteur', 'media', 'Éditer la fiche, gérer les contenus et établir la grille.'),
     ('media.role_detenteur_description.programmateur', 'media', 'Établir la grille de programmation, uniquement.'),
     ('media.role_detenteur_description.proprietaire', 'media', 'Tous les droits, plus l’invitation et la révocation des autres détenteurs.'),
@@ -9577,15 +9582,15 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('opportunite.personnalite.naissance', 'opportunite', 'Naissance'),
     ('opportunite.personnalite.personnalite', 'opportunite', 'Personnalité'),
     ('opportunite.personnalite.present', 'opportunite', 'présent'),
-    ('opportunite.personnalite.titre_page', 'opportunite', '{nom}, Personnalité | AfricanS'),
+    ('opportunite.personnalite.titre_page', 'opportunite', '{nom}, Personnalité | AfricanS')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('opportunite.personnalite.type_label', 'opportunite', 'la personnalité'),
     ('opportunite.personnalites.aucune', 'opportunite', 'Aucune personnalité pour l''instant.'),
     ('opportunite.personnalites.proposer', 'opportunite', 'Proposer une personnalité'),
     ('opportunite.personnalites.titre', 'opportunite', 'Personnalités connues'),
-    ('opportunite.personnalites.voir_fiche', 'opportunite', 'Voir la fiche de {nom}')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('opportunite.personnalites.voir_fiche', 'opportunite', 'Voir la fiche de {nom}'),
     ('opportunite.recette.appetit', 'opportunite', 'Cette recette vous met en appétit ?'),
     ('opportunite.recette.badge', 'opportunite', 'Recette culinaire'),
     ('opportunite.recette.etapes', 'opportunite', 'Étapes'),
@@ -10080,15 +10085,15 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('sabbatique.candidature_modale.condition', 'sabbatique', 'Condition : vous devez être {en_emploi} ou {retraite}. Les personnes sans emploi ne sont pas éligibles.'),
     ('sabbatique.candidature_modale.condition_en_emploi', 'sabbatique', 'en emploi'),
     ('sabbatique.candidature_modale.condition_retraite', 'sabbatique', 'retraité(e)'),
-    ('sabbatique.candidature_modale.cv_pdf', 'sabbatique', 'CV (PDF)'),
+    ('sabbatique.candidature_modale.cv_pdf', 'sabbatique', 'CV (PDF)')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('sabbatique.candidature_modale.envoyer', 'sabbatique', 'Envoyer ma candidature'),
     ('sabbatique.candidature_modale.erreur', 'sabbatique', 'Impossible d''envoyer votre candidature. Vérifiez les champs et réessayez.'),
     ('sabbatique.candidature_modale.fonction', 'sabbatique', 'Fonction actuelle'),
     ('sabbatique.candidature_modale.fonction_placeholder', 'sabbatique', 'Ex: Ingénieure agronome'),
-    ('sabbatique.candidature_modale.justificatif', 'sabbatique', 'Justificatif')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('sabbatique.candidature_modale.justificatif', 'sabbatique', 'Justificatif'),
     ('sabbatique.candidature_modale.justificatif_aide', 'sabbatique', '(CV ou lien vers votre compte expertise)'),
     ('sabbatique.candidature_modale.lettre', 'sabbatique', 'Lettre de motivation'),
     ('sabbatique.candidature_modale.lettre_placeholder', 'sabbatique', 'Présentez votre motivation pour ce programme…'),
@@ -10583,15 +10588,15 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('social.notifications.types.jeu_participation_rejetee', 'social', 'Concours : participations refusées'),
     ('social.notifications.types.jeu_participation_suspendue', 'social', 'Concours : participations suspendues'),
     ('social.notifications.types.jeu_serie', 'social', 'Séries en danger'),
-    ('social.notifications.types.jeu_signalement_traite', 'social', 'Signalements d''épreuve'),
+    ('social.notifications.types.jeu_signalement_traite', 'social', 'Signalements d''épreuve')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('social.notifications.types.jeu_tournoi', 'social', 'Matchs de tournoi'),
     ('social.notifications.types.matching', 'social', 'Correspondances'),
     ('social.notifications.types.media_codetenteur_ajoute', 'social', 'Médias : co-détention'),
     ('social.notifications.types.media_contenu_suspendu', 'social', 'Médias : contenus suspendus'),
-    ('social.notifications.types.media_episode_rejete', 'social', 'Médias : épisodes refusés')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('social.notifications.types.media_episode_rejete', 'social', 'Médias : épisodes refusés'),
     ('social.notifications.types.media_episode_valide', 'social', 'Médias : épisodes validés'),
     ('social.notifications.types.media_proposition_rejetee', 'social', 'Médias : propositions refusées'),
     ('social.notifications.types.media_proposition_validee', 'social', 'Médias : propositions validées'),
@@ -11086,15 +11091,15 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('universite.gouvernance.modale.image_invalide', 'universite', 'Veuillez choisir une image (JPEG, PNG ou WebP).'),
     ('universite.gouvernance.modale.joindre', 'universite', 'Joindre un fichier'),
     ('universite.gouvernance.modale.localisation', 'universite', 'Localisation'),
-    ('universite.gouvernance.modale.medias', 'universite', 'Médias (URLs facultatives)'),
+    ('universite.gouvernance.modale.medias', 'universite', 'Médias (URLs facultatives)')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('universite.gouvernance.modale.pdf_joint', 'universite', 'Document PDF joint'),
     ('universite.gouvernance.modale.photo_jointe', 'universite', 'Photo jointe'),
     ('universite.gouvernance.modale.preuve', 'universite', 'Preuve (photo ou PDF)'),
     ('universite.gouvernance.modale.publication_en_cours', 'universite', 'Publication…'),
-    ('universite.gouvernance.modale.publication_immediate', 'universite', 'Votre contribution sera publiée immédiatement et visible par tous les utilisateurs.')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('universite.gouvernance.modale.publication_immediate', 'universite', 'Votre contribution sera publiée immédiatement et visible par tous les utilisateurs.'),
     ('universite.gouvernance.modale.region', 'universite', 'Région'),
     ('universite.gouvernance.modale.retirer_image', 'universite', 'Retirer l''image'),
     ('universite.gouvernance.modale.retirer_preuve', 'universite', 'Retirer la preuve'),
@@ -28161,7 +28166,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'ar', 'الترجمات المصاحبة المحفوظة')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : en (11342) ───────────────────────────────────────────────
+-- ── Traductions : en (11347) ───────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'en', 'Does your organisation support Africa and its diaspora? Propose a partnership: the team will reply.'),
     ('accueil.a_propos.titre', 'en', 'About AfricanS'),
@@ -29795,6 +29800,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afrozmarket.annuaire.o_visa', 'en', 'Who can enter where'),
     ('afrozmarket.annuaire.ouvert', 'en', 'Open'),
     ('afrozmarket.annuaire.pour_afrique', 'en', 'For all of Africa'),
+    ('afrozmarket.annuaire.site', 'en', 'Official site'),
     ('afrozmarket.annuaire.texte', 'en', 'Official bodies first, then members of the network.'),
     ('afrozmarket.annuaire.titre', 'en', 'Who to talk to?'),
     ('afrozmarket.annuaire.titre_pays', 'en', 'Whom to contact {ou}?'),
@@ -30170,11 +30176,11 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afrozmarket.guide.l_accord', 'en', 'The agreement'),
     ('afrozmarket.guide.l_bourses', 'en', 'Exchanges'),
     ('afrozmarket.guide.l_droits', 'en', 'Customs duties'),
-    ('afrozmarket.guide.l_financer', 'en', 'Finance'),
-    ('afrozmarket.guide.l_obstacle', 'en', 'An obstacle?')
+    ('afrozmarket.guide.l_financer', 'en', 'Finance')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('afrozmarket.guide.l_obstacle', 'en', 'An obstacle?'),
     ('afrozmarket.guide.l_origine', 'en', 'Proof of origin'),
     ('afrozmarket.guide.l_payer', 'en', 'Pay'),
     ('afrozmarket.guide.l_visas', 'en', 'Visas'),
@@ -30406,6 +30412,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afrozmarket.jeux.bloque_d', 'en', '2 minutes'),
     ('afrozmarket.jeux.bloque_g', 'en', 'An official answer'),
     ('afrozmarket.jeux.bloque_t', 'en', 'Describe the obstacle. The text is ready for governments.'),
+    ('afrozmarket.jeux.bourses', 'en', 'Africa’s exchanges'),
+    ('afrozmarket.jeux.bourses_d', 'en', '1 minute'),
+    ('afrozmarket.jeux.bourses_g', 'en', 'Price benchmarks'),
+    ('afrozmarket.jeux.bourses_t', 'en', 'Every exchange, with its official site.'),
     ('afrozmarket.jeux.bravo', 'en', 'Well done!'),
     ('afrozmarket.jeux.camion_cree', 'en', 'Your truck is online.'),
     ('afrozmarket.jeux.camions', 'en', 'Fill a truck'),
@@ -30669,15 +30679,15 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afrozmarket.pays.carte', 'en', '{pays} on the map: choose another country'),
     ('afrozmarket.pays.ce_quil_achete', 'en', 'What it buys in Africa | What they buy in Africa'),
     ('afrozmarket.pays.ce_quil_vend', 'en', 'What it sells | What they sell'),
-    ('afrozmarket.pays.cest_quoi', 'en', 'What is this?'),
+    ('afrozmarket.pays.cest_quoi', 'en', 'What is this?')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afrozmarket.pays.choisir_partenaire', 'en', 'Choose another country first.'),
     ('afrozmarket.pays.choisissez', 'en', 'Say where you live: the page adjusts to your country.'),
     ('afrozmarket.pays.cinq_nouveaux', 'en', 'The five new ones'),
     ('afrozmarket.pays.circuler', 'en', 'Moving freely'),
-    ('afrozmarket.pays.co_activite', 'en', 'I run a business here')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('afrozmarket.pays.co_activite', 'en', 'I run a business here'),
     ('afrozmarket.pays.co_activite_t', 'en', 'List my organisation'),
     ('afrozmarket.pays.co_atelier', 'en', 'I can explain a trade'),
     ('afrozmarket.pays.co_atelier_t', 'en', 'Offer an Africalive workshop'),
@@ -31172,15 +31182,15 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afrozmarket.tarifs.inconnu', 'en', 'not recorded'),
     ('afrozmarket.tarifs.publies', 'en', 'published'),
     ('afrozmarket.tarifs.vote', 'en', 'law passed'),
-    ('afrozmarket.transport.air', 'en', 'By air'),
+    ('afrozmarket.transport.air', 'en', 'By air')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afrozmarket.transport.air_banane', 'en', 'For urgent goods'),
     ('afrozmarket.transport.air_banane_t', 'en', 'Bananas are heavy and cheap: keep planes for samples.'),
     ('afrozmarket.transport.air_rare', 'en', 'Rarely useful'),
     ('afrozmarket.transport.air_rare_t', 'en', 'Keep it for samples.'),
-    ('afrozmarket.transport.air_urgent', 'en', 'For urgent goods')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('afrozmarket.transport.air_urgent', 'en', 'For urgent goods'),
     ('afrozmarket.transport.air_urgent_t', 'en', 'Useful if the product is fragile or valuable.'),
     ('afrozmarket.transport.eazy', 'en', 'Coastal shipping from Lomé to Dakar through Abidjan'),
     ('afrozmarket.transport.eolis', 'en', 'Regular line, fruit, refrigerated containers'),
@@ -31675,15 +31685,15 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('amis.public.vos_correspondances', 'en', 'your matches'),
     ('amis.public.vous_auteur', 'en', 'You are the author of this notice. Replies reach you in {lien}.'),
     ('amis.rechercher.aucun', 'en', 'No matching notices'),
-    ('amis.rechercher.aucun_texte', 'en', 'Try changing your search criteria or resetting the filters.'),
+    ('amis.rechercher.aucun_texte', 'en', 'Try changing your search criteria or resetting the filters.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('amis.rechercher.chargement', 'en', 'Loading notices…'),
     ('amis.rechercher.ecole_placeholder', 'en', 'School…'),
     ('amis.rechercher.og_description', 'en', 'Browse public search notices and help find friends who have lost touch.'),
     ('amis.rechercher.placeholder', 'en', 'Search by name, first name, school, city…'),
-    ('amis.rechercher.plus_partages', 'en', 'Most shared')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('amis.rechercher.plus_partages', 'en', 'Most shared'),
     ('amis.rechercher.plus_recents', 'en', 'Most recent'),
     ('amis.rechercher.seo_description', 'en', 'Browse public search notices on AfricanS. Help people find friends they have lost touch with in Africa and around the world.'),
     ('amis.rechercher.seo_titre', 'en', 'Find a search notice | AfricanS'),
@@ -32178,15 +32188,15 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.decouverte.librafrica.faciles', 'en', 'easy to find, read and download'),
     ('bibliotheque.decouverte.librafrica.fonctionnalites.lire_texte', 'en', 'View documents directly in your browser, with nothing to install.'),
     ('bibliotheque.decouverte.librafrica.fonctionnalites.lire_titre', 'en', 'Read online'),
-    ('bibliotheque.decouverte.librafrica.fonctionnalites.publier_texte', 'en', 'Submit dissertations, theses, reports, studies and articles with information about the author.'),
+    ('bibliotheque.decouverte.librafrica.fonctionnalites.publier_texte', 'en', 'Submit dissertations, theses, reports, studies and articles with information about the author.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('bibliotheque.decouverte.librafrica.fonctionnalites.publier_titre', 'en', 'Publish your work'),
     ('bibliotheque.decouverte.librafrica.fonctionnalites.rechercher_texte', 'en', 'Find the right resource with title search and document type filters.'),
     ('bibliotheque.decouverte.librafrica.fonctionnalites.rechercher_titre', 'en', 'Search easily'),
     ('bibliotheque.decouverte.librafrica.fonctionnalites.telecharger_texte', 'en', 'Get the files when the author allows it.'),
-    ('bibliotheque.decouverte.librafrica.fonctionnalites.telecharger_titre', 'en', 'Download')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('bibliotheque.decouverte.librafrica.fonctionnalites.telecharger_titre', 'en', 'Download'),
     ('bibliotheque.decouverte.librafrica.intro', 'en', '{marque} brings together work that advances knowledge about Africa: dissertations, theses, studies, reports and publications. The idea is simple: make these resources {faciles}, so that African research and research on Africa benefits as many people as possible.'),
     ('bibliotheque.decouverte.librafrica.objectif', 'en', 'Broaden access to knowledge, promote African research and research on Africa, and widely share strategic knowledge and reference works.'),
     ('bibliotheque.decouverte.librafrica.outils.bibliotheque', 'en', 'Digital library'),
@@ -32681,15 +32691,15 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('compte.identification.envoi', 'en', 'Sending…'),
     ('compte.identification.envoyer', 'en', 'Send my document'),
     ('compte.identification.ferme', 'en', 'Identity documents cannot be sent yet.'),
-    ('compte.identification.intro', 'en', 'A coloured dot next to your name tells other members how your account is identified. Your number and your document are never shown.'),
+    ('compte.identification.intro', 'en', 'A coloured dot next to your name tells other members how your account is identified. Your number and your document are never shown.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('compte.identification.page_photo', 'en', 'Photo page'),
     ('compte.identification.passeport', 'en', 'Passport'),
     ('compte.identification.recto', 'en', 'Front'),
     ('compte.identification.refusee', 'en', 'Document refused.'),
-    ('compte.identification.renseigner_numero', 'en', 'Add my number')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('compte.identification.renseigner_numero', 'en', 'Add my number'),
     ('compte.identification.retirer', 'en', 'Withdraw my document'),
     ('compte.identification.telephone_dabord', 'en', 'Add your phone number first.'),
     ('compte.identification.titre', 'en', 'Identification level'),
@@ -33184,15 +33194,15 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('engagement.commun.cadeaux', 'en', '{n} gifts | {n} gift | {n} gifts'),
     ('engagement.erreurs.chargement_compte', 'en', 'Unable to load your engagement account.'),
     ('engagement.erreurs.chargement_page', 'en', 'Unable to load your engagement right now.'),
-    ('engagement.familles.biblio_humaine', 'en', 'Human library'),
+    ('engagement.familles.biblio_humaine', 'en', 'Human library')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('engagement.familles.cadeau', 'en', 'Virtual gift'),
     ('engagement.familles.chaine_tv', 'en', 'TV channel'),
     ('engagement.familles.codimoi', 'en', 'Codi-moi'),
     ('engagement.familles.emission_radio', 'en', 'Radio programme'),
-    ('engagement.familles.emission_tele', 'en', 'TV programme')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('engagement.familles.emission_tele', 'en', 'TV programme'),
     ('engagement.familles.episode_radio', 'en', 'Radio episode'),
     ('engagement.familles.episode_tele', 'en', 'TV episode'),
     ('engagement.familles.factcheck', 'en', 'Fact-check'),
@@ -33687,15 +33697,15 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('experts.hero.recherche_placeholder', 'en', 'Search for an expert, a skill…'),
     ('experts.hero.sous_titre', 'en', 'Connect with the best African and Afro-descendant experts'),
     ('experts.hero.stat_domaines', 'en', 'Fields'),
-    ('experts.hero.stat_experts', 'en', 'Experts'),
+    ('experts.hero.stat_experts', 'en', 'Experts')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('experts.hero.stat_territoires', 'en', 'Territories'),
     ('experts.hero.texte', 'en', 'Showcase African and Afro-descendant expertise in one place and encourage businesses in Africa to draw on relevant resources on the continent and beyond.'),
     ('experts.hero.titre', 'en', 'Mobilise cutting-edge expertise'),
     ('experts.index.aucun_texte', 'en', 'Try changing your search criteria or explore other fields of expertise.'),
-    ('experts.index.aucun_titre', 'en', 'No experts found')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('experts.index.aucun_titre', 'en', 'No experts found'),
     ('experts.index.description_page', 'en', 'Find the best African and Afro-descendant experts in every field'),
     ('experts.index.faire_connaitre', 'en', 'Showcase my expertise'),
     ('experts.index.page_precedente', 'en', 'Previous page'),
@@ -34190,15 +34200,15 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.agir.titre', 'en', 'Act now'),
     ('goodways.agir.troc', 'en', 'The swap'),
     ('goodways.agir.troc_dit', 'en', 'One skill for another'),
-    ('goodways.arbre.ajouter', 'en', 'Add my branch'),
+    ('goodways.arbre.ajouter', 'en', 'Add my branch')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.arbre.aucune', 'en', 'No known copy yet. The first branch could be yours.'),
     ('goodways.arbre.chez_vous', 'en', 'Your place'),
     ('goodways.arbre.nee_ici', 'en', 'born here'),
     ('goodways.arbre.reprises', 'en', 'copy elsewhere | copies elsewhere'),
-    ('goodways.arbre.titre', 'en', 'The tree of the idea')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('goodways.arbre.titre', 'en', 'The tree of the idea'),
     ('goodways.carte.apres', 'en', 'Next solution'),
     ('goodways.carte.avant', 'en', 'Previous solution'),
     ('goodways.carte.defi', 'en', 'The challenge'),
@@ -34693,15 +34703,15 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.confrontation.choisir_gauche', 'en', 'Choose the left photo'),
     ('jeu.confrontation.clavier', 'en', 'Keyboard: ← for the left photo, → for the right one.'),
     ('jeu.confrontation.echec_chargement', 'en', 'The vote could not be loaded.'),
-    ('jeu.confrontation.echec_vote', 'en', 'Your vote could not be saved.'),
+    ('jeu.confrontation.echec_vote', 'en', 'Your vote could not be saved.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.confrontation.je_prefere', 'en', 'I prefer this'),
     ('jeu.confrontation.merci', 'en', 'Thank you! Come back when voting closes to see the podium.'),
     ('jeu.confrontation.plafond', 'en', 'You have cast all your votes.'),
     ('jeu.confrontation.question', 'en', 'Which photo do you prefer?'),
-    ('jeu.confrontation.sans_legende', 'en', 'No caption')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('jeu.confrontation.sans_legende', 'en', 'No caption'),
     ('jeu.confrontation.sur', 'en', 'out of {max}'),
     ('jeu.confrontation.toutes_vues', 'en', 'You have judged every pair.'),
     ('jeu.confrontation.votes', 'en', '0 votes | {n} vote | {n} votes'),
@@ -35196,15 +35206,15 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.activites.rien_encore', 'en', 'The library is waiting for its first titles.'),
     ('librafrica.activites.rien_trouve', 'en', 'No title matches. Try another word.'),
     ('librafrica.activites.texte.adopter', 'en', 'A town hall, a school or a radio station commits to using it.'),
-    ('librafrica.activites.texte.clair', 'en', 'One scholarly sentence, three translations. Which one is right?'),
+    ('librafrica.activites.texte.clair', 'en', 'One scholarly sentence, three translations. Which one is right?')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.activites.texte.concours', 'en', 'Two summaries side by side. Vote for the easiest to understand.'),
     ('librafrica.activites.texte.cousins', 'en', 'Your problem exists elsewhere too. See who studied it.'),
     ('librafrica.activites.texte.demandes', 'en', 'Ask a question about your country or town. A work may already answer it.'),
     ('librafrica.activites.texte.deviner', 'en', 'Guess a number. The work gives you the real one.'),
-    ('librafrica.activites.texte.langue', 'en', 'Record the summary of a work in Wolof, Lingala, Creole…')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('librafrica.activites.texte.langue', 'en', 'Record the summary of a work in Wolof, Lingala, Creole…'),
     ('librafrica.activites.texte.partage', 'en', 'Ten of you read a thesis in one hour. Each takes a few pages.'),
     ('librafrica.activites.texte.perdu', 'en', 'A title you cannot find? Describe it. Whoever has it can answer you privately.'),
     ('librafrica.activites.texte.seconde', 'en', 'Your community invites the author. The meeting takes place on Africalive, or in your area.'),
@@ -35699,15 +35709,15 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.familles.commande', 'en', 'Commissioned studies'),
     ('librafrica.familles.diplome', 'en', 'Dissertations and theses'),
     ('librafrica.familles.donnees', 'en', 'Data and maps'),
-    ('librafrica.familles.litt', 'en', 'Novels, tales, poetry'),
+    ('librafrica.familles.litt', 'en', 'Novels, tales, poetry')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.familles.livre', 'en', 'Essays, life stories, archives'),
     ('librafrica.familles.recherche', 'en', 'Published research'),
     ('librafrica.familles.terrain', 'en', 'Field work'),
     ('librafrica.fiche.a_savoir', 'en', 'Good to know'),
-    ('librafrica.fiche.absente', 'en', 'This title is not in the library.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('librafrica.fiche.absente', 'en', 'This title is not in the library.'),
     ('librafrica.fiche.arreter', 'en', 'Stop'),
     ('librafrica.fiche.c_est_moi', 'en', 'That is me'),
     ('librafrica.fiche.citer', 'en', 'Cite'),
@@ -36202,15 +36212,15 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.seconde.autres', 'en', 'Other people'),
     ('librafrica.seconde.autres_note', 'en', 'Send them the link to the meeting yourself. Their names do not appear on Africalive.'),
     ('librafrica.seconde.autres_place', 'en', 'Names, separated by commas'),
-    ('librafrica.seconde.avec', 'en', 'With Africalive'),
+    ('librafrica.seconde.avec', 'en', 'With Africalive')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.seconde.badge.deux', 'en', 'On site and on Africalive'),
     ('librafrica.seconde.badge.ligne', 'en', 'Live on Africalive'),
     ('librafrica.seconde.badge.place', 'en', 'On site, announced on Africalive'),
     ('librafrica.seconde.badge.rien', 'en', 'Africalive'),
-    ('librafrica.seconde.compte', 'en', 'The report')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('librafrica.seconde.compte', 'en', 'The report'),
     ('librafrica.seconde.compte_accord', 'en', 'It will appear on the page once the author says yes.'),
     ('librafrica.seconde.compte_attend', 'en', 'It is waiting for the author’s agreement. You can still correct it.'),
     ('librafrica.seconde.compte_quoi', 'en', 'What was said?'),
@@ -36705,15 +36715,15 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.commentaires.aucun', 'en', 'No comments yet: be the first to react.'),
     ('media.commentaires.connectez_vous', 'en', 'Log in'),
     ('media.commentaires.connexion', 'en', '{lien} to leave a comment.'),
-    ('media.commentaires.erreur_envoi', 'en', 'Sending failed. Please try again.'),
+    ('media.commentaires.erreur_envoi', 'en', 'Sending failed. Please try again.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.commentaires.membre', 'en', 'Member'),
     ('media.commentaires.placeholder', 'en', 'Share your thoughts on this content…'),
     ('media.commentaires.trop_long', 'en', 'Comments must not exceed {max} characters.'),
     ('media.commentaires.vide_erreur', 'en', 'Your comment is empty.'),
-    ('media.contacter_support.connexion_requise', 'en', 'You must be logged in to send a message.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('media.contacter_support.connexion_requise', 'en', 'You must be logged in to send a message.'),
     ('media.contacter_support.envoye', 'en', 'Message sent'),
     ('media.contacter_support.envoye_texte', 'en', 'The conversation is open: continue the exchange in your inbox.'),
     ('media.contacter_support.ouvrir_messagerie', 'en', 'Open messages'),
@@ -37208,15 +37218,15 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.regles.retrait', 'en', 'automatically taken off the air'),
     ('media.regles.signaler_texte', 'en', 'Any logged-in member can report content, once per item. Beyond a certain number of distinct reports, the content is {retrait} while an administrator reviews it: they can then restore it or delete it permanently.'),
     ('media.regles.signaler_titre', 'en', 'Report content'),
-    ('media.regles.sous_titre', 'en', 'What has no place on our airwaves'),
+    ('media.regles.sous_titre', 'en', 'What has no place on our airwaves')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.regles.violence_detail', 'en', 'Glorifying, inciting or trivialising violence in any form.'),
     ('media.regles.violence_titre', 'en', 'Violence'),
     ('media.role_detenteur.co_detenteur', 'en', 'Co-owner'),
     ('media.role_detenteur.programmateur', 'en', 'Scheduler'),
-    ('media.role_detenteur.proprietaire', 'en', 'Owner')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('media.role_detenteur.proprietaire', 'en', 'Owner'),
     ('media.role_detenteur_description.co_detenteur', 'en', 'Edit the profile, manage content and set the schedule.'),
     ('media.role_detenteur_description.programmateur', 'en', 'Set the programme schedule only.'),
     ('media.role_detenteur_description.proprietaire', 'en', 'Full rights, including inviting and removing other owners.'),
@@ -37711,15 +37721,15 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.personnalite.naissance', 'en', 'Born'),
     ('opportunite.personnalite.personnalite', 'en', 'Public figure'),
     ('opportunite.personnalite.present', 'en', 'present'),
-    ('opportunite.personnalite.titre_page', 'en', '{nom}, Public figure | AfricanS'),
+    ('opportunite.personnalite.titre_page', 'en', '{nom}, Public figure | AfricanS')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.personnalite.type_label', 'en', 'this public figure'),
     ('opportunite.personnalites.aucune', 'en', 'No public figures yet.'),
     ('opportunite.personnalites.proposer', 'en', 'Suggest a public figure'),
     ('opportunite.personnalites.titre', 'en', 'Well-known figures'),
-    ('opportunite.personnalites.voir_fiche', 'en', 'View the profile of {nom}')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('opportunite.personnalites.voir_fiche', 'en', 'View the profile of {nom}'),
     ('opportunite.recette.appetit', 'en', 'Does this recipe whet your appetite?'),
     ('opportunite.recette.badge', 'en', 'Recipe'),
     ('opportunite.recette.etapes', 'en', 'Steps'),
@@ -38214,15 +38224,15 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.candidature_modale.condition', 'en', 'Requirement: you must be {en_emploi} or {retraite}. Unemployed people are not eligible.'),
     ('sabbatique.candidature_modale.condition_en_emploi', 'en', 'employed'),
     ('sabbatique.candidature_modale.condition_retraite', 'en', 'retired'),
-    ('sabbatique.candidature_modale.cv_pdf', 'en', 'CV (PDF)'),
+    ('sabbatique.candidature_modale.cv_pdf', 'en', 'CV (PDF)')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.candidature_modale.envoyer', 'en', 'Send my application'),
     ('sabbatique.candidature_modale.erreur', 'en', 'Your application could not be sent. Check the fields and try again.'),
     ('sabbatique.candidature_modale.fonction', 'en', 'Current position'),
     ('sabbatique.candidature_modale.fonction_placeholder', 'en', 'E.g. Agronomist'),
-    ('sabbatique.candidature_modale.justificatif', 'en', 'Supporting document')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('sabbatique.candidature_modale.justificatif', 'en', 'Supporting document'),
     ('sabbatique.candidature_modale.justificatif_aide', 'en', '(CV or link to your expertise account)'),
     ('sabbatique.candidature_modale.lettre', 'en', 'Cover letter'),
     ('sabbatique.candidature_modale.lettre_placeholder', 'en', 'Explain why you want to join this programme…'),
@@ -38717,15 +38727,15 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.notifications.types.jeu_participation_rejetee', 'en', 'Contests: entries rejected'),
     ('social.notifications.types.jeu_participation_suspendue', 'en', 'Contests: entries suspended'),
     ('social.notifications.types.jeu_serie', 'en', 'Streaks at risk'),
-    ('social.notifications.types.jeu_signalement_traite', 'en', 'Question reports'),
+    ('social.notifications.types.jeu_signalement_traite', 'en', 'Question reports')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.notifications.types.jeu_tournoi', 'en', 'Tournament matches'),
     ('social.notifications.types.matching', 'en', 'Matches'),
     ('social.notifications.types.media_codetenteur_ajoute', 'en', 'Media: co-ownership'),
     ('social.notifications.types.media_contenu_suspendu', 'en', 'Media: suspended content'),
-    ('social.notifications.types.media_episode_rejete', 'en', 'Media: episodes rejected')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('social.notifications.types.media_episode_rejete', 'en', 'Media: episodes rejected'),
     ('social.notifications.types.media_episode_valide', 'en', 'Media: episodes approved'),
     ('social.notifications.types.media_proposition_rejetee', 'en', 'Media: proposals rejected'),
     ('social.notifications.types.media_proposition_validee', 'en', 'Media: proposals approved'),
@@ -39220,15 +39230,15 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.modale.image_invalide', 'en', 'Please choose an image (JPEG, PNG or WebP).'),
     ('universite.gouvernance.modale.joindre', 'en', 'Attach a file'),
     ('universite.gouvernance.modale.localisation', 'en', 'Location'),
-    ('universite.gouvernance.modale.medias', 'en', 'Media (optional URLs)'),
+    ('universite.gouvernance.modale.medias', 'en', 'Media (optional URLs)')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.gouvernance.modale.pdf_joint', 'en', 'PDF document attached'),
     ('universite.gouvernance.modale.photo_jointe', 'en', 'Photo attached'),
     ('universite.gouvernance.modale.preuve', 'en', 'Evidence (photo or PDF)'),
     ('universite.gouvernance.modale.publication_en_cours', 'en', 'Publishing…'),
-    ('universite.gouvernance.modale.publication_immediate', 'en', 'Your contribution will be published immediately and visible to all users.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.gouvernance.modale.publication_immediate', 'en', 'Your contribution will be published immediately and visible to all users.'),
     ('universite.gouvernance.modale.region', 'en', 'Region'),
     ('universite.gouvernance.modale.retirer_image', 'en', 'Remove image'),
     ('universite.gouvernance.modale.retirer_preuve', 'en', 'Remove evidence'),

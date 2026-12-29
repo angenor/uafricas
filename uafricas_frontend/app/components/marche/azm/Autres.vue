@@ -3,8 +3,8 @@
 const props = defineProps<{ sauf?: string }>()
 const { x } = useMarche()
 const R = '/marche-africain'
-const JEUX = [['camions', 'truck', `${R}/activites/camions`], ['mois', 'trophy', `${R}/activites/route-du-mois`], ['prix', 'tag', `${R}/activites/prix`], ['bloque', 'alert-triangle', `${R}/activites/ca-bloque`], ['prudence', 'shield-check', `${R}/prudence`], ['chances', 'map-2', `${R}/chances`]]
-const liste = computed(() => JEUX.filter(j => j[0] !== props.sauf))
+const JEUX = [['camions', 'truck', `${R}/activites/camions`], ['mois', 'trophy', `${R}/activites/route-du-mois`], ['prix', 'tag', `${R}/activites/prix`], ['bloque', 'alert-triangle', `${R}/activites/ca-bloque`], ['prudence', 'shield-check', `${R}/prudence`], ['chances', 'map-2', `${R}/chances`], ['bourses', 'chart-candle', `${R}/bourses`]]
+const liste = computed(() => JEUX.filter(j => (props.sauf ? j[0] !== props.sauf : j[0] !== 'bourses')))
 </script>
 
 <template>

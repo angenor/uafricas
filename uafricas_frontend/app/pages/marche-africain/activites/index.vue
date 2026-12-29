@@ -62,13 +62,14 @@ const repondre = async (pays: string) => {
   <div>
     <MarcheAzmBandeau :titre="x('jeux.titre')" :texte="x('jeux.texte')" />
     <div class="w s2">
-      <MarcheAzmPret><section v-if="q" class="c g g73" style="align-items: center">
-        <div><div class="rang" style="justify-content: space-between"><small>{{ x('jeux.question') }}</small><button type="button" class="b petit" :aria-pressed="son" :aria-label="x('jeux.son')" @click="basculer"><MarcheAzmIcone :nom="son ? 'volume' : 'volume-off'" /></button></div>
+      <MarcheAzmPret><section v-if="q" class="question">
+        <span class="signe" aria-hidden="true"><MarcheAzmIcone :filiere="q.filiere" /></span>
+        <div class="corps"><div class="rang" style="justify-content: space-between"><small>{{ x('jeux.question') }}</small><button type="button" class="b petit" :aria-pressed="son" :aria-label="x('jeux.son')" @click="basculer"><MarcheAzmIcone :nom="son ? 'volume' : 'volume-off'" /></button></div>
           <h2>{{ x('jeux.qui_achete', { produit: nomFiliere(q.filiere) }) }}</h2>
           <div class="g g3 s2" role="group"><button v-for="c in q.choix" :key="c" type="button" class="b" style="min-height: 64px" :disabled="!!q.reponses || envoi" :style="q.reponses?.[0]?.[0] === c ? { borderColor: 'var(--color-af-vert)', opacity: 1 } : undefined" @click="repondre(c)"><MarcheAzmDrapeau :pays="c" />{{ nom(c) }}<MarcheAzmIcone v-if="q.reponses?.[0]?.[0] === c" nom="check" /><MarcheAzmIcone v-else-if="q.reponses && choix === c" nom="x" /></button></div>
           <div v-if="q.reponses" class="s2" role="status"><h3 class="rang serre" :class="{ vert: q.juste }"><MarcheAzmIcone :nom="q.juste ? 'trophy' : 'bulb'" />{{ x(q.juste ? 'jeux.bravo' : 'jeux.presque') }}</h3><p>{{ x('jeux.reponse', { pays: Le(q.reponses[0]![0]), montant: montant(q.reponses[0]![1]) }, nb(q.reponses[0]![0])) }}</p><div class="rang" style="margin-top: .9rem"><NuxtLink class="b p" :to="`/marche-africain/filieres/${q.filiere}`">{{ x('jeux.voir_vend') }}</NuxtLink><small>{{ x('jeux.demain') }}</small></div></div>
           <p v-else class="nt s2">{{ x('jeux.dix_secondes') }}</p></div>
-        <div class="c pale"><h3>{{ x('jeux.trophees') }}</h3><ul class="lg" style="margin-top: .6rem"><li v-for="[n, k] in TROPHEES" :key="k"><MarcheAzmIcone :nom="bonnes >= n ? 'trophy' : 'lock'" /><div style="flex: 1"><b>{{ x(`jeux.t_${k}`) }}</b><small>{{ x('jeux.n_bonnes', { n }, n) }}</small></div><MarcheAzmIcone v-if="bonnes >= n" nom="check" /></li></ul>
+        <div class="gains"><h3>{{ x('jeux.trophees') }}</h3><ul class="lg" style="margin-top: .6rem"><li v-for="[n, k] in TROPHEES" :key="k"><MarcheAzmIcone :nom="bonnes >= n ? 'trophy' : 'lock'" /><div style="flex: 1"><b>{{ x(`jeux.t_${k}`) }}</b><small>{{ x('jeux.n_bonnes', { n }, n) }}</small></div><MarcheAzmIcone v-if="bonnes >= n" nom="check" /></li></ul>
           <p v-if="!userStore.isAuthenticated" class="nt"><button type="button" class="l" @click="redirigerVersConnexion()">{{ x('commun.connexion') }}</button> {{ x('jeux.garder') }}</p><p v-else class="nt">{{ prochain ? x('jeux.encore', { n: prochain[0] - bonnes }, prochain[0] - bonnes) : x('jeux.toutes_gagnees', { n: bonnes }) }}</p></div>
       </section></MarcheAzmPret>
       <MarcheAzmAutres />
