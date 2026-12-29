@@ -4,9 +4,22 @@ const props = defineProps<{ code: string }>()
 defineEmits<{ partager: [] }>()
 const { t, locale } = useI18n()
 const { classement, nomPays, nommer, lien, chargerTitres } = useLibrafrica()
+const { chargerQuestions } = useQuestionsLibrafrica()
+const userStore = useUserStore()
+const { initAuth, redirigerVersConnexion } = useAuth()
 const code = computed(() => props.code.toUpperCase())
 const connu = computed(() => classement.value?.territoires.some(x => x.code === code.value))
 const { data, error, refresh } = useAsyncData(`librafrica-pays-${props.code}`, () => chargerTitres({ pays: props.code, rang: 'domaine' }))
+const { data: posees, refresh: relire } = useAsyncData(`librafrica-questions-${props.code}`, () => chargerQuestions({ pays: props.code }))
+onMounted(async () => { await initAuth(); if (userStore.isAuthenticated) await relire() })
+const demande = ref(false)
+const sujet = ref('')
+/** Un silence se change en question. */
+function demander(domaine: string) {
+  if (!userStore.isAuthenticated) { redirigerVersConnexion(); return }
+  sujet.value = domaine
+  demande.value = true
+}
 
 const nom = computed(() => nomPays(code.value))
 const titres = computed(() => data.value?.titres ?? [])
@@ -35,7 +48,7 @@ useSeoMeta({ description: () => t('librafrica.territoire.meta', { pays: nom.valu
         <div>
           <h1 class="font-(family-name:--font-af-titre) text-[clamp(38px,5vw,58px)] leading-tight text-af-chocolat-fonce">{{ nom }}</h1>
           <p v-if="data" class="mt-2.5 text-[20px]">{{ total ? (villes ? t('librafrica.territoire.gardes', { titres: t('librafrica.titres', { n: total }, total), villes }, total) : `${t('librafrica.titres', { n: total }, total)}.`) : t('librafrica.territoire.aucun') }}</p>
-          <button type="button" class="mt-5 min-h-[46px] rounded bg-af-chocolat px-[18px] font-semibold text-af-surface hover:bg-af-chocolat-fonce" @click="$emit('partager')">{{ t('librafrica.territoire.jen_ai') }}</button>
+          <div class="mt-5 flex flex-wrap items-start gap-3"><button type="button" class="min-h-[46px] rounded bg-af-chocolat px-[18px] font-semibold text-af-surface hover:bg-af-chocolat-fonce" @click="$emit('partager')">{{ t('librafrica.territoire.jen_ai') }}</button><LibrafricaMePrevenir genre="pays" :valeur="code" /></div>
         </div>
         <svg v-if="cadre" :viewBox="[cadre[0] - cadre[2] * .06, cadre[1] - cadre[3] * .06, cadre[2] * 1.12, cadre[3] * 1.12].join(' ')" class="h-[130px] w-full fill-af-chocolat md:h-[220px]" aria-hidden="true">
           <use :href="`/librafrica/pays/${props.code.toLowerCase()}.svg#p`" />
@@ -58,9 +71,14 @@ useSeoMeta({ description: () => t('librafrica.territoire.meta', { pays: nom.valu
       <ul class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
         <li v-for="d in domaines" :key="d.cle">
           <NuxtLink v-if="d.n" :to="{ path: '/bibliotheque/numerique', query: { pays: code, domaine: d.cle, vue: 'etageres' } }" :class="CASE" class="border-af-bordure bg-af-surface"><LibrafricaIcone :nom="d.cle" class="text-af-chocolat" /><span>{{ nommer('domaines', d.cle) }}<small class="block text-base font-normal text-af-atone">{{ t('librafrica.titres', { n: d.n }, d.n) }}</small></span></NuxtLink>
-          <button v-else type="button" :class="CASE" class="border-dashed border-af-atone-2" @click="$emit('partager')"><LibrafricaIcone :nom="d.cle" class="text-af-chocolat" /><span>{{ nommer('domaines', d.cle) }}<small class="block text-base font-normal text-af-atone">{{ t('librafrica.frise.rien') }}</small></span></button>
+          <button v-else type="button" :class="CASE" class="border-dashed border-af-atone-2" @click="demander(d.cle)"><LibrafricaIcone :nom="d.cle" class="text-af-chocolat" /><span>{{ nommer('domaines', d.cle) }}<small class="block text-base font-normal text-af-atone">{{ t('librafrica.frise.rien') }}</small></span></button>
         </li>
       </ul>
+      <template v-if="posees?.questions.length">
+        <ul class="mt-9 grid grid-cols-[minmax(0,1fr)] gap-x-[22px] gap-y-[26px] md:grid-cols-2"><LibrafricaQuestion v-for="(q, i) in posees.questions" :key="q.id" :question="q" :fonce="i % 4 === 1 || i % 4 === 2" @change="relire()" /></ul>
+        <NuxtLink v-if="posees.pages > 1" :to="{ path: '/bibliotheque/numerique', query: { vue: 'demandes' } }" class="mt-6 inline-flex min-h-11 items-center font-semibold text-af-chocolat underline underline-offset-4">{{ t('librafrica.questions.voir_toutes') }}</NuxtLink>
+      </template>
+      <LibrafricaPoserQuestion v-model="demande" :pays="code" :domaine="sujet" @posee="relire()" />
     </section>
   </div>
 </template>

@@ -10,6 +10,7 @@ pub mod engagement;
 pub mod i18n;
 pub mod librafrica;
 pub mod librafrica_acces;
+pub mod librafrica_alertes;
 pub mod librafrica_depot;
 pub mod livekit_moderation;
 pub mod image_validation;

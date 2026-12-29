@@ -8,7 +8,8 @@
     "quoi": "C’est quoi Librafrica ?",
     "menu": "Menu de Librafrica",
     "bibliotheque": "Bibliothèque",
-    "partager": "Partager"
+    "partager": "Partager",
+    "demandes": "Demandes"
   },
   "rayons": {
     "tout": "Tout",
@@ -362,7 +363,7 @@
     "aucun": "Des travaux existent sûrement. Aucun n’est encore revenu ici.",
     "jen_ai": "J’en ai un",
     "silences": "Ce qu’on ne sait pas encore ici",
-    "silences_texte": "Un cadre en pointillé est un silence. Vous avez écrit sur ce sujet ? Touchez-le pour partager votre travail."
+    "silences_texte": "Un cadre en pointillé est un silence. Posez la question : un étudiant ou un chercheur peut y répondre."
   },
   "accueil": {
     "titre": "Partagez vos travaux",
@@ -828,5 +829,101 @@
     },
     "c_est_regle": "C’est réglé, rouvrir le texte",
     "regle": "Merci. Le signalement est retiré."
+  },
+  "alerte": {
+    "bloc_titre": "Recevoir la suite",
+    "bloc_texte": "Un nouveau titre sur « {q} » arrive ? Vous êtes prévenu.",
+    "recherche": {
+      "non": "Me prévenir",
+      "oui": "Alerte activée"
+    },
+    "pays": {
+      "non": "Me prévenir quand un travail arrive",
+      "oui": "Vous serez prévenu"
+    }
+  },
+  "questions": {
+    "titre": "Que cherchez-vous ?",
+    "meta": "Une question sur votre rue, votre école, vos champs ? Posez-la : un travail y répond peut-être déjà.",
+    "reponse": "Une réponse à une question",
+    "reponse_texte": "Vous voulez comprendre un problème. Un travail l’explique peut-être.",
+    "votre": "Votre question",
+    "exemple": "Pourquoi notre rue est-elle inondée ?",
+    "poser_ma": "Poser ma question",
+    "ils_posent": "Ils posent une question",
+    "toutes": "Toutes",
+    "avec": "Avec une réponse",
+    "sans": "Sans réponse",
+    "nous_aussi": "Nous aussi",
+    "vous_aussi": "Vous aussi",
+    "la_votre": "Votre question",
+    "autres_aussi": "{n} autre se la pose | {n} autre se la pose | {n} autres se la posent",
+    "retirer": "Retirer",
+    "signaler": "Signaler",
+    "signalee": "Signalement reçu. Trois signalements masquent une question.",
+    "deja_f": "Cette {type} en parle déjà",
+    "deja_m": "Ce {type} en parle déjà",
+    "deja_v": "Cet {type} en parle déjà",
+    "deja_travail": "Ce travail en parle déjà",
+    "un_autre": "J’en ai un autre",
+    "aucun": "Aucun travail pour l’instant",
+    "repondre": "Vous pouvez y répondre",
+    "jai": "J’ai un travail",
+    "mon_sujet": "En faire mon sujet",
+    "reserve": "Sujet réservé jusqu’au {date}.",
+    "reserve_par": "{nom} en fait son sujet, jusqu’au {date}.",
+    "reserve_moi": "C’est votre sujet, jusqu’au {date}.",
+    "merci": "Votre question est en ligne. Vous serez prévenu quand un travail y répond.",
+    "vide": "Aucune question pour l’instant. Posez la première.",
+    "vide_filtre": "Aucune question ici.",
+    "voir_toutes": "Voir toutes les questions",
+    "poser_titre": "Poser notre question",
+    "quoi": "Que voulez-vous comprendre ?",
+    "pourquoi": "Pourquoi…",
+    "pays": "Pays",
+    "sujet": "Sujet",
+    "choisir_sujet": "Choisir un sujet",
+    "lieu": "Région ou ville (si la question ne concerne pas tout le pays)",
+    "vous_etes": "Vous êtes",
+    "deja": "Ce travail en parle peut-être déjà | Ce travail en parle peut-être déjà | Ces travaux en parlent peut-être déjà",
+    "rien": "Aucun travail trouvé. Posez la question : elle peut devenir un sujet d’étude.",
+    "publique": "Tout le monde la verra, sans votre nom. N’y mettez ni courriel ni numéro.",
+    "poser": "Poser la question"
+  },
+  "sujet": {
+    "titre": "Trouver mon sujet",
+    "texte": "Croisez un pays et un domaine. Un vide est une chance.",
+    "commencer": "Commencer",
+    "pas": {
+      "1": "Choisissez un pays et un domaine",
+      "2": "Voyez ce qui manque",
+      "3": "Réservez votre sujet"
+    },
+    "domaine": "Domaine",
+    "libre": "Terrain libre dans Librafrica",
+    "ici": "Un titre ici | {n} titre ici | {n} titres ici",
+    "question": "Une question attend : « {question} »",
+    "prolonger": "À prolonger : {titre}. Partez de sa limite.",
+    "modele": "Un modèle à suivre, étudié ailleurs : {titre}.",
+    "rien": "Aucun travail, ici ni ailleurs. Vérifiez aussi dans les catalogues des universités.",
+    "autres": "{n} autre personne y travaille déjà. | {n} autre personne y travaille déjà. | {n} autres personnes y travaillent déjà.",
+    "a_vous": "C’est votre sujet, jusqu’au {date}.",
+    "reserver": "Réserver ce sujet",
+    "hasard": "Un autre au hasard",
+    "reserve": "Sujet réservé pour un an.",
+    "rendre": "Rendre ce sujet",
+    "rendu": "Ce sujet est de nouveau libre.",
+    "besoin": "Ce sujet part d’un besoin réel : c’est un bon argument devant un directeur de mémoire.",
+    "nom_affiche": "Quand vous le réservez, votre nom s’affiche à côté de la question pendant un an.",
+    "je_reserve": "Je réserve ce sujet"
+  },
+  "suivis": {
+    "questions": "Mes questions",
+    "sujets": "Mes sujets réservés",
+    "alertes": "Mes alertes",
+    "masquee": "Masquée après trois signalements.",
+    "jusqu": "jusqu’au {date}",
+    "recherche": "« {q} »",
+    "arreter": "Arrêter"
   }
 }

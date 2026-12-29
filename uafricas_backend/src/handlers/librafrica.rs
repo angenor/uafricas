@@ -11,7 +11,7 @@ use sqlx::{FromRow, PgPool};
 use uuid::Uuid;
 
 use crate::errors::ApiErreur;
-use crate::services::librafrica::{chercher, passage, plat, racine, termes, Champ};
+use crate::services::librafrica::{chercher, mots_communs, passage, plat, racine, termes, Champ};
 use crate::ApiResponse;
 
 const PAR_PAGE: usize = 120;
@@ -116,12 +116,12 @@ SELECT l.id, l.slug, l.cote, l.titre, l.titre_court,
  ORDER BY l.created_at DESC, l.id";
 
 #[derive(Clone, FromRow)]
-struct Titre {
-    id: Uuid,
+pub(crate) struct Titre {
+    pub(crate) id: Uuid,
     slug: Option<String>,
     cote: Option<String>,
-    titre: String,
-    titre_court: Option<String>,
+    pub(crate) titre: String,
+    pub(crate) titre_court: Option<String>,
     auteurs: Option<String>,
     annee: Option<i32>,
     type_cle: Option<String>,
@@ -131,10 +131,10 @@ struct Titre {
     rayon: Option<String>,
     rayon_nom: Option<String>,
     type_document: String,
-    domaine_cle: Option<String>,
+    pub(crate) domaine_cle: Option<String>,
     domaine_libre: Option<String>,
     domaine_nom: Option<String>,
-    territoires: Vec<String>,
+    pub(crate) territoires: Vec<String>,
     territoires_noms: Vec<String>,
     lieu: Option<String>,
     carte_x: Option<f32>,
@@ -157,7 +157,7 @@ struct Titre {
 
 /// Ce que montrent la couverture et la ligne d'un titre.
 #[derive(Serialize)]
-struct Carte {
+pub(crate) struct Carte {
     /// Ce qui l'ouvre : la cote avec des tirets, sinon le nom d'adresse.
     r#ref: String,
     cote: Option<String>,
@@ -188,19 +188,39 @@ struct Carte {
 }
 
 #[derive(Serialize)]
-struct TrouvailleVue {
+pub(crate) struct TrouvailleVue {
     passage: Option<String>,
     ou: Vec<String>,
     voisin: bool,
 }
 
+/// Tous les titres en ligne.
+pub(crate) async fn en_ligne(pool: &PgPool) -> Result<Vec<Titre>, sqlx::Error> {
+    sqlx::query_as(TITRE_SQL).fetch_all(pool).await
+}
+
 impl Titre {
-    fn reference(&self) -> String {
+    pub(crate) fn reference(&self) -> String {
         match (&self.cote, &self.slug) {
             (Some(c), _) => c.replace(' ', "-"),
             (None, Some(s)) => s.clone(),
             _ => self.id.to_string(),
         }
+    }
+
+    pub(crate) fn a_sa_minute(&self) -> bool {
+        self.probleme.is_some()
+    }
+
+    /// Les mots de cette question que ce titre contient aussi.
+    pub(crate) fn mots_communs(&self, question: &str) -> usize {
+        mots_communs(question, &self.champs().iter().map(|c| c.texte.as_str()).collect::<Vec<_>>().join(" "))
+    }
+
+    /// Ce titre répond-il à cette recherche ? La même règle que la bibliothèque.
+    pub(crate) fn repond_a(&self, recherche: &str) -> bool {
+        let noms = [self.titre.as_str(), self.titre_court.as_deref().unwrap_or(&self.titre)];
+        chercher(recherche, self.cote.as_deref(), &noms, &self.champs()).is_some()
     }
 
     fn textes(&self) -> Vec<&str> {
@@ -237,7 +257,7 @@ impl Titre {
         a.split(" et ").next().unwrap_or("").split(',').next().unwrap_or("").split_whitespace().last().unwrap_or("").to_string()
     }
 
-    fn carte(self, trouvaille: Option<TrouvailleVue>) -> Carte {
+    pub(crate) fn carte(self, trouvaille: Option<TrouvailleVue>) -> Carte {
         Carte {
             r#ref: self.reference(),
             cote: self.cote,

@@ -8,7 +8,8 @@
     "quoi": "What is Librafrica?",
     "menu": "Librafrica menu",
     "bibliotheque": "Library",
-    "partager": "Share"
+    "partager": "Share",
+    "demandes": "Requests"
   },
   "rayons": {
     "tout": "All",
@@ -362,7 +363,7 @@
     "aucun": "There are surely studies about it. None has come back here yet.",
     "jen_ai": "I have one",
     "silences": "What is not yet known here",
-    "silences_texte": "A dotted frame is a silence. Have you written on this subject? Tap it to share your work."
+    "silences_texte": "A dashed frame is a silence. Ask the question: a student or a researcher may answer it."
   },
   "accueil": {
     "titre": "Share your research",
@@ -828,5 +829,101 @@
     },
     "c_est_regle": "It is settled, reopen the text",
     "regle": "Thank you. The report is withdrawn."
+  },
+  "alerte": {
+    "bloc_titre": "Get what comes next",
+    "bloc_texte": "A new title about “{q}” arrives? We let you know.",
+    "recherche": {
+      "non": "Notify me",
+      "oui": "Alert on"
+    },
+    "pays": {
+      "non": "Notify me when a work arrives",
+      "oui": "We will let you know"
+    }
+  },
+  "questions": {
+    "titre": "What are you looking for?",
+    "meta": "A question about your street, your school, your fields? Ask it: a work may already answer it.",
+    "reponse": "An answer to a question",
+    "reponse_texte": "You want to understand a problem. A work may explain it.",
+    "votre": "Your question",
+    "exemple": "Why does our street flood?",
+    "poser_ma": "Ask my question",
+    "ils_posent": "They are asking",
+    "toutes": "All",
+    "avec": "With an answer",
+    "sans": "Without an answer",
+    "nous_aussi": "Us too",
+    "vous_aussi": "You too",
+    "la_votre": "Your question",
+    "autres_aussi": "{n} other is asking | {n} other is asking | {n} others are asking",
+    "retirer": "Remove",
+    "signaler": "Report",
+    "signalee": "Report received. Three reports hide a question.",
+    "deja_f": "This {type} already covers it",
+    "deja_m": "This {type} already covers it",
+    "deja_v": "This {type} already covers it",
+    "deja_travail": "This work already covers it",
+    "un_autre": "I have another one",
+    "aucun": "No work so far",
+    "repondre": "You can answer it",
+    "jai": "I have a work",
+    "mon_sujet": "Make it my topic",
+    "reserve": "Topic reserved until {date}.",
+    "reserve_par": "{nom} is studying it, until {date}.",
+    "reserve_moi": "This is your topic, until {date}.",
+    "merci": "Your question is online. We will let you know when a work answers it.",
+    "vide": "No question yet. Ask the first one.",
+    "vide_filtre": "No question here.",
+    "voir_toutes": "See all questions",
+    "poser_titre": "Ask our question",
+    "quoi": "What do you want to understand?",
+    "pourquoi": "Why…",
+    "pays": "Country",
+    "sujet": "Topic",
+    "choisir_sujet": "Choose a topic",
+    "lieu": "Region or town (if the question is not about the whole country)",
+    "vous_etes": "You are",
+    "deja": "This work may already cover it | This work may already cover it | These works may already cover it",
+    "rien": "No work found. Ask the question: it can become a research topic.",
+    "publique": "Everyone will see it, without your name. Leave out any email address or phone number.",
+    "poser": "Ask the question"
+  },
+  "sujet": {
+    "titre": "Find my topic",
+    "texte": "Cross a country and a field. A gap is an opportunity.",
+    "commencer": "Start",
+    "pas": {
+      "1": "Choose a country and a field",
+      "2": "See what is missing",
+      "3": "Reserve your topic"
+    },
+    "domaine": "Field",
+    "libre": "Open ground in Librafrica",
+    "ici": "One title here | {n} title here | {n} titles here",
+    "question": "A question is waiting: “{question}”",
+    "prolonger": "To extend: {titre}. Start from its limit.",
+    "modele": "A model to follow, studied elsewhere: {titre}.",
+    "rien": "No work, here or elsewhere. Check university catalogues too.",
+    "autres": "{n} other person is already working on it. | {n} other person is already working on it. | {n} other people are already working on it.",
+    "a_vous": "This is your topic, until {date}.",
+    "reserver": "Reserve this topic",
+    "hasard": "Another at random",
+    "reserve": "Topic reserved for one year.",
+    "rendre": "Give up this topic",
+    "rendu": "This topic is free again.",
+    "besoin": "This topic comes from a real need: a good argument in front of a supervisor.",
+    "nom_affiche": "When you reserve it, your name appears next to the question for one year.",
+    "je_reserve": "I reserve this topic"
+  },
+  "suivis": {
+    "questions": "My questions",
+    "sujets": "My reserved topics",
+    "alertes": "My alerts",
+    "masquee": "Hidden after three reports.",
+    "jusqu": "until {date}",
+    "recherche": "“{q}”",
+    "arreter": "Stop"
   }
 }

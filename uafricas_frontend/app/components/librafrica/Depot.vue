@@ -65,6 +65,10 @@ onMounted(async () => {
     }
   }
   catch { localStorage.removeItem(CLE) }
+  // « J'ai un travail » sur une question : son pays et son sujet sont déjà choisis.
+  const { pays, domaine } = useRoute().query
+  if (typeof pays === 'string' && /^[a-z]{2}$/i.test(pays)) d.pays = pays.toUpperCase()
+  if (typeof domaine === 'string' && classement.value?.domaines.some(x => x.cle === domaine)) d.domaine = domaine
   d.auteurs ||= userStore.fullName ?? ''
   nom.value = userStore.fullName ?? ''
   courriel.value = userStore.user?.email ?? ''

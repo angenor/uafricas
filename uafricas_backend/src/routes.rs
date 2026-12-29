@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrodiapertise, humantech, factcheck, goodways, ideaforces, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, codimoi_memoire, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, librafrica, librafrica_acces, librafrica_depot, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, fil_jeux, fil_questions, guide, aujourdhui, cloche, reactions, publications, coffre, coffre_acces, i18n, identite, contact};
+use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrodiapertise, humantech, factcheck, goodways, ideaforces, afrolang, afrolang_ressources, afrolang_lexique, afrolang_espace, afrolang_parole, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, codimoi_memoire, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, librafrica, librafrica_acces, librafrica_depot, librafrica_questions, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil, fil_contenus, fil_jeux, fil_questions, guide, aujourdhui, cloche, reactions, publications, coffre, coffre_acces, i18n, identite, contact};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -813,6 +813,18 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/signalements/{id}/confirmer", web::post().to(librafrica_acces::confirmer))
                     .route("/signalements/{id}/reponse", web::post().to(librafrica_acces::repondre_signalement))
                     .route("/signalements/{id}/abandonner", web::post().to(librafrica_acces::abandonner))
+                    .route("/questions", web::get().to(librafrica_questions::lister))
+                    .route("/questions", web::post().to(librafrica_questions::poser))
+                    .route("/questions/proches", web::get().to(librafrica_questions::proches))
+                    .route("/questions/{id}", web::delete().to(librafrica_questions::retirer))
+                    .route("/questions/{id}/aussi", web::post().to(librafrica_questions::aussi))
+                    .route("/questions/{id}/signalements", web::post().to(librafrica_questions::signaler))
+                    .route("/sujets", web::get().to(librafrica_questions::terrain))
+                    .route("/sujets", web::post().to(librafrica_questions::reserver))
+                    .route("/sujets/{id}", web::delete().to(librafrica_questions::rendre))
+                    .route("/suivis", web::get().to(librafrica_questions::suivis))
+                    .route("/alertes", web::post().to(librafrica_questions::alerter))
+                    .route("/alertes/{id}", web::delete().to(librafrica_questions::ne_plus_alerter))
                     .route("/accord", web::get().to(librafrica_depot::accord))
                     .route("/depots", web::post().to(librafrica_depot::deposer))
                     .route("/depots/{numero}", web::get().to(librafrica_depot::depot))

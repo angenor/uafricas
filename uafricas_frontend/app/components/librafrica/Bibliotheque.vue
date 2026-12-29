@@ -196,6 +196,10 @@ defineExpose({ refresh })
                 <button v-if="actifs" type="button" class="min-h-[46px] rounded border border-af-atone-2 px-[18px] font-semibold" @click="effacer">{{ t('librafrica.filtres.effacer') }}</button>
               </div>
             </div>
+            <div v-if="data && filtres.q" class="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-lg bg-af-surface p-5 text-af-encre md:px-7">
+              <div class="min-w-0 flex-1 basis-[260px]"><h2 class="font-(family-name:--font-af-titre) text-[23px] leading-tight text-af-chocolat-fonce">{{ t('librafrica.alerte.bloc_titre') }}</h2><p class="mt-1 wrap-anywhere">{{ t('librafrica.alerte.bloc_texte', { q: filtres.q }) }}</p></div>
+              <LibrafricaMePrevenir :key="filtres.q" genre="recherche" :valeur="filtres.q" />
+            </div>
           </div>
         </div>
       </div>

@@ -65,6 +65,28 @@ pub fn racine(mot: &str) -> &str {
     TERMINAISONS.iter().find_map(|t| mot.strip_suffix(t)).unwrap_or(mot)
 }
 
+/// Combien de mots utiles de la question se retrouvent dans ce texte. Une
+/// question est une phrase : on ne peut pas exiger tous ses mots, comme
+/// `chercher` le fait pour une recherche.
+pub fn mots_communs(question: &str, texte: &str) -> usize {
+    let la = mots(texte);
+    termes(question)
+        .iter()
+        .filter(|t| t.len() > 3)
+        .map(|t| racine(t).to_string())
+        .filter(|r| r.len() > 3)
+        .collect::<std::collections::HashSet<_>>()
+        .iter()
+        .filter(|r| la.iter().any(|m| m.starts_with(r.as_str())))
+        .count()
+}
+
+/// Un titre répond à une question s'il est du MÊME pays et du MÊME domaine.
+/// « Autre » n'est pas un domaine commun : il faut alors un mot commun.
+pub fn repond(pays: &str, domaine: &str, territoires: &[String], domaine_titre: Option<&str>, communs: usize) -> bool {
+    territoires.iter().any(|t| t == pays) && domaine_titre == Some(domaine) && (domaine != "autre" || communs > 0)
+}
+
 /// Une lettre en trop, en moins, changée, ou deux lettres voisines inversées.
 fn presque(a: &str, b: &str) -> bool {
     let (a, b) = (a.as_bytes(), b.as_bytes());
@@ -229,6 +251,24 @@ mod tests {
             Champ { texte: "Yaoundé Cameroun".into(), poids: 5.0, nom: "lieu" },
             Champ { texte: "Des groupes ramassent dans les ruelles. Les familles paient.".into(), poids: 2.0, nom: "resume" },
         ])
+    }
+
+    #[test]
+    fn meme_pays_et_meme_domaine() {
+        let ici = ["SN".to_string(), "ML".to_string()];
+        assert!(repond("ML", "eau", &ici, Some("eau"), 0));
+        assert!(!repond("TG", "eau", &ici, Some("eau"), 5));
+        assert!(!repond("SN", "eau", &ici, Some("ville"), 5));
+        assert!(!repond("SN", "autre", &ici, Some("autre"), 0));
+        assert!(repond("SN", "autre", &ici, Some("autre"), 1));
+        assert!(!repond("SN", "eau", &ici, None, 5));
+    }
+
+    #[test]
+    fn mots_communs_d_une_question() {
+        assert_eq!(mots_communs("Pourquoi l’eau de nos puits devient-elle salée ?", "Les puits du Saloum"), 1);
+        assert_eq!(mots_communs("Pourquoi les nos des ?", "Pourquoi les nos des"), 0);
+        assert_eq!(mots_communs("déchets, déchet", "La seconde vie des déchets"), 1);
     }
 
     #[test]

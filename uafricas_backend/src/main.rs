@@ -136,6 +136,8 @@ async fn main() -> std::io::Result<()> {
     services::factcheck::demarrer(pool.clone());
     // Goodways : nouvelles à 30, 90 et 365 jours (migration 101).
     services::goodways::demarrer(pool.clone(), smtp_config.clone());
+    // Librafrica : un titre arrive, ceux qui l'attendaient sont prévenus (migration 108).
+    services::librafrica_alertes::demarrer(pool.clone(), smtp_config.clone());
     // Ideaforces : synthèses, gagnants des récompenses, baromètre du mois (migration 100).
     services::ideaforces::demarrer(pool.clone());
 

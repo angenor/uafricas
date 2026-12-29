@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Librafrica (maquette `Bouillons/librafrica-v2`, étapes 2 à 5) : une seule page,
+ * Librafrica (maquette `Bouillons/librafrica-v2`, étapes 2 à 6) : une seule page,
  * l'écran est dans l'adresse. `?cote=` est imprimée sur les étiquettes : elle
  * ne change jamais. Un texte signé se lit dans `LibrafricaLecture`.
  */
@@ -21,7 +21,8 @@ const lu = (cle: string) => (typeof route.query[cle] === 'string' ? route.query[
 const territoire = computed(() => (/^[a-z]{2}$/i.test(lu('territoire')) ? lu('territoire').toLowerCase() : ''))
 const ecran = computed(() => {
   if (reference.value) return 'fiche'
-  if (lu('vue') === 'contributions' || lu('vue') === 'copies') return lu('vue') as 'contributions' | 'copies'
+  const seul = (['contributions', 'copies', 'demandes', 'sujet'] as const).find(v => v === lu('vue'))
+  if (seul) return seul
   if (lu('vue') === 'partager' || lu('depot') || lu('accord') || lu('signer')) return 'depot'
   if (territoire.value || lu('vue') === 'pays') return 'pays'
   return lu('vue') || FILTRES_LIBRAFRICA.some(lu) ? 'bibliotheque' : 'accueil'
@@ -41,7 +42,8 @@ watch([reference, sorte, lecture], async ([r]) => {
   requestAnimationFrame(() => window.scrollTo(0, r ? 0 : place.value))
 })
 
-useHead({ title: () => `${t('librafrica.titre')} | Librafrica` })
+// Sur téléphone, les entrées de Librafrica tiennent en bas de l'écran.
+useHead({ title: () => `${t('librafrica.titre')} | Librafrica`, bodyAttrs: { class: 'max-md:pb-[68px] max-md:[--af-reserve-bas:68px]' } })
 useSeoMeta({ description: () => t('librafrica.meta') })
 
 // ─── Partager ───────────────────────────────────────────────────────────────
@@ -63,6 +65,8 @@ useOuvrirDepuisAdresse(partager, 'deposer')
     <LibrafricaFiche v-else-if="reference" :key="reference" :reference="reference" />
     <LibrafricaContributions v-else-if="ecran === 'contributions'" />
     <LibrafricaCopies v-else-if="ecran === 'copies'" />
+    <LibrafricaQuestions v-else-if="ecran === 'demandes'" />
+    <LibrafricaSujet v-else-if="ecran === 'sujet'" />
     <template v-else-if="ecran === 'depot'">
       <LibrafricaSigner v-if="lu('signer')" :key="lu('signer')" :jeton="lu('signer')" />
       <LibrafricaAccordSigne v-else-if="lu('accord')" :key="lu('accord')" :numero="lu('accord')" />
