@@ -11,7 +11,7 @@ const { messageErreur } = useDepotLibrafrica()
 const copies = shallowRef<CopieGardee[] | null>(null)
 const lue = shallowRef<{ copie: CopieGardee, clair: ArrayBuffer } | null>(null)
 const erreur = ref('')
-const filigrane = computed(() => [userStore.displayName ? t('librafrica.lecture.consulte', { nom: userStore.displayName }) : t('librafrica.copie.personnelle'), formaterDate(new Date().toISOString()), 'Librafrica'].join(' · '))
+const filigrane = computed(() => [userStore.fullName ? t('librafrica.lecture.consulte', { nom: userStore.fullName }) : t('librafrica.copie.personnelle'), formaterDate(new Date().toISOString()), 'Librafrica'].join(' · '))
 
 async function charger() {
   const toutes = await copiesGardees().catch(() => [])

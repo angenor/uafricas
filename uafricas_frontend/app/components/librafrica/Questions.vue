@@ -7,7 +7,7 @@ const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const userStore = useUserStore()
-const { initAuth, redirigerVersConnexion } = useAuth()
+const { redirigerVersConnexion } = useAuth()
 const { nomType, nomLieu } = useLibrafrica()
 const { chargerQuestions, proches } = useQuestionsLibrafrica()
 const reponse = computed(() => (['oui', 'non'].includes(String(route.query.reponse)) ? String(route.query.reponse) : ''))
@@ -21,7 +21,7 @@ async function charger() {
   catch { /* le bouton reste */ }
 }
 // Rendue par le serveur sans compte : on relit pour savoir ce que j'ai déjà dit.
-onMounted(async () => { await initAuth(); if (userStore.isAuthenticated) await refresh() })
+useRelireConnecte(refresh)
 
 const saisie = ref(typeof route.query.q === 'string' ? route.query.q.slice(0, 140) : '')
 const deja = shallowRef<CarteLibrafrica[] | null>(null)
@@ -54,11 +54,8 @@ useSeoMeta({ description: () => t('librafrica.questions.meta') })
     <section class="bg-af-chocolat pt-[30px] pb-4 text-af-surface md:pt-[46px]">
       <div class="mx-auto max-w-[1160px] px-4 md:px-6">
         <h1 class="font-(family-name:--font-af-titre) text-[clamp(38px,5vw,62px)] leading-[1.06]">{{ t('librafrica.questions.titre') }}</h1>
-        <div class="mt-[22px] flex max-w-[720px] items-center gap-5 rounded-lg bg-af-or px-5 py-4 text-af-chocolat-fonce md:px-6 md:py-5">
-          <i class="grid size-[52px] shrink-0 place-items-center rounded-full bg-af-sable text-af-chocolat md:size-[66px]"><LibrafricaIcone nom="deviner" class="size-[34px]" /></i>
-          <p><b class="block font-(family-name:--font-af-titre) text-[23px] leading-tight font-normal md:text-[26px]">{{ t('librafrica.questions.reponse') }}</b><span class="text-[17px] leading-snug">{{ t('librafrica.questions.reponse_texte') }}</span></p>
-        </div>
-        <form class="mt-5 flex flex-col gap-2 rounded-lg bg-af-surface p-2 focus-within:outline-4 focus-within:outline-af-or md:flex-row" @submit.prevent="poser">
+        <LibrafricaOngletsDemandes actif="demandes" />
+        <form class="flex flex-col gap-2 rounded-lg bg-af-surface p-2 focus-within:outline-4 focus-within:outline-af-or md:flex-row" @submit.prevent="poser">
           <input v-model="saisie" autocomplete="off" maxlength="140" class="min-h-[54px] min-w-0 flex-1 bg-transparent px-4 text-[19px] text-af-encre placeholder:text-af-atone focus:outline-none md:text-[21px]" :aria-label="t('librafrica.questions.votre')" :placeholder="t('librafrica.questions.exemple')">
           <button class="min-h-[54px] rounded bg-af-or px-[18px] text-[18px] font-semibold text-af-chocolat-fonce hover:bg-af-sable">{{ t('librafrica.questions.poser_ma') }}</button>
         </form>

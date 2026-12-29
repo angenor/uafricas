@@ -135,6 +135,7 @@ const BOUTON = 'inline-flex min-h-[46px] items-center gap-2 rounded border borde
               <ul class="grid gap-2 leading-[1.3]"><li v-for="x in b[1]" :key="x">{{ x }}</li></ul>
             </div>
           </div>
+          <NuxtLink v-if="fiche.projet" :to="{ path: '/bibliotheque/numerique', query: { vue: 'projets', projet: fiche.projet } }" class="mt-5" :class="BOUTON_PLEIN_LIBRAFRICA">{{ t('librafrica.projets.preparer') }}</NuxtLink>
         </section>
 
         <LibrafricaVie :fiche="fiche" :auteur="!!monDepot" />
@@ -150,8 +151,8 @@ const BOUTON = 'inline-flex min-h-[46px] items-center gap-2 rounded border borde
           <button v-if="!fiche.accord_le" type="button" class="ms-auto shrink-0" :class="BOUTON" @click="mien = true">{{ t('librafrica.fiche.c_est_moi') }}</button>
         </section>
 
+        <LibrafricaMercisTitre :fiche="fiche" :auteur="!!monDepot" />
         <MarcheBlocFiliere :titre="fiche.titre" />
-
         <LibrafricaPlace :fiche="fiche" />
       </div>
     </div>

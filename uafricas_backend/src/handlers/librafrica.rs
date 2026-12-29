@@ -126,7 +126,7 @@ pub(crate) struct Titre {
     annee: Option<i32>,
     type_cle: Option<String>,
     type_nom: Option<String>,
-    famille_cle: Option<String>,
+    pub(crate) famille_cle: Option<String>,
     famille_nom: Option<String>,
     rayon: Option<String>,
     rayon_nom: Option<String>,
@@ -144,14 +144,14 @@ pub(crate) struct Titre {
     forme: String,
     acces: String,
     image_couverture_url: Option<String>,
-    commandee_par: Option<String>,
+    pub(crate) commandee_par: Option<String>,
     probleme: Option<String>,
     trouve: Option<String>,
     en_faire: Option<String>,
     description: String,
-    a_reprendre: Vec<String>,
+    pub(crate) a_reprendre: Vec<String>,
     metiers: Vec<String>,
-    metiers_textes: Vec<String>,
+    pub(crate) metiers_textes: Vec<String>,
     created_at: DateTime<Utc>,
 }
 
@@ -498,6 +498,7 @@ struct Detail {
     telechargement: String,
     usages: Vec<String>,
     a_refaire: Vec<String>,
+    projet: Option<String>,
     info_auteur: String,
     origine: String,
     auteur_accord_le: Option<DateTime<Utc>>,
@@ -521,6 +522,8 @@ struct Fiche {
     commandee_par: Option<String>,
     a_reprendre: Vec<String>,
     a_refaire: Vec<String>,
+    /// Le projet qu'il aide à préparer : `?vue=projets&projet=`.
+    projet: Option<String>,
     depot: Option<String>,
     editeur: Option<String>,
     /// Vrai pour un dépôt signé ici : `/titres/{id}/acces` dit ce que CE lecteur peut ouvrir.
@@ -559,7 +562,7 @@ pub async fn fiche(pool: web::Data<PgPool>, chemin: web::Path<String>) -> Result
     let t = tous.remove(i);
 
     let d: Detail = sqlx::query_as(
-        "SELECT limite, depot, lien, editeur, document_pdf_url, fichier, ouvert_a, ouvert_le, telechargement, usages, a_refaire, info_auteur, origine, auteur_accord_le, date_publication
+        "SELECT limite, depot, lien, editeur, document_pdf_url, fichier, ouvert_a, ouvert_le, telechargement, usages, a_refaire, projet, info_auteur, origine, auteur_accord_le, date_publication
            FROM media_content.livre WHERE id = $1",
     ).bind(t.id).fetch_one(p).await?;
     let metiers: Vec<Metier> = sqlx::query_as(
@@ -625,6 +628,7 @@ pub async fn fiche(pool: web::Data<PgPool>, chemin: web::Path<String>) -> Result
         commandee_par,
         a_reprendre,
         a_refaire: d.a_refaire,
+        projet: d.projet,
         depot: d.depot,
         editeur: d.editeur,
         lien: d.lien.filter(|_| ouvert),

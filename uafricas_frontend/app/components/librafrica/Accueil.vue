@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * L'accueil : partager d'abord, chercher juste après, puis ce que l'on peut
- * faire d'un travail. Les projets y prendront place quand leur écran existera.
+ * faire d'un travail, et la porte des projets.
  */
 import type { CarteLibrafrica } from '~/composables/useLibrafrica'
 
@@ -19,6 +19,8 @@ const activites = zigzagLibrafrica(['seconde', 'adopter', 'langue', 'deviner', '
 /** Le titre le mieux compris le mois dernier, s'il y a eu assez de votes. */
 const { data: concours } = useAsyncData('librafrica-gagnant', async () => ({ gagnant: (await lireConcours()).gagnant }))
 const titres = computed(() => data.value?.titres ?? [])
+/** Deux études commandées, l'une après l'autre. */
+const voisines = computed(() => titres.value.filter(c => c.famille === 'commande').slice(0, 2).reverse())
 const bibliotheque = (query: Record<string, string> = {}) => ({ path: '/bibliotheque/numerique', query: { ...query, vue: 'etageres' } })
 
 /** Les pays qui ont des titres d'abord, puis ceux de la maquette. */
@@ -167,6 +169,21 @@ const TITRE = 'font-(family-name:--font-af-titre) text-[30px] leading-tight text
         <p class="mt-2 text-af-atone">{{ t('librafrica.accueil.facons', { n: nombreActivites }) }}</p>
         <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><LibrafricaCarteActivite v-for="a in activites" :key="a.cle" :activite="a" :to="{ path: '/bibliotheque/numerique', query: { vue: a.vue } }" :grande="a.grande" /></div>
         <NuxtLink :to="{ path: '/bibliotheque/numerique', query: { vue: 'activites' } }" class="mt-6" :class="BOUTON_LIBRAFRICA">{{ t('librafrica.accueil.toutes_activites', { n: nombreActivites }) }}</NuxtLink>
+      </div>
+    </section>
+
+    <section class="bg-af-chocolat-fonce py-9 text-af-surface md:py-[52px]">
+      <div class="mx-auto grid max-w-[1160px] items-center gap-[30px] px-4 md:px-6 lg:gap-[50px]" :class="{ 'lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]': voisines.length === 2 }">
+        <div>
+          <h2 class="font-(family-name:--font-af-titre) text-[clamp(29px,3.4vw,43px)] leading-[1.14]">{{ t('librafrica.accueil.voisin') }}</h2>
+          <p class="mt-4 max-w-[32em] text-[19px] leading-[1.5] text-af-sable">{{ t('librafrica.accueil.voisin_texte') }}</p>
+          <div class="mt-5 flex flex-wrap gap-3"><NuxtLink :to="{ path: '/bibliotheque/numerique', query: { vue: 'projets' } }" class="inline-flex min-h-[46px] items-center rounded bg-af-or px-[18px] font-semibold text-af-encre hover:bg-af-sable">{{ t('librafrica.accueil.je_prepare') }}</NuxtLink><NuxtLink :to="{ path: '/bibliotheque/numerique', query: { vue: 'partager', type: 'faisabilite' } }" :class="BOUTON_LIBRAFRICA" class="text-af-encre">{{ t('librafrica.accueil.une_etude') }}</NuxtLink></div>
+        </div>
+        <div v-if="voisines.length === 2" class="grid max-w-[340px] grid-cols-[1fr_56px_1fr] items-center gap-3 lg:max-w-none lg:grid-cols-[1fr_74px_1fr]">
+          <NuxtLink :to="lien(voisines[0]!)" :aria-label="voisines[0]!.titre_court ?? voisines[0]!.titre"><LibrafricaCouverture :titre="voisines[0]!" /></NuxtLink>
+          <svg viewBox="0 0 90 50" aria-hidden="true" class="w-full fill-none stroke-af-or rtl:-scale-x-100" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 34Q44 2 82 28M70 27l13 2 1-13" /></svg>
+          <NuxtLink :to="lien(voisines[1]!)" :aria-label="voisines[1]!.titre_court ?? voisines[1]!.titre"><LibrafricaCouverture :titre="voisines[1]!" /></NuxtLink>
+        </div>
       </div>
     </section>
 

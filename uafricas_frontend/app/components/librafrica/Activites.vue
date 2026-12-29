@@ -40,6 +40,7 @@ const GRILLE = 'grid gap-5 sm:grid-cols-2 lg:grid-cols-3'
           <div :class="GRILLE"><LibrafricaCarteActivite v-for="a in g.liste" :key="a.cle" :activite="a" :to="vers(a.vue)" :grande="a.grande" /></div>
         </section>
       </template>
+      <LibrafricaBandeAfricalive />
     </div>
   </div>
 </template>

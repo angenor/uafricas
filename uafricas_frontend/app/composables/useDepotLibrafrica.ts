@@ -30,6 +30,11 @@ export interface DepotLibrafrica {
   choix: ChoixLibrafrica
   resume: { [k in 'probleme' | 'trouve' | 'en_faire' | 'limite']: string | null } & { metiers: ResumeLibrafrica['metiers'] }
 }
+/** Ce qu'un dépôt ouvert dit d'un travail : jamais son texte. */
+export interface NoticeLibrafrica {
+  source: string, lien: string, titre: string, auteurs: string, annee: number | null
+  type: string | null, etablissement: string | null, pays?: string[]
+}
 export interface InvitationCoauteur {
   titre: string, auteurs: string | null, auteur: string, reponse: 'oui' | 'non' | null, nom: string | null, accord: AccordGarde
 }
@@ -47,15 +52,18 @@ export function useDepotLibrafrica() {
   const { t, locale } = useI18n({ useScope: 'global' })
 
   /** Le jeton est renouvelé une fois sur 401. */
-  async function appel<T>(chemin: string, options: { method?: 'GET' | 'POST' | 'PUT' | 'DELETE', body?: FormData | object, base?: string } = {}): Promise<T> {
-    const { base = '/api/librafrica', ...reste } = options
+  async function appel<T>(chemin: string, options: { method?: 'GET' | 'POST' | 'PUT' | 'DELETE', body?: FormData | object, base?: string, blob?: boolean } = {}): Promise<T> {
+    const { base = '/api/librafrica', blob, ...reste } = options
+    // Un fichier est rendu tel quel, le reste vient dans `data`.
     const lancer = () => $fetch<{ data: T }>(`${apiBaseUrl}${base}${chemin}`, {
       ...reste,
+      ...(blob ? { responseType: 'blob' as 'json' } : {}),
       headers: userStore.accessToken ? { Authorization: `Bearer ${userStore.accessToken}` } : {},
     })
-    try { return (await lancer()).data }
+    const rendre = (r: { data: T }) => (blob ? r as T : r.data)
+    try { return rendre(await lancer()) }
     catch (e) {
-      if ((e as { status?: number }).status === 401 && await refreshAccessToken()) return (await lancer()).data
+      if ((e as { status?: number }).status === 401 && await refreshAccessToken()) return rendre(await lancer())
       throw e
     }
   }
@@ -72,6 +80,8 @@ export function useDepotLibrafrica() {
     lireAccord: (query: { ensemble: boolean, commandee: boolean, langue: string }) =>
       appel<TexteAccord>(`/accord?${new URLSearchParams({ langue: query.langue, ensemble: String(query.ensemble), commandee: String(query.commandee) })}`),
     deposer: (body: FormData) => appel<{ numero: string, code_parti: boolean }>('/depots', { method: 'POST', body }),
+    lireNotice: (lien: string) => appel<NoticeLibrafrica>(`/notices?${new URLSearchParams({ lien })}`),
+    mesNotices: () => appel<NoticeLibrafrica[]>('/notices/moi'),
     lireDepot: (numero: string) => appel<DepotLibrafrica>(`/depots/${encodeURIComponent(numero)}`),
     changerChoix: (numero: string, body: object) => appel<{ numero: string, code_parti: boolean }>(`/depots/${encodeURIComponent(numero)}/choix`, { method: 'PUT', body }),
     ecrireResume: (numero: string, body: ResumeLibrafrica) => appel(`/depots/${encodeURIComponent(numero)}/resume`, { method: 'PUT', body }),
