@@ -143,7 +143,7 @@ const rienDeReleve = computed(() => (f.value ? !(dit.value?.achat as Achat | und
       <div class="w s2">
         <nav class="feux" :aria-label="x('route.feux')">
           <a class="feu" :class="`f-${dit ? dit.feu : 'g'}`" href="#produits"><MarcheAzmIcone nom="trending-up" /><small>{{ x('route.marche') }}</small><b>{{ x(`route.feu_${dit?.cas ?? 'voir'}`) }}</b></a>
-          <a class="feu" :class="`f-${[a, b].every(c => statut(rat, c) === 'oui') ? 'g' : 'o'}`" href="#zlecaf"><MarcheAzmIcone nom="clipboard-check" /><small>ZLECAf</small><b>{{ x([a, b].every(c => statut(rat, c) === 'oui') ? 'route.les_deux' : 'route.pas_partout') }}</b></a>
+          <a class="feu" :class="`f-${[a, b].every(c => statut(rat, c) === 'oui') ? 'g' : 'o'}`" href="#zlecaf"><MarcheAzmIcone nom="clipboard-check" /><small>{{ x('commun.zlecaf') }}</small><b>{{ x([a, b].every(c => statut(rat, c) === 'oui') ? 'route.les_deux' : 'route.pas_partout') }}</b></a>
           <a class="feu" :class="`f-${union ? 'g' : 'o'}`" href="#zlecaf"><MarcheAzmIcone nom="scale" /><small>{{ x('route.union') }}</small><b>{{ union ?? x('route.aucune') }}</b></a>
           <a class="feu" :class="`f-${feuTransport.feu}`" href="#transport"><MarcheAzmIcone nom="truck" /><small>{{ x('route.transport') }}</small><b>{{ feuTransport.mot }}</b></a>
           <a class="feu" :class="`f-${passage.feu}`" href="#zlecaf"><MarcheAzmIcone nom="id-badge-2" /><small>{{ x('route.y_aller') }}</small><b>{{ x(`visa.${passage.cas}`) }}</b></a>
