@@ -1776,6 +1776,7 @@ pub async fn mes_favoris(
          FROM marketplace.annonce_favori f
          JOIN marketplace.annonce a ON a.id = f.annonce_id
          LEFT JOIN shared.categorie c ON c.id = a.categorie_id
+         LEFT JOIN shared.domaine_secteur ds ON ds.id = a.secteur_id
          JOIN iam.utilisateur u ON u.id = a.cree_par
          WHERE f.utilisateur_id = $1 AND a.etat = 'publiee' AND a.deleted_at IS NULL
          ORDER BY f.created_at DESC

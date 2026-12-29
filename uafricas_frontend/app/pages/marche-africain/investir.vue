@@ -31,6 +31,7 @@ const publier = (cle?: string) => ({ path: `${R}/publier`, query: { genre: 'inve
               <p v-if="pays && p.rang.slice(0, 15).some(z => z[0] === pays)"><b>{{ x('investir.besoin', { au: au(pays), pays: nom(pays) }) }}</b></p>
               <div><small>{{ x(`investir.pistes.${p.cle}.ou`) }}</small><div v-if="p.rang.length" class="rang" style="margin-top: .4rem"><NuxtLink v-for="[c] in p.rang.slice(0, 3)" :key="c" class="b petit" :to="`${R}/zlecaf/${c}#investir`"><MarcheAzmDrapeau :pays="c" />{{ nom(c) }}</NuxtLink></div></div>
               <p v-if="p.source" class="nt">{{ x(`investir.pistes.${p.cle}.fait`) }} <a class="l" :href="p.source" target="_blank" rel="noopener">{{ x('commun.source') }}</a></p>
+              <dl class="tailles"><div v-for="t in ['petit', 'moyen', 'grand']" :key="t"><dt>{{ x(`investir.${t}`) }}</dt><dd>{{ x(`investir.pistes.${p.cle}.${t}`) }}</dd></div></dl>
               <div><NuxtLink class="b" :to="publier(p.cle)">{{ x(`investir.${apport}_b`) }}</NuxtLink></div></article></div></template>
           <MarcheAzmSource /></section>
       </MarcheAzmPret>

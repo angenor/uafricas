@@ -12,7 +12,9 @@ const { obtenirFiliere } = useZlecaf()
 const mien = useMonPays()
 const R = '/marche-africain'
 const { data: fiche, error } = await useAsyncData(`filiere-${f}`, () => obtenirFiliere(f))
-if (error.value || !fiche.value) throw createError({ statusCode: 404, statusMessage: 'Produit inconnu', fatal: true })
+// Une panne du serveur n'est pas un produit inconnu : les moteurs ne doivent pas retirer la page.
+if (error.value && error.value.statusCode !== 404) throw createError({ statusCode: 503, statusMessage: 'Service indisponible', fatal: true })
+if (!fiche.value) throw createError({ statusCode: 404, statusMessage: 'Produit inconnu', fatal: true })
 const photo = photoFiliere(f)
 const titre = computed(() => nomFiliere(f, fiche.value!.nom) === f ? fiche.value!.nom : nomFiliere(f))
 useHead({ title: () => `${titre.value} | AfroZmarket` })
