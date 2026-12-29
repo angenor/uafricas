@@ -23,6 +23,7 @@ use crate::handlers::librafrica_acces::{NOM, REF};
 use crate::handlers::librafrica_depot::{borne, invalide, ok, PAGE};
 use crate::handlers::librafrica_jeux::cartes;
 use crate::handlers::librafrica_rencontre;
+use crate::handlers::librafrica_reponse::{self, POUR_LA_DEMANDE};
 use crate::handlers::librafrica_usages::{en_ligne, pas_trop, phrase};
 use crate::models::notification::{creer_notification, creer_notification_de};
 use crate::services::{librafrica_depot as regle, messagerie_media};
@@ -438,7 +439,7 @@ pub async fn recherches(pool: web::Data<PgPool>, req: HttpRequest, q: web::Query
                     SELECT (x.retrouve_le IS NOT NULL) AS fini, x.created_at AS le, jsonb_build_object('id', x.id, 'genre', x.genre, 'qui', x.qui, 'pays', x.pays, 'texte', x.texte,
                            'pourquoi', x.pourquoi, 'le', x.created_at, 'retrouve', x.retrouve_le IS NOT NULL, 'mien', x.membre_id IS NOT DISTINCT FROM $1,
                            'aidee', EXISTS (SELECT 1 FROM media_content.librafrica_piste p WHERE p.recherche_id = x.id AND p.membre_id = $1),
-                           'pistes', CASE WHEN x.membre_id = $1 THEN {PISTES} END) AS j
+                           'pistes', CASE WHEN x.membre_id = $1 THEN {PISTES} END, {POUR_LA_DEMANDE}) AS j
                       FROM media_content.librafrica_recherche x JOIN iam.utilisateur u ON u.id = x.membre_id WHERE {RECHERCHE_VUE}
                      ORDER BY (x.retrouve_le IS NOT NULL), x.created_at DESC LIMIT $2 OFFSET $3) v), '[]')"
     ))
@@ -591,7 +592,7 @@ pub async fn participations(pool: web::Data<PgPool>, req: HttpRequest) -> Result
     .bind(moi)
     .fetch_one(pool.get_ref())
     .await?;
-    Ok(ok(json!({ "lectures": lectures, "a_decider": a_decider, "voix": miennes, "rencontres": librafrica_rencontre::miennes(pool.get_ref(), moi).await? })))
+    Ok(ok(json!({ "lectures": lectures, "a_decider": a_decider, "voix": miennes, "rencontres": librafrica_rencontre::miennes(pool.get_ref(), moi).await?, "reponses": librafrica_reponse::miennes(pool.get_ref(), moi).await? })))
 }
 
 #[cfg(test)]

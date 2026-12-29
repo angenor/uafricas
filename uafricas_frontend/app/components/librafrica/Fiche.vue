@@ -151,6 +151,7 @@ const BOUTON = 'inline-flex min-h-[46px] items-center gap-2 rounded border borde
           <button v-if="!fiche.accord_le" type="button" class="ms-auto shrink-0" :class="BOUTON" @click="mien = true">{{ t('librafrica.fiche.c_est_moi') }}</button>
         </section>
 
+        <LibrafricaMercisTitre :fiche="fiche" :auteur="!!monDepot" />
         <LibrafricaPlace :fiche="fiche" />
       </div>
     </div>

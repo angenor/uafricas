@@ -6,6 +6,7 @@ const emit = defineEmits<{ lu: [plein: boolean] }>()
 const { t } = useI18n()
 const { formaterDate } = useFormatLocale()
 const { lireParticipations, deciderVoix, retirerVoix, nomLangue } = useLectureLibrafrica()
+const { reprendreReponse } = useReponsesLibrafrica()
 const { messageErreur } = useDepotLibrafrica()
 const p = shallowRef<ParticipationsLibrafrica | null>(null)
 const erreur = ref('')
@@ -39,6 +40,10 @@ const LIEN = 'inline-flex min-h-11 items-center font-semibold text-af-chocolat u
       <section v-if="p.rencontres.length">
         <h2 :class="H2">{{ t('librafrica.participations.rencontres') }}</h2>
         <ul :class="LISTE"><li v-for="x in p.rencontres" :key="x.id" :class="RANG"><span><NuxtLink :to="{ path: '/bibliotheque/numerique', query: { vue: 'seconde', rencontre: x.id } }" :class="LIEN">{{ x.titre }}</NuxtLink><span class="block text-af-atone">{{ x.lieu }}, {{ x.debut ? formaterDate(x.debut) : t('librafrica.seconde.a_fixer') }}</span></span><span class="font-semibold" :class="x.a_moi ? 'text-af-chocolat' : 'text-af-atone'">{{ t(x.a_moi ? 'librafrica.participations.a_vous' : `librafrica.seconde.etat.${x.etat}`) }}</span></li></ul>
+      </section>
+      <section v-if="p.reponses.length">
+        <h2 :class="H2">{{ t('librafrica.reponse.mes') }}</h2>
+        <ul :class="LISTE"><li v-for="x in p.reponses" :key="x.id" :class="RANG"><span><NuxtLink :to="{ path: '/bibliotheque/numerique', query: { reponse: x.id } }" :class="LIEN">{{ x.titre }}</NuxtLink><span class="block text-af-atone">{{ t(x.donnee ? 'librafrica.reponse.a' : 'librafrica.reponse.de', { qui: x.qui }) }}. {{ x.jusqu_au ? t('librafrica.reponse.jusqu_au', { date: formaterDate(x.jusqu_au) }) : t('librafrica.reponse.sans_limite') }}</span></span><button type="button" :class="LIEN" :disabled="enCours" @click="faire(() => reprendreReponse(x.id), 'librafrica.reponse.refermee')">{{ t(x.donnee ? 'librafrica.reponse.reprendre' : 'librafrica.reponse.rendre') }}</button></li></ul>
       </section>
       <section v-if="p.a_decider.length">
         <h2 :class="H2">{{ t('librafrica.participations.a_decider') }}</h2>

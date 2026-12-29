@@ -319,6 +319,22 @@ pub struct Appareil {
 pub async fn copier(pool: web::Data<PgPool>, req: HttpRequest, chemin: web::Path<Uuid>, corps: web::Json<Appareil>) -> Result<HttpResponse, ApiErreur> {
     let pool = pool.get_ref();
     let (id, moi) = (chemin.into_inner(), membre_actif(pool, &req).await?);
+    let p = porte(pool, id).await?;
+    let Some(fin) = copie_permise(pool, &p, id, moi).await? else {
+        return Err(ApiErreur::AccesInterdit("L’auteur ne permet pas de garder une copie.".into()));
+    };
+    let nom = p.fichier.clone().filter(|n| librafrica_depot::nom_sur(n)).ok_or_else(|| ApiErreur::NonTrouve("Ce titre n’a pas de fichier.".into()))?;
+
+    let entete = json!({
+        "titre": p.titre, "auteurs": p.auteurs, "annee": p.annee, "livre": id, "forme": p.forme, "mime": p.fichier_mime,
+    });
+    log::info!("Librafrica : copie du titre {id} (fin : {fin:?})");
+    copie_pour(pool, "livre_id", id, moi, &corps, nom, entete).await
+}
+
+/// Chiffre et délivre une copie. `source` : `livre_id` ou `reponse_id` ; la
+/// permission est déjà vérifiée.
+pub(crate) async fn copie_pour(pool: &PgPool, source: &'static str, id: Uuid, moi: Uuid, corps: &Appareil, nom: String, entete: Value) -> Result<HttpResponse, ApiErreur> {
     let c = corps.cle.trim();
     let cle: Vec<u8> = if c.len() == 130 && c.is_ascii() {
         (0..65).map(|i| u8::from_str_radix(&c[2 * i..2 * i + 2], 16)).collect::<Result<_, _>>().map_err(|_| invalide("La clé de cet appareil n’est pas valable."))?
@@ -326,20 +342,15 @@ pub async fn copier(pool: web::Data<PgPool>, req: HttpRequest, chemin: web::Path
         return Err(invalide("La clé de cet appareil n’est pas valable."));
     };
     let appareil = empreinte(&cle);
-    let p = porte(pool, id).await?;
-    let Some(fin) = copie_permise(pool, &p, id, moi).await? else {
-        return Err(ApiErreur::AccesInterdit("L’auteur ne permet pas de garder une copie.".into()));
-    };
-    let nom = p.fichier.clone().filter(|n| librafrica_depot::nom_sur(n)).ok_or_else(|| ApiErreur::NonTrouve("Ce titre n’a pas de fichier.".into()))?;
 
     let mut tx = pool.begin().await?;
     // Deux appareils à la fois : le second attend, et voit le premier.
     sqlx::query("SELECT pg_advisory_xact_lock(hashtextextended($1, 107))").bind(format!("{id}{moi}")).execute(&mut *tx).await?;
-    let (dernier, deplacements, du_jour): (Option<String>, i64, i64) = sqlx::query_as(
-        "SELECT (SELECT appareil::TEXT FROM media_content.librafrica_copie WHERE livre_id = $1 AND membre_id = $2 ORDER BY delivree_le DESC LIMIT 1),
-                (SELECT COUNT(*) FROM media_content.librafrica_copie WHERE livre_id = $1 AND membre_id = $2 AND deplacement AND delivree_le > NOW() - INTERVAL '1 year'),
-                (SELECT COUNT(*) FROM media_content.librafrica_copie WHERE membre_id = $2 AND delivree_le > NOW() - INTERVAL '24 hours')",
-    )
+    let (dernier, deplacements, du_jour): (Option<String>, i64, i64) = sqlx::query_as(&format!(
+        "SELECT (SELECT appareil::TEXT FROM media_content.librafrica_copie WHERE {source} = $1 AND membre_id = $2 ORDER BY delivree_le DESC LIMIT 1),
+                (SELECT COUNT(*) FROM media_content.librafrica_copie WHERE {source} = $1 AND membre_id = $2 AND deplacement AND delivree_le > NOW() - INTERVAL '1 year'),
+                (SELECT COUNT(*) FROM media_content.librafrica_copie WHERE membre_id = $2 AND delivree_le > NOW() - INTERVAL '24 hours')"
+    ))
     .bind(id)
     .bind(moi)
     .fetch_one(&mut *tx)
@@ -352,9 +363,6 @@ pub async fn copier(pool: web::Data<PgPool>, req: HttpRequest, chemin: web::Path
         return Err(ApiErreur::LimiteAtteinte("Vous avez gardé beaucoup de copies aujourd’hui. Réessayez demain.".into()));
     }
     let copie = Uuid::new_v4();
-    let entete = json!({
-        "titre": p.titre, "auteurs": p.auteurs, "annee": p.annee, "livre": id, "forme": p.forme, "mime": p.fichier_mime,
-    });
     let octets = web::block(move || {
         let clair = std::fs::read(librafrica_depot::dossier().join(&nom)).map_err(|e| {
             log::error!("Librafrica : fichier {nom} illisible : {e}");
@@ -365,12 +373,12 @@ pub async fn copier(pool: web::Data<PgPool>, req: HttpRequest, chemin: web::Path
     .await
     .map_err(|e| ApiErreur::Upload(format!("Copie interrompue : {e}")))?
     .map_err(ApiErreur::Validation)?;
-    sqlx::query("UPDATE media_content.librafrica_copie SET fermee_le = NOW() WHERE livre_id = $1 AND membre_id = $2 AND fermee_le IS NULL")
+    sqlx::query(&format!("UPDATE media_content.librafrica_copie SET fermee_le = NOW() WHERE {source} = $1 AND membre_id = $2 AND fermee_le IS NULL"))
         .bind(id)
         .bind(moi)
         .execute(&mut *tx)
         .await?;
-    sqlx::query("INSERT INTO media_content.librafrica_copie (id, livre_id, membre_id, appareil, deplacement, vue_le) VALUES ($1, $2, $3, $4, $5, NOW())")
+    sqlx::query(&format!("INSERT INTO media_content.librafrica_copie (id, {source}, membre_id, appareil, deplacement, vue_le) VALUES ($1, $2, $3, $4, $5, NOW())"))
         .bind(copie)
         .bind(id)
         .bind(moi)
@@ -379,7 +387,7 @@ pub async fn copier(pool: web::Data<PgPool>, req: HttpRequest, chemin: web::Path
         .execute(&mut *tx)
         .await?;
     tx.commit().await?;
-    log::info!("Librafrica : copie {copie} délivrée (fin : {fin:?})");
+    log::info!("Librafrica : copie {copie} délivrée");
     Ok(HttpResponse::Ok()
         .insert_header((CONTENT_TYPE, "application/octet-stream"))
         .insert_header((CACHE_CONTROL, "private, no-store"))
@@ -391,8 +399,8 @@ pub async fn copier(pool: web::Data<PgPool>, req: HttpRequest, chemin: web::Path
 pub async fn verifier(pool: web::Data<PgPool>, req: HttpRequest, chemin: web::Path<Uuid>) -> Result<HttpResponse, ApiErreur> {
     let pool = pool.get_ref();
     let (id, moi) = (chemin.into_inner(), membre_actif(pool, &req).await?);
-    let (livre, fermee, bloque): (Uuid, bool, bool) = sqlx::query_as(
-        "SELECT livre_id, fermee_le IS NOT NULL, media_content.librafrica_bloque(livre_id) FROM media_content.librafrica_copie WHERE id = $1 AND membre_id = $2",
+    let (livre, reponse, fermee, bloque): (Option<Uuid>, Option<Uuid>, bool, bool) = sqlx::query_as(
+        "SELECT livre_id, reponse_id, fermee_le IS NOT NULL, livre_id IS NOT NULL AND media_content.librafrica_bloque(livre_id) FROM media_content.librafrica_copie WHERE id = $1 AND membre_id = $2",
     )
     .bind(id)
     .bind(moi)
@@ -405,10 +413,14 @@ pub async fn verifier(pool: web::Data<PgPool>, req: HttpRequest, chemin: web::Pa
     if bloque {
         return Ok(ok(json!({ "etat": "suspendue" })));
     }
-    let permise = match porte(pool, livre).await {
-        Ok(p) => copie_permise(pool, &p, livre, moi).await?,
-        Err(ApiErreur::NonTrouve(_)) => None,
-        Err(e) => return Err(e),
+    let permise = match (livre, reponse) {
+        (Some(livre), _) => match porte(pool, livre).await {
+            Ok(p) => copie_permise(pool, &p, livre, moi).await?,
+            Err(ApiErreur::NonTrouve(_)) => None,
+            Err(e) => return Err(e),
+        },
+        (None, Some(r)) => super::librafrica_reponse::copie_permise(pool, r, moi).await?,
+        (None, None) => None,
     };
     let sql = if permise.is_some() {
         "UPDATE media_content.librafrica_copie SET vue_le = NOW() WHERE id = $1"

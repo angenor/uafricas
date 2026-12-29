@@ -5,6 +5,7 @@
  */
 import type { CarteLibrafrica } from '~/composables/useLibrafrica'
 import type { MaRencontre } from '~/composables/useRencontreLibrafrica'
+import type { MaReponse, ReponsePrivee, ReponseRecue } from '~/composables/useReponsesLibrafrica'
 
 /** Les langues proposées ; une autre s'écrit en entier. */
 export const LANGUES_VOIX_LIBRAFRICA: readonly string[] = ['wo', 'ff', 'bm', 'mos', 'ha', 'ln', 'kg', 'sw', 'ht', 'mg', 'ee']
@@ -20,6 +21,9 @@ export interface RechercheLibrafrica {
   retrouve: boolean, mien: boolean, aidee: boolean
   /** À celui qui cherche seulement. */
   pistes: { qui: string, texte: string, le: string }[] | null
+  /** Les réponses reçues, à celui qui cherche ; la mienne, à l'auteur. */
+  reponses: ReponseRecue[] | null
+  ma_reponse: MaReponse | null
 }
 type DuTitre = { titre: string, ref: string }
 export interface ParticipationsLibrafrica {
@@ -27,6 +31,7 @@ export interface ParticipationsLibrafrica {
   a_decider: ({ id: string, qui: string, langue: string, texte: string | null, son: boolean, le: string } & DuTitre)[]
   voix: ({ id: string, langue: string, etat: 'attente' | 'acceptee' | 'refusee', son: boolean } & DuTitre)[]
   rencontres: MaRencontre[]
+  reponses: ReponsePrivee[]
 }
 
 export function useLectureLibrafrica() {

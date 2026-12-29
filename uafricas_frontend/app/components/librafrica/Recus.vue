@@ -36,6 +36,11 @@ const LIEN = 'font-semibold text-af-chocolat underline underline-offset-4'
     <p v-if="message" role="status" class="mt-4 font-semibold text-af-vert">{{ message }}</p>
     <p v-if="erreur" role="alert" class="mt-4 font-semibold text-af-faux">{{ erreur }}</p>
     <template v-if="r">
+      <section v-if="r.mercis.length">
+        <h2 :class="H2">{{ t('librafrica.mercis.recus') }}</h2>
+        <p class="mb-3 text-af-atone">{{ t('librafrica.mercis.a_vous_seul') }}</p>
+        <LibrafricaMercisRecus :mercis="r.mercis" />
+      </section>
       <section v-if="r.usages.length || r.promesses.length">
         <h2 :class="H2">{{ t('librafrica.recus.titre') }}</h2>
         <p class="mb-3 text-af-atone">{{ t('librafrica.recus.texte') }}</p>

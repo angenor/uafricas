@@ -80,7 +80,7 @@ async function recu(e: Event) {
         <button type="button" :class="BOUTON_LIBRAFRICA" @click="ailleurs">{{ t('librafrica.copie.ailleurs') }}</button>
         <button type="button" :class="BOUTON_LIBRAFRICA" @click="enregistrer">{{ t('librafrica.copie.enregistrer') }}</button>
       </div>
-      <label class="mt-5" :class="INTITULE_LIBRAFRICA">{{ t('librafrica.copie.recu') }}<input type="file" accept=".librafrica" :class="CHAMP_LIBRAFRICA" class="cursor-pointer" @change="recu"></label>
+      <label class="mt-5" :class="INTITULE_LIBRAFRICA">{{ t('librafrica.copie.recu') }}<input type="file" accept=".librafrica" :class="CHAMP_LIBRAFRICA" class="cursor-pointer file:me-3 file:rounded file:bg-af-or file:px-3 file:py-1 file:font-semibold file:text-af-chocolat-fonce" @change="recu"></label>
       <p role="status"><span v-if="dit" class="mt-4 block rounded border-2 px-[18px] py-3.5 text-[18px] font-semibold" :class="dit.bon ? 'border-af-vert text-af-vert' : 'border-af-chocolat bg-af-sable text-af-chocolat-fonce'">{{ dit.texte }}</span></p>
       <p class="mt-4 text-af-atone">{{ t('librafrica.copie.nouveau') }} <button type="button" class="min-h-11 font-semibold text-af-chocolat underline underline-offset-4" :aria-expanded="deplacer" @click="deplacer = !deplacer">{{ t('librafrica.copie.deplacer') }}</button></p>
       <p v-if="deplacer" class="border-s-4 border-af-or ps-3.5">{{ t('librafrica.copie.deplacer_texte') }}</p>

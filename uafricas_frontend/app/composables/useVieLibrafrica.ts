@@ -3,6 +3,7 @@
  * mon travail ». Le code part à l'adresse relevée par l'équipe : faux ou expiré,
  * il ne donne aucun droit.
  */
+import type { CompteMerci } from '~/composables/useReponsesLibrafrica'
 import type { RencontreFiche } from '~/composables/useRencontreLibrafrica'
 
 export const INSTITUTIONS_LIBRAFRICA = ['mairie', 'universite', 'ecole', 'radio', 'association', 'cooperative'] as const
@@ -27,6 +28,8 @@ type DuTitre = { titre: string, ref: string }
 export interface RecusLibrafrica {
   usages: (Omit<UsageLibrafrica, 'mien'> & DuTitre)[]
   promesses: (Omit<PromesseLibrafrica, 'mien' | 'qui'> & DuTitre)[]
+  /** Des titres et des réponses privées : l'auteur seul les compte. */
+  mercis: CompteMerci[]
   mes_promesses: ({ id: string, nom: string, promesse: string, resultat: string | null, le: string, mur: boolean } & DuTitre)[]
 }
 export interface ReconnaissanceLibrafrica {

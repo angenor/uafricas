@@ -58,7 +58,7 @@ async function envoyer() {
 }
 useHead({ title: () => `${t('librafrica.cherche.un_travail')} | Librafrica` })
 useSeoMeta({ description: () => t('librafrica.activites.texte.perdu') })
-const ETAPES = [['loupe', 1], ['cadenas', 2], ['coche', 3]] as const
+const ETAPES = [['loupe', 1], ['cadenas', 2], ['', 3]] as const
 </script>
 
 <template>
@@ -77,7 +77,7 @@ const ETAPES = [['loupe', 1], ['cadenas', 2], ['coche', 3]] as const
 
     <section class="mx-auto max-w-[1160px] px-4 pb-[70px] md:px-6">
       <ol class="mt-6 grid gap-5 rounded-lg border border-af-bordure bg-af-surface px-5 py-5 md:grid-cols-3 md:px-[26px]">
-        <li v-for="[icone, n] in ETAPES" :key="n" class="flex items-center gap-4 leading-snug"><LibrafricaIcone :nom="icone" class="size-10 shrink-0 text-af-chocolat" /><span><b class="block font-(family-name:--font-af-titre) text-[22px] leading-tight font-normal text-af-chocolat-fonce">{{ t(`librafrica.cherche.etape.${n}`) }}</b>{{ t(`librafrica.cherche.etape_texte.${n}`) }}</span></li>
+        <li v-for="[icone, n] in ETAPES" :key="n" class="flex items-center gap-4 leading-snug"><LibrafricaIcone v-if="icone" :nom="icone" class="size-10 shrink-0 text-af-chocolat" /><LibrafricaVisage v-else nom="merci" class="size-[46px]" /><span><b class="block font-(family-name:--font-af-titre) text-[22px] leading-tight font-normal text-af-chocolat-fonce">{{ t(`librafrica.cherche.etape.${n}`) }}</b>{{ t(`librafrica.cherche.etape_texte.${n}`) }}</span></li>
       </ol>
       <p v-if="merci" role="status" class="mt-6 text-[19px] font-semibold text-af-vert">{{ t('librafrica.cherche.lancee') }}</p>
       <h2 class="mt-9 font-(family-name:--font-af-titre) text-[30px] leading-tight text-af-chocolat-fonce md:text-[34px]">{{ t('librafrica.cherche.ils') }}</h2>

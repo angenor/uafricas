@@ -32,8 +32,8 @@ export function useAccesLibrafrica() {
   const poster = <T>(chemin: string, body: object = {}) => appel<T>(chemin, { method: 'POST', body })
 
   /** La copie est un fichier, pas un message : une erreur y est quand même écrite en clair. */
-  async function livrer(livre: string, cle: string): Promise<ArrayBuffer> {
-    const lancer = () => fetch(`${apiBaseUrl}/api/librafrica/titres/${livre}/copie`, {
+  async function livrer(source: string, cle: string): Promise<ArrayBuffer> {
+    const lancer = () => fetch(`${apiBaseUrl}/api/librafrica/${source}/copie`, {
       method: 'POST', body: JSON.stringify({ cle }),
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${userStore.accessToken}` },
     })
@@ -54,7 +54,8 @@ export function useAccesLibrafrica() {
     confirmerSignalement: (id: string, code: string) => poster(`/signalements/${id}/confirmer`, { code }),
     repondreSignalement: (id: string, texte: string) => poster(`/signalements/${id}/reponse`, { texte }),
     abandonner: (id: string) => poster(`/signalements/${id}/abandonner`),
-    garder: (livre: string) => garderCopie(livre, userStore.user!.id, cle => livrer(livre, cle)),
+    garder: (livre: string) => garderCopie(livre, userStore.user!.id, cle => livrer(`titres/${livre}`, cle)),
+    garderReponse: (id: string) => garderCopie(id, userStore.user!.id, cle => livrer(`reponses/${id}`, cle)),
     ouvrir: (octets: ArrayBuffer) => ouvrirCopie(octets, userStore.user?.id ?? null, verifier),
     /** « Auteur, « Titre », année. Librafrica. » : ce qu'un passage copié emporte. */
     citer: (x: Pick<FicheLibrafrica, 'auteurs' | 'titre' | 'annee'>) => `${x.auteurs ? `${x.auteurs}, ` : ''}« ${x.titre} »${x.annee ? `, ${x.annee}` : ''}. Librafrica.`,

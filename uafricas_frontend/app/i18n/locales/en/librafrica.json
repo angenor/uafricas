@@ -1316,13 +1316,13 @@
     "lancee": "It is posted. You will be told of the first answer.",
     "etape": {
       "1": "You ask",
-      "2": "A member answers",
-      "3": "It is found"
+      "2": "The author replies",
+      "3": "You say thanks"
     },
     "etape_texte": {
       "1": "For the document, and why.",
-      "2": "They say where it is. Only you read it.",
-      "3": "You say so, and those who helped are told."
+      "2": "They share in private, or with everyone.",
+      "3": "With one gesture."
     },
     "qui": {
       "per": "A person",
@@ -1601,5 +1601,68 @@
       "ajouter": "Add a figure",
       "garde": "Saved."
     }
+  },
+  "mercis": {
+    "merci": "Thank you",
+    "bravo": "Bravo",
+    "coeur": "Pride",
+    "idee": "I learned",
+    "utile": "Very useful",
+    "remercier": "Thank {auteur}",
+    "dire": "Say thank you",
+    "un_geste": "One gesture is enough. The author receives it.",
+    "envoye": "Sent.",
+    "en_arrivant": "The author will find it when they join Librafrica.",
+    "recus": "Thanks received",
+    "ils_arrivent": "They arrive here.",
+    "a_vous_seul": "Only you see these numbers."
+  },
+  "jelai": {
+    "bouton": "I have it",
+    "comment": "How do you want to share it?",
+    "prive": "In private",
+    "prive_texte": "Only with this person.",
+    "tous": "With everyone",
+    "tous_texte": "You go on to the full deposit.",
+    "titre": "Its title",
+    "fichier": "The file",
+    "formats": "A PDF, a photo or a sound, 45 MB at most.",
+    "peut": "This person can",
+    "lire": "Read",
+    "garder": "Read and keep a protected copy",
+    "pendant": "For",
+    "jours": "{n} day | {n} day | {n} days",
+    "sans_limite": "No limit",
+    "accord": "I am the author, and I give this agreement.",
+    "partager": "Share",
+    "deposer": "Continue to the deposit",
+    "en_cours": "Sending…",
+    "pas_auteur": "Not the author? Use “I know where it is”. Only the author can give their text.",
+    "manque": "Add your file.",
+    "trop_lourd": "This file is over 45 MB."
+  },
+  "reponse": {
+    "titre": "A private reply",
+    "absente": "This reply is not here, or it is not for you.",
+    "retour": "All requests",
+    "pour_vous": "For you only.",
+    "la_votre": "Your private reply.",
+    "pour_tous": "In the library",
+    "jusqu_au": "Open until {date}.",
+    "sans_limite": "No time limit.",
+    "par": "“{titre}”, by {qui}.",
+    "lire": "Read",
+    "partage_prive": "Shared in private",
+    "partage": "Shared",
+    "seule_lire": "Only this person can read it. No one else sees the text.",
+    "seule_garder": "Only this person can read it and keep a copy. No one else sees the text.",
+    "sera_prevenue": "This person is told as soon as your title is online.",
+    "finie": "The time is over: the text is closed.",
+    "reprendre": "Withdraw my agreement",
+    "rendre": "I no longer need it",
+    "refermee": "The text is closed.",
+    "mes": "My private replies",
+    "a": "To {qui}",
+    "de": "From {qui}"
   }
 }

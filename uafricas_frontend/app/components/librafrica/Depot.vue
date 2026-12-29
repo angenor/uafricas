@@ -55,11 +55,15 @@ const apercu = computed<CarteLibrafrica>(() => ({
 }))
 
 // ─── Le brouillon ───────────────────────────────────────────────────────────
+const { relierDepot } = useReponsesLibrafrica()
 const pret = ref(false)
+/** Déposé pour quelqu'un qui le cherche : la personne l'apprend quand le titre est en ligne. */
+const pour = ref('')
 onMounted(async () => {
   await initAuth()
   if (!userStore.isAuthenticated) { redirigerVersConnexion(); return }
-  const { pays, domaine, livre, type } = useRoute().query
+  const { pays, domaine, livre, type, recherche } = useRoute().query
+  if (typeof recherche === 'string') pour.value = recherche
   if (typeof livre === 'string') {
     try {
       const { fiche } = await lireReconnaissance(livre)
@@ -196,6 +200,7 @@ async function continuer() {
   if (couverture.value) envoi.append('couverture', couverture.value)
   try {
     const { numero } = await deposer(envoi)
+    if (pour.value) await relierDepot(pour.value, numero).catch(() => null)
     pret.value = false
     if (!repris.value) localStorage.removeItem(CLE)
     clearNuxtData(cle => cle.startsWith('librafrica-'))
@@ -320,7 +325,7 @@ const PAS = [['document', 'forme-pdf'], ['pays', 'epingle'], ['accord', 'signer'
           <label class="mt-5" :class="INTITULE_LIBRAFRICA">{{ t('librafrica.depot.garde') }}<input v-model="d.garde_a" maxlength="120" list="librafrica-villes" :class="CHAMP_LIBRAFRICA" :placeholder="t('librafrica.depot.garde_place')"></label>
           <datalist id="librafrica-villes"><option v-for="v in Object.keys(VILLES_LIBRAFRICA).sort()" :key="v" :value="v" /></datalist>
           <label class="mt-5" :class="INTITULE_LIBRAFRICA">{{ t('librafrica.depot.a_propos') }}<textarea v-model="d.a_propos" rows="3" maxlength="1500" :class="CHAMP_LIBRAFRICA" :placeholder="t('librafrica.depot.a_propos_place')" /></label>
-          <label class="mt-5" :class="INTITULE_LIBRAFRICA">{{ t('librafrica.depot.couverture') }}<input type="file" accept="image/jpeg,image/png,image/webp" :class="CHAMP_LIBRAFRICA" @change="couverture = ($event.target as HTMLInputElement).files?.[0] ?? null"></label>
+          <label class="mt-5" :class="INTITULE_LIBRAFRICA">{{ t('librafrica.depot.couverture') }}<input type="file" accept="image/jpeg,image/png,image/webp" :class="CHAMP_LIBRAFRICA" class="cursor-pointer file:me-3 file:rounded file:bg-af-or file:px-3 file:py-1 file:font-semibold file:text-af-chocolat-fonce" @change="couverture = ($event.target as HTMLInputElement).files?.[0] ?? null"></label>
         </LibrafricaDepotPli>
       </template>
 

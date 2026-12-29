@@ -112,7 +112,7 @@ const COULEURS = {
         <div>
           <div class="flex flex-wrap items-end justify-between gap-5 border-b-3 border-af-chocolat pb-4">
             <h2 class="font-(family-name:--font-af-titre) text-[33px] leading-tight text-af-chocolat-fonce md:text-[42px]">{{ t(`librafrica.projets.nom.${projet}`) }}</h2>
-            <div class="w-full sm:w-[270px]"><span class="mb-1.5 block font-(family-name:--font-af-titre) text-[21px] leading-tight text-af-chocolat-fonce">{{ t('librafrica.projets.ou') }}</span><LibrafricaChoixPays v-model="pays" /></div>
+            <div class="w-full sm:w-[270px]"><span class="mb-1.5 block font-(family-name:--font-af-titre) text-[21px] leading-tight text-af-chocolat-fonce">{{ t('librafrica.projets.ou') }}</span><LibrafricaChoixPays v-model="pays" class="rounded-lg border border-af-atone-2 [&>button]:bg-af-surface" /></div>
           </div>
           <div aria-live="polite"><p v-if="message" class="mt-5 rounded-lg bg-af-surface px-4 py-3 font-semibold text-af-vert">{{ message }}</p><p v-if="erreur && !parleA" class="mt-5 rounded-lg bg-af-surface px-4 py-3 font-semibold text-af-faux">{{ erreur }}</p></div>
 

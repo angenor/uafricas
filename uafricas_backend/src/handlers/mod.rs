@@ -64,6 +64,7 @@ pub mod librafrica_lecture;
 pub mod librafrica_notice;
 pub mod librafrica_projet;
 pub mod librafrica_rencontre;
+pub mod librafrica_reponse;
 pub mod librafrica_usages;
 pub mod livres;
 pub mod membres;

@@ -304,7 +304,7 @@ pub async fn recus(pool: web::Data<PgPool>, req: HttpRequest) -> Result<HttpResp
     .bind(PROMESSE_MOIS)
     .fetch_one(pool.get_ref())
     .await?;
-    Ok(ok(json!({ "usages": usages, "promesses": promesses, "mes_promesses": miennes })))
+    Ok(ok(json!({ "usages": usages, "promesses": promesses, "mes_promesses": miennes, "mercis": super::librafrica_reponse::mercis_recus(pool.get_ref(), moi).await? })))
 }
 
 /// Six mois après, une seule relance : `rappel_le` est posé avant l'envoi.

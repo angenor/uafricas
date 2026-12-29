@@ -1316,13 +1316,13 @@
     "lancee": "C’est lancé. Vous serez prévenu à la première réponse.",
     "etape": {
       "1": "Vous demandez",
-      "2": "Un membre répond",
-      "3": "C’est retrouvé"
+      "2": "L’auteur répond",
+      "3": "Vous remerciez"
     },
     "etape_texte": {
       "1": "Le document, et pourquoi.",
-      "2": "Il dit où il se trouve. Vous seul le lisez.",
-      "3": "Vous le dites, et ceux qui ont aidé l’apprennent."
+      "2": "Il partage en privé, ou avec tous.",
+      "3": "D’un geste."
     },
     "qui": {
       "per": "Une personne",
@@ -1601,5 +1601,68 @@
       "ajouter": "Ajouter un chiffre",
       "garde": "C’est enregistré."
     }
+  },
+  "mercis": {
+    "merci": "Merci",
+    "bravo": "Bravo",
+    "coeur": "Fierté",
+    "idee": "J’ai appris",
+    "utile": "Très utile",
+    "remercier": "Remercier {auteur}",
+    "dire": "Dire merci",
+    "un_geste": "Un geste suffit. L’auteur le reçoit.",
+    "envoye": "C’est envoyé.",
+    "en_arrivant": "L’auteur le trouvera en arrivant sur Librafrica.",
+    "recus": "Les mercis reçus",
+    "ils_arrivent": "Ils arrivent ici.",
+    "a_vous_seul": "Vous seul voyez ces chiffres."
+  },
+  "jelai": {
+    "bouton": "Je l’ai",
+    "comment": "Comment le partager ?",
+    "prive": "En privé",
+    "prive_texte": "Seulement avec cette personne.",
+    "tous": "Avec tous",
+    "tous_texte": "Vous passez au dépôt complet.",
+    "titre": "Son titre",
+    "fichier": "Le fichier",
+    "formats": "Un PDF, une photo ou un son, 45 Mo au plus.",
+    "peut": "Cette personne peut",
+    "lire": "Lire",
+    "garder": "Lire et garder une copie protégée",
+    "pendant": "Pendant",
+    "jours": "{n} jour | {n} jour | {n} jours",
+    "sans_limite": "Sans limite",
+    "accord": "Je suis l’auteur, et je donne cet accord.",
+    "partager": "Partager",
+    "deposer": "Continuer vers le dépôt",
+    "en_cours": "Envoi en cours…",
+    "pas_auteur": "Pas l’auteur ? Utilisez « Je sais où il est ». Seul l’auteur peut donner son texte.",
+    "manque": "Ajoutez votre fichier.",
+    "trop_lourd": "Ce fichier dépasse 45 Mo."
+  },
+  "reponse": {
+    "titre": "Une réponse privée",
+    "absente": "Cette réponse n’est pas là, ou elle n’est pas pour vous.",
+    "retour": "Toutes les demandes",
+    "pour_vous": "Pour vous seul.",
+    "la_votre": "Votre réponse privée.",
+    "pour_tous": "Dans la bibliothèque",
+    "jusqu_au": "Ouvert jusqu’au {date}.",
+    "sans_limite": "Sans limite de durée.",
+    "par": "« {titre} », de {qui}.",
+    "lire": "Lire",
+    "partage_prive": "Partagé en privé",
+    "partage": "Partagé",
+    "seule_lire": "Seule cette personne peut lire. Personne d’autre ne voit le texte.",
+    "seule_garder": "Seule cette personne peut lire et garder une copie. Personne d’autre ne voit le texte.",
+    "sera_prevenue": "Cette personne est prévenue dès que votre titre est en ligne.",
+    "finie": "La durée est passée : le texte est refermé.",
+    "reprendre": "Reprendre mon accord",
+    "rendre": "Je n’en ai plus besoin",
+    "refermee": "Le texte est refermé.",
+    "mes": "Mes réponses privées",
+    "a": "À {qui}",
+    "de": "De {qui}"
   }
 }
