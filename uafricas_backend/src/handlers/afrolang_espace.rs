@@ -80,7 +80,7 @@ fn ok(data: Value) -> HttpResponse {
 }
 
 /// Membre connecté au compte actif.
-async fn membre_actif(pool: &PgPool, req: &HttpRequest) -> Result<Uuid, ApiErreur> {
+pub async fn membre_actif(pool: &PgPool, req: &HttpRequest) -> Result<Uuid, ApiErreur> {
     let uid = extraire_utilisateur_id(req)
         .ok_or_else(|| ApiErreur::NonAutorise("Connectez-vous pour continuer.".into()))?;
     let actif: Option<bool> = sqlx::query_scalar(

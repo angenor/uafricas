@@ -328,7 +328,10 @@
       "defaut": "Tintinol",
       "jeu_ligue": "Résultats de ligue",
       "jeu_serie": "Séries en danger",
-      "jeu_tournoi": "Matchs de tournoi"
+      "jeu_tournoi": "Matchs de tournoi",
+      "afrolang_moderateur_propose": "Afrolang: wasiyaaji ardotooɓe",
+      "afrolang_moderateur_designe": "Afrolang: ardaade suudu hokkaama",
+      "afrolang_moderateur_refuse": "Afrolang: wasiyaaji ardotooɓe ɗi cuɓaaka"
     },
     "africonnect": {
       "nouvelle_correspondance": "Jokkondire tawaama e kabaaru yiylo mon gooto.",

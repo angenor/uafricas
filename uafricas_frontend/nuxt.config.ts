@@ -67,6 +67,10 @@ export default defineNuxtConfig({
     },
   },
 
+  // Sans cartes de code du serveur : rien ne les lit en production, et l'étape Nitro
+  // dépassait avec elles les 6 Go de tas du Dockerfile (décembre 2026).
+  sourcemap: { server: false, client: false },
+
   nitro: {
     prerender: {
       failOnError: false,

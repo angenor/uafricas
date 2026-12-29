@@ -1,8 +1,9 @@
 use actix_web::{web, HttpRequest, HttpResponse};
-use sqlx::PgPool;
+use sqlx::{PgConnection, PgPool};
 use uuid::Uuid;
 
 use crate::errors::ApiErreur;
+use crate::handlers::admin::suggestions_moderateur::{prevenir_acceptation, SuggestionDecidee};
 use crate::middleware::admin::AdminUtilisateur;
 use crate::models::admin::moderateurs_afrolang::DesignerModerateurRequest;
 use crate::models::afrolang::{
@@ -99,57 +100,30 @@ pub async fn designer_moderateur(
 
     let disponibilite = body.disponibilite.as_deref().map(str::trim);
 
-    // Upsert : réactivation si ligne existe déjà avec actif=FALSE
-    let existant: Option<(Uuid, bool)> = sqlx::query_as(
-        "SELECT id, actif FROM afrolang.salle_moderateur
-         WHERE salle_id = $1 AND utilisateur_id = $2",
+    let mut tx = pool.begin().await?;
+    let (id_moderateur, reactive) =
+        activer_moderateur(&mut tx, salle_id, body.utilisateur_id, admin.id, disponibilite)
+            .await?
+            .ok_or_else(|| {
+                ApiErreur::Validation("Ce modérateur est déjà actif sur cette salle".into())
+            })?;
+    // Une proposition en cours pour la même personne et la même salle est
+    // satisfaite : elle quitte la file.
+    let suggestion: Option<SuggestionDecidee> = sqlx::query_as(
+        "UPDATE afrolang.suggestion_moderateur
+            SET etat = 'acceptee', decide_par = $3, decide_at = NOW()
+          WHERE salle_id = $1 AND candidat_id = $2 AND etat IN ('accord', 'en_attente')
+          RETURNING salle_id, candidat_id, propose_par, disponibilite",
     )
     .bind(salle_id)
     .bind(body.utilisateur_id)
-    .fetch_optional(pool.get_ref())
+    .bind(admin.id)
+    .fetch_optional(&mut *tx)
     .await?;
-
-    let (id_moderateur, ancien_etat) = match existant {
-        Some((id, actif)) if actif => {
-            return Err(ApiErreur::Validation(
-                "Ce modérateur est déjà actif sur cette salle".into(),
-            ));
-        }
-        Some((id, _)) => {
-            sqlx::query(
-                "UPDATE afrolang.salle_moderateur
-                 SET actif = TRUE,
-                     retire_at = NULL,
-                     disponibilite = $3,
-                     designe_par = $4,
-                     designe_at = NOW(),
-                     updated_at = NOW()
-                 WHERE id = $1 AND salle_id = $2",
-            )
-            .bind(id)
-            .bind(salle_id)
-            .bind(disponibilite)
-            .bind(admin.id)
-            .execute(pool.get_ref())
-            .await?;
-            (id, serde_json::json!({ "actif": false }))
-        }
-        None => {
-            let id: Uuid = sqlx::query_scalar(
-                "INSERT INTO afrolang.salle_moderateur
-                    (salle_id, utilisateur_id, designe_par, disponibilite, actif)
-                 VALUES ($1, $2, $3, $4, TRUE)
-                 RETURNING id",
-            )
-            .bind(salle_id)
-            .bind(body.utilisateur_id)
-            .bind(admin.id)
-            .bind(disponibilite)
-            .fetch_one(pool.get_ref())
-            .await?;
-            (id, serde_json::Value::Null)
-        }
-    };
+    tx.commit().await?;
+    if let Some(s) = &suggestion {
+        prevenir_acceptation(pool.get_ref(), s).await?;
+    }
 
     // Audit
     let ip = audit::extraire_ip(&req);
@@ -166,7 +140,7 @@ pub async fn designer_moderateur(
         "afrolang",
         "salle_moderateur",
         Some(id_moderateur),
-        if ancien_etat.is_null() { None } else { Some(ancien_etat) },
+        reactive.then(|| serde_json::json!({ "actif": false })),
         Some(nouveau),
         ip.as_deref(),
         ua.as_deref(),
@@ -183,6 +157,34 @@ pub async fn designer_moderateur(
         })),
         error: None,
     }))
+}
+
+/// Désigne un modérateur attitré, ou réactive celui qui avait été retiré.
+/// Rend son identifiant et `true` s'il s'agit d'une réactivation ; `None` s'il
+/// était déjà actif.
+pub async fn activer_moderateur(
+    conn: &mut PgConnection,
+    salle_id: Uuid,
+    utilisateur_id: Uuid,
+    designe_par: Uuid,
+    disponibilite: Option<&str>,
+) -> Result<Option<(Uuid, bool)>, ApiErreur> {
+    Ok(sqlx::query_as(
+        "INSERT INTO afrolang.salle_moderateur AS m
+            (salle_id, utilisateur_id, designe_par, disponibilite, actif)
+         VALUES ($1, $2, $3, $4, TRUE)
+         ON CONFLICT (salle_id, utilisateur_id) DO UPDATE
+            SET actif = TRUE, retire_at = NULL, disponibilite = EXCLUDED.disponibilite,
+                designe_par = EXCLUDED.designe_par, designe_at = NOW(), updated_at = NOW()
+          WHERE NOT m.actif
+         RETURNING id, xmax <> 0",
+    )
+    .bind(salle_id)
+    .bind(utilisateur_id)
+    .bind(designe_par)
+    .bind(disponibilite)
+    .fetch_optional(conn)
+    .await?)
 }
 
 // ══════════════════════════════════════════════════════════════════

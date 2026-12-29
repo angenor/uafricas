@@ -328,7 +328,10 @@
       "defaut": "Notification",
       "jeu_ligue": "League results",
       "jeu_serie": "Streaks at risk",
-      "jeu_tournoi": "Tournament matches"
+      "jeu_tournoi": "Tournament matches",
+      "afrolang_moderateur_propose": "Afrolang: moderator suggestions",
+      "afrolang_moderateur_designe": "Afrolang: room moderation granted",
+      "afrolang_moderateur_refuse": "Afrolang: moderator suggestions not selected"
     },
     "africonnect": {
       "nouvelle_correspondance": "A match was found for one of your search notices.",

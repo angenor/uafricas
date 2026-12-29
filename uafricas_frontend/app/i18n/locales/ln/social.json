@@ -328,7 +328,10 @@
       "defaut": "Liyebisi",
       "jeu_ligue": "Résultats de ligue",
       "jeu_serie": "Séries en danger",
-      "jeu_tournoi": "Matchs de tournoi"
+      "jeu_tournoi": "Matchs de tournoi",
+      "afrolang_moderateur_propose": "Afrolang: makanisi ya batambwisi",
+      "afrolang_moderateur_designe": "Afrolang: botambwisi ya salle epesami",
+      "afrolang_moderateur_refuse": "Afrolang: makanisi ya batambwisi oyo eponami te"
     },
     "africonnect": {
       "nouvelle_correspondance": "Bokokani moko emonani mpo na moko ya mayebisi na bino ya boluki.",

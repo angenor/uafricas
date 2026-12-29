@@ -35,6 +35,11 @@ pub mod afrolang {
     /// Mot proposé au lexique : publié, ou refusé / retiré (motif dans le message).
     pub const MOT_VALIDE: &str = "afrolang.mot_valide";
     pub const MOT_REFUSE: &str = "afrolang.mot_refuse";
+    /// Modérateur de salle proposé par un membre (migration 103) : accord demandé
+    /// à la personne, puis désignation ou refus par l'équipe.
+    pub const MODERATEUR_PROPOSE: &str = "afrolang.moderateur_propose";
+    pub const MODERATEUR_DESIGNE: &str = "afrolang.moderateur_designe";
+    pub const MODERATEUR_REFUSE: &str = "afrolang.moderateur_refuse";
     // Feature 001-admin-salles-publiques (US3)
     pub const ADMIN_SALLE_NOMME: &str = "afrolang.admin_salle_nomme";
     pub const ADMIN_SALLE_REVOQUE: &str = "afrolang.admin_salle_revoque";

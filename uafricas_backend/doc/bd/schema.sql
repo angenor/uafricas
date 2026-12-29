@@ -356,6 +356,9 @@
 \ir schemas/112_librafrica_lecture.sql
 \ir schemas/113_librafrica_rencontre.sql
 
+-- AfroLang : les membres proposent des modérateurs pour les salles publiques.
+\ir schemas/111_afrolang_suggestions_moderateur.sql
+
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- FIN DU SCHÉMA
