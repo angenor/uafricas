@@ -183,6 +183,15 @@
     "marche_titre": "There is a market",
     "marche": "{LeB} buys {total} a year of this product within Africa. It is not a leading product of {duA}: prove it can be. | {LeB} buy {total} a year of this product within Africa. It is not a leading product of {duA}: prove it can be."
   },
+  "grande": {
+    "agrandir": "Enlarge",
+    "titre": "The map, enlarged",
+    "aide": "Zoom, drag, then tap a country.",
+    "clavier": "Map: arrow keys to move, plus and minus to zoom",
+    "plus": "Zoom in",
+    "moins": "Zoom out",
+    "tout": "The whole of Africa"
+  },
   "accueil": {
     "titre_page": "AfroZmarket, the online market without borders",
     "description": "What each African country sells and buys, routes to open, members’ listings and the right AfCFTA contacts.",

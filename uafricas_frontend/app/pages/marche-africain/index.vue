@@ -70,9 +70,9 @@ onMounted(charger)
             <div class="rang" style="margin-top: 1rem; border-top: 1px solid var(--azm-bord); padding-top: .75rem"><small class="rang serre"><MarcheAzmIcone nom="check" />{{ x('accueil.gratuit') }}</small><NuxtLink class="l fin" :to="`${R}/payer`"><MarcheAzmIcone nom="lock" />{{ x('accueil.payer') }}</NuxtLink></div>
           </div>
         </div>
-        <div class="fond-ocre">
+        <div class="fond-ocre hero-carte">
           <MarcheAzmCarte :nom="x('accueil.carte')" :teintes="teintes" :routes="trajet" @choisir="navigateTo(`${R}/zlecaf/${$event}`)" />
-          <div class="bulle-carte" role="status">
+          <div class="bulle-carte" :class="{ geste: !dit }" role="status">
             <template v-if="dit"><b class="gros" style="font-size: 1.2rem">{{ dit.titre }}</b><br><small v-if="dit.achat">{{ x('commun.montant_an', { montant: montant(dit.deja || dit.achat[1]) }) }}</small><br v-if="dit.achat"><NuxtLink class="l" :to="`${R}/route/${b!.a}-${b!.b}?produit=${b!.f}`">{{ x('commun.voir_route') }}</NuxtLink></template>
             <span v-else class="rang serre"><MarcheAzmIcone nom="hand-finger" /><b>{{ x('accueil.touchez') }}</b></span>
           </div>
@@ -97,7 +97,7 @@ onMounted(charger)
         <div>
           <div class="tt"><h2>{{ vu ? nom(vu) : x('accueil.phares') }}</h2><p v-if="!vu">{{ x('accueil.phares_t') }}</p></div>
           <MarcheAzmChoixPays v-model="vu" :libelle="x('accueil.liste')" :vide="x('commun.choisir_pays')" />
-          <template v-if="vu"><div class="puces s2"><button type="button" :aria-pressed="mode === 'acheter'" @click="mode = 'acheter'">{{ x('pays.y_acheter') }}</button><button type="button" :aria-pressed="mode === 'vendre'" @click="mode = 'vendre'">{{ x('pays.y_vendre') }}</button></div>
+          <template v-if="vu"><div class="duo s2" role="group"><button type="button" :aria-pressed="mode === 'acheter'" @click="mode = 'acheter'"><MarcheAzmIcone nom="package" />{{ x('pays.y_acheter') }}</button><button type="button" :aria-pressed="mode === 'vendre'" @click="mode = 'vendre'"><MarcheAzmIcone nom="building-store" />{{ x('pays.y_vendre') }}</button></div>
             <div class="g g2 s2"><MarcheAzmTuile v-for="p in duPays" :key="p.f" :filiere="p.f" :sous="p.v ? x('commun.montant_an', { montant: montant(p.v) }) : undefined" :vers="lienProduit(p.f)" /></div>
             <NuxtLink class="l s2" :to="`${R}/zlecaf/${vu}`">{{ x('accueil.ouvrir_page', { pays: le(vu) }) }}</NuxtLink></template>
           <template v-else><h3 class="s2" style="margin-bottom: .75rem">{{ x('accueil.par_produit') }}</h3><div class="g vitrine"><MarcheAzmTuile v-for="f in VITRINE" :key="f" :filiere="f" :vers="`${R}/filieres/${f}`" /></div>

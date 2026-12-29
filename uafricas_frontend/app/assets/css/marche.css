@@ -521,3 +521,60 @@
 .azm .tailles dt { font-size: .82rem; font-weight: 700; color: var(--azm-terre); }
 .azm .tailles dd { margin: 0; }
 .azm .ch > span:not(.jeton) { display: block; }
+
+/* Carte : bouton « Agrandir », puis la carte en grand */
+.azm .carte { position: relative; container-type: inline-size; width: 100%; }
+.azm .tetep .droite .carte { position: static; container-type: normal; }
+.azm .agrandir { position: absolute; top: 0; inset-inline-end: 0; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-width: 44px; min-height: 44px; padding: .35rem .7rem; border: 1px solid var(--azm-bord); border-radius: 8px; background: var(--color-af-surface); color: var(--azm-brun); font-weight: 600; font-size: .95rem; }
+.azm .agrandir:hover { border-color: var(--azm-terre); }
+.azm .agrandir .ic { width: 20px; height: 20px; color: var(--azm-terre); }
+@container (max-width: 459px) { .azm .agrandir span { display: none; } }
+.azm .grande { position: relative; width: min(100%, calc((100dvh - 230px) * 253 / 240)); min-width: min(100%, 280px); margin: .75rem auto 0; background: var(--azm-pale); border-radius: 8px; overflow: hidden; }
+.azm .grande .zone { touch-action: none; cursor: grab; user-select: none; }
+.azm .grande .zone:active { cursor: grabbing; }
+.azm .grande .map { max-height: none; --azm-pays: var(--color-af-surface); }
+.azm .map.loupe .py { stroke: var(--color-af-sable-fonce); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.azm .map.loupe text { stroke: var(--color-af-surface); stroke-width: .22em; stroke-linejoin: round; paint-order: stroke; }
+.azm .zooms { position: absolute; bottom: 12px; inset-inline-end: 12px; display: grid; border: 1px solid var(--azm-bord); border-radius: 8px; overflow: hidden; background: var(--color-af-surface); }
+.azm .zooms button { display: grid; place-items: center; width: 48px; height: 48px; color: var(--azm-terre); }
+.azm .zooms button + button { border-top: 1px solid var(--azm-bord); }
+.azm .zooms button:hover:not(:disabled) { background: var(--azm-pale); }
+.azm .zooms button:disabled { opacity: .4; }
+/* « Touchez un pays » : posé dans l'océan, contre la côte, et non sous la carte */
+.azm .hero-carte { position: relative; }
+.azm .bulle-carte.geste { position: absolute; bottom: 14%; inset-inline-start: 0; padding: .55rem .8rem; }
+/* Deux sens, une seule pièce */
+.azm .duo { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; padding: .25rem; border: 1px solid var(--azm-bord); border-radius: 8px; background: var(--azm-pale); }
+.azm .duo button { text-wrap: balance; display: grid; justify-items: center; align-content: center; gap: .3rem; min-height: 76px; padding: .55rem .4rem; border-radius: 4px; font-family: var(--font-af-titre); font-size: 1.05rem; line-height: 1.2; text-align: center; color: var(--azm-brun); }
+.azm .duo button .ic { width: 26px; height: 26px; color: var(--azm-terre); }
+.azm .duo button:hover { background: var(--color-af-surface); }
+.azm .duo button[aria-pressed=true] { background: var(--color-af-or); }
+
+/* Bandeau de titre : l'action à droite dès qu'il y a la place */
+.azm .titre-action { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.azm .titre-action > div { min-width: 0; }
+.azm .tete .tt.cote p { color: var(--color-af-encre); }
+/* Guide : quatre étapes sur un même chemin */
+.azm .chemin { list-style: none; margin: 0; padding: 0; display: grid; background: var(--color-af-surface); border: 1px solid var(--azm-bord); border-radius: 8px; }
+.azm .chemin li { position: relative; display: flex; flex-direction: column; align-items: start; padding: 1.5rem; min-width: 0; }
+.azm .chemin li + li { border-top: 1px solid var(--azm-bord); }
+.azm .jalon { position: relative; display: grid; place-items: center; width: 88px; height: 88px; border-radius: 50%; background: var(--azm-pale); color: var(--azm-terre); margin-bottom: 1.1rem; }
+.azm .jalon .ic { width: 40px; height: 40px; stroke-width: 1.6; }
+.azm .jalon b { position: absolute; top: -4px; inset-inline-end: -6px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--azm-terre); color: var(--color-af-surface); font-family: var(--font-af-titre); font-weight: 400; font-size: 1.05rem; border: 2px solid var(--color-af-surface); }
+.azm .chemin small { font-size: .95rem; color: var(--color-af-atone); }
+.azm .chemin h2 { font-size: 1.5rem; line-height: 1.15; margin: .15rem 0 .5rem; text-wrap: balance; }
+.azm .chemin .b { margin-top: 1.1rem; }
+.azm .chemin .b .ic, .azm .papier .gd { color: var(--azm-terre); }
+@media (min-width: 640px) { .azm .chemin { grid-template-columns: 1fr 1fr; } .azm .chemin li:nth-child(2) { border-top: 0; } .azm .chemin li:nth-child(even) { border-inline-start: 1px solid var(--azm-bord); } .azm .chemin .b { margin-top: auto; } .azm .chemin p { margin-bottom: 1.1rem; } }
+@media (min-width: 1024px) {
+  .azm .chemin { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .azm .chemin li + li { border-top: 0; border-inline-start: 1px solid var(--azm-bord); }
+  .azm .chemin li:not(:last-child)::before { content: ''; position: absolute; top: calc(1.5rem + 43px); inset-inline-start: calc(1.5rem + 104px); inset-inline-end: -.9rem; border-top: 3px dotted var(--color-af-sable-fonce); z-index: 1; }
+}
+/* Mon dossier : l'avancée en quatre crans */
+.azm .avance { display: grid; gap: .4rem; min-width: 220px; }
+.azm .avance span { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.azm .avance i { height: 8px; border-radius: 4px; background: var(--color-af-surface); border: 1px solid var(--azm-bord); }
+.azm .avance i.fait { background: var(--color-af-vert); border-color: var(--color-af-vert); }
+.azm .papier .pour { margin-top: auto; padding-top: .4rem; color: var(--azm-terre); font-weight: 600; }
+.azm .papier[aria-pressed=true] { background: var(--color-af-surface); border-color: var(--color-af-vert); }
