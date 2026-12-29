@@ -932,5 +932,33 @@
   "haut_du_fil": {
     "libelle": "Haut du fil",
     "aria": "Revenir en haut du fil"
+  },
+  "questions": {
+    "moins": "Fanontaniana tahaka ity, ahena",
+    "mon_profil": "Ny mombamomba ahy",
+    "entendu": "Voaray: hihena ny fanontaniana momba ny {nom}.",
+    "un_mot": "Manorata teny",
+    "un_pays": "Manorata firenena",
+    "chercher": "Hitady",
+    "rien": "Tsy nahitana na inona na inona ny «{terme}».",
+    "trouves": "Valiny {n} | Valiny {n}",
+    "avis": "Filazana {n} no miresaka io sekoly io. | Filazana {n} no miresaka io sekoly io.",
+    "erreur": "Tsy lasa ny fandefasana. Andramo indray.",
+    "pays_inconnu": "Tsy fantatra io firenena io. Jereo ny tsipelina.",
+    "votre_mot": "Soraty ny valinteninao",
+    "publier": "Averina jerena dia avoaka",
+    "voix": "Vato {n} | Vato {n}",
+    "mon_choix": "ny safidinao",
+    "profil": {
+      "surtitre": "Mba hiresahanay aminao tsara kokoa",
+      "titre": "Avy aiza no amalianao?",
+      "aide": "Hametraka fanontaniana mifanaraka aminao ny pejy. Tsy misy olon-kafa mahita io safidy io, ary afaka mifidy roa ianao.",
+      "continent": "Mipetraka any Afrika aho",
+      "diaspora": "Avy amin’ny diaspora aho",
+      "afrodescendant": "Taranaka afrikanina aho",
+      "enregistrer": "Tehirizina",
+      "rien_dire": "Aleoko tsy miteny",
+      "merci": "Voarakitra. Hifanaraka amin’izany ny fanontaniana manaraka."
+    }
   }
 }

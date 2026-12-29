@@ -932,5 +932,33 @@
   "haut_du_fil": {
     "libelle": "Haut du fil",
     "aria": "Revenir en haut du fil"
+  },
+  "questions": {
+    "moins": "Dín irú ìbéèrè yìí kù",
+    "mon_profil": "Ìsọfúnni mi",
+    "entendu": "A ti gbọ́: ìbéèrè díẹ̀ nípa {nom}.",
+    "un_mot": "Tẹ ọ̀rọ̀ kan",
+    "un_pays": "Tẹ orílẹ̀-èdè kan",
+    "chercher": "Wá",
+    "rien": "A kò rí nǹkan kan fún “{terme}”.",
+    "trouves": "Èsì {n} | Èsì {n}",
+    "avis": "Ìkéde {n} dárúkọ ilé-ẹ̀kọ́ yìí. | Ìkéde {n} dárúkọ ilé-ẹ̀kọ́ yìí.",
+    "erreur": "Kò lọ. Tún gbìyànjú.",
+    "pays_inconnu": "A kò mọ orílẹ̀-èdè yìí. Ṣàyẹ̀wò bí o ṣe kọ ọ́.",
+    "votre_mot": "Kọ ìdáhùn rẹ",
+    "publier": "Tún kà á, kí o sì tẹ̀ ẹ́ jáde",
+    "voix": "Ìbò {n} | Ìbò {n}",
+    "mon_choix": "yíyàn rẹ",
+    "profil": {
+      "surtitre": "Kí a lè bá ọ sọ̀rọ̀ dáadáa",
+      "titre": "Níbo ni o ti ń dáhùn?",
+      "aide": "A ó bi ọ́ ní ìbéèrè tó bá ọ mu. Kò sí ẹlòmíràn tó ń rí yíyàn yìí, o sì lè yan méjì.",
+      "continent": "Mo ń gbé ní Áfíríkà",
+      "diaspora": "Mo wà ní òkè òkun",
+      "afrodescendant": "Mo jẹ́ ìran Áfíríkà",
+      "enregistrer": "Fi pamọ́",
+      "rien_dire": "Mi ò fẹ́ sọ",
+      "merci": "A ti kọ ọ́ sílẹ̀. Àwọn ìbéèrè tó ń bọ̀ yóò tẹ̀ lé e."
+    }
   }
 }

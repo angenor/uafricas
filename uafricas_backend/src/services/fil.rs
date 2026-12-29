@@ -12,6 +12,7 @@
 //! Les règles reprennent `noter`, `composer` et `intercaler` de la maquette,
 //! avec trois écarts voulus et notés là où ils s'appliquent.
 
+use crate::services::fil_questions::{est_grave, sujets_de, Question, Tirage};
 use chrono::{DateTime, Utc};
 use serde::Serialize;
 use serde_json::Value;
@@ -163,6 +164,10 @@ pub struct Reglage {
     pub profil_premier: i16,
     pub profil_pas: i16,
     pub engager_pas: i16,
+    /// Questions d'engagement (migration 104) : publications avant la première,
+    /// puis publications au moins entre deux.
+    pub question_premier: i16,
+    pub question_pas: i16,
 }
 
 impl Default for Reglage {
@@ -181,6 +186,8 @@ impl Default for Reglage {
             profil_premier: 6,
             profil_pas: 16,
             engager_pas: 8,
+            question_premier: 20,
+            question_pas: 20,
         }
     }
 }
@@ -387,6 +394,7 @@ pub struct Ajouts {
     /// Cartes montrées plus tard (étapes 9 et 10) : leur place est déjà tenue.
     pub profil: bool,
     pub engager: bool,
+    pub questions: Tirage,
 }
 
 /// Un élément du fil tel que l'écran le reçoit.
@@ -400,6 +408,7 @@ pub enum Element {
     Bienvenue,
     Profil,
     Engager,
+    Question(Question),
 }
 
 impl Element {
@@ -411,6 +420,7 @@ impl Element {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Sorte {
     Bienvenue,
+    Question,
     Partenaire,
     Jeu,
     Decouvrir,
@@ -444,6 +454,8 @@ pub fn intercaler(fil: Vec<Rangee>, mut a: Ajouts, r: &Reglage) -> Vec<Element> 
     let mut bienvenue_faite = false;
     // Index dans `sortie` du dernier partenaire posé.
     let mut dernier_partenaire: Option<usize> = None;
+    // Publications posées avant la dernière question.
+    let mut derniere_question: Option<i64> = None;
 
     let mut fil = fil.into_iter().peekable();
     let mut n: i64 = 0;
@@ -452,11 +464,14 @@ pub fn intercaler(fil: Vec<Rangee>, mut a: Ajouts, r: &Reglage) -> Vec<Element> 
         let avant_douloureux = rangee.fiche.sensible.is_some();
         let avant_ami = rangee.fiche.partage_par_ami.is_some();
         let pays_avant = rangee.fiche.pays.clone();
+        let avant_grave = est_grave(&rangee.fiche);
+        let sujets_avant = sujets_de(&rangee.fiche);
         sortie.push(Element::Publication(rangee));
         let suivante = fil.peek();
         // Après la dernière publication, rien : une carte ajoutée ne clôt pas le fil.
         let Some(suivante) = suivante else { break };
         let apres_douloureux = suivante.fiche.sensible.is_some();
+        let apres_grave = est_grave(&suivante.fiche);
         let apres_ami = suivante.fiche.partage_par_ami.is_some();
 
         let mut echeances = Vec::new();
@@ -492,6 +507,12 @@ pub fn intercaler(fil: Vec<Rangee>, mut a: Ajouts, r: &Reglage) -> Vec<Element> 
             attente.push(Sorte::Partenaire);
         }
 
+        // Comme le partenaire, une question attend que l'écart soit tenu.
+        let question_due = derniere_question.map_or(i64::from(r.question_premier), |d| d + i64::from(r.question_pas));
+        if n >= question_due && !a.questions.est_vide() && !attente.contains(&Sorte::Question) {
+            attente.push(Sorte::Question);
+        }
+
         if avant_douloureux || apres_douloureux || attente.is_empty() {
             continue;
         }
@@ -503,6 +524,12 @@ pub fn intercaler(fil: Vec<Rangee>, mut a: Ajouts, r: &Reglage) -> Vec<Element> 
             let s = attente[k];
             let element = match s {
                 Sorte::Bienvenue => Some(Element::Bienvenue),
+                // Jamais une question à côté d'un deuil ou d'une nouvelle grave.
+                Sorte::Question if avant_grave || apres_grave => {
+                    k += 1;
+                    continue;
+                }
+                Sorte::Question => a.questions.suivante(&sujets_avant).map(Element::Question),
                 // Le partenaire attend un intervalle sans carte d'ami.
                 Sorte::Partenaire if avant_ami || apres_ami => {
                     k += 1;
@@ -529,6 +556,7 @@ pub fn intercaler(fil: Vec<Rangee>, mut a: Ajouts, r: &Reglage) -> Vec<Element> 
             match s {
                 Sorte::Bienvenue => bienvenue_faite = true,
                 Sorte::Partenaire => dernier_partenaire = Some(sortie.len()),
+                Sorte::Question => derniere_question = Some(n),
                 _ => {}
             }
             sortie.push(e);
@@ -751,6 +779,44 @@ mod tests {
         assert_eq!(voisin.as_deref(), Some("gh"));
     }
 
+    fn questions(n: usize) -> Tirage {
+        Tirage::nouveau((0..n).map(|i| Question { cle: format!("q{i}"), application: format!("a{i}"), format: "inviter".into(), ..Question::default() }).collect())
+    }
+
+    #[test]
+    fn vingt_publications_au_moins_avant_chaque_question() {
+        // Avec toutes les autres cartes en concurrence, puis seules.
+        let charge = Ajouts {
+            jeux: (0..40).map(jeu).collect(),
+            decouvrir: (100..140).map(f).collect(),
+            partenaires: partenaires(9),
+            applications: vec!["afrolang", "rootstree", "afrozmarket", "humantech", "ideaforces"],
+            bienvenue: true,
+            questions: questions(12),
+            ..Ajouts::default()
+        };
+        for (ajouts, attendu) in [(charge, 5), (Ajouts { questions: questions(12), ..Ajouts::default() }, 5)] {
+            let s = intercaler(rangees(110), ajouts, &Reglage::default());
+            let avant: Vec<usize> = positions(&s, |e| matches!(e, Element::Question(_)))
+                .into_iter()
+                .map(|i| s[..i].iter().filter(|e| !e.est_ajout()).count())
+                .collect();
+            assert_eq!(avant.len(), attendu, "{avant:?}");
+            assert!(avant[0] >= 20 && avant.windows(2).all(|w| w[1] - w[0] >= 20), "{avant:?}");
+        }
+    }
+
+    #[test]
+    fn pas_de_question_a_cote_d_une_nouvelle_grave() {
+        let mut fil = rangees(30);
+        for r in &mut fil[18..24] {
+            r.fiche.texte = normaliser("Le décès de notre oncle");
+        }
+        let s = intercaler(fil, Ajouts { questions: questions(3), ..Ajouts::default() }, &Reglage::default());
+        let i = positions(&s, |e| matches!(e, Element::Question(_)));
+        assert_eq!(i, vec![25], "elle attend d'être loin des six annonces");
+    }
+
     #[test]
     fn cadences_de_la_maquette() {
         let ajouts = Ajouts {
@@ -779,6 +845,7 @@ mod tests {
             bienvenue: true,
             profil: true,
             engager: true,
+            questions: questions(6),
         };
         let s = intercaler(rangees(80), ajouts, &Reglage::default());
         for w in s.windows(2) {

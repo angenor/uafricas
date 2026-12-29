@@ -1,5 +1,5 @@
 -- ============================================================================
--- 104 : proposer un modérateur pour une salle publique d'AfroLang
+-- 111 : proposer un modérateur pour une salle publique d'AfroLang
 -- ============================================================================
 --
 -- Un membre se propose, ou propose un autre membre, pour modérer une salle.

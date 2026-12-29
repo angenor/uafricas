@@ -932,5 +932,33 @@
   "haut_du_fil": {
     "libelle": "Back to top",
     "aria": "Back to the top of the feed"
+  },
+  "questions": {
+    "moins": "Fewer questions like this",
+    "mon_profil": "My profile",
+    "entendu": "Understood: fewer questions about {nom}.",
+    "un_mot": "Type a word",
+    "un_pays": "Type a country",
+    "chercher": "Search",
+    "rien": "Nothing found for “{terme}”.",
+    "trouves": "{n} result | {n} results",
+    "avis": "{n} notice mentions this school. | {n} notices mention this school.",
+    "erreur": "That didn’t go through. Try again.",
+    "pays_inconnu": "We didn’t recognise this country. Check the spelling.",
+    "votre_mot": "Write your answer",
+    "publier": "Review and publish",
+    "voix": "{n} vote | {n} votes",
+    "mon_choix": "your choice",
+    "profil": {
+      "surtitre": "So we can speak to you better",
+      "titre": "Where are you answering from?",
+      "aide": "The feed will ask you questions that suit you. Nobody else sees this choice, and you can tick two.",
+      "continent": "I live in Africa",
+      "diaspora": "I am from the diaspora",
+      "afrodescendant": "I am of African descent",
+      "enregistrer": "Save",
+      "rien_dire": "Prefer not to say",
+      "merci": "Noted. The next questions will take it into account."
+    }
   }
 }

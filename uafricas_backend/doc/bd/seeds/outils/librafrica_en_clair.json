@@ -1,0 +1,92 @@
+[
+ {
+  "travail": "ravins-kinshasa",
+  "phrase": "Le ravinement urbain résulte principalement de la concentration du ruissellement induite par les aménagements anthropiques.",
+  "choix": [
+   {
+    "texte": "Les rues et les caniveaux envoient l’eau au même endroit, et elle creuse.",
+    "verdict": "juste"
+   },
+   {
+    "texte": "Toutes les rues de Kinshasa finiront en ravin.",
+    "verdict": "trop fort"
+   },
+   {
+    "texte": "Il pleut plus qu’avant à Kinshasa.",
+    "verdict": "à côté"
+   }
+  ]
+ },
+ {
+  "travail": "gandiol",
+  "phrase": "Les transferts monétaires des migrants soutiennent la capacité d’adaptation des ménages.",
+  "choix": [
+   {
+    "texte": "L’argent envoyé par ceux qui partent aide la famille à tenir.",
+    "verdict": "juste"
+   },
+   {
+    "texte": "Il faut partir pour s’en sortir.",
+    "verdict": "trop fort"
+   },
+   {
+    "texte": "Les banques prêtent davantage aux familles.",
+    "verdict": "à côté"
+   }
+  ]
+ },
+ {
+  "travail": "arbres-maradi",
+  "phrase": "En l’absence de structure de surveillance, la densité ligneuse peut régresser fortement.",
+  "choix": [
+   {
+    "texte": "Si personne ne veille sur les arbres, on peut en perdre beaucoup.",
+    "verdict": "juste"
+   },
+   {
+    "texte": "Sans comité, aucun arbre ne pousse.",
+    "verdict": "trop fort"
+   },
+   {
+    "texte": "Il faut planter plus d’arbres.",
+    "verdict": "à côté"
+   }
+  ]
+ },
+ {
+  "travail": "cordons-pierreux",
+  "phrase": "L’apport de matière organique conditionne l’efficacité des ouvrages antiérosifs.",
+  "choix": [
+   {
+    "texte": "Les pierres retiennent l’eau, mais il faut aussi nourrir le sol.",
+    "verdict": "juste"
+   },
+   {
+    "texte": "Le compost remplace les pierres.",
+    "verdict": "trop fort"
+   },
+   {
+    "texte": "Les pierres sont trop lourdes.",
+    "verdict": "à côté"
+   }
+  ]
+ },
+ {
+  "travail": "gratuite-sahel",
+  "phrase": "La gratuité accroît durablement le recours aux soins, sans effet significatif sur l’état nutritionnel.",
+  "choix": [
+   {
+    "texte": "Les enfants vont plus souvent au centre de santé, mais ils ne sont pas mieux nourris pour autant.",
+    "verdict": "juste"
+   },
+   {
+    "texte": "La gratuité ne sert à rien.",
+    "verdict": "trop fort"
+   },
+   {
+    "texte": "Les centres de santé sont trop petits.",
+    "verdict": "à côté"
+   }
+  ]
+ }
+]

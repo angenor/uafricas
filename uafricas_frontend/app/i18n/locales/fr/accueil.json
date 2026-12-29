@@ -932,5 +932,33 @@
   "haut_du_fil": {
     "libelle": "Haut du fil",
     "aria": "Revenir en haut du fil"
+  },
+  "questions": {
+    "moins": "Moins de questions comme celle-ci",
+    "mon_profil": "Mon profil",
+    "entendu": "Entendu : moins de questions sur {nom}.",
+    "un_mot": "Tapez un mot",
+    "un_pays": "Tapez un pays",
+    "chercher": "Chercher",
+    "rien": "Rien trouvé pour « {terme} ».",
+    "trouves": "{n} résultat | {n} résultats",
+    "avis": "{n} avis cite cette école. | {n} avis citent cette école.",
+    "erreur": "L’envoi n’a pas abouti. Réessayez.",
+    "pays_inconnu": "Ce pays n’a pas été reconnu. Vérifiez l’orthographe.",
+    "votre_mot": "Écrivez votre réponse",
+    "publier": "Relire et publier",
+    "voix": "{n} voix | {n} voix",
+    "mon_choix": "votre choix",
+    "profil": {
+      "surtitre": "Pour mieux vous parler",
+      "titre": "D’où nous répondez-vous ?",
+      "aide": "Le fil vous posera des questions qui vous ressemblent. Personne d’autre ne voit ce choix, et vous pouvez en cocher deux.",
+      "continent": "Je vis en Afrique",
+      "diaspora": "Je suis de la diaspora",
+      "afrodescendant": "Je suis afrodescendant ou afrodescendante",
+      "enregistrer": "Enregistrer",
+      "rien_dire": "Ne rien dire",
+      "merci": "C’est noté. Les prochaines questions en tiendront compte."
+    }
   }
 }

@@ -216,8 +216,9 @@ export const useAuth = () => {
       userStore.setAuth(utilisateur, access_token, newRefreshToken)
       return true
     }
-    catch {
-      userStore.clearUser()
+    catch (e) {
+      // Sans réseau, la session n'est pas finie : seul un refus du serveur la ferme.
+      if ((e as { status?: number })?.status) userStore.clearUser()
       return false
     }
   }

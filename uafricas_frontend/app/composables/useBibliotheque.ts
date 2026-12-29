@@ -7,7 +7,8 @@ export interface LivreAPI {
   slug: string | null
   description: string
   image_couverture_url: string | null
-  document_pdf_url: string
+  /** Vide pour un titre qui n'a qu'un lien, ou seulement sur papier. */
+  document_pdf_url: string | null
   type_document: string
   acces: string
   info_auteur: string
@@ -44,18 +45,6 @@ export interface LivreFiltres {
   par_page?: number
 }
 
-/** Donnees du formulaire d'ajout */
-export interface LivreFormData {
-  titre: string
-  description: string
-  type: string
-  acces: string
-  auteurBiblio: string
-  datePublication: string
-  rapport: string
-  consent: boolean
-}
-
 /**
  * Clés i18n des types de document (la VALEUR reste celle envoyée à l'API,
  * seul le libellé passe par `t()` à l'affichage).
@@ -82,18 +71,6 @@ function mapperAccesFrontend(accesDb: string): string {
   }
 }
 
-/** Mapper l'acces frontend vers la valeur DB */
-function mapperAccesDb(accesFrontend: string): string {
-  switch (accesFrontend) {
-    case 'Lecture':
-      return 'lecture_seule'
-    case 'Téléchargeable':
-      return 'lecture_telechargement'
-    default:
-      return accesFrontend
-  }
-}
-
 /** Transformer les URLs relatives en URLs absolues */
 function mapperUrlsLivre(livre: LivreAPI, apiBase: string): LivreAPI {
   return {
@@ -101,7 +78,7 @@ function mapperUrlsLivre(livre: LivreAPI, apiBase: string): LivreAPI {
     image_couverture_url: livre.image_couverture_url
       ? `${apiBase}${livre.image_couverture_url}`
       : null,
-    document_pdf_url: livre.document_pdf_url.startsWith('http')
+    document_pdf_url: !livre.document_pdf_url || livre.document_pdf_url.startsWith('http')
       ? livre.document_pdf_url
       : `${apiBase}${livre.document_pdf_url}`,
     acces: mapperAccesFrontend(livre.acces),
@@ -112,6 +89,21 @@ export const useBibliotheque = () => {
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBaseUrl as string
   const { t } = useI18n({ useScope: 'global' })
+  const userStore = useUserStore()
+  const { refreshAccessToken } = useAuth()
+
+  /** Dépôt et retrait exigent un compte ; le jeton est renouvelé une fois sur 401. */
+  const appelMembre = async <T>(chemin: string, options: { method: 'POST' | 'DELETE', body: FormData | object }): Promise<T> => {
+    const lancer = () => $fetch<T>(`${apiBase}${chemin}`, {
+      ...options,
+      headers: userStore.accessToken ? { Authorization: `Bearer ${userStore.accessToken}` } : {},
+    }) as Promise<T>
+    try { return await lancer() }
+    catch (e: any) {
+      if ((e?.status ?? e?.statusCode) === 401 && await refreshAccessToken()) return await lancer()
+      throw e
+    }
+  }
 
   const chargement = ref(false)
   const erreur = ref<string | null>(null)
@@ -184,58 +176,6 @@ export const useBibliotheque = () => {
   }
 
   /**
-   * Creer un nouveau livre avec upload de fichiers
-   */
-  const creerLivre = async (
-    formData: LivreFormData,
-    imageFichier: File | null,
-    pdfFichier: File,
-  ): Promise<LivreAPI | null> => {
-    chargement.value = true
-    erreur.value = null
-
-    try {
-      const data = new FormData()
-      data.append('titre', formData.titre)
-      data.append('description', formData.description)
-      data.append('type_document', formData.type)
-      data.append('acces', mapperAccesDb(formData.acces))
-      data.append('info_auteur', formData.auteurBiblio)
-      data.append('date_publication', formData.datePublication)
-      data.append('rapport_auteur', formData.rapport)
-      data.append('acceptation_diffusion', String(formData.consent))
-
-      if (imageFichier) {
-        data.append('image', imageFichier)
-      }
-      data.append('document', pdfFichier)
-
-      const reponse = await $fetch<ApiResponse<LivreAPI>>(
-        `${apiBase}/api/livres`,
-        {
-          method: 'POST',
-          body: data,
-        },
-      )
-
-      if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || t('bibliotheque.erreurs.creation_livre'))
-      }
-
-      return mapperUrlsLivre(reponse.data, apiBase)
-    }
-    catch (e: any) {
-      const message = e?.data?.error || e?.message || t('bibliotheque.erreurs.reseau')
-      erreur.value = message
-      console.error('Erreur creerLivre:', e)
-      return null
-    }
-    finally {
-      chargement.value = false
-    }
-  }
-
-  /**
    * Supprimer un livre (suppression douce)
    */
   const supprimerLivre = async (id: string): Promise<boolean> => {
@@ -243,10 +183,7 @@ export const useBibliotheque = () => {
     erreur.value = null
 
     try {
-      const reponse = await $fetch<ApiResponse<null>>(
-        `${apiBase}/api/livres/${id}`,
-        { method: 'DELETE' },
-      )
+      const reponse = await appelMembre<ApiResponse<null>>(`/api/livres/${id}`, { method: 'DELETE', body: {} })
 
       return reponse.success
     }
@@ -266,7 +203,6 @@ export const useBibliotheque = () => {
     erreur: readonly(erreur),
     listerLivres,
     obtenirLivre,
-    creerLivre,
     supprimerLivre,
   }
 }

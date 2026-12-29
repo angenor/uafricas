@@ -932,5 +932,33 @@
   "haut_du_fil": {
     "libelle": "Haut du fil",
     "aria": "Revenir en haut du fil"
+  },
+  "questions": {
+    "moins": "Mituna moke ya ndenge oyo",
+    "mon_profil": "Profil na ngai",
+    "entendu": "Toyoki: mituna moke na ntina ya {nom}.",
+    "un_mot": "Koma liloba",
+    "un_pays": "Koma ekolo",
+    "chercher": "Koluka",
+    "rien": "Tozwi eloko te mpo na « {terme} ».",
+    "trouves": "Eyano {n} | Biyano {n}",
+    "avis": "Liyebisi {n} etangi eteyelo oyo. | Mayebisi {n} etangi eteyelo oyo.",
+    "erreur": "Etindami te. Meka lisusu.",
+    "pays_inconnu": "Toyebi ekolo oyo te. Tala soki okomi malamu.",
+    "votre_mot": "Koma eyano na yo",
+    "publier": "Tanga lisusu mpe bimisa",
+    "voix": "Vote {n} | Bavote {n}",
+    "mon_choix": "oyo oponi",
+    "profil": {
+      "surtitre": "Mpo toloba na yo malamu",
+      "titre": "Ozali koyanola wapi?",
+      "aide": "Bakotuna yo mituna oyo ebongi na yo. Moto mosusu akomona te oyo oponi, mpe okoki kopona mibale.",
+      "continent": "Nafandaka na Afrika",
+      "diaspora": "Nazali moto ya diaspora",
+      "afrodescendant": "Nazali mokitani ya Afrika",
+      "enregistrer": "Bomba",
+      "rien_dire": "Nalingi koloba te",
+      "merci": "Tokomi yango. Mituna oyo ekoya ekolanda yango."
+    }
   }
 }

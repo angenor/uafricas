@@ -28,21 +28,9 @@
     }
   },
   "numerique": {
-    "titre_page": "Librafrica: Ɗakin karatu na intanet | AfricanS",
-    "meta_description": "Ku sami dubban littattafai da takardun Afirka.",
     "sous_titre": "Duk ilimi game da Afirka, a kusa da hannunku",
-    "aide": "Mene ne Librafrica?",
-    "deposer": "Ɗora takarda",
-    "rechercher_sr": "Bincika takarda",
-    "recherche_placeholder": "Take, marubuci, kalmar bincike…",
-    "cliquer_consulter": "Danna don dubawa",
     "lecture_seule": "Karatu kawai",
     "telechargeable": "Ana iya saukewa",
-    "aucun_document": "Ba a sami takarda ba",
-    "aucun_document_aide": "Ku gwada wata kalmar bincike ko wani nau'in takarda.",
-    "contribuer_titre": "Ba da gudummawa",
-    "contribuer_texte": "Kundin bincike, digirin digirgir, rahoto, nazari ko wallafa: ku ɗora ayyukanku don mutane da yawa su same su.",
-    "erreur_creation": "Kuskure yayin ƙirƙirar takardar.",
     "recits": {
       "titre": "Labarun ɗakunan karatu masu rai",
       "texte": "Muryoyin masu ɗauke da tarihi, an naɗa su da izininsu a Humantech.",
@@ -60,54 +48,6 @@
     "these": "Kundin digirin digirgir",
     "memoire": "Kundin bincike",
     "autre": "Wani"
-  },
-  "rapports": {
-    "auteur": "Marubuci",
-    "co_auteur": "Abokin rubutu",
-    "aucun": "Babu"
-  },
-  "depot": {
-    "titre": "Ɗora takarda",
-    "sous_titre": "Mataki {n} cikin {total}: {etape}",
-    "etapes_aria": "Matakan ɗorawa",
-    "utilisateur": "Mai amfani",
-    "etapes": {
-      "document": "Takardar",
-      "classement": "Rarrabawa",
-      "auteur": "Marubucin"
-    },
-    "champs": {
-      "titre": "Taken takardar *",
-      "titre_placeholder": "Shigar da take",
-      "description": "Bayani *",
-      "description_placeholder": "Ku bayyana abin da takardar ta ƙunsa",
-      "pdf": "Takardar PDF *",
-      "televerser": "Danna don ɗorawa",
-      "couverture": "Hoton bango",
-      "facultative": "Na zaɓi",
-      "type": "Nau'in takarda *",
-      "type_choisir": "Zaɓi nau'i",
-      "acces": "Samun dama *",
-      "acces_choisir": "Zaɓi nau'in samun dama",
-      "date": "Kwanan watan wallafa *",
-      "auteur": "Bayani game da marubuci *",
-      "auteur_placeholder": "Tarihin rayuwa da bayani game da marubuci",
-      "rapport": "Alaƙarku da takardar",
-      "rapport_choisir": "Zaɓi alaƙarku",
-      "consentement": "Ni {nom}, na yarda a yaɗa wannan wallafa."
-    },
-    "manques": {
-      "titre": "Ana buƙatar taken takardar.",
-      "description": "Ana buƙatar bayani.",
-      "pdf": "Ana buƙatar takardar PDF.",
-      "type": "Zaɓi nau'in takarda.",
-      "acces": "Zaɓi nau'in samun dama.",
-      "date": "Ana buƙatar kwanan watan wallafa.",
-      "auteur": "Ana buƙatar bayani game da marubuci.",
-      "consentement": "Dole ku yarda a yaɗa wannan wallafa."
-    },
-    "envoi_en_cours": "Ana aikawa…",
-    "deposer": "Ɗora"
   },
   "humaine": {
     "titre_page": "Humantech: Ɗakunan karatu na mutane | AfricanS",
@@ -211,7 +151,6 @@
     "reseau": "Kuskuren hanyar sadarwa",
     "chargement_livres": "Kuskure yayin lodawar littattafai",
     "livre_introuvable": "Ba a sami littafin ba",
-    "creation_livre": "Kuskure yayin ƙirƙirar littafin",
     "chargement_biblios": "Kuskure yayin lodawar ɗakunan karatu na mutane",
     "biblio_introuvable": "Ba a sami ɗakin karatu na mutum ba",
     "inscription": "Kuskure yayin rajista",

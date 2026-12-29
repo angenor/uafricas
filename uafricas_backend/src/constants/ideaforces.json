@@ -117,6 +117,10 @@
    "nom": "Culture, création et patrimoine"
   },
   {
+   "id": "mentalites",
+   "nom": "Décolonisation des mentalités et des pratiques"
+  },
+  {
    "id": "autres",
    "nom": "Les défis que vous proposez"
   }
@@ -1801,6 +1805,98 @@
   {
    "titre": "Apprendre l’histoire de toute l’Afrique",
    "theme": "unite"
+  },
+  {
+   "titre": "Valoriser les noms et les prénoms africains",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "La langue du colonisateur comme preuve d’intelligence",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "L’enfant puni pour avoir parlé sa langue",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "Les mots qui rabaissent",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "Les savoirs locaux jugés inférieurs",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "Les penseurs africains absents des programmes",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "La recherche sur l’Afrique décidée ailleurs",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "Le diplôme étranger préféré au diplôme du pays",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "Croire que ce qui vient d’ailleurs est toujours meilleur",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "Nos aliments vus comme une nourriture de pauvre",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "Les cheveux naturels mal vus à l’école et au travail",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "Les tenues africaines au bureau et à l’école",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "Des héros africains pour nos enfants",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "Une administration faite pour commander",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "Les lois héritées de la colonisation",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "La palabre et nos façons de décider ensemble",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "Les noms de rues et les monuments coloniaux",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "L’expert étranger écouté avant celui du pays",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "Réussir, est-ce forcément partir ?",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "Attendre la solution de l’extérieur",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "Les divisions entre peuples durcies par la colonisation",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "Les spiritualités africaines traitées avec mépris",
+   "theme": "mentalites"
+  },
+  {
+   "titre": "Garder ce qui élève, changer ce qui blesse",
+   "theme": "mentalites"
   }
  ],
  "pays": [

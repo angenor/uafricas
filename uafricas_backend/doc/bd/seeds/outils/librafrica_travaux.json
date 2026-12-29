@@ -1,0 +1,1173 @@
+[
+ {
+  "id": "ravins-kinshasa",
+  "titre": "Les villes d’Afrique centrale balafrées par l’érosion ravinante : inventaire cartographique et impact socio-économique à Kinshasa (RDC)",
+  "titreCourt": "Les ravins de Kinshasa",
+  "type": "communication",
+  "domaine": "ville",
+  "auteurs": "Fils Makanzu et cinq co-auteurs",
+  "annee": 2013,
+  "lieu": "Kinshasa",
+  "pays": "cd",
+  "gardeA": "Liège",
+  "minute": {
+   "probleme": "La ville haute de Kinshasa se creuse. Les ravins menacent les maisons et les rues.",
+   "trouve": "308 ravins comptés sur des images de 2006 et 2007, soit 95 km au total. 95 % sont liés aux aménagements : routes, caniveaux, bassins qui débordent.",
+   "enFaire": "Avant de tracer une rue ou un caniveau sur une pente de sable, demander où ira l’eau."
+  },
+  "limite": "Images de 2006 et 2007. Le nombre a changé depuis.",
+  "parMetier": {
+   "mairie": "Avant de tracer une rue en pente, exiger le trajet de l’eau.",
+   "admin": "Croiser la carte des ravins avec les permis de construire.",
+   "dev": "Commencer par l’eau des rues, pas par le trou.",
+   "asso": "Repérer où l’eau se rassemble dans le quartier quand il pleut."
+  },
+  "depot": "ORBi, Université de Liège",
+  "lien": "https://orbi.uliege.be/handle/2268/156890",
+  "deviner": {
+   "q": "Combien de ravins dans la ville haute de Kinshasa, sur les images de 2006 et 2007 ?",
+   "min": 0,
+   "max": 600,
+   "pas": 1,
+   "r": 308,
+   "tol": 60,
+   "u": "ravins"
+  },
+  "relu": false,
+  "cote": "CD 711 MAK 2013",
+  "rayon": "etude",
+  "carte": [
+   517.8,
+   475.1
+  ],
+  "echelle": "ville",
+  "forme": "html",
+  "territoires": [
+   "cd"
+  ]
+ },
+ {
+  "id": "ravins-satellite",
+  "titre": "Étude du développement des ravins urbains à Kinshasa à l’aide d’images satellites",
+  "titreCourt": "Prévoir un ravin",
+  "type": "master",
+  "domaine": "ville",
+  "auteurs": "Louise Courbe",
+  "annee": 2023,
+  "lieu": "Kinshasa",
+  "pays": "cd",
+  "gardeA": "Liège",
+  "minute": {
+   "probleme": "Chaque année, de nouveaux ravins s’ouvrent à Kinshasa, et les anciens grandissent.",
+   "trouve": "L’eau de pluie se concentre le long des rues et des chemins. La taille d’un ravin se prévoit avec son âge et la pluie tombée au-delà de 13 mm.",
+   "enFaire": "Noter les grosses pluies et l’âge du ravin de son quartier, pour alerter plus tôt."
+  },
+  "limite": "30 ravins suivis, sur plusieurs centaines.",
+  "parMetier": {
+   "mairie": "Suivre la pluie et l’âge des ravins pour alerter plus tôt.",
+   "asso": "Noter la date d’ouverture du ravin et les grosses pluies."
+  },
+  "depot": "MatheO, Université de Liège",
+  "lien": "https://matheo.uliege.be/bitstream/2268.2/18671/15/Memoire_Louise_Courbe.pdf",
+  "deviner": null,
+  "relu": false,
+  "cote": "CD 711 COU 2023",
+  "rayon": "etude",
+  "carte": [
+   517.8,
+   475.1
+  ],
+  "echelle": "ville",
+  "forme": "pdf",
+  "territoires": [
+   "cd"
+  ]
+ },
+ {
+  "id": "gandiol",
+  "titre": "Érosion côtière au nord du Sénégal : migrations et stratégies d’adaptation. Étude de cas dans la commune rurale de Gandiol",
+  "titreCourt": "Partir de Gandiol, pour y rester",
+  "type": "doctorat",
+  "domaine": "migr",
+  "auteurs": "Loïc Brüning",
+  "annee": 2022,
+  "lieu": "Gandiol",
+  "pays": "sn",
+  "gardeA": "Neuchâtel",
+  "minute": {
+   "probleme": "Depuis l’ouverture de la brèche, la mer avance et le sel monte. Pêche, champs et élevage reculent.",
+   "trouve": "Beaucoup d’hommes partent. L’argent qu’ils envoient aide la famille à s’adapter, mais le travail des femmes augmente.",
+   "enFaire": "Dans un projet pour Gandiol, compter aussi le travail de celles qui restent."
+  },
+  "limite": "Enquête par entretiens. Elle ne donne pas de pourcentage.",
+  "parMetier": {
+   "mairie": "Prévoir une place pour les femmes qui portent seules la maison.",
+   "dev": "Compter le travail des femmes avant d’ajouter une activité.",
+   "asso": "Parler de l’argent envoyé : à quoi sert-il, et qui décide ?"
+  },
+  "depot": "Libra, Université de Neuchâtel",
+  "lien": "https://libra.unine.ch/bitstreams/2b5f4410-e178-4021-9d1b-dcb030948b25/download",
+  "deviner": null,
+  "relu": false,
+  "cote": "SN 304 BRU 2022",
+  "rayon": "etude",
+  "carte": [
+   428.7,
+   417.7
+  ],
+  "echelle": "ville",
+  "forme": "pdf",
+  "territoires": [
+   "sn"
+  ]
+ },
+ {
+  "id": "nappe-saloum",
+  "titre": "Étude de la relation eaux de surface-eaux souterraines dans un contexte de changements climatiques dans la zone sud du bassin du Saloum (Sénégal)",
+  "titreCourt": "Le sel sous le Saloum",
+  "type": "doctorat",
+  "domaine": "eau",
+  "auteurs": "Ndeye Maguette Dieng Ndao",
+  "annee": 2017,
+  "lieu": "Sud du Saloum",
+  "pays": "sn",
+  "gardeA": "Liège",
+  "minute": {
+   "probleme": "Dans le sud du Saloum, une partie de l’eau sous la terre est salée.",
+   "trouve": "Le sel vient de la mer et du fleuve Saloum. L’eau pompée est passée de 370 m³ par jour en 1974 à plus de 8 500 en 2012. Le retour des pluies a aidé la nappe à remonter.",
+   "enFaire": "Avant de creuser un forage près de la côte ou du fleuve, mesurer le sel."
+  },
+  "limite": "Un modèle de la région, pas une mesure puits par puits.",
+  "parMetier": {
+   "mairie": "Exiger une mesure du sel avant chaque forage.",
+   "admin": "Suivre ensemble la pluie, le pompage et le sel.",
+   "asso": "Demander une analyse du puits : le goût ne suffit pas."
+  },
+  "depot": "ORBi, Université de Liège",
+  "lien": "https://orbi.uliege.be/bitstream/2268/215408/1/Manuscript_Th%C3%A8ss_Maguette%20Dieng%20Ndao.pdf",
+  "deviner": {
+   "q": "Au sud du Saloum, on pompait 370 m³ d’eau par jour en 1974. Et en 2012 ?",
+   "min": 0,
+   "max": 12000,
+   "pas": 100,
+   "r": 8500,
+   "tol": 1500,
+   "u": "m³ par jour"
+  },
+  "relu": false,
+  "cote": "SN 363 NDA 2017",
+  "rayon": "etude",
+  "carte": [
+   429.4,
+   423.5
+  ],
+  "echelle": "region",
+  "forme": "pdf",
+  "territoires": [
+   "sn"
+  ]
+ },
+ {
+  "id": "arbres-maradi",
+  "titre": "Impact des modes de gestion de la régénération naturelle assistée des ligneux sur la résilience des écosystèmes au centre-sud du Niger",
+  "titreCourt": "Qui veille sur les arbres ?",
+  "type": "article",
+  "domaine": "champs",
+  "auteurs": "Issoufou Baggnian et co-auteurs",
+  "annee": 2013,
+  "lieu": "Maradi et Zinder",
+  "pays": "ne",
+  "gardeA": "Niamey",
+  "minute": {
+   "probleme": "Au Niger, des paysans laissent repousser les arbres dans leurs champs. Vont-ils durer ?",
+   "trouve": "À El Guiéza, avec un comité de village, on passe de 60 à 109 arbres par hectare. Dans un site de Zinder sans comité ni chef engagé, on tombe de 360 à 65.",
+   "enFaire": "Avant de compter les arbres, décider qui veille sur eux."
+  },
+  "limite": "Quelques sites, suivis de 2005 à 2012.",
+  "parMetier": {
+   "mairie": "Reconnaître par écrit ceux qui surveillent les arbres.",
+   "dev": "Financer le comité de village, pas seulement les arbres.",
+   "asso": "Choisir ensemble qui veille, et le dire à tous."
+  },
+  "depot": "African Journals Online",
+  "lien": "https://ajol.info/index.php/jab/article/view/98819/88078",
+  "deviner": {
+   "q": "Un site près de Zinder comptait 360 arbres par hectare en 2005. Personne n’était chargé d’y veiller. Combien en 2012 ?",
+   "min": 0,
+   "max": 600,
+   "pas": 5,
+   "r": 65,
+   "tol": 35,
+   "u": "arbres par hectare"
+  },
+  "relu": false,
+  "cote": "NE 630 BAG 2013",
+  "rayon": "etude",
+  "carte": [
+   494.8,
+   424.6
+  ],
+  "echelle": "region",
+  "forme": "html",
+  "territoires": [
+   "ne"
+  ]
+ },
+ {
+  "id": "cordons-pierreux",
+  "titre": "Rôle des nutriments dans le succès des techniques de conservation des eaux et des sols (cordons pierreux, bandes enherbées, zaï et demi-lunes) au Burkina Faso",
+  "titreCourt": "Les pierres et le compost",
+  "type": "article",
+  "domaine": "champs",
+  "auteurs": "Robert Zougmoré et co-auteurs",
+  "annee": 2004,
+  "lieu": "Burkina Faso",
+  "pays": "bf",
+  "gardeA": "Marseille",
+  "minute": {
+   "probleme": "La pluie emporte la terre des champs. Des lignes de pierres la retiennent. Est-ce assez ?",
+   "trouve": "Les cordons de pierres freinent l’eau de 53 %. Avec du compost, le sorgho donne 106 % de grain en plus. Il faut retenir l’eau et nourrir le sol.",
+   "enFaire": "Poser les pierres et préparer le compost la même saison."
+  },
+  "limite": "Des essais agricoles. Chaque sol répond à sa façon.",
+  "parMetier": {
+   "dev": "Proposer les pierres et le compost ensemble.",
+   "asso": "Préparer le compost avant la saison des travaux.",
+   "entre": "Préparer du compost là où l’on pose des cordons de pierres."
+  },
+  "depot": "Horizon, IRD",
+  "lien": "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/divers09-00/010033564.pdf",
+  "deviner": {
+   "q": "Des cordons de pierres, avec du compost. Combien de grain de sorgho en plus ?",
+   "min": 0,
+   "max": 200,
+   "pas": 1,
+   "r": 106,
+   "tol": 20,
+   "u": "% de plus"
+  },
+  "relu": false,
+  "cote": "BF 630 ZOU 2004",
+  "rayon": "etude",
+  "carte": [
+   468.8,
+   428.2
+  ],
+  "echelle": "pays",
+  "forme": "pdf",
+  "territoires": [
+   "bf"
+  ]
+ },
+ {
+  "id": "zai-bam",
+  "titre": "Adaptation aux changements climatiques : l’impact du zaï et des semences améliorées sur le rendement du sorgho dans les villages de Loaga et Sika (province du Bam)",
+  "titreCourt": "Le zaï à Loaga et Sika",
+  "type": "fin",
+  "domaine": "champs",
+  "auteurs": "Nidjaro Xavier Gnoumou",
+  "annee": 2016,
+  "lieu": "Province du Bam",
+  "pays": "bf",
+  "gardeA": "Bobo-Dioulasso",
+  "minute": null,
+  "limite": null,
+  "parMetier": {},
+  "depot": "BEEP, Université polytechnique de Bobo-Dioulasso",
+  "lien": "https://beep.ird.fr/collect/upb/index/assoc/IDR-2016-GNO-ADA/IDR-2016-GNO-ADA.pdf",
+  "deviner": null,
+  "relu": false,
+  "cote": "BF 630 GNO 2016",
+  "rayon": "etude",
+  "carte": [
+   470.6,
+   425.1
+  ],
+  "echelle": "region",
+  "forme": "pdf",
+  "territoires": [
+   "bf"
+  ]
+ },
+ {
+  "id": "dechets-yaounde",
+  "titre": "Déchets solides ménagers de la ville de Yaoundé (Cameroun) : de la gestion linéaire vers une économie circulaire",
+  "titreCourt": "La seconde vie des déchets",
+  "type": "doctorat",
+  "domaine": "ville",
+  "auteurs": "Jules Raymond Ngambi",
+  "annee": 2015,
+  "lieu": "Yaoundé",
+  "pays": "cm",
+  "gardeA": "Le Mans",
+  "minute": {
+   "probleme": "À Yaoundé, on ramasse, on transporte et on enterre les déchets. Peut-on faire mieux ?",
+   "trouve": "Un autre circuit existe déjà : des gens récupèrent, réparent, compostent et recyclent, avec ou sans statut.",
+   "enFaire": "Inviter les récupérateurs quand la ville décide du ramassage."
+  },
+  "limite": "La situation d’avant 2015.",
+  "parMetier": {
+   "mairie": "Inviter les récupérateurs quand on écrit le contrat de ramassage.",
+   "entre": "Regarder ce qui se récupère déjà : c’est là que naît un métier."
+  },
+  "depot": "theses.fr",
+  "lien": "https://www.theses.fr/2015LEMA3001",
+  "deviner": null,
+  "relu": false,
+  "cote": "CM 711 NGA 2015",
+  "rayon": "etude",
+  "carte": [
+   507.2,
+   452
+  ],
+  "echelle": "ville",
+  "forme": "html",
+  "territoires": [
+   "cm"
+  ]
+ },
+ {
+  "id": "precollecte-yaounde",
+  "titre": "Gestion durable des déchets solides ménagers dans la ville de Yaoundé : cas de la pré-collecte",
+  "titreCourt": "De la maison au bac",
+  "type": "master",
+  "domaine": "ville",
+  "auteurs": "Marie Thérèse Simo Tamo",
+  "annee": 2013,
+  "lieu": "Yaoundé",
+  "pays": "cm",
+  "gardeA": "Alexandrie",
+  "minute": {
+   "probleme": "Dans les quartiers enclavés, le camion ne passe pas. Qui porte les déchets jusqu’au bac ?",
+   "trouve": "Les règles n’ont pas prévu ce premier trajet. Le mémoire propose de le reconnaître, et d’adopter des tricycles à moteur.",
+   "enFaire": "Dans une ruelle étroite, essayer un tricycle avant de réclamer un camion."
+  },
+  "limite": "Une seule ville, en 2013.",
+  "parMetier": {
+   "mairie": "Écrire qui fait le trajet de la maison au bac.",
+   "entre": "Essayer un tricycle à moteur dans une ruelle étroite.",
+   "asso": "Compter les maisons que le camion n’atteint pas."
+  },
+  "depot": "DICAMES, Université Senghor",
+  "lien": "https://dicames.online/jspui/handle/20.500.12177/4029",
+  "deviner": null,
+  "relu": false,
+  "cote": "CM 711 TAM 2013",
+  "rayon": "etude",
+  "carte": [
+   507.2,
+   452
+  ],
+  "echelle": "ville",
+  "forme": "html",
+  "territoires": [
+   "cm"
+  ]
+ },
+ {
+  "id": "kibera-habitants",
+  "titre": "Community perception of slum upgrading initiatives in Soweto East, Kibera (Nairobi, Kenya)",
+  "titreCourt": "Ce que Kibera demande",
+  "type": "maitrise",
+  "domaine": "ville",
+  "auteurs": "Melanie MacDonald",
+  "annee": 2014,
+  "lieu": "Kibera, Nairobi",
+  "pays": "ke",
+  "gardeA": "Montréal",
+  "minute": {
+   "probleme": "Des projets améliorent Kibera. Qu’en pensent ceux qui y vivent ?",
+   "trouve": "Les habitants citent trois urgences : l’insécurité, l’assainissement et le logement.",
+   "enFaire": "Demander les priorités aux habitants avant de dessiner le projet."
+  },
+  "limite": "Un seul secteur de Kibera.",
+  "parMetier": {
+   "mairie": "Demander les priorités avant de dessiner le projet.",
+   "dev": "Commencer par la sécurité, les toilettes et le logement : le quartier l’a dit."
+  },
+  "depot": "eScholarship, Université McGill",
+  "lien": "https://escholarship.mcgill.ca/downloads/zp38wg781",
+  "deviner": null,
+  "relu": false,
+  "cote": "KE 711 MAC 2014",
+  "rayon": "etude",
+  "carte": [
+   578.1,
+   466.6
+  ],
+  "echelle": "ville",
+  "forme": "pdf",
+  "territoires": [
+   "ke"
+  ]
+ },
+ {
+  "id": "kibera-toilettes",
+  "titre": "Diverging perceptions on communal sanitation facilities: a case study of Kibera slum",
+  "titreCourt": "Deux avis sur les toilettes",
+  "type": "master",
+  "domaine": "sante",
+  "auteurs": "Rose Wambui Mathenge",
+  "annee": 2009,
+  "lieu": "Kibera, Nairobi",
+  "pays": "ke",
+  "gardeA": "Delft",
+  "minute": {
+   "probleme": "À Kibera, beaucoup de familles partagent les mêmes toilettes. Conviennent-elles ?",
+   "trouve": "Quatre modèles ont été étudiés. Ceux qui les fournissent et ceux qui les utilisent ne les voient pas de la même façon.",
+   "enFaire": "Faire juger les toilettes par les usagers avant d’en construire d’autres."
+  },
+  "limite": "Un seul quartier, en 2009.",
+  "parMetier": {
+   "mairie": "Prévoir l’entretien avec ceux qui utiliseront les toilettes.",
+   "dev": "Faire juger le modèle par les usagers avant de construire."
+  },
+  "depot": "SuSanA, UNESCO-IHE",
+  "lien": "https://susana.org/_resources/documents/default/2-740-mathengemscthesis2009.pdf",
+  "deviner": null,
+  "relu": false,
+  "cote": "KE 610 MAT 2009",
+  "rayon": "etude",
+  "carte": [
+   578.1,
+   466.6
+  ],
+  "echelle": "ville",
+  "forme": "pdf",
+  "territoires": [
+   "ke"
+  ]
+ },
+ {
+  "id": "lecture-haiti",
+  "titre": "Analyse des manuels scolaires homologués pour l’enseignement de la compréhension en lecture en français langue seconde au niveau de la 3e année de l’enseignement fondamental haïtien",
+  "titreCourt": "Lire sans comprendre",
+  "type": "maitrise",
+  "domaine": "ecole",
+  "auteurs": "Antony Louis",
+  "annee": 2015,
+  "lieu": "Haïti",
+  "pays": "ht",
+  "gardeA": "Montréal",
+  "minute": {
+   "probleme": "En Haïti, des enfants apprennent à lire en français, leur seconde langue. Comprennent-ils ?",
+   "trouve": "Les manuels de 3ᵉ année ne travaillent pas assez la compréhension. Un élève peut lire les mots sans saisir le sens.",
+   "enFaire": "Après chaque lecture, faire raconter l’histoire en créole."
+  },
+  "limite": "L’étude porte sur les manuels, pas sur les élèves.",
+  "parMetier": {
+   "admin": "Revoir ce que les manuels demandent aux élèves de comprendre.",
+   "prof": "Après chaque lecture, faire raconter l’histoire en créole.",
+   "asso": "À la maison, demander à l’enfant ce que l’histoire raconte."
+  },
+  "depot": "Archipel, UQAM",
+  "lien": "https://archipel.uqam.ca/8048",
+  "deviner": null,
+  "relu": false,
+  "cote": "HT 370 LOU 2015",
+  "rayon": "etude",
+  "carte": [
+   370.4,
+   426.4
+  ],
+  "echelle": "pays",
+  "forme": "html",
+  "territoires": [
+   "ht"
+  ]
+ },
+ {
+  "id": "champs-antananarivo",
+  "titre": "L’agriculture à Antananarivo (Madagascar) : une approche interdisciplinaire",
+  "titreCourt": "Des champs dans la capitale",
+  "type": "article",
+  "domaine": "champs",
+  "auteurs": "Équipe du programme ADURAA",
+  "annee": 2008,
+  "lieu": "Antananarivo",
+  "pays": "mg",
+  "gardeA": "Paris",
+  "minute": {
+   "probleme": "Antananarivo grandit sur ses rizières. À quoi servent les champs dans une capitale ?",
+   "trouve": "Ils donnent beaucoup de légumes et une part de riz. Ils retiennent aussi l’eau dans la plaine et la terre sur les collines.",
+   "enFaire": "Avant de remblayer une rizière, compter ce qu’elle évite."
+  },
+  "limite": "La qualité sanitaire de certains produits reste à vérifier.",
+  "parMetier": {
+   "mairie": "Avant de remblayer une rizière, compter ce qu’elle évite.",
+   "entre": "Nourrir au plus près : la ville mange ce qu’elle cultive."
+  },
+  "depot": "Natures Sciences Sociétés",
+  "lien": "https://hal.archives-ouvertes.fr/hal-01198128",
+  "deviner": null,
+  "relu": false,
+  "cote": "MG 630 ADU 2008",
+  "rayon": "etude",
+  "carte": [
+   608.3,
+   517
+  ],
+  "echelle": "ville",
+  "forme": "html",
+  "territoires": [
+   "mg"
+  ]
+ },
+ {
+  "id": "decentralisation-toure",
+  "titre": "La gouvernance locale à l’épreuve de la décentralisation : étude des effets sociopolitiques de la gestion foncière décentralisée au Sénégal",
+  "titreCourt": "Qui décide de la terre ?",
+  "type": "doctorat",
+  "domaine": "vie",
+  "auteurs": "El Hadj Touré",
+  "annee": 2009,
+  "lieu": "Sénégal rural",
+  "pays": "sn",
+  "gardeA": "Montréal",
+  "minute": {
+   "probleme": "L’État a confié la gestion des terres aux élus ruraux. Qu’est-ce que cela change dans les villages ?",
+   "trouve": "Chacun adapte les règles à sa façon, souvent hors des textes. Autour de la terre, les pouvoirs jouent d’influence, de conflits et d’alliances.",
+   "enFaire": "Dire en public qui attribue la terre, et comment."
+  },
+  "limite": "Une étude de terrain en milieu rural. Elle ne décrit pas les villes.",
+  "parMetier": {
+   "mairie": "Dire en public qui attribue la terre, et comment.",
+   "admin": "Regarder ce qui se fait, pas seulement ce que dit la loi.",
+   "dev": "Repérer les alliances locales avant d’appuyer un projet foncier.",
+   "asso": "Demander le registre des terres attribuées."
+  },
+  "depot": "ResearchGate, Université de Montréal",
+  "lien": "https://doi.org/10.13140/RG.2.2.28655.87203",
+  "deviner": null,
+  "relu": false,
+  "cote": "SN 352 TOU 2009",
+  "rayon": "etude",
+  "carte": [
+   434.2,
+   422.2
+  ],
+  "echelle": "pays",
+  "forme": "html",
+  "territoires": [
+   "sn"
+  ]
+ },
+ {
+  "id": "ngnith",
+  "titre": "Gestion foncière et décentralisation au Sénégal dans le contexte des acquisitions foncières à grande échelle : le cas de la commune de Ngnith dans le département de Dagana",
+  "titreCourt": "Ngnith et les grandes entreprises",
+  "type": "doctorat",
+  "domaine": "terre",
+  "auteurs": "Moustapha Cissé Fall",
+  "annee": 2017,
+  "lieu": "Ngnith, Dagana",
+  "pays": "sn",
+  "gardeA": "Bordeaux",
+  "minute": null,
+  "limite": null,
+  "parMetier": {},
+  "depot": "theses.fr",
+  "lien": "https://www.theses.fr/2017BOR30001",
+  "deviner": null,
+  "relu": false,
+  "cote": "SN 333 FAL 2017",
+  "rayon": "etude",
+  "carte": [
+   430.8,
+   417.5
+  ],
+  "echelle": "ville",
+  "forme": "html",
+  "territoires": [
+   "sn"
+  ]
+ },
+ {
+  "id": "participation-senegal",
+  "titre": "Gouvernance territoriale et participation citoyenne au Sénégal",
+  "titreCourt": "La voix des citoyens",
+  "type": "doctorat",
+  "domaine": "vie",
+  "auteurs": "Ndeye Samb",
+  "annee": 2014,
+  "lieu": "Sénégal",
+  "pays": "sn",
+  "gardeA": "Montpellier",
+  "minute": null,
+  "limite": null,
+  "parMetier": {},
+  "depot": "HAL, theses.hal.science",
+  "lien": "https://theses.hal.science/tel-01134413",
+  "deviner": null,
+  "relu": false,
+  "cote": "SN 352 SAM 2014",
+  "rayon": "etude",
+  "carte": [
+   434.2,
+   422.2
+  ],
+  "echelle": "pays",
+  "forme": "html",
+  "territoires": [
+   "sn"
+  ]
+ },
+ {
+  "id": "agendas-senegal",
+  "titre": "La mobilisation des acteurs dans les initiatives locales de mise en œuvre du développement durable : le cas des Agendas 21 locaux du Sénégal",
+  "titreCourt": "Agir ensemble dans quatre villes",
+  "type": "maitrise",
+  "domaine": "vie",
+  "auteurs": "Catherine Savard",
+  "annee": 2010,
+  "lieu": "Quatre villes du Sénégal",
+  "pays": "sn",
+  "gardeA": "Montréal",
+  "minute": {
+   "probleme": "Des villes sénégalaises ont voulu agir ensemble pour un développement durable. Qu’est-ce qui rassemble les gens ?",
+   "trouve": "L’enquête compare Guédiawaye, Tivaouane, Louga et Saint-Louis. Elle décrit les freins, les méthodes et ce qui mobilise.",
+   "enFaire": "Rassembler les acteurs avant d’écrire le plan."
+  },
+  "limite": "Une étude exploratoire, menée en 2007.",
+  "parMetier": {
+   "mairie": "Rassembler les acteurs avant d’écrire le plan.",
+   "dev": "Regarder qui était là au début, et qui est resté."
+  },
+  "depot": "Archipel, UQAM",
+  "lien": "https://archipel.uqam.ca/4444/",
+  "deviner": null,
+  "relu": false,
+  "cote": "SN 352 SAV 2010",
+  "rayon": "etude",
+  "carte": [
+   429.4,
+   419.1
+  ],
+  "echelle": "ville",
+  "forme": "html",
+  "territoires": [
+   "sn"
+  ]
+ },
+ {
+  "id": "gratuite-sahel",
+  "titre": "La gratuité des soins associée à l’amélioration de la qualité des soins est-elle efficace pour maintenir l’utilisation des services à long terme et améliorer la santé infantile au Burkina Faso ?",
+  "titreCourt": "Soigner gratuitement, et après ?",
+  "type": "doctorat",
+  "domaine": "sante",
+  "auteurs": "Y. S. David Zombré",
+  "annee": 2018,
+  "lieu": "Sahel burkinabè",
+  "pays": "bf",
+  "gardeA": "Montréal",
+  "minute": {
+   "probleme": "Soigner les enfants gratuitement, est-ce encore utile des années après ?",
+   "trouve": "L’usage des centres de santé a plus que doublé, et cela dure plus de quatre ans. Mais la santé des enfants ne s’est pas nettement améliorée.",
+   "enFaire": "Garder la gratuité, et agir aussi sur la nourriture et l’eau."
+  },
+  "limite": "Des districts comparés dans une seule région.",
+  "parMetier": {
+   "admin": "Garder la gratuité, et agir aussi sur la nourriture et l’eau.",
+   "dev": "Mesurer la santé des enfants, pas seulement les visites.",
+   "mairie": "Suivre les villages les plus éloignés du centre de santé."
+  },
+  "depot": "CORE, Université de Montréal",
+  "lien": "https://core.ac.uk/download/269027821.pdf",
+  "deviner": {
+   "q": "Sahel burkinabè : des soins gratuits et de meilleure qualité pour les enfants. L’usage des centres de santé a été multiplié par combien ?",
+   "min": 1,
+   "max": 6,
+   "pas": 0.1,
+   "r": 2.3,
+   "tol": 0.4,
+   "u": "fois"
+  },
+  "relu": false,
+  "cote": "BF 610 ZOM 2018",
+  "rayon": "etude",
+  "carte": [
+   474.8,
+   423.6
+  ],
+  "echelle": "region",
+  "forme": "pdf",
+  "territoires": [
+   "bf"
+  ]
+ },
+ {
+  "id": "credit-togo",
+  "titre": "Financement de l’entrepreneuriat féminin en Afrique subsaharienne : cas des femmes entrepreneures du Togo",
+  "titreCourt": "Pourquoi la banque dit non",
+  "type": "doctorat",
+  "domaine": "eco",
+  "auteurs": "Dabekoa Yarbonme",
+  "annee": 2025,
+  "lieu": "Lomé et Kara",
+  "pays": "tg",
+  "gardeA": "Lille",
+  "minute": {
+   "probleme": "Au Togo, des femmes entreprennent et la banque leur refuse souvent un crédit. Pourquoi ?",
+   "trouve": "Garanties manquantes, démarches compliquées, taux élevés, préjugés : tout s’ajoute. Les programmes publics aident peu.",
+   "enFaire": "Créer des crédits adaptés, et former à la gestion."
+  },
+  "limite": "Deux villes, Lomé et Kara.",
+  "parMetier": {
+   "entre": "Arriver avec des comptes simples et une garantie de groupe.",
+   "admin": "Raccourcir le dossier de crédit public.",
+   "dev": "Former à la gestion avant de prêter."
+  },
+  "depot": "theses.fr",
+  "lien": "https://theses.fr/2025ULILD024",
+  "deviner": null,
+  "relu": false,
+  "cote": "TG 330 YAR 2025",
+  "rayon": "etude",
+  "carte": [
+   478.2,
+   445.8
+  ],
+  "echelle": "ville",
+  "forme": "html",
+  "territoires": [
+   "tg"
+  ]
+ },
+ {
+  "id": "tombouctou",
+  "titre": "Ville ancienne de Tombouctou : quelle évolution et mode d’adaptation aux besoins contemporains de l’architecture de terre ?",
+  "titreCourt": "Habiter la terre à Tombouctou",
+  "type": "fin",
+  "domaine": "patri",
+  "auteurs": "Abdoulaye Cissé",
+  "annee": 2018,
+  "lieu": "Tombouctou",
+  "pays": "ml",
+  "gardeA": "Grenoble",
+  "minute": null,
+  "limite": null,
+  "parMetier": {},
+  "depot": "DUMAS",
+  "lien": "https://dumas.ccsd.cnrs.fr/dumas-02077058v1",
+  "deviner": null,
+  "relu": false,
+  "cote": "ML 390 CIS 2018",
+  "rayon": "etude",
+  "carte": [
+   466.4,
+   415.8
+  ],
+  "echelle": "ville",
+  "forme": "html",
+  "territoires": [
+   "ml"
+  ]
+ },
+ {
+  "id": "revendeuses-lome",
+  "titre": "Femmes africaines et commerce : les revendeuses de tissu de la ville de Lomé (Togo)",
+  "titreCourt": "Les revendeuses de tissu de Lomé",
+  "type": "ouvrage",
+  "domaine": "eco",
+  "auteurs": "Rita Cordonnier",
+  "annee": 1982,
+  "lieu": "Lomé",
+  "pays": "tg",
+  "gardeA": "Paris",
+  "minute": null,
+  "limite": null,
+  "parMetier": {},
+  "depot": "Horizon, IRD",
+  "lien": "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/divers11-03/02920.pdf",
+  "deviner": null,
+  "relu": false,
+  "cote": "TG 330 COR 1982",
+  "rayon": "etude",
+  "carte": [
+   478.2,
+   445.8
+  ],
+  "echelle": "ville",
+  "forme": "pdf",
+  "territoires": [
+   "tg"
+  ]
+ },
+ {
+  "id": "decolonisation-mali",
+  "titre": "La décolonisation au Mali et au Sénégal, 1958-1962 : essai d’explication d’une évolution politique contrastée",
+  "titreCourt": "Deux indépendances",
+  "type": "maitrise",
+  "domaine": "hist",
+  "auteurs": "Dominic Dagenais",
+  "annee": 2005,
+  "lieu": "Mali et Sénégal",
+  "pays": "ml",
+  "gardeA": "Montréal",
+  "minute": null,
+  "limite": null,
+  "parMetier": {},
+  "depot": "Papyrus, Université de Montréal",
+  "lien": "https://umontreal.scholaris.ca/items/ee691835-7434-41e9-8919-81c37634e295",
+  "deviner": null,
+  "relu": false,
+  "cote": "ML 960 DAG 2005",
+  "rayon": "etude",
+  "carte": [
+   452.4,
+   427.6
+  ],
+  "echelle": "plusieurs",
+  "forme": "html",
+  "territoires": [
+   "ml",
+   "sn"
+  ]
+ },
+ {
+  "id": "bus-dakar",
+  "cote": "SN 711 SCE 2017",
+  "titre": "Expérience pilote d’un système de bus rapide sur voie réservée à Dakar (BRT) : étude d’impact environnemental et social",
+  "titreCourt": "Un bus rapide à Dakar",
+  "type": "impact",
+  "rayon": "etude",
+  "domaine": "ville",
+  "auteurs": "SCE-Safege",
+  "annee": 2017,
+  "lieu": "Dakar",
+  "pays": "sn",
+  "gardeA": "Luxembourg",
+  "limite": "Une étude faite avant les travaux : ce sont des prévisions.",
+  "minute": {
+   "probleme": "Dakar veut une ligne de bus sur voie réservée. Que va-t-elle changer pour les quartiers traversés ?",
+   "trouve": "Le trajet passerait de 95 à 47 minutes, avec 23 arrêts. Mais 1 138 ménages sont touchés et doivent être indemnisés.",
+   "enFaire": "La comparaison des tracés et la façon d’indemniser."
+  },
+  "parMetier": {
+   "mairie": "Regarder comment Dakar a comparé trois tracés avant d’en choisir un.",
+   "admin": "Reprendre sa façon d’indemniser les ménages et les commerces.",
+   "dev": "Partir de sa liste d’effets à surveiller."
+  },
+  "commandeePar": "CETUD, l’autorité des transports de Dakar",
+  "projet": "bus",
+  "aReprendre": [
+   "La comparaison de trois tracés",
+   "La façon d’indemniser les ménages et les commerces",
+   "La liste des effets à surveiller"
+  ],
+  "aRefaire": [
+   "Le compte des ménages touchés",
+   "Les mesures de l’air et du bruit",
+   "Le nombre de voyageurs"
+  ],
+  "depot": "la Banque européenne d’investissement",
+  "lien": "https://eib.org/attachments/registers/73521076.pdf",
+  "carte": [
+   425.8,
+   421.5
+  ],
+  "echelle": "ville",
+  "forme": "pdf",
+  "territoires": [
+   "sn"
+  ]
+ },
+ {
+  "id": "bus-abidjan",
+  "cote": "CI 711 ABI 2023",
+  "titre": "Projet de mobilité urbaine d’Abidjan : étude d’impact du bus rapide Yopougon-Bingerville, résumé",
+  "titreCourt": "Un bus rapide à Abidjan",
+  "type": "impact",
+  "rayon": "etude",
+  "domaine": "ville",
+  "auteurs": "Projet de mobilité urbaine d’Abidjan",
+  "annee": 2023,
+  "lieu": "Abidjan",
+  "pays": "ci",
+  "gardeA": "Abidjan",
+  "limite": "Seul le résumé est en ligne ici.",
+  "minute": {
+   "probleme": "Abidjan prépare 20 km de voie réservée au bus, de Yopougon à Bingerville.",
+   "trouve": "La ligne compte 21 stations. Le terrain en pente peut glisser, surtout à Bingerville.",
+   "enFaire": "Les mesures de protection, une par une."
+  },
+  "parMetier": {
+   "mairie": "Prévoir tôt le déplacement des réseaux d’eau et d’électricité.",
+   "admin": "Regarder ses mesures de protection, une par une."
+  },
+  "commandeePar": "Ministère des Transports de Côte d’Ivoire",
+  "projet": "bus",
+  "aReprendre": [
+   "Les mesures de protection, une par une",
+   "La liste des risques du chantier",
+   "Le plan de suivi"
+  ],
+  "aRefaire": [
+   "L’étude des sols et des pentes",
+   "Les rencontres avec les habitants",
+   "Le relevé des réseaux à déplacer"
+  ],
+  "depot": "le ministère des Transports de Côte d’Ivoire",
+  "lien": "https://transports.gouv.ci/sites/default/files/pmua-resume_executif_eies_brt_yopougon_bingerville_2023_2.pdf",
+  "carte": [
+   463.7,
+   447.9
+  ],
+  "echelle": "ville",
+  "forme": "pdf",
+  "territoires": [
+   "ci"
+  ]
+ },
+ {
+  "id": "pluie-cotonou",
+  "cote": "BJ 363 BEN 2019",
+  "titre": "Projet d’appui au programme d’assainissement pluvial de la ville de Cotonou : résumé de l’étude d’impact environnemental et social",
+  "titreCourt": "Où va la pluie à Cotonou",
+  "type": "impact",
+  "rayon": "etude",
+  "domaine": "eau",
+  "auteurs": "Ministère du Cadre de vie du Bénin",
+  "annee": 2019,
+  "lieu": "Cotonou",
+  "pays": "bj",
+  "gardeA": "Abidjan",
+  "limite": "Le résumé porte sur deux bassins. Le programme en compte 36.",
+  "minute": {
+   "probleme": "Cotonou est basse et plate. L’eau de pluie n’y trouve pas la sortie.",
+   "trouve": "L’inondation de 2010 a couvert environ 54 % de la ville. L’étude retient des canaux, des bassins et des rues pavées. La boue des bassins contient des métaux lourds.",
+   "enFaire": "La comparaison des solutions pour les berges, les canaux et les rues."
+  },
+  "parMetier": {
+   "mairie": "Analyser la boue des bassins avant de la déplacer.",
+   "admin": "Faire une étude générale, puis un plan court pour chaque quartier.",
+   "dev": "Comparer plusieurs façons de tenir les berges."
+  },
+  "commandeePar": "Ministère du Cadre de vie du Bénin",
+  "projet": "pluie",
+  "aReprendre": [
+   "La comparaison des solutions pour les berges",
+   "Une étude générale, puis un plan par bassin",
+   "La liste des analyses de boue"
+  ],
+  "aRefaire": [
+   "Les relevés de pluie et d’altitude",
+   "Les analyses d’eau et de boue",
+   "Le compte des familles touchées"
+  ],
+  "depot": "Early Warning System, copie du document de la Banque africaine de développement",
+  "lien": "https://ewsdata.rightsindevelopment.org/files/documents/02/AFDB-P-BJ-EBC-002_1yJqBmY.pdf",
+  "carte": [
+   481.8,
+   445
+  ],
+  "echelle": "ville",
+  "forme": "pdf",
+  "territoires": [
+   "bj"
+  ]
+ },
+ {
+  "id": "pluie-natitingou",
+  "cote": "BJ 363 ING 2021",
+  "titre": "Assainissement pluvial des villes secondaires, ville de Natitingou : étude d’impact environnemental et social approfondie",
+  "titreCourt": "Où va la pluie à Natitingou",
+  "type": "impact",
+  "rayon": "etude",
+  "domaine": "eau",
+  "auteurs": "CECO-BTP Ingénieurs-Conseils",
+  "annee": 2021,
+  "lieu": "Natitingou",
+  "pays": "bj",
+  "gardeA": "Luxembourg",
+  "limite": "Une étude faite avant les travaux : ce sont des prévisions.",
+  "minute": {
+   "probleme": "Natitingou, ville moyenne du Bénin, veut des rues et des canaux qui évacuent la pluie.",
+   "trouve": "34 km de rues et de canaux sont prévus. Ils gênent l’activité de 394 personnes et touchent des tombes et des arbres sacrés.",
+   "enFaire": "Le modèle d’étude pour une ville moyenne."
+  },
+  "parMetier": {
+   "mairie": "S’en servir de modèle pour une ville moyenne.",
+   "admin": "Prévoir le déplacement des tombes et des lieux sacrés dès le tracé.",
+   "asso": "Signaler les tombes et les arbres sacrés avant le chantier."
+  },
+  "commandeePar": "Ministère du Cadre de vie du Bénin",
+  "projet": "pluie",
+  "aReprendre": [
+   "Le modèle d’étude pour une ville moyenne",
+   "La façon de traiter les tombes et les lieux sacrés",
+   "La liste des mesures"
+  ],
+  "aRefaire": [
+   "Le tracé des canaux",
+   "L’étude des sols",
+   "Le compte des personnes touchées"
+  ],
+  "depot": "la Banque européenne d’investissement",
+  "lien": "https://eib.org/attachments/registers/174616757.pdf",
+  "carte": [
+   478.9,
+   433.9
+  ],
+  "echelle": "ville",
+  "forme": "pdf",
+  "territoires": [
+   "bj"
+  ]
+ },
+ {
+  "id": "plan-dakar",
+  "cote": "SN 711 INT 2016",
+  "titre": "Plan directeur d’urbanisme de Dakar et ses environs, horizon 2035 : rapport final, résumé",
+  "titreCourt": "Dakar en 2035",
+  "type": "directeur",
+  "rayon": "etude",
+  "domaine": "ville",
+  "auteurs": "RECS International et quatre cabinets",
+  "annee": 2016,
+  "lieu": "Dakar",
+  "pays": "sn",
+  "gardeA": "Tokyo",
+  "limite": "Beaucoup de chiffres pour 2035 sont des prévisions.",
+  "minute": {
+   "probleme": "Tout se concentre au Plateau, le centre de Dakar. Les quartiers s’étendent sur des terres inondables ou agricoles.",
+   "trouve": "Le plan prévoit 6 millions d’habitants en 2035, contre 3,2 millions en 2013. Il propose deux nouveaux centres : Diamniadio et Daga Kholpa.",
+   "enFaire": "La comparaison de plusieurs avenirs possibles."
+  },
+  "parMetier": {
+   "mairie": "Comparer plusieurs avenirs possibles avant de dessiner un plan.",
+   "admin": "Protéger les terres agricoles dans le plan, dès le début.",
+   "etu": "Vérifier ce qui a été fait depuis 2016."
+  },
+  "commandeePar": "Gouvernement du Sénégal et coopération japonaise (JICA)",
+  "projet": "plan",
+  "aReprendre": [
+   "La comparaison de plusieurs avenirs",
+   "L’atelier avec les services de la ville",
+   "Le plan détaillé d’un nouveau quartier"
+  ],
+  "aRefaire": [
+   "Les chiffres de population",
+   "Les zones inondables",
+   "La carte de l’occupation du sol"
+  ],
+  "depot": "la bibliothèque de la JICA",
+  "lien": "https://openjicareport.jica.go.jp/pdf/12250023.pdf",
+  "carte": [
+   425.8,
+   421.5
+  ],
+  "echelle": "ville",
+  "forme": "pdf",
+  "territoires": [
+   "sn"
+  ]
+ },
+ {
+  "id": "gouverneurs-rosee",
+  "cote": "HT 843 ROU 1944",
+  "titre": "Gouverneurs de la rosée",
+  "titreCourt": "Gouverneurs de la rosée",
+  "type": "roman",
+  "rayon": "oeuvre",
+  "domaine": "patri",
+  "auteurs": "Jacques Roumain",
+  "annee": 1944,
+  "lieu": "Haïti",
+  "pays": "ht",
+  "gardeA": "Montréal",
+  "limite": "Première édition : Port-au-Prince, 1944.",
+  "minute": {
+   "probleme": "Manuel revient de Cuba dans son village d’Haïti. Il y retrouve la misère et la résignation.",
+   "trouve": "Grâce à lui, les habitants reprennent leur destin en main.",
+   "enFaire": "Le lire à voix haute, puis parler de l’eau au village."
+  },
+  "parMetier": {
+   "prof": "Le faire lire à côté d’une étude sur l’eau.",
+   "asso": "Le lire à voix haute, puis parler de l’eau au village."
+  },
+  "acces": "extrait",
+  "editeur": "Mémoire d’encrier, 2007",
+  "depot": "Mémoire d’encrier",
+  "lien": "https://memoiredencrier.com/wp-content/uploads/2024/09/9e3f215542846801a7f939f7f7319dece072e9.pdf",
+  "carte": [
+   370.4,
+   426.4
+  ],
+  "echelle": "pays",
+  "forme": "pdf",
+  "territoires": [
+   "ht"
+  ]
+ },
+ {
+  "id": "ainsi-parla-oncle",
+  "cote": "HT 390 PRI 1928",
+  "titre": "Ainsi parla l’Oncle",
+  "titreCourt": "Ainsi parla l’Oncle",
+  "type": "essai",
+  "rayon": "oeuvre",
+  "domaine": "patri",
+  "auteurs": "Jean Price-Mars",
+  "annee": 1928,
+  "lieu": "Haïti",
+  "pays": "ht",
+  "gardeA": "Montréal",
+  "limite": "Un livre de son époque. À lire avec cela en tête.",
+  "minute": {
+   "probleme": "Que doit Haïti à l’Afrique ? Jean Price-Mars écoute les contes, les légendes et le vaudou.",
+   "trouve": "Il y montre un héritage africain vivant, et invite les Haïtiens à en être fiers.",
+   "enFaire": "Recueillir un conte de famille, et le comparer."
+  },
+  "parMetier": {
+   "prof": "Demander à chaque élève un conte de sa famille.",
+   "asso": "Recueillir les contes des anciens."
+  },
+  "acces": "extrait",
+  "editeur": "Mémoire d’encrier",
+  "depot": "Mémoire d’encrier",
+  "lien": "https://memoiredencrier.com/wp-content/uploads/2023/09/f7c35cd52153b3fa171b4b7b6718974d8574a7.pdf",
+  "carte": [
+   370.4,
+   426.4
+  ],
+  "echelle": "pays",
+  "forme": "pdf",
+  "territoires": [
+   "ht"
+  ]
+ },
+ {
+  "id": "batouala",
+  "cote": "CF 843 MAR 1921",
+  "titre": "Batouala, véritable roman nègre",
+  "titreCourt": "Batouala",
+  "type": "roman",
+  "rayon": "oeuvre",
+  "domaine": "hist",
+  "auteurs": "René Maran",
+  "annee": 1921,
+  "lieu": "Centrafrique",
+  "pays": "cf",
+  "gardeA": "Paris",
+  "limite": "Le titre garde un mot de son époque.",
+  "minute": {
+   "probleme": "Un chef de village de l’Oubangui-Chari, la Centrafrique d’aujourd’hui, vit sous la colonisation. Le roman se place de son côté.",
+   "trouve": "Écrit par un auteur né en Martinique de parents guyanais. Il a reçu le prix Goncourt en 1921.",
+   "enFaire": "Comparer ce regard avec les récits des anciens."
+  },
+  "parMetier": {
+   "prof": "Comparer son regard avec les récits des anciens."
+  },
+  "acces": "rayon",
+  "editeur": "Albin Michel",
+  "depot": "Bibliothèque nationale de France",
+  "lien": null,
+  "carte": null,
+  "echelle": "pays",
+  "forme": "papier",
+  "territoires": [
+   "cf"
+  ]
+ }
+]

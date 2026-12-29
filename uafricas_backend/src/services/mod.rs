@@ -8,6 +8,10 @@ pub mod contacts_media;
 pub mod engagement;
 /// Règles partagées de l'internationalisation (feature 015) : formats, paramètres, empreinte.
 pub mod i18n;
+pub mod librafrica;
+pub mod librafrica_acces;
+pub mod librafrica_alertes;
+pub mod librafrica_depot;
 pub mod livekit_moderation;
 pub mod image_validation;
 /// Moteur des activités ludiques (feature 013) : épreuve servable, série, partie, score.
@@ -58,6 +62,7 @@ pub mod youtube_url;
 pub mod coffre;
 pub mod fil;
 pub mod fil_jeux;
+pub mod fil_questions;
 pub mod aujourdhui;
 pub mod reaction;
 pub mod traduction;

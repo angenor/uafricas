@@ -65,6 +65,7 @@ const THEMES = [
   { id: 'image', famille: 'image', nom: 'Image de l’Afrique', complet: 'Image et récits de l’Afrique et des Afrodescendants', icone: 'M2 12s3.500-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z' },
   { id: 'ambassadeurs', famille: 'image', nom: 'Artistes et influenceurs', complet: 'Artistes, sportifs et influenceurs, ambassadeurs de l’Afrique', icone: 'M3 10v4h3l8 4V6L6 10zM17.500 9a4 4 0 0 1 0 6M20 6.500a8 8 0 0 1 0 11' },
   { id: 'culture', famille: 'image', nom: 'Culture et patrimoine', complet: 'Culture, création et patrimoine', icone: 'M5 4c3-1.500 11-1.500 14 0v7c0 5.500-3.500 9.500-7 9.500S5 16.500 5 11zM8.500 10h2M13.500 10h2M9.500 15c1.600 1.200 3.400 1.200 5 0' },
+  {"id":"mentalites","famille":"image","nom":"Décoloniser les mentalités","complet":"Décolonisation des mentalités et des pratiques","icone":"M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 4 8M8 12h4M3 3l18 18"},
   { id: 'autres', famille: 'economie', nom: 'Autres défis', complet: 'Les défis que vous proposez', icone: 'M12 5v14M5 12h14' },
 ].map((t) => ({ ...t, couleur: t.id === 'autres' ? '#A74916' : FAMILLES.find((f) => f.id === t.famille).couleur }));
 

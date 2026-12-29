@@ -28,7 +28,7 @@ export interface CarteFil {
    * element_partage, profil_partage, contribution_partage, video_partage,
    * media_partage, afrolang_direct, avis_recherche, annonce, sabbatique,
    * expert, evenement, mot, jeu, decouvrir, partenaire, application,
-   * bienvenue, profil, engager, publication.
+   * bienvenue, profil, engager, question, publication.
    */
   genre: string
   sorte: string

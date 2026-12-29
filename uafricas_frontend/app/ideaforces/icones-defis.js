@@ -656,4 +656,30 @@ const ICONES_DEFIS = {
  "Apprendre l’histoire de toute l’Afrique": "book-open"
 };
 
+Object.assign(ICONES_DEFIS, {
+ "Valoriser les noms et les prénoms africains": "badge-check",
+ "La langue du colonisateur comme preuve d’intelligence": "languages",
+ "L’enfant puni pour avoir parlé sa langue": "message-circle",
+ "Les mots qui rabaissent": "megaphone",
+ "Les savoirs locaux jugés inférieurs": "lightbulb",
+ "Les penseurs africains absents des programmes": "book-open",
+ "La recherche sur l’Afrique décidée ailleurs": "flask-conical",
+ "Le diplôme étranger préféré au diplôme du pays": "award",
+ "Croire que ce qui vient d’ailleurs est toujours meilleur": "shopping-bag",
+ "Nos aliments vus comme une nourriture de pauvre": "sprout",
+ "Les cheveux naturels mal vus à l’école et au travail": "sparkles",
+ "Les tenues africaines au bureau et à l’école": "shirt",
+ "Des héros africains pour nos enfants": "baby",
+ "Une administration faite pour commander": "landmark",
+ "Les lois héritées de la colonisation": "scale",
+ "La palabre et nos façons de décider ensemble": "users",
+ "Les noms de rues et les monuments coloniaux": "signpost",
+ "L’expert étranger écouté avant celui du pays": "briefcase",
+ "Réussir, est-ce forcément partir ?": "plane-takeoff",
+ "Attendre la solution de l’extérieur": "hourglass",
+ "Les divisions entre peuples durcies par la colonisation": "heart-handshake",
+ "Les spiritualités africaines traitées avec mépris": "flame",
+ "Garder ce qui élève, changer ce qui blesse": "list-checks"
+});
+
 export { DESSINS_DEFIS, ICONES_DEFIS };

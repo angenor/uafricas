@@ -500,4 +500,123 @@ for (const [theme, titres] of Object.entries({"foncier": ["Les ventes multiples 
   l.unshift(['Les ventes multiples de parcelles', 'Un terrain d’habitation ou de commerce est vendu à deux, trois ou quatre personnes. Chacune a payé, chacune a un papier.', 'Comment rendre impossible la vente d’un terrain déjà vendu ?']);
 }
 
+// Ajouté par scripts/ideaforces-mentalites.mjs.
+SUJETS_PAR_THEME.mentalites = [
+  [
+    "Valoriser les noms et les prénoms africains",
+    "Un prénom africain est parfois jugé démodé, difficile ou peu sérieux. Certains le cachent à l’école ou sur un CV.",
+    "Comment redonner aux familles l’envie de transmettre leurs noms et d’en raconter le sens ?"
+  ],
+  [
+    "La langue du colonisateur comme preuve d’intelligence",
+    "Bien parler français, anglais ou portugais passe pour du savoir. Se tromper fait rire, et des gens compétents se taisent.",
+    "Comment juger une personne sur ce qu’elle sait, et non sur son accent ?"
+  ],
+  [
+    "L’enfant puni pour avoir parlé sa langue",
+    "Dans certaines écoles, parler sa langue maternelle vaut encore une amende ou une moquerie.",
+    "Comment faire cesser ces punitions et donner sa place à la langue de la maison ?"
+  ],
+  [
+    "Les mots qui rabaissent",
+    "« Dialecte » pour une langue, « tribu » pour un peuple, « folklore » pour un art : ces mots hérités classent les cultures.",
+    "Quels mots abandonner, et par quoi les remplacer à l’école et dans les médias ?"
+  ],
+  [
+    "Les savoirs locaux jugés inférieurs",
+    "Bâtir, soigner la terre, prévoir la pluie : des savoirs éprouvés sont écartés parce qu’ils ne viennent pas d’un livre.",
+    "Comment les étudier, les vérifier et leur donner une place à côté des autres sciences ?"
+  ],
+  [
+    "Les penseurs africains absents des programmes",
+    "Beaucoup d’élèves citent des philosophes d’Europe, mais aucun penseur de leur propre pays.",
+    "Quels auteurs et quels textes d’Afrique étudier à l’école et à l’université ?"
+  ],
+  [
+    "La recherche sur l’Afrique décidée ailleurs",
+    "Les sujets, l’argent et les revues viennent souvent de l’étranger, et les résultats y restent.",
+    "Comment choisir, financer et publier nos recherches depuis l’Afrique ?"
+  ],
+  [
+    "Le diplôme étranger préféré au diplôme du pays",
+    "À compétence égale, celui qui a étudié au loin passe souvent devant.",
+    "Comment faire reconnaître la valeur des formations d’ici, et les améliorer là où il le faut ?"
+  ],
+  [
+    "Croire que ce qui vient d’ailleurs est toujours meilleur",
+    "Un produit local est parfois vendu sous un nom étranger pour inspirer confiance.",
+    "Comment gagner la confiance des acheteurs, par la qualité et par la fierté ?"
+  ],
+  [
+    "Nos aliments vus comme une nourriture de pauvre",
+    "Mil, fonio, manioc ou feuilles sont délaissés, tandis qu’un plat importé marque la réussite.",
+    "Comment remettre les aliments du pays à la table des fêtes, des écoles et des hôtels ?"
+  ],
+  [
+    "Les cheveux naturels mal vus à l’école et au travail",
+    "Tresses, afros et locks sont parfois interdits ou jugés négligés.",
+    "Quelles règles changer pour que chacun puisse porter ses cheveux naturels ?"
+  ],
+  [
+    "Les tenues africaines au bureau et à l’école",
+    "Le costume sombre reste la tenue sérieuse, même par grande chaleur. Le pagne attend le vendredi ou les fêtes.",
+    "Comment faire de nos étoffes une tenue de travail comme une autre ?"
+  ],
+  [
+    "Des héros africains pour nos enfants",
+    "Dessins animés, jouets et poupées montrent surtout d’autres visages et d’autres histoires.",
+    "Comment créer et diffuser des contes, des jeux et des héros d’ici ?"
+  ],
+  [
+    "Une administration faite pour commander",
+    "L’administration coloniale contrôlait la population. Il en reste parfois le guichet qui ordonne et l’usager qui supplie.",
+    "Quels gestes et quelles règles changer pour que l’administration soit au service des gens ?"
+  ],
+  [
+    "Les lois héritées de la colonisation",
+    "Des textes anciens, écrits pour d’autres buts, s’appliquent encore sans avoir été rediscutés.",
+    "Quelles lois relire en premier, et avec qui les réécrire ?"
+  ],
+  [
+    "La palabre et nos façons de décider ensemble",
+    "Écouter chacun, chercher l’accord, réparer le tort : ces pratiques sont peu reconnues par les institutions.",
+    "Comment s’en inspirer aujourd’hui, avec la voix des femmes et des jeunes ?"
+  ],
+  [
+    "Les noms de rues et les monuments coloniaux",
+    "Des rues, des écoles et des places honorent encore ceux qui ont conquis ou soumis le pays.",
+    "Faut-il renommer, déplacer ou expliquer, et comment en décider avec les habitants ?"
+  ],
+  [
+    "L’expert étranger écouté avant celui du pays",
+    "Le même conseil paraît plus sûr quand il vient de loin, et il coûte souvent plus cher.",
+    "Comment consulter d’abord les compétences du pays et du continent ?"
+  ],
+  [
+    "Réussir, est-ce forcément partir ?",
+    "Pour beaucoup de familles, la réussite se mesure au visa obtenu et au pays où l’on vit.",
+    "Comment montrer et soutenir d’autres façons de réussir, ici ?"
+  ],
+  [
+    "Attendre la solution de l’extérieur",
+    "Un projet démarre quand un partenaire étranger paie, et s’arrête quand il s’en va.",
+    "Comment commencer avec nos propres moyens, même petits ?"
+  ],
+  [
+    "Les divisions entre peuples durcies par la colonisation",
+    "Des administrations coloniales ont classé et opposé des peuples voisins. Certaines méfiances durent encore.",
+    "Comment enseigner cette histoire et retrouver ce qui nous relie ?"
+  ],
+  [
+    "Les spiritualités africaines traitées avec mépris",
+    "Des croyances anciennes sont réduites à la sorcellerie, sans être connues.",
+    "Comment les faire connaître avec respect, sans blesser aucune religion ?"
+  ],
+  [
+    "Garder ce qui élève, changer ce qui blesse",
+    "Décoloniser n’est pas tout reprendre du passé : certaines pratiques, d’ici ou d’ailleurs, font du tort.",
+    "Comment choisir ensemble les traditions à transmettre et celles à abandonner ?"
+  ]
+];
+
 export { SUJETS_PAR_THEME };

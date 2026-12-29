@@ -291,7 +291,10 @@ pub async fn modifier_livre(
     champ_str!(body.titre, "titre");
     champ_str!(body.description, "description");
     champ_str!(body.image_couverture_url, "image_couverture_url");
-    champ_str!(body.document_pdf_url, "document_pdf_url");
+    // Un titre qui n'a qu'un lien garde un PDF absent, pas une adresse vide.
+    if body.document_pdf_url.as_deref().is_some_and(|v| !v.trim().is_empty()) {
+        champ_str!(body.document_pdf_url, "document_pdf_url");
+    }
     champ_str!(body.type_document, "type_document");
     champ_str!(body.info_auteur, "info_auteur");
     champ_str!(body.rapport_auteur, "rapport_auteur");
@@ -387,6 +390,23 @@ pub async fn changer_etat_livre(
         return Err(ApiErreur::Validation(format!(
             "Etat invalide: {}. Valeurs possibles: {:?}", etat, ETATS_VALIDES
         )));
+    }
+
+    // Seul l'auteur met son travail en ligne (`ck_livre_accord_auteur`) : l'équipe
+    // peut suspendre et rétablir, jamais publier à sa place.
+    if etat == "publie" {
+        let accord: Option<bool> = sqlx::query_scalar(
+            "SELECT origine = 'ancien' OR auteur_accord_le IS NOT NULL
+               FROM media_content.livre WHERE id = $1 AND deleted_at IS NULL",
+        )
+        .bind(id)
+        .fetch_optional(pool.get_ref())
+        .await?;
+        if accord == Some(false) {
+            return Err(ApiErreur::Validation(
+                "L'auteur n'a pas encore proposé ce titre : lui seul peut le mettre en ligne".into(),
+            ));
+        }
     }
 
     let result = sqlx::query(

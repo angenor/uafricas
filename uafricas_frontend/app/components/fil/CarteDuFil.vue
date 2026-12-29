@@ -10,6 +10,7 @@
     <PartenairesCartePublicite v-else-if="carte.genre === 'partenaire'" :publicite="d" />
     <FilCarteApplication v-else-if="carte.genre === 'application' && carte.application" :application="carte.application" />
     <FilCarteBienvenue v-else-if="carte.genre === 'bienvenue'" />
+    <FilCarteQuestion v-else-if="carte.genre === 'question'" :q="d" @ecrire="emit('ecrire', $event)" />
 
     <!-- Cartes de jeu (feature 016) ; l'ancre sert au retour de connexion. -->
     <div v-else-if="carte.genre === 'jeu'" :id="`carte-jeu-${d.id}`">
@@ -60,6 +61,8 @@ const emit = defineEmits<{
   copier: [chemin: string]
   retiree: [cle: string]
   message: [texte: string]
+  /** Ouvrir la fenêtre de publication avec ce texte (« Donner un mot »). */
+  ecrire: [texte: string]
 }>()
 
 const { t } = useI18n()

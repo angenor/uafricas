@@ -286,6 +286,11 @@ const libelleTypeContribution = (type: string) => (TYPES_CONTRIBUTION[type] ? t(
         </div>
       </AfricansPanneau>
 
+      <AfricansPanneau titre="Librafrica" icone="fa-solid fa-book">
+        <p>{{ t('librafrica.contributions.depuis_compte') }}</p>
+        <NuxtLink :to="{ path: '/bibliotheque/numerique', query: { vue: 'contributions' } }" class="mt-2 inline-flex min-h-11 items-center font-semibold text-af-chocolat underline underline-offset-4">{{ t('librafrica.contributions.titre') }}</NuxtLink>
+      </AfricansPanneau>
+
       <AfricansPanneau :titre="t('compte.contributions.comment_titre')" icone="fa-solid fa-circle-info">
         <i18n-t scope="global" keypath="compte.contributions.comment_texte" tag="p" class="text-[14px]/[1.4] text-af-corps">
           <template #obsolete><strong class="font-bold text-af-encre">{{ t('compte.contributions.comment_obsolete') }}</strong></template>

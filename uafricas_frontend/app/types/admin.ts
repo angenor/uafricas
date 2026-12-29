@@ -1729,7 +1729,11 @@ export interface AdminLivreDetail {
   slug: string | null
   description: string
   image_couverture_url: string | null
-  document_pdf_url: string
+  document_pdf_url: string | null
+  origine: string
+  auteur_accord_le: string | null
+  cote: string | null
+  lien: string | null
   type_document: string
   categorie_id: string | null
   categorie_nom: string | null

@@ -110,7 +110,7 @@
   /* ===== Polices ===== */
   --font-sans: ui-sans-serif, system-ui;
   --font-serif: ui-serif, Georgia;
-  --font-mono: ui-monospace, SFMono-Regular;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
   --font-display: "Oswald", "Noto Sans Arabic", "Noto Sans Ethiopic";
   --font-body: "Open Sans", "Noto Sans Arabic", "Noto Sans Ethiopic";
   --font-cursive: cursive;

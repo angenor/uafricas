@@ -28,21 +28,9 @@
     }
   },
   "numerique": {
-    "titre_page": "Librafrica: Biblioteca digital | AfricanS",
-    "meta_description": "Aceda a milhares de livros e documentos africanos.",
     "sous_titre": "Todo o conhecimento sobre África, à distância de um clique",
-    "aide": "O que é a Librafrica?",
-    "deposer": "Depositar um documento",
-    "rechercher_sr": "Procurar um documento",
-    "recherche_placeholder": "Título, autor, palavra-chave…",
-    "cliquer_consulter": "Clique para consultar",
     "lecture_seule": "Só leitura",
     "telechargeable": "Transferível",
-    "aucun_document": "Nenhum documento encontrado",
-    "aucun_document_aide": "Experimente outra palavra-chave ou outro tipo de documento.",
-    "contribuer_titre": "Contribuir",
-    "contribuer_texte": "Dissertação, tese, relatório, estudo ou publicação: deposite os seus trabalhos para os tornar acessíveis ao maior número possível de pessoas.",
-    "erreur_creation": "Erro ao criar o documento.",
     "recits": {
       "titre": "Relatos das bibliotecas vivas",
       "texte": "A voz de quem guarda a memória, gravada com o seu consentimento no Humantech.",
@@ -60,54 +48,6 @@
     "these": "Tese",
     "memoire": "Dissertação",
     "autre": "Outro"
-  },
-  "rapports": {
-    "auteur": "Autor",
-    "co_auteur": "Coautor",
-    "aucun": "Nenhum"
-  },
-  "depot": {
-    "titre": "Depositar um documento",
-    "sous_titre": "Passo {n} de {total}: {etape}",
-    "etapes_aria": "Passos do depósito",
-    "utilisateur": "Utilizador",
-    "etapes": {
-      "document": "O documento",
-      "classement": "A classificação",
-      "auteur": "O autor"
-    },
-    "champs": {
-      "titre": "Título do documento *",
-      "titre_placeholder": "Introduza o título",
-      "description": "Descrição *",
-      "description_placeholder": "Descreva o conteúdo do documento",
-      "pdf": "Documento PDF *",
-      "televerser": "Clique para carregar",
-      "couverture": "Imagem de capa",
-      "facultative": "Opcional",
-      "type": "Tipo de documento *",
-      "type_choisir": "Selecione um tipo",
-      "acces": "Acesso *",
-      "acces_choisir": "Selecione um tipo de acesso",
-      "date": "Data de publicação *",
-      "auteur": "Informações sobre o autor *",
-      "auteur_placeholder": "Biografia e informações sobre o autor",
-      "rapport": "A sua relação com o documento",
-      "rapport_choisir": "Selecione a sua relação",
-      "consentement": "Eu, {nom}, aceito a difusão desta publicação."
-    },
-    "manques": {
-      "titre": "O título do documento é obrigatório.",
-      "description": "A descrição é obrigatória.",
-      "pdf": "O documento PDF é obrigatório.",
-      "type": "Escolha um tipo de documento.",
-      "acces": "Escolha um tipo de acesso.",
-      "date": "A data de publicação é obrigatória.",
-      "auteur": "As informações sobre o autor são obrigatórias.",
-      "consentement": "Tem de aceitar a difusão desta publicação."
-    },
-    "envoi_en_cours": "A enviar…",
-    "deposer": "Depositar"
   },
   "humaine": {
     "titre_page": "Humantech: Bibliotecas humanas | AfricanS",
@@ -211,7 +151,6 @@
     "reseau": "Erro de rede",
     "chargement_livres": "Erro ao carregar os livros",
     "livre_introuvable": "Livro não encontrado",
-    "creation_livre": "Erro ao criar o livro",
     "chargement_biblios": "Erro ao carregar as bibliotecas humanas",
     "biblio_introuvable": "Biblioteca humana não encontrada",
     "inscription": "Erro na inscrição",

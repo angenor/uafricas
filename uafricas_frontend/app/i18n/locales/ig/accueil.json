@@ -932,5 +932,33 @@
   "haut_du_fil": {
     "libelle": "Haut du fil",
     "aria": "Revenir en haut du fil"
+  },
+  "questions": {
+    "moins": "Belata ajụjụ dị ka nke a",
+    "mon_profil": "Profaịlụ m",
+    "entendu": "Anụla m: ajụjụ ole na ole gbasara {nom}.",
+    "un_mot": "Dee okwu",
+    "un_pays": "Dee obodo",
+    "chercher": "Chọọ",
+    "rien": "Ahụghị ihe ọ bụla maka “{terme}”.",
+    "trouves": "Nsonaazụ {n} | Nsonaazụ {n}",
+    "avis": "Ọkwa {n} kpọrọ aha ụlọ akwụkwọ a. | Ọkwa {n} kpọrọ aha ụlọ akwụkwọ a.",
+    "erreur": "O zigaghị. Nwaa ọzọ.",
+    "pays_inconnu": "Amataghị obodo a. Lelee otú i si dee ya.",
+    "votre_mot": "Dee azịza gị",
+    "publier": "Lelegharịa ma bipụta",
+    "voix": "Vootu {n} | Vootu {n}",
+    "mon_choix": "nhọrọ gị",
+    "profil": {
+      "surtitre": "Ka anyị gwa gị okwu nke ọma",
+      "titre": "Ebee ka ị nọ na-aza?",
+      "aide": "A ga-ajụ gị ajụjụ dabara gị. Onweghị onye ọzọ na-ahụ nhọrọ a, ị nwekwara ike ịhọrọ abụọ.",
+      "continent": "Ebi m n’Afrịka",
+      "diaspora": "Esi m na diaspora",
+      "afrodescendant": "Abụ m onye sitere n’agbụrụ Afrịka",
+      "enregistrer": "Chekwaa",
+      "rien_dire": "Achọghị m ikwu",
+      "merci": "Edeela ya. Ajụjụ ndị na-abịa ga-agbaso ya."
+    }
   }
 }

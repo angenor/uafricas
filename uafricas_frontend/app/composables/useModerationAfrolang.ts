@@ -1,5 +1,5 @@
 /**
- * Proposer un modérateur pour une salle publique d'AfroLang (migration 104).
+ * Proposer un modérateur pour une salle publique d'AfroLang (migration 111).
  *
  * Un membre se propose, ou propose un autre membre qui doit d'abord donner son
  * accord ; l'équipe tranche ensuite salle par salle. Accepter désigne la

@@ -119,3 +119,4 @@ pub mod zlecaf;
 pub mod partenaires_publicites;
 pub mod i18n;
 pub mod publications_fil;
+pub mod questions_fil;

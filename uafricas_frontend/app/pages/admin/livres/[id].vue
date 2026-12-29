@@ -20,9 +20,9 @@ const form = reactive({
   info_auteur: '',
   description: '',
   document_pdf_url: '',
-  type_document: 'livre',
+  type_document: 'Livre',
   image_couverture_url: '',
-  acces: 'gratuit',
+  acces: 'lecture_seule',
   categorie_id: '',
   langue: '',
   date_publication: '',
@@ -49,9 +49,9 @@ const charger = async () => {
     form.info_auteur = l.info_auteur || ''
     form.description = l.description || ''
     form.document_pdf_url = l.document_pdf_url || ''
-    form.type_document = l.type_document || 'livre'
+    form.type_document = l.type_document || 'Livre'
     form.image_couverture_url = l.image_couverture_url || ''
-    form.acces = l.acces || 'gratuit'
+    form.acces = l.acces || 'lecture_seule'
     form.categorie_id = l.categorie_id || ''
     form.langue = l.langue || ''
     form.date_publication = l.date_publication || ''
@@ -71,11 +71,11 @@ const sauvegarder = async () => {
   try {
     const body: any = {
       titre: form.titre.trim(),
-      document_pdf_url: form.document_pdf_url.trim(),
       type_document: form.type_document,
       acces: form.acces,
       acceptation_diffusion: form.acceptation_diffusion,
     }
+    if (form.document_pdf_url.trim()) body.document_pdf_url = form.document_pdf_url.trim()
     if (form.info_auteur.trim()) body.info_auteur = form.info_auteur.trim()
     if (form.description.trim()) body.description = form.description.trim()
     if (form.image_couverture_url.trim()) body.image_couverture_url = form.image_couverture_url.trim()
@@ -135,6 +135,9 @@ const supprimerTagHandler = async (tagId: string) => {
   }
 }
 
+/** L'équipe rétablit un titre ; elle ne publie jamais à la place de l'auteur. */
+const publiable = computed(() => livreDetail.value?.origine === 'ancien' || !!livreDetail.value?.auteur_accord_le)
+
 const etatBadge = (etat: string) => {
   const map: Record<string, string> = {
     publie: 'badge-success',
@@ -146,9 +149,8 @@ const etatBadge = (etat: string) => {
 
 const accesBadge = (acces: string) => {
   const map: Record<string, string> = {
-    gratuit: 'badge-success',
-    premium: 'badge-warning',
-    restreint: 'badge-error',
+    lecture_seule: 'badge-info',
+    lecture_telechargement: 'badge-success',
   }
   return map[acces] || 'badge-neutral'
 }
@@ -191,11 +193,11 @@ onMounted(() => charger())
             <span class="text-sm font-medium">État :</span>
             <span class="badge" :class="etatBadge(etatLivre)">{{ etatLivre }}</span>
             <span class="text-sm font-medium ml-4">Acces :</span>
-            <span class="badge" :class="accesBadge(livreDetail.acces)">{{ livreDetail.acces }}</span>
+            <span class="badge" :class="accesBadge(livreDetail.acces)">{{ libelleAccesLivre(livreDetail.acces) }}</span>
           </div>
           <div class="flex gap-2">
             <button
-              v-if="etatLivre !== 'publie'"
+              v-if="etatLivre !== 'publie' && publiable"
               class="btn btn-success btn-sm"
               :class="{ loading: etatLoading }"
               :disabled="etatLoading"
@@ -224,6 +226,15 @@ onMounted(() => charger())
           </div>
         </div>
       </div>
+
+      <p class="text-sm text-base-content/70">
+        {{ ORIGINES_LIVRE[livreDetail.origine] ?? livreDetail.origine }}
+        <template v-if="livreDetail.cote"> · Cote <span class="font-mono">{{ livreDetail.cote }}</span></template>
+        <template v-if="livreDetail.lien"> · <a :href="livreDetail.lien" target="_blank" rel="noopener noreferrer" class="link">Voir la source</a></template>
+        <template v-if="!publiable"> · Seul l'auteur peut mettre ce titre en ligne.</template>
+      </p>
+
+      <AdminAdresseAuteur v-if="livreDetail.origine === 'releve'" :livre-id="id" />
 
       <!-- Onglets -->
       <div role="tablist" class="tabs tabs-bordered">
@@ -273,20 +284,16 @@ onMounted(() => charger())
             <div class="divider">Document</div>
 
             <div class="form-control">
-              <label class="label"><span class="label-text">URL du document PDF *</span></label>
-              <input v-model="form.document_pdf_url" type="text" class="input input-bordered" required />
+              <label class="label"><span class="label-text">URL du document PDF{{ livreDetail.origine === 'releve' ? '' : ' *' }}</span></label>
+              <input v-model="form.document_pdf_url" type="text" class="input input-bordered" :required="livreDetail.origine !== 'releve'" />
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div class="form-control">
                 <label class="label"><span class="label-text">Type de document</span></label>
                 <select v-model="form.type_document" class="select select-bordered">
-                  <option value="livre">Livre</option>
-                  <option value="article">Article</option>
-                  <option value="rapport">Rapport</option>
-                  <option value="these">These</option>
-                  <option value="memoire">Memoire</option>
-                  <option value="revue">Revue</option>
+                  <option v-if="!(TYPES_LIVRE as readonly string[]).includes(form.type_document)" :value="form.type_document">{{ form.type_document }}</option>
+                  <option v-for="type in TYPES_LIVRE" :key="type" :value="type">{{ type }}</option>
                 </select>
               </div>
               <div class="form-control">
@@ -302,9 +309,7 @@ onMounted(() => charger())
               <div class="form-control">
                 <label class="label"><span class="label-text">Acces</span></label>
                 <select v-model="form.acces" class="select select-bordered">
-                  <option value="gratuit">Gratuit</option>
-                  <option value="premium">Premium</option>
-                  <option value="restreint">Restreint</option>
+                  <option v-for="a in ACCES_LIVRE" :key="a.value" :value="a.value">{{ a.label }}</option>
                 </select>
               </div>
               <div class="form-control">

@@ -932,5 +932,33 @@
   "haut_du_fil": {
     "libelle": "Haut du fil",
     "aria": "Revenir en haut du fil"
+  },
+  "questions": {
+    "moins": "Wàññil laaj yu mel nii",
+    "mon_profil": "Sama profil",
+    "entendu": "Dégg naa: dinaa la gëna néewal laaj ci {nom}.",
+    "un_mot": "Bindal benn baat",
+    "un_pays": "Bindal benn réew",
+    "chercher": "Seet",
+    "rien": "Amul dara ci « {terme} ».",
+    "trouves": "{n} tontu | {n} tontu",
+    "avis": "{n} yégle dafa wax ci lekkool bii. | {n} yégle dañu wax ci lekkool bii.",
+    "erreur": "Yónnee bi demul. Jéemaatal.",
+    "pays_inconnu": "Xamuñu réew mii. Seetaatal mbind mi.",
+    "votre_mot": "Bindal sa tontu",
+    "publier": "Jàngaat te génne",
+    "voix": "{n} baat | {n} baat",
+    "mon_choix": "sa tànneef",
+    "profil": {
+      "surtitre": "Ngir gëna mëna wax ak yow",
+      "titre": "Fan nga nekk di tontu?",
+      "aide": "Dinañu la laaj laaj yu méngoo ak yow. Kenn du gis tànneef bii, te mën nga tànn ñaar.",
+      "continent": "Maa ngi dëkk Afrig",
+      "diaspora": "Ci diaspora laa bokk",
+      "afrodescendant": "Askanu Afrig laa",
+      "enregistrer": "Denc",
+      "rien_dire": "Bëgguma wax",
+      "merci": "Bind nañu ko. Laaj yi ci topp dinañu ko sàkku."
+    }
   }
 }

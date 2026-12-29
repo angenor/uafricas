@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════════════════
-// Propositions de modérateurs d'AfroLang (migration 104)
+// Propositions de modérateurs d'AfroLang (migration 111)
 //
 // Accepter désigne la personne pour la salle, comme l'écran « Modérateurs
 // attitrés » : même fonction (`moderateurs_afrolang::activer_moderateur`), même

@@ -344,8 +344,18 @@
 \ir schemas/101_goodways.sql
 \ir schemas/102_i18n_goodways.sql
 \ir schemas/103_codimoi_memoire.sql
+\ir schemas/104_engager_fil.sql
+
+-- Librafrica : classement, cote, accord de l’auteur avant toute mise en ligne
+\ir schemas/105_librafrica.sql
+\ir schemas/106_librafrica_depot.sql
+\ir schemas/107_librafrica_acces.sql
+\ir schemas/108_librafrica_questions.sql
+\ir schemas/109_librafrica_usages.sql
+\ir schemas/110_librafrica_jeux.sql
+
 -- AfroLang : les membres proposent des modérateurs pour les salles publiques.
-\ir schemas/104_afrolang_suggestions_moderateur.sql
+\ir schemas/111_afrolang_suggestions_moderateur.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

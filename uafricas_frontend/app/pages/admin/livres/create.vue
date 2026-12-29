@@ -11,9 +11,9 @@ const form = reactive({
   info_auteur: '',
   description: '',
   document_pdf_url: '',
-  type_document: 'livre',
+  type_document: 'Livre',
   image_couverture_url: '',
-  acces: 'gratuit',
+  acces: 'lecture_seule',
   categorie_id: '',
   langue: '',
   date_publication: '',
@@ -63,7 +63,7 @@ const soumettre = async () => {
 
 <template>
   <div>
-    <AdminPageHeader titre="Nouveau livre" sous-titre="Ajouter un document a la bibliotheque">
+    <AdminPageHeader titre="Nouveau livre" sous-titre="Préparer une fiche en brouillon : seul l'auteur peut la mettre en ligne">
       <template #actions>
         <NuxtLink to="/admin/livres" class="btn btn-ghost btn-sm">
           <font-awesome-icon icon="arrow-left" class="mr-1" /> Retour
@@ -109,12 +109,7 @@ const soumettre = async () => {
             <div class="form-control">
               <label class="label"><span class="label-text">Type de document</span></label>
               <select v-model="form.type_document" class="select select-bordered">
-                <option value="livre">Livre</option>
-                <option value="article">Article</option>
-                <option value="rapport">Rapport</option>
-                <option value="these">These</option>
-                <option value="memoire">Memoire</option>
-                <option value="revue">Revue</option>
+                <option v-for="type in TYPES_LIVRE" :key="type" :value="type">{{ type }}</option>
               </select>
             </div>
             <div class="form-control">
@@ -130,9 +125,7 @@ const soumettre = async () => {
             <div class="form-control">
               <label class="label"><span class="label-text">Acces</span></label>
               <select v-model="form.acces" class="select select-bordered">
-                <option value="gratuit">Gratuit</option>
-                <option value="premium">Premium</option>
-                <option value="restreint">Restreint</option>
+                <option v-for="a in ACCES_LIVRE" :key="a.value" :value="a.value">{{ a.label }}</option>
               </select>
             </div>
             <div class="form-control">
