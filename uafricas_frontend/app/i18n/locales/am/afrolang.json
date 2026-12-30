@@ -670,7 +670,7 @@
     "pays_africains": "የአፍሪካ አገሮች",
     "langues_afro": "የአፍሪካ ዝርያ ሕዝቦች ቋንቋዎች",
     "ameriques": "አሜሪካ አህጉራት",
-    "revoir": "መላውን አፍሪካ እንደገና ይመልከቱ",
+    "toute_la_carte": "መላውን ካርታ እንደገና ይመልከቱ",
     "zoomer": "አቅርብ",
     "dezoomer": "አርቅ",
     "nb_langues": "ምንም ቋንቋ የለም | {n} ቋንቋ | {n} ቋንቋዎች",
@@ -729,7 +729,18 @@
     "porte_jeux_texte": "ጨዋታዎችና ጥያቄዎች፣ የሚያሸንፉት ዶቃ",
     "quoi": "AfroLang ምንድን ነው?",
     "sources": "ቋንቋዎች፦ Glottolog, CC BY 4.0። ድምፆች፦ Lingua Libre (Wikimedia Commons)። እያንዳንዱ ፎቶ ቋንቋው ከሚነገርበት ቦታ አጠገብ ያለ ስፍራ ወይም ዕቃ ያሳያል። ድንበሮቹ አመላካች ብቻ ናቸው።",
-    "credits_photos": "የፎቶዎች ባለቤቶች"
+    "credits_photos": "የፎቶዎች ባለቤቶች",
+    "on_y_parle": "አሁን እየተነጋገሩ ያሉባቸው",
+    "nb_salles_ici": "ምንም ክፍል የለም | {n} ክፍል | {n} ክፍሎች",
+    "voir_les": "ሁሉንም አሳይ ({n})",
+    "toutes_regions": "ሁሉም ክልሎች",
+    "afrodescendantes": "የአፍሪካ ዝርያ ሕዝቦች ቋንቋዎች",
+    "afrique_ouest": "ምዕራብ አፍሪካ",
+    "afrique_est": "ምሥራቅ አፍሪካ",
+    "afrique_centre": "መካከለኛው አፍሪካ",
+    "afrique_australe": "ደቡባዊ አፍሪካ",
+    "afrique_nord": "ሰሜን አፍሪካ",
+    "entrer_court": "ግባ"
   },
   "moderer": {
     "titre": "አወያይ ይጠቁሙ",

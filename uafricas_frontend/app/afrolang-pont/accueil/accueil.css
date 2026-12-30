@@ -25,7 +25,9 @@
   & :is(a, button, input, textarea, [tabindex]):focus-visible { outline: 2px solid var(--color-af-chocolat); outline-offset: 2px; }
   & :is(.ac-cote, .ac-fiche, h1):focus { outline: 0; }
 
-  .ac-cadre { display: grid; grid-template: "carte cote" minmax(0, 1fr) "portes portes" auto / minmax(0, 1fr) 404px; height: clamp(640px, var(--libre, 100svh), 1100px); }
+  /* `--libre` ne descend pas sous 520 px : dans une fenêtre plus basse, on compte
+     soi-même ce qui reste sous la barre du site et celle d'AfroLang. */
+  .ac-cadre { display: grid; grid-template: "carte cote" minmax(0, 1fr) "portes portes" auto / minmax(0, 1fr) 404px; height: clamp(440px, min(var(--libre, 100svh), 100svh - var(--spacing-af-barre) - 65px), 1100px); }
 
   /* ---- La carte ----
      Une carte ne se retourne pas : en arabe aussi, le titre se tient à l'ouest,
@@ -34,17 +36,15 @@
   .ac-zone { position: absolute; inset: 0; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
   .ac-zone.ac-prise-main { cursor: grabbing; }
   .ac-zone > svg { display: block; width: 100%; height: 100%; }
-  .ac-zone [data-langue], .ac-zone [data-pays] { cursor: pointer; }
+  .ac-zone :is([data-langue], [data-pays]), &:not(.ac-ailleurs) .ac-zone [data-outre] { cursor: pointer; }
   .ac-pays { fill: var(--terre); stroke: #C67C50; stroke-width: .7; transition: fill 180ms ease-out; }
   .ac-pays:hover, .ac-pays.ac-actif { fill: var(--terre-vive); }
-  .ac-outre { fill: #E7DDCA; stroke: var(--color-af-fond); stroke-width: .7; transition: fill 260ms ease-out; }
-  .ac-la-bas .ac-outre { fill: var(--terre); stroke: #C67C50; }
   .ac-efface { stroke: var(--terre); stroke-width: 2.4; fill: none; }
   .ac-pointille { stroke: #E3AE8C; stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
   .ac-cible { fill: none; stroke: var(--color-af-or); stroke-width: 2.5; }
   [data-couche=points] circle { fill: var(--color-af-fond); }
   [data-couche=points] .ac-vif { fill: var(--color-af-or); }
-  [data-couche=points] .ac-loin { fill: var(--color-af-atone); }
+  [data-couche=points] .ac-ile { fill: var(--terre); }
 
   .ac-nom { font-family: var(--font-af); fill: #F7E4D5; paint-order: stroke; stroke: var(--terre); stroke-linejoin: round; }
   .ac-nom.ac-vive { fill: #fff; font-weight: 700; }
@@ -74,12 +74,19 @@
     mask-image: linear-gradient(0deg, transparent 0, rgb(0 0 0 / .16) 45px, rgb(0 0 0 / .5) 95px, rgb(0 0 0 / .86) 145px, #000 190px);
   }
   .ac-titre :is(h1, h2, p, b, span, button) { transition: color 260ms ease-out, border-color 260ms ease-out; }
-  .ac-titre h1 { font-size: clamp(28px, 2.55vw, 40px); line-height: 1.1; color: var(--color-af-encre); }
-  .ac-promesse { margin-top: 14px; max-width: 31ch; font-size: 18px; line-height: 1.4; text-wrap: balance; }
-  .ac-conseil { margin-top: 8px; font-size: 15px; }
-  .ac-vues { margin-top: 18px; display: grid; justify-items: start; }
-  .ac-vues button { pointer-events: auto; display: flex; align-items: baseline; gap: 12px; min-height: 46px; padding: 4px 0; text-align: start; }
-  .ac-vues b { min-width: 62px; font: 400 30px/1.1 var(--serif); color: var(--color-af-encre); font-variant-numeric: tabular-nums; }
+  /* `--u` : une unité de carte en pixels. Le texte grandit avec l'océan qui le porte. */
+  .ac-mots { max-width: calc(118 * var(--u, 2.6px)); }
+  .ac-au-large .ac-titre { position: relative; top: 0; }
+  .ac-au-large.ac-bref .ac-conseil { display: none; }
+  .ac-au-large.ac-bref .ac-promesse { margin-top: 8px; line-height: 1.3; }
+  .ac-au-large .ac-lieu { visibility: hidden; }
+  .ac-glisse :is(.ac-mots, .ac-vues) { transition: translate 620ms cubic-bezier(.3, 0, .2, 1); }
+  .ac-titre h1 { font-size: clamp(18px, calc(12 * var(--u, 2.6px)), 40px); line-height: 1.1; color: var(--color-af-encre); }
+  .ac-promesse { margin-top: 12px; max-width: max(calc(100 * var(--u, 2.6px)), 165px); font-size: clamp(14px, calc(8 * var(--u, 2.6px)), 18px); line-height: 1.4; }
+  .ac-conseil { margin-top: 8px; max-width: calc(90 * var(--u, 2.6px)); font-size: 15px; line-height: 1.35; }
+  .ac-vues { margin-top: 18px; display: grid; justify-items: start; width: fit-content; max-width: max(calc(144 * var(--u, 2.6px)), 214px); font-size: clamp(14px, calc(7.4 * var(--u, 2.6px)), 16px); }
+  .ac-vues button { pointer-events: auto; display: flex; align-items: baseline; gap: clamp(8px, calc(5 * var(--u, 2.6px)), 12px); min-height: clamp(40px, calc(21 * var(--u, 2.6px)), 46px); padding: 4px 0; text-align: start; }
+  .ac-vues b { flex: none; min-width: clamp(42px, calc(28 * var(--u, 2.6px)), 62px); font: 400 clamp(23px, calc(13.6 * var(--u, 2.6px)), 30px)/1.1 var(--serif); color: var(--color-af-encre); font-variant-numeric: tabular-nums; }
   .ac-vues span { border-bottom: 1px solid var(--color-af-atone-2); }
   .ac-vues button:hover span { border-color: var(--color-af-encre); color: var(--color-af-encre); }
   .ac-vues [aria-pressed=true] :is(b, span) { color: var(--color-af-chocolat); border-color: var(--color-af-chocolat); }
@@ -105,10 +112,12 @@
   .ac-zoom button { width: 44px; height: 44px; color: var(--color-af-encre); font-size: 22px; line-height: 1; text-align: center; }
   .ac-zoom button:hover { background: var(--color-af-fond); }
 
-  /* ---- Six portes, sous la carte ---- */
+  /* ---- Six portes, sous la carte ----
+     Toujours dans la fenêtre dès 861 px de large : la carte leur cède la place. */
   .ac-portes { grid-area: portes; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: var(--color-af-bordure); border-top: 1px solid var(--color-af-bordure); }
   .ac-portes > * { display: flex; align-items: center; gap: 14px; min-height: 96px; padding: 12px 16px; background: var(--color-af-surface); color: var(--color-af-corps); font-size: 15px; line-height: 1.3; text-align: start; text-decoration: none; transition: background-color 150ms ease-out; }
   .ac-portes b { display: block; margin-bottom: 2px; font: 400 18px/1.15 var(--serif); color: var(--color-af-encre); }
+  .ac-portes small { display: block; font-size: inherit; }
   .ac-portes > :hover { background: var(--color-af-fond); }
   .ac-portes > :hover b { color: var(--color-af-chocolat); }
   .ac-portes > :hover .ac-rond { background: var(--color-af-surface); }
@@ -118,46 +127,84 @@
 
   /* ---- Les langues ---- */
   .ac-cote { grid-area: cote; display: flex; flex-direction: column; background: var(--color-af-surface); overflow: hidden; }
-  .ac-cherche { position: relative; padding: 20px 24px 14px; }
-  .ac-cherche > svg { position: absolute; inset-inline-start: 42px; top: 38px; color: var(--color-af-chocolat); pointer-events: none; }
-  .ac-cherche input[type=search] { width: 100%; height: 56px; padding: 0 52px; border: 1px solid transparent; border-radius: 8px; background: var(--color-af-fond); color: var(--color-af-encre); font-size: 18px; appearance: none; transition: background-color 150ms ease-out, border-color 150ms ease-out; }
+  .ac-cherche { position: relative; padding: 16px 24px 10px; }
+  .ac-cherche > svg { position: absolute; inset-inline-start: 38px; top: 30px; color: var(--color-af-chocolat); pointer-events: none; }
+  .ac-cherche input[type=search] { width: 100%; height: 48px; padding: 0 46px; border: 1px solid transparent; border-radius: 4px; background: var(--color-af-fond); color: var(--color-af-encre); font-size: 17px; appearance: none; transition: background-color 150ms ease-out, border-color 150ms ease-out; }
   .ac-cherche input::-webkit-search-cancel-button { display: none; }
   .ac-cherche input:hover { border-color: var(--color-af-bordure); }
   .ac-cherche input[type=search]:focus { outline: 0; background: var(--color-af-surface); border-color: var(--color-af-encre); box-shadow: inset 0 0 0 1px var(--color-af-encre); }
-  .ac-cherche button { position: absolute; inset-inline-end: 30px; top: 26px; display: grid; place-items: center; width: 44px; height: 44px; color: var(--color-af-atone); }
+  .ac-cherche button { position: absolute; inset-inline-end: 26px; top: 18px; display: grid; place-items: center; width: 44px; height: 44px; color: var(--color-af-atone); }
   .ac-cherche button:hover { color: var(--color-af-encre); }
   & ::placeholder { color: var(--color-af-atone); opacity: 1; }
 
-  .ac-liste { flex: 1; min-height: 0; overflow-y: auto; padding: 0 24px 28px; scrollbar-width: thin; scrollbar-color: var(--color-af-bordure) transparent; }
+  .ac-liste { --bord: 24px; flex: 1; min-height: 0; overflow: hidden auto; padding: 0 var(--bord) 24px; scrollbar-width: thin; scrollbar-color: var(--color-af-bordure) transparent; }
   .ac-liste section + section { margin-top: 14px; }
-  .ac-liste h3 { position: sticky; top: 0; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; padding: 10px 0 12px; background: var(--color-af-surface); font: 400 19px/1.25 var(--serif); color: var(--color-af-encre); }
-  .ac-liste h3 span + span { font: 400 15px var(--font-af); color: var(--color-af-atone); font-variant-numeric: tabular-nums; }
-  .ac-tuiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: 20px 14px; }
+  .ac-liste h3 { position: sticky; top: 0; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0 12px; background: var(--color-af-surface); font: 400 20px/1.25 var(--serif); color: var(--color-af-encre); }
+  .ac-liste h3 span + span { flex: none; font: 400 15px var(--font-af); color: var(--color-af-atone); font-variant-numeric: tabular-nums; }
+
+  /* Un rayon va d'un bord à l'autre du panneau : la couverture coupée dit qu'il continue. */
+  .ac-rayon { --couv: 112px; margin-inline: calc(-1 * var(--bord)); }
+  .ac-grand { --couv: clamp(140px, calc(var(--libre, 100svh) * .2), 190px); }
+  .ac-rayon h3 { position: static; padding: 0 var(--bord); min-height: 44px; align-items: center; }
+  .ac-rayon h3 button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; font: inherit; text-align: start; color: inherit; }
+  .ac-liste h3 span.ac-voir { font-weight: 600; color: var(--color-af-chocolat); }
+  .ac-rayon h3 button:hover .ac-voir { text-decoration: underline; text-underline-offset: 3px; }
+  .ac-glisse { position: relative; }
+  .ac-glisse ul { display: flex; gap: 12px; overflow-x: auto; padding: 2px var(--bord) 4px; scroll-padding-inline: var(--bord); scroll-snap-type: x proximity; scrollbar-width: none; }
+  .ac-glisse ul::-webkit-scrollbar { display: none; }
+  .ac-glisse li { flex: none; width: var(--couv); scroll-snap-align: start; }
+  .ac-grand .ac-glisse li { width: 158px; }
+  .ac-glisse > button { position: absolute; top: calc(var(--couv) / 2 - 18px); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 9999px; background: var(--color-af-surface); color: var(--color-af-encre); box-shadow: 0 1px 4px rgb(42 37 30 / .3); }
+  .ac-glisse > button:hover { color: var(--color-af-chocolat); }
+  .ac-avant { left: 8px; }
+  .ac-apres { right: 8px; }
+  [dir=rtl] & .ac-avant { right: 8px; left: auto; }
+  [dir=rtl] & .ac-apres { left: 8px; right: auto; }
+  [dir=rtl] & :is(.ac-glisse > button, .ac-tete, .ac-qui) svg { transform: scaleX(-1); }
+  @media (hover: none) { .ac-glisse > button { display: none; } }
+
+  .ac-tuiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 18px 12px; }
   .ac-tuile { display: block; width: 100%; line-height: 1.3; text-align: start; }
-  .ac-couv { display: block; aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; background: var(--color-af-fond); }
+  .ac-couv { display: block; border-radius: 4px; overflow: hidden; background: var(--color-af-fond); }
+  .ac-tuile .ac-couv { aspect-ratio: 1; }
+  .ac-grand .ac-couv { height: var(--couv); aspect-ratio: auto; }
   .ac-couv > :is(img, svg) { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .ac-couv .ac-chez { fill: var(--color-af-chocolat); }
-  .ac-couv .ac-autour { fill: var(--color-af-bordure); }
+  .ac-couv .ac-chez { fill: var(--color-af-chocolat); stroke: var(--color-af-fond); }
+  .ac-couv .ac-autour { fill: var(--color-af-bordure); stroke: var(--color-af-fond); }
   .ac-couv circle { fill: var(--color-af-or); stroke: var(--color-af-encre); }
-  .ac-tuile b { display: block; margin-top: 9px; font-size: 17px; font-weight: 600; color: var(--color-af-encre); overflow-wrap: anywhere; }
+  .ac-tuile b { display: block; margin-top: 7px; font-size: 16px; font-weight: 600; line-height: 1.2; color: var(--color-af-encre); overflow-wrap: anywhere; }
+  .ac-grand .ac-tuile b { margin-top: 8px; font-size: 17px; }
+  .ac-tuiles .ac-tuile b { font-size: 15px; }
   & small { display: block; margin-top: 1px; font-size: 14px; color: var(--color-af-atone); }
+  .ac-tuile small { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
   .ac-presents { font-weight: 600; color: var(--color-af-vert); }
-  :is(.ac-tuile, .ac-ligne, .ac-veiller):hover b { color: var(--color-af-chocolat); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  .ac-une { grid-column: span 2; }
-  .ac-une .ac-couv { position: relative; aspect-ratio: 16 / 10; }
-  .ac-une em { display: block; margin-top: 12px; font: 400 30px/1.15 var(--serif); color: var(--color-af-chocolat); }
-  .ac-une em.ac-rare { font-family: var(--font-af); font-weight: 600; }
-  .ac-une em + b { margin-top: 3px; }
-  .ac-une i { position: absolute; inset-inline-end: 12px; bottom: 12px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 9999px; background: var(--color-af-encre); color: var(--color-af-surface); }
-  .ac-une .ac-tuile:hover i { background: var(--color-af-chocolat); }
+  span.ac-presents { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; }
+  .ac-tuile[aria-pressed=true] .ac-couv { outline: 3px solid var(--color-af-chocolat); outline-offset: -3px; }
+  :is(.ac-tuile, .ac-ligne, .ac-veiller, .ac-qui):hover b { color: var(--color-af-chocolat); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+  .ac-tete .ac-retour { gap: 6px; }
+  .ac-tete h2 { margin: 2px 0 4px; font: 400 26px/1.2 var(--serif); color: var(--color-af-encre); }
   .ac-lignes { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 24px; }
   .ac-ligne { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 6px 0; line-height: 1.3; text-align: start; color: var(--color-af-encre); }
   .ac-ligne .ac-couv { flex: none; width: 68px; height: 52px; aspect-ratio: auto; }
-  .ac-ligne > span:last-child { flex: 1; }
+  .ac-ligne > .ac-couv + span { flex: 1; min-width: 0; }
   .ac-ligne b { display: block; font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
   .ac-muette .ac-ligne b { font-weight: 400; }
   .ac-note { padding: 14px 0; font-size: 15px; color: var(--color-af-atone); }
-  .ac-bas { flex: none; padding: 4px 24px; border-top: 1px solid var(--color-af-bordure); }
+  .ac-bas { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; padding: 0 24px; border-top: 1px solid var(--color-af-bordure); background: var(--color-af-surface); }
+  .ac-bas .ac-veiller { width: auto; min-height: 48px; padding: 0; gap: 10px; }
+  .ac-bas .ac-veiller svg { width: 18px; height: 21px; }
+  .ac-bas .ac-veiller b { font-size: 16px; color: var(--color-af-chocolat); }
+  .ac-bas .ac-veiller small { display: none; }
+
+  /* La salle choisie : on y entre sans quitter la liste. */
+  .ac-choix { flex-wrap: nowrap; gap: 12px; min-height: 72px; padding-inline-end: 12px; }
+  .ac-qui { flex: 1; min-width: 0; padding: 8px 0; line-height: 1.3; text-align: start; }
+  .ac-qui b { display: flex; align-items: center; gap: 4px; font-size: 17px; font-weight: 600; color: var(--color-af-encre); }
+  .ac-qui svg { flex: none; color: var(--color-af-chocolat); }
+  .ac-choix .ac-plein { flex: none; width: auto; min-height: 44px; margin: 0; padding: 0 20px; }
+  .ac-croix { flex: none; display: grid; place-items: center; width: 44px; height: 44px; color: var(--color-af-atone); }
+  .ac-croix:hover { color: var(--color-af-encre); }
 
   /* ---- Une langue ---- */
   .ac-fiche { flex: 1; min-height: 0; overflow-y: auto; padding: 0 28px 28px; scrollbar-width: thin; scrollbar-color: var(--color-af-bordure) transparent; }
@@ -263,6 +310,13 @@
     .ac-portes b { font-size: 16px; }
     .ac-portes > * { font-size: 14px; }
   }
+  /* Fenêtre basse (petit portable) : portes plus fines, la carte garde sa place. */
+  @media (min-width: 861px) and (max-height: 800px) {
+    .ac-portes > * { gap: 10px; min-height: 68px; padding: 8px 12px; }
+    .ac-portes b { margin: 0; font-size: 16px; }
+    .ac-rond { width: 40px; height: 40px; }
+    .ac-rond svg { width: 27px; height: 27px; }
+  }
   /* Membre connecté : la messagerie du site flotte en bas à droite. Les portes
      lui laissent la place, sous la colonne des langues. */
   @media (min-width: 1241px) {
@@ -275,15 +329,34 @@
     &.ac-membre .ac-rond { width: 36px; height: 36px; }
     &.ac-membre .ac-rond svg { width: 25px; height: 25px; }
   }
+  @media (min-width: 1241px) and (max-width: 1700px) and (max-height: 800px) {
+    &.ac-membre .ac-portes > * { flex-direction: row; align-items: center; gap: 8px; padding: 8px 10px; }
+    &.ac-membre .ac-portes b { font-size: 15px; }
+    &.ac-membre .ac-portes small { display: none; }
+    &.ac-membre .ac-rond { width: 34px; height: 34px; }
+    &.ac-membre .ac-rond svg { width: 23px; height: 23px; }
+  }
   @media (max-width: 1240px) {
     .ac-cadre { display: block; height: auto; }
-    .ac-portes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .ac-carte { height: clamp(560px, calc(var(--libre, 100svh) - 56px), 780px); }
     .ac-liste { max-height: 80svh; }
+    /* `clip` et non `hidden` : la barre de la salle choisie reste au bas de l'écran. */
+    .ac-cote:not(.ac-flottant) { overflow: clip; }
+    .ac-choix { position: sticky; bottom: 0; z-index: 2; }
     .ac-entete .ac-couv { height: 150px; }
     .ac-cote.ac-flottant { position: fixed; z-index: 30; right: 20px; bottom: 20px; width: 380px; max-height: calc(100svh - var(--spacing-af-barre) - 124px); border-radius: 8px; box-shadow: 0 2px 10px rgb(42 37 30 / .2); }
   }
   @media (min-width: 861px) and (max-width: 1240px) {
+    .ac-carte { height: clamp(420px, calc(var(--libre, 100svh) - 72px), 780px); }
+    .ac-portes { position: sticky; bottom: 0; z-index: 2; }
+    .ac-portes > * { gap: 8px; min-height: 72px; padding: 8px 10px; }
+    .ac-portes b { margin: 0; font-size: 15px; }
+    .ac-portes small { display: none; }
+    .ac-rond { width: 34px; height: 34px; }
+    .ac-rond svg { width: 23px; height: 23px; }
+    /* La barre de la messagerie tient en bas à droite : les portes passent au-dessus. */
+    &.ac-membre .ac-carte { height: clamp(380px, calc(var(--libre, 100svh) - 148px), 780px); }
+    &.ac-membre :is(.ac-portes, .ac-choix) { border-bottom: 76px solid var(--color-af-surface); }
     &.ac-membre .ac-cote.ac-flottant { bottom: 84px; max-height: calc(100svh - var(--spacing-af-barre) - 188px); }
     .ac-cadre:has(.ac-flottant) .ac-zoom { display: none; }
   }
@@ -296,15 +369,19 @@
       inset: -2000px -16px -80px; background: rgb(var(--voile) / .9);
       mask-image: linear-gradient(0deg, transparent 0, rgb(0 0 0 / .2) 25px, rgb(0 0 0 / .6) 52px, #000 84px);
     }
+    .ac-mots { max-width: none; }
     .ac-titre h1 { font-size: 27px; }
     .ac-promesse { margin-top: 8px; max-width: none; font-size: 16px; }
     .ac-conseil, &.ac-ailleurs .ac-promesse { display: none; }
-    .ac-vues { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 0 18px; }
+    .ac-vues { margin-top: 8px; display: flex; gap: 0 20px; width: auto; max-width: none; }
     .ac-vues button { gap: 6px; font-size: 14px; min-height: 44px; }
     .ac-vues b { min-width: 0; font-size: 20px; }
+    /* Les trois chiffres côte à côte, chacun au-dessus de son nom : une seule ligne. */
+    &:not(.ac-ailleurs) .ac-vues button { display: block; line-height: 1.3; }
+    &:not(.ac-ailleurs) .ac-vues b { display: block; }
     &.ac-ailleurs .ac-titre h1 { font-size: 20px; }
     /* Une seule ligne, que l'on fait glisser : la langue choisie se lit sous le fondu. */
-    &.ac-ailleurs .ac-vues { flex-wrap: nowrap; margin: 2px -16px 0 0; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+    &.ac-ailleurs .ac-vues { gap: 0 18px; margin: 2px -16px 0 0; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
     &.ac-ailleurs .ac-vues li { flex: none; }
     .ac-lieu { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin-top: 0; }
     .ac-lieu.ac-sous-fiche { display: none; }
@@ -313,15 +390,20 @@
     .ac-lieu button { margin: 0; }
     /* Continent entier : le doigt fait défiler la page ; zoomé, il déplace la carte. */
     &:not(.ac-ailleurs) .ac-zone { touch-action: pan-y; }
+    /* Le haut des portes dépasse au-dessus de la barre d'AfroLang : on voit qu'il y a une suite. */
+    .ac-carte { height: clamp(480px, calc(var(--libre, 100svh) - 104px), 780px); }
     .ac-portes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ac-portes > * { gap: 9px; min-height: 84px; padding: 10px; }
     .ac-rond { width: 42px; height: 42px; }
     .ac-rond svg { width: 29px; height: 29px; }
-    .ac-cherche { padding: 16px 16px 12px; }
-    .ac-cherche > svg { inset-inline-start: 34px; top: 34px; }
-    .ac-cherche button { inset-inline-end: 22px; top: 22px; }
-    .ac-liste { padding-inline: 16px; }
+    .ac-cherche { padding: 16px 16px 10px; }
+    .ac-cherche > svg { inset-inline-start: 30px; }
+    .ac-cherche button { inset-inline-end: 18px; }
+    .ac-liste { --bord: 16px; }
     .ac-bas { padding-inline: 16px; }
+    /* Au-dessus de la barre d'AfroLang, et par-dessus la bulle de la messagerie. */
+    .ac-choix { bottom: calc(62px + max(4px, env(safe-area-inset-bottom))); padding-inline-end: 4px; }
+    &.ac-membre .ac-choix { z-index: 960; }
     .ac-cote.ac-flottant { right: 0; bottom: 0; left: 0; width: auto; max-height: 56svh; border-radius: 8px 8px 0 0; }
     .ac-cote.ac-haute { max-height: calc(100svh - var(--spacing-af-barre)); }
     .ac-fiche { padding-inline: 20px; }

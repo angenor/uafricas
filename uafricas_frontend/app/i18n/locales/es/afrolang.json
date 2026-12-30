@@ -670,7 +670,7 @@
     "pays_africains": "países africanos",
     "langues_afro": "lenguas afrodescendientes",
     "ameriques": "Las Américas",
-    "revoir": "Volver a ver toda África",
+    "toute_la_carte": "Volver a ver todo el mapa",
     "zoomer": "Acercar",
     "dezoomer": "Alejar",
     "nb_langues": "ninguna lengua | {n} lengua | {n} lenguas",
@@ -729,7 +729,18 @@
     "porte_jeux_texte": "Juegos y cuestionarios, una perla por ganar",
     "quoi": "¿Qué es AfroLang?",
     "sources": "Lenguas: Glottolog, CC BY 4.0. Voces: Lingua Libre (Wikimedia Commons). Cada foto muestra un lugar o un objeto cercano al sitio donde se habla la lengua. Fronteras indicativas.",
-    "credits_photos": "Créditos de las fotos"
+    "credits_photos": "Créditos de las fotos",
+    "on_y_parle": "Se está hablando ahora",
+    "nb_salles_ici": "ninguna sala | {n} sala | {n} salas",
+    "voir_les": "Ver las {n}",
+    "toutes_regions": "Todas las regiones",
+    "afrodescendantes": "Lenguas afrodescendientes",
+    "afrique_ouest": "África Occidental",
+    "afrique_est": "África Oriental",
+    "afrique_centre": "África Central",
+    "afrique_australe": "África Austral",
+    "afrique_nord": "África del Norte",
+    "entrer_court": "Entrar"
   },
   "moderer": {
     "titre": "Proponer un moderador",

@@ -19,7 +19,7 @@ export interface LangueCarte {
   nomCle: string
   famille: string
   pays: string[]
-  /** Le pays à nommer quand il n'y a la place que pour un seul. */
+  /** Le pays à nommer quand il n'y a la place que pour un seul : celui où tombe son point. */
   principal: string
   x: number
   y: number
@@ -84,6 +84,24 @@ export const REGIONS: [cle: string, pays: string[]][] = [
   ['centre', ['BZ', 'CR', 'GT', 'HN', 'NI', 'PA']],
   ['sud', ['BR', 'CO', 'GF', 'GY', 'SR', 'VE']],
 ]
+
+/** Régions d'Afrique, dans le découpage de Codimoi et de Librafrica. */
+export const REGIONS_AFRIQUE: [cle: string, pays: string[]][] = [
+  ['ouest', 'BF BJ CI CV GH GM GN GW LR ML MR NE NG SL SN TG'.split(' ')],
+  ['est', 'BI DJ ER ET KE KM MG MU RE RW SC SO SS TZ UG YT'.split(' ')],
+  ['centre', 'AO CD CF CG CM GA GQ ST TD'.split(' ')],
+  ['australe', 'BW LS MW MZ NA SZ ZA ZM ZW'.split(' ')],
+  ['nord', 'DZ EG EH LY MA SD TN'.split(' ')],
+]
+
+/**
+ * Le point de Glottolog est le centre d'une aire : il tombe parfois juste de
+ * l'autre côté d'une frontière. Pour ces langues, on dit nous-mêmes leur pays.
+ */
+const CHEZ: Record<string, string> = {
+  aar: 'DJ', guw: 'BJ', kri: 'SL', loz: 'ZM', lun: 'ZM', mfv: 'GW', mhw: 'BW', nya: 'MW',
+  nzi: 'GH', pov: 'GW', sbs: 'ZM', seh: 'MZ', srm: 'SR', tbz: 'TG', tuq: 'TD', yao: 'MW',
+}
 
 export const URL_PHOTOS = '/medias-afrolang/photos/'
 
@@ -163,6 +181,22 @@ async function preparer(): Promise<DonneesCarte> {
   pays.forEach((p, k) => centrer(p, terres[k]!))
   const parIso = new Map(pays.map(p => [p.iso, p]))
 
+  const terreDe = new Map(terres.map(t => [t.iso, t]))
+  const estChez = (iso: string, x: number, y: number) => {
+    const terre = terreDe.get(iso)
+    return !!terre && dansBoite(terre.b, x, y) && dansTrace(terre, x, y)
+  }
+  /** Le pays sous le point ; pour une île ou une côte, on cherche un peu autour. */
+  const paysDuPoint = (lesPays: string[], x: number, y: number) => {
+    if (lesPays.length < 2) return lesPays[0]
+    for (const r of [0, 1.5, 3]) {
+      for (const [i, j] of [[r, 0], [-r, 0], [0, r], [0, -r]] as const) {
+        const iso = lesPays.find(p => estChez(p, x + i, y + j))
+        if (iso) return iso
+      }
+    }
+  }
+
   const enFrancais = new Intl.DisplayNames(['fr'], { type: 'region' })
   const debutDuNom = (iso: string) => simplifier(enFrancais.of(iso) ?? iso).slice(0, 5)
   const phrases = PHRASES as Record<string, { bonjour: string }>
@@ -173,7 +207,9 @@ async function preparer(): Promise<DonneesCarte> {
     const bonjour = phrases[l.code]?.bonjour ?? ''
     const nomCle = simplifier(l.nom)
     // Le créole haïtien se parle dans plusieurs pays : on nomme Haïti, pas le premier de la liste.
-    const principal = (l.diaspora && l.pays.find(iso => nomCle.includes(debutDuNom(iso)))) || l.pays[0] || ''
+    const principal = CHEZ[l.code]
+      ?? (l.diaspora ? l.pays.find(iso => nomCle.includes(debutDuNom(iso))) : placee ? paysDuPoint(l.pays, x, y) : undefined)
+      ?? l.pays[0] ?? ''
     return {
       code: l.code, nom: l.nom, cle: l.cle, nomCle, famille: l.famille, pays: l.pays, principal,
       x, y, placee, vie: l.vie, diaspora: l.diaspora, bonjour,
@@ -182,16 +218,21 @@ async function preparer(): Promise<DonneesCarte> {
   })
   for (const l of langues) if (!l.diaspora) for (const iso of l.pays) { const p = parIso.get(iso); if (p) p.langues++ }
 
+  const parCode = new Map(langues.map(l => [l.code, l]))
   return {
-    langues, parCode: new Map(langues.map(l => [l.code, l])), pays, parIso, terres, photos: f.photos,
-    photoDe: code => f.photos[f.couvertures[code] ?? -1],
+    langues, parCode, pays, parIso, terres, photos: f.photos,
+    // Jamais la photo d'un autre pays que celui que l'on écrit dessous.
+    photoDe: (code) => {
+      const p = f.photos[f.couvertures[code] ?? -1]
+      return p && (!p.iso || p.iso === parCode.get(code)?.principal) ? p : undefined
+    },
   }
 }
 
-/** Une petite carte à la place d'une photo : le pays de la langue et son point. */
-export function cadrerVignette(d: DonneesCarte, l: LangueCarte) {
-  let k = d.terres.findIndex(t => (l.diaspora || l.pays.includes(t.iso)) && dansBoite(t.b, l.x, l.y) && dansTrace(t, l.x, l.y))
-  if (k < 0) k = d.terres.findIndex(t => t.iso === l.pays[0])
+/** Une petite carte à la place d'une photo : le pays de la langue, son point et, en grand, les pays voisins. */
+export function cadrerVignette(d: DonneesCarte, l: LangueCarte, voisins = l.diaspora) {
+  let k = l.diaspora ? d.terres.findIndex(t => dansBoite(t.b, l.x, l.y) && dansTrace(t, l.x, l.y)) : -1
+  if (k < 0) k = d.terres.findIndex(t => t.iso === l.principal)
   let b: Boite = k < 0 ? [l.x, l.y, l.x, l.y] : d.terres[k]!.b
   b = [Math.min(b[0], l.x), Math.min(b[1], l.y), Math.max(b[2], l.x), Math.max(b[3], l.y)]
   let cote = Math.max(b[2] - b[0], b[3] - b[1], l.diaspora ? 14 : 5) * 1.24
@@ -203,7 +244,7 @@ export function cadrerVignette(d: DonneesCarte, l: LangueCarte) {
     x = l.x
     y = l.y
   }
-  const autour = l.diaspora
+  const autour = voisins
     ? d.terres.flatMap((t, n) => (n !== k && t.b[0] < x + cote && t.b[2] > x - cote && t.b[1] < y + cote && t.b[3] > y - cote ? [n] : []))
     : []
   const n = (v: number) => +v.toFixed(3)

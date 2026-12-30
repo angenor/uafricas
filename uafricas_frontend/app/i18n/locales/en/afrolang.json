@@ -670,7 +670,7 @@
     "pays_africains": "African countries",
     "langues_afro": "Afro-descendant languages",
     "ameriques": "The Americas",
-    "revoir": "Back to all of Africa",
+    "toute_la_carte": "Back to the whole map",
     "zoomer": "Zoom in",
     "dezoomer": "Zoom out",
     "nb_langues": "no languages | {n} language | {n} languages",
@@ -729,7 +729,18 @@
     "porte_jeux_texte": "Games and quizzes, a bead to win",
     "quoi": "What is AfroLang?",
     "sources": "Languages: Glottolog, CC BY 4.0. Voices: Lingua Libre (Wikimedia Commons). Each photo shows a place or an object close to where the language is spoken. Borders are indicative.",
-    "credits_photos": "Photo credits"
+    "credits_photos": "Photo credits",
+    "on_y_parle": "People are talking now",
+    "nb_salles_ici": "no rooms | {n} room | {n} rooms",
+    "voir_les": "See all {n}",
+    "toutes_regions": "All regions",
+    "afrodescendantes": "Afro-descendant languages",
+    "afrique_ouest": "West Africa",
+    "afrique_est": "East Africa",
+    "afrique_centre": "Central Africa",
+    "afrique_australe": "Southern Africa",
+    "afrique_nord": "North Africa",
+    "entrer_court": "Enter"
   },
   "moderer": {
     "titre": "Suggest a moderator",

@@ -670,7 +670,7 @@
     "pays_africains": "ƙasashen Afirka",
     "langues_afro": "harsunan zuriyar Afirka",
     "ameriques": "Amurka",
-    "revoir": "Koma ga dukan Afirka",
+    "toute_la_carte": "Koma ga dukan taswira",
     "zoomer": "Matso kusa",
     "dezoomer": "Ja da baya",
     "nb_langues": "babu harshe | harshe {n} | harsuna {n}",
@@ -729,7 +729,18 @@
     "porte_jeux_texte": "Wasanni da tambayoyi, dutsen wuya da za a ci",
     "quoi": "Mene ne AfroLang?",
     "sources": "Harsuna: Glottolog, CC BY 4.0. Muryoyi: Lingua Libre (Wikimedia Commons). Kowane hoto yana nuna wuri ko abu kusa da inda ake magana da harshen. Iyakoki na nuni ne kawai.",
-    "credits_photos": "Masu hotuna"
+    "credits_photos": "Masu hotuna",
+    "on_y_parle": "Ana magana yanzu",
+    "nb_salles_ici": "babu ɗaki | ɗaki {n} | ɗakuna {n}",
+    "voir_les": "Duba duka ({n})",
+    "toutes_regions": "Duk shiyyoyi",
+    "afrodescendantes": "Harsunan zuriyar Afirka",
+    "afrique_ouest": "Yammacin Afirka",
+    "afrique_est": "Gabashin Afirka",
+    "afrique_centre": "Tsakiyar Afirka",
+    "afrique_australe": "Kudancin Afirka",
+    "afrique_nord": "Arewacin Afirka",
+    "entrer_court": "Shiga"
   },
   "moderer": {
     "titre": "Ba da shawarar mai kula",

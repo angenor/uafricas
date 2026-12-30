@@ -670,7 +670,7 @@
     "pays_africains": "leyɗe Afirik",
     "langues_afro": "ɗemɗe iwdi Afirik",
     "ameriques": "Amerikaaji",
-    "revoir": "Rutto e Afirik fuu",
+    "toute_la_carte": "Rutto e kartal ngal fuu",
     "zoomer": "Ɓadinu",
     "dezoomer": "Woɗɗinu",
     "nb_langues": "alaa ɗemngal | ɗemngal {n} | ɗemɗe {n}",
@@ -729,7 +729,18 @@
     "porte_jeux_texte": "Fijirde e naamne, aybe nde keɓataa",
     "quoi": "Ko woni AfroLang?",
     "sources": "Ɗemɗe: Glottolog, CC BY 4.0. Daaɗe: Lingua Libre (Wikimedia Commons). Foto fuu ina holla nokkuure malla huunde ɓadiinde to ɗemngal ngal haaletee. Keeri ɗii ko tinndinooje tan.",
-    "credits_photos": "Jeyɓe footooji"
+    "credits_photos": "Jeyɓe footooji",
+    "on_y_parle": "Ina haalee jooni",
+    "nb_salles_ici": "alaa suudu | suudu {n} | cuuɗi {n}",
+    "voir_les": "Ndaar fof ({n})",
+    "toutes_regions": "Diiwaanuuji fof",
+    "afrodescendantes": "Ɗemɗe iwdi Afirik",
+    "afrique_ouest": "Afirik Hirnaange",
+    "afrique_est": "Afirik Fuɗnaange",
+    "afrique_centre": "Afirik Hakkundeere",
+    "afrique_australe": "Afirik Worgo",
+    "afrique_nord": "Afirik Rewo",
+    "entrer_court": "Naat"
   },
   "moderer": {
     "titre": "Wasiyaade ardotooɗo",

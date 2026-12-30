@@ -44,14 +44,15 @@ const NB_PAYS = (AFRIQUE_ONU as string[]).length
 const etat = reactive<EtatCarte>({ lieu: null, filtre: 'bonjour', choisie: null, visee: null, cadre: [0, 0, 0, 0] })
 const donnees = shallowRef<DonneesCarte | null>(null)
 const panne = ref(false)
-const [carte, titre, zone, dessin, survol, cote] = ['carte', 'titre', 'zone', 'dessin', 'survol', 'cote']
-  .map(nom => useTemplateRef<HTMLElement>(nom)) as [Ref<HTMLElement>, Ref<HTMLElement>, Ref<HTMLElement>, Ref<unknown>, Ref<HTMLElement>, Ref<HTMLElement>]
+const [carte, titre, mots, chiffres, zone, dessin, survol, cote] = ['carte', 'titre', 'mots', 'chiffres', 'zone', 'dessin', 'survol', 'cote']
+  .map(nom => useTemplateRef<HTMLElement>(nom)) as [Ref<HTMLElement>, Ref<HTMLElement>, Ref<HTMLElement>, Ref<HTMLElement>, Ref<HTMLElement>, Ref<unknown>, Ref<HTMLElement>, Ref<HTMLElement>]
 let moteur: Moteur | null = null
 
 /** La salle publique de chaque langue qui en a une. */
 const salles = computed(() => new Map(
   (COMMUNS.salles as SalleCarte[]).filter(s => s.publique && s.dans <= 0).map(s => [s.code, s])))
 const choisie = computed(() => (etat.choisie && donnees.value?.parCode.get(etat.choisie)) || null)
+const presentsIci = computed(() => (choisie.value && salles.value.get(choisie.value.code)?.pris) || 0)
 const territoire = computed(() => (etat.lieu && donnees.value?.parIso.get(etat.lieu)) || null)
 const sallesIci = computed(() => (territoire.value
   ? donnees.value!.langues.filter(l => !l.diaspora && l.pays.includes(etat.lieu!) && salles.value.has(l.code)).length
@@ -77,10 +78,10 @@ async function ouvrirCarte() {
   if (!zone.value) return
   marquerSalles()
   moteur = creerMoteur({
-    donnees: donnees.value, etat, carte: carte.value, titre: titre.value, zone: zone.value,
+    donnees: donnees.value, etat, carte: carte.value, titre: titre.value, mots: mots.value, chiffres: chiffres.value, zone: zone.value,
     svg: dessin.value as SVGSVGElement, survol: survol.value, nomPays,
     nbLangues: n => t('afrolang.carte.nb_langues', { n: nombre(n) }, n),
-    surLangue: toucherLangue, surPays: allerPays,
+    surLangue: toucherLangue, surPays: allerPays, surOutre: allerAmeriques,
   })
   suivreAdresse()
 }
@@ -126,6 +127,13 @@ function ouvrir(code: string) {
   moteur?.choisir(code)
   ecouter(choisie.value)
 }
+/** Dans la liste, une salle se choisit sans bouger la carte : son bonjour, et « Entrer » en bas. */
+function choisirSalle(code: string) {
+  etat.choisie = code
+  etat.visee = null
+  moteur?.planifier()
+  ecouter(choisie.value)
+}
 /** Formulaire ouvert, toucher une langue ajoute ou retire sa salle au lieu d'ouvrir sa fiche. */
 function toucherLangue(code: string) {
   if (panneau.value === 'moderer' && formulaire.value) formulaire.value.basculer(code)
@@ -139,6 +147,7 @@ function changerLieu(aller: () => void) {
   aller()
 }
 const allerPays = (iso: string) => changerLieu(() => moteur?.allerPays(iso))
+const allerAmeriques = () => changerLieu(() => moteur?.allerAmeriques())
 const rentrer = () => changerLieu(() => moteur?.rentrer())
 
 type Vue = 'salles' | 'pays' | 'ameriques'
@@ -267,10 +276,12 @@ const PORTES = computed(() => [
         </div>
 
         <div ref="titre" class="ac-titre">
-          <h1 tabindex="-1">{{ t('afrolang.carte.titre', { n: nombre(NB_LANGUES) }) }}</h1>
-          <p class="ac-promesse">{{ t('afrolang.carte.promesse') }}</p>
-          <p class="ac-conseil">{{ t(etat.lieu ? 'afrolang.carte.conseil_loin' : 'afrolang.carte.conseil_pres') }}</p>
-          <ul class="ac-vues">
+          <div ref="mots" class="ac-mots">
+            <h1 tabindex="-1">{{ t('afrolang.carte.titre', { n: nombre(NB_LANGUES) }) }}</h1>
+            <p class="ac-promesse">{{ t('afrolang.carte.promesse') }}</p>
+            <p class="ac-conseil">{{ t(etat.lieu ? 'afrolang.carte.conseil_loin' : 'afrolang.carte.conseil_pres') }}</p>
+          </div>
+          <ul ref="chiffres" class="ac-vues">
             <li v-for="[v, n, cle] in VUES" :key="v">
               <button type="button" :aria-pressed="vueActive === v" @click="changerVue(v)">
                 <b>{{ nombre(n) }}</b><span>{{ t(`afrolang.carte.${cle}`) }}</span>
@@ -285,7 +296,7 @@ const PORTES = computed(() => [
               </p>
             </template>
             <h2 v-else-if="etat.lieu === 'ameriques'">{{ t('afrolang.carte.ameriques') }}</h2>
-            <button type="button" @click="rentrer">{{ t('afrolang.carte.revoir') }}</button>
+            <button type="button" @click="rentrer">{{ t('afrolang.carte.toute_la_carte') }}</button>
           </div>
         </div>
 
@@ -299,13 +310,13 @@ const PORTES = computed(() => [
       <nav class="ac-portes" :aria-label="t('afrolang.carte.portes')">
         <button type="button" @click="surprendre">
           <span class="ac-rond"><Icone nom="langues" /></span>
-          <span><b>{{ t('afrolang.carte.porte_surprise') }}</b>{{ t('afrolang.carte.porte_surprise_texte') }}</span>
+          <span><b>{{ t('afrolang.carte.porte_surprise') }}</b><small>{{ t('afrolang.carte.porte_surprise_texte') }}</small></span>
         </button>
         <a v-for="p in PORTES" :key="p.cle" :href="p.href">
           <span class="ac-rond"><Icone :nom="p.icone" /></span>
-          <span><b>{{ t(`afrolang.carte.porte_${p.cle}`) }}</b>{{ p.cle === 'cinq' && pasFaits
+          <span><b>{{ t(`afrolang.carte.porte_${p.cle}`) }}</b><small>{{ p.cle === 'cinq' && pasFaits
             ? t('afrolang.carte.pas_faits', { n: pasFaits, total: PAS.length })
-            : t(`afrolang.carte.porte_${p.cle}_texte`) }}</span>
+            : t(`afrolang.carte.porte_${p.cle}_texte`) }}</small></span>
         </a>
       </nav>
 
@@ -319,8 +330,18 @@ const PORTES = computed(() => [
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" /></svg>
               </button>
             </div>
-            <ListeLangues :donnees="donnees" :etat="etat" :salles="salles" :recherche="recherche" @ouvrir="ouvrir" @pays="allerPays" />
-            <div class="ac-bas">
+            <ListeLangues :donnees="donnees" :etat="etat" :salles="salles" :recherche="recherche" @ouvrir="ouvrir" @choisir="choisirSalle" @pays="allerPays" />
+            <div v-if="choisie && salles.has(choisie.code)" class="ac-bas ac-choix" @keydown.esc="fermer">
+              <button type="button" class="ac-qui" @click="ouvrir(choisie.code)">
+                <b>{{ choisie.nom }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></b>
+                <small>{{ nomPays(choisie.principal) }}, {{ t('afrolang.carte.presents', { n: presentsIci }, presentsIci) }}</small>
+              </button>
+              <button type="button" class="ac-plein" @click="entrer(choisie)">{{ t('afrolang.carte.entrer_court') }}</button>
+              <button type="button" class="ac-croix" :aria-label="t('commun.actions.fermer')" @click="fermer">
+                <svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" /></svg>
+              </button>
+            </div>
+            <div v-else class="ac-bas">
               <BoutonModerer @click="moderer(null)" />
               <button v-if="miennes?.length" type="button" class="ac-texte" @click="montrer('propositions')">{{ t('afrolang.moderer.mes_propositions') }}</button>
             </div>
