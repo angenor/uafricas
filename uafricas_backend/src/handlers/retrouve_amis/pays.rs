@@ -15,7 +15,7 @@ pub async fn lister_pays(
     pool: web::Data<PgPool>,
 ) -> Result<HttpResponse, ApiErreur> {
     let pays: Vec<PaysInfo> = sqlx::query_as(
-        "SELECT id, nom FROM shared.pays WHERE actif = TRUE ORDER BY nom ASC",
+        "SELECT id, nom, lower(code_iso2) AS code FROM shared.pays WHERE actif = TRUE ORDER BY nom ASC",
     )
     .fetch_all(pool.get_ref())
     .await?;

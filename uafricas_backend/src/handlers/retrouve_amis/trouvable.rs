@@ -74,9 +74,10 @@ pub async fn basculer_trouvable(
     let utilisateur_id = extraire_utilisateur_id(&req)?;
     let data = body.into_inner();
 
-    sqlx::query("UPDATE iam.utilisateur SET est_trouvable = $2 WHERE id = $1")
+    sqlx::query("UPDATE iam.utilisateur SET est_trouvable = $2, surnom_trouvable = COALESCE($3, surnom_trouvable) WHERE id = $1")
         .bind(utilisateur_id)
         .bind(data.est_trouvable)
+        .bind(data.surnom.as_deref().map(|s| s.trim().chars().take(60).collect::<String>()).filter(|s| !s.is_empty()))
         .execute(pool.get_ref())
         .await?;
 

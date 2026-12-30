@@ -3,7 +3,7 @@
 // ════════════════════════════════════════════════════════════════════════════
 //
 // Le serveur réunit les trois magasins (générique, demandes d'amitié,
-// Africonnect) dans `GET /api/notifications/cloche` : filtres, « Plus tard »,
+// Afroconnect) dans `GET /api/notifications/cloche` : filtres, « Plus tard »,
 // réglages et compteur y sont calculés, jamais ici.
 
 import { ref } from 'vue'
@@ -37,7 +37,7 @@ export interface ReglagesNotifications {
   courriel: boolean
 }
 
-/** Phrases d'Africonnect, composées à l'affichage (la table ne stocke qu'un type). */
+/** Phrases d'Afroconnect, composées à l'affichage (la table ne stocke qu'un type). */
 const TYPES_AFRICONNECT = [
   'nouvelle_correspondance', 'reponse_publique', 'acceptation_contact', 'coordonnees_partagees',
   'correspondance_archivee', 'avis_suspendu', 'demande_retrait',

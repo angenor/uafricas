@@ -47,7 +47,7 @@ export interface FusionDoublonDto {
 
 /**
  * Les types que le backend sait émettre (`arbre_genealogique.notifications`,
- * table générique de fait, + les types d'Africonnect), avec leur icône et leur
+ * table générique de fait, + les types d'Afroconnect), avec leur icône et leur
  * couleur. Le libellé se lit par `cleTypeNotification` (module i18n `social`).
  * Un type absent de cette table reste affichable : cloche générique, libellé
  * « Notification » — jamais le nom technique.

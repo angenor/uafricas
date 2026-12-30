@@ -39,7 +39,7 @@ const APPS = {
     'Voir par pays': '/codi-moi/bibliotheque', 'Comparer': '/codi-moi/bibliotheque' }],
   'Afroculture': ['afroculture', 'La fête a une adresse près de chez vous.', 'Voir les centres', '/centres', {}],
   'Rootstree': ['rootstree', 'Trois prénoms, et l’arbre commence.', 'Planter mon arbre', '/arbre-genealogique', {}],
-  'Africonnect': ['africonnect', 'Quelqu’un vous cherche peut-être ce soir.', 'Retrouver un proche', '/retrouve-amis/nouveau', {
+  'Afroconnect': ['africonnect', 'Quelqu’un vous cherche peut-être ce soir.', 'Retrouver un proche', '/retrouve-amis/nouveau', {
     'Laisser une trace': '/retrouve-amis/mon-profil', 'Regarder les avis': '/retrouve-amis', 'Chercher mon école': '/retrouve-amis', 'Lire les avis': '/retrouve-amis' }],
   'Afripulse': ['afripulse', 'Votre prochain voyage est en Afrique.', 'Choisir un pays', '/afripulse/partir', {
     'Composer trois jours': '/afripulse/composer', 'Composer un voyage': '/afripulse/composer', 'Faire connaître une activité': '/afripulse/contribuer',
@@ -80,7 +80,7 @@ const RECHERCHES = {
   'Codimoi': ['proverbe', 'codimoi_pays', null],
   'Afroculture': ['centre', null, null],
   'Rootstree': [null, null, null],
-  'Africonnect': [null, 'ecole', null],
+  'Afroconnect': [null, 'ecole', null],
   'Afripulse': ['lieu', null, 'fete', 'memoire'],
   'AfroZmarket': ['production', 'acheteur', 'annonce'],
   'Afrodiapertise': ['expertise', 'expert_ville', null],

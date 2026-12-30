@@ -9,7 +9,7 @@ export const MODULES_PLATEFORME: Array<{ code: string, libelle: string }> = [
   { code: 'afripulse', libelle: 'Afripulse' },
   { code: 'afroculture', libelle: 'Afroculture' },
   { code: 'rootstree', libelle: 'Rootstree' },
-  { code: 'africonnect', libelle: 'Africonnect' },
+  { code: 'africonnect', libelle: 'Afroconnect' },
   { code: 'diapertise', libelle: 'Diapertise' },
   { code: 'sabbafrica', libelle: 'Sabbafrica' },
   { code: 'afromarket', libelle: 'AfroZmarket' },

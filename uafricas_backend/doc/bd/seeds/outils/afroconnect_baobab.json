@@ -28,7 +28,8 @@
    "heritage": "L’action pour l’eau a continué au Mali, portée par une association à son nom.",
    "source": "https://www.franceinfo.fr/s/daniel-balavoine/",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "pompe"
   },
   {
    "id": "vautier",
@@ -58,7 +59,8 @@
    "heritage": "Longtemps interdit, son film sert aujourd’hui de témoignage sur la vie sous la colonisation.",
    "source": "https://africultures.com/films?no=4440",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "camera"
   },
   {
    "id": "clarkson",
@@ -88,7 +90,8 @@
    "heritage": "Il a fait de l’enquête et des preuves une arme contre l’injustice.",
    "source": "https://www.joh.cam.ac.uk/node/4121",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "livres"
   },
   {
    "id": "naude",
@@ -118,7 +121,8 @@
    "heritage": "Il a montré qu’on peut aimer son peuple et refuser son injustice.",
    "source": "https://sahistory.org.za/people/reverend-beyers-naude",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "cortege"
   },
   {
    "id": "sawadogo",
@@ -148,7 +152,8 @@
    "heritage": "Des dizaines de milliers d’hectares restaurés au Burkina Faso et au Niger.",
    "source": "https://rightlivelihood.org/?p=9237",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "zai"
   },
   {
    "id": "adadevoh",
@@ -178,7 +183,8 @@
    "heritage": "Sa fermeté a protégé le pays le plus peuplé d’Afrique.",
    "source": "https://cepi.net/woman-who-helped-stop-ebola-epidemic-nigeria",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "soin"
   },
   {
    "id": "jones",
@@ -208,7 +214,8 @@
    "heritage": "Un riz plus résistant, au service des petits paysans.",
    "source": "https://africarenewal.un.org/en/magazine/scientist-wins-prize-new-african-rice",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "houe"
   },
   {
    "id": "johnson",
@@ -238,7 +245,8 @@
    "heritage": "Des générations de jeunes filles ont osé les sciences grâce à elle.",
    "source": "https://science.nasa.gov/people/katherine-johnson/",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "espace"
   },
   {
    "id": "bethune",
@@ -268,7 +276,8 @@
    "heritage": "Sa petite école est devenue l’université Bethune-Cookman.",
    "source": "https://www.nps.gov/people/mary-mcleod-bethune.htm",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "ecole"
   },
   {
    "id": "kamkwamba",
@@ -298,7 +307,8 @@
    "heritage": "Un livre emprunté peut suffire à changer un village.",
    "source": "https://en.wikipedia.org/wiki/William_Kamkwamba",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "eolienne"
   },
   {
    "id": "muyembe",
@@ -328,7 +338,8 @@
    "heritage": "Une maladie presque toujours mortelle se soigne désormais.",
    "source": "https://www.un.org/osaa/node/1429",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "labo"
   },
   {
    "id": "kere",
@@ -358,7 +369,8 @@
    "heritage": "Le matériau d’ici et les mains d’ici valent le béton d’ailleurs.",
    "source": "https://www.npr.org/2022/03/15/1085457169/pritzker-architecture-prize-2022-diebedo-francis-kere",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "archi"
   },
   {
    "id": "dieng",
@@ -388,7 +400,8 @@
    "heritage": "Elle a pensé très tôt un web qui comprend ce qu’on lui demande.",
    "source": "https://225.polytechnique.fr/en/225-stories/rose-dieng-kuntz.html",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "reseau"
   },
   {
    "id": "zang",
@@ -418,7 +431,8 @@
    "heritage": "Le spécialiste arrive au village sans quitter la ville.",
    "source": "https://wipo.int/web/wipo-magazine/articles/cardiopad-reaching-the-hearts-of-rural-communities-in-africa-38958",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "coeur"
   },
   {
    "id": "karim",
@@ -448,7 +462,8 @@
    "heritage": "Des femmes peuvent se protéger sans dépendre de personne.",
    "source": "https://laskerfoundation.org/winners/innovations-in-hiv-prevention-treatment-and-advocacy/",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "labo"
   },
   {
    "id": "west",
@@ -478,7 +493,8 @@
    "heritage": "Chaque trajet guidé par téléphone lui doit quelque chose.",
    "source": "https://www.npr.org/2026/01/23/nx-s1-5685027/gladys-west-gps-mathematician",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "satellite"
   },
   {
    "id": "kelemu",
@@ -508,7 +524,8 @@
    "heritage": "Des récoltes mieux protégées, grâce au vivant.",
    "source": "https://royalsociety.org/people/segenet-kelemu-38134/",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "zai"
   },
   {
    "id": "rotich",
@@ -538,7 +555,8 @@
    "heritage": "Une idée née à Nairobi, reprise dans le monde entier.",
    "source": "https://www.oii.ox.ac.uk/?p=15850",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "reseau"
   },
   {
    "id": "harris",
@@ -568,7 +586,8 @@
    "heritage": "En 1908, sous la pression, Léopold II doit abandonner le Congo.",
    "source": "https://www.antislavery.ac.uk/items/show/2069",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "photo"
   },
   {
    "id": "londres",
@@ -598,7 +617,8 @@
    "heritage": "Un grand prix de journalisme porte aujourd’hui son nom.",
    "source": "https://www.afrik.com/le-j-accuse-d-albert-londres",
    "nuance": "Albert Londres a dénoncé le travail forcé, mais ses textes emploient le vocabulaire de son époque, parfois blessant aujourd’hui.",
-   "verifie": false
+   "verifie": false,
+   "decor": "rails"
   },
   {
    "id": "coffin",
@@ -628,7 +648,8 @@
    "heritage": "On surnommait leur maison « la gare centrale » du chemin de fer clandestin.",
    "source": "https://www.nps.gov/people/levi-coffin.htm",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "lanterne"
   },
   {
    "id": "benezet",
@@ -658,7 +679,8 @@
    "heritage": "À sa mort, 400 habitants noirs de la ville sont venus lui dire adieu.",
    "source": "https://www.pbs.org/wgbh/aia/part3/3p248.html",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "ecole"
   },
   {
    "id": "williams",
@@ -688,7 +710,8 @@
    "heritage": "Il parlait déjà de « crimes contre l’humanité ».",
    "source": "https://www.zinnedproject.org/news/tdih/gw-williams-exposes-atrocities-congo/",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "livres"
   },
   {
    "id": "solitude",
@@ -718,7 +741,8 @@
    "heritage": "On sait peu de choses d’elle. Elle porte la mémoire de toutes les résistantes.",
    "source": "https://www.paris.fr/pages/un-jardin-en-hommage-a-la-resistance-contre-l-esclavagisme-10901",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "chaine"
   },
   {
    "id": "tubman",
@@ -748,7 +772,8 @@
    "heritage": "Elle a ensuite défendu le droit de vote des femmes.",
    "source": "https://thegrio.com/2024/09/23/black-figures-who-changed-history",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "lanterne"
   },
   {
    "id": "gregoire",
@@ -778,7 +803,8 @@
    "heritage": "Il repose au Panthéon depuis 1989.",
    "source": "https://www.bnf.fr/fr/deux-figures-du-combat-pour-labolition-de-lesclavage-ressources-en-ligne",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "chaine"
   },
   {
    "id": "gouges",
@@ -808,7 +834,8 @@
    "heritage": "Elle liait la liberté des femmes et celle des esclaves.",
    "source": "https://www.bnf.fr/fr/la-lutte-pour-labolition-ressources-en-ligne",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "livres"
   },
   {
    "id": "firmin",
@@ -838,7 +865,8 @@
    "heritage": "Son livre annonce l’anthropologie moderne.",
    "source": "https://journals.openedition.org/gradhiva/302",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "livres"
   },
   {
    "id": "nardal",
@@ -868,7 +896,8 @@
    "heritage": "Son salon parisien a réuni les voix qui feront naître la négritude.",
    "source": "https://culture.u-paris.fr/en/print/22937",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "livres"
   },
   {
    "id": "parks",
@@ -898,7 +927,8 @@
    "heritage": "Un refus calme a mis tout un pays en marche.",
    "source": "https://www.uc.edu/content/dam/refresh/cont-ed-62/olli/21-fall/difference-bios.pdf",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "bus"
   },
   {
    "id": "mandela",
@@ -928,7 +958,8 @@
    "heritage": "Il a choisi la réconciliation plutôt que la vengeance.",
    "source": "https://www.nobelprize.org/prizes/peace/1993/mandela/facts/",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "cortege"
   },
   {
    "id": "suzman",
@@ -958,7 +989,8 @@
    "heritage": "Elle posait au Parlement les questions que personne ne voulait entendre.",
    "source": "https://www.universalis.fr/encyclopedie/helen-suzman/",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "micro"
   },
   {
    "id": "first",
@@ -988,7 +1020,8 @@
    "heritage": "Son récit de prison reste un texte majeur sur l’apartheid.",
    "source": "https://jwa.org/people/first-ruth",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "livres"
   },
   {
    "id": "clegg",
@@ -1018,7 +1051,8 @@
    "heritage": "Sa musique a réuni des publics que la loi séparait.",
    "source": "https://www.universalis.fr/encyclopedie/johnny-clegg/",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "guitare"
   },
   {
    "id": "makeba",
@@ -1048,7 +1082,8 @@
    "heritage": "Après trente et un ans d’exil, elle est rentrée chez elle.",
    "source": "https://sahistory.org.za/people/miriam-makeba",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "micro"
   },
   {
    "id": "maathai",
@@ -1078,7 +1113,8 @@
    "heritage": "Elle a lié la terre, la démocratie et la dignité des femmes.",
    "source": "https://www.nobelprize.org/prizes/peace/2004/maathai/facts/",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "arbre"
   },
   {
    "id": "dibango",
@@ -1108,7 +1144,8 @@
    "heritage": "Il a ouvert la voie aux musiques africaines dans le monde.",
    "source": "https://www.lavenir.net/cnt/dmf20200324_01460264",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "sax"
   },
   {
    "id": "evora",
@@ -1138,7 +1175,8 @@
    "heritage": "Grâce à elle, le monde entier sait placer le Cap-Vert sur une carte.",
    "source": "https://www.npr.org/2017/11/08/562575877/shocking-omissions-ces-ria-voras-ces-ria",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "guitare"
   },
   {
    "id": "achebe",
@@ -1168,7 +1206,8 @@
    "heritage": "Il a rendu aux Africains le récit de leur propre histoire.",
    "source": "https://www.research.ed.ac.uk/en/publications/chinua-achebe/",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "livres"
   },
   {
    "id": "marley",
@@ -1198,7 +1237,8 @@
    "heritage": "Ses chansons parlent encore de dignité et d’unité africaine.",
    "source": "https://www.bobmarley.com/history/",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "guitare"
   },
   {
    "id": "conde",
@@ -1228,7 +1268,8 @@
    "heritage": "La France commémore l’abolition le 10 mai, date proposée par le comité qu’elle présidait.",
    "source": "https://www.elysee.fr/emmanuel-macron/2024/04/02/disparition-de-maryse-conde",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "livres"
   },
   {
    "id": "yaa",
@@ -1258,7 +1299,8 @@
    "heritage": "Le royaume a gardé son âme : le Trône d’or.",
    "source": "https://www.blackpast.org/global-african-history/yaa-asantewaa-mid-1800s-1921/",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "trone"
   },
   {
    "id": "latdior",
@@ -1288,7 +1330,8 @@
    "heritage": "Héros national du Sénégal.",
    "source": "https://au-senegal.com/lat-dior-dernier-damel-du-cayor,1567.html",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "rails"
   },
   {
    "id": "ndate",
@@ -1318,7 +1361,8 @@
    "heritage": "La dernière grande reine du fleuve.",
    "source": null,
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "pirogue"
   },
   {
    "id": "aline",
@@ -1348,7 +1392,8 @@
    "heritage": "Une icône de la désobéissance pacifique.",
    "source": "https://www.seneplus.com/opinions/aline-sitoe-diatta-heroine-de-la-desobeissance-civile",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "houe"
   },
   {
    "id": "mangabell",
@@ -1378,7 +1423,8 @@
    "heritage": "L’Allemagne a reconnu son innocence.",
    "source": "https://www.auswaertiges-amt.de/fr/newsroom/2670584-2670584",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "lettre"
   },
   {
    "id": "taytu",
@@ -1408,7 +1454,8 @@
    "heritage": "L’Éthiopie est restée indépendante.",
    "source": "https://blogs.loc.gov/international-collections/2022/03/taytu-betul-the-cunning-empress-of-ethiopia/",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "bouclier"
   },
   {
    "id": "nehanda",
@@ -1438,7 +1485,8 @@
    "heritage": "Son nom a porté la lutte jusqu’à l’indépendance du Zimbabwe.",
    "source": "https://www.smithsonianmag.com/smart-news/zimbabwe-unveils-statue-anti-colonial-leader-mbuya-nehanda-180977835/",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "palabre"
   },
   {
    "id": "mkwawa",
@@ -1468,7 +1516,8 @@
    "heritage": "Une victoire que toute la région a racontée.",
    "source": "https://wikiwand.com/en/articles/Chief_Mkwawa",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "bouclier"
   },
   {
    "id": "fatma",
@@ -1498,7 +1547,8 @@
    "heritage": "Elle reste l’une des grandes figures de la mémoire algérienne.",
    "source": "https://chnm.gmu.edu/wwh/p/175.html",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "monts"
   },
   {
    "id": "mekatilili",
@@ -1528,7 +1578,8 @@
    "heritage": "Le Kenya la fête chaque année à Malindi.",
    "source": "https://fr.wikipedia.org/wiki/Mekatilili_wa_Menza",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "cercle"
   },
   {
    "id": "baibureh",
@@ -1558,7 +1609,8 @@
    "heritage": "Son visage a figuré sur les billets de Sierra Leone.",
    "source": "https://fr.wikipedia.org/wiki/Bai_Bureh",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "maisons"
   },
   {
    "id": "amanirenas",
@@ -1588,7 +1640,8 @@
    "heritage": "Une frontière que Rome n’a plus franchie.",
    "source": "https://fr.wikipedia.org/wiki/Amanirenas",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "pyram"
   },
   {
    "id": "mukhtar",
@@ -1618,7 +1671,8 @@
    "heritage": "Son portrait reste celui de la dignité libyenne.",
    "source": "https://www.executedtoday.com/?p=20937",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "desert"
   },
   {
    "id": "witbooi",
@@ -1648,7 +1702,8 @@
    "heritage": "Ses lettres sont inscrites au registre Mémoire du monde de l’UNESCO.",
    "source": "https://www.namibian.com.na/remembering-hornkranz/",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "lettre"
   },
   {
    "id": "sarraounia",
@@ -1678,7 +1733,8 @@
    "heritage": "Un roman et un film portent son nom.",
    "source": null,
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "bouclier"
   },
   {
    "id": "moshoeshoe",
@@ -1708,7 +1764,8 @@
    "heritage": "Le Lesotho existe encore grâce à lui.",
    "source": "https://www.thecollector.com/lesotho-history-africa-mountain-kingdom/",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "monts"
   },
   {
    "id": "samory",
@@ -1738,7 +1795,8 @@
    "heritage": "Une figure majeure de la résistance ouest-africaine.",
    "source": "https://www.herodote.net/29_septembre_1898-evenement-18980929.php",
    "nuance": "Pour financer la guerre, Samory a fait vendre des captifs, et ses troupes ont détruit la ville de Kong en 1897. Des régions entières en gardent un souvenir douloureux. Les historiens étudient ensemble le résistant et le conquérant.",
-   "verifie": false
+   "verifie": false,
+   "decor": "bouclier"
   },
   {
    "id": "behanzin",
@@ -1768,7 +1826,8 @@
    "heritage": "Le Bénin honore en lui le refus de se soumettre.",
    "source": "https://www.universalis.fr/encyclopedie/behanzin/",
    "nuance": "Le Danhomè s’est enrichi par la vente de captifs pris chez ses voisins, une histoire antérieure à Béhanzin mais qui a marqué son règne. Rappeler sa résistance n’efface pas cette mémoire.",
-   "verifie": false
+   "verifie": false,
+   "decor": "trone"
   },
   {
    "id": "equiano",
@@ -1798,7 +1857,8 @@
    "heritage": "Témoigner a été son combat.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Olaudah%20Equiano",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "livres"
   },
   {
    "id": "douglass",
@@ -1828,7 +1888,8 @@
    "heritage": "Il a aussi défendu le vote des femmes.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Frederick%20Douglass",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "podium"
   },
   {
    "id": "truth",
@@ -1858,7 +1919,8 @@
    "heritage": "Une des premières femmes noires à gagner un tel procès.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Sojourner%20Truth",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "podium"
   },
   {
    "id": "nanny",
@@ -1888,7 +1950,8 @@
    "heritage": "Son portrait figure sur un billet jamaïcain.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Nanny%20des%20Marrons",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "monts"
   },
   {
    "id": "zumbi",
@@ -1918,7 +1981,8 @@
    "heritage": "Son nom est devenu un symbole de liberté.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Zumbi%20dos%20Palmares",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "monts"
   },
   {
    "id": "delgres",
@@ -1948,7 +2012,8 @@
    "heritage": "La Guadeloupe honore sa mémoire chaque mois de mai.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Louis%20Delgr%C3%A8s",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "bouclier"
   },
   {
    "id": "belair",
@@ -1978,7 +2043,8 @@
    "heritage": "Haïti la compte parmi ses héroïnes.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Sanit%C3%A9%20B%C3%A9lair",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "bouclier"
   },
   {
    "id": "yanga",
@@ -2008,7 +2074,8 @@
    "heritage": "La ville de Yanga, au Mexique, porte son nom.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Gaspar%20Yanga",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "monts"
   },
   {
    "id": "sharpe",
@@ -2038,7 +2105,8 @@
    "heritage": "Héros national de la Jamaïque.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Samuel%20Sharpe",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "podium"
   },
   {
    "id": "gama",
@@ -2068,7 +2136,8 @@
    "heritage": "Le Brésil l’a reconnu avocat à titre posthume.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Lu%C3%ADs%20Gama",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "livres"
   },
   {
    "id": "wheatley",
@@ -2098,7 +2167,8 @@
    "heritage": "Sa plume a fait mentir les préjugés de son siècle.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Phillis%20Wheatley",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "livres"
   },
   {
    "id": "nkrumah",
@@ -2128,7 +2198,8 @@
    "heritage": "Son rêve d’unité inspire encore le continent.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Kwame%20Nkrumah",
    "nuance": "Son pouvoir s’est durci avec le temps : parti unique et opposants emprisonnés. Il est renversé en 1966. Les historiens tiennent ensemble le libérateur et le dirigeant.",
-   "verifie": false
+   "verifie": false,
+   "decor": "cortege"
   },
   {
    "id": "lumumba",
@@ -2158,7 +2229,8 @@
    "heritage": "Sa mémoire dépasse les frontières du Congo.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Patrice%20Lumumba",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "cortege"
   },
   {
    "id": "cabral",
@@ -2188,7 +2260,8 @@
    "heritage": "Ses écrits sur la culture sont étudiés partout.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Am%C3%ADlcar%20Cabral",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "livres"
   },
   {
    "id": "nyerere",
@@ -2218,7 +2291,8 @@
    "heritage": "On l’appelle encore Mwalimu, le maître d’école.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Julius%20Nyerere",
    "nuance": "La création des villages collectifs a déplacé des populations, parfois de force, et l’économie en a souffert. Il l’a lui-même reconnu en partie.",
-   "verifie": false
+   "verifie": false,
+   "decor": "livres"
   },
   {
    "id": "ransome",
@@ -2248,7 +2322,8 @@
    "heritage": "Les marchés furent sa première tribune.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Funmilayo%20Ransome-Kuti",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "cortege"
   },
   {
    "id": "aoua",
@@ -2278,7 +2353,8 @@
    "heritage": "Elle a raconté elle-même son combat.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Aoua%20K%C3%A9ita",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "soin"
   },
   {
    "id": "umnyobe",
@@ -2308,7 +2384,8 @@
    "heritage": "Le Cameroun l’a réhabilité comme héros national en 1991.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Ruben%20Um%20Nyob%C3%A8",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "podium"
   },
   {
    "id": "mondlane",
@@ -2338,7 +2415,8 @@
    "heritage": "L’université de Maputo porte son nom.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Eduardo%20Mondlane",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "livres"
   },
   {
    "id": "boganda",
@@ -2368,7 +2446,8 @@
    "heritage": "Il rêvait d’une Afrique centrale unie.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Barth%C3%A9lemy%20Boganda",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "cortege"
   },
   {
    "id": "olympio",
@@ -2398,7 +2477,8 @@
    "heritage": "Il fut assassiné à Lomé en 1963.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Sylvanus%20Olympio",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "cortege"
   },
   {
    "id": "sankara",
@@ -2428,7 +2508,8 @@
    "heritage": "Sa sobriété reste un exemple souvent cité.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Thomas%20Sankara",
    "nuance": "Il est arrivé au pouvoir par un coup d’État en 1983. Des syndicalistes et des opposants ont été sanctionnés ou emprisonnés sous son gouvernement.",
-   "verifie": false
+   "verifie": false,
+   "decor": "arbre"
   },
   {
    "id": "garvey",
@@ -2458,7 +2539,8 @@
    "heritage": "Son message a traversé l’Atlantique.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Marcus%20Garvey",
    "nuance": "Certaines de ses alliances et de ses idées sur la séparation des peuples ont été critiquées, y compris par d’autres militants noirs.",
-   "verifie": false
+   "verifie": false,
+   "decor": "podium"
   },
   {
    "id": "dubois",
@@ -2488,7 +2570,8 @@
    "heritage": "Il repose à Accra, au Ghana.",
    "source": "https://fr.wikipedia.org/w/index.php?search=W.%20E.%20B.%20Du%20Bois",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "livres"
   },
   {
    "id": "wells",
@@ -2518,7 +2601,8 @@
    "heritage": "Une pionnière du journalisme d’enquête.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Ida%20B.%20Wells",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "livres"
   },
   {
    "id": "king",
@@ -2548,7 +2632,8 @@
    "heritage": "Un jour férié honore sa mémoire aux États-Unis.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Martin%20Luther%20King",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "podium"
   },
   {
    "id": "cesaire",
@@ -2578,7 +2663,8 @@
    "heritage": "Une plaque l’honore au Panthéon.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Aim%C3%A9%20C%C3%A9saire",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "livres"
   },
   {
    "id": "saintgeorge",
@@ -2608,7 +2694,8 @@
    "heritage": "Ses concertos sont de nouveau joués.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Le%20chevalier%20de%20Saint-George",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "sax"
   },
   {
    "id": "morrison",
@@ -2638,7 +2725,8 @@
    "heritage": "Ses livres sont lus dans le monde entier.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Toni%20Morrison",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "livres"
   },
   {
    "id": "soyinka",
@@ -2668,7 +2756,8 @@
    "heritage": "Il a toujours écrit contre l’oppression.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Wole%20Soyinka",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "livres"
   },
   {
    "id": "sembene",
@@ -2698,7 +2787,8 @@
    "heritage": "Il filmait en wolof, pour être compris des siens.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Ousmane%20Semb%C3%A8ne",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "camera"
   },
   {
    "id": "albius",
@@ -2728,7 +2818,8 @@
    "heritage": "Son geste est encore utilisé dans le monde entier.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Edmond%20Albius",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "arbre"
   },
   {
    "id": "latimer",
@@ -2758,7 +2849,8 @@
    "heritage": "La lumière est entrée dans les foyers, un peu grâce à lui.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Lewis%20Latimer",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "labo"
   },
   {
    "id": "gmorgan",
@@ -2788,7 +2880,8 @@
    "heritage": "Ses idées ont inspiré la sécurité moderne.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Garrett%20Morgan",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "labo"
   },
   {
    "id": "mccoy",
@@ -2818,7 +2911,8 @@
    "heritage": "Il a déposé plus de cinquante brevets.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Elijah%20McCoy",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "rails"
   },
   {
    "id": "gwoods",
@@ -2848,7 +2942,8 @@
    "heritage": "Ses travaux ont servi les transports modernes.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Granville%20Woods",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "rails"
   },
   {
    "id": "banneker",
@@ -2878,7 +2973,8 @@
    "heritage": "Il écrivit à Jefferson pour dénoncer l’esclavage.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Benjamin%20Banneker",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "espace"
   },
   {
    "id": "rillieux",
@@ -2908,7 +3004,8 @@
    "heritage": "Né à La Nouvelle-Orléans, il est mort à Paris.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Norbert%20Rillieux",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "labo"
   },
   {
    "id": "carver",
@@ -2938,7 +3035,8 @@
    "heritage": "Il a choisi d’enseigner plutôt que de s’enrichir.",
    "source": "https://fr.wikipedia.org/w/index.php?search=George%20Washington%20Carver",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "arbre"
   },
   {
    "id": "drew",
@@ -2968,7 +3066,8 @@
    "heritage": "Des vies sauvées, partout dans le monde.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Charles%20Drew",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "soin"
   },
   {
    "id": "bath",
@@ -2998,7 +3097,8 @@
    "heritage": "Voir est un droit, disait-elle en substance.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Patricia%20Bath",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "soin"
   },
   {
    "id": "jemison",
@@ -3028,7 +3128,8 @@
    "heritage": "Elle encourage les jeunes vers les sciences.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Mae%20Jemison",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "espace"
   },
   {
    "id": "jameswest",
@@ -3058,7 +3159,8 @@
    "heritage": "La plupart des micros utilisent ce principe.",
    "source": "https://fr.wikipedia.org/w/index.php?search=James%20West",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "micro"
   },
   {
    "id": "vanbrown",
@@ -3088,7 +3190,8 @@
    "heritage": "Une invention née du quotidien.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Marie%20Van%20Brittan%20Brown",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "camera"
   },
   {
    "id": "markdean",
@@ -3118,7 +3221,8 @@
    "heritage": "Trois des brevets du premier PC portent son nom.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Mark%20Dean",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "reseau"
   },
   {
    "id": "julian",
@@ -3148,7 +3252,8 @@
    "heritage": "Il a ouvert la voie à des traitements moins chers.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Percy%20Julian",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "labo"
   },
   {
    "id": "danwilliams",
@@ -3178,7 +3283,8 @@
    "heritage": "Il a formé des infirmières et des médecins noirs.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Daniel%20Hale%20Williams",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "soin"
   },
   {
    "id": "daly",
@@ -3208,7 +3314,8 @@
    "heritage": "Elle a voulu ouvrir la porte derrière elle.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Marie%20Maynard%20Daly",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "labo"
   },
   {
    "id": "henson",
@@ -3238,7 +3345,8 @@
    "heritage": "Il repose au cimetière national d’Arlington.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Matthew%20Henson",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "monts"
   },
   {
    "id": "onesimus",
@@ -3268,7 +3376,8 @@
    "heritage": "Un savoir africain qui a sauvé des vies.",
    "source": "https://fr.wikipedia.org/w/index.php?search=On%C3%A9sime",
    "nuance": "On connaît peu sa vie : l’essentiel vient des écrits de Cotton Mather, qui le tenait en esclavage.",
-   "verifie": false
+   "verifie": false,
+   "decor": "soin"
   },
   {
    "id": "diop",
@@ -3298,7 +3407,8 @@
    "heritage": "L’université de Dakar porte son nom.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Cheikh%20Anta%20Diop",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "pyram"
   },
   {
    "id": "odhiambo",
@@ -3328,7 +3438,8 @@
    "heritage": "Il croyait à une science faite en Afrique.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Thomas%20Odhiambo",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "labo"
   },
   {
    "id": "juma",
@@ -3358,7 +3469,8 @@
    "heritage": "Il a formé de futurs dirigeants.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Calestous%20Juma",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "livres"
   },
   {
    "id": "ejeta",
@@ -3388,7 +3500,8 @@
    "heritage": "Fils d’une famille paysanne d’Éthiopie.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Gebisa%20Ejeta",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "zai"
   },
   {
    "id": "nyokong",
@@ -3418,7 +3531,8 @@
    "heritage": "Enfant, elle gardait les moutons au Lesotho.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Tebello%20Nyokong",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "labo"
   },
   {
    "id": "moumouni",
@@ -3448,7 +3562,8 @@
    "heritage": "L’université de Niamey porte son nom.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Abdou%20Moumouni%20Dioffo",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "eolienne"
   },
   {
    "id": "mukwege",
@@ -3478,7 +3593,8 @@
    "heritage": "Il soigne, et il demande justice.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Denis%20Mukwege",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "soin"
   },
   {
    "id": "imhotep",
@@ -3508,7 +3624,8 @@
    "heritage": "L’un des premiers architectes connus par leur nom.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Imhotep",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "pyram"
   },
   {
    "id": "ahmedbaba",
@@ -3538,7 +3655,8 @@
    "heritage": "Il a écrit plus de quarante ouvrages.",
    "source": "https://fr.wikipedia.org/w/index.php?search=Ahmed%20Baba",
    "nuance": null,
-   "verifie": false
+   "verifie": false,
+   "decor": "livres"
   }
  ],
  "pratiques": [
@@ -3561,7 +3679,8 @@
     "https://ich.unesco.org/fr/RL/le-cercle-de-capoeira-00892",
     "Unesco"
    ],
-   "verifie": false
+   "verifie": false,
+   "decor": "cercle"
   },
   {
    "id": "gwoka",
@@ -3582,7 +3701,8 @@
     "https://ich.unesco.org/fr/RL/le-gwoka-musique-chants-danses-et-pratique-culturelle-representatifs-de-l-identite-guadeloupeenne-00991",
     "Unesco"
    ],
-   "verifie": false
+   "verifie": false,
+   "decor": "troupe"
   },
   {
    "id": "tontine",
@@ -3603,7 +3723,8 @@
     "https://fr.wikipedia.org/w/index.php?search=Tontine%20Afrique",
     "Encyclopédie"
    ],
-   "verifie": false
+   "verifie": false,
+   "decor": "cercle"
   },
   {
    "id": "teranga",
@@ -3624,7 +3745,8 @@
     "https://fr.wikipedia.org/w/index.php?search=Teranga%20S%C3%A9n%C3%A9gal",
     "Encyclopédie"
    ],
-   "verifie": false
+   "verifie": false,
+   "decor": "the"
   },
   {
    "id": "palabre",
@@ -3645,7 +3767,8 @@
     "https://fr.wikipedia.org/w/index.php?search=Arbre%20%C3%A0%20palabres",
     "Encyclopédie"
    ],
-   "verifie": false
+   "verifie": false,
+   "decor": "palabre"
   },
   {
    "id": "umuganda",
@@ -3666,7 +3789,8 @@
     "https://www.minaloc.gov.rw/news-detail/president-kagame-praises-rwandans-for-holding-on-to-umuganda",
     "Ministère rwandais de l’Administration locale"
    ],
-   "verifie": false
+   "verifie": false,
+   "decor": "houe"
   },
   {
    "id": "konbit",
@@ -3687,7 +3811,8 @@
     "https://fr.wikipedia.org/w/index.php?search=Konbit%20Ha%C3%AFti",
     "Encyclopédie"
    ],
-   "verifie": false
+   "verifie": false,
+   "decor": "houe"
   },
   {
    "id": "harambee",
@@ -3708,7 +3833,8 @@
     "https://en.wikipedia.org/wiki/Harambee",
     "Encyclopédie, en anglais"
    ],
-   "verifie": false
+   "verifie": false,
+   "decor": "palabre"
   },
   {
    "id": "buna",
@@ -3729,7 +3855,8 @@
     "https://artsandculture.google.com/incognito/story/SQWBIEhvz1BTHw",
     "Google Arts et Culture, avec Visit Oromia"
    ],
-   "verifie": false
+   "verifie": false,
+   "decor": "the"
   },
   {
    "id": "ceebu",
@@ -3750,7 +3877,8 @@
     "https://ich.unesco.org/fr/RL/le-ceebu-jen-art-culinaire-du-senegal-01748",
     "Unesco"
    ],
-   "verifie": false
+   "verifie": false,
+   "decor": "plat"
   },
   {
    "id": "plaisanterie",
@@ -3771,7 +3899,8 @@
     "https://ich.unesco.org/en/state/mali-ML",
     "Unesco, page du Mali"
    ],
-   "verifie": false
+   "verifie": false,
+   "decor": "rire"
   },
   {
    "id": "ubuntu",
@@ -3792,7 +3921,8 @@
     "https://en.wikipedia.org/wiki/Ubuntu_philosophy",
     "Encyclopédie, en anglais"
    ],
-   "verifie": false
+   "verifie": false,
+   "decor": "cercle"
   },
   {
    "id": "kente",
@@ -3813,7 +3943,8 @@
     "https://ich.unesco.org/en/RL/craftsmanship-of-traditional-woven-textile-kente-02130",
     "Unesco, en anglais"
    ],
-   "verifie": false
+   "verifie": false,
+   "decor": "tisse"
   },
   {
    "id": "bogolan",
@@ -3834,7 +3965,8 @@
     "https://ich.unesco.org/en/RL/cultural-practices-and-expressions-related-to-bogolan-traditional-dyeing-in-mali-02403",
     "Unesco, en anglais"
    ],
-   "verifie": false
+   "verifie": false,
+   "decor": "tisse"
   },
   {
    "id": "zai",
@@ -3855,7 +3987,8 @@
     "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_6/b_fdi_35-36/41847.pdf",
     "Institut de recherche pour le développement"
    ],
-   "verifie": false
+   "verifie": false,
+   "decor": "zai"
   },
   {
    "id": "maloya",
@@ -3876,7 +4009,8 @@
     "https://ich.unesco.org/fr/D%C3%A9cisions/4.COM/13.40",
     "Unesco"
    ],
-   "verifie": false
+   "verifie": false,
+   "decor": "troupe"
   },
   {
    "id": "rumba",
@@ -3897,7 +4031,8 @@
     "https://ich.unesco.org/doc/src/47718-FR.pdf",
     "Unesco"
    ],
-   "verifie": false
+   "verifie": false,
+   "decor": "guitare"
   },
   {
    "id": "juneteenth",
@@ -3918,7 +4053,8 @@
     "https://nmaahc.si.edu/explore/moments/juneteenth",
     "Musée national de l’histoire afro-américaine, en anglais"
    ],
-   "verifie": false
+   "verifie": false,
+   "decor": "libre"
   }
  ],
  "lieux": [
@@ -3928,7 +4064,8 @@
    "ville": "Abidjan",
    "pays": "ci",
    "type": "ecole",
-   "exemple": true
+   "exemple": true,
+   "decor": "ecole"
   },
   {
    "id": "pirogues",
@@ -3936,7 +4073,8 @@
    "ville": "Mbour",
    "pays": "sn",
    "type": "travail",
-   "exemple": true
+   "exemple": true,
+   "decor": "pirogue"
   },
   {
    "id": "ouakam",
@@ -3944,7 +4082,8 @@
    "ville": "Dakar",
    "pays": "sn",
    "type": "quartier",
-   "exemple": true
+   "exemple": true,
+   "decor": "quartier"
   },
   {
    "id": "douala",
@@ -3952,7 +4091,8 @@
    "ville": "Douala",
    "pays": "cm",
    "type": "ville",
-   "exemple": true
+   "exemple": true,
+   "decor": "ville"
   },
   {
    "id": "cacao",
@@ -3960,7 +4100,8 @@
    "ville": "Soubré",
    "pays": "ci",
    "type": "travail",
-   "exemple": true
+   "exemple": true,
+   "decor": "cacao"
   },
   {
    "id": "contes",
@@ -3968,7 +4109,8 @@
    "ville": "Partout en Afrique",
    "pays": null,
    "type": "fete",
-   "exemple": true
+   "exemple": true,
+   "decor": "conte"
   },
   {
    "id": "taxi-brousse",
@@ -3976,7 +4118,8 @@
    "ville": "Bobo-Dioulasso",
    "pays": "bf",
    "type": "route",
-   "exemple": true
+   "exemple": true,
+   "decor": "brousse"
   },
   {
    "id": "kaolack",
@@ -3984,7 +4127,8 @@
    "ville": "Kaolack",
    "pays": "sn",
    "type": "marche",
-   "exemple": true
+   "exemple": true,
+   "decor": "marche"
   },
   {
    "id": "awale",
@@ -3992,7 +4136,8 @@
    "ville": "Kumasi",
    "pays": "gh",
    "type": "jeu",
-   "exemple": true
+   "exemple": true,
+   "decor": "awale"
   },
   {
    "id": "madagascar",
@@ -4000,7 +4145,8 @@
    "ville": "Toute l’île",
    "pays": "mg",
    "type": "pays",
-   "exemple": true
+   "exemple": true,
+   "decor": "cote"
   },
   {
    "id": "ribeira",
@@ -4008,7 +4154,8 @@
    "ville": "Praia",
    "pays": "cv",
    "type": "jeu",
-   "exemple": true
+   "exemple": true,
+   "decor": "foot"
   },
   {
    "id": "carnaval",
@@ -4016,7 +4163,8 @@
    "ville": "Fort-de-France",
    "pays": "mq",
    "type": "fete",
-   "exemple": true
+   "exemple": true,
+   "decor": "troupe"
   },
   {
    "id": "salvador",
@@ -4024,7 +4172,8 @@
    "ville": "Salvador",
    "pays": "br",
    "type": "ville",
-   "exemple": true
+   "exemple": true,
+   "decor": "cote"
   },
   {
    "id": "kilimandjaro",
@@ -4032,7 +4181,8 @@
    "ville": "Moshi",
    "pays": "tz",
    "type": "emble",
-   "exemple": true
+   "exemple": true,
+   "decor": "mont"
   },
   {
    "id": "mombasa",
@@ -4040,7 +4190,8 @@
    "ville": "Mombasa",
    "pays": "ke",
    "type": "ville",
-   "exemple": true
+   "exemple": true,
+   "decor": "cote"
   }
  ]
 }

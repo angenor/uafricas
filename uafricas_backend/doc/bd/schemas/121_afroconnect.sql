@@ -31,6 +31,9 @@ ALTER TABLE retrouve_amis.avis_recherche
     -- « Tout mettre en pause » (Vos données) : l'avis attend, rien n'est perdu.
     ADD COLUMN IF NOT EXISTS pause_at        TIMESTAMPTZ;
 
+-- « Être retrouvable » : le surnom d'autrefois, lu par le rapprochement seul.
+ALTER TABLE iam.utilisateur ADD COLUMN IF NOT EXISTS surnom_trouvable VARCHAR(60);
+
 UPDATE retrouve_amis.avis_recherche SET lien = CASE type_relation::text
         WHEN 'amis_enfance' THEN 'amis'
         WHEN 'amis_ecole'   THEN 'camarades'
@@ -225,10 +228,9 @@ BEGIN
                 GREATEST(
                     similarity(unaccent(lower(v_avis.nom_recherche)), unaccent(lower(u.nom))),
                     similarity(unaccent(lower(v_avis.nom_recherche)), unaccent(lower(u.prenom))),
-                    COALESCE(
-                        similarity(unaccent(lower(COALESCE(v_avis.prenom_recherche, ''))), unaccent(lower(u.nom))),
-                        0
-                    )
+                    similarity(unaccent(lower(COALESCE(v_avis.prenom_recherche, ''))), unaccent(lower(u.nom))),
+                    similarity(unaccent(lower(COALESCE(v_avis.surnom, ''))), unaccent(lower(COALESCE(u.surnom_trouvable, '')))),
+                    similarity(unaccent(lower(COALESCE(v_avis.prenom_recherche, ''))), unaccent(lower(COALESCE(u.surnom_trouvable, ''))))
                 ) * 40
                 -- Meilleur score école parmi les parcours (20 pts)
                 + COALESCE((
@@ -282,7 +284,8 @@ BEGIN
             jsonb_build_object(
                 'nom', GREATEST(
                     similarity(unaccent(lower(v_avis.nom_recherche)), unaccent(lower(u.nom))),
-                    similarity(unaccent(lower(v_avis.nom_recherche)), unaccent(lower(u.prenom)))
+                    similarity(unaccent(lower(v_avis.nom_recherche)), unaccent(lower(u.prenom))),
+                    similarity(unaccent(lower(COALESCE(v_avis.surnom, ''))), unaccent(lower(COALESCE(u.surnom_trouvable, ''))))
                 ) * 40,
                 'ecole', COALESCE((
                     SELECT MAX(similarity(unaccent(lower(v_avis.ecole)), unaccent(lower(p.nom)))) * 20

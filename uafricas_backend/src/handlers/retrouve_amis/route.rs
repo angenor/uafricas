@@ -125,7 +125,7 @@ struct EtapePropre {
     genre: &'static str,
     nom: String,
     ville: Option<String>,
-    pays: Uuid,
+    pays: Option<Uuid>,
     debut: Option<i32>,
     fin: Option<i32>,
 }
@@ -140,14 +140,18 @@ async fn controler(pool: &PgPool, s: &SaisieEtape) -> Result<EtapePropre, ApiErr
     if [&nom, &ville].into_iter().flatten().any(|t| regles::porte_des_coordonnees(t)) {
         return refus("Gardez numéros, adresses et liens pour une conversation à deux.");
     }
-    if ville.is_none() && genre != "ville_residence" {
+    // « Je m'en souviens » : un grand jour, sans lieu. Personne n'y prétend avoir été.
+    let souvenir = genre == "evenement" && ville.is_none() && s.pays.trim().is_empty();
+    if ville.is_none() && genre != "ville_residence" && !souvenir {
         return refus("Donnez une ville ou un village.");
     }
     let pays: Option<Uuid> = sqlx::query_scalar("SELECT id FROM shared.pays WHERE code_iso2 = upper(btrim($1)) AND actif")
         .bind(&s.pays)
         .fetch_optional(pool)
         .await?;
-    let Some(pays) = pays else { return refus("Choisissez le pays.") };
+    if pays.is_none() && !souvenir {
+        return refus("Choisissez le pays.");
+    }
     let (debut, fin) = if genre == "evenement" { (s.annee_debut, s.annee_debut) } else if genre == "origine" { (None, None) } else { (s.annee_debut, s.annee_fin) };
     if [debut, fin].into_iter().flatten().any(|a| !(1920..=Utc::now().year()).contains(&a)) {
         return refus("Écrivez l’année sur quatre chiffres.");
@@ -421,6 +425,7 @@ pub async fn mes_donnees(req: HttpRequest, pool: web::Data<PgPool>) -> Result<Ht
             'alertes', COALESCE((SELECT jsonb_agg(jsonb_build_object('genre', genre, 'mots', mots, 'pays', pays_code, 'lien', lien)) FROM retrouve_amis.alerte WHERE membre_id = $1), '[]'),
             'souvenirs', COALESCE((SELECT jsonb_agg(jsonb_build_object('texte', texte, 'decennie', decennie)) FROM retrouve_amis.baobab_souvenir WHERE membre_id = $1), '[]'),
             'promesses', COALESCE((SELECT jsonb_agg(jsonb_build_object('geste', geste, 'le', created_at)) FROM retrouve_amis.promesse WHERE membre_id = $1), '[]'),
+            'surnom', (SELECT surnom_trouvable FROM iam.utilisateur WHERE id = $1),
             'retrouvable', (SELECT est_trouvable FROM iam.utilisateur WHERE id = $1))",
     )
     .bind(moi)
@@ -483,7 +488,7 @@ pub async fn tout_effacer(req: HttpRequest, pool: web::Data<PgPool>, upload_dir:
         "DELETE FROM retrouve_amis.promesse WHERE membre_id = $1",
         "DELETE FROM retrouve_amis.croisement_ecarte WHERE membre_id = $1 OR autre_id = $1",
         "DELETE FROM retrouve_amis.accord WHERE membre_id = $1",
-        "UPDATE iam.utilisateur SET est_trouvable = FALSE WHERE id = $1",
+        "UPDATE iam.utilisateur SET est_trouvable = FALSE, surnom_trouvable = NULL WHERE id = $1",
     ] {
         sqlx::query(sql).bind(moi).execute(&mut *tx).await?;
     }

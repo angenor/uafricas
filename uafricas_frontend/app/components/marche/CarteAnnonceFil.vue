@@ -3,7 +3,7 @@
        (`MarcheAnnonceCard`) est un `NuxtLink` qui enveloppe tout : elle ne
        peut pas porter la barre d'interactions du fil, dont les boutons
        seraient des liens imbriqués. D'où cette carte-ci, sur la coque
-       partagée, comme Africonnect fait déjà pour ses avis. -->
+       partagée, comme Afroconnect fait déjà pour ses avis. -->
   <AfricansCartePublication
     :auteur="auteur"
     :titre="annonce.titre"

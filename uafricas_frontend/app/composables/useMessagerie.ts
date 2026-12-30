@@ -98,7 +98,7 @@ interface ApiResponse<T> {
 
 // Évènements SSE (discriminés par `type`)
 export interface EvenementSse {
-  type: 'message' | 'message_supprime' | 'non_lus' | 'demande_recue' | 'demande_acceptee' | 'reaction' | 'messages_lus' | 'ecrit'
+  type: 'message' | 'message_supprime' | 'non_lus' | 'demande_recue' | 'demande_acceptee' | 'reaction' | 'messages_lus' | 'ecrit' | 'groupe_afroconnect'
   conversation_id?: string
   message?: MessageAPI
   message_id?: string
@@ -110,6 +110,8 @@ export interface EvenementSse {
   animal?: string | null
   /** `messages_lus` : l'ami qui a lu, et quand. */
   lecteur_id?: string
+  /** `groupe_afroconnect` : le groupe où un message vient d'arriver. */
+  groupe_id?: string
   lu_at?: string
   /** `ecrit` : l'ami en train d'écrire. */
   auteur_id?: string
@@ -133,6 +135,7 @@ export const useMessagerie = () => {
   // Signal d'ouverture programmatique de la fenêtre flottante sur un ami précis
   // (ex. bouton « Envoyer un message » depuis /codi-moi). La fenêtre l'observe.
   const demandeOuverture = useState<MembreLightAPI | null>('messagerie:demande-ouverture', () => null)
+  const groupeAfroconnect = useState<string | null>('afroconnect:groupe', () => null)
   const amisPresence = useState<AmiPresenceAPI[]>('messagerie:amis', () => [])
 
   const authHeaders = (): Record<string, string> => {
@@ -492,6 +495,11 @@ export const useMessagerie = () => {
           const { [qui]: _, ...reste } = ecritPar.value
           ecritPar.value = reste
         }, 5000))
+        break
+      }
+      case 'groupe_afroconnect': {
+        // Un message dans un groupe d'Afroconnect : la page du groupe relit.
+        if (evt.groupe_id) groupeAfroconnect.value = `${evt.groupe_id}:${Date.now()}`
         break
       }
       case 'demande_acceptee': {

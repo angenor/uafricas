@@ -344,9 +344,9 @@
               </form>
             </div>
 
-            <!-- ─── Onglet Africonnect ─── -->
+            <!-- ─── Onglet Afroconnect ─── -->
             <div v-if="ongletActif === 'retrouve-amis'" class="space-y-6">
-              <h2 class="text-lg font-semibold text-af-encre mb-2">Africonnect</h2>
+              <h2 class="text-lg font-semibold text-af-encre mb-2">Afroconnect</h2>
 
               <!-- Statut trouvable -->
               <div class="bg-af-fond rounded-lg p-5">
@@ -394,19 +394,19 @@
                     class="flex items-center gap-3 px-3 py-2 bg-af-fond rounded-lg text-sm"
                   >
                     <font-awesome-icon
-                      :icon="p.type_entree === 'ecole' ? 'fa-solid fa-graduation-cap' : p.type_entree === 'ville_residence' ? 'fa-solid fa-building' : 'fa-solid fa-briefcase'"
+                      :icon="p.type === 'ecole' ? 'fa-solid fa-graduation-cap' : p.type === 'ville_residence' ? 'fa-solid fa-building' : 'fa-solid fa-briefcase'"
                       class="text-af-atone-2 w-4"
                     />
-                    <span class="font-medium text-af-corps">{{ p.nom }}</span>
-                    <span v-if="p.ville" class="text-af-atone-2">- {{ p.ville }}</span>
-                    <span v-if="p.periode_debut" class="text-af-atone-2 ms-auto text-xs">
-                      {{ p.periode_debut }}{{ p.periode_fin ? ` - ${p.periode_fin}` : '' }}
+                    <span class="font-medium text-af-corps">{{ p.nom || p.ville }}</span>
+                    <span v-if="p.nom && p.ville" class="text-af-atone-2">- {{ p.ville }}</span>
+                    <span v-if="p.annee_debut" class="text-af-atone-2 ms-auto text-xs">
+                      {{ p.annee_debut }}{{ p.annee_fin ? ` - ${p.annee_fin}` : '' }}
                     </span>
                   </div>
                 </div>
 
                 <NuxtLink
-                  to="/retrouve-amis"
+                  to="/retrouve-amis/route"
                   class="inline-flex items-center gap-2 px-4 py-2 text-sm text-af-chocolat hover:bg-af-chocolat/5 rounded-lg transition-colors"
                 >
                   <font-awesome-icon icon="fa-solid fa-arrow-right" class="text-xs" />
@@ -871,9 +871,9 @@ const ongletActif = ref(
 const modeEdition = ref(false)
 const modeEditionLocalisation = ref(false)
 
-// Africonnect
-const retrouvAmis = useRetrouvAmis()
-const parcoursRetrouvAmis = ref<any[]>([])
+// Afroconnect
+const { appel: appelAfroconnect } = useAfroconnect()
+const parcoursRetrouvAmis = ref<EtapeRoute[]>([])
 
 // Bibliothèque Humaine
 const { obtenirMaDemande } = useBibliothequeHumaine()
@@ -1193,10 +1193,9 @@ onMounted(async () => {
   chargerPays()
   try {
     profil.value = await profilComposable.chargerProfil()
-    // Charger le parcours Africonnect
+    // Charger le parcours Afroconnect
     try {
-      const parcours = await retrouvAmis.listerParcours()
-      parcoursRetrouvAmis.value = parcours || []
+      parcoursRetrouvAmis.value = (await appelAfroconnect<RouteMembre>('GET', '/route')).etapes
     } catch {
       // non bloquant
     }

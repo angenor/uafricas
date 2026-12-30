@@ -161,8 +161,8 @@ pub fn reponse_juste(secret: &str, avis: uuid::Uuid, gardee: &str, reponse: &str
 /// Un portrait dessiné : des petits nombres, chacun dans sa plage. Tout autre
 /// champ est jeté, une valeur hors plage refuse le portrait.
 pub fn portrait_valide(v: &Value) -> Option<Value> {
-    const PLAGES: [(&str, i64); 11] = [
-        ("s", 4), ("h", 11), ("t", 5), ("f", 5), ("c", 3),
+    const PLAGES: [(&str, i64); 12] = [
+        ("s", 4), ("h", 11), ("t", 5), ("f", 5), ("c", 3), ("d", 13),
         ("m", 1), ("e", 1), ("n", 1), ("l", 1), ("b", 1), ("w", 1),
     ];
     let o = v.as_object()?;

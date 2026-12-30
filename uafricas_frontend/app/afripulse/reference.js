@@ -53,7 +53,7 @@ const MODULES = {
   sabbafrica: { nom: 'Sabbafrica', illus: 'weekend', texte: 'Un congé sabbatique utile, quelques semaines.', adresse: '/afrodiapertise/conges' },
   marche: { nom: 'AfroZmarket', illus: 'budget', texte: 'Acheter, vendre et investir entre Africains.', adresse: '/marche-africain' },
   rootstree: { nom: 'Rootstree', illus: 'arbre', texte: 'Construire son arbre généalogique.', adresse: '/arbre-genealogique' },
-  africonnect: { nom: 'Africonnect', illus: 'famille', texte: 'Retrouver des proches perdus de vue.', adresse: '/retrouve-amis' },
+  africonnect: { nom: 'Afroconnect', illus: 'famille', texte: 'Retrouver des proches perdus de vue.', adresse: '/retrouve-amis' },
   humantech: { nom: 'Humantech', illus: 'origines', texte: 'Écouter les gardiens de la mémoire.', adresse: '/bibliotheque/humaine' },
   africalive: { nom: 'Africalive', illus: 'mobile', texte: 'Vidéos, récits et forum Pontafrodia.', adresse: '/evenements/liste' },
   goodways: { nom: 'Goodways', illus: 'securite', texte: 'Signaler une tracasserie pendant le voyage.', adresse: '/universite/gouvernance/goodways' },

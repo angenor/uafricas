@@ -128,7 +128,7 @@ for (const module of dicos.fr.modules) {
 const parite = { manquantes: 0, enTrop: 0 }
 // Modules rendus en français et en anglais seulement (consigne de l'équipe) :
 // les autres langues affichent le français, sans bloquer le contrôle.
-const FR_EN_SEULEMENT = ['librafrica', 'afrozmarket']
+const FR_EN_SEULEMENT = ['librafrica', 'afrozmarket', 'afroconnect']
 const facultatif = (langue, module) => langue !== 'en' && FR_EN_SEULEMENT.includes(module)
 for (const langue of langues.filter(l => l !== 'fr')) {
   const autre = dicos[langue].plat
@@ -272,7 +272,7 @@ const MARQUES = [
   'Retrouv\'Amis', 'AfricanS', 'HumanTech', 'NuMeTech', 'Goodways', 'MOOC', 'CLOM',
   'UAfricas', 'Africans', 'Africans-world', 'Afrolang', 'Vidafrica', 'Afripulse', 'Codimoi', 'Codi-moi', 'Africamood',
   'Humantech', 'Diapertise', 'Librafrica', 'Africanphonie', 'INUDA', 'Championship', 'Africarise', 'Opafrica', 'Novagouv',
-  'Muniversa', 'Mindshiftlab', 'Rootstree', 'Africonnect', 'Sabbafrica', 'AfroZmarket', 'Afroculture', 'Africalive',
+  'Muniversa', 'Mindshiftlab', 'Rootstree', 'Afroconnect', 'Sabbafrica', 'AfroZmarket', 'Afroculture', 'Africalive',
   'FactCheck', 'Factcheck', 'Ideaforces', 'IdeaForces', 'Excalidraw', 'LiveKit', 'YouTube', 'Facebook',
   'WhatsApp', 'Telegram', 'LinkedIn', 'Twitter', 'Instagram', 'TikTok', 'Google', 'CinetPay', 'Afrique', 'Africa',
 ]

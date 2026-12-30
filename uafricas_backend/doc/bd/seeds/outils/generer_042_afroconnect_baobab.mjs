@@ -17,15 +17,15 @@ const fiches = [
   ...d.personnalites.map(p => {
     if (!p.source) console.warn(`Sans source, donc impubliable en l’état : ${p.nom}`)
     verifier(p.accomplissements?.length, `Personnalité incomplète : ${p.nom}`)
-    return { genre: 'personnalite', slug: slug(p.nom), nom: p.nom, sous: p.role, pays: p.pays, theme: p.theme, theme2: p.theme_2, allie: p.allie, resume: p.resume, source: p.source,
+    return { genre: 'personnalite', decor: p.decor, slug: slug(p.nom), nom: p.nom, sous: p.role, pays: p.pays, theme: p.theme, theme2: p.theme_2, allie: p.allie, resume: p.resume, source: p.source,
       contenu: { dates: p.dates, accomplissements: p.accomplissements, heritage: p.heritage, ...(p.nuance ? { nuance: p.nuance } : {}) } }
   }),
   ...d.pratiques.map(p => {
     verifier(p.etapes?.length === 3 && p.detail?.length === 5, `Pratique incomplète : ${p.nom}`)
     const [quoi, bien, apprendre, source, nomSource] = p.detail
-    return { genre: 'pratique', slug: slug(p.nom), nom: p.nom, sous: p.sous_titre, pays: p.pays, theme: p.domaine, resume: p.resume, source, contenu: { etapes: p.etapes, quoi, bien, apprendre, nom_source: nomSource } }
+    return { genre: 'pratique', decor: p.decor, slug: slug(p.nom), nom: p.nom, sous: p.sous_titre, pays: p.pays, theme: p.domaine, resume: p.resume, source, contenu: { etapes: p.etapes, quoi, bien, apprendre, nom_source: nomSource } }
   }),
-  ...d.lieux.map(l => ({ genre: 'lieu', slug: slug(l.nom), nom: l.nom, sous: l.ville, pays: l.pays, theme: l.type, resume: '', contenu: {} })),
+  ...d.lieux.map(l => ({ genre: 'lieu', decor: l.decor, slug: slug(l.nom), nom: l.nom, sous: l.ville, pays: l.pays, theme: l.type, resume: '', contenu: {} })),
 ]
 const doubles = fiches.map(f => f.slug).filter((s, i, a) => a.indexOf(s) !== i)
 verifier(!doubles.length, `Slugs en double : ${doubles}`)
@@ -36,11 +36,11 @@ fs.writeFileSync(path.join(ici, '../042_afroconnect_baobab.sql'), `-- ═══�
 -- ════════════════════════════════════════════════════════════
 -- GÉNÉRÉ par seeds/outils/generer_042_afroconnect_baobab.mjs : ne pas modifier à la main.
 -- Toutes les fiches naissent NON VÉRIFIÉES : aucune ne paraît avant d'être relue
--- sur /admin/afroconnect. Suppose la migration 122. Une fiche présente n'est pas réécrite.
+-- sur /admin/retrouve-amis/baobab. Suppose la migration 122. Une fiche présente n'est pas réécrite.
 
 BEGIN;
-INSERT INTO retrouve_amis.baobab_fiche (genre, slug, nom, sous_titre, pays_code, theme, theme_2, allie, resume, contenu, source, verifie) VALUES
-${fiches.map(f => `    (${[t(f.genre), t(f.slug), t(f.nom), t(f.sous), t(f.pays?.toUpperCase()), t(f.theme), t(f.theme2), !!f.allie, `'${(f.resume).replaceAll("'", "''")}'`, `${t(JSON.stringify(f.contenu))}::jsonb`, t(f.source), 'FALSE'].join(', ')})`).join(',\n')}
+INSERT INTO retrouve_amis.baobab_fiche (genre, slug, nom, sous_titre, pays_code, theme, theme_2, allie, resume, contenu, source, decor, verifie) VALUES
+${fiches.map(f => `    (${[t(f.genre), t(f.slug), t(f.nom), t(f.sous), t(f.pays?.toUpperCase()), t(f.theme), t(f.theme2), !!f.allie, `'${(f.resume).replaceAll("'", "''")}'`, `${t(JSON.stringify(f.contenu))}::jsonb`, t(f.source), t(f.decor), 'FALSE'].join(', ')})`).join(',\n')}
 ON CONFLICT (slug) DO NOTHING;
 COMMIT;
 `)

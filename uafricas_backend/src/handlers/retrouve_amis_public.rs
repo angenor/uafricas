@@ -109,8 +109,9 @@ struct Accueil {
 
 /// GET /api/retrouve-amis/accueil?pays=
 /// Nombres réels, un compte par pays pour la carte, les avis récents (le pays
-/// choisi d'abord) et « le visage du jour », le même pour tous toute la journée.
-pub async fn accueil(pool: web::Data<PgPool>, params: web::Query<RecherchePubliqueParams>) -> Result<HttpResponse, ApiErreur> {
+/// choisi d'abord, puis ceux de la route d'un membre qui accepte les
+/// suggestions) et « le visage du jour », le même pour tous toute la journée.
+pub async fn accueil(req: HttpRequest, pool: web::Data<PgPool>, params: web::Query<RecherchePubliqueParams>) -> Result<HttpResponse, ApiErreur> {
     let pays = params.pays.as_deref().map(|p| p.trim().to_uppercase());
     let retrouvailles: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM retrouve_amis.correspondance WHERE etat = 'mutuelle'")
         .fetch_one(pool.get_ref())
@@ -126,9 +127,12 @@ pub async fn accueil(pool: web::Data<PgPool>, params: web::Query<RecherchePubliq
         .await?;
     let recents: Vec<AvisCarteRow> = sqlx::query_as(&format!(
         "SELECT {AVIS_CARTE_COLONNES} FROM {AVIS_CARTE_SOURCES} WHERE {AVIS_VISIBLE}
-          ORDER BY (p.code_iso2 IS NOT DISTINCT FROM $1 AND $1 IS NOT NULL) DESC, a.created_at DESC LIMIT 14"
+          ORDER BY (p.code_iso2 IS NOT DISTINCT FROM $1 AND $1 IS NOT NULL) DESC,
+                   (EXISTS (SELECT 1 FROM retrouve_amis.parcours_trouvable r WHERE r.utilisateur_id = $2 AND r.pays_id = a.pays_id)
+                    AND retrouve_amis.accord_donne($2, 'suggestions')) DESC, a.created_at DESC LIMIT 14"
     ))
     .bind(&pays)
+    .bind(lecteur(&req))
     .fetch_all(pool.get_ref())
     .await?;
     let du_jour: Option<AvisCarteRow> = sqlx::query_as(&format!(

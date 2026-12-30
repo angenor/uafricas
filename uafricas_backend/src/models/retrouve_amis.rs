@@ -148,6 +148,8 @@ pub struct ModifierParcours {
 #[derive(Debug, Deserialize)]
 pub struct BasculerTrouvable {
     pub est_trouvable: bool,
+    /// Le surnom d'autrefois ; absent, il ne change pas.
+    pub surnom: Option<String>,
 }
 
 // ══════════════════════════════════════════════════════════════
