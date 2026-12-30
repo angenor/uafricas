@@ -243,7 +243,8 @@
     "demander": "Ask your questions",
     "demander_t": "The desk and members answer.",
     "jouer": "Play for a minute",
-    "jouer_t": "The daily question, trucks, prices."
+    "jouer_t": "The daily question, trucks, prices.",
+    "a_km_de": "{km} from {du}"
   },
   "phrase": {
     "question": "What do you want to do?",
@@ -674,7 +675,8 @@
     "connaissez_t": "A price, a quantity, a carrier: complete it.",
     "bloque": "Something blocking this route?",
     "bloque_t": "Roadblock, refused paper, unexpected tax: States must answer.",
-    "signaler": "Report it"
+    "signaler": "Report it",
+    "et_meme_union": "These two countries share {union}: look at its rules first."
   },
   "transport": {
     "mer": "By sea",
@@ -1041,7 +1043,8 @@
     "note": "AfricanS score: {n} out of 8",
     "fiche_complete": "Our page is complete. This score does not judge the country.",
     "fiche_aidez": "Help us complete our page. This score does not judge the country.",
-    "facilite": "What makes trade easier"
+    "facilite": "What makes trade easier",
+    "regles_de_union": "The rules of {union}"
   },
   "guide": {
     "titre": "AfCFTA guide",

@@ -6,7 +6,7 @@
 import { CODES, estPays } from '~/marche/calculs'
 
 definePageMeta({ layout: 'marche' })
-const { x, atlas, nom, le, du, nb, nomFiliere, montant, kilometres, reponse, dire } = useMarche()
+const { x, atlas, nom, le, du, nb, nomFiliere, montant, kilometres, reponse, dire, sigle } = useMarche()
 const route = useRoute()
 const router = useRouter()
 const mien = useMonPays()
@@ -71,7 +71,7 @@ watch(autreProduit, (p) => { if (p) navigateTo({ path: `${R}/publier`, query: { 
           <template v-else-if="pas === 2">
             <h1>{{ x(achete ? 'guichet.de_quel' : 'guichet.a_quel') }}</h1>
             <p class="s-t">{{ x(!candidats.length ? 'guichet.sans_donnees' : achete ? 'guichet.en_vendent' : 'guichet.en_achetent') }}</p>
-            <ol class="lg s2"><li v-for="r in candidats" :key="r.o"><button type="button" class="tout" @click="choisirAutre(r.o)"><MarcheAzmDrapeau :pays="r.o" grand /><span style="flex: 1"><b>{{ nom(r.o) }}</b><small>{{ [kilometres(r.k), r.u && x('guichet.meme_union', { union: r.u }), achete && x('guichet.rang', { n: r.rang }, r.rang)].filter(Boolean).join(' · ') }}</small></span><span v-if="!achete" class="gros vert" style="font-size: 1.2rem">{{ montant(r.v) }}</span><span v-else-if="r.p" class="vert">{{ x('guichet.fournit', { p: r.p }) }}</span><MarcheAzmIcone nom="arrow-right" /></button></li></ol>
+            <ol class="lg s2"><li v-for="r in candidats" :key="r.o"><button type="button" class="tout" @click="choisirAutre(r.o)"><MarcheAzmDrapeau :pays="r.o" grand /><span style="flex: 1"><b>{{ nom(r.o) }}</b><small>{{ [kilometres(r.k), r.u && x('guichet.meme_union', { union: sigle(r.u) }), achete && x('guichet.rang', { n: r.rang }, r.rang)].filter(Boolean).join(' · ') }}</small></span><span v-if="!achete" class="gros vert" style="font-size: 1.2rem">{{ montant(r.v) }}</span><span v-else-if="r.p" class="vert">{{ x('guichet.fournit', { p: r.p }) }}</span><MarcheAzmIcone nom="arrow-right" /></button></li></ol>
             <div class="s2"><MarcheAzmChoixPays model-value="" :libelle="x('accueil.ou')" :vide="x('accueil.autre_pays')" :permis="CODES.filter(c => c !== moi)" @update:model-value="$event && choisirAutre($event)" /></div>
             <MarcheAzmSource />
           </template>

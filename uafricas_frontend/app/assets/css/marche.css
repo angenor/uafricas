@@ -647,3 +647,32 @@
   .azm .bande > div { flex-basis: 11rem; }
   .azm .fil5 { padding: 1.1rem; }
 }
+
+/* Un titre et son texte ne se touchent pas */
+.azm :where(h2, h3) + p { margin-top: .3rem; }
+.azm .def dd::first-letter { text-transform: uppercase; }
+/* Opérateurs de paiement : une carte basse, ses pays en drapeaux */
+.azm .zero { display: flex; gap: 1.5rem; align-items: center; }
+.azm .zero .gar { margin-top: .5rem; }
+.azm .oper { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .75rem 1rem; align-items: center; padding: 1.1rem 1.25rem; }
+.azm .oper small { display: block; }
+.azm .oper .presence { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.azm .oper .presence .l { margin-inline-start: auto; }
+/* Fiche pays */
+.azm .avec { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.azm .avec > div { flex: 1 1 15rem; }
+.azm .avec > .b { min-height: 58px; flex: 0 1 auto; }
+@media (max-width: 639px) {
+  .azm .avec > .b { flex: 1 1 100%; }
+  .azm .onglets > a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 1023px) { .azm .tetep .droite .etiq.haut { inset-inline: 1rem auto; } }
+/* Trois choix, trois colonnes dès la tablette */
+@media (min-width: 640px) { .azm :is(.question .corps > .g3, .regle > .g3) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 640px) and (max-width: 1023px) { .azm .g6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .azm .onglets:has(> a) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .azm .onglets > a { grid-template-columns: 1fr; justify-items: center; text-align: center; row-gap: .25rem; padding-inline: .35rem; }
+  .azm .onglets > a .ic { grid-row: auto; }
+  .azm .onglets > a small { display: none; }
+}

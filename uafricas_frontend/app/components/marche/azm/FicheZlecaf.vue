@@ -5,7 +5,7 @@ import { comite, depot, noteFiche, PROTOCOLES, reponseDroits, SITES_UNIONS, SOUR
 import type { ActeurAPI } from '~/composables/useZlecaf'
 
 const props = defineProps<{ pays: string, at: Atlas, rat: Ratifications, acteurs: ActeurAPI[] }>()
-const { x, bi, nom, le, au, nb, nomFiliere, montant, monnaies, formaterDateCourte } = useMarche()
+const { x, bi, nom, le, au, nb, nomFiliere, montant, monnaies, formaterDateCourte, sigle, uneUnion } = useMarche()
 const R = '/marche-africain'
 const c = props.pays
 const p = FICHE[c]!
@@ -36,13 +36,13 @@ const textes = computed(() => [
   ...(st.value === 'oui' ? [[depot(props.rat, c) ? x('pays.depot_le', { date: formaterDateCourte(depot(props.rat, c)!) }) : x('pays.depot_apres'), x('pays.accord_ratifie'), SOURCES.depots]] : []),
   ...(p.doc ?? []).map(d => [x('pays.a_lire'), bi(d[0]), d[1]]),
   ...(p.lois ?? []).map(l => [bi(l[1]), bi(l[0]), l[2]]),
-  ...p.u.map(u => [x(`unions.${u}`), x('pays.regles_union', { union: u }), SITES_UNIONS[u]!]),
+  ...p.u.map(u => [x(`unions.${u}`), x('pays.regles_de_union', { union: uneUnion(u, true) }), SITES_UNIONS[u]!]),
 ])
 const facile = computed(() => [
   { i: 'coin', t: 'droits', feu: tar.value.feu, v: x(`pays.tarifs_${tar.value.cas}`), d: x(`pays.tarifs_${tar.value.cas}_t`), s: tar.value.source },
   { i: 'id-badge-2', t: 'voyageurs', feu: p.ouv >= 70 ? 'g' : p.ouv >= 35 ? 'o' : 'n', v: x('pays.sur_100', { n: p.ouv }), d: x(p.sansv ? 'pays.sans_visa' : 'pays.ouverture') + (libre.value ? ` ${x('pays.libre_ratifie')}` : ''), s: SOURCES.visas },
   { i: 'coins', t: 'paiements', feu: p.papss === 'v' ? 'g' : p.papss ? 'o' : 'n', v: x(`pays.papss_${p.papss ?? 'inconnu'}`), d: x(`pays.papss_${p.papss ?? 'inconnu'}_t`), s: SOURCES.papss },
-  { i: 'scale', t: 'unions', feu: p.u.length ? 'g' : 'n', v: p.u.join(', ') || x('commun.pas_releve'), d: p.u.length ? x('pays.union_t') : '', s: '' },
+  { i: 'scale', t: 'unions', feu: p.u.length ? 'g' : 'n', v: p.u.map(sigle).join(', ') || x('commun.pas_releve'), d: p.u.length ? x('pays.union_t') : '', s: '' },
 ])
 const donnee = `${R}/donnee?de=${c}&genre=regle`
 </script>
