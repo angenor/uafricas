@@ -18,7 +18,7 @@ const fiches = [
     if (!p.source) console.warn(`Sans source, donc impubliable en l’état : ${p.nom}`)
     verifier(p.accomplissements?.length, `Personnalité incomplète : ${p.nom}`)
     return { genre: 'personnalite', decor: p.decor, slug: slug(p.nom), nom: p.nom, sous: p.role, pays: p.pays, theme: p.theme, theme2: p.theme_2, allie: p.allie, resume: p.resume, source: p.source,
-      contenu: { dates: p.dates, accomplissements: p.accomplissements, heritage: p.heritage, ...(p.nuance ? { nuance: p.nuance } : {}) } }
+      contenu: { dates: p.dates, accomplissements: p.accomplissements, heritage: p.heritage, nom_source: p.nom_source, ...(p.nuance ? { nuance: p.nuance } : {}) } }
   }),
   ...d.pratiques.map(p => {
     verifier(p.etapes?.length === 3 && p.detail?.length === 5, `Pratique incomplète : ${p.nom}`)

@@ -29,7 +29,9 @@
    "source": "https://www.franceinfo.fr/s/daniel-balavoine/",
    "nuance": null,
    "verifie": false,
-   "decor": "pompe"
+   "decor": "pompe",
+   "controle": "autre_institution",
+   "nom_source": "France Info"
   },
   {
    "id": "vautier",
@@ -57,10 +59,12 @@
     }
    ],
    "heritage": "Longtemps interdit, son film sert aujourd’hui de témoignage sur la vie sous la colonisation.",
-   "source": "https://africultures.com/films?no=4440",
+   "source": "https://www.cinematheque-bretagne.bzh/voir-les-films-426-5792-0-0.html",
    "nuance": null,
    "verifie": false,
-   "decor": "camera"
+   "decor": "camera",
+   "controle": "autre_institution",
+   "nom_source": "Cinémathèque de Bretagne"
   },
   {
    "id": "clarkson",
@@ -88,10 +92,12 @@
     }
    ],
    "heritage": "Il a fait de l’enquête et des preuves une arme contre l’injustice.",
-   "source": "https://www.joh.cam.ac.uk/node/4121",
+   "source": "https://www.parliament.uk/about/living-heritage/transformingsociety/tradeindustry/slavetrade/overview/the-abolitionists/",
    "nuance": null,
    "verifie": false,
-   "decor": "livres"
+   "decor": "livres",
+   "controle": "autre_institution",
+   "nom_source": "Parlement britannique, en anglais"
   },
   {
    "id": "naude",
@@ -119,10 +125,12 @@
     }
    ],
    "heritage": "Il a montré qu’on peut aimer son peuple et refuser son injustice.",
-   "source": "https://sahistory.org.za/people/reverend-beyers-naude",
+   "source": "https://digitallibrary.un.org/nanna/record/103280/files/A_40_PV.53-EN.pdf",
    "nuance": null,
    "verifie": false,
-   "decor": "cortege"
+   "decor": "cortege",
+   "controle": "onu_unesco",
+   "nom_source": "Nations unies, en anglais"
   },
   {
    "id": "sawadogo",
@@ -150,10 +158,12 @@
     }
    ],
    "heritage": "Des dizaines de milliers d’hectares restaurés au Burkina Faso et au Niger.",
-   "source": "https://rightlivelihood.org/?p=9237",
+   "source": "https://www.unep.org/championsofearth/laureates/2020/yacouba-sawadogo",
    "nuance": null,
    "verifie": false,
-   "decor": "zai"
+   "decor": "zai",
+   "controle": "onu_unesco",
+   "nom_source": "ONU Environnement, en anglais"
   },
   {
    "id": "adadevoh",
@@ -184,7 +194,9 @@
    "source": "https://cepi.net/woman-who-helped-stop-ebola-epidemic-nigeria",
    "nuance": null,
    "verifie": false,
-   "decor": "soin"
+   "decor": "soin",
+   "controle": "autre_institution",
+   "nom_source": "CEPI, en anglais"
   },
   {
    "id": "jones",
@@ -215,7 +227,9 @@
    "source": "https://africarenewal.un.org/en/magazine/scientist-wins-prize-new-african-rice",
    "nuance": null,
    "verifie": false,
-   "decor": "houe"
+   "decor": "houe",
+   "controle": "onu_unesco",
+   "nom_source": "Nations unies, en anglais"
   },
   {
    "id": "johnson",
@@ -243,10 +257,12 @@
     }
    ],
    "heritage": "Des générations de jeunes filles ont osé les sciences grâce à elle.",
-   "source": "https://science.nasa.gov/people/katherine-johnson/",
+   "source": "https://www.unwomen.org/en/news/stories/2020/2/compilation-seven-women-scientists-who-shaped-our-world",
    "nuance": null,
    "verifie": false,
-   "decor": "espace"
+   "decor": "espace",
+   "controle": "onu_unesco",
+   "nom_source": "ONU Femmes, en anglais"
   },
   {
    "id": "bethune",
@@ -274,10 +290,12 @@
     }
    ],
    "heritage": "Sa petite école est devenue l’université Bethune-Cookman.",
-   "source": "https://www.nps.gov/people/mary-mcleod-bethune.htm",
+   "source": "https://media.un.org/photo/en/photo-essays/we-peoples-united-nations",
    "nuance": null,
    "verifie": false,
-   "decor": "ecole"
+   "decor": "ecole",
+   "controle": "onu_unesco_en_partie",
+   "nom_source": "Nations unies, en anglais"
   },
   {
    "id": "kamkwamba",
@@ -305,10 +323,12 @@
     }
    ],
    "heritage": "Un livre emprunté peut suffire à changer un village.",
-   "source": "https://en.wikipedia.org/wiki/William_Kamkwamba",
+   "source": "https://www.wipo.int/wipo_magazine/en/2012/04/article_0004.html",
    "nuance": null,
    "verifie": false,
-   "decor": "eolienne"
+   "decor": "eolienne",
+   "controle": "onu_unesco",
+   "nom_source": "OMPI (Nations unies), en anglais"
   },
   {
    "id": "muyembe",
@@ -336,10 +356,12 @@
     }
    ],
    "heritage": "Une maladie presque toujours mortelle se soigne désormais.",
-   "source": "https://www.un.org/osaa/node/1429",
+   "source": "https://www.un.org/osaa/en/academic-conference-2023/bios/jean-jacques-muyembe",
    "nuance": null,
    "verifie": false,
-   "decor": "labo"
+   "decor": "labo",
+   "controle": "onu_unesco",
+   "nom_source": "Nations unies, en anglais"
   },
   {
    "id": "kere",
@@ -367,10 +389,12 @@
     }
    ],
    "heritage": "Le matériau d’ici et les mains d’ici valent le béton d’ailleurs.",
-   "source": "https://www.npr.org/2022/03/15/1085457169/pritzker-architecture-prize-2022-diebedo-francis-kere",
+   "source": "https://courier.unesco.org/en/articles/diebedo-francis-kere-i-try-work-alongside-nature-and-not-against-it",
    "nuance": null,
    "verifie": false,
-   "decor": "archi"
+   "decor": "archi",
+   "controle": "onu_unesco",
+   "nom_source": "Courrier de l’Unesco, en anglais"
   },
   {
    "id": "dieng",
@@ -398,10 +422,12 @@
     }
    ],
    "heritage": "Elle a pensé très tôt un web qui comprend ce qu’on lui demande.",
-   "source": "https://225.polytechnique.fr/en/225-stories/rose-dieng-kuntz.html",
+   "source": "https://225.polytechnique.fr/225-histoires/rose-dieng-kuntz.html",
    "nuance": null,
    "verifie": false,
-   "decor": "reseau"
+   "decor": "reseau",
+   "controle": "autre_institution",
+   "nom_source": "École polytechnique"
   },
   {
    "id": "zang",
@@ -429,10 +455,12 @@
     }
    ],
    "heritage": "Le spécialiste arrive au village sans quitter la ville.",
-   "source": "https://wipo.int/web/wipo-magazine/articles/cardiopad-reaching-the-hearts-of-rural-communities-in-africa-38958",
+   "source": "https://www.wipo.int/en/web/wipo-magazine/articles/cardiopad-reaching-the-hearts-of-rural-communities-in-africa-38958",
    "nuance": null,
    "verifie": false,
-   "decor": "coeur"
+   "decor": "coeur",
+   "controle": "onu_unesco_en_partie",
+   "nom_source": "OMPI (Nations unies), en anglais"
   },
   {
    "id": "karim",
@@ -460,10 +488,12 @@
     }
    ],
    "heritage": "Des femmes peuvent se protéger sans dépendre de personne.",
-   "source": "https://laskerfoundation.org/winners/innovations-in-hiv-prevention-treatment-and-advocacy/",
+   "source": "https://www.unaids.org/en/resources/presscentre/featurestories/2016/april/20160405_Abdool_Karim",
    "nuance": null,
    "verifie": false,
-   "decor": "labo"
+   "decor": "labo",
+   "controle": "onu_unesco_en_partie",
+   "nom_source": "ONUSIDA, en anglais"
   },
   {
    "id": "west",
@@ -491,10 +521,12 @@
     }
    ],
    "heritage": "Chaque trajet guidé par téléphone lui doit quelque chose.",
-   "source": "https://www.npr.org/2026/01/23/nx-s1-5685027/gladys-west-gps-mathematician",
+   "source": "https://www.af.mil/News/Article-Display/Article/1707659/mathematician-inducted-into-space-and-missiles-pioneers-hall-of-fame/",
    "nuance": null,
    "verifie": false,
-   "decor": "satellite"
+   "decor": "satellite",
+   "controle": "autre_institution",
+   "nom_source": "Armée de l’air américaine, en anglais"
   },
   {
    "id": "kelemu",
@@ -522,10 +554,12 @@
     }
    ],
    "heritage": "Des récoltes mieux protégées, grâce au vivant.",
-   "source": "https://royalsociety.org/people/segenet-kelemu-38134/",
+   "source": "https://www.unesco.org/new/en/natural-sciences/priority-areas/gender-and-science/for-women-in-science-programme/2014-awards",
    "nuance": null,
    "verifie": false,
-   "decor": "zai"
+   "decor": "zai",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, en anglais"
   },
   {
    "id": "rotich",
@@ -553,10 +587,12 @@
     }
    ],
    "heritage": "Une idée née à Nairobi, reprise dans le monde entier.",
-   "source": "https://www.oii.ox.ac.uk/?p=15850",
+   "source": "https://www.unesco.org/en/unesco-digital-innovation-hub/ushahidi",
    "nuance": null,
    "verifie": false,
-   "decor": "reseau"
+   "decor": "reseau",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, en anglais"
   },
   {
    "id": "harris",
@@ -584,10 +620,12 @@
     }
    ],
    "heritage": "En 1908, sous la pression, Léopold II doit abandonner le Congo.",
-   "source": "https://www.antislavery.ac.uk/items/show/2069",
+   "source": "https://autograph.org.uk/exhibitions/brutal-exposure-the-congo-international-slavery-museum",
    "nuance": null,
    "verifie": false,
-   "decor": "photo"
+   "decor": "photo",
+   "controle": "autre_institution",
+   "nom_source": "Musée international de l’esclavage et Autograph, en anglais"
   },
   {
    "id": "londres",
@@ -615,10 +653,12 @@
     }
    ],
    "heritage": "Un grand prix de journalisme porte aujourd’hui son nom.",
-   "source": "https://www.afrik.com/le-j-accuse-d-albert-londres",
+   "source": "https://essentiels.bnf.fr/fr/image/6bc4cabc-523f-430f-acf0-ddd7cf1b13ab-notre-afrique-noire",
    "nuance": "Albert Londres a dénoncé le travail forcé, mais ses textes emploient le vocabulaire de son époque, parfois blessant aujourd’hui.",
    "verifie": false,
-   "decor": "rails"
+   "decor": "rails",
+   "controle": "autre_institution",
+   "nom_source": "Bibliothèque nationale de France"
   },
   {
    "id": "coffin",
@@ -649,7 +689,9 @@
    "source": "https://www.nps.gov/people/levi-coffin.htm",
    "nuance": null,
    "verifie": false,
-   "decor": "lanterne"
+   "decor": "lanterne",
+   "controle": "autre_institution",
+   "nom_source": "Service des parcs nationaux des États-Unis, en anglais"
   },
   {
    "id": "benezet",
@@ -677,10 +719,12 @@
     }
    ],
    "heritage": "À sa mort, 400 habitants noirs de la ville sont venus lui dire adieu.",
-   "source": "https://www.pbs.org/wgbh/aia/part3/3p248.html",
+   "source": "https://www.loc.gov/item/2021688054/",
    "nuance": null,
    "verifie": false,
-   "decor": "ecole"
+   "decor": "ecole",
+   "controle": "autre_institution",
+   "nom_source": "Bibliothèque du Congrès, en anglais"
   },
   {
    "id": "williams",
@@ -708,10 +752,12 @@
     }
    ],
    "heritage": "Il parlait déjà de « crimes contre l’humanité ».",
-   "source": "https://www.zinnedproject.org/news/tdih/gw-williams-exposes-atrocities-congo/",
+   "source": "https://id.loc.gov/authorities/names/n50015757.html",
    "nuance": null,
    "verifie": false,
-   "decor": "livres"
+   "decor": "livres",
+   "controle": "autre_institution",
+   "nom_source": "Bibliothèque du Congrès, en anglais"
   },
   {
    "id": "solitude",
@@ -739,10 +785,12 @@
     }
    ],
    "heritage": "On sait peu de choses d’elle. Elle porte la mémoire de toutes les résistantes.",
-   "source": "https://www.paris.fr/pages/un-jardin-en-hommage-a-la-resistance-contre-l-esclavagisme-10901",
+   "source": "https://en.unesco.org/womeninafrica/content-module/12/quiz",
    "nuance": null,
    "verifie": false,
-   "decor": "chaine"
+   "decor": "chaine",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, en anglais"
   },
   {
    "id": "tubman",
@@ -770,10 +818,12 @@
     }
    ],
    "heritage": "Elle a ensuite défendu le droit de vote des femmes.",
-   "source": "https://thegrio.com/2024/09/23/black-figures-who-changed-history",
+   "source": "https://www.un.org/en/rememberslavery/observance/2012",
    "nuance": null,
    "verifie": false,
-   "decor": "lanterne"
+   "decor": "lanterne",
+   "controle": "onu_unesco",
+   "nom_source": "Nations unies, en anglais"
   },
   {
    "id": "gregoire",
@@ -801,10 +851,12 @@
     }
    ],
    "heritage": "Il repose au Panthéon depuis 1989.",
-   "source": "https://www.bnf.fr/fr/deux-figures-du-combat-pour-labolition-de-lesclavage-ressources-en-ligne",
+   "source": "https://shop.unesco.org/products/la-soci-t-des-amis-des-noirs-1788-1799-contribution-lhistoire-de-labolition-de-lesclavage",
    "nuance": null,
    "verifie": false,
-   "decor": "chaine"
+   "decor": "chaine",
+   "controle": "onu_unesco",
+   "nom_source": "Éditions Unesco"
   },
   {
    "id": "gouges",
@@ -832,10 +884,12 @@
     }
    ],
    "heritage": "Elle liait la liberté des femmes et celle des esclaves.",
-   "source": "https://www.bnf.fr/fr/la-lutte-pour-labolition-ressources-en-ligne",
+   "source": "https://www.un.org/es/events/slaveryremembranceday/2015/pdf/TST%20Exhibit%20ES.pdf",
    "nuance": null,
    "verifie": false,
-   "decor": "livres"
+   "decor": "livres",
+   "controle": "onu_unesco",
+   "nom_source": "Nations unies, exposition « Femmes et esclavage », en espagnol"
   },
   {
    "id": "firmin",
@@ -863,10 +917,12 @@
     }
    ],
    "heritage": "Son livre annonce l’anthropologie moderne.",
-   "source": "https://journals.openedition.org/gradhiva/302",
+   "source": "https://en.unesco.org/news/races-do-not-exist-but-racism-does",
    "nuance": null,
    "verifie": false,
-   "decor": "livres"
+   "decor": "livres",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, en anglais"
   },
   {
    "id": "nardal",
@@ -894,10 +950,12 @@
     }
    ],
    "heritage": "Son salon parisien a réuni les voix qui feront naître la négritude.",
-   "source": "https://culture.u-paris.fr/en/print/22937",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000398884",
    "nuance": null,
    "verifie": false,
-   "decor": "livres"
+   "decor": "livres",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco"
   },
   {
    "id": "parks",
@@ -925,10 +983,12 @@
     }
    ],
    "heritage": "Un refus calme a mis tout un pays en marche.",
-   "source": "https://www.uc.edu/content/dam/refresh/cont-ed-62/olli/21-fall/difference-bios.pdf",
+   "source": "https://www.ohchr.org/en/stories/2013/02/high-commissioner-pays-tribute-civil-rights-activist-rosa-parks",
    "nuance": null,
    "verifie": false,
-   "decor": "bus"
+   "decor": "bus",
+   "controle": "onu_unesco",
+   "nom_source": "ONU Droits de l’homme, en anglais"
   },
   {
    "id": "mandela",
@@ -956,10 +1016,12 @@
     }
    ],
    "heritage": "Il a choisi la réconciliation plutôt que la vengeance.",
-   "source": "https://www.nobelprize.org/prizes/peace/1993/mandela/facts/",
+   "source": "https://www.un.org/en/exhibits/page/building-legacy-nelson-mandela",
    "nuance": null,
    "verifie": false,
-   "decor": "cortege"
+   "decor": "cortege",
+   "controle": "onu_unesco",
+   "nom_source": "Nations unies, en anglais"
   },
   {
    "id": "suzman",
@@ -987,10 +1049,12 @@
     }
    ],
    "heritage": "Elle posait au Parlement les questions que personne ne voulait entendre.",
-   "source": "https://www.universalis.fr/encyclopedie/helen-suzman/",
+   "source": "https://www.ohchr.org/en/about-us/what-we-do/un-human-rights-prize/previous-recipients",
    "nuance": null,
    "verifie": false,
-   "decor": "micro"
+   "decor": "micro",
+   "controle": "onu_unesco",
+   "nom_source": "ONU Droits de l’homme, en anglais"
   },
   {
    "id": "first",
@@ -1018,10 +1082,12 @@
     }
    ],
    "heritage": "Son récit de prison reste un texte majeur sur l’apartheid.",
-   "source": "https://jwa.org/people/first-ruth",
+   "source": "https://digitallibrary.un.org/nanna/record/42791/files/E_CN.4_1983_10-EN.pdf",
    "nuance": null,
    "verifie": false,
-   "decor": "livres"
+   "decor": "livres",
+   "controle": "onu_unesco",
+   "nom_source": "Nations unies, en anglais"
   },
   {
    "id": "clegg",
@@ -1044,15 +1110,17 @@
      "fait": "Sort avec Sipho Mchunu le premier album de Juluka, groupe mixte."
     },
     {
-     "quand": "1987",
+     "quand": "1986",
      "fait": "Chante « Asimbonanga », en hommage à Mandela emprisonné."
     }
    ],
    "heritage": "Sa musique a réuni des publics que la loi séparait.",
-   "source": "https://www.universalis.fr/encyclopedie/johnny-clegg/",
+   "source": "https://webtv.un.org/en/asset/k14/k1453ms33d",
    "nuance": null,
    "verifie": false,
-   "decor": "guitare"
+   "decor": "guitare",
+   "controle": "onu_unesco",
+   "nom_source": "Nations unies, en anglais"
   },
   {
    "id": "makeba",
@@ -1080,10 +1148,12 @@
     }
    ],
    "heritage": "Après trente et un ans d’exil, elle est rentrée chez elle.",
-   "source": "https://sahistory.org.za/people/miriam-makeba",
+   "source": "https://en.unesco.org/womeninafrica/miriam-makeba",
    "nuance": null,
    "verifie": false,
-   "decor": "micro"
+   "decor": "micro",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, en anglais"
   },
   {
    "id": "maathai",
@@ -1111,10 +1181,12 @@
     }
    ],
    "heritage": "Elle a lié la terre, la démocratie et la dignité des femmes.",
-   "source": "https://www.nobelprize.org/prizes/peace/2004/maathai/facts/",
+   "source": "https://www.un.org/en/messengers-peace/wangari-maathai",
    "nuance": null,
    "verifie": false,
-   "decor": "arbre"
+   "decor": "arbre",
+   "controle": "onu_unesco",
+   "nom_source": "Nations unies, en anglais"
   },
   {
    "id": "dibango",
@@ -1142,10 +1214,12 @@
     }
    ],
    "heritage": "Il a ouvert la voie aux musiques africaines dans le monde.",
-   "source": "https://www.lavenir.net/cnt/dmf20200324_01460264",
+   "source": "https://fr.unesco.org/news/hommage-manu-dibango-victime-du-covid-19",
    "nuance": null,
    "verifie": false,
-   "decor": "sax"
+   "decor": "sax",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco"
   },
   {
    "id": "evora",
@@ -1173,10 +1247,12 @@
     }
    ],
    "heritage": "Grâce à elle, le monde entier sait placer le Cap-Vert sur une carte.",
-   "source": "https://www.npr.org/2017/11/08/562575877/shocking-omissions-ces-ria-voras-ces-ria",
+   "source": "https://ich.unesco.org/en/RL/morna-musical-practice-of-cabo-verde-01469",
    "nuance": null,
    "verifie": false,
-   "decor": "guitare"
+   "decor": "guitare",
+   "controle": "onu_unesco_en_partie",
+   "nom_source": "Unesco, en anglais"
   },
   {
    "id": "achebe",
@@ -1204,10 +1280,12 @@
     }
    ],
    "heritage": "Il a rendu aux Africains le récit de leur propre histoire.",
-   "source": "https://www.research.ed.ac.uk/en/publications/chinua-achebe/",
+   "source": "https://www.unfpa.org/press/chinua-achebe-named-goodwill-ambassador-united-nations-population-fund",
    "nuance": null,
    "verifie": false,
-   "decor": "livres"
+   "decor": "livres",
+   "controle": "onu_unesco",
+   "nom_source": "UNFPA (Nations unies), en anglais"
   },
   {
    "id": "marley",
@@ -1235,10 +1313,12 @@
     }
    ],
    "heritage": "Ses chansons parlent encore de dignité et d’unité africaine.",
-   "source": "https://www.bobmarley.com/history/",
+   "source": "https://www.un.org/en/chronicle/article/reggae-force-dialogue",
    "nuance": null,
    "verifie": false,
-   "decor": "guitare"
+   "decor": "guitare",
+   "controle": "onu_unesco_en_partie",
+   "nom_source": "Nations unies, en anglais"
   },
   {
    "id": "conde",
@@ -1266,10 +1346,12 @@
     }
    ],
    "heritage": "La France commémore l’abolition le 10 mai, date proposée par le comité qu’elle présidait.",
-   "source": "https://www.elysee.fr/emmanuel-macron/2024/04/02/disparition-de-maryse-conde",
+   "source": "https://fr.unesco.org/events/hommage-maryse-conde-lecture-concert-moi-tituba-sorciere-noire-salem",
    "nuance": null,
    "verifie": false,
-   "decor": "livres"
+   "decor": "livres",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco"
   },
   {
    "id": "yaa",
@@ -1297,10 +1379,12 @@
     }
    ],
    "heritage": "Le royaume a gardé son âme : le Trône d’or.",
-   "source": "https://www.blackpast.org/global-african-history/yaa-asantewaa-mid-1800s-1921/",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000235231",
    "nuance": null,
    "verifie": false,
-   "decor": "trone"
+   "decor": "trone",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco"
   },
   {
    "id": "latdior",
@@ -1328,10 +1412,12 @@
     }
    ],
    "heritage": "Héros national du Sénégal.",
-   "source": "https://au-senegal.com/lat-dior-dernier-damel-du-cayor,1567.html",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000184322",
    "nuance": null,
    "verifie": false,
-   "decor": "rails"
+   "decor": "rails",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume VII"
   },
   {
    "id": "ndate",
@@ -1359,10 +1445,12 @@
     }
    ],
    "heritage": "La dernière grande reine du fleuve.",
-   "source": null,
+   "source": "https://www.un.org/womenwatch/daw/csw/csw57/panels/panel4-paper-fatou-sow-sarr.pdf",
    "nuance": null,
    "verifie": false,
-   "decor": "pirogue"
+   "decor": "pirogue",
+   "controle": "onu_unesco_en_partie",
+   "nom_source": "Nations unies"
   },
   {
    "id": "aline",
@@ -1390,10 +1478,12 @@
     }
    ],
    "heritage": "Une icône de la désobéissance pacifique.",
-   "source": "https://www.seneplus.com/opinions/aline-sitoe-diatta-heroine-de-la-desobeissance-civile",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000235231",
    "nuance": null,
    "verifie": false,
-   "decor": "houe"
+   "decor": "houe",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco"
   },
   {
    "id": "mangabell",
@@ -1424,7 +1514,9 @@
    "source": "https://www.auswaertiges-amt.de/fr/newsroom/2670584-2670584",
    "nuance": null,
    "verifie": false,
-   "decor": "lettre"
+   "decor": "lettre",
+   "controle": "autre_institution",
+   "nom_source": "Ministère allemand des Affaires étrangères"
   },
   {
    "id": "taytu",
@@ -1452,10 +1544,12 @@
     }
    ],
    "heritage": "L’Éthiopie est restée indépendante.",
-   "source": "https://blogs.loc.gov/international-collections/2022/03/taytu-betul-the-cunning-empress-of-ethiopia/",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000233139",
    "nuance": null,
    "verifie": false,
-   "decor": "bouclier"
+   "decor": "bouclier",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco"
   },
   {
    "id": "nehanda",
@@ -1483,10 +1577,12 @@
     }
    ],
    "heritage": "Son nom a porté la lutte jusqu’à l’indépendance du Zimbabwe.",
-   "source": "https://www.smithsonianmag.com/smart-news/zimbabwe-unveils-statue-anti-colonial-leader-mbuya-nehanda-180977835/",
+   "source": "https://www.unesco.org/en/articles/empowering-women-and-promoting-gender-equality-asia-and-africa-through-memory-world",
    "nuance": null,
    "verifie": false,
-   "decor": "palabre"
+   "decor": "palabre",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, en anglais"
   },
   {
    "id": "mkwawa",
@@ -1514,10 +1610,12 @@
     }
    ],
    "heritage": "Une victoire que toute la région a racontée.",
-   "source": "https://wikiwand.com/en/articles/Chief_Mkwawa",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000184322",
    "nuance": null,
    "verifie": false,
-   "decor": "bouclier"
+   "decor": "bouclier",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume VII"
   },
   {
    "id": "fatma",
@@ -1529,7 +1627,7 @@
    "theme_2": null,
    "allie": false,
    "resume": "À vingt-quatre ans, elle a mené la résistance de la Kabylie à la conquête française.",
-   "dates": "1830-1863",
+   "dates": "Vers 1830-vers 1863",
    "accomplissements": [
     {
      "quand": "1854",
@@ -1541,14 +1639,16 @@
     },
     {
      "quand": "1857",
-     "fait": "Capturée, elle meurt en captivité à trente-trois ans."
+     "fait": "Capturée le 11 juillet, elle meurt en captivité quelques années plus tard."
     }
    ],
    "heritage": "Elle reste l’une des grandes figures de la mémoire algérienne.",
-   "source": "https://chnm.gmu.edu/wwh/p/175.html",
-   "nuance": null,
+   "source": "https://journals.openedition.org/clio/298",
+   "nuance": "Son histoire mêle archives et récits transmis de génération en génération. La date de sa mort varie selon les sources, entre 1861 et 1863.",
    "verifie": false,
-   "decor": "monts"
+   "decor": "monts",
+   "controle": "autre_institution",
+   "nom_source": "Revue Clio, par l’historienne Malha Benbrahim"
   },
   {
    "id": "mekatilili",
@@ -1576,10 +1676,12 @@
     }
    ],
    "heritage": "Le Kenya la fête chaque année à Malindi.",
-   "source": "https://fr.wikipedia.org/wiki/Mekatilili_wa_Menza",
+   "source": "https://artsandculture.google.com/story/mekatilili-wa-menza-the-story-of-the-giriama-wonder-woman-national-museums-of-kenya/KgVhyBBzmBOAKg?hl=en",
    "nuance": null,
    "verifie": false,
-   "decor": "cercle"
+   "decor": "cercle",
+   "controle": "onu_unesco_en_partie",
+   "nom_source": "Musées nationaux du Kenya, en anglais"
   },
   {
    "id": "baibureh",
@@ -1607,10 +1709,12 @@
     }
    ],
    "heritage": "Son visage a figuré sur les billets de Sierra Leone.",
-   "source": "https://fr.wikipedia.org/wiki/Bai_Bureh",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000184322",
    "nuance": null,
    "verifie": false,
-   "decor": "maisons"
+   "decor": "maisons",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume VII"
   },
   {
    "id": "amanirenas",
@@ -1638,10 +1742,12 @@
     }
    ],
    "heritage": "Une frontière que Rome n’a plus franchie.",
-   "source": "https://fr.wikipedia.org/wiki/Amanirenas",
-   "nuance": null,
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000184311",
+   "nuance": "Les historiens ne savent pas avec certitude si la reine qui affronta Rome était Amanirenas ou Amanishakheto, qui régna à la même époque.",
    "verifie": false,
-   "decor": "pyram"
+   "decor": "pyram",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume II"
   },
   {
    "id": "mukhtar",
@@ -1669,10 +1775,12 @@
     }
    ],
    "heritage": "Son portrait reste celui de la dignité libyenne.",
-   "source": "https://www.executedtoday.com/?p=20937",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000184322",
    "nuance": null,
    "verifie": false,
-   "decor": "desert"
+   "decor": "desert",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume VII"
   },
   {
    "id": "witbooi",
@@ -1700,10 +1808,12 @@
     }
    ],
    "heritage": "Ses lettres sont inscrites au registre Mémoire du monde de l’UNESCO.",
-   "source": "https://www.namibian.com.na/remembering-hornkranz/",
+   "source": "https://www.unesco.org/en/memory-world/letter-journals-hendrik-witbooi",
    "nuance": null,
    "verifie": false,
-   "decor": "lettre"
+   "decor": "lettre",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, en anglais"
   },
   {
    "id": "sarraounia",
@@ -1731,10 +1841,12 @@
     }
    ],
    "heritage": "Un roman et un film portent son nom.",
-   "source": null,
+   "source": "https://whc.unesco.org/en/tentativelists/5046/",
    "nuance": null,
    "verifie": false,
-   "decor": "bouclier"
+   "decor": "bouclier",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, en anglais"
   },
   {
    "id": "moshoeshoe",
@@ -1762,10 +1874,12 @@
     }
    ],
    "heritage": "Le Lesotho existe encore grâce à lui.",
-   "source": "https://www.thecollector.com/lesotho-history-africa-mountain-kingdom/",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000184314",
    "nuance": null,
    "verifie": false,
-   "decor": "monts"
+   "decor": "monts",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume VI"
   },
   {
    "id": "samory",
@@ -1793,10 +1907,12 @@
     }
    ],
    "heritage": "Une figure majeure de la résistance ouest-africaine.",
-   "source": "https://www.herodote.net/29_septembre_1898-evenement-18980929.php",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000184322",
    "nuance": "Pour financer la guerre, Samory a fait vendre des captifs, et ses troupes ont détruit la ville de Kong en 1897. Des régions entières en gardent un souvenir douloureux. Les historiens étudient ensemble le résistant et le conquérant.",
    "verifie": false,
-   "decor": "bouclier"
+   "decor": "bouclier",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume VII"
   },
   {
    "id": "behanzin",
@@ -1820,14 +1936,16 @@
     },
     {
      "quand": "1894",
-     "fait": "Se rend en janvier. Exilé en Martinique puis en Algérie, il ne reverra pas son pays."
+     "fait": "En janvier, il tombe aux mains des Français. Exilé en Martinique puis en Algérie, il ne reverra pas son pays."
     }
    ],
    "heritage": "Le Bénin honore en lui le refus de se soumettre.",
-   "source": "https://www.universalis.fr/encyclopedie/behanzin/",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000184322",
    "nuance": "Le Danhomè s’est enrichi par la vente de captifs pris chez ses voisins, une histoire antérieure à Béhanzin mais qui a marqué son règne. Rappeler sa résistance n’efface pas cette mémoire.",
    "verifie": false,
-   "decor": "trone"
+   "decor": "trone",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume VII"
   },
   {
    "id": "equiano",
@@ -1855,10 +1973,12 @@
     }
    ],
    "heritage": "Témoigner a été son combat.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Olaudah%20Equiano",
+   "source": "https://www.un.org/en/rememberslavery/observance/2023",
    "nuance": null,
    "verifie": false,
-   "decor": "livres"
+   "decor": "livres",
+   "controle": "onu_unesco",
+   "nom_source": "Nations unies, en anglais"
   },
   {
    "id": "douglass",
@@ -1886,10 +2006,12 @@
     }
    ],
    "heritage": "Il a aussi défendu le vote des femmes.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Frederick%20Douglass",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000063506",
    "nuance": null,
    "verifie": false,
-   "decor": "podium"
+   "decor": "podium",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, en anglais"
   },
   {
    "id": "truth",
@@ -1917,10 +2039,12 @@
     }
    ],
    "heritage": "Une des premières femmes noires à gagner un tel procès.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Sojourner%20Truth",
+   "source": "https://www.unwomen.org/en/articles/timeline/never-backing-down-women-march-forward-for-equal-rights",
    "nuance": null,
    "verifie": false,
-   "decor": "podium"
+   "decor": "podium",
+   "controle": "onu_unesco",
+   "nom_source": "ONU Femmes, en anglais"
   },
   {
    "id": "nanny",
@@ -1939,8 +2063,8 @@
      "fait": "Organise la défense des Marrons du vent."
     },
     {
-     "quand": "1740",
-     "fait": "Sa communauté obtient des terres par un traité."
+     "quand": "1739",
+     "fait": "Un traité reconnaît la liberté et les terres des Marrons."
     },
     {
      "quand": "Années 1970",
@@ -1948,10 +2072,12 @@
     }
    ],
    "heritage": "Son portrait figure sur un billet jamaïcain.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Nanny%20des%20Marrons",
+   "source": "https://ich.unesco.org/en/RL/maroon-heritage-of-moore-town-00053",
    "nuance": null,
    "verifie": false,
-   "decor": "monts"
+   "decor": "monts",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, en anglais"
   },
   {
    "id": "zumbi",
@@ -1979,10 +2105,12 @@
     }
    ],
    "heritage": "Son nom est devenu un symbole de liberté.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Zumbi%20dos%20Palmares",
+   "source": "https://www.un.org/en/rememberslavery/observance/2012",
    "nuance": null,
    "verifie": false,
-   "decor": "monts"
+   "decor": "monts",
+   "controle": "onu_unesco",
+   "nom_source": "Nations unies, en anglais"
   },
   {
    "id": "delgres",
@@ -2010,10 +2138,12 @@
     }
    ],
    "heritage": "La Guadeloupe honore sa mémoire chaque mois de mai.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Louis%20Delgr%C3%A8s",
+   "source": "https://www.un.org/pga/wp-content/uploads/sites/3/2015/04/M%C3%A9morial-esclavage-ONU-intervention-de-JC.pdf",
    "nuance": null,
    "verifie": false,
-   "decor": "bouclier"
+   "decor": "bouclier",
+   "controle": "onu_unesco",
+   "nom_source": "Nations unies"
   },
   {
    "id": "belair",
@@ -2041,10 +2171,12 @@
     }
    ],
    "heritage": "Haïti la compte parmi ses héroïnes.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Sanit%C3%A9%20B%C3%A9lair",
+   "source": "https://www.un.org/es/events/slaveryremembranceday/2015/pdf/TST%20Exhibit%20ES.pdf",
    "nuance": null,
    "verifie": false,
-   "decor": "bouclier"
+   "decor": "bouclier",
+   "controle": "onu_unesco",
+   "nom_source": "Nations unies, exposition « Femmes et esclavage », en espagnol"
   },
   {
    "id": "yanga",
@@ -2072,10 +2204,12 @@
     }
    ],
    "heritage": "La ville de Yanga, au Mexique, porte son nom.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Gaspar%20Yanga",
+   "source": "https://www.unesco.org/en/articles/routes-enslaved-peoples-first-22-places-join-new-unescos-network-places-history-and-memory",
    "nuance": null,
    "verifie": false,
-   "decor": "monts"
+   "decor": "monts",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, en anglais"
   },
   {
    "id": "sharpe",
@@ -2103,10 +2237,12 @@
     }
    ],
    "heritage": "Héros national de la Jamaïque.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Samuel%20Sharpe",
+   "source": "https://www.lacult.unesco.org/eventos/showitem.php?lg=3&id=6465&nivel=1",
    "nuance": null,
    "verifie": false,
-   "decor": "podium"
+   "decor": "podium",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, en anglais"
   },
   {
    "id": "gama",
@@ -2130,14 +2266,16 @@
     },
     {
      "quand": "Années 1870",
-     "fait": "Fait libérer plus de cinq cents personnes en justice."
+     "fait": "Fait libérer des centaines de personnes en justice."
     }
    ],
    "heritage": "Le Brésil l’a reconnu avocat à titre posthume.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Lu%C3%ADs%20Gama",
+   "source": "https://www.unesco.org/en/memory-world/lac/black-presence-archive-luiz-gama-articulator-freedom-1830-1882",
    "nuance": null,
    "verifie": false,
-   "decor": "livres"
+   "decor": "livres",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, en anglais"
   },
   {
    "id": "wheatley",
@@ -2165,10 +2303,12 @@
     }
    ],
    "heritage": "Sa plume a fait mentir les préjugés de son siècle.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Phillis%20Wheatley",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000184292",
    "nuance": null,
    "verifie": false,
-   "decor": "livres"
+   "decor": "livres",
+   "controle": "onu_unesco_en_partie",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume V"
   },
   {
    "id": "nkrumah",
@@ -2196,10 +2336,12 @@
     }
    ],
    "heritage": "Son rêve d’unité inspire encore le continent.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Kwame%20Nkrumah",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000095931_fre",
    "nuance": "Son pouvoir s’est durci avec le temps : parti unique et opposants emprisonnés. Il est renversé en 1966. Les historiens tiennent ensemble le libérateur et le dirigeant.",
    "verifie": false,
-   "decor": "cortege"
+   "decor": "cortege",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume VIII"
   },
   {
    "id": "lumumba",
@@ -2227,10 +2369,12 @@
     }
    ],
    "heritage": "Sa mémoire dépasse les frontières du Congo.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Patrice%20Lumumba",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000095932_fre",
    "nuance": null,
    "verifie": false,
-   "decor": "cortege"
+   "decor": "cortege",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume VIII"
   },
   {
    "id": "cabral",
@@ -2258,10 +2402,12 @@
     }
    ],
    "heritage": "Ses écrits sur la culture sont étudiés partout.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Am%C3%ADlcar%20Cabral",
+   "source": "https://www.unesco.org/en/general-history-africa",
    "nuance": null,
    "verifie": false,
-   "decor": "livres"
+   "decor": "livres",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume VIII"
   },
   {
    "id": "nyerere",
@@ -2289,10 +2435,12 @@
     }
    ],
    "heritage": "On l’appelle encore Mwalimu, le maître d’école.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Julius%20Nyerere",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000095935_fre",
    "nuance": "La création des villages collectifs a déplacé des populations, parfois de force, et l’économie en a souffert. Il l’a lui-même reconnu en partie.",
    "verifie": false,
-   "decor": "livres"
+   "decor": "livres",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume VIII"
   },
   {
    "id": "ransome",
@@ -2320,10 +2468,12 @@
     }
    ],
    "heritage": "Les marchés furent sa première tribune.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Funmilayo%20Ransome-Kuti",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000230929",
    "nuance": null,
    "verifie": false,
-   "decor": "cortege"
+   "decor": "cortege",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco"
   },
   {
    "id": "aoua",
@@ -2351,10 +2501,12 @@
     }
    ],
    "heritage": "Elle a raconté elle-même son combat.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Aoua%20K%C3%A9ita",
+   "source": "https://en.unesco.org/womeninafrica/aoua-ke%C3%AFta/quiz",
    "nuance": null,
    "verifie": false,
-   "decor": "soin"
+   "decor": "soin",
+   "controle": "onu_unesco_en_partie",
+   "nom_source": "Unesco, en anglais"
   },
   {
    "id": "umnyobe",
@@ -2382,10 +2534,12 @@
     }
    ],
    "heritage": "Le Cameroun l’a réhabilité comme héros national en 1991.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Ruben%20Um%20Nyob%C3%A8",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000095932_fre",
    "nuance": null,
    "verifie": false,
-   "decor": "podium"
+   "decor": "podium",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume VIII"
   },
   {
    "id": "mondlane",
@@ -2413,10 +2567,12 @@
     }
    ],
    "heritage": "L’université de Maputo porte son nom.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Eduardo%20Mondlane",
+   "source": "https://www.unesco.org/en/general-history-africa",
    "nuance": null,
    "verifie": false,
-   "decor": "livres"
+   "decor": "livres",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume VIII"
   },
   {
    "id": "boganda",
@@ -2444,10 +2600,12 @@
     }
    ],
    "heritage": "Il rêvait d’une Afrique centrale unie.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Barth%C3%A9lemy%20Boganda",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000095932_fre",
    "nuance": null,
    "verifie": false,
-   "decor": "cortege"
+   "decor": "cortege",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume VIII"
   },
   {
    "id": "olympio",
@@ -2475,10 +2633,12 @@
     }
    ],
    "heritage": "Il fut assassiné à Lomé en 1963.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Sylvanus%20Olympio",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000095931_fre",
    "nuance": null,
    "verifie": false,
-   "decor": "cortege"
+   "decor": "cortege",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume VIII"
   },
   {
    "id": "sankara",
@@ -2498,7 +2658,7 @@
     },
     {
      "quand": "1984",
-     "fait": "Une vaste campagne vaccine des enfants par centaines de milliers."
+     "fait": "Une campagne vaccine environ un million d’enfants en trois semaines."
     },
     {
      "quand": "1987",
@@ -2506,10 +2666,12 @@
     }
    ],
    "heritage": "Sa sobriété reste un exemple souvent cité.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Thomas%20Sankara",
+   "source": "https://www.unicef.org/media/88431/file/Children%20First.pdf",
    "nuance": "Il est arrivé au pouvoir par un coup d’État en 1983. Des syndicalistes et des opposants ont été sanctionnés ou emprisonnés sous son gouvernement.",
    "verifie": false,
-   "decor": "arbre"
+   "decor": "arbre",
+   "controle": "onu_unesco",
+   "nom_source": "UNICEF, en anglais"
   },
   {
    "id": "garvey",
@@ -2537,10 +2699,12 @@
     }
    ],
    "heritage": "Son message a traversé l’Atlantique.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Marcus%20Garvey",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000184322",
    "nuance": "Certaines de ses alliances et de ses idées sur la séparation des peuples ont été critiquées, y compris par d’autres militants noirs.",
    "verifie": false,
-   "decor": "podium"
+   "decor": "podium",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume VII"
   },
   {
    "id": "dubois",
@@ -2568,10 +2732,12 @@
     }
    ],
    "heritage": "Il repose à Accra, au Ghana.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=W.%20E.%20B.%20Du%20Bois",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000184322",
    "nuance": null,
    "verifie": false,
-   "decor": "livres"
+   "decor": "livres",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume VII"
   },
   {
    "id": "wells",
@@ -2599,10 +2765,12 @@
     }
    ],
    "heritage": "Une pionnière du journalisme d’enquête.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Ida%20B.%20Wells",
+   "source": "https://www.nps.gov/people/idabwells.htm",
    "nuance": null,
    "verifie": false,
-   "decor": "livres"
+   "decor": "livres",
+   "controle": "autre_institution",
+   "nom_source": "Service des parcs nationaux des États-Unis, en anglais"
   },
   {
    "id": "king",
@@ -2630,10 +2798,12 @@
     }
    ],
    "heritage": "Un jour férié honore sa mémoire aux États-Unis.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Martin%20Luther%20King",
+   "source": "https://courier.unesco.org/en/articles/dream-and-bullet",
    "nuance": null,
    "verifie": false,
-   "decor": "podium"
+   "decor": "podium",
+   "controle": "onu_unesco",
+   "nom_source": "Courrier de l’Unesco, en anglais"
   },
   {
    "id": "cesaire",
@@ -2661,10 +2831,12 @@
     }
    ],
    "heritage": "Une plaque l’honore au Panthéon.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Aim%C3%A9%20C%C3%A9saire",
+   "source": "https://www.unesco.org/new/fr/culture/themes/dialogue/tagore-neruda-and-cesaire/biographies/",
    "nuance": null,
    "verifie": false,
-   "decor": "livres"
+   "decor": "livres",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco"
   },
   {
    "id": "saintgeorge",
@@ -2692,10 +2864,12 @@
     }
    ],
    "heritage": "Ses concertos sont de nouveau joués.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Le%20chevalier%20de%20Saint-George",
+   "source": "https://memoire-esclavage.org/biographies/joseph-bologne-chevalier-de-saint-george",
    "nuance": null,
    "verifie": false,
-   "decor": "sax"
+   "decor": "sax",
+   "controle": "onu_unesco_en_partie",
+   "nom_source": "Fondation pour la mémoire de l’esclavage"
   },
   {
    "id": "morrison",
@@ -2723,10 +2897,12 @@
     }
    ],
    "heritage": "Ses livres sont lus dans le monde entier.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Toni%20Morrison",
+   "source": "https://www.unesco.org/en/routes-enslaved-peoples/committee/about",
    "nuance": null,
    "verifie": false,
-   "decor": "livres"
+   "decor": "livres",
+   "controle": "onu_unesco_en_partie",
+   "nom_source": "Unesco, en anglais"
   },
   {
    "id": "soyinka",
@@ -2754,10 +2930,12 @@
     }
    ],
    "heritage": "Il a toujours écrit contre l’oppression.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Wole%20Soyinka",
+   "source": "https://www.unesco.org/en/general-history-africa",
    "nuance": null,
    "verifie": false,
-   "decor": "livres"
+   "decor": "livres",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume VIII"
   },
   {
    "id": "sembene",
@@ -2785,10 +2963,12 @@
     }
    ],
    "heritage": "Il filmait en wolof, pour être compris des siens.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Ousmane%20Semb%C3%A8ne",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000085172",
    "nuance": null,
    "verifie": false,
-   "decor": "camera"
+   "decor": "camera",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco"
   },
   {
    "id": "albius",
@@ -2816,10 +2996,12 @@
     }
    ],
    "heritage": "Son geste est encore utilisé dans le monde entier.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Edmond%20Albius",
+   "source": "https://memoire-esclavage.org/biographies/edmond-albius",
    "nuance": null,
    "verifie": false,
-   "decor": "arbre"
+   "decor": "arbre",
+   "controle": "autre_institution",
+   "nom_source": "Fondation pour la mémoire de l’esclavage"
   },
   {
    "id": "latimer",
@@ -2847,10 +3029,12 @@
     }
    ],
    "heritage": "La lumière est entrée dans les foyers, un peu grâce à lui.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Lewis%20Latimer",
+   "source": "https://lemelson.mit.edu/resources/lewis-latimer",
    "nuance": null,
    "verifie": false,
-   "decor": "labo"
+   "decor": "labo",
+   "controle": "onu_unesco_en_partie",
+   "nom_source": "Programme Lemelson-MIT, en anglais"
   },
   {
    "id": "gmorgan",
@@ -2878,10 +3062,12 @@
     }
    ],
    "heritage": "Ses idées ont inspiré la sécurité moderne.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Garrett%20Morgan",
+   "source": "https://www.invent.org/inductees/garrett-morgan",
    "nuance": null,
    "verifie": false,
-   "decor": "labo"
+   "decor": "labo",
+   "controle": "autre_institution",
+   "nom_source": "Panthéon américain des inventeurs, en anglais"
   },
   {
    "id": "mccoy",
@@ -2909,10 +3095,12 @@
     }
    ],
    "heritage": "Il a déposé plus de cinquante brevets.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Elijah%20McCoy",
+   "source": "https://www.nps.gov/people/elijah-mccoy.htm",
    "nuance": null,
    "verifie": false,
-   "decor": "rails"
+   "decor": "rails",
+   "controle": "onu_unesco_en_partie",
+   "nom_source": "Service des parcs nationaux des États-Unis, en anglais"
   },
   {
    "id": "gwoods",
@@ -2940,10 +3128,12 @@
     }
    ],
    "heritage": "Ses travaux ont servi les transports modernes.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Granville%20Woods",
+   "source": "https://www.invent.org/blog/inventors/granville-woods-help-trains-communicate",
    "nuance": null,
    "verifie": false,
-   "decor": "rails"
+   "decor": "rails",
+   "controle": "autre_institution",
+   "nom_source": "Panthéon américain des inventeurs, en anglais"
   },
   {
    "id": "banneker",
@@ -2971,10 +3161,12 @@
     }
    ],
    "heritage": "Il écrivit à Jefferson pour dénoncer l’esclavage.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Benjamin%20Banneker",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000184292",
    "nuance": null,
    "verifie": false,
-   "decor": "espace"
+   "decor": "espace",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume V"
   },
   {
    "id": "rillieux",
@@ -3002,10 +3194,12 @@
     }
    ],
    "heritage": "Né à La Nouvelle-Orléans, il est mort à Paris.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Norbert%20Rillieux",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000184314",
    "nuance": null,
    "verifie": false,
-   "decor": "labo"
+   "decor": "labo",
+   "controle": "onu_unesco_en_partie",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume VI"
   },
   {
    "id": "carver",
@@ -3033,10 +3227,12 @@
     }
    ],
    "heritage": "Il a choisi d’enseigner plutôt que de s’enrichir.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=George%20Washington%20Carver",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000062301",
    "nuance": null,
    "verifie": false,
-   "decor": "arbre"
+   "decor": "arbre",
+   "controle": "onu_unesco_en_partie",
+   "nom_source": "Unesco"
   },
   {
    "id": "drew",
@@ -3064,10 +3260,12 @@
     }
    ],
    "heritage": "Des vies sauvées, partout dans le monde.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Charles%20Drew",
+   "source": "https://profiles.nlm.nih.gov/spotlight/bg/feature/biographical-overview",
    "nuance": null,
    "verifie": false,
-   "decor": "soin"
+   "decor": "soin",
+   "controle": "onu_unesco_en_partie",
+   "nom_source": "Bibliothèque nationale de médecine des États-Unis, en anglais"
   },
   {
    "id": "bath",
@@ -3095,10 +3293,12 @@
     }
    ],
    "heritage": "Voir est un droit, disait-elle en substance.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Patricia%20Bath",
+   "source": "https://www.wipo.int/edocs/pubdocs/es/general/1060/wipo_pub_1060.pdf",
    "nuance": null,
    "verifie": false,
-   "decor": "soin"
+   "decor": "soin",
+   "controle": "onu_unesco_en_partie",
+   "nom_source": "OMPI (Nations unies), en espagnol"
   },
   {
    "id": "jemison",
@@ -3126,10 +3326,12 @@
     }
    ],
    "heritage": "Elle encourage les jeunes vers les sciences.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Mae%20Jemison",
+   "source": "https://www.un.org/en/academic-impact/unai-quiz-2022-international-day-women-and-girls-science",
    "nuance": null,
    "verifie": false,
-   "decor": "espace"
+   "decor": "espace",
+   "controle": "onu_unesco",
+   "nom_source": "Nations unies, en anglais"
   },
   {
    "id": "jameswest",
@@ -3157,10 +3359,12 @@
     }
    ],
    "heritage": "La plupart des micros utilisent ce principe.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=James%20West",
+   "source": "https://www.invent.org/inductees/james-e-west",
    "nuance": null,
    "verifie": false,
-   "decor": "micro"
+   "decor": "micro",
+   "controle": "autre_institution",
+   "nom_source": "Panthéon américain des inventeurs, en anglais"
   },
   {
    "id": "vanbrown",
@@ -3188,10 +3392,12 @@
     }
    ],
    "heritage": "Une invention née du quotidien.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Marie%20Van%20Brittan%20Brown",
+   "source": "https://lemelson.mit.edu/resources/marie-van-brittan-brown",
    "nuance": null,
    "verifie": false,
-   "decor": "camera"
+   "decor": "camera",
+   "controle": "autre_institution",
+   "nom_source": "Programme Lemelson-MIT, en anglais"
   },
   {
    "id": "markdean",
@@ -3219,10 +3425,12 @@
     }
    ],
    "heritage": "Trois des brevets du premier PC portent son nom.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Mark%20Dean",
+   "source": "https://www.invent.org/inductees/mark-dean",
    "nuance": null,
    "verifie": false,
-   "decor": "reseau"
+   "decor": "reseau",
+   "controle": "autre_institution",
+   "nom_source": "Panthéon américain des inventeurs, en anglais"
   },
   {
    "id": "julian",
@@ -3250,10 +3458,12 @@
     }
    ],
    "heritage": "Il a ouvert la voie à des traitements moins chers.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Percy%20Julian",
+   "source": "https://www.sciencehistory.org/education/scientific-biographies/percy-lavon-julian/",
    "nuance": null,
    "verifie": false,
-   "decor": "labo"
+   "decor": "labo",
+   "controle": "autre_institution",
+   "nom_source": "Science History Institute, en anglais"
   },
   {
    "id": "danwilliams",
@@ -3281,10 +3491,12 @@
     }
    ],
    "heritage": "Il a formé des infirmières et des médecins noirs.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Daniel%20Hale%20Williams",
+   "source": "https://blogs.loc.gov/teachers/2024/02/provident-hospitals-prominent-physicians/",
    "nuance": null,
    "verifie": false,
-   "decor": "soin"
+   "decor": "soin",
+   "controle": "autre_institution",
+   "nom_source": "Bibliothèque du Congrès, en anglais"
   },
   {
    "id": "daly",
@@ -3312,10 +3524,12 @@
     }
    ],
    "heritage": "Elle a voulu ouvrir la porte derrière elle.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Marie%20Maynard%20Daly",
+   "source": "https://www.acs.org/education/whatischemistry/landmarks/daly.html",
    "nuance": null,
    "verifie": false,
-   "decor": "labo"
+   "decor": "labo",
+   "controle": "autre_institution",
+   "nom_source": "Société américaine de chimie, en anglais"
   },
   {
    "id": "henson",
@@ -3343,10 +3557,12 @@
     }
    ],
    "heritage": "Il repose au cimetière national d’Arlington.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Matthew%20Henson",
+   "source": "https://postalmuseum.si.edu/exhibition/the-black-experience/exploration-matthew-henson",
    "nuance": null,
    "verifie": false,
-   "decor": "monts"
+   "decor": "monts",
+   "controle": "autre_institution",
+   "nom_source": "Smithsonian, en anglais"
   },
   {
    "id": "onesimus",
@@ -3374,10 +3590,12 @@
     }
    ],
    "heritage": "Un savoir africain qui a sauvé des vies.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=On%C3%A9sime",
+   "source": "https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-smallpox-vaccination",
    "nuance": "On connaît peu sa vie : l’essentiel vient des écrits de Cotton Mather, qui le tenait en esclavage.",
    "verifie": false,
-   "decor": "soin"
+   "decor": "soin",
+   "controle": "onu_unesco",
+   "nom_source": "Organisation mondiale de la santé, en anglais"
   },
   {
    "id": "diop",
@@ -3405,10 +3623,12 @@
     }
    ],
    "heritage": "L’université de Dakar porte son nom.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Cheikh%20Anta%20Diop",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000156750",
    "nuance": null,
    "verifie": false,
-   "decor": "pyram"
+   "decor": "pyram",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco"
   },
   {
    "id": "odhiambo",
@@ -3436,10 +3656,12 @@
     }
    ],
    "heritage": "Il croyait à une science faite en Afrique.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Thomas%20Odhiambo",
+   "source": "https://www.icipe.org/about/our_history",
    "nuance": null,
    "verifie": false,
-   "decor": "labo"
+   "decor": "labo",
+   "controle": "onu_unesco_en_partie",
+   "nom_source": "ICIPE, en anglais"
   },
   {
    "id": "juma",
@@ -3467,10 +3689,12 @@
     }
    ],
    "heritage": "Il a formé de futurs dirigeants.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Calestous%20Juma",
+   "source": "https://www.cbd.int/doc/publications/cbd-10th-anniversary.pdf",
    "nuance": null,
    "verifie": false,
-   "decor": "livres"
+   "decor": "livres",
+   "controle": "onu_unesco",
+   "nom_source": "Convention des Nations unies sur la diversité biologique, en anglais"
   },
   {
    "id": "ejeta",
@@ -3498,10 +3722,12 @@
     }
    ],
    "heritage": "Fils d’une famille paysanne d’Éthiopie.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Gebisa%20Ejeta",
+   "source": "https://www.fao.org/4/i2300e/i2300e.pdf",
    "nuance": null,
    "verifie": false,
-   "decor": "zai"
+   "decor": "zai",
+   "controle": "onu_unesco",
+   "nom_source": "FAO (Nations unies), en anglais"
   },
   {
    "id": "nyokong",
@@ -3529,10 +3755,12 @@
     }
    ],
    "heritage": "Enfant, elle gardait les moutons au Lesotho.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Tebello%20Nyokong",
+   "source": "https://www.unesco.org/en/articles/tebello-nyokong-i-love-laser-its-my-guiding-light",
    "nuance": null,
    "verifie": false,
-   "decor": "labo"
+   "decor": "labo",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, en anglais"
   },
   {
    "id": "moumouni",
@@ -3560,10 +3788,12 @@
     }
    ],
    "heritage": "L’université de Niamey porte son nom.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Abdou%20Moumouni%20Dioffo",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000047886",
    "nuance": null,
    "verifie": false,
-   "decor": "eolienne"
+   "decor": "eolienne",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco"
   },
   {
    "id": "mukwege",
@@ -3591,10 +3821,12 @@
     }
    ],
    "heritage": "Il soigne, et il demande justice.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Denis%20Mukwege",
+   "source": "https://news.un.org/fr/story/2014/10/298892",
    "nuance": null,
    "verifie": false,
-   "decor": "soin"
+   "decor": "soin",
+   "controle": "onu_unesco",
+   "nom_source": "ONU Info"
   },
   {
    "id": "imhotep",
@@ -3622,10 +3854,12 @@
     }
    ],
    "heritage": "L’un des premiers architectes connus par leur nom.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Imhotep",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000184311",
    "nuance": null,
    "verifie": false,
-   "decor": "pyram"
+   "decor": "pyram",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume II"
   },
   {
    "id": "ahmedbaba",
@@ -3653,10 +3887,12 @@
     }
    ],
    "heritage": "Il a écrit plus de quarante ouvrages.",
-   "source": "https://fr.wikipedia.org/w/index.php?search=Ahmed%20Baba",
+   "source": "https://unesdoc.unesco.org/ark:/48223/pf0000184313",
    "nuance": null,
    "verifie": false,
-   "decor": "livres"
+   "decor": "livres",
+   "controle": "onu_unesco",
+   "nom_source": "Unesco, Histoire générale de l’Afrique, volume IV"
   }
  ],
  "pratiques": [
@@ -3680,7 +3916,8 @@
     "Unesco"
    ],
    "verifie": false,
-   "decor": "cercle"
+   "decor": "cercle",
+   "controle": "onu_unesco"
   },
   {
    "id": "gwoka",
@@ -3702,7 +3939,8 @@
     "Unesco"
    ],
    "verifie": false,
-   "decor": "troupe"
+   "decor": "troupe",
+   "controle": "onu_unesco"
   },
   {
    "id": "tontine",
@@ -3720,11 +3958,12 @@
     "On se retrouve autour d’un repas, chacun apporte sa part, et l’un d’entre vous repart avec toute la somme.",
     "Un projet financé sans intérêt, et surtout un groupe sur qui compter. La confiance est la vraie richesse.",
     "On l’appelle aussi susu, likelemba ou esusu selon les pays. La diaspora la fait vivre partout.",
-    "https://fr.wikipedia.org/w/index.php?search=Tontine%20Afrique",
-    "Encyclopédie"
+    "https://www.ilo.org/media/308046/download",
+    "Organisation internationale du travail"
    ],
    "verifie": false,
-   "decor": "cercle"
+   "decor": "cercle",
+   "controle": "onu_unesco"
   },
   {
    "id": "teranga",
@@ -3742,11 +3981,12 @@
     "La porte s’ouvre avant que vous ayez frappé. On vous installe, on vous sert, et votre nom vient après le plat.",
     "Une façon d’accueillir qui change une rencontre en lien durable.",
     "Le mot est si important au Sénégal que l’équipe nationale de football porte le nom de Lions de la Teranga.",
-    "https://fr.wikipedia.org/w/index.php?search=Teranga%20S%C3%A9n%C3%A9gal",
-    "Encyclopédie"
+    "https://senegal.un.org/fr/255587-inauguration-de-la-maison-des-nations-unies-au-s%C3%A9n%C3%A9gal-un-engagement-renouvel%C3%A9-pour-le",
+    "Nations unies au Sénégal"
    ],
    "verifie": false,
-   "decor": "the"
+   "decor": "the",
+   "controle": "onu_unesco"
   },
   {
    "id": "palabre",
@@ -3764,11 +4004,12 @@
     "L’ombre est fraîche, le cercle est complet, chacun a son tour. On prend le temps qu’il faut.",
     "Des désaccords réglés sans perdant. Au travail comme en famille, cela change tout.",
     "On cherche l’accord de tous plutôt que la victoire d’une majorité.",
-    "https://fr.wikipedia.org/w/index.php?search=Arbre%20%C3%A0%20palabres",
-    "Encyclopédie"
+    "https://unesdoc.unesco.org/ark:/48223/pf0000115880_fre",
+    "Unesco"
    ],
    "verifie": false,
-   "decor": "palabre"
+   "decor": "palabre",
+   "controle": "onu_unesco"
   },
   {
    "id": "umuganda",
@@ -3786,11 +4027,12 @@
     "Tôt le samedi, les outils sortent des maisons. On nettoie une rue, on plante, on répare. Puis on s’assoit pour parler du quartier.",
     "Un résultat visible en une matinée, et des voisins dont on connaît enfin le prénom.",
     "Le mot évoque le fait de se réunir pour un but commun. Au Rwanda, la participation est prévue par la loi. Ailleurs, on peut en garder l’esprit, librement.",
-    "https://www.minaloc.gov.rw/news-detail/president-kagame-praises-rwandans-for-holding-on-to-umuganda",
-    "Ministère rwandais de l’Administration locale"
+    "https://www.undp.org/blog/umuganda-rwandas-audacity-hope-end-plastic-pollution",
+    "PNUD, en anglais"
    ],
    "verifie": false,
-   "decor": "houe"
+   "decor": "houe",
+   "controle": "onu_unesco"
   },
   {
    "id": "konbit",
@@ -3808,11 +4050,12 @@
     "Le tambour ou la voix donne la cadence, les houes avancent ensemble, et le repas attend au bout du champ.",
     "Ce qui prendrait des semaines se fait en un jour. La fois suivante, c’est vous que l’on aide.",
     "En Haïti, le mot sert aujourd’hui pour toute action menée ensemble, bien au-delà des champs.",
-    "https://fr.wikipedia.org/w/index.php?search=Konbit%20Ha%C3%AFti",
-    "Encyclopédie"
+    "https://www.undp.org/fr/haiti/actualites/trois-rivieres-restaurer-les-terres-preserver-lavenir-des-communautes",
+    "PNUD Haïti"
    ],
    "verifie": false,
-   "decor": "houe"
+   "decor": "houe",
+   "controle": "onu_unesco"
   },
   {
    "id": "harambee",
@@ -3830,11 +4073,12 @@
     "On annonce le besoin, les mains se lèvent, chacun donne ce qu’il peut. L’école ou le puits commence là.",
     "La fierté de voir naître un lieu auquel tout le monde a contribué.",
     "En swahili, le mot invite à tirer tous ensemble. C’est la devise du Kenya.",
-    "https://en.wikipedia.org/wiki/Harambee",
-    "Encyclopédie, en anglais"
+    "https://www.undp.org/sites/g/files/zskgke326/files/2025-09/community-based_social_protection_in_africa_report_aw-web-single-pages.pdf",
+    "PNUD, en anglais"
    ],
    "verifie": false,
-   "decor": "palabre"
+   "decor": "palabre",
+   "controle": "onu_unesco"
   },
   {
    "id": "buna",
@@ -3852,11 +4096,12 @@
     "Les grains crépitent sur le feu, l’encens monte, la cafetière en terre passe de main en main.",
     "Une heure sans se presser, à écouter vraiment ceux qui sont là.",
     "La troisième tasse, baraka, évoque la bénédiction. Partir avant serait dommage.",
-    "https://artsandculture.google.com/incognito/story/SQWBIEhvz1BTHw",
-    "Google Arts et Culture, avec Visit Oromia"
+    "https://www.unesco.org/en/articles/brewing-heritage-ethiopia-advances-file-preparation-traditional-coffee-ceremony-unesco-intangible",
+    "Unesco, en anglais"
    ],
    "verifie": false,
-   "decor": "the"
+   "decor": "the",
+   "controle": "onu_unesco"
   },
   {
    "id": "ceebu",
@@ -3878,7 +4123,8 @@
     "Unesco"
    ],
    "verifie": false,
-   "decor": "plat"
+   "decor": "plat",
+   "controle": "onu_unesco"
   },
   {
    "id": "plaisanterie",
@@ -3896,11 +4142,12 @@
     "Un nom de famille suffit : on se taquine, on exagère, et tout le monde rit, même entre inconnus.",
     "Le rire désamorce les tensions avant qu’elles ne grandissent.",
     "Ces taquineries obéissent à des règles précises. Se fâcher serait manquer au jeu.",
-    "https://ich.unesco.org/en/state/mali-ML",
-    "Unesco, page du Mali"
+    "https://ich.unesco.org/fr/RL/pratiques-et-expressions-de-la-parent-plaisanterie-au-niger-01009",
+    "Unesco"
    ],
    "verifie": false,
-   "decor": "rire"
+   "decor": "rire",
+   "controle": "onu_unesco"
   },
   {
    "id": "ubuntu",
@@ -3918,11 +4165,12 @@
     "On salue, on attend la réponse, on demande des nouvelles de la famille. Personne n’est de passage.",
     "Des décisions plus justes, parce que l’on pense à ceux qu’elles touchent.",
     "La même idée porte d’autres noms, d’un pays à l’autre : utu, unhu, botho.",
-    "https://en.wikipedia.org/wiki/Ubuntu_philosophy",
-    "Encyclopédie, en anglais"
+    "https://www.un.org/development/desa/family/wp-content/uploads/sites/23/2018/05/3.pdf",
+    "Nations unies, en anglais"
    ],
    "verifie": false,
-   "decor": "cercle"
+   "decor": "cercle",
+   "controle": "onu_unesco"
   },
   {
    "id": "kente",
@@ -3944,7 +4192,8 @@
     "Unesco, en anglais"
    ],
    "verifie": false,
-   "decor": "tisse"
+   "decor": "tisse",
+   "controle": "onu_unesco"
   },
   {
    "id": "bogolan",
@@ -3966,7 +4215,8 @@
     "Unesco, en anglais"
    ],
    "verifie": false,
-   "decor": "tisse"
+   "decor": "tisse",
+   "controle": "onu_unesco"
   },
   {
    "id": "zai",
@@ -3984,11 +4234,12 @@
     "La terre est dure comme la pierre. On creuse, on nourrit chaque trou, et la première pluie fait le reste.",
     "Un champ là où plus rien ne poussait, sans machine.",
     "En langue mooré, le mot évoque l’idée de prendre de l’avance sur la saison.",
-    "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_6/b_fdi_35-36/41847.pdf",
-    "Institut de recherche pour le développement"
+    "https://www.unep.org/championsofearth/laureates/2020/yacouba-sawadogo",
+    "ONU Environnement, en anglais"
    ],
    "verifie": false,
-   "decor": "zai"
+   "decor": "zai",
+   "controle": "onu_unesco"
   },
   {
    "id": "maloya",
@@ -4010,7 +4261,8 @@
     "Unesco"
    ],
    "verifie": false,
-   "decor": "troupe"
+   "decor": "troupe",
+   "controle": "onu_unesco"
   },
   {
    "id": "rumba",
@@ -4032,7 +4284,8 @@
     "Unesco"
    ],
    "verifie": false,
-   "decor": "guitare"
+   "decor": "guitare",
+   "controle": "onu_unesco"
   },
   {
    "id": "juneteenth",
@@ -4050,11 +4303,12 @@
     "On cuisine, on lit des noms à voix haute, on danse. Le rouge des boissons rappelle la force des ancêtres.",
     "Un moment pour parler de liberté entre générations.",
     "Le nom assemble « June » et « nineteenth ». C’est un jour férié fédéral aux États-Unis depuis 2021.",
-    "https://nmaahc.si.edu/explore/moments/juneteenth",
-    "Musée national de l’histoire afro-américaine, en anglais"
+    "https://digitallibrary.un.org/nanna/record/4020642/files/A_78_317-EN.pdf",
+    "Nations unies, en anglais"
    ],
    "verifie": false,
-   "decor": "libre"
+   "decor": "libre",
+   "controle": "onu_unesco"
   }
  ],
  "lieux": [
