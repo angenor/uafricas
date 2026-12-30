@@ -1,7 +1,6 @@
 //! Tableau de bord et profil trouvable / parcours (Retrouve Amis).
 
 use actix_web::{web, HttpRequest, HttpResponse};
-use futures_util::StreamExt;
 use sqlx::PgPool;
 use uuid::Uuid;
 
@@ -227,6 +226,7 @@ pub async fn lister_parcours(
             pays: r.pays_id.map(|id| PaysInfo {
                 id,
                 nom: r.pays_nom.unwrap_or_default(),
+                code: None,
             }),
             periode_debut: r.periode_debut,
             periode_fin: r.periode_fin,

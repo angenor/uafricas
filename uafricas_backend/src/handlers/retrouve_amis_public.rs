@@ -1,288 +1,215 @@
+//! Afroconnect, lecture publique : la liste des avis, la fiche, l'accueil.
+//! Aucun jeton n'est exigé ; celui d'un membre ajoute ses propres gestes.
+//! Rien ici ne rend un nom de famille, une photo nette de la personne
+//! cherchée, le nom d'un auteur anonyme ou la réponse à la question secrète.
+
 use actix_web::{web, HttpRequest, HttpResponse};
+use serde::Serialize;
 use sqlx::PgPool;
+use uuid::Uuid;
 
 use crate::errors::ApiErreur;
 use crate::models::retrouve_amis::*;
+use crate::services::afroconnect::{plat, AVIS_VISIBLE, LIENS, NATURES};
 use crate::services::audit;
 use crate::ApiResponse;
 
-// ══════════════════════════════════════════════════════════════
-// Handlers publics : Avis de recherche (sans authentification)
-// ══════════════════════════════════════════════════════════════
-//
-// Ces handlers sont enregistres HORS du scope JWT dans routes.rs.
-// Ils ne necessitent pas de token d'authentification.
-//
-// Endpoints :
-// - GET  /api/retrouve-amis/public/{slug}           → detail_avis_public
-// - GET  /api/retrouve-amis/public/rechercher        → rechercher_avis_publics
-// - POST /api/retrouve-amis/public/{slug}/partage    → incrementer_partage
+fn ok<T: Serialize>(data: T) -> HttpResponse {
+    HttpResponse::Ok().json(ApiResponse { success: true, data: Some(data), error: None })
+}
+
+/// Le membre du jeton, s'il y en a un et s'il est encore bon.
+fn lecteur(req: &HttpRequest) -> Option<Uuid> {
+    super::retrouve_amis::extraire_utilisateur_id(req).ok()
+}
 
 /// POST /api/retrouve-amis/public/{slug}/partage
-/// Incrementer le compteur de partages d'un avis public (sans auth)
 pub async fn incrementer_partage(
     req: HttpRequest,
     pool: web::Data<PgPool>,
     path: web::Path<String>,
 ) -> Result<HttpResponse, ApiErreur> {
-    let slug = path.into_inner();
-
-    // UPDATE atomique avec retour du nouveau compteur + id pour l'audit
-    let result: Option<(i32, uuid::Uuid)> = sqlx::query_as(
-        "UPDATE retrouve_amis.avis_recherche
-         SET compteur_partages = compteur_partages + 1
-         WHERE slug = $1 AND est_public = TRUE AND etat = 'actif' AND deleted_at IS NULL
-         RETURNING compteur_partages, id",
-    )
-    .bind(&slug)
+    let (compteur, avis_id): (i32, Uuid) = sqlx::query_as(&format!(
+        "UPDATE retrouve_amis.avis_recherche a SET compteur_partages = compteur_partages + 1
+          WHERE a.slug = $1 AND {AVIS_VISIBLE} RETURNING compteur_partages, id"
+    ))
+    .bind(path.into_inner())
     .fetch_optional(pool.get_ref())
-    .await?;
-
-    match result {
-        Some((compteur, avis_id)) => {
-            let ip = audit::extraire_ip(&req);
-            let ua = audit::extraire_user_agent(&req);
-            audit::log_action(
-                pool.get_ref(),
-                None,
-                "UPDATE",
-                "retrouve_amis",
-                "avis_recherche",
-                Some(avis_id),
-                None,
-                Some(serde_json::json!({ "compteur_partages": compteur })),
-                ip.as_deref(),
-                ua.as_deref(),
-            )
-            .await;
-
-            Ok(HttpResponse::Ok().json(ApiResponse {
-                success: true,
-                data: Some(PartageResponse {
-                    compteur_partages: compteur,
-                }),
-                error: None,
-            }))
-        }
-        None => Ok(HttpResponse::NotFound().json(ApiResponse::<()> {
-            success: false,
-            data: None,
-            error: Some("Avis non disponible.".to_string()),
-        })),
-    }
+    .await?
+    .ok_or_else(|| ApiErreur::NonTrouve("Avis non disponible.".into()))?;
+    audit::log_action(
+        pool.get_ref(), lecteur(&req), "UPDATE", "retrouve_amis", "avis_recherche", Some(avis_id), None,
+        Some(serde_json::json!({ "compteur_partages": compteur })),
+        audit::extraire_ip(&req).as_deref(), audit::extraire_user_agent(&req).as_deref(),
+    )
+    .await;
+    Ok(ok(PartageResponse { compteur_partages: compteur }))
 }
 
 /// GET /api/retrouve-amis/public/rechercher
-/// Lister et rechercher parmi les avis publics actifs
+/// Mots cherchés sans accent, chacun devant se trouver quelque part dans l'avis.
 pub async fn rechercher_avis_publics(
     pool: web::Data<PgPool>,
     params: web::Query<RecherchePubliqueParams>,
 ) -> Result<HttpResponse, ApiErreur> {
-    let page = params.page.unwrap_or(1).max(1);
-    let par_page = params.par_page.unwrap_or(12).min(50).max(1);
-    let offset = (page - 1) * par_page;
-
-    let tri = match params.tri.as_deref() {
-        Some(t) if AVIS_PUBLIC_TRI_COLONNES.contains(&t) => format!("a.{}", t),
-        _ => "a.created_at".to_string(),
-    };
-    let ordre = match params.ordre.as_deref() {
-        Some("asc") => "ASC",
-        _ => "DESC",
-    };
-
-    // Construire les conditions WHERE dynamiquement
-    let mut conditions = vec![
-        "a.est_public = TRUE".to_string(),
-        "a.etat = 'actif'".to_string(),
-        "a.deleted_at IS NULL".to_string(),
-    ];
-    let mut bind_idx: u32 = 1;
-
-    if params.pays_id.is_some() {
-        conditions.push(format!("a.pays_id = ${}", bind_idx));
-        bind_idx += 1;
-    }
-
-    if params.ville.as_ref().map_or(false, |v| !v.trim().is_empty()) {
-        conditions.push(format!("a.ville ILIKE ${}", bind_idx));
-        bind_idx += 1;
-    }
-
-    if params.ecole.as_ref().map_or(false, |v| !v.trim().is_empty()) {
-        conditions.push(format!("a.ecole ILIKE ${}", bind_idx));
-        bind_idx += 1;
-    }
-
-    if params.recherche.as_ref().map_or(false, |v| !v.trim().is_empty()) {
-        conditions.push(format!(
-            "a.search_vector @@ plainto_tsquery('french', ${})",
-            bind_idx
-        ));
-        bind_idx += 1;
-    }
-
-    if params.type_relation.as_ref().map_or(false, |v| !v.trim().is_empty()) {
-        conditions.push(format!(
-            "a.type_relation = ${}::retrouve_amis.type_relation_recherche",
-            bind_idx
-        ));
-    }
-
-    let where_clause = conditions.join(" AND ");
-
-    let count_sql = format!(
-        "SELECT COUNT(*) FROM retrouve_amis.avis_recherche a WHERE {}",
-        where_clause
+    let page = params.page.unwrap_or(1).clamp(1, 10_000);
+    let par_page = params.par_page.unwrap_or(24).clamp(1, 60);
+    let mots: Vec<String> = plat(params.recherche.as_deref().unwrap_or_default())
+        .split(' ')
+        .filter(|m| !m.is_empty())
+        .take(8)
+        .map(|m| format!("%{m}%"))
+        .collect();
+    let lien = params.lien.as_deref().filter(|l| LIENS.contains(l));
+    let nature = params.nature.as_deref().filter(|n| NATURES.contains(n));
+    let pays = params.pays.as_deref().map(|p| p.trim().to_uppercase()).filter(|p| !p.is_empty());
+    // Le nom de famille se cherche (« Traoré ») sans jamais s'afficher.
+    let ou = format!(
+        "{AVIS_VISIBLE}
+         AND ($1::text IS NULL OR a.lien = $1) AND ($2::text IS NULL OR a.nature = $2)
+         AND ($3::text IS NULL OR p.code_iso2 = $3) AND ($4::uuid IS NULL OR a.pays_id = $4)
+         AND (cardinality($5::text[]) = 0 OR unaccent(lower(concat_ws(' ', a.titre, a.prenom_recherche, a.nom_recherche, a.surnom,
+              a.localite_rencontre, a.ecole_rencontre, a.ecole, a.ville, a.ville_rencontre, p.nom, a.description, a.periode_debut::text)))
+              LIKE ALL($5))"
     );
-    let list_sql = format!(
-        "SELECT {} FROM retrouve_amis.avis_recherche a
-         JOIN iam.utilisateur u ON u.id = a.auteur_id
-         LEFT JOIN shared.pays p ON p.id = a.pays_id
-         WHERE {}
-         ORDER BY {} {}
-         LIMIT {} OFFSET {}",
-        AVIS_PUBLIC_LISTE_COLONNES, where_clause, tri, ordre, par_page, offset
-    );
-
-    // Binder les parametres dynamiquement dans le bon ordre
-    // Utiliser une approche sans macro pour la compatibilite Rust Edition 2024
-    let pays_id_val = params.pays_id;
-    let ville_val = params.ville.as_deref().filter(|v| !v.trim().is_empty()).map(|v| format!("%{}%", v.trim()));
-    let ecole_val = params.ecole.as_deref().filter(|v| !v.trim().is_empty()).map(|v| format!("%{}%", v.trim()));
-    let recherche_val = params.recherche.as_deref().filter(|v| !v.trim().is_empty()).map(|v| v.trim().to_string());
-    let type_relation_val = params.type_relation.as_deref().filter(|v| !v.trim().is_empty()).map(|v| v.trim().to_string());
-
-    macro_rules! bind_params {
-        ($query:expr) => {{
-            let mut q = $query;
-            if let Some(pid) = pays_id_val {
-                q = q.bind(pid);
-            }
-            if let Some(v) = &ville_val {
-                q = q.bind(v.clone());
-            }
-            if let Some(e) = &ecole_val {
-                q = q.bind(e.clone());
-            }
-            if let Some(r) = &recherche_val {
-                q = q.bind(r.clone());
-            }
-            if let Some(tr) = &type_relation_val {
-                q = q.bind(tr.clone());
-            }
-            q
-        }};
-    }
-
-    let total: (i64,) = bind_params!(sqlx::query_as(&count_sql))
+    let total: i64 = sqlx::query_scalar(&format!("SELECT COUNT(*) FROM {AVIS_CARTE_SOURCES} WHERE {ou}"))
+        .bind(lien).bind(nature).bind(&pays).bind(params.pays_id).bind(&mots)
         .fetch_one(pool.get_ref())
         .await?;
-
-    let rows: Vec<AvisPublicListeRow> = bind_params!(sqlx::query_as(&list_sql))
-        .fetch_all(pool.get_ref())
-        .await?;
-
-    let avis: Vec<AvisPublicResumeResponse> =
-        rows.iter().map(|r| r.to_resume_response()).collect();
-
-    let pages = if total.0 > 0 {
-        (total.0 + par_page - 1) / par_page
-    } else {
-        0
-    };
-
-    Ok(HttpResponse::Ok().json(ApiResponse {
-        success: true,
-        data: Some(ListeAvisPublicsResponse {
-            avis,
-            pagination: PaginationInfo {
-                page,
-                par_page,
-                total: total.0,
-                pages,
-            },
-        }),
-        error: None,
+    let lignes: Vec<AvisCarteRow> = sqlx::query_as(&format!(
+        "SELECT {AVIS_CARTE_COLONNES} FROM {AVIS_CARTE_SOURCES} WHERE {ou}
+          ORDER BY a.created_at DESC, a.id LIMIT {par_page} OFFSET {}",
+        (page - 1) * par_page
+    ))
+    .bind(lien).bind(nature).bind(&pays).bind(params.pays_id).bind(&mots)
+    .fetch_all(pool.get_ref())
+    .await?;
+    Ok(ok(ListeAvisPublicsResponse {
+        avis: lignes.into_iter().map(AvisCarteRow::en_carte).collect(),
+        pagination: PaginationInfo { page, par_page, total, pages: (total + par_page - 1) / par_page },
     }))
 }
 
-/// GET /api/retrouve-amis/public/{slug}
-/// Recuperer les details d'un avis public par son slug
-/// Retourne le detail complet si actif, un message d'etat si cloture/suspendu, 404 si depublie
-pub async fn detail_avis_public(
-    pool: web::Data<PgPool>,
-    path: web::Path<String>,
-) -> Result<HttpResponse, ApiErreur> {
-    let slug = path.into_inner();
+#[derive(Serialize, sqlx::FromRow)]
+struct PaysCompte {
+    code: String,
+    nom: String,
+    avis: i64,
+}
 
-    // Chercher l'avis par slug (inclut tous les etats pour affichage conditionnel)
-    let row: Option<AvisPublicDetailRow> = sqlx::query_as(&format!(
-        "SELECT {}
-         FROM retrouve_amis.avis_recherche a
-         JOIN iam.utilisateur u ON u.id = a.auteur_id
-         LEFT JOIN shared.pays p ON p.id = a.pays_id
-         WHERE a.slug = $1 AND a.deleted_at IS NULL",
-        AVIS_PUBLIC_DETAIL_COLONNES
+#[derive(Serialize)]
+struct Accueil {
+    avis: i64,
+    /// Retrouvailles acceptées par les deux : le seul chiffre qui compte.
+    retrouvailles: i64,
+    pays: Vec<PaysCompte>,
+    recents: Vec<AvisCarte>,
+    du_jour: Option<AvisCarte>,
+}
+
+/// GET /api/retrouve-amis/accueil?pays=
+/// Nombres réels, un compte par pays pour la carte, les avis récents (le pays
+/// choisi d'abord) et « le visage du jour », le même pour tous toute la journée.
+pub async fn accueil(pool: web::Data<PgPool>, params: web::Query<RecherchePubliqueParams>) -> Result<HttpResponse, ApiErreur> {
+    let pays = params.pays.as_deref().map(|p| p.trim().to_uppercase());
+    let retrouvailles: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM retrouve_amis.correspondance WHERE etat = 'mutuelle'")
+        .fetch_one(pool.get_ref())
+        .await?;
+    let par_pays: Vec<PaysCompte> = sqlx::query_as(&format!(
+        "SELECT lower(p.code_iso2) AS code, p.nom, COUNT(*) AS avis FROM {AVIS_CARTE_SOURCES}
+          WHERE {AVIS_VISIBLE} AND p.code_iso2 IS NOT NULL GROUP BY p.code_iso2, p.nom ORDER BY COUNT(*) DESC, p.nom"
     ))
-    .bind(&slug)
+    .fetch_all(pool.get_ref())
+    .await?;
+    let avis: i64 = sqlx::query_scalar(&format!("SELECT COUNT(*) FROM retrouve_amis.avis_recherche a WHERE {AVIS_VISIBLE}"))
+        .fetch_one(pool.get_ref())
+        .await?;
+    let recents: Vec<AvisCarteRow> = sqlx::query_as(&format!(
+        "SELECT {AVIS_CARTE_COLONNES} FROM {AVIS_CARTE_SOURCES} WHERE {AVIS_VISIBLE}
+          ORDER BY (p.code_iso2 IS NOT DISTINCT FROM $1 AND $1 IS NOT NULL) DESC, a.created_at DESC LIMIT 14"
+    ))
+    .bind(&pays)
+    .fetch_all(pool.get_ref())
+    .await?;
+    let du_jour: Option<AvisCarteRow> = sqlx::query_as(&format!(
+        "SELECT {AVIS_CARTE_COLONNES} FROM {AVIS_CARTE_SOURCES} WHERE {AVIS_VISIBLE} AND a.nature = 'recherche'
+          ORDER BY md5(a.id::text || (NOW() AT TIME ZONE 'UTC')::date::text) LIMIT 1"
+    ))
     .fetch_optional(pool.get_ref())
     .await?;
+    Ok(ok(Accueil {
+        avis,
+        retrouvailles,
+        pays: par_pays,
+        recents: recents.into_iter().map(AvisCarteRow::en_carte).collect(),
+        du_jour: du_jour.map(AvisCarteRow::en_carte),
+    }))
+}
 
-    let row = match row {
-        Some(r) => r,
-        None => {
-            return Ok(HttpResponse::NotFound().json(ApiResponse::<()> {
-                success: false,
-                data: None,
-                error: Some("Avis non disponible.".to_string()),
-            }));
-        }
-    };
+#[derive(sqlx::FromRow)]
+struct FicheRow {
+    #[sqlx(flatten)]
+    carte: AvisCarteRow,
+    comment: Option<String>,
+    detail: Option<String>,
+    question: Option<String>,
+    visible: bool,
+    est_public: bool,
+    tags: i64,
+    suivis: i64,
+    suivi: bool,
+    reponse: Option<String>,
+    mes_tags: i64,
+}
 
-    // Si l'avis est depublie (est_public = FALSE), retourner 404
-    let est_public: (bool,) = sqlx::query_as(
-        "SELECT est_public FROM retrouve_amis.avis_recherche WHERE slug = $1"
-    )
+/// GET /api/retrouve-amis/public/{slug}
+pub async fn detail_avis_public(req: HttpRequest, pool: web::Data<PgPool>, path: web::Path<String>) -> Result<HttpResponse, ApiErreur> {
+    let slug = path.into_inner();
+    let moi = lecteur(&req);
+    let absent = || ApiErreur::NonTrouve("Avis non disponible.".into());
+    let f: FicheRow = sqlx::query_as(&format!(
+        "SELECT {AVIS_CARTE_COLONNES}, a.comment_connu AS comment, a.description_physique AS detail, a.question,
+                ({AVIS_VISIBLE}) AS visible, a.est_public,
+                (SELECT COUNT(*) FROM retrouve_amis.avis_tag t WHERE t.avis_id = a.id) AS tags,
+                (SELECT COUNT(*) FROM retrouve_amis.avis_suivi s WHERE s.avis_id = a.id) AS suivis,
+                EXISTS(SELECT 1 FROM retrouve_amis.avis_suivi s WHERE s.avis_id = a.id AND s.membre_id = $2) AS suivi,
+                (SELECT r.type_reponse::text FROM retrouve_amis.reponse_publique r WHERE r.avis_id = a.id AND r.repondeur_id = $2) AS reponse,
+                (SELECT COUNT(*) FROM retrouve_amis.avis_tag t WHERE t.avis_id = a.id AND t.membre_id = $2) AS mes_tags
+           FROM {AVIS_CARTE_SOURCES} WHERE a.slug = $1 AND a.deleted_at IS NULL"
+    ))
     .bind(&slug)
-    .fetch_one(pool.get_ref())
-    .await?;
-
-    if !est_public.0 {
-        return Ok(HttpResponse::NotFound().json(ApiResponse::<()> {
-            success: false,
-            data: None,
-            error: Some("Avis non disponible.".to_string()),
+    .bind(moi)
+    .fetch_optional(pool.get_ref())
+    .await?
+    .ok_or_else(absent)?;
+    let est_a_moi = moi == Some(f.carte.auteur_id);
+    if !f.est_public {
+        return Err(absent());
+    }
+    if !f.visible && !est_a_moi {
+        let etat = if f.carte.etat == "actif" { "pause".to_string() } else { f.carte.etat.clone() };
+        let message = match etat.as_str() {
+            "cloture" => "Cet avis est refermé.",
+            "suspendu" => "Cet avis a été retiré le temps d’une vérification.",
+            _ => "Cet avis est en pause.",
+        };
+        // Refermé : la carte reste lisible. Suspendu ou en pause : plus rien.
+        let carte = (etat == "cloture").then(|| f.carte.en_carte());
+        return Ok(HttpResponse::Ok().insert_header(("X-Robots-Tag", "noindex, nofollow")).json(ApiResponse {
+            success: true,
+            data: Some(AvisPublicEtatResponse { slug, etat, message: message.into(), carte }),
+            error: None,
         }));
     }
-
-    // Si l'avis n'est pas actif (cloture ou suspendu), retourner un message d'etat
-    if row.etat != "actif" {
-        let message = match row.etat.as_str() {
-            "cloture" => "Cette personne a été retrouvée !",
-            "suspendu" => "Cet avis a été temporairement retiré.",
-            _ => "Cet avis n'est plus disponible.",
-        };
-
-        return Ok(HttpResponse::Ok()
-            .insert_header(("X-Robots-Tag", "noindex, nofollow"))
-            .json(ApiResponse {
-                success: true,
-                data: Some(AvisPublicEtatResponse {
-                    slug: slug.clone(),
-                    etat: row.etat.clone(),
-                    message: message.to_string(),
-                }),
-                error: None,
-            }));
-    }
-
-    // Avis actif : retourner le detail complet
-    let detail = row.to_detail_response();
-
-    Ok(HttpResponse::Ok().json(ApiResponse {
-        success: true,
-        data: Some(detail),
-        error: None,
+    Ok(ok(AvisFiche {
+        carte: f.carte.en_carte(),
+        comment: f.comment,
+        detail: f.detail,
+        a_question: f.question.is_some(),
+        question: f.question.filter(|_| moi.is_some()),
+        est_a_moi,
+        tags: f.tags,
+        suivis: f.suivis,
+        mes: MesGestes { suivi: f.suivi, reponse: f.reponse, tags: f.mes_tags },
     }))
 }

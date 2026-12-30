@@ -1,0 +1,4046 @@
+{
+ "personnalites": [
+  {
+   "id": "balavoine",
+   "nom": "Daniel Balavoine",
+   "role": "Chanteur français",
+   "pays": null,
+   "pays_nom": null,
+   "theme": "sol",
+   "theme_2": null,
+   "allie": true,
+   "resume": "Chanteur célèbre, il a mis sa notoriété au service de l’accès à l’eau dans les villages du Sahel.",
+   "dates": "1952-1986",
+   "accomplissements": [
+    {
+     "quand": "1983",
+     "fait": "Découvre la sécheresse au Sahel en suivant le Paris-Dakar, et en revient changé."
+    },
+    {
+     "quand": "1985",
+     "fait": "Chante avec d’autres artistes pour les victimes de la famine en Éthiopie."
+    },
+    {
+     "quand": "1986",
+     "fait": "Revient au Mali installer des pompes à eau dans les villages. Il y meurt dans un accident d’hélicoptère, à 33 ans."
+    }
+   ],
+   "heritage": "L’action pour l’eau a continué au Mali, portée par une association à son nom.",
+   "source": "https://www.franceinfo.fr/s/daniel-balavoine/",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "vautier",
+   "nom": "René Vautier",
+   "role": "Cinéaste français",
+   "pays": null,
+   "pays_nom": null,
+   "theme": "ega",
+   "theme_2": "col",
+   "allie": true,
+   "resume": "Il a filmé ce que la France coloniale ne voulait pas montrer.",
+   "dates": "1928-2015",
+   "accomplissements": [
+    {
+     "quand": "1949",
+     "fait": "À 21 ans, il part filmer la vie des villages d’Afrique de l’Ouest pour les écoliers français."
+    },
+    {
+     "quand": "1950",
+     "fait": "Il montre la brutalité qu’il a vue dans « Afrique 50 », premier film anticolonialiste français."
+    },
+    {
+     "quand": "Le prix",
+     "fait": "Son film est interdit pendant quarante ans, et lui connaît la prison."
+    }
+   ],
+   "heritage": "Longtemps interdit, son film sert aujourd’hui de témoignage sur la vie sous la colonisation.",
+   "source": "https://africultures.com/films?no=4440",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "clarkson",
+   "nom": "Thomas Clarkson",
+   "role": "Militant anglais",
+   "pays": null,
+   "pays_nom": null,
+   "theme": "abo",
+   "theme_2": null,
+   "allie": true,
+   "resume": "Il a réuni les témoignages et les preuves qui ont conduit à l’interdiction de la traite britannique.",
+   "dates": "1760-1846",
+   "accomplissements": [
+    {
+     "quand": "1787",
+     "fait": "Cofonde à Londres le comité pour l’abolition de la traite."
+    },
+    {
+     "quand": "Deux ans",
+     "fait": "Parcourt les ports à cheval, interroge les marins, rassemble les preuves."
+    },
+    {
+     "quand": "1807",
+     "fait": "Le Parlement britannique interdit la traite."
+    }
+   ],
+   "heritage": "Il a fait de l’enquête et des preuves une arme contre l’injustice.",
+   "source": "https://www.joh.cam.ac.uk/node/4121",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "naude",
+   "nom": "Beyers Naudé",
+   "role": "Pasteur afrikaner",
+   "pays": "za",
+   "pays_nom": "Afrique du Sud",
+   "theme": "apa",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Pasteur afrikaner, il a perdu sa paroisse et sa liberté pour avoir dénoncé l’apartheid.",
+   "dates": "1915-2004",
+   "accomplissements": [
+    {
+     "quand": "1963",
+     "fait": "Pasteur afrikaner respecté, il quitte sa paroisse plutôt que de se taire sur l’apartheid."
+    },
+    {
+     "quand": "1977",
+     "fait": "Le régime le bannit pendant sept ans : interdit de se déplacer et de réunir du monde."
+    },
+    {
+     "quand": "1985",
+     "fait": "Succède à Desmond Tutu à la tête du Conseil sud-africain des Églises."
+    }
+   ],
+   "heritage": "Il a montré qu’on peut aimer son peuple et refuser son injustice.",
+   "source": "https://sahistory.org.za/people/reverend-beyers-naude",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "sawadogo",
+   "nom": "Yacouba Sawadogo",
+   "role": "Paysan",
+   "pays": "bf",
+   "pays_nom": "Burkina Faso",
+   "theme": "ter",
+   "theme_2": "inn",
+   "allie": false,
+   "resume": "Paysan burkinabè, il a redonné vie à des terres arides grâce à la technique du zaï.",
+   "dates": "1946-2023",
+   "accomplissements": [
+    {
+     "quand": "Années 1980",
+     "fait": "Reprend le zaï, une technique ancienne : creuser de petites fosses avant la pluie."
+    },
+    {
+     "quand": "Vingt ans",
+     "fait": "Une forêt pousse là où la terre était morte."
+    },
+    {
+     "quand": "2018",
+     "fait": "Reçoit le prix Right Livelihood, puis en 2020 celui de Champion de la Terre de l’ONU."
+    }
+   ],
+   "heritage": "Des dizaines de milliers d’hectares restaurés au Burkina Faso et au Niger.",
+   "source": "https://rightlivelihood.org/?p=9237",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "adadevoh",
+   "nom": "Ameyo Adadevoh",
+   "role": "Médecin",
+   "pays": "ng",
+   "pays_nom": "Nigeria",
+   "theme": "sol",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Elle a stoppé Ebola à la porte de Lagos, au prix de sa vie.",
+   "dates": "1956-2014",
+   "accomplissements": [
+    {
+     "quand": "Juillet 2014",
+     "fait": "À Lagos, elle reconnaît le premier cas d’Ebola du Nigeria et refuse de le laisser sortir."
+    },
+    {
+     "quand": "Août 2014",
+     "fait": "Contaminée avec plusieurs collègues, elle en meurt."
+    },
+    {
+     "quand": "Octobre 2014",
+     "fait": "L’OMS déclare le Nigeria débarrassé du virus."
+    }
+   ],
+   "heritage": "Sa fermeté a protégé le pays le plus peuplé d’Afrique.",
+   "source": "https://cepi.net/woman-who-helped-stop-ebola-epidemic-nigeria",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "jones",
+   "nom": "Monty Jones",
+   "role": "Agronome",
+   "pays": "sl",
+   "pays_nom": "Sierra Leone",
+   "theme": "ter",
+   "theme_2": "inn",
+   "allie": false,
+   "resume": "Il a créé le riz NERICA, adapté aux sols et aux agriculteurs d’Afrique.",
+   "dates": "1951-2024",
+   "accomplissements": [
+    {
+     "quand": "Années 1990",
+     "fait": "Croise des riz africains et asiatiques pour créer le NERICA, adapté aux sols d’Afrique."
+    },
+    {
+     "quand": "2004",
+     "fait": "Premier Africain à recevoir le Prix mondial de l’alimentation."
+    },
+    {
+     "quand": "Partage",
+     "fait": "Consacre une part de son prix à soutenir ces programmes en Afrique."
+    }
+   ],
+   "heritage": "Un riz plus résistant, au service des petits paysans.",
+   "source": "https://africarenewal.un.org/en/magazine/scientist-wins-prize-new-african-rice",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "johnson",
+   "nom": "Katherine Johnson",
+   "role": "Mathématicienne de la NASA",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "sci",
+   "theme_2": "inn",
+   "allie": false,
+   "resume": "Ses calculs ont envoyé des hommes dans l’espace, et les ont ramenés.",
+   "dates": "1918-2020",
+   "accomplissements": [
+    {
+     "quand": "1953",
+     "fait": "Entre au centre de recherche de Langley, dans une équipe de calculatrices noires."
+    },
+    {
+     "quand": "1961",
+     "fait": "Calcule la trajectoire du premier vol spatial habité américain."
+    },
+    {
+     "quand": "1962",
+     "fait": "Avant de partir en orbite, John Glenn demande qu’elle vérifie elle-même les calculs."
+    }
+   ],
+   "heritage": "Des générations de jeunes filles ont osé les sciences grâce à elle.",
+   "source": "https://science.nasa.gov/people/katherine-johnson/",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "bethune",
+   "nom": "Mary McLeod Bethune",
+   "role": "Enseignante",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "sci",
+   "theme_2": null,
+   "allie": false,
+   "resume": "D’une école de cinq élèves, elle a fait une université.",
+   "dates": "1875-1955",
+   "accomplissements": [
+    {
+     "quand": "1904",
+     "fait": "Ouvre une école pour filles noires en Floride, avec un dollar cinquante et cinq élèves."
+    },
+    {
+     "quand": "1935",
+     "fait": "Fonde le Conseil national des femmes noires et le préside jusqu’en 1949."
+    },
+    {
+     "quand": "Conseillère",
+     "fait": "Travaille auprès du président Roosevelt."
+    }
+   ],
+   "heritage": "Sa petite école est devenue l’université Bethune-Cookman.",
+   "source": "https://www.nps.gov/people/mary-mcleod-bethune.htm",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "kamkwamba",
+   "nom": "William Kamkwamba",
+   "role": "Inventeur",
+   "pays": "mw",
+   "pays_nom": "Malawi",
+   "theme": "inn",
+   "theme_2": null,
+   "allie": false,
+   "resume": "À 14 ans, il a fait naître la lumière avec des pièces de récupération.",
+   "dates": "Né en 1987",
+   "accomplissements": [
+    {
+     "quand": "2001",
+     "fait": "La famine l’oblige à quitter l’école. Il continue seul, à la bibliothèque."
+    },
+    {
+     "quand": "À 14 ans",
+     "fait": "Construit une éolienne avec des pièces récupérées, et éclaire la maison familiale."
+    },
+    {
+     "quand": "2008",
+     "fait": "Lance Moving Windmills, pour les écoles et les villages du Malawi."
+    }
+   ],
+   "heritage": "Un livre emprunté peut suffire à changer un village.",
+   "source": "https://en.wikipedia.org/wiki/William_Kamkwamba",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "muyembe",
+   "nom": "Jean-Jacques Muyembe",
+   "role": "Virologue",
+   "pays": "cd",
+   "pays_nom": "République démocratique du Congo",
+   "theme": "inn",
+   "theme_2": "sol",
+   "allie": false,
+   "resume": "Codécouvreur du virus Ebola, il a contribué à mettre au point un traitement efficace.",
+   "dates": "Né en 1942",
+   "accomplissements": [
+    {
+     "quand": "1976",
+     "fait": "Premier scientifique envoyé sur l’épidémie inconnue de Yambuku : c’était Ebola."
+    },
+    {
+     "quand": "Quarante ans",
+     "fait": "Dirige la riposte aux épidémies en RD Congo, au plus près des villages."
+    },
+    {
+     "quand": "2020",
+     "fait": "Le traitement qu’il a contribué à mettre au point, l’Ebanga, est autorisé."
+    }
+   ],
+   "heritage": "Une maladie presque toujours mortelle se soigne désormais.",
+   "source": "https://www.un.org/osaa/node/1429",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "kere",
+   "nom": "Francis Kéré",
+   "role": "Architecte",
+   "pays": "bf",
+   "pays_nom": "Burkina Faso",
+   "theme": "inn",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il bâtit des écoles fraîches en terre, avec ceux qui vont y apprendre.",
+   "dates": "Né en 1965",
+   "accomplissements": [
+    {
+     "quand": "1985",
+     "fait": "Part se former à la charpente en Allemagne, puis devient architecte."
+    },
+    {
+     "quand": "2001",
+     "fait": "Bâtit avec les habitants l’école de Gando, son village : de l’argile, et de l’air frais sans climatiseur."
+    },
+    {
+     "quand": "2022",
+     "fait": "Premier Africain à recevoir le prix Pritzker, la plus haute distinction en architecture."
+    }
+   ],
+   "heritage": "Le matériau d’ici et les mains d’ici valent le béton d’ailleurs.",
+   "source": "https://www.npr.org/2022/03/15/1085457169/pritzker-architecture-prize-2022-diebedo-francis-kere",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "dieng",
+   "nom": "Rose Dieng-Kuntz",
+   "role": "Informaticienne",
+   "pays": "sn",
+   "pays_nom": "Sénégal",
+   "theme": "inn",
+   "theme_2": "sci",
+   "allie": false,
+   "resume": "Une pionnière sénégalaise de l’intelligence artificielle et du web.",
+   "dates": "1956-2008",
+   "accomplissements": [
+    {
+     "quand": "1976",
+     "fait": "Première Africaine admise à l’École polytechnique, en France."
+    },
+    {
+     "quand": "1985",
+     "fait": "Rejoint l’Inria et travaille sur l’intelligence artificielle."
+    },
+    {
+     "quand": "2005",
+     "fait": "Reçoit le prix Irène Joliot-Curie pour ses recherches sur le partage des savoirs."
+    }
+   ],
+   "heritage": "Elle a pensé très tôt un web qui comprend ce qu’on lui demande.",
+   "source": "https://225.polytechnique.fr/en/225-stories/rose-dieng-kuntz.html",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "zang",
+   "nom": "Arthur Zang",
+   "role": "Ingénieur",
+   "pays": "cm",
+   "pays_nom": "Cameroun",
+   "theme": "inn",
+   "theme_2": "sol",
+   "allie": false,
+   "resume": "Il a inventé le Cardio-Pad, une tablette qui permet un examen du cœur à distance.",
+   "dates": "Né en 1987",
+   "accomplissements": [
+    {
+     "quand": "2014",
+     "fait": "Prix Rolex pour le Cardio-Pad, une tablette qui enregistre les battements du cœur."
+    },
+    {
+     "quand": "À distance",
+     "fait": "L’examen part par le réseau mobile vers un cardiologue, parfois très loin."
+    },
+    {
+     "quand": "2016",
+     "fait": "Remporte le Prix Africa de l’innovation en ingénierie."
+    }
+   ],
+   "heritage": "Le spécialiste arrive au village sans quitter la ville.",
+   "source": "https://wipo.int/web/wipo-magazine/articles/cardiopad-reaching-the-hearts-of-rural-communities-in-africa-38958",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "karim",
+   "nom": "Quarraisha Abdool Karim",
+   "role": "Épidémiologiste",
+   "pays": "za",
+   "pays_nom": "Afrique du Sud",
+   "theme": "inn",
+   "theme_2": "sol",
+   "allie": false,
+   "resume": "Ses recherches ont montré qu’un traitement préventif pouvait protéger les femmes du VIH.",
+   "dates": "Née en 1960",
+   "accomplissements": [
+    {
+     "quand": "Années 1990",
+     "fait": "Montre que les jeunes femmes sont les plus touchées par le VIH en Afrique du Sud."
+    },
+    {
+     "quand": "2010",
+     "fait": "Prouve avec son équipe qu’un gel antirétroviral réduit les infections de 39 %."
+    },
+    {
+     "quand": "2024",
+     "fait": "Reçoit le prix Lasker avec Salim Abdool Karim."
+    }
+   ],
+   "heritage": "Des femmes peuvent se protéger sans dépendre de personne.",
+   "source": "https://laskerfoundation.org/winners/innovations-in-hiv-prevention-treatment-and-advocacy/",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "west",
+   "nom": "Gladys West",
+   "role": "Mathématicienne",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "inn",
+   "theme_2": "sci",
+   "allie": false,
+   "resume": "Ses calculs sur la forme de la Terre ont contribué à la précision du GPS.",
+   "dates": "1930-2026",
+   "accomplissements": [
+    {
+     "quand": "1956",
+     "fait": "Entre comme mathématicienne à la base navale de Dahlgren, en Virginie."
+    },
+    {
+     "quand": "Années 1970-80",
+     "fait": "Calcule la forme exacte de la Terre, sur laquelle s’appuie le GPS."
+    },
+    {
+     "quand": "2018",
+     "fait": "Entre au panthéon des pionniers de l’espace de l’armée de l’air américaine."
+    }
+   ],
+   "heritage": "Chaque trajet guidé par téléphone lui doit quelque chose.",
+   "source": "https://www.npr.org/2026/01/23/nx-s1-5685027/gladys-west-gps-mathematician",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "kelemu",
+   "nom": "Segenet Kelemu",
+   "role": "Biologiste des plantes",
+   "pays": "et",
+   "pays_nom": "Éthiopie",
+   "theme": "inn",
+   "theme_2": "ter",
+   "allie": false,
+   "resume": "Elle met la science du vivant au service des petits paysans.",
+   "dates": "Née en Éthiopie",
+   "accomplissements": [
+    {
+     "quand": "Enfance",
+     "fait": "Travaille aux champs dans son village, puis étudie les maladies des plantes."
+    },
+    {
+     "quand": "2013",
+     "fait": "Première femme à diriger l’icipe, grand centre africain de recherche sur les insectes."
+    },
+    {
+     "quand": "2014",
+     "fait": "Lauréate du prix L’Oréal-UNESCO pour les femmes et la science."
+    }
+   ],
+   "heritage": "Des récoltes mieux protégées, grâce au vivant.",
+   "source": "https://royalsociety.org/people/segenet-kelemu-38134/",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "rotich",
+   "nom": "Juliana Rotich",
+   "role": "Entrepreneuse du numérique",
+   "pays": "ke",
+   "pays_nom": "Kenya",
+   "theme": "inn",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Elle a cofondé des outils kényans utilisés dans le monde entier.",
+   "dates": "Née en 1977",
+   "accomplissements": [
+    {
+     "quand": "2008",
+     "fait": "Cofonde Ushahidi, « témoignage » en swahili : chacun signale une urgence, la carte se remplit."
+    },
+    {
+     "quand": "Partout",
+     "fait": "L’outil, libre et gratuit, sert ensuite dans d’autres pays."
+    },
+    {
+     "quand": "2013",
+     "fait": "Cofonde BRCK, un boîtier qui garde internet même sans courant."
+    }
+   ],
+   "heritage": "Une idée née à Nairobi, reprise dans le monde entier.",
+   "source": "https://www.oii.ox.ac.uk/?p=15850",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "harris",
+   "nom": "Alice Seeley Harris",
+   "role": "Photographe et missionnaire anglaise",
+   "pays": null,
+   "pays_nom": null,
+   "theme": "col",
+   "theme_2": null,
+   "allie": true,
+   "resume": "Ses photographies ont révélé au monde les violences commises au Congo de Léopold II.",
+   "dates": "1870-1970",
+   "accomplissements": [
+    {
+     "quand": "1898",
+     "fait": "Part comme missionnaire au Congo, alors propriété privée du roi Léopold II."
+    },
+    {
+     "quand": "1904",
+     "fait": "Photographie les villageois mutilés pour n’avoir pas livré assez de caoutchouc."
+    },
+    {
+     "quand": "1906",
+     "fait": "Montre ses images dans des centaines de salles, en Angleterre et aux États-Unis."
+    }
+   ],
+   "heritage": "En 1908, sous la pression, Léopold II doit abandonner le Congo.",
+   "source": "https://www.antislavery.ac.uk/items/show/2069",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "londres",
+   "nom": "Albert Londres",
+   "role": "Journaliste français",
+   "pays": null,
+   "pays_nom": null,
+   "theme": "col",
+   "theme_2": null,
+   "allie": true,
+   "resume": "Il a raconté aux Français le travail forcé qu’on leur cachait.",
+   "dates": "1884-1932",
+   "accomplissements": [
+    {
+     "quand": "1928",
+     "fait": "Passe quatre mois en Afrique et découvre le chantier du chemin de fer Congo-Océan."
+    },
+    {
+     "quand": "1929",
+     "fait": "« Terre d’ébène » révèle aux Français le travail forcé et ses milliers de morts."
+    },
+    {
+     "quand": "À sa sortie",
+     "fait": "Le livre fait scandale : plus personne ne peut dire qu’il ne savait pas."
+    }
+   ],
+   "heritage": "Un grand prix de journalisme porte aujourd’hui son nom.",
+   "source": "https://www.afrik.com/le-j-accuse-d-albert-londres",
+   "nuance": "Albert Londres a dénoncé le travail forcé, mais ses textes emploient le vocabulaire de son époque, parfois blessant aujourd’hui.",
+   "verifie": false
+  },
+  {
+   "id": "coffin",
+   "nom": "Levi Coffin",
+   "role": "Commerçant quaker",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "abo",
+   "theme_2": null,
+   "allie": true,
+   "resume": "Sa maison a caché environ 2 000 personnes en route vers la liberté.",
+   "dates": "1798-1877",
+   "accomplissements": [
+    {
+     "quand": "1826",
+     "fait": "S’installe dans l’Indiana et ouvre sa maison aux personnes qui fuient l’esclavage."
+    },
+    {
+     "quand": "Vingt ans",
+     "fait": "Avec sa femme Catharine, aide environ 2 000 d’entre elles à atteindre la liberté."
+    },
+    {
+     "quand": "1847",
+     "fait": "Ouvre à Cincinnati un magasin qui refuse tout produit du travail esclave."
+    }
+   ],
+   "heritage": "On surnommait leur maison « la gare centrale » du chemin de fer clandestin.",
+   "source": "https://www.nps.gov/people/levi-coffin.htm",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "benezet",
+   "nom": "Anthony Benezet",
+   "role": "Instituteur",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "abo",
+   "theme_2": null,
+   "allie": true,
+   "resume": "Il a ouvert une école aux enfants noirs quand on la leur interdisait.",
+   "dates": "1713-1784",
+   "accomplissements": [
+    {
+     "quand": "1750",
+     "fait": "Né en France, instituteur à Philadelphie, il enseigne le soir à des esclaves."
+    },
+    {
+     "quand": "1770",
+     "fait": "Fonde l’une des premières écoles pour enfants noirs d’Amérique."
+    },
+    {
+     "quand": "Ses écrits",
+     "fait": "Convainquent Thomas Clarkson de consacrer sa vie à l’abolition."
+    }
+   ],
+   "heritage": "À sa mort, 400 habitants noirs de la ville sont venus lui dire adieu.",
+   "source": "https://www.pbs.org/wgbh/aia/part3/3p248.html",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "williams",
+   "nom": "George Washington Williams",
+   "role": "Historien",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "col",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a osé écrire au roi Léopold II la vérité sur le Congo.",
+   "dates": "1849-1891",
+   "accomplissements": [
+    {
+     "quand": "1882",
+     "fait": "Publie la première grande histoire des Noirs d’Amérique."
+    },
+    {
+     "quand": "1890",
+     "fait": "Voyage au Congo et découvre l’esclavage organisé par Léopold II."
+    },
+    {
+     "quand": "1890",
+     "fait": "Écrit au roi une lettre ouverte, l’une des toutes premières dénonciations publiques."
+    }
+   ],
+   "heritage": "Il parlait déjà de « crimes contre l’humanité ».",
+   "source": "https://www.zinnedproject.org/news/tdih/gw-williams-exposes-atrocities-congo/",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "solitude",
+   "nom": "Solitude",
+   "role": "Combattante de la liberté",
+   "pays": "gp",
+   "pays_nom": "Guadeloupe",
+   "theme": "abo",
+   "theme_2": null,
+   "allie": false,
+   "resume": "En 1802, elle prend part à la résistance contre le rétablissement de l’esclavage en Guadeloupe.",
+   "dates": "Vers 1772-1802",
+   "accomplissements": [
+    {
+     "quand": "1802",
+     "fait": "Rejoint ceux qui refusent le retour de l’esclavage en Guadeloupe."
+    },
+    {
+     "quand": "1802",
+     "fait": "Arrêtée alors qu’elle est enceinte, elle est exécutée peu après son accouchement."
+    },
+    {
+     "quand": "2022",
+     "fait": "Paris inaugure une statue à son nom."
+    }
+   ],
+   "heritage": "On sait peu de choses d’elle. Elle porte la mémoire de toutes les résistantes.",
+   "source": "https://www.paris.fr/pages/un-jardin-en-hommage-a-la-resistance-contre-l-esclavagisme-10901",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "tubman",
+   "nom": "Harriet Tubman",
+   "role": "Abolitionniste",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "abo",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Échappée de l’esclavage, elle revient guider environ soixante-dix personnes vers la liberté.",
+   "dates": "Vers 1822-1913",
+   "accomplissements": [
+    {
+     "quand": "1849",
+     "fait": "S’échappe de l’esclavage dans le Maryland."
+    },
+    {
+     "quand": "Années 1850",
+     "fait": "Revient une dizaine de fois et conduit environ 70 personnes vers la liberté."
+    },
+    {
+     "quand": "1863",
+     "fait": "Guide un raid de l’armée de l’Union qui libère plus de 700 personnes."
+    }
+   ],
+   "heritage": "Elle a ensuite défendu le droit de vote des femmes.",
+   "source": "https://thegrio.com/2024/09/23/black-figures-who-changed-history",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "gregoire",
+   "nom": "L’abbé Grégoire",
+   "role": "Prêtre et député",
+   "pays": "fr",
+   "pays_nom": "France",
+   "theme": "abo",
+   "theme_2": null,
+   "allie": true,
+   "resume": "Membre de la Société des amis des Noirs, l’un des principaux artisans de l’abolition de 1794.",
+   "dates": "1750-1831",
+   "accomplissements": [
+    {
+     "quand": "1789",
+     "fait": "Rejoint la Société des amis des Noirs."
+    },
+    {
+     "quand": "1794",
+     "fait": "Compte parmi les artisans de la première abolition votée en France."
+    },
+    {
+     "quand": "1808",
+     "fait": "Publie un livre à la gloire des écrivains et savants noirs."
+    }
+   ],
+   "heritage": "Il repose au Panthéon depuis 1989.",
+   "source": "https://www.bnf.fr/fr/deux-figures-du-combat-pour-labolition-de-lesclavage-ressources-en-ligne",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "gouges",
+   "nom": "Olympe de Gouges",
+   "role": "Femme de lettres",
+   "pays": "fr",
+   "pays_nom": "France",
+   "theme": "abo",
+   "theme_2": null,
+   "allie": true,
+   "resume": "Elle a écrit « L’Esclavage des Noirs », une pièce qui dénonçait le sort des esclaves des colonies.",
+   "dates": "1748-1793",
+   "accomplissements": [
+    {
+     "quand": "1789",
+     "fait": "Sa pièce contre l’esclavage est jouée à la Comédie-Française, malgré les menaces."
+    },
+    {
+     "quand": "1791",
+     "fait": "Écrit la Déclaration des droits de la femme et de la citoyenne."
+    },
+    {
+     "quand": "1793",
+     "fait": "Meurt guillotinée pour ses écrits."
+    }
+   ],
+   "heritage": "Elle liait la liberté des femmes et celle des esclaves.",
+   "source": "https://www.bnf.fr/fr/la-lutte-pour-labolition-ressources-en-ligne",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "firmin",
+   "nom": "Anténor Firmin",
+   "role": "Avocat et anthropologue",
+   "pays": "ht",
+   "pays_nom": "Haïti",
+   "theme": "ega",
+   "theme_2": null,
+   "allie": false,
+   "resume": "En 1885, il répond aux théories racistes de son époque avec « De l’égalité des races humaines ».",
+   "dates": "1850-1911",
+   "accomplissements": [
+    {
+     "quand": "1884",
+     "fait": "Admis à la Société d’anthropologie de Paris."
+    },
+    {
+     "quand": "1885",
+     "fait": "Répond aux théories racistes avec « De l’égalité des races humaines »."
+    },
+    {
+     "quand": "1900",
+     "fait": "Participe à la première Conférence panafricaine, à Londres."
+    }
+   ],
+   "heritage": "Son livre annonce l’anthropologie moderne.",
+   "source": "https://journals.openedition.org/gradhiva/302",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "nardal",
+   "nom": "Paulette Nardal",
+   "role": "Journaliste",
+   "pays": "mq",
+   "pays_nom": "Martinique",
+   "theme": "ega",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Cofondatrice de La Revue du monde noir en 1931, elle a préparé la voie à la négritude.",
+   "dates": "1896-1985",
+   "accomplissements": [
+    {
+     "quand": "Années 1920",
+     "fait": "Parmi les premières étudiantes noires de la Sorbonne."
+    },
+    {
+     "quand": "1931",
+     "fait": "Cofonde La Revue du monde noir, en français et en anglais."
+    },
+    {
+     "quand": "1945",
+     "fait": "Encourage les Martiniquaises à voter, avec le Rassemblement féminin."
+    }
+   ],
+   "heritage": "Son salon parisien a réuni les voix qui feront naître la négritude.",
+   "source": "https://culture.u-paris.fr/en/print/22937",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "parks",
+   "nom": "Rosa Parks",
+   "role": "Militante des droits civiques",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "civ",
+   "theme_2": null,
+   "allie": false,
+   "resume": "En 1955, elle refuse de céder sa place dans un bus de Montgomery. Le boycott qui suit dure 381 jours.",
+   "dates": "1913-2005",
+   "accomplissements": [
+    {
+     "quand": "1955",
+     "fait": "Refuse de céder sa place dans un bus de Montgomery."
+    },
+    {
+     "quand": "381 jours",
+     "fait": "La population noire boycotte les bus de la ville."
+    },
+    {
+     "quand": "1956",
+     "fait": "La Cour suprême met fin à la ségrégation dans ces bus."
+    }
+   ],
+   "heritage": "Un refus calme a mis tout un pays en marche.",
+   "source": "https://www.uc.edu/content/dam/refresh/cont-ed-62/olli/21-fall/difference-bios.pdf",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "mandela",
+   "nom": "Nelson Mandela",
+   "role": "Président et militant",
+   "pays": "za",
+   "pays_nom": "Afrique du Sud",
+   "theme": "apa",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Emprisonné vingt-sept ans, il devient en 1994 le premier président noir d’Afrique du Sud.",
+   "dates": "1918-2013",
+   "accomplissements": [
+    {
+     "quand": "1964",
+     "fait": "Condamné à la prison à vie pour sa lutte contre l’apartheid."
+    },
+    {
+     "quand": "1990",
+     "fait": "Libéré après vingt-sept ans."
+    },
+    {
+     "quand": "1993",
+     "fait": "Reçoit le prix Nobel de la paix, puis devient président en 1994."
+    }
+   ],
+   "heritage": "Il a choisi la réconciliation plutôt que la vengeance.",
+   "source": "https://www.nobelprize.org/prizes/peace/1993/mandela/facts/",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "suzman",
+   "nom": "Helen Suzman",
+   "role": "Députée",
+   "pays": "za",
+   "pays_nom": "Afrique du Sud",
+   "theme": "apa",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Au Parlement sud-africain de 1953 à 1989, elle y fut longtemps la seule voix claire contre l’apartheid.",
+   "dates": "1917-2009",
+   "accomplissements": [
+    {
+     "quand": "1953",
+     "fait": "Élue au Parlement sud-africain, où elle siège trente-six ans."
+    },
+    {
+     "quand": "1961",
+     "fait": "Reste treize ans la seule députée de son parti contre l’apartheid."
+    },
+    {
+     "quand": "1967",
+     "fait": "Rend visite à Mandela à Robben Island et dénonce les conditions de prison."
+    }
+   ],
+   "heritage": "Elle posait au Parlement les questions que personne ne voulait entendre.",
+   "source": "https://www.universalis.fr/encyclopedie/helen-suzman/",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "first",
+   "nom": "Ruth First",
+   "role": "Journaliste et universitaire",
+   "pays": "za",
+   "pays_nom": "Afrique du Sud",
+   "theme": "apa",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Détenue 117 jours à l’isolement en 1963, elle est assassinée par un colis piégé à Maputo en 1982.",
+   "dates": "1925-1982",
+   "accomplissements": [
+    {
+     "quand": "Années 1950",
+     "fait": "Enquête sur le travail forcé dans les fermes sud-africaines."
+    },
+    {
+     "quand": "1963",
+     "fait": "Détenue 117 jours à l’isolement, sans procès."
+    },
+    {
+     "quand": "1982",
+     "fait": "Tuée par un colis piégé à Maputo, où elle enseignait."
+    }
+   ],
+   "heritage": "Son récit de prison reste un texte majeur sur l’apartheid.",
+   "source": "https://jwa.org/people/first-ruth",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "clegg",
+   "nom": "Johnny Clegg",
+   "role": "Musicien",
+   "pays": "za",
+   "pays_nom": "Afrique du Sud",
+   "theme": "apa",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Avec Sipho Mchunu, il fonde Juluka, un groupe de musiciens noirs et blancs, en plein apartheid.",
+   "dates": "1953-2019",
+   "accomplissements": [
+    {
+     "quand": "Années 1970",
+     "fait": "Apprend la danse et la musique zouloues auprès de travailleurs migrants."
+    },
+    {
+     "quand": "1979",
+     "fait": "Sort avec Sipho Mchunu le premier album de Juluka, groupe mixte."
+    },
+    {
+     "quand": "1987",
+     "fait": "Chante « Asimbonanga », en hommage à Mandela emprisonné."
+    }
+   ],
+   "heritage": "Sa musique a réuni des publics que la loi séparait.",
+   "source": "https://www.universalis.fr/encyclopedie/johnny-clegg/",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "makeba",
+   "nom": "Miriam Makeba",
+   "role": "Chanteuse",
+   "pays": "za",
+   "pays_nom": "Afrique du Sud",
+   "theme": "art",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Une voix d’Afrique du Sud entendue dans le monde entier.",
+   "dates": "1932-2008",
+   "accomplissements": [
+    {
+     "quand": "1963",
+     "fait": "Témoigne contre l’apartheid aux Nations unies. Son pays lui retire sa nationalité."
+    },
+    {
+     "quand": "1966",
+     "fait": "Reçoit un Grammy avec Harry Belafonte."
+    },
+    {
+     "quand": "1967",
+     "fait": "« Pata Pata » fait danser le monde entier."
+    }
+   ],
+   "heritage": "Après trente et un ans d’exil, elle est rentrée chez elle.",
+   "source": "https://sahistory.org.za/people/miriam-makeba",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "maathai",
+   "nom": "Wangari Maathai",
+   "role": "Militante écologiste",
+   "pays": "ke",
+   "pays_nom": "Kenya",
+   "theme": "ter",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Fondatrice du Mouvement de la ceinture verte, prix Nobel de la paix 2004.",
+   "dates": "1940-2011",
+   "accomplissements": [
+    {
+     "quand": "1977",
+     "fait": "Fonde le Mouvement de la ceinture verte avec des groupes de femmes."
+    },
+    {
+     "quand": "2004",
+     "fait": "Première Africaine à recevoir le prix Nobel de la paix."
+    },
+    {
+     "quand": "Au total",
+     "fait": "Plus de 51 millions d’arbres plantés au Kenya."
+    }
+   ],
+   "heritage": "Elle a lié la terre, la démocratie et la dignité des femmes.",
+   "source": "https://www.nobelprize.org/prizes/peace/2004/maathai/facts/",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "dibango",
+   "nom": "Manu Dibango",
+   "role": "Saxophoniste",
+   "pays": "cm",
+   "pays_nom": "Cameroun",
+   "theme": "art",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Auteur de « Soul Makossa », il a ouvert la voie aux musiques africaines dans le monde.",
+   "dates": "1933-2020",
+   "accomplissements": [
+    {
+     "quand": "1949",
+     "fait": "Envoyé étudier en France, il y découvre le jazz et le saxophone."
+    },
+    {
+     "quand": "1972",
+     "fait": "« Soul Makossa », face B d’un disque pour la Coupe d’Afrique, conquiert l’Amérique."
+    },
+    {
+     "quand": "2004",
+     "fait": "Nommé Artiste de l’UNESCO pour la paix."
+    }
+   ],
+   "heritage": "Il a ouvert la voie aux musiques africaines dans le monde.",
+   "source": "https://www.lavenir.net/cnt/dmf20200324_01460264",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "evora",
+   "nom": "Cesária Évora",
+   "role": "Chanteuse",
+   "pays": "cv",
+   "pays_nom": "Cap-Vert",
+   "theme": "art",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Elle a fait connaître la morna et le Cap-Vert dans le monde entier.",
+   "dates": "1941-2011",
+   "accomplissements": [
+    {
+     "quand": "1988",
+     "fait": "Enregistre à Paris « La Diva aux pieds nus », à 47 ans."
+    },
+    {
+     "quand": "1992",
+     "fait": "« Miss Perfumado » la fait connaître partout."
+    },
+    {
+     "quand": "2004",
+     "fait": "Reçoit un Grammy pour « Voz d’Amor »."
+    }
+   ],
+   "heritage": "Grâce à elle, le monde entier sait placer le Cap-Vert sur une carte.",
+   "source": "https://www.npr.org/2017/11/08/562575877/shocking-omissions-ces-ria-voras-ces-ria",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "achebe",
+   "nom": "Chinua Achebe",
+   "role": "Romancier",
+   "pays": "ng",
+   "pays_nom": "Nigeria",
+   "theme": "art",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Avec « Tout s’effondre », il a raconté l’Afrique depuis un village igbo, et non depuis l’Europe.",
+   "dates": "1930-2013",
+   "accomplissements": [
+    {
+     "quand": "1958",
+     "fait": "Publie « Tout s’effondre », raconté depuis un village igbo."
+    },
+    {
+     "quand": "1962",
+     "fait": "Premier éditeur de la collection African Writers, qui révèle toute une génération."
+    },
+    {
+     "quand": "Aujourd’hui",
+     "fait": "Son roman est traduit en plus de cinquante langues."
+    }
+   ],
+   "heritage": "Il a rendu aux Africains le récit de leur propre histoire.",
+   "source": "https://www.research.ed.ac.uk/en/publications/chinua-achebe/",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "marley",
+   "nom": "Bob Marley",
+   "role": "Chanteur",
+   "pays": "jm",
+   "pays_nom": "Jamaïque",
+   "theme": "art",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a fait connaître le reggae au monde entier, avec un message de dignité et d’unité.",
+   "dates": "1945-1981",
+   "accomplissements": [
+    {
+     "quand": "1977",
+     "fait": "L’album « Exodus » porte le reggae partout."
+    },
+    {
+     "quand": "1978",
+     "fait": "À Kingston, il fait se serrer la main de deux rivaux politiques, en plein concert."
+    },
+    {
+     "quand": "1980",
+     "fait": "Chante pour l’indépendance du Zimbabwe."
+    }
+   ],
+   "heritage": "Ses chansons parlent encore de dignité et d’unité africaine.",
+   "source": "https://www.bobmarley.com/history/",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "conde",
+   "nom": "Maryse Condé",
+   "role": "Romancière",
+   "pays": "gp",
+   "pays_nom": "Guadeloupe",
+   "theme": "art",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Avec « Ségou », elle a fait découvrir l’histoire d’un royaume africain à un large public.",
+   "dates": "1934-2024",
+   "accomplissements": [
+    {
+     "quand": "1984",
+     "fait": "« Ségou » raconte le royaume bambara à des lecteurs du monde entier."
+    },
+    {
+     "quand": "2004",
+     "fait": "Préside le Comité pour la mémoire de l’esclavage."
+    },
+    {
+     "quand": "2018",
+     "fait": "Reçoit à Stockholm le « Nobel alternatif » de littérature."
+    }
+   ],
+   "heritage": "La France commémore l’abolition le 10 mai, date proposée par le comité qu’elle présidait.",
+   "source": "https://www.elysee.fr/emmanuel-macron/2024/04/02/disparition-de-maryse-conde",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "yaa",
+   "nom": "Yaa Asantewaa",
+   "role": "Reine mère d’Ejisu",
+   "pays": "gh",
+   "pays_nom": "Ghana",
+   "theme": "res",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Reine mère, elle a conduit la guerre de 1900 pour protéger le Trône d’or des Ashanti.",
+   "dates": "Vers 1840-1921",
+   "accomplissements": [
+    {
+     "quand": "1896",
+     "fait": "Les Britanniques exilent le roi ashanti. Elle gouverne Ejisu."
+    },
+    {
+     "quand": "1900",
+     "fait": "Un gouverneur exige le Trône d’or. Elle appelle à se battre et mène la guerre."
+    },
+    {
+     "quand": "1921",
+     "fait": "Meurt en exil aux Seychelles. Le Trône n’a jamais été livré."
+    }
+   ],
+   "heritage": "Le royaume a gardé son âme : le Trône d’or.",
+   "source": "https://www.blackpast.org/global-african-history/yaa-asantewaa-mid-1800s-1921/",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "latdior",
+   "nom": "Lat Dior",
+   "role": "Damel du Cayor",
+   "pays": "sn",
+   "pays_nom": "Sénégal",
+   "theme": "res",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Roi du Cayor, il s’est opposé au chemin de fer qui préparait la conquête de son pays.",
+   "dates": "1842-1886",
+   "accomplissements": [
+    {
+     "quand": "1862",
+     "fait": "Devient damel, roi du Cayor, vers vingt ans."
+    },
+    {
+     "quand": "Dès 1881",
+     "fait": "Refuse la ligne Dakar-Saint-Louis, qui ouvre son pays aux troupes."
+    },
+    {
+     "quand": "1886",
+     "fait": "Tombe à la bataille de Dékhlé avec deux de ses fils."
+    }
+   ],
+   "heritage": "Héros national du Sénégal.",
+   "source": "https://au-senegal.com/lat-dior-dernier-damel-du-cayor,1567.html",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "ndate",
+   "nom": "Ndaté Yalla Mbodj",
+   "role": "Reine du Waalo",
+   "pays": "sn",
+   "pays_nom": "Sénégal",
+   "theme": "res",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Dernière grande reine du Waalo, elle a défendu son royaume face aux troupes de Faidherbe.",
+   "dates": "Vers 1810-1860",
+   "accomplissements": [
+    {
+     "quand": "1846",
+     "fait": "Succède à sa sœur à la tête du Waalo."
+    },
+    {
+     "quand": "Années 1850",
+     "fait": "Écrit aux gouverneurs français que cette terre est la sienne."
+    },
+    {
+     "quand": "1855",
+     "fait": "Son armée affronte celle de Faidherbe. Elle s’exile."
+    }
+   ],
+   "heritage": "La dernière grande reine du fleuve.",
+   "source": null,
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "aline",
+   "nom": "Aline Sitoé Diatta",
+   "role": "La Dame de Kabrousse",
+   "pays": "sn",
+   "pays_nom": "Sénégal",
+   "theme": "res",
+   "theme_2": null,
+   "allie": false,
+   "resume": "En Casamance, elle a opposé la désobéissance civile à l’impôt et aux cultures imposées.",
+   "dates": "1920-1944",
+   "accomplissements": [
+    {
+     "quand": "1942",
+     "fait": "Appelle à cultiver le riz plutôt que l’arachide imposée."
+    },
+    {
+     "quand": "Refus",
+     "fait": "Invite à ne plus payer l’impôt ni partir pour la guerre des autres."
+    },
+    {
+     "quand": "1943",
+     "fait": "Arrêtée et déportée. Elle meurt à Tombouctou l’année suivante."
+    }
+   ],
+   "heritage": "Une icône de la désobéissance pacifique.",
+   "source": "https://www.seneplus.com/opinions/aline-sitoe-diatta-heroine-de-la-desobeissance-civile",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "mangabell",
+   "nom": "Rudolf Douala Manga Bell",
+   "role": "Roi des Douala",
+   "pays": "cm",
+   "pays_nom": "Cameroun",
+   "theme": "res",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a défendu par le droit les terres de son peuple, et l’a payé de sa vie.",
+   "dates": "1873-1914",
+   "accomplissements": [
+    {
+     "quand": "1908",
+     "fait": "Devient roi des Douala, après des études en Allemagne."
+    },
+    {
+     "quand": "1913",
+     "fait": "S’oppose par la loi à l’expulsion de son peuple, et saisit le Parlement allemand."
+    },
+    {
+     "quand": "1914",
+     "fait": "Condamné et pendu le 8 août, avec Adolf Ngoso Din."
+    }
+   ],
+   "heritage": "L’Allemagne a reconnu son innocence.",
+   "source": "https://www.auswaertiges-amt.de/fr/newsroom/2670584-2670584",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "taytu",
+   "nom": "Taytu Betul",
+   "role": "Impératrice et stratège",
+   "pays": "et",
+   "pays_nom": "Éthiopie",
+   "theme": "res",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Conseillère et stratège, elle a contribué à la victoire d’Adoua contre l’Italie.",
+   "dates": "Vers 1851-1918",
+   "accomplissements": [
+    {
+     "quand": "1889",
+     "fait": "Refuse le traité par lequel l’Italie veut placer l’Éthiopie sous tutelle."
+    },
+    {
+     "quand": "Janvier 1896",
+     "fait": "Fait couper l’eau du fort italien de Mekele, qui se rend."
+    },
+    {
+     "quand": "1er mars 1896",
+     "fait": "Commande ses propres troupes à Adoua."
+    }
+   ],
+   "heritage": "L’Éthiopie est restée indépendante.",
+   "source": "https://blogs.loc.gov/international-collections/2022/03/taytu-betul-the-cunning-empress-of-ethiopia/",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "nehanda",
+   "nom": "Mbuya Nehanda",
+   "role": "Guide spirituelle shona",
+   "pays": "zw",
+   "pays_nom": "Zimbabwe",
+   "theme": "res",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Guide spirituelle, elle a inspiré le premier soulèvement contre la colonisation au Zimbabwe.",
+   "dates": "Vers 1840-1898",
+   "accomplissements": [
+    {
+     "quand": "Années 1890",
+     "fait": "Les colons prennent terres et bétail, et imposent une taxe sur les cases."
+    },
+    {
+     "quand": "1896",
+     "fait": "Elle inspire le premier soulèvement, le Chimurenga."
+    },
+    {
+     "quand": "1898",
+     "fait": "Jugée et pendue par l’administration coloniale."
+    }
+   ],
+   "heritage": "Son nom a porté la lutte jusqu’à l’indépendance du Zimbabwe.",
+   "source": "https://www.smithsonianmag.com/smart-news/zimbabwe-unveils-statue-anti-colonial-leader-mbuya-nehanda-180977835/",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "mkwawa",
+   "nom": "Mkwawa",
+   "role": "Chef des Hehe",
+   "pays": "tz",
+   "pays_nom": "Tanzanie",
+   "theme": "res",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Chef des Hehe, il a résisté sept ans à l’armée allemande.",
+   "dates": "Vers 1855-1898",
+   "accomplissements": [
+    {
+     "quand": "1891",
+     "fait": "Bat une colonne allemande à Lugalo."
+    },
+    {
+     "quand": "1894",
+     "fait": "Sa forteresse de Kalenga tombe. Il continue la guérilla."
+    },
+    {
+     "quand": "1898",
+     "fait": "Encerclé, il meurt sans se rendre."
+    }
+   ],
+   "heritage": "Une victoire que toute la région a racontée.",
+   "source": "https://wikiwand.com/en/articles/Chief_Mkwawa",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "fatma",
+   "nom": "Lalla Fatma N’Soumer",
+   "role": "Figure de la résistance kabyle",
+   "pays": "dz",
+   "pays_nom": "Algérie",
+   "theme": "res",
+   "theme_2": null,
+   "allie": false,
+   "resume": "À vingt-quatre ans, elle a mené la résistance de la Kabylie à la conquête française.",
+   "dates": "1830-1863",
+   "accomplissements": [
+    {
+     "quand": "1854",
+     "fait": "Entraîne les volontaires contre l’armée française en Kabylie."
+    },
+    {
+     "quand": "1857",
+     "fait": "Face à des dizaines de milliers de soldats, elle résiste encore."
+    },
+    {
+     "quand": "1857",
+     "fait": "Capturée, elle meurt en captivité à trente-trois ans."
+    }
+   ],
+   "heritage": "Elle reste l’une des grandes figures de la mémoire algérienne.",
+   "source": "https://chnm.gmu.edu/wwh/p/175.html",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "mekatilili",
+   "nom": "Mekatilili wa Menza",
+   "role": "Meneuse giriama",
+   "pays": "ke",
+   "pays_nom": "Kenya",
+   "theme": "res",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Elle a uni les Giriama contre le travail forcé et l’impôt colonial.",
+   "dates": "Vers 1840-1925",
+   "accomplissements": [
+    {
+     "quand": "1913",
+     "fait": "Parcourt les villages avec une danse funèbre, le kifudu, pour rassembler."
+    },
+    {
+     "quand": "Refus",
+     "fait": "Fait jurer de ne donner ni travailleurs ni impôts."
+    },
+    {
+     "quand": "Exil",
+     "fait": "Déportée à l’autre bout du pays, elle revient à pied."
+    }
+   ],
+   "heritage": "Le Kenya la fête chaque année à Malindi.",
+   "source": "https://fr.wikipedia.org/wiki/Mekatilili_wa_Menza",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "baibureh",
+   "nom": "Bai Bureh",
+   "role": "Chef et stratège",
+   "pays": "sl",
+   "pays_nom": "Sierra Leone",
+   "theme": "res",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a mené la révolte contre l’impôt colonial sur les habitations.",
+   "dates": "1840-1908",
+   "accomplissements": [
+    {
+     "quand": "1898",
+     "fait": "Les Britanniques taxent chaque case. Il refuse de payer."
+    },
+    {
+     "quand": "1898",
+     "fait": "Tient tête pendant des mois, par la guérilla."
+    },
+    {
+     "quand": "1905",
+     "fait": "Revient d’exil et retrouve son peuple."
+    }
+   ],
+   "heritage": "Son visage a figuré sur les billets de Sierra Leone.",
+   "source": "https://fr.wikipedia.org/wiki/Bai_Bureh",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "amanirenas",
+   "nom": "Amanirenas",
+   "role": "Reine candace de Koush",
+   "pays": "sd",
+   "pays_nom": "Soudan",
+   "theme": "res",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Reine de Koush, elle a combattu Rome et obtenu une paix négociée.",
+   "dates": "Ier siècle av. J.-C.",
+   "accomplissements": [
+    {
+     "quand": "Vers -25",
+     "fait": "Ses armées prennent des villes tenues par Rome au sud de l’Égypte."
+    },
+    {
+     "quand": "La riposte",
+     "fait": "Rome attaque Napata. Elle repart au combat."
+    },
+    {
+     "quand": "Vers -21",
+     "fait": "L’empereur Auguste accepte la paix et annule le tribut."
+    }
+   ],
+   "heritage": "Une frontière que Rome n’a plus franchie.",
+   "source": "https://fr.wikipedia.org/wiki/Amanirenas",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "mukhtar",
+   "nom": "Omar al-Mukhtar",
+   "role": "Maître d’école coranique",
+   "pays": "ly",
+   "pays_nom": "Libye",
+   "theme": "res",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Maître d’école, il a dirigé pendant vingt ans la résistance libyenne à l’Italie.",
+   "dates": "1858-1931",
+   "accomplissements": [
+    {
+     "quand": "Avant 1911",
+     "fait": "Enseigne le Coran en Cyrénaïque."
+    },
+    {
+     "quand": "Vingt ans",
+     "fait": "Mène la résistance à la colonisation italienne, à cheval, dans la montagne Verte."
+    },
+    {
+     "quand": "1931",
+     "fait": "Pris à plus de soixante-dix ans, pendu devant les siens."
+    }
+   ],
+   "heritage": "Son portrait reste celui de la dignité libyenne.",
+   "source": "https://www.executedtoday.com/?p=20937",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "witbooi",
+   "nom": "Hendrik Witbooi",
+   "role": "Chef nama",
+   "pays": "na",
+   "pays_nom": "Namibie",
+   "theme": "res",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Chef de guerre et homme de lettres, il a résisté à la colonisation allemande.",
+   "dates": "Vers 1830-1905",
+   "accomplissements": [
+    {
+     "quand": "1889",
+     "fait": "Écrit aux Allemands que l’Afrique appartient aux Africains."
+    },
+    {
+     "quand": "1893",
+     "fait": "Son village de Hornkranz est attaqué. Il survit et résiste."
+    },
+    {
+     "quand": "1905",
+     "fait": "Tué au combat, à près de soixante-quinze ans."
+    }
+   ],
+   "heritage": "Ses lettres sont inscrites au registre Mémoire du monde de l’UNESCO.",
+   "source": "https://www.namibian.com.na/remembering-hornkranz/",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "sarraounia",
+   "nom": "Sarraounia Mangou",
+   "role": "Reine de Lougou",
+   "pays": "ne",
+   "pays_nom": "Niger",
+   "theme": "res",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Elle a refusé de se soumettre à la colonne Voulet-Chanoine, en 1899.",
+   "dates": "Fin du XIXe siècle",
+   "accomplissements": [
+    {
+     "quand": "Avant",
+     "fait": "Cheffe politique et religieuse des Azna."
+    },
+    {
+     "quand": "1899",
+     "fait": "La colonne Voulet-Chanoine avance en brûlant les villages. Elle refuse de se soumettre."
+    },
+    {
+     "quand": "Lougou",
+     "fait": "Elle livre bataille, puis harcèle la colonne depuis la brousse."
+    }
+   ],
+   "heritage": "Un roman et un film portent son nom.",
+   "source": null,
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "moshoeshoe",
+   "nom": "Moshoeshoe Ier",
+   "role": "Roi des Basotho",
+   "pays": "ls",
+   "pays_nom": "Lesotho",
+   "theme": "res",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Fondateur du peuple basotho, il a protégé son pays par les armes et la diplomatie.",
+   "dates": "Vers 1786-1870",
+   "accomplissements": [
+    {
+     "quand": "1824",
+     "fait": "Installe son peuple et des réfugiés sur la montagne de Thaba Bosiu."
+    },
+    {
+     "quand": "Des années",
+     "fait": "Repousse les attaques, et préfère négocier quand il le peut."
+    },
+    {
+     "quand": "1868",
+     "fait": "Obtient une protection qui empêche l’annexion par les Boers."
+    }
+   ],
+   "heritage": "Le Lesotho existe encore grâce à lui.",
+   "source": "https://www.thecollector.com/lesotho-history-africa-mountain-kingdom/",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "samory",
+   "nom": "Samory Touré",
+   "role": "Fondateur de l’empire du Wassoulou",
+   "pays": "gn",
+   "pays_nom": "Guinée",
+   "theme": "res",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a tenu tête à l’armée française pendant seize ans. Son rôle dans l’esclavage est aussi rappelé.",
+   "dates": "Vers 1830-1900",
+   "accomplissements": [
+    {
+     "quand": "1882",
+     "fait": "Affronte pour la première fois les troupes françaises."
+    },
+    {
+     "quand": "1892-1893",
+     "fait": "Déplace son État vers l’est pour poursuivre la lutte, avec une armée réorganisée et ses propres ateliers d’armes."
+    },
+    {
+     "quand": "1898",
+     "fait": "Capturé le 29 septembre, il meurt en exil au Gabon deux ans plus tard."
+    }
+   ],
+   "heritage": "Une figure majeure de la résistance ouest-africaine.",
+   "source": "https://www.herodote.net/29_septembre_1898-evenement-18980929.php",
+   "nuance": "Pour financer la guerre, Samory a fait vendre des captifs, et ses troupes ont détruit la ville de Kong en 1897. Des régions entières en gardent un souvenir douloureux. Les historiens étudient ensemble le résistant et le conquérant.",
+   "verifie": false
+  },
+  {
+   "id": "behanzin",
+   "nom": "Béhanzin",
+   "role": "Roi du Danhomè",
+   "pays": "bj",
+   "pays_nom": "Bénin",
+   "theme": "res",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Dernier roi indépendant du Danhomè, il a combattu la conquête française. Son royaume avait aussi pratiqué la traite.",
+   "dates": "Vers 1844-1906",
+   "accomplissements": [
+    {
+     "quand": "1890",
+     "fait": "Monte sur le trône et refuse de céder Cotonou."
+    },
+    {
+     "quand": "1892",
+     "fait": "Affronte les troupes du colonel Dodds, avec son armée et ses guerrières, les Agojié."
+    },
+    {
+     "quand": "1894",
+     "fait": "Se rend en janvier. Exilé en Martinique puis en Algérie, il ne reverra pas son pays."
+    }
+   ],
+   "heritage": "Le Bénin honore en lui le refus de se soumettre.",
+   "source": "https://www.universalis.fr/encyclopedie/behanzin/",
+   "nuance": "Le Danhomè s’est enrichi par la vente de captifs pris chez ses voisins, une histoire antérieure à Béhanzin mais qui a marqué son règne. Rappeler sa résistance n’efface pas cette mémoire.",
+   "verifie": false
+  },
+  {
+   "id": "equiano",
+   "nom": "Olaudah Equiano",
+   "role": "Écrivain et abolitionniste",
+   "pays": "ng",
+   "pays_nom": "Nigeria",
+   "theme": "abo",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Son récit a fait entendre la voix d’un homme réduit en esclavage dans toute l’Angleterre.",
+   "dates": "Vers 1745-1797",
+   "accomplissements": [
+    {
+     "quand": "1766",
+     "fait": "Rachète sa liberté."
+    },
+    {
+     "quand": "1789",
+     "fait": "Publie le récit de sa vie, lu dans tout le pays."
+    },
+    {
+     "quand": "1807",
+     "fait": "Dix ans après sa mort, le Royaume-Uni interdit la traite."
+    }
+   ],
+   "heritage": "Témoigner a été son combat.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Olaudah%20Equiano",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "douglass",
+   "nom": "Frederick Douglass",
+   "role": "Orateur et abolitionniste",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "abo",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Né esclave, il est devenu l’une des grandes voix de la liberté aux États-Unis.",
+   "dates": "1818-1895",
+   "accomplissements": [
+    {
+     "quand": "1838",
+     "fait": "S’échappe du Maryland."
+    },
+    {
+     "quand": "1845",
+     "fait": "Publie le récit de sa vie."
+    },
+    {
+     "quand": "1847",
+     "fait": "Fonde le journal « The North Star »."
+    }
+   ],
+   "heritage": "Il a aussi défendu le vote des femmes.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Frederick%20Douglass",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "truth",
+   "nom": "Sojourner Truth",
+   "role": "Oratrice, liberté et droits des femmes",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "abo",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Elle a parlé d’une même voix contre l’esclavage et pour les droits des femmes.",
+   "dates": "Vers 1797-1883",
+   "accomplissements": [
+    {
+     "quand": "1826",
+     "fait": "Quitte la ferme où elle est asservie, avec sa plus jeune fille."
+    },
+    {
+     "quand": "1828",
+     "fait": "Obtient en justice le retour de son fils, vendu illégalement."
+    },
+    {
+     "quand": "1851",
+     "fait": "Prend la parole à Akron, dans l’Ohio, pour les droits des femmes."
+    }
+   ],
+   "heritage": "Une des premières femmes noires à gagner un tel procès.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Sojourner%20Truth",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "nanny",
+   "nom": "Nanny des Marrons",
+   "role": "Cheffe marronne",
+   "pays": "jm",
+   "pays_nom": "Jamaïque",
+   "theme": "abo",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Elle a guidé les Marrons du vent dans les Montagnes bleues de Jamaïque.",
+   "dates": "XVIIIe siècle",
+   "accomplissements": [
+    {
+     "quand": "Années 1730",
+     "fait": "Organise la défense des Marrons du vent."
+    },
+    {
+     "quand": "1740",
+     "fait": "Sa communauté obtient des terres par un traité."
+    },
+    {
+     "quand": "Années 1970",
+     "fait": "Devient héroïne nationale de la Jamaïque."
+    }
+   ],
+   "heritage": "Son portrait figure sur un billet jamaïcain.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Nanny%20des%20Marrons",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "zumbi",
+   "nom": "Zumbi dos Palmares",
+   "role": "Chef du quilombo de Palmares",
+   "pays": "br",
+   "pays_nom": "Brésil",
+   "theme": "abo",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a défendu Palmares, la plus grande communauté libre fondée au Brésil par des personnes échappées de l’esclavage.",
+   "dates": "1655-1695",
+   "accomplissements": [
+    {
+     "quand": "Vers 1678",
+     "fait": "Prend la tête de Palmares."
+    },
+    {
+     "quand": "1694",
+     "fait": "La capitale du quilombo tombe après un long siège."
+    },
+    {
+     "quand": "1695",
+     "fait": "Meurt le 20 novembre, date aujourd’hui dédiée à la conscience noire au Brésil."
+    }
+   ],
+   "heritage": "Son nom est devenu un symbole de liberté.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Zumbi%20dos%20Palmares",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "delgres",
+   "nom": "Louis Delgrès",
+   "role": "Officier",
+   "pays": "gp",
+   "pays_nom": "Guadeloupe",
+   "theme": "abo",
+   "theme_2": null,
+   "allie": false,
+   "resume": "En Guadeloupe, il a pris les armes contre le rétablissement de l’esclavage.",
+   "dates": "1766-1802",
+   "accomplissements": [
+    {
+     "quand": "1766",
+     "fait": "Naît à Saint-Pierre, en Martinique."
+    },
+    {
+     "quand": "1802",
+     "fait": "Le 10 mai, sa proclamation en appelle à l’univers entier."
+    },
+    {
+     "quand": "1998",
+     "fait": "Une inscription lui rend hommage au Panthéon, à Paris."
+    }
+   ],
+   "heritage": "La Guadeloupe honore sa mémoire chaque mois de mai.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Louis%20Delgr%C3%A8s",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "belair",
+   "nom": "Sanité Bélair",
+   "role": "Combattante de l’indépendance",
+   "pays": "ht",
+   "pays_nom": "Haïti",
+   "theme": "abo",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Officière de l’armée de Toussaint Louverture, elle a combattu pour la liberté d’Haïti.",
+   "dates": "1781-1802",
+   "accomplissements": [
+    {
+     "quand": "1802",
+     "fait": "Combat l’expédition envoyée par Bonaparte."
+    },
+    {
+     "quand": "1802",
+     "fait": "Est exécutée le 5 octobre, sans renier son engagement."
+    },
+    {
+     "quand": "2004",
+     "fait": "Son portrait paraît sur le billet de dix gourdes."
+    }
+   ],
+   "heritage": "Haïti la compte parmi ses héroïnes.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Sanit%C3%A9%20B%C3%A9lair",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "yanga",
+   "nom": "Gaspar Yanga",
+   "role": "Fondateur d’une ville libre",
+   "pays": "mx",
+   "pays_nom": "Mexique",
+   "theme": "abo",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Près de Veracruz, il a mené une communauté libre jusqu’à sa reconnaissance.",
+   "dates": "XVIe-XVIIe siècle",
+   "accomplissements": [
+    {
+     "quand": "Vers 1570",
+     "fait": "Se réfugie dans les montagnes de Veracruz."
+    },
+    {
+     "quand": "1609",
+     "fait": "Résiste à l’expédition envoyée par le vice-roi."
+    },
+    {
+     "quand": "Vers 1618",
+     "fait": "Sa communauté obtient sa reconnaissance."
+    }
+   ],
+   "heritage": "La ville de Yanga, au Mexique, porte son nom.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Gaspar%20Yanga",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "sharpe",
+   "nom": "Samuel Sharpe",
+   "role": "Prédicateur",
+   "pays": "jm",
+   "pays_nom": "Jamaïque",
+   "theme": "abo",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a organisé une grande grève de Noël contre l’esclavage en Jamaïque.",
+   "dates": "1801-1832",
+   "accomplissements": [
+    {
+     "quand": "1831",
+     "fait": "Appelle à cesser le travail après Noël."
+    },
+    {
+     "quand": "1832",
+     "fait": "Est exécuté à Montego Bay."
+    },
+    {
+     "quand": "1833",
+     "fait": "Le Parlement britannique vote l’abolition."
+    }
+   ],
+   "heritage": "Héros national de la Jamaïque.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Samuel%20Sharpe",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "gama",
+   "nom": "Luís Gama",
+   "role": "Avocat des esclaves",
+   "pays": "br",
+   "pays_nom": "Brésil",
+   "theme": "abo",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Autodidacte, il a obtenu devant les tribunaux la liberté de centaines de personnes.",
+   "dates": "1830-1882",
+   "accomplissements": [
+    {
+     "quand": "1840",
+     "fait": "Né libre, il est vendu à dix ans."
+    },
+    {
+     "quand": "1848",
+     "fait": "Retrouve sa liberté."
+    },
+    {
+     "quand": "Années 1870",
+     "fait": "Fait libérer plus de cinq cents personnes en justice."
+    }
+   ],
+   "heritage": "Le Brésil l’a reconnu avocat à titre posthume.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Lu%C3%ADs%20Gama",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "wheatley",
+   "nom": "Phillis Wheatley",
+   "role": "Poète",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "art",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Déportée enfant, elle a publié le premier recueil de poèmes d’une Afro-Américaine.",
+   "dates": "Vers 1753-1784",
+   "accomplissements": [
+    {
+     "quand": "1761",
+     "fait": "Arrive à Boston, déportée d’Afrique de l’Ouest."
+    },
+    {
+     "quand": "1773",
+     "fait": "Son recueil paraît à Londres."
+    },
+    {
+     "quand": "1773",
+     "fait": "Obtient la liberté peu après."
+    }
+   ],
+   "heritage": "Sa plume a fait mentir les préjugés de son siècle.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Phillis%20Wheatley",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "nkrumah",
+   "nom": "Kwame Nkrumah",
+   "role": "Premier président",
+   "pays": "gh",
+   "pays_nom": "Ghana",
+   "theme": "ind",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a conduit le Ghana à l’indépendance et porté l’idée d’une Afrique unie.",
+   "dates": "1909-1972",
+   "accomplissements": [
+    {
+     "quand": "1957",
+     "fait": "Proclame l’indépendance, le 6 mars."
+    },
+    {
+     "quand": "1960",
+     "fait": "Devient président de la République."
+    },
+    {
+     "quand": "1963",
+     "fait": "Participe à la fondation de l’Organisation de l’unité africaine."
+    }
+   ],
+   "heritage": "Son rêve d’unité inspire encore le continent.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Kwame%20Nkrumah",
+   "nuance": "Son pouvoir s’est durci avec le temps : parti unique et opposants emprisonnés. Il est renversé en 1966. Les historiens tiennent ensemble le libérateur et le dirigeant.",
+   "verifie": false
+  },
+  {
+   "id": "lumumba",
+   "nom": "Patrice Lumumba",
+   "role": "Premier chef du gouvernement",
+   "pays": "cd",
+   "pays_nom": "République démocratique du Congo",
+   "theme": "ind",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Voix de l’indépendance du Congo, il a payé son engagement de sa vie.",
+   "dates": "1925-1961",
+   "accomplissements": [
+    {
+     "quand": "1958",
+     "fait": "Participe à la fondation du Mouvement national congolais."
+    },
+    {
+     "quand": "1960",
+     "fait": "Devient le premier chef du gouvernement du Congo indépendant."
+    },
+    {
+     "quand": "1961",
+     "fait": "Est assassiné le 17 janvier."
+    }
+   ],
+   "heritage": "Sa mémoire dépasse les frontières du Congo.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Patrice%20Lumumba",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "cabral",
+   "nom": "Amílcar Cabral",
+   "role": "Agronome et penseur",
+   "pays": "gw",
+   "pays_nom": "Guinée-Bissau",
+   "theme": "ind",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a mené la lutte de la Guinée-Bissau et du Cap-Vert en plaçant la culture au cœur de la liberté.",
+   "dates": "1924-1973",
+   "accomplissements": [
+    {
+     "quand": "1956",
+     "fait": "Participe à la fondation du PAIGC."
+    },
+    {
+     "quand": "1973",
+     "fait": "Est assassiné à Conakry le 20 janvier."
+    },
+    {
+     "quand": "1973",
+     "fait": "En septembre, la Guinée-Bissau proclame son indépendance."
+    }
+   ],
+   "heritage": "Ses écrits sur la culture sont étudiés partout.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Am%C3%ADlcar%20Cabral",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "nyerere",
+   "nom": "Julius Nyerere",
+   "role": "Enseignant et premier président",
+   "pays": "tz",
+   "pays_nom": "Tanzanie",
+   "theme": "ind",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Enseignant, il a fait du kiswahili et de l’école les fondations de son pays.",
+   "dates": "1922-1999",
+   "accomplissements": [
+    {
+     "quand": "1961",
+     "fait": "Conduit le Tanganyika à l’indépendance."
+    },
+    {
+     "quand": "1967",
+     "fait": "Présente la Déclaration d’Arusha."
+    },
+    {
+     "quand": "1985",
+     "fait": "Quitte le pouvoir de lui-même."
+    }
+   ],
+   "heritage": "On l’appelle encore Mwalimu, le maître d’école.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Julius%20Nyerere",
+   "nuance": "La création des villages collectifs a déplacé des populations, parfois de force, et l’économie en a souffert. Il l’a lui-même reconnu en partie.",
+   "verifie": false
+  },
+  {
+   "id": "ransome",
+   "nom": "Funmilayo Ransome-Kuti",
+   "role": "Enseignante et militante",
+   "pays": "ng",
+   "pays_nom": "Nigeria",
+   "theme": "ind",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Elle a rassemblé des milliers de femmes contre les impôts injustes et pour leurs droits.",
+   "dates": "1900-1978",
+   "accomplissements": [
+    {
+     "quand": "Années 1940",
+     "fait": "Fonde l’Union des femmes d’Abeokuta."
+    },
+    {
+     "quand": "1947",
+     "fait": "Défend à Londres la cause des Nigérianes."
+    },
+    {
+     "quand": "1949",
+     "fait": "Le souverain d’Abeokuta abdique après leurs protestations."
+    }
+   ],
+   "heritage": "Les marchés furent sa première tribune.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Funmilayo%20Ransome-Kuti",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "aoua",
+   "nom": "Aoua Kéita",
+   "role": "Sage-femme et militante",
+   "pays": "ml",
+   "pays_nom": "Mali",
+   "theme": "ind",
+   "theme_2": null,
+   "allie": false,
+   "resume": "De maternité en maternité, elle a mobilisé les femmes pour l’indépendance du Mali.",
+   "dates": "1912-1980",
+   "accomplissements": [
+    {
+     "quand": "1946",
+     "fait": "S’engage au Rassemblement démocratique africain."
+    },
+    {
+     "quand": "1959",
+     "fait": "Est élue députée."
+    },
+    {
+     "quand": "1975",
+     "fait": "Publie son récit, « Femme d’Afrique »."
+    }
+   ],
+   "heritage": "Elle a raconté elle-même son combat.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Aoua%20K%C3%A9ita",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "umnyobe",
+   "nom": "Ruben Um Nyobè",
+   "role": "Syndicaliste",
+   "pays": "cm",
+   "pays_nom": "Cameroun",
+   "theme": "ind",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a plaidé devant les Nations unies pour l’indépendance et la réunification du Cameroun.",
+   "dates": "1913-1958",
+   "accomplissements": [
+    {
+     "quand": "1948",
+     "fait": "Devient secrétaire général de l’UPC."
+    },
+    {
+     "quand": "1952",
+     "fait": "Prend la parole aux Nations unies."
+    },
+    {
+     "quand": "1958",
+     "fait": "Est tué le 13 septembre dans le maquis."
+    }
+   ],
+   "heritage": "Le Cameroun l’a réhabilité comme héros national en 1991.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Ruben%20Um%20Nyob%C3%A8",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "mondlane",
+   "nom": "Eduardo Mondlane",
+   "role": "Sociologue",
+   "pays": "mz",
+   "pays_nom": "Mozambique",
+   "theme": "ind",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Universitaire, il a uni les mouvements qui voulaient libérer le Mozambique.",
+   "dates": "1920-1969",
+   "accomplissements": [
+    {
+     "quand": "1960",
+     "fait": "Obtient son doctorat aux États-Unis."
+    },
+    {
+     "quand": "1962",
+     "fait": "Devient le premier président du FRELIMO."
+    },
+    {
+     "quand": "1969",
+     "fait": "Est assassiné à Dar es-Salaam."
+    }
+   ],
+   "heritage": "L’université de Maputo porte son nom.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Eduardo%20Mondlane",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "boganda",
+   "nom": "Barthélemy Boganda",
+   "role": "Père de l’indépendance",
+   "pays": "cf",
+   "pays_nom": "République centrafricaine",
+   "theme": "ind",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a défendu la dignité de chacun avec une devise : tout être humain est une personne.",
+   "dates": "1910-1959",
+   "accomplissements": [
+    {
+     "quand": "1946",
+     "fait": "Est élu député."
+    },
+    {
+     "quand": "1958",
+     "fait": "Proclame la République centrafricaine."
+    },
+    {
+     "quand": "1959",
+     "fait": "Meurt dans un accident d’avion."
+    }
+   ],
+   "heritage": "Il rêvait d’une Afrique centrale unie.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Barth%C3%A9lemy%20Boganda",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "olympio",
+   "nom": "Sylvanus Olympio",
+   "role": "Premier président",
+   "pays": "tg",
+   "pays_nom": "Togo",
+   "theme": "ind",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a porté la cause du Togo jusqu’aux Nations unies avant de conduire son indépendance.",
+   "dates": "1902-1963",
+   "accomplissements": [
+    {
+     "quand": "1947",
+     "fait": "Plaide la cause de son peuple aux Nations unies."
+    },
+    {
+     "quand": "1960",
+     "fait": "Proclame l’indépendance, le 27 avril."
+    },
+    {
+     "quand": "1961",
+     "fait": "Est élu président."
+    }
+   ],
+   "heritage": "Il fut assassiné à Lomé en 1963.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Sylvanus%20Olympio",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "sankara",
+   "nom": "Thomas Sankara",
+   "role": "Président",
+   "pays": "bf",
+   "pays_nom": "Burkina Faso",
+   "theme": "ind",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a fait planter des millions d’arbres, vacciner les enfants et avancer les droits des femmes.",
+   "dates": "1949-1987",
+   "accomplissements": [
+    {
+     "quand": "1984",
+     "fait": "La Haute-Volta devient le Burkina Faso."
+    },
+    {
+     "quand": "1984",
+     "fait": "Une vaste campagne vaccine des enfants par centaines de milliers."
+    },
+    {
+     "quand": "1987",
+     "fait": "Est tué le 15 octobre."
+    }
+   ],
+   "heritage": "Sa sobriété reste un exemple souvent cité.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Thomas%20Sankara",
+   "nuance": "Il est arrivé au pouvoir par un coup d’État en 1983. Des syndicalistes et des opposants ont été sanctionnés ou emprisonnés sous son gouvernement.",
+   "verifie": false
+  },
+  {
+   "id": "garvey",
+   "nom": "Marcus Garvey",
+   "role": "Éditeur et panafricaniste",
+   "pays": "jm",
+   "pays_nom": "Jamaïque",
+   "theme": "ega",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a donné à des millions de personnes la fierté de leurs origines africaines.",
+   "dates": "1887-1940",
+   "accomplissements": [
+    {
+     "quand": "1914",
+     "fait": "Fonde l’UNIA à Kingston."
+    },
+    {
+     "quand": "1918",
+     "fait": "Lance le journal « Negro World »."
+    },
+    {
+     "quand": "1964",
+     "fait": "Devient le premier héros national de la Jamaïque."
+    }
+   ],
+   "heritage": "Son message a traversé l’Atlantique.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Marcus%20Garvey",
+   "nuance": "Certaines de ses alliances et de ses idées sur la séparation des peuples ont été critiquées, y compris par d’autres militants noirs.",
+   "verifie": false
+  },
+  {
+   "id": "dubois",
+   "nom": "W. E. B. Du Bois",
+   "role": "Sociologue et historien",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "ega",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a étudié la société pour mieux combattre l’injustice, et réuni les peuples noirs du monde.",
+   "dates": "1868-1963",
+   "accomplissements": [
+    {
+     "quand": "1895",
+     "fait": "Premier Afro-Américain docteur de Harvard."
+    },
+    {
+     "quand": "1903",
+     "fait": "Publie « Les Âmes du peuple noir »."
+    },
+    {
+     "quand": "1909",
+     "fait": "Participe à la fondation de la NAACP."
+    }
+   ],
+   "heritage": "Il repose à Accra, au Ghana.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=W.%20E.%20B.%20Du%20Bois",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "wells",
+   "nom": "Ida B. Wells",
+   "role": "Journaliste",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "civ",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Ses enquêtes ont révélé au monde les lynchages aux États-Unis.",
+   "dates": "1862-1931",
+   "accomplissements": [
+    {
+     "quand": "1892",
+     "fait": "Commence ses enquêtes, au péril de sa vie."
+    },
+    {
+     "quand": "1909",
+     "fait": "Participe à la fondation de la NAACP."
+    },
+    {
+     "quand": "2020",
+     "fait": "Reçoit un prix Pulitzer spécial à titre posthume."
+    }
+   ],
+   "heritage": "Une pionnière du journalisme d’enquête.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Ida%20B.%20Wells",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "king",
+   "nom": "Martin Luther King",
+   "role": "Pasteur",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "civ",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a mené sans violence le combat pour les droits civiques.",
+   "dates": "1929-1968",
+   "accomplissements": [
+    {
+     "quand": "1955",
+     "fait": "Conduit le boycott des bus de Montgomery."
+    },
+    {
+     "quand": "1963",
+     "fait": "Parle de son rêve devant 250 000 personnes à Washington."
+    },
+    {
+     "quand": "1964",
+     "fait": "Reçoit le prix Nobel de la paix."
+    }
+   ],
+   "heritage": "Un jour férié honore sa mémoire aux États-Unis.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Martin%20Luther%20King",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "cesaire",
+   "nom": "Aimé Césaire",
+   "role": "Poète et maire",
+   "pays": "mq",
+   "pays_nom": "Martinique",
+   "theme": "art",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Avec la négritude, il a rendu sa voix à la fierté noire.",
+   "dates": "1913-2008",
+   "accomplissements": [
+    {
+     "quand": "1939",
+     "fait": "Publie « Cahier d’un retour au pays natal »."
+    },
+    {
+     "quand": "1945",
+     "fait": "Est élu maire de Fort-de-France."
+    },
+    {
+     "quand": "1950",
+     "fait": "Publie « Discours sur le colonialisme »."
+    }
+   ],
+   "heritage": "Une plaque l’honore au Panthéon.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Aim%C3%A9%20C%C3%A9saire",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "saintgeorge",
+   "nom": "Le chevalier de Saint-George",
+   "role": "Compositeur et escrimeur",
+   "pays": "gp",
+   "pays_nom": "Guadeloupe",
+   "theme": "art",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Né en Guadeloupe d’une mère esclave, il est devenu l’un des grands musiciens de Paris.",
+   "dates": "1745-1799",
+   "accomplissements": [
+    {
+     "quand": "1773",
+     "fait": "Dirige le Concert des Amateurs."
+    },
+    {
+     "quand": "1777",
+     "fait": "Présente son premier opéra."
+    },
+    {
+     "quand": "1792",
+     "fait": "Commande une légion d’hommes de couleur."
+    }
+   ],
+   "heritage": "Ses concertos sont de nouveau joués.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Le%20chevalier%20de%20Saint-George",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "morrison",
+   "nom": "Toni Morrison",
+   "role": "Romancière",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "art",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Elle a placé la vie des Afro-Américains au centre de la littérature mondiale.",
+   "dates": "1931-2019",
+   "accomplissements": [
+    {
+     "quand": "1970",
+     "fait": "Publie son premier roman."
+    },
+    {
+     "quand": "1987",
+     "fait": "Publie « Beloved »."
+    },
+    {
+     "quand": "1993",
+     "fait": "Première femme noire prix Nobel de littérature."
+    }
+   ],
+   "heritage": "Ses livres sont lus dans le monde entier.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Toni%20Morrison",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "soyinka",
+   "nom": "Wole Soyinka",
+   "role": "Dramaturge",
+   "pays": "ng",
+   "pays_nom": "Nigeria",
+   "theme": "art",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Premier Africain noir à recevoir le prix Nobel de littérature.",
+   "dates": "Né en 1934",
+   "accomplissements": [
+    {
+     "quand": "1960",
+     "fait": "Une de ses pièces accompagne l’indépendance du Nigeria."
+    },
+    {
+     "quand": "1967",
+     "fait": "Est emprisonné pour avoir appelé à la paix."
+    },
+    {
+     "quand": "1986",
+     "fait": "Reçoit le prix Nobel."
+    }
+   ],
+   "heritage": "Il a toujours écrit contre l’oppression.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Wole%20Soyinka",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "sembene",
+   "nom": "Ousmane Sembène",
+   "role": "Écrivain et cinéaste",
+   "pays": "sn",
+   "pays_nom": "Sénégal",
+   "theme": "art",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Docker devenu romancier, il a ouvert la voie au cinéma africain.",
+   "dates": "1923-2007",
+   "accomplissements": [
+    {
+     "quand": "1960",
+     "fait": "Publie « Les Bouts de bois de Dieu »."
+    },
+    {
+     "quand": "1966",
+     "fait": "Réalise « La Noire de… »."
+    },
+    {
+     "quand": "2004",
+     "fait": "Est primé à Cannes pour « Moolaadé »."
+    }
+   ],
+   "heritage": "Il filmait en wolof, pour être compris des siens.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Ousmane%20Semb%C3%A8ne",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "albius",
+   "nom": "Edmond Albius",
+   "role": "Botaniste",
+   "pays": "re",
+   "pays_nom": "La Réunion",
+   "theme": "inn",
+   "theme_2": null,
+   "allie": false,
+   "resume": "À douze ans, encore esclave, il a trouvé le geste qui permet de cultiver la vanille.",
+   "dates": "1829-1880",
+   "accomplissements": [
+    {
+     "quand": "1841",
+     "fait": "Féconde à la main une fleur de vanillier."
+    },
+    {
+     "quand": "1848",
+     "fait": "À l’abolition, il reçoit le nom d’Albius."
+    },
+    {
+     "quand": "1880",
+     "fait": "Meurt dans la pauvreté, sans avoir profité de sa découverte."
+    }
+   ],
+   "heritage": "Son geste est encore utilisé dans le monde entier.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Edmond%20Albius",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "latimer",
+   "nom": "Lewis Latimer",
+   "role": "Inventeur et dessinateur",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "inn",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a rendu l’ampoule électrique plus durable et moins chère.",
+   "dates": "1848-1928",
+   "accomplissements": [
+    {
+     "quand": "1876",
+     "fait": "Dessine des plans pour le brevet du téléphone de Bell."
+    },
+    {
+     "quand": "1882",
+     "fait": "Brevète un procédé de fabrication des filaments de carbone."
+    },
+    {
+     "quand": "1884",
+     "fait": "Rejoint les équipes d’Edison."
+    }
+   ],
+   "heritage": "La lumière est entrée dans les foyers, un peu grâce à lui.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Lewis%20Latimer",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "gmorgan",
+   "nom": "Garrett Morgan",
+   "role": "Inventeur",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "inn",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Un masque pour respirer dans la fumée, un signal pour mieux circuler : il pensait à protéger les autres.",
+   "dates": "1877-1963",
+   "accomplissements": [
+    {
+     "quand": "1914",
+     "fait": "Brevète un masque de protection."
+    },
+    {
+     "quand": "1916",
+     "fait": "S’en sert pour secourir des ouvriers sous le lac Érié."
+    },
+    {
+     "quand": "1923",
+     "fait": "Brevète un signal routier à trois positions."
+    }
+   ],
+   "heritage": "Ses idées ont inspiré la sécurité moderne.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Garrett%20Morgan",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "mccoy",
+   "nom": "Elijah McCoy",
+   "role": "Ingénieur",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "inn",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Son graisseur automatique évitait aux trains de s’arrêter pour l’entretien.",
+   "dates": "1844-1929",
+   "accomplissements": [
+    {
+     "quand": "1844",
+     "fait": "Naît au Canada de parents ayant fui l’esclavage."
+    },
+    {
+     "quand": "1872",
+     "fait": "Brevète son graisseur automatique."
+    },
+    {
+     "quand": "1920",
+     "fait": "Crée sa propre entreprise."
+    }
+   ],
+   "heritage": "Il a déposé plus de cinquante brevets.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Elijah%20McCoy",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "gwoods",
+   "nom": "Granville Woods",
+   "role": "Ingénieur",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "inn",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a permis aux trains de communiquer entre eux pour éviter les collisions.",
+   "dates": "1856-1910",
+   "accomplissements": [
+    {
+     "quand": "1884",
+     "fait": "Dépose son premier brevet."
+    },
+    {
+     "quand": "1887",
+     "fait": "Brevète un télégraphe pour les trains en marche."
+    },
+    {
+     "quand": "1901",
+     "fait": "Brevète une alimentation électrique pour les lignes de métro."
+    }
+   ],
+   "heritage": "Ses travaux ont servi les transports modernes.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Granville%20Woods",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "banneker",
+   "nom": "Benjamin Banneker",
+   "role": "Astronome",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "sci",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Autodidacte, il a calculé les étoiles et défendu l’égalité.",
+   "dates": "1731-1806",
+   "accomplissements": [
+    {
+     "quand": "Vers 1753",
+     "fait": "Construit une horloge en bois."
+    },
+    {
+     "quand": "1791",
+     "fait": "Participe aux relevés de la future ville de Washington."
+    },
+    {
+     "quand": "1792",
+     "fait": "Publie son premier almanach."
+    }
+   ],
+   "heritage": "Il écrivit à Jefferson pour dénoncer l’esclavage.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Benjamin%20Banneker",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "rillieux",
+   "nom": "Norbert Rillieux",
+   "role": "Ingénieur chimiste",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "inn",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Son procédé a rendu la fabrication du sucre plus sûre et plus économe.",
+   "dates": "1806-1894",
+   "accomplissements": [
+    {
+     "quand": "1830",
+     "fait": "Enseigne à l’École centrale, à Paris."
+    },
+    {
+     "quand": "1843",
+     "fait": "Brevète l’évaporateur à effets multiples."
+    },
+    {
+     "quand": "Depuis",
+     "fait": "Le principe sert encore dans l’industrie."
+    }
+   ],
+   "heritage": "Né à La Nouvelle-Orléans, il est mort à Paris.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Norbert%20Rillieux",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "carver",
+   "nom": "George Washington Carver",
+   "role": "Agronome",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "ter",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a aidé les petits paysans à redonner vie à des terres épuisées.",
+   "dates": "Vers 1864-1943",
+   "accomplissements": [
+    {
+     "quand": "1896",
+     "fait": "Rejoint l’institut de Tuskegee."
+    },
+    {
+     "quand": "1906",
+     "fait": "Une école roulante porte ses conseils dans les campagnes."
+    },
+    {
+     "quand": "1916",
+     "fait": "Publie 105 façons de préparer l’arachide."
+    }
+   ],
+   "heritage": "Il a choisi d’enseigner plutôt que de s’enrichir.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=George%20Washington%20Carver",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "drew",
+   "nom": "Charles Drew",
+   "role": "Chirurgien",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "sol",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Ses recherches ont permis de conserver le plasma et de créer de grandes banques de sang.",
+   "dates": "1904-1950",
+   "accomplissements": [
+    {
+     "quand": "1940",
+     "fait": "Soutient sa thèse sur la conservation du sang."
+    },
+    {
+     "quand": "1940",
+     "fait": "Organise l’envoi de plasma vers la Grande-Bretagne."
+    },
+    {
+     "quand": "1941",
+     "fait": "Dirige la première banque de sang de la Croix-Rouge américaine."
+    }
+   ],
+   "heritage": "Des vies sauvées, partout dans le monde.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Charles%20Drew",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "bath",
+   "nom": "Patricia Bath",
+   "role": "Ophtalmologue",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "inn",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Elle a inventé un appareil au laser pour traiter la cataracte.",
+   "dates": "1942-2019",
+   "accomplissements": [
+    {
+     "quand": "1976",
+     "fait": "Participe à la création d’un institut contre la cécité."
+    },
+    {
+     "quand": "1986",
+     "fait": "Met au point sa sonde laser."
+    },
+    {
+     "quand": "1988",
+     "fait": "Obtient son brevet."
+    }
+   ],
+   "heritage": "Voir est un droit, disait-elle en substance.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Patricia%20Bath",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "jemison",
+   "nom": "Mae Jemison",
+   "role": "Médecin et astronaute",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "sci",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Première femme noire dans l’espace.",
+   "dates": "Née en 1956",
+   "accomplissements": [
+    {
+     "quand": "1983",
+     "fait": "Médecin du Corps de la paix en Afrique de l’Ouest."
+    },
+    {
+     "quand": "1987",
+     "fait": "Est choisie par la NASA."
+    },
+    {
+     "quand": "1992",
+     "fait": "S’envole à bord de la navette Endeavour."
+    }
+   ],
+   "heritage": "Elle encourage les jeunes vers les sciences.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Mae%20Jemison",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "jameswest",
+   "nom": "James West",
+   "role": "Ingénieur acousticien",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "inn",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a coinventé le micro présent dans nos téléphones.",
+   "dates": "Né en 1931",
+   "accomplissements": [
+    {
+     "quand": "1962",
+     "fait": "Met au point le micro à électret avec Gerhard Sessler."
+    },
+    {
+     "quand": "2001",
+     "fait": "Enseigne à l’université Johns Hopkins."
+    },
+    {
+     "quand": "2006",
+     "fait": "Reçoit la médaille nationale de la technologie."
+    }
+   ],
+   "heritage": "La plupart des micros utilisent ce principe.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=James%20West",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "vanbrown",
+   "nom": "Marie Van Brittan Brown",
+   "role": "Infirmière et inventrice",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "inn",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Pour se sentir en sécurité chez elle, elle a imaginé la vidéosurveillance domestique.",
+   "dates": "1922-1999",
+   "accomplissements": [
+    {
+     "quand": "1966",
+     "fait": "Dépose sa demande de brevet avec son mari."
+    },
+    {
+     "quand": "1969",
+     "fait": "Obtient le brevet."
+    },
+    {
+     "quand": "Depuis",
+     "fait": "Son idée a inspiré les systèmes d’aujourd’hui."
+    }
+   ],
+   "heritage": "Une invention née du quotidien.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Marie%20Van%20Brittan%20Brown",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "markdean",
+   "nom": "Mark Dean",
+   "role": "Ingénieur informaticien",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "inn",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a participé à la naissance de l’ordinateur personnel.",
+   "dates": "Né en 1957",
+   "accomplissements": [
+    {
+     "quand": "1981",
+     "fait": "Travaille sur le premier PC d’IBM."
+    },
+    {
+     "quand": "1997",
+     "fait": "Entre au panthéon américain des inventeurs."
+    },
+    {
+     "quand": "1999",
+     "fait": "Son équipe présente une puce d’un gigahertz."
+    }
+   ],
+   "heritage": "Trois des brevets du premier PC portent son nom.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Mark%20Dean",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "julian",
+   "nom": "Percy Julian",
+   "role": "Chimiste",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "sol",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a fabriqué à partir de plantes des médicaments devenus accessibles.",
+   "dates": "1899-1975",
+   "accomplissements": [
+    {
+     "quand": "1935",
+     "fait": "Réussit la synthèse d’un traitement du glaucome."
+    },
+    {
+     "quand": "Années 1940",
+     "fait": "Produit des hormones à partir du soja."
+    },
+    {
+     "quand": "1973",
+     "fait": "Entre à l’Académie nationale des sciences."
+    }
+   ],
+   "heritage": "Il a ouvert la voie à des traitements moins chers.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Percy%20Julian",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "danwilliams",
+   "nom": "Daniel Hale Williams",
+   "role": "Chirurgien",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "sol",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a réussi l’une des premières opérations du cœur.",
+   "dates": "1856-1931",
+   "accomplissements": [
+    {
+     "quand": "1891",
+     "fait": "Fonde à Chicago un hôpital ouvert à tous."
+    },
+    {
+     "quand": "1893",
+     "fait": "Opère avec succès un homme blessé au cœur."
+    },
+    {
+     "quand": "1913",
+     "fait": "Participe à la fondation du Collège américain des chirurgiens."
+    }
+   ],
+   "heritage": "Il a formé des infirmières et des médecins noirs.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Daniel%20Hale%20Williams",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "daly",
+   "nom": "Marie Maynard Daly",
+   "role": "Biochimiste",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "sci",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Elle a étudié les liens entre l’alimentation, le cholestérol et le cœur.",
+   "dates": "1921-2003",
+   "accomplissements": [
+    {
+     "quand": "1947",
+     "fait": "Première Afro-Américaine docteure en chimie."
+    },
+    {
+     "quand": "Années 1950",
+     "fait": "Étudie le cholestérol et les artères."
+    },
+    {
+     "quand": "1988",
+     "fait": "Crée une bourse pour les étudiants noirs en sciences."
+    }
+   ],
+   "heritage": "Elle a voulu ouvrir la porte derrière elle.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Marie%20Maynard%20Daly",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "henson",
+   "nom": "Matthew Henson",
+   "role": "Explorateur",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "sci",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a guidé les grandes expéditions vers le pôle Nord et parlait la langue des Inuits.",
+   "dates": "1866-1955",
+   "accomplissements": [
+    {
+     "quand": "1891",
+     "fait": "Rejoint l’expédition de Peary au Groenland."
+    },
+    {
+     "quand": "1909",
+     "fait": "Atteint avec lui la région du pôle Nord."
+    },
+    {
+     "quand": "1937",
+     "fait": "Est admis à l’Explorers Club."
+    }
+   ],
+   "heritage": "Il repose au cimetière national d’Arlington.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Matthew%20Henson",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "onesimus",
+   "nom": "Onésime",
+   "role": "Passeur de savoir médical",
+   "pays": "us",
+   "pays_nom": "États-Unis",
+   "theme": "sol",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Africain réduit en esclavage à Boston, il a transmis une pratique qui protégeait de la variole.",
+   "dates": "XVIIIe siècle",
+   "accomplissements": [
+    {
+     "quand": "1716",
+     "fait": "Son savoir est rapporté par écrit."
+    },
+    {
+     "quand": "1721",
+     "fait": "La méthode est essayée pendant une épidémie."
+    },
+    {
+     "quand": "2016",
+     "fait": "Un magazine de Boston le classe parmi les habitants les plus marquants de la ville."
+    }
+   ],
+   "heritage": "Un savoir africain qui a sauvé des vies.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=On%C3%A9sime",
+   "nuance": "On connaît peu sa vie : l’essentiel vient des écrits de Cotton Mather, qui le tenait en esclavage.",
+   "verifie": false
+  },
+  {
+   "id": "diop",
+   "nom": "Cheikh Anta Diop",
+   "role": "Historien et physicien",
+   "pays": "sn",
+   "pays_nom": "Sénégal",
+   "theme": "sci",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a montré la place de l’Afrique dans l’histoire des civilisations.",
+   "dates": "1923-1986",
+   "accomplissements": [
+    {
+     "quand": "1954",
+     "fait": "Publie « Nations nègres et culture »."
+    },
+    {
+     "quand": "1966",
+     "fait": "Son laboratoire de datation ouvre à Dakar."
+    },
+    {
+     "quand": "1974",
+     "fait": "Défend ses travaux au colloque du Caire."
+    }
+   ],
+   "heritage": "L’université de Dakar porte son nom.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Cheikh%20Anta%20Diop",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "odhiambo",
+   "nom": "Thomas Odhiambo",
+   "role": "Entomologiste",
+   "pays": "ke",
+   "pays_nom": "Kenya",
+   "theme": "ter",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a créé à Nairobi un centre mondial de recherche sur les insectes.",
+   "dates": "1931-2003",
+   "accomplissements": [
+    {
+     "quand": "1970",
+     "fait": "Fonde l’ICIPE."
+    },
+    {
+     "quand": "1985",
+     "fait": "Participe à la création de l’Académie africaine des sciences."
+    },
+    {
+     "quand": "1987",
+     "fait": "Reçoit le premier Africa Prize contre la faim."
+    }
+   ],
+   "heritage": "Il croyait à une science faite en Afrique.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Thomas%20Odhiambo",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "juma",
+   "nom": "Calestous Juma",
+   "role": "Spécialiste de l’innovation",
+   "pays": "ke",
+   "pays_nom": "Kenya",
+   "theme": "inn",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a montré comment les technologies peuvent servir le développement de l’Afrique.",
+   "dates": "1953-2017",
+   "accomplissements": [
+    {
+     "quand": "1988",
+     "fait": "Fonde un centre de recherche à Nairobi."
+    },
+    {
+     "quand": "1995",
+     "fait": "Dirige la Convention sur la diversité biologique."
+    },
+    {
+     "quand": "2016",
+     "fait": "Publie un livre sur la résistance aux innovations."
+    }
+   ],
+   "heritage": "Il a formé de futurs dirigeants.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Calestous%20Juma",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "ejeta",
+   "nom": "Gebisa Ejeta",
+   "role": "Généticien",
+   "pays": "et",
+   "pays_nom": "Éthiopie",
+   "theme": "ter",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Ses variétés de sorgho résistent à la sécheresse et nourrissent des millions de personnes.",
+   "dates": "Né en 1950",
+   "accomplissements": [
+    {
+     "quand": "1983",
+     "fait": "Son sorgho hybride est diffusé au Soudan."
+    },
+    {
+     "quand": "Années 1990",
+     "fait": "Met au point des variétés résistantes au striga."
+    },
+    {
+     "quand": "2009",
+     "fait": "Reçoit le Prix mondial de l’alimentation."
+    }
+   ],
+   "heritage": "Fils d’une famille paysanne d’Éthiopie.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Gebisa%20Ejeta",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "nyokong",
+   "nom": "Tebello Nyokong",
+   "role": "Chimiste",
+   "pays": "ls",
+   "pays_nom": "Lesotho",
+   "theme": "sol",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Elle cherche à soigner le cancer grâce à la lumière.",
+   "dates": "Née en 1951",
+   "accomplissements": [
+    {
+     "quand": "1987",
+     "fait": "Obtient son doctorat au Canada."
+    },
+    {
+     "quand": "1992",
+     "fait": "Rejoint l’université de Rhodes, en Afrique du Sud."
+    },
+    {
+     "quand": "2009",
+     "fait": "Reçoit le prix L’Oréal-UNESCO pour les femmes et la science."
+    }
+   ],
+   "heritage": "Enfant, elle gardait les moutons au Lesotho.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Tebello%20Nyokong",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "moumouni",
+   "nom": "Abdou Moumouni Dioffo",
+   "role": "Physicien",
+   "pays": "ne",
+   "pays_nom": "Niger",
+   "theme": "inn",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il a travaillé très tôt sur l’énergie solaire au Sahel.",
+   "dates": "1929-1991",
+   "accomplissements": [
+    {
+     "quand": "1956",
+     "fait": "Devient agrégé de physique."
+    },
+    {
+     "quand": "1964",
+     "fait": "Publie « L’Éducation en Afrique »."
+    },
+    {
+     "quand": "1969",
+     "fait": "Dirige l’Office de l’énergie solaire du Niger."
+    }
+   ],
+   "heritage": "L’université de Niamey porte son nom.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Abdou%20Moumouni%20Dioffo",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "mukwege",
+   "nom": "Denis Mukwege",
+   "role": "Gynécologue",
+   "pays": "cd",
+   "pays_nom": "République démocratique du Congo",
+   "theme": "sol",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Il répare le corps et la dignité des femmes victimes de la guerre.",
+   "dates": "Né en 1955",
+   "accomplissements": [
+    {
+     "quand": "1999",
+     "fait": "Fonde l’hôpital de Panzi, à Bukavu."
+    },
+    {
+     "quand": "2014",
+     "fait": "Reçoit le prix Sakharov."
+    },
+    {
+     "quand": "2018",
+     "fait": "Reçoit le prix Nobel de la paix."
+    }
+   ],
+   "heritage": "Il soigne, et il demande justice.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Denis%20Mukwege",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "imhotep",
+   "nom": "Imhotep",
+   "role": "Architecte",
+   "pays": "eg",
+   "pays_nom": "Égypte",
+   "theme": "sci",
+   "theme_2": null,
+   "allie": false,
+   "resume": "On lui attribue la première grande pyramide de pierre.",
+   "dates": "XXVIIe siècle av. J.-C.",
+   "accomplissements": [
+    {
+     "quand": "Vers 2650 av. J.-C.",
+     "fait": "Conçoit la pyramide à degrés de Saqqarah."
+    },
+    {
+     "quand": "Plus tard",
+     "fait": "Est honoré comme un sage."
+    },
+    {
+     "quand": "Basse Époque",
+     "fait": "Est vénéré comme un dieu de la guérison."
+    }
+   ],
+   "heritage": "L’un des premiers architectes connus par leur nom.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Imhotep",
+   "nuance": null,
+   "verifie": false
+  },
+  {
+   "id": "ahmedbaba",
+   "nom": "Ahmed Baba",
+   "role": "Savant de Tombouctou",
+   "pays": "ml",
+   "pays_nom": "Mali",
+   "theme": "sci",
+   "theme_2": null,
+   "allie": false,
+   "resume": "Sa bibliothèque et ses livres ont fait rayonner Tombouctou.",
+   "dates": "1556-1627",
+   "accomplissements": [
+    {
+     "quand": "1594",
+     "fait": "Est déporté à Marrakech, où il enseigne."
+    },
+    {
+     "quand": "1608",
+     "fait": "Revient à Tombouctou."
+    },
+    {
+     "quand": "1973",
+     "fait": "Un centre de manuscrits portant son nom ouvre dans la ville."
+    }
+   ],
+   "heritage": "Il a écrit plus de quarante ouvrages.",
+   "source": "https://fr.wikipedia.org/w/index.php?search=Ahmed%20Baba",
+   "nuance": null,
+   "verifie": false
+  }
+ ],
+ "pratiques": [
+  {
+   "id": "capoeira",
+   "nom": "La capoeira",
+   "sous_titre": "Danse, lutte et musique",
+   "pays": "br",
+   "resume": "Née chez les Africains réduits en esclavage au Brésil, transmise en cercle.",
+   "domaine": "musique",
+   "etapes": [
+    "Formez un cercle et frappez des mains.",
+    "Deux personnes entrent et se répondent par le mouvement.",
+    "Laissez la place au suivant."
+   ],
+   "detail": [
+    "Le berimbau donne le tempo, le cercle chante, et deux personnes se répondent sans se toucher. On esquive, on tourne, on sourit.",
+    "De la souplesse, de l’écoute et une famille de plus. On entre débutant, on reste pour les autres.",
+    "On apprend surtout en regardant et en imitant, au sein du cercle. Un maître veille sur la mémoire du groupe.",
+    "https://ich.unesco.org/fr/RL/le-cercle-de-capoeira-00892",
+    "Unesco"
+   ],
+   "verifie": false
+  },
+  {
+   "id": "gwoka",
+   "nom": "Le gwoka",
+   "sous_titre": "Tambour, chant et danse",
+   "pays": "gp",
+   "resume": "Les tambours de la Guadeloupe, au cœur des rassemblements.",
+   "domaine": "musique",
+   "etapes": [
+    "Écoutez le tambour grave, qui donne le rythme.",
+    "Répondez au chant, à plusieurs.",
+    "Entrez dans la ronde quand il vous appelle."
+   ],
+   "detail": [
+    "Les tambours ka parlent d’abord. Une voix lance, la ronde répond, et le danseur finit par diriger la musique avec ses pas.",
+    "On repart plus léger. Le gwoka réunit tous les âges et toutes les origines de la Guadeloupe.",
+    "Chaque rythme porte une émotion : la fête, le travail, la peine ou l’amour.",
+    "https://ich.unesco.org/fr/RL/le-gwoka-musique-chants-danses-et-pratique-culturelle-representatifs-de-l-identite-guadeloupeenne-00991",
+    "Unesco"
+   ],
+   "verifie": false
+  },
+  {
+   "id": "tontine",
+   "nom": "La tontine",
+   "sous_titre": "Partout en Afrique",
+   "pays": null,
+   "resume": "Chacun cotise. À tour de rôle, chacun reçoit.",
+   "domaine": "entraide",
+   "etapes": [
+    "Réunissez cinq à dix personnes de confiance.",
+    "Fixez la somme, la date et l’ordre des tours.",
+    "À chaque rencontre, une personne reçoit tout."
+   ],
+   "detail": [
+    "On se retrouve autour d’un repas, chacun apporte sa part, et l’un d’entre vous repart avec toute la somme.",
+    "Un projet financé sans intérêt, et surtout un groupe sur qui compter. La confiance est la vraie richesse.",
+    "On l’appelle aussi susu, likelemba ou esusu selon les pays. La diaspora la fait vivre partout.",
+    "https://fr.wikipedia.org/w/index.php?search=Tontine%20Afrique",
+    "Encyclopédie"
+   ],
+   "verifie": false
+  },
+  {
+   "id": "teranga",
+   "nom": "La teranga",
+   "sous_titre": "L’art d’accueillir",
+   "pays": "sn",
+   "resume": "L’hospitalité à la sénégalaise : il y a toujours une place de plus.",
+   "domaine": "table",
+   "etapes": [
+    "Gardez toujours une place et une assiette de plus.",
+    "Servez d’abord, posez les questions ensuite.",
+    "Accompagnez votre invité jusqu’à la porte."
+   ],
+   "detail": [
+    "La porte s’ouvre avant que vous ayez frappé. On vous installe, on vous sert, et votre nom vient après le plat.",
+    "Une façon d’accueillir qui change une rencontre en lien durable.",
+    "Le mot est si important au Sénégal que l’équipe nationale de football porte le nom de Lions de la Teranga.",
+    "https://fr.wikipedia.org/w/index.php?search=Teranga%20S%C3%A9n%C3%A9gal",
+    "Encyclopédie"
+   ],
+   "verifie": false
+  },
+  {
+   "id": "palabre",
+   "nom": "L’arbre à palabres",
+   "sous_titre": "Partout en Afrique",
+   "pays": null,
+   "resume": "S’asseoir ensemble et parler jusqu’à trouver l’accord.",
+   "domaine": "parole",
+   "etapes": [
+    "Asseyez-vous en rond, sans chef au centre.",
+    "Chacun s’exprime, sans être interrompu.",
+    "La discussion se termine quand un accord est trouvé."
+   ],
+   "detail": [
+    "L’ombre est fraîche, le cercle est complet, chacun a son tour. On prend le temps qu’il faut.",
+    "Des désaccords réglés sans perdant. Au travail comme en famille, cela change tout.",
+    "On cherche l’accord de tous plutôt que la victoire d’une majorité.",
+    "https://fr.wikipedia.org/w/index.php?search=Arbre%20%C3%A0%20palabres",
+    "Encyclopédie"
+   ],
+   "verifie": false
+  },
+  {
+   "id": "umuganda",
+   "nom": "L’umuganda",
+   "sous_titre": "Le travail en commun",
+   "pays": "rw",
+   "resume": "Au Rwanda, le dernier samedi du mois, on travaille ensemble pour le quartier.",
+   "domaine": "entraide",
+   "etapes": [
+    "Choisissez un matin et un lieu proche.",
+    "Prévenez les voisins, partagez les outils.",
+    "Finissez par une discussion ensemble."
+   ],
+   "detail": [
+    "Tôt le samedi, les outils sortent des maisons. On nettoie une rue, on plante, on répare. Puis on s’assoit pour parler du quartier.",
+    "Un résultat visible en une matinée, et des voisins dont on connaît enfin le prénom.",
+    "Le mot évoque le fait de se réunir pour un but commun. Au Rwanda, la participation est prévue par la loi. Ailleurs, on peut en garder l’esprit, librement.",
+    "https://www.minaloc.gov.rw/news-detail/president-kagame-praises-rwandans-for-holding-on-to-umuganda",
+    "Ministère rwandais de l’Administration locale"
+   ],
+   "verifie": false
+  },
+  {
+   "id": "konbit",
+   "nom": "Le konbit",
+   "sous_titre": "Les voisins cultivent ensemble",
+   "pays": "ht",
+   "resume": "En Haïti, voisins, famille et amis unissent leurs forces pour les champs ou un projet commun.",
+   "domaine": "entraide",
+   "etapes": [
+    "Demandez à un voisin ce qui l’aiderait vraiment.",
+    "Réunissez du monde pour une demi-journée.",
+    "La fois suivante, on va chez un autre."
+   ],
+   "detail": [
+    "Le tambour ou la voix donne la cadence, les houes avancent ensemble, et le repas attend au bout du champ.",
+    "Ce qui prendrait des semaines se fait en un jour. La fois suivante, c’est vous que l’on aide.",
+    "En Haïti, le mot sert aujourd’hui pour toute action menée ensemble, bien au-delà des champs.",
+    "https://fr.wikipedia.org/w/index.php?search=Konbit%20Ha%C3%AFti",
+    "Encyclopédie"
+   ],
+   "verifie": false
+  },
+  {
+   "id": "harambee",
+   "nom": "Le harambee",
+   "sous_titre": "« Tirons tous ensemble »",
+   "pays": "ke",
+   "resume": "Au Kenya, la communauté réunit de l’argent et des volontaires pour une école, des soins ou un puits.",
+   "domaine": "entraide",
+   "etapes": [
+    "Expliquez le besoin, et ce qu’il coûte.",
+    "Chacun donne ce qu’il peut, même du temps.",
+    "Montrez à tous ce qui a été fait."
+   ],
+   "detail": [
+    "On annonce le besoin, les mains se lèvent, chacun donne ce qu’il peut. L’école ou le puits commence là.",
+    "La fierté de voir naître un lieu auquel tout le monde a contribué.",
+    "En swahili, le mot invite à tirer tous ensemble. C’est la devise du Kenya.",
+    "https://en.wikipedia.org/wiki/Harambee",
+    "Encyclopédie, en anglais"
+   ],
+   "verifie": false
+  },
+  {
+   "id": "buna",
+   "nom": "La cérémonie du café",
+   "sous_titre": "Trois tasses, trois tours",
+   "pays": "et",
+   "resume": "En Éthiopie, le café se grille, se moud et se sert trois fois : abol, tona, baraka.",
+   "domaine": "table",
+   "etapes": [
+    "Grillez les grains devant vos invités.",
+    "Servez trois fois, sans vous presser.",
+    "La troisième tasse porte la bénédiction."
+   ],
+   "detail": [
+    "Les grains crépitent sur le feu, l’encens monte, la cafetière en terre passe de main en main.",
+    "Une heure sans se presser, à écouter vraiment ceux qui sont là.",
+    "La troisième tasse, baraka, évoque la bénédiction. Partir avant serait dommage.",
+    "https://artsandculture.google.com/incognito/story/SQWBIEhvz1BTHw",
+    "Google Arts et Culture, avec Visit Oromia"
+   ],
+   "verifie": false
+  },
+  {
+   "id": "ceebu",
+   "nom": "Le ceebu jën",
+   "sous_titre": "Riz, poisson, légumes",
+   "pays": "sn",
+   "resume": "Le plat de Saint-Louis du Sénégal, transmis de mère en fille et partagé dans un même bol.",
+   "domaine": "table",
+   "etapes": [
+    "Posez un grand plat au milieu.",
+    "Chacun mange devant soi.",
+    "Poussez les meilleurs morceaux vers l’invité."
+   ],
+   "detail": [
+    "Le riz prend la couleur de la sauce, le poisson parfume la maison, et tout le monde s’assoit autour du même plat.",
+    "Un repas qui rassemble, et une recette que l’on garde pour la vie.",
+    "Il est né chez les pêcheurs de Saint-Louis. Chaque famille a sa façon de le préparer.",
+    "https://ich.unesco.org/fr/RL/le-ceebu-jen-art-culinaire-du-senegal-01748",
+    "Unesco"
+   ],
+   "verifie": false
+  },
+  {
+   "id": "plaisanterie",
+   "nom": "La parenté à plaisanterie",
+   "sous_titre": "Se taquiner pour rester en paix",
+   "pays": "ne",
+   "resume": "Au Niger, au Mali et au Burkina Faso, certaines familles sont liées par le droit de se taquiner, avec respect.",
+   "domaine": "parole",
+   "etapes": [
+    "Demandez son nom de famille à quelqu’un.",
+    "S’il est votre « cousin », taquinez-le.",
+    "Acceptez sa réponse avec humour : se fâcher est exclu."
+   ],
+   "detail": [
+    "Un nom de famille suffit : on se taquine, on exagère, et tout le monde rit, même entre inconnus.",
+    "Le rire désamorce les tensions avant qu’elles ne grandissent.",
+    "Ces taquineries obéissent à des règles précises. Se fâcher serait manquer au jeu.",
+    "https://ich.unesco.org/en/state/mali-ML",
+    "Unesco, page du Mali"
+   ],
+   "verifie": false
+  },
+  {
+   "id": "ubuntu",
+   "nom": "L’ubuntu",
+   "sous_titre": "« Je suis parce que nous sommes »",
+   "pays": "za",
+   "resume": "Une façon de vivre d’Afrique australe : je grandis quand l’autre grandit.",
+   "domaine": "parole",
+   "etapes": [
+    "Saluez, et attendez vraiment la réponse.",
+    "Avant de décider, demandez-vous qui sera concerné.",
+    "Partagez une réussite avec ceux qui l’ont permise."
+   ],
+   "detail": [
+    "On salue, on attend la réponse, on demande des nouvelles de la famille. Personne n’est de passage.",
+    "Des décisions plus justes, parce que l’on pense à ceux qu’elles touchent.",
+    "La même idée porte d’autres noms, d’un pays à l’autre : utu, unhu, botho.",
+    "https://en.wikipedia.org/wiki/Ubuntu_philosophy",
+    "Encyclopédie, en anglais"
+   ],
+   "verifie": false
+  },
+  {
+   "id": "kente",
+   "nom": "Le tissage kente",
+   "sous_titre": "Des bandes, un message",
+   "pays": "gh",
+   "resume": "Au Ghana, chaque couleur et chaque motif du tissu porte un sens.",
+   "domaine": "mains",
+   "etapes": [
+    "Demandez à un tisserand le nom d’un motif.",
+    "Apprenez ce que disent ses couleurs.",
+    "Portez-le le jour où il a un sens."
+   ],
+   "detail": [
+    "La navette va et vient, les bandes s’allongent, puis s’assemblent en un tissu éclatant.",
+    "Porter un kente, c’est porter un message. Apprendre à le lire, c’est ne plus jamais le voir de la même façon.",
+    "Certains tissus portent le nom d’un proverbe.",
+    "https://ich.unesco.org/en/RL/craftsmanship-of-traditional-woven-textile-kente-02130",
+    "Unesco, en anglais"
+   ],
+   "verifie": false
+  },
+  {
+   "id": "bogolan",
+   "nom": "Le bogolan",
+   "sous_titre": "La toile peinte à la terre",
+   "pays": "ml",
+   "resume": "Au Mali, le coton trempé dans un bain de feuilles se peint à la boue fermentée.",
+   "domaine": "mains",
+   "etapes": [
+    "Trempez le coton dans un bain de feuilles.",
+    "Dessinez avec la boue, puis laissez sécher.",
+    "Rincez, et recommencez pour foncer."
+   ],
+   "detail": [
+    "La boue semble effacer le dessin. On rince, et le motif apparaît, sombre et profond.",
+    "Un travail patient, qui apaise, et une étoffe que personne d’autre n’aura.",
+    "Le mot signifie « fait avec la terre ». Les motifs se dessinent à main levée.",
+    "https://ich.unesco.org/en/RL/cultural-practices-and-expressions-related-to-bogolan-traditional-dyeing-in-mali-02403",
+    "Unesco, en anglais"
+   ],
+   "verifie": false
+  },
+  {
+   "id": "zai",
+   "nom": "Le zaï",
+   "sous_titre": "Des trous qui retiennent la pluie",
+   "pays": "bf",
+   "resume": "Au Burkina Faso, on creuse de petites cuvettes garnies de fumier pour rendre un sol dur de nouveau fertile.",
+   "domaine": "terre",
+   "etapes": [
+    "Creusez avant la saison des pluies.",
+    "Déposez du fumier au fond.",
+    "Semez dans le trou dès la première pluie."
+   ],
+   "detail": [
+    "La terre est dure comme la pierre. On creuse, on nourrit chaque trou, et la première pluie fait le reste.",
+    "Un champ là où plus rien ne poussait, sans machine.",
+    "En langue mooré, le mot évoque l’idée de prendre de l’avance sur la saison.",
+    "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_6/b_fdi_35-36/41847.pdf",
+    "Institut de recherche pour le développement"
+   ],
+   "verifie": false
+  },
+  {
+   "id": "maloya",
+   "nom": "Le maloya",
+   "sous_titre": "Chant, danse et percussions",
+   "pays": "re",
+   "resume": "Né parmi les personnes réduites en esclavage à La Réunion, longtemps tenu à l’écart, aujourd’hui chanté partout dans l’île.",
+   "domaine": "musique",
+   "etapes": [
+    "Une voix lance, les autres répondent.",
+    "Marquez le rythme avec le kayamb.",
+    "Dansez pieds nus, face à face."
+   ],
+   "detail": [
+    "Le kayamb imite la mer, une voix appelle, le chœur répond, et les pieds nus trouvent le rythme.",
+    "Une musique qui console et qui rend fier.",
+    "Il est né chez les personnes réduites en esclavage, sur les plantations de La Réunion.",
+    "https://ich.unesco.org/fr/D%C3%A9cisions/4.COM/13.40",
+    "Unesco"
+   ],
+   "verifie": false
+  },
+  {
+   "id": "rumba",
+   "nom": "La rumba congolaise",
+   "sous_titre": "La danse des deux rives",
+   "pays": "cd",
+   "resume": "De Kinshasa à Brazzaville, une musique de fête, de deuil et de dignité.",
+   "domaine": "musique",
+   "etapes": [
+    "Invitez quelqu’un d’une autre génération.",
+    "Laissez la guitare guider le pas.",
+    "Racontez à qui cette chanson vous fait penser."
+   ],
+   "detail": [
+    "La guitare s’enroule, les couples glissent, et la chanson raconte un amour que tout le monde a connu.",
+    "Une danse simple à commencer, qui réunit les grands-parents et les enfants.",
+    "Son nom viendrait de nkumba, le nombril, en souvenir d’une danse de l’ancien royaume Kongo.",
+    "https://ich.unesco.org/doc/src/47718-FR.pdf",
+    "Unesco"
+   ],
+   "verifie": false
+  },
+  {
+   "id": "juneteenth",
+   "nom": "Juneteenth",
+   "sous_titre": "Le 19 juin, la liberté fêtée",
+   "pays": "us",
+   "resume": "Le 19 juin 1865, les dernières personnes esclaves du Texas apprennent leur liberté. Cette date est célébrée chaque année.",
+   "domaine": "memoire",
+   "etapes": [
+    "Réunissez les générations à table.",
+    "Lisez à voix haute un nom de votre famille.",
+    "Dites ce que la liberté vous permet aujourd’hui."
+   ],
+   "detail": [
+    "On cuisine, on lit des noms à voix haute, on danse. Le rouge des boissons rappelle la force des ancêtres.",
+    "Un moment pour parler de liberté entre générations.",
+    "Le nom assemble « June » et « nineteenth ». C’est un jour férié fédéral aux États-Unis depuis 2021.",
+    "https://nmaahc.si.edu/explore/moments/juneteenth",
+    "Musée national de l’histoire afro-américaine, en anglais"
+   ],
+   "verifie": false
+  }
+ ],
+ "lieux": [
+  {
+   "id": "treichville",
+   "nom": "École primaire de Treichville",
+   "ville": "Abidjan",
+   "pays": "ci",
+   "type": "ecole",
+   "exemple": true
+  },
+  {
+   "id": "pirogues",
+   "nom": "Les pirogues de Mbour",
+   "ville": "Mbour",
+   "pays": "sn",
+   "type": "travail",
+   "exemple": true
+  },
+  {
+   "id": "ouakam",
+   "nom": "Quartier Ouakam",
+   "ville": "Dakar",
+   "pays": "sn",
+   "type": "quartier",
+   "exemple": true
+  },
+  {
+   "id": "douala",
+   "nom": "Douala, la nuit",
+   "ville": "Douala",
+   "pays": "cm",
+   "type": "ville",
+   "exemple": true
+  },
+  {
+   "id": "cacao",
+   "nom": "La récolte du cacao",
+   "ville": "Soubré",
+   "pays": "ci",
+   "type": "travail",
+   "exemple": true
+  },
+  {
+   "id": "contes",
+   "nom": "Les veillées de contes",
+   "ville": "Partout en Afrique",
+   "pays": null,
+   "type": "fete",
+   "exemple": true
+  },
+  {
+   "id": "taxi-brousse",
+   "nom": "Le taxi-brousse de Bobo",
+   "ville": "Bobo-Dioulasso",
+   "pays": "bf",
+   "type": "route",
+   "exemple": true
+  },
+  {
+   "id": "kaolack",
+   "nom": "Marché de Kaolack",
+   "ville": "Kaolack",
+   "pays": "sn",
+   "type": "marche",
+   "exemple": true
+  },
+  {
+   "id": "awale",
+   "nom": "Les parties d’awalé",
+   "ville": "Kumasi",
+   "pays": "gh",
+   "type": "jeu",
+   "exemple": true
+  },
+  {
+   "id": "madagascar",
+   "nom": "Madagascar",
+   "ville": "Toute l’île",
+   "pays": "mg",
+   "type": "pays",
+   "exemple": true
+  },
+  {
+   "id": "ribeira",
+   "nom": "Le terrain de Ribeira",
+   "ville": "Praia",
+   "pays": "cv",
+   "type": "jeu",
+   "exemple": true
+  },
+  {
+   "id": "carnaval",
+   "nom": "Le carnaval de Fort-de-France",
+   "ville": "Fort-de-France",
+   "pays": "mq",
+   "type": "fete",
+   "exemple": true
+  },
+  {
+   "id": "salvador",
+   "nom": "Salvador de Bahia",
+   "ville": "Salvador",
+   "pays": "br",
+   "type": "ville",
+   "exemple": true
+  },
+  {
+   "id": "kilimandjaro",
+   "nom": "Le Kilimandjaro",
+   "ville": "Moshi",
+   "pays": "tz",
+   "type": "emble",
+   "exemple": true
+  },
+  {
+   "id": "mombasa",
+   "nom": "Mombasa, la vieille ville",
+   "ville": "Mombasa",
+   "pays": "ke",
+   "type": "ville",
+   "exemple": true
+  }
+ ]
+}

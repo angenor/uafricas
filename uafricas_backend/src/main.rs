@@ -138,6 +138,8 @@ async fn main() -> std::io::Result<()> {
     services::goodways::demarrer(pool.clone(), smtp_config.clone());
     // Librafrica : un titre arrive, ceux qui l'attendaient sont prévenus (migration 108).
     services::librafrica_alertes::demarrer(pool.clone(), smtp_config.clone());
+    // Afroconnect : photos floutées, relances, signaux de la semaine (migrations 121 et 122).
+    services::afroconnect_tournee::demarrer(pool.clone(), upload_dir.clone());
     // Ideaforces : synthèses, gagnants des récompenses, baromètre du mois (migration 100).
     services::ideaforces::demarrer(pool.clone());
     // AfroZmarket : la base sait si un code par téléphone peut partir (migration 120).

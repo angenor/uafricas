@@ -44,6 +44,7 @@ pub mod gouvernance;
 pub mod radio_tele;
 pub mod media_moderation_episode;
 pub mod retrouve_amis;
+pub mod afroconnect;
 pub mod evenements;
 pub mod bibliotheques_humaines;
 pub mod humantech;

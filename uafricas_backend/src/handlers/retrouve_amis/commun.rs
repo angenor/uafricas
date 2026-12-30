@@ -1,15 +1,13 @@
 //! Helpers partagés du module Retrouve Amis (extraction JWT, résumés anonymisés, upload photos, slug).
 
 use actix_web::{web, HttpRequest};
-use futures_util::StreamExt;
-use std::io::Write;
 use uuid::Uuid;
 
 use crate::errors::ApiErreur;
 use crate::jwt;
 
 /// Extraire l'ID utilisateur depuis le token JWT dans le header Authorization
-pub(super) fn extraire_utilisateur_id(req: &HttpRequest) -> Result<Uuid, ApiErreur> {
+pub(crate) fn extraire_utilisateur_id(req: &HttpRequest) -> Result<Uuid, ApiErreur> {
     let header = req
         .headers()
         .get("Authorization")
@@ -27,32 +25,19 @@ pub(super) fn extraire_utilisateur_id(req: &HttpRequest) -> Result<Uuid, ApiErre
         .map_err(|_| ApiErreur::NonAutorise("ID utilisateur invalide".into()))
 }
 
-
-/// Construire les initiales pour le résumé anonymisé
-pub(super) fn construire_initiales(nom: Option<&str>, prenom: Option<&str>) -> String {
-    let n = nom
-        .and_then(|s| s.chars().next())
-        .map(|c| c.to_uppercase().to_string())
-        .unwrap_or_else(|| "?".to_string());
-    let p = prenom
-        .and_then(|s| s.chars().next())
-        .map(|c| c.to_uppercase().to_string())
-        .unwrap_or_else(|| "".to_string());
-    if p.is_empty() {
-        format!("{}.", n)
-    } else {
-        format!("{}.{}.", p, n)
+/// Le membre connecté, compte actif exigé.
+pub(crate) async fn membre_actif(pool: &sqlx::PgPool, req: &HttpRequest) -> Result<Uuid, ApiErreur> {
+    let moi = extraire_utilisateur_id(req)?;
+    let actif: bool = sqlx::query_scalar(
+        "SELECT EXISTS(SELECT 1 FROM iam.utilisateur WHERE id = $1 AND etat::text = 'actif' AND deleted_at IS NULL)",
+    )
+    .bind(moi)
+    .fetch_one(pool)
+    .await?;
+    if !actif {
+        return Err(ApiErreur::AccesInterdit("Compte non actif : vérifiez votre e-mail.".into()));
     }
-}
-
-/// Construire la période pour le résumé anonymisé
-pub(super) fn construire_periode(debut: Option<i32>, fin: Option<i32>) -> Option<String> {
-    match (debut, fin) {
-        (Some(d), Some(f)) => Some(format!("{}-{}", d, f)),
-        (Some(d), None) => Some(format!("{}-...", d)),
-        (None, Some(f)) => Some(format!("...-{}", f)),
-        (None, None) => None,
-    }
+    Ok(moi)
 }
 
 /// Construire la liste des critères communs à partir des détails du score
@@ -69,94 +54,6 @@ pub(super) fn construire_criteres_communs(details: &serde_json::Value) -> Vec<St
     }
     criteres
 }
-
-
-
-/// Lire le contenu texte d'un champ multipart avis
-pub(super) async fn lire_champ_texte_avis(field: &mut actix_multipart::Field) -> Result<String, ApiErreur> {
-    let mut contenu = Vec::new();
-    while let Some(chunk) = field.next().await {
-        let data = chunk.map_err(|e| ApiErreur::Upload(format!("Erreur lecture champ: {}", e)))?;
-        contenu.extend_from_slice(&data);
-    }
-    String::from_utf8(contenu)
-        .map_err(|e| ApiErreur::Upload(format!("Encodage UTF-8 invalide: {}", e)))
-}
-
-/// Lire un champ texte optionnel (retourne None si vide)
-pub(super) async fn lire_champ_option(field: &mut actix_multipart::Field) -> Result<Option<String>, ApiErreur> {
-    let val = lire_champ_texte_avis(field).await?;
-    if val.trim().is_empty() {
-        Ok(None)
-    } else {
-        Ok(Some(val))
-    }
-}
-
-/// Sauvegarder une photo uploadee avec limite de taille
-/// Verifie que les premiers octets correspondent a un format image autorise (JPEG, PNG, WebP).
-pub(super) fn valider_magic_bytes(data: &[u8]) -> bool {
-    if data.len() < 4 {
-        return false;
-    }
-    // JPEG : FF D8 FF
-    if data[0] == 0xFF && data[1] == 0xD8 && data[2] == 0xFF {
-        return true;
-    }
-    // PNG : 89 50 4E 47
-    if data[0] == 0x89 && data[1] == 0x50 && data[2] == 0x4E && data[3] == 0x47 {
-        return true;
-    }
-    // WebP : RIFF....WEBP
-    if data.len() >= 12 && &data[0..4] == b"RIFF" && &data[8..12] == b"WEBP" {
-        return true;
-    }
-    false
-}
-
-pub(super) async fn sauvegarder_photo_avis(
-    field: &mut actix_multipart::Field,
-    chemin: &str,
-    taille_max: usize,
-) -> Result<(), ApiErreur> {
-    if let Some(parent) = std::path::Path::new(chemin).parent() {
-        std::fs::create_dir_all(parent)
-            .map_err(|e| ApiErreur::Upload(format!("Impossible de creer le repertoire: {}", e)))?;
-    }
-
-    let mut fichier = std::fs::File::create(chemin)
-        .map_err(|e| ApiErreur::Upload(format!("Impossible de creer le fichier: {}", e)))?;
-
-    let mut taille_totale: usize = 0;
-    let mut premier_chunk = true;
-    while let Some(chunk) = field.next().await {
-        let data = chunk.map_err(|e| ApiErreur::Upload(format!("Erreur lecture fichier: {}", e)))?;
-        taille_totale += data.len();
-        if taille_totale > taille_max {
-            let _ = std::fs::remove_file(chemin);
-            return Err(ApiErreur::Validation(
-                "La photo depasse la taille maximale de 5 Mo".into(),
-            ));
-        }
-        // Valider les magic bytes sur le premier chunk
-        if premier_chunk {
-            if !valider_magic_bytes(&data) {
-                let _ = std::fs::remove_file(chemin);
-                return Err(ApiErreur::Validation(
-                    "Le contenu du fichier ne correspond pas a un format image valide (JPEG, PNG, WebP)".into(),
-                ));
-            }
-            premier_chunk = false;
-        }
-        fichier
-            .write_all(&data)
-            .map_err(|e| ApiErreur::Upload(format!("Erreur ecriture fichier: {}", e)))?;
-    }
-
-    Ok(())
-}
-
-
 
 /// Generer un slug URL-safe a partir du nom et prenom recherches
 pub(super) fn generer_slug_avis(nom: &str, prenom: Option<&str>) -> String {

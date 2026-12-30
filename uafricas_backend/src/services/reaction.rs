@@ -28,12 +28,15 @@ pub const SECRET: &str = "pasaime";
 pub const SOBRE_MEMOIRE: [&str; 3] = ["triste", "recueil", "force"];
 /// Personne recherchée.
 pub const SOBRE_PERSONNE: [&str; 2] = ["tendresse", "force"];
+/// « Un merci qui attend » : l'avis est heureux, on peut s'en réjouir.
+pub const SOBRE_MERCI: [&str; 4] = ["bravo", "jadore", "tendresse", "force"];
 
 /// Sensibilité d'un contenu, qui restreint les animaux permis.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Sobre {
     Memoire,
     Personne,
+    Merci,
 }
 
 impl Sobre {
@@ -41,6 +44,7 @@ impl Sobre {
         match self {
             Sobre::Memoire => "memoire",
             Sobre::Personne => "personne",
+            Sobre::Merci => "merci",
         }
     }
 }
@@ -59,6 +63,7 @@ pub fn permis(sobre: Option<Sobre>, animal: &str) -> bool {
         None => animal_connu(animal),
         Some(Sobre::Memoire) => SOBRE_MEMOIRE.contains(&animal),
         Some(Sobre::Personne) => SOBRE_PERSONNE.contains(&animal),
+        Some(Sobre::Merci) => SOBRE_MERCI.contains(&animal),
     }
 }
 
@@ -139,6 +144,10 @@ pub async fn verifier_cible(pool: &PgPool, type_objet: &str, objet_id: Uuid) -> 
     // `table` et `publie` sont des constantes de ce fichier, jamais une donnée reçue.
     let sql = format!("SELECT EXISTS(SELECT 1 FROM {} WHERE id = $1 AND {})", t.table, t.publie);
     let existe: bool = sqlx::query_scalar(&sql).bind(objet_id).fetch_one(pool).await?;
+    if existe && t.nom == "avis_recherche" {
+        let merci: bool = sqlx::query_scalar("SELECT nature = 'merci' FROM retrouve_amis.avis_recherche WHERE id = $1").bind(objet_id).fetch_one(pool).await?;
+        return Ok(Some(Some(if merci { Sobre::Merci } else { Sobre::Personne })));
+    }
     Ok(existe.then_some(t.sobre))
 }
 
