@@ -1,4 +1,7 @@
 pub mod africanite;
+/// Afroconnect : règles pures des avis, de la question secrète et de la route.
+pub mod afroconnect;
+pub mod afroconnect_tournee;
 pub mod evenement_rappels;
 pub mod afrolang_rate_limit;
 pub mod appels;

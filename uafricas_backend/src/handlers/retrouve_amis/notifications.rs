@@ -1,7 +1,6 @@
 //! Notifications (Retrouve Amis).
 
 use actix_web::{web, HttpRequest, HttpResponse};
-use futures_util::StreamExt;
 use sqlx::PgPool;
 use uuid::Uuid;
 

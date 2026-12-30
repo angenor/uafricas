@@ -1,5 +1,5 @@
 <template>
-  <!-- Bascule segmentée : Grille / Carte sur Afripulse et Africonnect.
+  <!-- Bascule segmentée : Grille / Carte sur Afripulse et Afroconnect.
        Rendue en radiogroup et non en boutons : c'est un choix exclusif, et le
        clavier doit pouvoir passer de l'un à l'autre par les flèches. -->
   <div

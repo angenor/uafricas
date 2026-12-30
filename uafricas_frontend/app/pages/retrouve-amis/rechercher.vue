@@ -1,335 +1,67 @@
 <script setup lang="ts">
-import type { AvisPublicResume, PaysInfo, RecherchePubliqueParams, PaginationInfo } from '~/composables/useRetrouvAmis'
-
-definePageMeta({ layout: false })
-
-const config = useRuntimeConfig()
-const apiBase = config.public.apiBaseUrl as string
-const { rechercherAvisPublics, chargement, erreur } = useRetrouvAmis()
-const { t } = useI18n()
-
-// Territoires : nom affiché localisé, tri sur ce nom ; la valeur reste le nom d'origine.
-const nomTerritoire = useNomTerritoire()
-const { localeIntl: localeTerritoires } = useFormatLocale()
-
-// SEO
-useSeoMeta({
-  title: () => t('amis.rechercher.seo_titre'),
-  description: () => t('amis.rechercher.seo_description'),
-  ogTitle: () => t('amis.rechercher.seo_titre'),
-  ogDescription: () => t('amis.rechercher.og_description'),
-  ogType: 'website',
-  ogUrl: 'https://www.africans-world.org/retrouve-amis/rechercher',
-})
-
-// ── Etat local ──────────────────────────────────────────
-const avis = ref<AvisPublicResume[]>([])
-const pagination = ref<PaginationInfo>({ page: 1, par_page: 12, total: 0, pages: 0 })
-const recherche = ref('')
-const paysId = ref('')
-const ville = ref('')
-const ecole = ref('')
-const tri = ref<'created_at' | 'compteur_partages'>('created_at')
-const ordre = ref<'asc' | 'desc'>('desc')
-const paysListe = ref<PaysInfo[]>([])
-const paysListeTries = computed(() => paysListe.value
-  .map(p => ({ ...p, nomAffiche: nomTerritoire(p.nom) }))
-  .sort((a, b) => a.nomAffiche.localeCompare(b.nomAffiche, localeTerritoires.value)))
-
-// ── Charger la liste des pays ───────────────────────────
-const chargerPays = async () => {
-  try {
-    const reponse = await $fetch<{ success: boolean; data: PaysInfo[] }>(
-      `${apiBase}/api/retrouve-amis/pays`,
-    )
-    if (reponse.success && reponse.data) {
-      paysListe.value = reponse.data
-    }
-  }
-  catch {
-    // Silencieux
-  }
+/** « On les cherche » : tous les avis, les visages dès l'arrivée ; filtres tenus par l'adresse. */
+definePageMeta({ layout: 'afroconnect' })
+interface Page { avis: AvisCarte[], pagination: { page: number, par_page: number, total: number, pages: number } }
+interface Pays { code: string, nom: string, avis: number }
+const { x, appel, nomPays, dire, rater, compteRequis, nomLien } = useAfroconnect()
+const route = useRoute()
+const un = (k: string) => { const v = route.query[k]; return (Array.isArray(v) ? v[0] : v) ?? '' }
+const poser = (q: Record<string, string | undefined>) => navigateTo({ query: { ...route.query, page: undefined, ...q } })
+const q = computed(() => un('q'))
+const lien = computed<LienAvis | ''>({ get: () => (LIENS_AVIS as readonly string[]).includes(un('lien')) ? un('lien') as LienAvis : '', set: v => poser({ lien: v || undefined }) })
+const pays = computed({ get: () => (/^[a-z]{2}$/.test(un('pays')) ? un('pays') : ''), set: v => poser({ pays: v || undefined }) })
+const page = computed(() => Math.max(1, Number(un('page')) || 1))
+const vue = computed(() => (un('vue') === 'carte' ? 'carte' : 'visages'))
+const requete = computed(() => new URLSearchParams({ page: String(page.value), par_page: '20', ...(q.value && { recherche: q.value }), ...(lien.value && { lien: lien.value }), ...(pays.value && { pays: pays.value }) }).toString())
+const { data, error, status, refresh } = await useAsyncData<Page>('afc-avis', () => appel('GET', `/public/rechercher?${requete.value}`), { watch: [requete] })
+const { data: acc } = await useAsyncData<{ pays: Pays[], recents: AvisCarte[], du_jour: AvisCarte | null }>('afc-accueil', () => appel('GET', '/accueil'))
+const libre = computed(() => !q.value && !lien.value && !pays.value && page.value === 1)
+const jour = computed(() => (libre.value ? acc.value?.du_jour ?? null : null))
+const liste = computed(() => (data.value?.avis ?? []).filter(a => a.id !== jour.value?.id))
+const total = computed(() => data.value?.pagination.total ?? 0)
+const autres = computed(() => (!libre.value && total.value < 4 ? (acc.value?.recents ?? []).filter(a => !data.value?.avis.some(b => b.id === a.id)).slice(0, 4) : []))
+const resumes = useReactionsAvis(() => [...liste.value, ...autres.value, ...(jour.value ? [jour.value] : [])])
+const prevenir = async () => {
+  if (!compteRequis()) return
+  try { await appel('POST', '/alertes', { genre: 'avis', mots: q.value, pays: pays.value, lien: lien.value }); dire(x('avis.prevenu')) }
+  catch (e) { rater(e) }
 }
-
-// ── Rechercher les avis ──────────────────────────────────
-const chargerAvis = async (page = 1) => {
-  const params: RecherchePubliqueParams = {
-    page,
-    par_page: 12,
-    tri: tri.value,
-    ordre: ordre.value,
-  }
-  if (recherche.value.trim()) params.recherche = recherche.value.trim()
-  if (paysId.value) params.pays_id = paysId.value
-  if (ville.value.trim()) params.ville = ville.value.trim()
-  if (ecole.value.trim()) params.ecole = ecole.value.trim()
-
-  const resultat = await rechercherAvisPublics(params)
-  if (resultat) {
-    avis.value = resultat.avis
-    pagination.value = resultat.pagination
-  }
-}
-
-// ── Navigation pagination ────────────────────────────────
-const allerPage = (page: number) => {
-  if (page < 1 || page > pagination.value.pages) return
-  chargerAvis(page)
-  window.scrollTo({ top: 0, behavior: 'smooth' })
-}
-
-// ── Reinitialiser les filtres ────────────────────────────
-const reinitialiser = () => {
-  recherche.value = ''
-  paysId.value = ''
-  ville.value = ''
-  ecole.value = ''
-  tri.value = 'created_at'
-  ordre.value = 'desc'
-  chargerAvis(1)
-}
-
-// ── Soumettre la recherche ───────────────────────────────
-const soumettreRecherche = () => {
-  chargerAvis(1)
-}
-
-// ── Pages visibles pour la pagination ────────────────────
-const pagesVisibles = computed(() => {
-  const total = pagination.value.pages
-  const current = pagination.value.page
-  const pages: number[] = []
-  const debut = Math.max(1, current - 2)
-  const fin = Math.min(total, current + 2)
-  for (let i = debut; i <= fin; i++) {
-    pages.push(i)
-  }
-  return pages
-})
-
-const aFiltresActifs = computed(() => {
-  return recherche.value.trim() || paysId.value || ville.value.trim() || ecole.value.trim()
-})
-
-// ── Chargement initial ───────────────────────────────────
-chargerPays()
-chargerAvis()
+useHead({ title: () => `${x('avis.titre')} | Afroconnect` })
 </script>
 
 <template>
-  <NuxtLayout name="africans">
-    <template #bandeau>
-      <!-- L'image était hotlinkée sur Unsplash ; le hero local du module
-           existait déjà. -->
-      <AfricansBandeauModule
-        :titre="t('amis.rechercher.titre')"
-        :sous-titre="t('amis.rechercher.sous_titre')"
-        image="/images/africans/heros/hero-africonnect.jpg"
-      />
-    </template>
-
-    <template #fil-ariane>
-      <AfricansFilAriane
-        :segments="[
-          { libelle: 'Africarise', vers: '/africa-culture' },
-          { libelle: 'Africonnect', vers: '/retrouve-amis' },
-          { libelle: t('commun.actions.rechercher') },
-        ]"
-      />
-    </template>
-
-    <div class="min-w-0">
-      <!-- Filtres -->
-      <div class="bg-af-surface rounded-lg shadow-sm border border-af-bordure p-3 mb-8">
-        <form @submit.prevent="soumettreRecherche" class="space-y-3">
-          <!-- Barre de recherche -->
-          <div class="relative">
-            <font-awesome-icon
-              :icon="['fas', 'magnifying-glass']"
-              class="absolute left-3 top-1/2 -translate-y-1/2 text-af-atone-2 text-sm"
-            />
-            <input
-              v-model="recherche"
-              type="text"
-              :placeholder="t('amis.rechercher.placeholder')"
-              class="w-full ps-9 pe-3 py-2 rounded-lg border border-af-bordure text-sm text-af-encre placeholder:text-af-atone-2 focus:border-af-chocolat focus:ring-2 focus:border-af-chocolat/20 focus:outline-none transition-colors"
-            />
-          </div>
-
-          <!-- Filtres avances -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <!-- Pays -->
-            <div>
-              <label for="filtre-pays" class="block text-xs text-af-atone uppercase tracking-wide font-medium mb-1">
-                {{ t('commun.general.territoire') }}
-              </label>
-              <select
-                id="filtre-pays"
-                v-model="paysId"
-                class="w-full rounded-lg border border-af-bordure px-3 py-2 text-sm text-af-encre focus:border-af-chocolat focus:ring-2 focus:border-af-chocolat/20 focus:outline-none transition-colors bg-af-surface"
-              >
-                <option value="">
-                  {{ t('amis.rechercher.tous_territoires') }}
-                </option>
-                <option v-for="p in paysListeTries" :key="p.id" :value="p.id">
-                  {{ p.nomAffiche }}
-                </option>
-              </select>
-            </div>
-
-            <!-- Ville -->
-            <div>
-              <label for="filtre-ville" class="block text-xs text-af-atone uppercase tracking-wide font-medium mb-1">
-                {{ t('amis.criteres.ville') }}
-              </label>
-              <input
-                id="filtre-ville"
-                v-model="ville"
-                type="text"
-                :placeholder="t('amis.rechercher.ville_placeholder')"
-                class="w-full rounded-lg border border-af-bordure px-3 py-2 text-sm text-af-encre placeholder:text-af-atone-2 focus:border-af-chocolat focus:ring-2 focus:border-af-chocolat/20 focus:outline-none transition-colors"
-              />
-            </div>
-
-            <!-- Ecole -->
-            <div>
-              <label for="filtre-ecole" class="block text-xs text-af-atone uppercase tracking-wide font-medium mb-1">
-                {{ t('amis.criteres.ecole') }}
-              </label>
-              <input
-                id="filtre-ecole"
-                v-model="ecole"
-                type="text"
-                :placeholder="t('amis.rechercher.ecole_placeholder')"
-                class="w-full rounded-lg border border-af-bordure px-3 py-2 text-sm text-af-encre placeholder:text-af-atone-2 focus:border-af-chocolat focus:ring-2 focus:border-af-chocolat/20 focus:outline-none transition-colors"
-              />
-            </div>
-
-            <!-- Tri -->
-            <div>
-              <label for="filtre-tri" class="block text-xs text-af-atone uppercase tracking-wide font-medium mb-1">
-                {{ t('amis.rechercher.trier_par') }}
-              </label>
-              <select
-                id="filtre-tri"
-                v-model="tri"
-                class="w-full rounded-lg border border-af-bordure px-3 py-2 text-sm text-af-encre focus:border-af-chocolat focus:ring-2 focus:border-af-chocolat/20 focus:outline-none transition-colors bg-af-surface"
-              >
-                <option value="created_at">
-                  {{ t('amis.rechercher.plus_recents') }}
-                </option>
-                <option value="compteur_partages">
-                  {{ t('amis.rechercher.plus_partages') }}
-                </option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Boutons -->
-          <div class="flex items-center gap-3">
-            <button
-              type="submit"
-              class="px-5 py-2 bg-af-chocolat text-white text-sm font-medium rounded-lg hover:opacity-90 transition-colors flex items-center gap-2"
-              :disabled="chargement"
-            >
-              <font-awesome-icon v-if="chargement" :icon="['fas', 'spinner']" class="animate-spin" />
-              <font-awesome-icon v-else :icon="['fas', 'magnifying-glass']" />
-              {{ t('commun.actions.rechercher') }}
-            </button>
-            <button
-              v-if="aFiltresActifs"
-              type="button"
-              class="px-4 py-2 text-sm text-af-corps hover:text-af-encre transition-colors"
-              @click="reinitialiser"
-            >
-              {{ t('commun.actions.reinitialiser') }}
-            </button>
-          </div>
-        </form>
+  <div>
+    <section class="hero terre bas-hero">
+      <div class="w une">
+        <div><h1>{{ pays ? x('avis.titre_pays', { pays: nomPays(pays) }) : x('avis.titre') }}</h1>
+          <p role="status">{{ libre ? x('avis.attendent', { n: total }, total) : x('avis.trouves', { n: total }, total) }} <button v-if="!libre" type="button" class="l" @click="navigateTo({ query: {} })">{{ x('avis.effacer') }}</button></p></div>
+        <div class="rang"><AfroconnectChercher :depart="q" /><AfroconnectChoixPays v-model="pays" :libelle="x('avis.pays')" :vide="x('avis.tous_pays')" class="nu" /></div>
       </div>
+    </section>
+    <div class="w">
+      <div class="entre"><AfroconnectFiltres v-model="lien" />
+        <div class="puces" role="group" :aria-label="x('avis.affichage')"><button v-for="v in ['visages', 'carte']" :key="v" type="button" :aria-pressed="vue === v" @click="poser({ vue: v === 'carte' ? 'carte' : undefined })">{{ x(`avis.${v}`) }}</button></div></div>
+      <p v-if="lien" class="av"><AfroconnectIcone :nom="lien" /><span><b>{{ nomLien(lien) }}</b> : {{ x(`liens.${lien}_t`) }}.<template v-if="lien === 'rencontres'"> {{ x('avis.rencontre_note') }}</template></span></p>
 
-      <!-- Resultats -->
-      <div v-if="chargement" class="text-center py-12">
-        <font-awesome-icon :icon="['fas', 'spinner']" class="animate-spin text-2xl text-af-chocolat" />
-        <p class="text-af-atone mt-3 text-sm">{{ t('amis.rechercher.chargement') }}</p>
-      </div>
-
-      <div v-else-if="erreur" class="bg-af-live/5 border border-af-live/30 rounded-lg p-6 text-center">
-        <font-awesome-icon :icon="['fas', 'circle-exclamation']" class="text-af-live text-xl mb-2" />
-        <p class="text-af-live text-sm">{{ erreur }}</p>
-      </div>
-
-      <div v-else-if="avis.length === 0" class="bg-af-surface rounded-lg shadow-sm border border-af-bordure p-12 text-center">
-        <div class="w-16 h-16 mx-auto mb-4 bg-af-fond text-af-atone-2 rounded-full flex items-center justify-center">
-          <font-awesome-icon :icon="['fas', 'magnifying-glass']" class="text-xl" />
-        </div>
-        <h2 class="text-lg font-semibold text-af-corps mb-2">
-          {{ t('amis.rechercher.aucun') }}
-        </h2>
-        <p class="text-af-atone text-sm">
-          {{ t('amis.rechercher.aucun_texte') }}
-        </p>
-      </div>
-
+      <section v-if="vue === 'carte'" class="s2 deux-tiers">
+        <AfroconnectMonde v-if="acc" :pays="acc.pays" :visages="acc.recents" @choisir="c => poser({ pays: c, vue: undefined })" />
+        <ul class="lg"><li v-for="p in acc?.pays ?? []" :key="p.code"><button type="button" class="tout" @click="poser({ pays: p.code, vue: undefined })"><b>{{ nomPays(p.code, p.nom) }}</b><em class="fin">{{ x('avis.n', { n: p.avis }, p.avis) }}</em></button></li></ul>
+      </section>
       <template v-else>
-        <!-- Compteur resultats -->
-        <div class="flex items-center justify-between mb-4">
-          <p class="text-sm text-af-atone">
-            {{ t('amis.rechercher.trouves', pagination.total) }}
-          </p>
+        <div v-if="error" class="vide"><p>{{ x('commun.erreur') }}</p><button type="button" class="b" @click="refresh()">{{ x('commun.reessayer') }}</button></div>
+        <div v-else-if="liste.length || jour" class="avis" :aria-busy="status === 'pending'">
+          <AfroconnectCarte v-if="jour" :avis="jour" grande :resume="resumes[jour.id]" />
+          <AfroconnectCarte v-for="a in liste" :key="a.id" :avis="a" :resume="resumes[a.id]" />
+          <AfroconnectEt />
         </div>
-
-        <!-- Grille de cartes -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-          <RetrouveAmisCarteAvisPublic
-            v-for="a in avis"
-            :key="a.slug"
-            :avis="a"
-          />
-        </div>
-
-        <!-- Pagination -->
-        <div v-if="pagination.pages > 1" class="flex items-center justify-center gap-2">
-          <button
-            type="button"
-            class="px-3 py-2 text-sm rounded-lg border transition-colors"
-            :class="pagination.page === 1
-              ? 'border-af-bordure text-af-atone-2 cursor-not-allowed'
-              : 'border-af-bordure text-af-corps hover:bg-af-fond'"
-            :disabled="pagination.page === 1"
-            :aria-label="t('commun.actions.precedent')"
-            @click="allerPage(pagination.page - 1)"
-          >
-            <font-awesome-icon :icon="['fas', 'chevron-left']" />
-          </button>
-
-          <button
-            v-for="p in pagesVisibles"
-            :key="p"
-            type="button"
-            class="px-3.5 py-2 text-sm rounded-lg border transition-colors"
-            :class="p === pagination.page
-              ? 'bg-af-chocolat text-white border-af-chocolat'
-              : 'border-af-bordure text-af-corps hover:bg-af-fond'"
-            @click="allerPage(p)"
-          >
-            {{ p }}
-          </button>
-
-          <button
-            type="button"
-            class="px-3 py-2 text-sm rounded-lg border transition-colors"
-            :class="pagination.page === pagination.pages
-              ? 'border-af-bordure text-af-atone-2 cursor-not-allowed'
-              : 'border-af-bordure text-af-corps hover:bg-af-fond'"
-            :disabled="pagination.page === pagination.pages"
-            :aria-label="t('commun.actions.suivant')"
-            @click="allerPage(pagination.page + 1)"
-          >
-            <font-awesome-icon :icon="['fas', 'chevron-right']" />
-          </button>
-        </div>
+        <div v-else class="vide"><h2>{{ x('avis.personne') }}</h2><p>{{ x('avis.personne_t') }}</p><NuxtLink class="b p" to="/retrouve-amis/nouveau">{{ x('avis.annoncer_cette') }}</NuxtLink></div>
+        <nav v-if="(data?.pagination.pages ?? 1) > 1" class="rang s2 centre" :aria-label="x('commun.pages')">
+          <NuxtLink v-if="page > 1" class="b" :to="{ query: { ...route.query, page: page - 1 } }">{{ x('commun.precedent') }}</NuxtLink><span>{{ page }} / {{ data!.pagination.pages }}</span><NuxtLink v-if="page < data!.pagination.pages" class="b" :to="{ query: { ...route.query, page: page + 1 } }">{{ x('commun.suivant') }}</NuxtLink>
+        </nav>
+        <div v-if="!libre && total < 3 && !error" class="bande s2"><MarcheAzmIcone nom="bell" /><div>{{ x('avis.peu') }}</div><button type="button" class="b" @click="prevenir">{{ x('avis.me_prevenir') }}</button></div>
+        <section v-if="autres.length" class="s"><h2 class="tt">{{ x('avis.peut_etre') }}</h2><div class="avis"><AfroconnectCarte v-for="a in autres" :key="a.id" :avis="a" :resume="resumes[a.id]" /></div></section>
       </template>
+      <NuxtLink v-if="lien === 'rencontres' || lien === 'bienfaiteurs'" class="bande s" :to="lien === 'rencontres' ? '/retrouve-amis/rencontres' : '/retrouve-amis/merci'"><img :src="`/afroconnect/${lien === 'rencontres' ? 'rencontre' : 'merci'}.svg`" alt="" class="petite"><div><b>{{ x(lien === 'rencontres' ? 'accueil.rencontre' : 'accueil.merci') }}</b><br>{{ x(lien === 'rencontres' ? 'accueil.rencontre_t' : 'accueil.merci_t') }}</div><MarcheAzmIcone nom="arrow-right" class="sens" /></NuxtLink>
     </div>
-  </NuxtLayout>
+  </div>
 </template>

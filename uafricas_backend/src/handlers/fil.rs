@@ -318,6 +318,7 @@ fn cible_sortie(f: &Fiche) -> Value {
 fn sobre_sortie(f: &Fiche) -> Value {
     let sobre = match f.sensible {
         Some(Sensible::Memoire) => Some(reaction::Sobre::Memoire),
+        Some(Sensible::Personne) if texte(&f.donnee, &["nature"]) == Some("merci") => Some(reaction::Sobre::Merci),
         Some(Sensible::Personne) => Some(reaction::Sobre::Personne),
         None => f.cible.and_then(|(t, _)| reaction::sobre_du_type(t)),
     };

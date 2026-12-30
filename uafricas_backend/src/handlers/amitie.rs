@@ -216,7 +216,18 @@ pub async fn creer_demande(
     body: web::Json<CreerDemandeBody>,
 ) -> Result<HttpResponse, ApiErreur> {
     let moi = utilisateur_courant(&req)?;
-    let cible = body.destinataire_id;
+    demander(pool, sse, req, moi, body.destinataire_id).await
+}
+
+/// La demande elle-même, avec toutes ses règles : Afroconnect y passe aussi
+/// (« Dire bonjour » à une personne croisée), sans livrer l'identifiant du membre.
+pub async fn demander(
+    pool: web::Data<PgPool>,
+    sse: web::Data<RegistreSse>,
+    req: HttpRequest,
+    moi: Uuid,
+    cible: Uuid,
+) -> Result<HttpResponse, ApiErreur> {
 
     // FR-002 : pas soi-même
     if cible == moi {

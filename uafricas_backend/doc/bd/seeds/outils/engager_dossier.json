@@ -397,7 +397,7 @@
     "Une photo de classe ou de groupe"
    ],
    [
-    "Africonnect"
+    "Afroconnect"
    ],
    [
     "Votre classe d’école primaire s’est-elle déjà réunie ?"
@@ -412,7 +412,7 @@
     "Un départ, un aéroport, une valise"
    ],
    [
-    "Africonnect"
+    "Afroconnect"
    ],
    [
     "Avez-vous perdu un ami en changeant de pays ?"
@@ -597,7 +597,7 @@
  {
   "app": "Les 17 applications",
   "sec": null,
-  "texte": "Africonnect : retrouver une personne perdue de vue."
+  "texte": "Afroconnect : retrouver une personne perdue de vue."
  },
  {
   "app": "Les 17 applications",
@@ -1936,22 +1936,22 @@
   "texte": "Vos enfants poseront la question. Préparez la réponse."
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": null,
-  "texte": "Retrouver une personne perdue de vue. On dépose un avis, le site compare, et les coordonnées ne sont partagées que si les deux personnes acceptent. Ouvrir Africonnect"
+  "texte": "Retrouver une personne perdue de vue. On dépose un avis, le site compare, et les coordonnées ne sont partagées que si les deux personnes acceptent. Ouvrir Afroconnect"
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "La subtilité",
   "texte": "On ne cherche pas toujours par peur de déranger. Ici, la personne retrouvée décide : rien n’est partagé sans l’accord des deux."
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "La subtilité",
   "texte": "À qui cela sert : Amis, familles séparées par l’exil, un déplacement ou une adoption."
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Les questions qui touchent juste",
   "ligne": [
    [
@@ -1966,7 +1966,7 @@
   ]
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Les questions qui touchent juste",
   "ligne": [
    [
@@ -1983,7 +1983,7 @@
   ]
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Les questions qui touchent juste",
   "ligne": [
    [
@@ -2002,7 +2002,7 @@
   ]
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Autres invitations",
   "ligne": [
    [
@@ -2017,7 +2017,7 @@
   ]
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Autres invitations",
   "ligne": [
    [
@@ -2036,7 +2036,7 @@
   ]
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Autres invitations",
   "ligne": [
    [
@@ -2055,7 +2055,7 @@
   ]
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Autres invitations",
   "ligne": [
    [
@@ -2073,7 +2073,7 @@
   ]
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Autres invitations",
   "ligne": [
    [
@@ -2091,7 +2091,7 @@
   ]
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Autres invitations",
   "ligne": [
    [
@@ -2109,7 +2109,7 @@
   ]
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Autres invitations",
   "ligne": [
    [
@@ -2126,7 +2126,7 @@
   ]
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Vérifier",
   "ligne": [
    [
@@ -2141,7 +2141,7 @@
   ]
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Vérifier",
   "ligne": [
    [
@@ -2159,7 +2159,7 @@
   ]
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Vérifier",
   "ligne": [
    [
@@ -2177,7 +2177,7 @@
   ]
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Vérifier",
   "ligne": [
    [
@@ -2193,57 +2193,57 @@
   ]
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Voter",
   "texte": "Qui aimeriez-vous le plus retrouver ?  Un ami d’enfance · Un camarade d’école · Un collègue · Un parent éloigné"
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Voter",
   "texte": "Comment avez-vous perdu de vue cette personne ?  Un déménagement · Un numéro changé · Une dispute · Le temps"
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Voter",
   "texte": "Le premier message à un ami retrouvé, ce serait…  Un vocal · Une photo d’époque · Un simple bonjour · Un appel direct"
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Voter",
   "texte": "Depuis combien de temps n’avez-vous pas vu votre meilleur ami d’enfance ?  Moins d’un an · 1 à 10 ans · Plus de 10 ans · Je ne sais plus où il est"
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Donner un mot",
   "texte": "Quelle était votre école primaire, dans quelle ville, et en quelle année en êtes-vous sorti ?"
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Donner un mot",
   "texte": "Quel surnom vous donnait-on à l’école, et d’où venait-il ?"
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Donner un mot",
   "texte": "Quel jeu jouiez-vous à la récréation, et dans quelle ville ?"
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Donner un mot",
   "texte": "Quel professeur n’avez-vous jamais oublié ? Dites pourquoi, sans donner son nom complet."
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Accroches courtes",
   "texte": "Une école, une année, un surnom : souvent, cela suffit."
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Accroches courtes",
   "texte": "Vous reconnaissez peut-être quelqu’un."
  },
  {
-  "app": "Africonnect",
+  "app": "Afroconnect",
   "sec": "Accroches courtes",
   "texte": "On ne se dit jamais « adieu » à dix ans. On se perd, c’est tout."
  },
@@ -4371,7 +4371,7 @@
   "sec": "Un direct pour chaque application",
   "ligne": [
    [
-    "Africonnect"
+    "Afroconnect"
    ],
    [
     "Le soir des retrouvailles"
@@ -6901,7 +6901,7 @@
     "Jeudi"
    ],
    [
-    "Africonnect"
+    "Afroconnect"
    ],
    [
     "Voter"
@@ -7171,7 +7171,7 @@
     "Mercredi"
    ],
    [
-    "Africonnect"
+    "Afroconnect"
    ],
    [
     "Illustrer"

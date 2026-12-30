@@ -59,7 +59,7 @@ export const MODULES_AFRICANS: ModuleAfricans[] = [
       { id: 'afrolang', label: 'Afrolang', cle: 'menu.apps.afrolang', to: '/afrolang', icone: 'language', icon: 'fa-solid fa-language', motsCles: 'langues salles lexique' },
       { id: 'codimoi', label: 'Codimoi', cle: 'menu.apps.codimoi', to: '/codi-moi', icone: 'notebook', icon: 'fa-solid fa-book-open', motsCles: 'codi-moi proverbes citations coffre' },
       { id: 'rootstree', label: 'Rootstree', cle: 'menu.apps.rootstree', to: '/arbre-genealogique', icone: 'binary-tree', icon: 'fa-solid fa-tree', motsCles: 'arbre généalogique famille' },
-      { id: 'africonnect', label: 'Africonnect', cle: 'menu.apps.africonnect', to: '/retrouve-amis', icone: 'user-search', icon: 'fa-solid fa-users', motsCles: 'retrouver amis avis de recherche' },
+      { id: 'africonnect', label: 'Afroconnect', cle: 'menu.apps.africonnect', to: '/retrouve-amis', icone: 'user-search', icon: 'fa-solid fa-users', motsCles: 'retrouver amis avis de recherche' },
       { id: 'afroculture', label: 'Afroculture', cle: 'menu.apps.afroculture', to: '/centres', icone: 'masks-theater', icon: 'fa-solid fa-masks-theater', anciensNoms: ['Africa-culture'], motsCles: 'centres culturels' },
     ],
   },

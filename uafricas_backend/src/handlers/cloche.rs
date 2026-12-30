@@ -4,7 +4,7 @@
 //
 // Une seule liste pour les trois magasins existants, sans en créer un
 // quatrième : `arbre_genealogique.notifications` (générique), `social.notification`
-// (demandes d'amitié) et `retrouve_amis.notification_retrouve` (Africonnect).
+// (demandes d'amitié) et `retrouve_amis.notification_retrouve` (Afroconnect).
 // Le rangement en Jeu, Amis, Applications est la fonction SQL
 // `arbre_genealogique.famille_notification` ; une famille coupée dans les
 // réglages n'est ni montrée ni comptée ; « Plus tard » la fait revenir 24 h

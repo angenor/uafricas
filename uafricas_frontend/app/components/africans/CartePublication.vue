@@ -147,7 +147,7 @@
 <script setup lang="ts">
 /**
  * Carte de publication : l'anatomie relevée à l'identique sur quatre modules
- * (fil d'actualité, Codimoi, Africonnect, Vidafrica). Les variantes ne portent
+ * (fil d'actualité, Codimoi, Afroconnect, Vidafrica). Les variantes ne portent
  * que sur le média : image, mosaïque, vidéo, direct, fiche pays : d'où le slot
  * `media` qui prend le pas sur le rendu par défaut.
  */

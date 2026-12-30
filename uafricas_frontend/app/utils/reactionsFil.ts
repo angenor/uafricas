@@ -18,6 +18,7 @@ export const ANIMAUX_NOUVEAUX: readonly Animal[] = ['force', 'recueil']
 export const RONDES_SOBRES = {
   memoire: ['triste', 'recueil', 'force'],
   personne: ['tendresse', 'force'],
+  merci: ['bravo', 'jadore', 'tendresse', 'force'],
 } as const satisfies Record<string, readonly Animal[]>
 export type Sobre = keyof typeof RONDES_SOBRES
 

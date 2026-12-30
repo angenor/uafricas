@@ -2,10 +2,10 @@
 /**
  * Carte de l'Afrique colorée par une valeur numérique par pays.
  *
- * Née dans Africonnect (nombre d'avis de recherche), généralisée pour le
+ * Née dans Afroconnect (nombre d'avis de recherche), généralisée pour le
  * Championship (score des pays) plutôt que recopiée une troisième fois : le
  * dépôt en comptait déjà deux copies quasi identiques. Les trois props
- * facultatives ont pour défaut le comportement d'Africonnect, qui n'a rien eu
+ * facultatives ont pour défaut le comportement d'Afroconnect, qui n'a rien eu
  * à changer.
  *
  * La carte d'Afripulse (`app/afripulse/CarteAfrique.vue`, maquette du 17/12/2026), couplée aux
@@ -30,7 +30,7 @@ const props = withDefaults(defineProps<{
   couleur?: (valeur: number, iso: string) => string
   /** Seconde ligne de la bulle. Défaut : « N avis · cliquer pour voir ». */
   libelleBulle?: (valeur: number, iso: string) => string
-  /** Un pays à 0 est-il cliquable ? Défaut : non (Africonnect n'a rien à y montrer). */
+  /** Un pays à 0 est-il cliquable ? Défaut : non (Afroconnect n'a rien à y montrer). */
   cliquableAZero?: boolean
   /** viewBox de la carte, pour cadrer une région (feature 020). Défaut : tout le continent. */
   cadrage?: string

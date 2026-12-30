@@ -353,7 +353,7 @@
     "parcours_modifie": "Parcours modifié avec succès.",
     "confirmer_suppression": "Êtes-vous sûr de vouloir supprimer ce parcours ?",
     "parcours_supprime": "Parcours supprimé.",
-    "titre": "Mon profil Africonnect",
+    "titre": "Mon profil Afroconnect",
     "sous_titre": "Gérez votre visibilité et renseignez votre parcours pour être retrouvé par vos proches.",
     "chargement": "Chargement du profil…"
   },
@@ -446,7 +446,7 @@
     "oui_supprimer": "Oui, supprimer"
   },
   "accueil": {
-    "seo_titre": "Africonnect : retrouver une personne perdue de vue | AfricanS",
+    "seo_titre": "Afroconnect : retrouver une personne perdue de vue | AfricanS",
     "sous_titre": "Retrouvez vos amis, proches et connaissances perdus de vue grâce à la communauté panafricaine.",
     "lien_copie": "Lien de l'avis copié.",
     "etape1_titre": "Déposez un avis",
@@ -455,7 +455,7 @@
     "etape2_texte": "Notre algorithme croise votre avis avec les profils et autres avis de recherche pour identifier des correspondances potentielles.",
     "etape3_titre": "Acceptez le contact",
     "etape3_texte": "Quand une correspondance est trouvée, les deux parties doivent accepter avant que les coordonnées ne soient partagées.",
-    "aide": "C'est quoi Africonnect ?",
+    "aide": "C'est quoi Afroconnect ?",
     "creer_avis": "Créer un avis",
     "connecter_creer": "Se connecter pour créer un avis",
     "comment_ca_marche": "Comment ça marche ?",

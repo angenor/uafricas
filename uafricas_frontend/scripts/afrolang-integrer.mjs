@@ -108,6 +108,7 @@ raccorder('village.js', [
   ['const SITE = \'https://www.africans-world.org\';', 'const SITE = \'\';'],
   ['\'/opportunite-afrique\'', '\'/afripulse\''],
   ['\'/universite/gouvernance/bad-good-habits\'', '\'/universite/gouvernance/goodhabits\''],
+  ['nom: \'Africonnect\'', 'nom: \'Afroconnect\''],
 ])
 {
   // Les maquettes déjà faites : sur la plateforme, ces portes mènent aux pages elles-mêmes.

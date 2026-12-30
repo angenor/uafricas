@@ -44,7 +44,7 @@ export interface ResultatPartageExterne {
  *
  * Ces six URL étaient reconstruites À LA MAIN dans six composants : les deux
  * modales d'Afripulse, celle des médias, celle des événements, celle de la
- * gouvernance et les boutons d'Africonnect. Six copies du même encodage, dont
+ * gouvernance et les boutons d'Afroconnect. Six copies du même encodage, dont
  * une seule aurait été corrigée le jour d'un défaut.
  *
  * `mailto:` est traité à part par l'appelant : `window.open` sur un `mailto:`

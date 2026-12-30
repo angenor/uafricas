@@ -344,6 +344,23 @@ pub fn image_profil(bytes: &[u8], largeur: u32, hauteur: u32) -> Result<Vec<u8>,
     Ok(out)
 }
 
+/// Photo de la personne cherchée (Afroconnect) : ramenée à une vingtaine de
+/// points de large puis agrandie. Le visage n'est plus dans le fichier : aucun
+/// réglage du navigateur ne peut le rendre net.
+pub fn photo_floutee(bytes: &[u8]) -> Result<Vec<u8>, ErreurValidationPhoto> {
+    use image::codecs::jpeg::JpegEncoder;
+    use image::imageops::FilterType;
+
+    let net = image_profil(bytes, 600, 680)?;
+    let img = image::load_from_memory(&net).map_err(|_| ErreurValidationPhoto::DecodageImpossible)?;
+    let flou = img.resize_exact(15, 17, FilterType::Triangle).resize_exact(600, 680, FilterType::CatmullRom);
+    let mut out = Vec::new();
+    JpegEncoder::new_with_quality(&mut Cursor::new(&mut out), 80)
+        .encode_image(&image::DynamicImage::ImageRgb8(flou.to_rgb8()))
+        .map_err(|_| ErreurValidationPhoto::DecodageImpossible)?;
+    Ok(out)
+}
+
 #[cfg(test)]
 mod tests_profil {
     use super::*;

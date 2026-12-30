@@ -1,158 +1,58 @@
 <script setup lang="ts">
-import type { ParcoursTrouvable } from '~/composables/useRetrouvAmis'
-
-definePageMeta({ layout: false })
-
-const userStore = useUserStore()
-const { redirigerVersConnexion } = useAuth()
-const { basculerTrouvable, listerParcours, ajouterParcours, modifierParcours, supprimerParcours, tableauDeBord, chargement, erreur } = useRetrouvAmis()
-const { t } = useI18n()
-
-const estTrouvable = ref(false)
-const parcours = ref<ParcoursTrouvable[]>([])
-const messageSucces = ref('')
-const chargementPage = ref(true)
-
-// Charger les donnees
-const charger = async () => {
-  chargementPage.value = true
+/** Être retrouvable : un surnom, un lieu, une année. Rien n'est public ; un rapprochement demande toujours deux oui. */
+definePageMeta({ layout: 'afroconnect', middleware: 'auth' })
+interface Parcours { id: string, type_entree: string, nom: string, ville?: string | null, periode_debut?: number | null, periode_fin?: number | null }
+const { x, appel, dire, rater, messageErreur, annees } = useAfroconnect()
+const tableau = ref<{ est_trouvable: boolean } | null>(null)
+const parcours = ref<Parcours[]>([])
+const route = ref<RouteMembre | null>(null)
+const lire = async () => {
+  const [t, p, r] = await Promise.all([appel<{ est_trouvable: boolean }>('GET', '/tableau-de-bord').catch(() => null), appel<Parcours[]>('GET', '/profil/parcours', undefined, '/auth').catch(() => []), appel<RouteMembre>('GET', '/route').catch(() => null)])
+  tableau.value = t; parcours.value = p; route.value = r
+}
+onMounted(lire)
+const f = reactive({ surnom: '', lieu: '', annee: '', ville: '', pays: '' })
+const erreur = ref('')
+const enCours = ref(false)
+const pays = usePaysAfc()
+const { data: listePays } = useAsyncData<PaysAvis[]>('afc-pays', () => appel<PaysAvis[]>('GET', '/pays').catch(() => []), { default: () => [], server: false })
+const inscrire = async () => {
+  if (enCours.value) return
+  const a = f.annee.trim()
+  erreur.value = !f.lieu.trim() ? x('retrouvable.e_lieu') : a && !/^(19|20)\d\d$/.test(a) ? x('annoncer.e_annee') : ''
+  if (erreur.value) return
+  enCours.value = true
   try {
-    const [dashboard, listeParcours] = await Promise.all([
-      tableauDeBord(),
-      listerParcours(),
-    ])
-    if (dashboard) {
-      estTrouvable.value = dashboard.est_trouvable
-    }
-    if (listeParcours) {
-      parcours.value = listeParcours
-    }
+    await appel('POST', '/profil/parcours', { type_entree: 'ecole', nom: f.lieu.trim(), ville: f.ville.trim() || null, pays_id: listePays.value.find(p => p.code === f.pays)?.id ?? null, periode_debut: a ? +a : null, periode_fin: null }, '/auth')
+    await appel('PATCH', '/profil/trouvable', { est_trouvable: true, surnom: f.surnom.trim() || null }, '/auth')
+    Object.assign(f, { surnom: '', lieu: '', annee: '', ville: '' })
+    await lire()
+    dire(x('retrouvable.fait'))
   }
-  catch {
-    // erreur geree par le composable
-  }
-  finally {
-    chargementPage.value = false
-  }
+  catch (e) { erreur.value = messageErreur(e) }
+  finally { enCours.value = false }
 }
-
-// Basculer le statut trouvable
-const onBasculerTrouvable = async () => {
-  const res = await basculerTrouvable(!estTrouvable.value)
-  if (res) {
-    estTrouvable.value = res.est_trouvable
-    if (res.correspondances_trouvees > 0) {
-      messageSucces.value = t('amis.mon_profil.active_correspondances', res.correspondances_trouvees)
-    }
-    else {
-      messageSucces.value = res.est_trouvable
-        ? t('amis.mon_profil.maintenant_visible')
-        : t('amis.mon_profil.maintenant_masque')
-    }
-    setTimeout(() => { messageSucces.value = '' }, 4000)
-  }
-}
-
-// Ajouter un parcours
-const onAjouterParcours = async (data: any) => {
-  const res = await ajouterParcours(data)
-  if (res) {
-    messageSucces.value = t('amis.mon_profil.parcours_ajoute')
-    setTimeout(() => { messageSucces.value = '' }, 3000)
-    const liste = await listerParcours()
-    if (liste) parcours.value = liste
-  }
-}
-
-// Modifier un parcours
-const onModifierParcours = async (id: string, data: any) => {
-  const res = await modifierParcours(id, data)
-  if (res) {
-    messageSucces.value = t('amis.mon_profil.parcours_modifie')
-    setTimeout(() => { messageSucces.value = '' }, 3000)
-    const liste = await listerParcours()
-    if (liste) parcours.value = liste
-  }
-}
-
-// Supprimer un parcours
-const onSupprimerParcours = async (id: string) => {
-  const confirmer = window.confirm(t('amis.mon_profil.confirmer_suppression'))
-  if (!confirmer) return
-
-  const res = await supprimerParcours(id)
-  if (res) {
-    messageSucces.value = t('amis.mon_profil.parcours_supprime')
-    setTimeout(() => { messageSucces.value = '' }, 3000)
-    parcours.value = parcours.value.filter(p => p.id !== id)
-  }
-}
-
-onMounted(() => {
-  if (!userStore.isAuthenticated) {
-    redirigerVersConnexion()
-    return
-  }
-  charger()
-})
+const basculer = async (v: boolean) => { try { await appel('PATCH', '/profil/trouvable', { est_trouvable: v }, '/auth'); await lire(); dire(x(v ? 'retrouvable.fait' : 'retrouvable.cache')) } catch (e) { rater(e) } }
+const retirer = async (p: Parcours) => { try { await appel('DELETE', `/profil/parcours/${p.id}`, undefined, '/auth'); await lire(); dire(x('retrouvable.efface')) } catch (e) { rater(e) } }
+useHead({ title: () => `${x('pied.retrouvable')} | Afroconnect` })
 </script>
 
 <template>
-  <NuxtLayout name="africans">
-    <template #bandeau>
-      <AfricansBandeauModule
-        :titre="t('amis.mon_profil.titre')"
-        :sous-titre="t('amis.mon_profil.sous_titre')"
-        image="/images/africans/heros/hero-africonnect.jpg"
-      />
-    </template>
-
-    <template #fil-ariane>
-      <AfricansFilAriane
-        :segments="[
-          { libelle: 'Africarise', vers: '/africa-culture' },
-          { libelle: 'Africonnect', vers: '/retrouve-amis' },
-          { libelle: t('amis.nav.mon_profil') },
-        ]"
-      />
-    </template>
-
-    <div class="flex flex-col gap-6">
-      <p
-        v-if="messageSucces"
-        class="flex items-center gap-2 rounded-lg border border-af-vert/30 bg-af-vert/5 px-4 py-3 text-[14px]/[1.4] text-af-vert"
-      >
-        <font-awesome-icon icon="fa-solid fa-circle-check" class="shrink-0" />
-        {{ messageSucces }}
-      </p>
-
-      <p
-        v-if="erreur"
-        class="flex items-center gap-2 rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
-      >
-        <font-awesome-icon icon="fa-solid fa-triangle-exclamation" class="shrink-0" />
-        {{ erreur }}
-      </p>
-
-      <div v-if="chargementPage" class="flex flex-col items-center gap-4 py-24">
-        <font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin text-3xl text-af-chocolat" />
-        <p class="text-[14px]/[1.4] text-af-atone">{{ t('amis.mon_profil.chargement') }}</p>
-      </div>
-
-      <RetrouveAmisProfilTrouvableForm
-        v-else
-        :est-trouvable="estTrouvable"
-        :parcours="parcours"
-        :chargement="chargement"
-        @basculer-trouvable="onBasculerTrouvable"
-        @ajouter-parcours="onAjouterParcours"
-        @modifier-parcours="onModifierParcours"
-        @supprimer-parcours="onSupprimerParcours"
-      />
+  <div class="w s2 g g73">
+    <div>
+      <h1>{{ x('retrouvable.titre') }}</h1><p class="chapo">{{ x('retrouvable.chapo') }}</p>
+      <form class="c form s2" novalidate @submit.prevent="inscrire">
+        <label class="ch">{{ x('retrouvable.surnom') }}<input v-model="f.surnom" maxlength="60" :placeholder="x('retrouvable.ex_surnom')"><small>{{ x('commun.facultatif') }}</small></label>
+        <label class="ch">{{ x('retrouvable.ou') }}<input v-model="f.lieu" maxlength="80" :placeholder="x('retrouvable.ex_ou')"></label>
+        <div class="g g3"><label class="ch">{{ x('annoncer.ville') }}<input v-model="f.ville" maxlength="80"></label><AfroconnectChoixPays v-if="pays.length" v-model="f.pays" :libelle="x('annoncer.pays')" /><label class="ch">{{ x('retrouvable.quand') }}<input v-model="f.annee" inputmode="numeric" maxlength="4" placeholder="2003"></label></div>
+        <p v-if="erreur" class="er" role="alert">{{ erreur }}</p>
+        <button class="b p" :disabled="enCours">{{ x('accueil.retrouvable') }}</button>
+      </form>
+      <section v-if="tableau?.est_trouvable" class="c s2"><h2>{{ x('retrouvable.vous_etes') }}</h2>
+        <ul class="lg"><li v-for="p in parcours" :key="p.id"><MarcheAzmIcone nom="map-pin" /><span>{{ p.nom }}<small>{{ [p.ville, annees(p.periode_debut, p.periode_fin)].filter(Boolean).join(', ') }}</small></span><button type="button" class="l fin" @click="retirer(p)">{{ x('retrouvable.effacer') }}</button></li></ul>
+        <button type="button" class="b s1" @click="basculer(false)">{{ x('retrouvable.ne_plus') }}</button></section>
+      <section v-else-if="parcours.length" class="bande s2"><div>{{ x('retrouvable.pause', { n: parcours.length }, parcours.length) }}</div><button type="button" class="b p" @click="basculer(true)">{{ x('accueil.retrouvable') }}</button></section>
     </div>
-
-    <template #rail>
-      <RetrouveAmisSideBar />
-    </template>
-  </NuxtLayout>
+    <aside class="c or"><h2>{{ x('retrouvable.main') }}</h2><ul class="gar s1"><li v-for="i in 3" :key="i"><MarcheAzmIcone nom="check" />{{ x(`retrouvable.m${i}`) }}</li></ul></aside>
+  </div>
 </template>

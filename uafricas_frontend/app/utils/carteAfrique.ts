@@ -147,7 +147,7 @@ export const normaliserNomPays = (nom: string): string =>
     .replace(/[^a-z0-9]/g, '')
 
 /**
- * Échelle de chaleur des avis de recherche (Retrouv'Amis / Africonnect).
+ * Échelle de chaleur des avis de recherche (Retrouv'Amis / Afroconnect).
  *
  * Partagée entre la carte et la légende du rail : deux tables séparées
  * divergent, et une légende qui ne décrit plus les couleurs affichées est

@@ -261,7 +261,7 @@ VALUES
 ON CONFLICT (id) DO UPDATE SET date_heure_debut = EXCLUDED.date_heure_debut, date_heure_fin = EXCLUDED.date_heure_fin, created_at = EXCLUDED.created_at;
 SELECT demo_fil.noter('media_content.evenement', demo_fil.id(k)) FROM unnest(ARRAY['ev:e1','ev:e2','ev:cc1']) k;
 
--- Africonnect : Themba cherche Mariama (f1).
+-- Afroconnect : Themba cherche Mariama (f1).
 INSERT INTO retrouve_amis.avis_recherche (id, auteur_id, nom_recherche, ville, pays_id, periode_debut, periode_fin, description, etat, est_public,
                                          date_publication_publique, genre_recherche, type_relation, ecole_rencontre, ville_rencontre, created_at)
 VALUES (demo_fil.id('avis:f1'), pg_temp.m('themba'), 'Mariama', 'Abidjan', demo_fil.pays('CI'), 1998, 1998,

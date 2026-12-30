@@ -36,7 +36,7 @@
     />
     <PublicationsCarteDirect v-else-if="carte.genre === 'afrolang_direct'" :salle="d" />
     <PublicationsCarteContribution v-else-if="carte.genre === 'gouvernance'" :contribution="d" />
-    <RetrouveAmisCarteAvisFil v-else-if="carte.genre === 'avis_recherche'" :avis="d" dans-le-fil @partager="emit('avis', d)" />
+    <AfroconnectCarteFil v-else-if="carte.genre === 'avis_recherche'" :avis="d" @partager="emit('avis', d)" />
     <MarcheCarteAnnonceFil v-else-if="carte.genre === 'annonce'" :annonce="d" @partager="emit('copier', `/marche-africain/${d.id}`)" />
     <SabbatiqueCarteProgrammeFil v-else-if="carte.genre === 'sabbatique'" :programme="d" @partager="emit('copier', `/afrodiapertise/besoin/${d.id}`)" />
     <ExpertsCarteExpertFil v-else-if="carte.genre === 'expert'" :expert="d" @partager="emit('copier', `/profil/${d.id}`)" />
@@ -96,7 +96,7 @@ provide(CLE_TETE_FIL, computed<TeteFil | null>(() => {
       const [sorte, application] = SORTE_CONTRIBUTION[x?.type] ?? ['idee', undefined]
       return { sorte, application }
     }
-    case 'avis_recherche': return { sorte: 'avis', application: 'Africonnect' }
+    case 'avis_recherche': return { sorte: 'avis', application: 'Afroconnect' }
     case 'annonce': return { sorte: 'annonce', application: 'AfroZmarket' }
     case 'sabbatique': return { sorte: 'sejour', application: 'Sabbafrica' }
     case 'expert': return { sorte: 'expert', application: 'Diapertise' }

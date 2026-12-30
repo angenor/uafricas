@@ -353,7 +353,7 @@
     "parcours_modifie": "Background entry updated.",
     "confirmer_suppression": "Are you sure you want to delete this background entry?",
     "parcours_supprime": "Background entry deleted.",
-    "titre": "My Africonnect profile",
+    "titre": "My Afroconnect profile",
     "sous_titre": "Manage your visibility and fill in your background so your loved ones can find you.",
     "chargement": "Loading profile…"
   },
@@ -446,7 +446,7 @@
     "oui_supprimer": "Yes, delete"
   },
   "accueil": {
-    "seo_titre": "Africonnect: find someone you have lost touch with | AfricanS",
+    "seo_titre": "Afroconnect: find someone you have lost touch with | AfricanS",
     "sous_titre": "Find friends, relatives and acquaintances you have lost touch with, thanks to the pan-African community.",
     "lien_copie": "Notice link copied.",
     "etape1_titre": "Post a notice",
@@ -455,7 +455,7 @@
     "etape2_texte": "Our algorithm cross-checks your notice with profiles and other search notices to identify potential matches.",
     "etape3_titre": "Accept contact",
     "etape3_texte": "When a match is found, both parties must agree before any contact details are shared.",
-    "aide": "What is Africonnect?",
+    "aide": "What is Afroconnect?",
     "creer_avis": "Create a notice",
     "connecter_creer": "Log in to create a notice",
     "comment_ca_marche": "How does it work?",

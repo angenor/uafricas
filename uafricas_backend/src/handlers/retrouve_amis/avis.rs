@@ -1,1069 +1,546 @@
-//! CRUD des avis de recherche (Retrouve Amis).
+//! CRUD des avis (Afroconnect) : chercher quelqu'un, dire merci, raconter une
+//! rencontre. Un avis s'écrit en JSON (champ `donnees`), avec au plus deux
+//! photos : la personne cherchée, floutée ici même, et l'auteur « à l'époque ».
 
 use actix_multipart::Multipart;
 use actix_web::{web, HttpRequest, HttpResponse};
-use chrono::Utc;
+use chrono::{Datelike, Utc};
 use futures_util::StreamExt;
+use serde::Deserialize;
 use sqlx::PgPool;
 use uuid::Uuid;
 
+use crate::config::JwtConfig;
 use crate::errors::ApiErreur;
 use crate::models::retrouve_amis::*;
-use crate::services::audit;
+use crate::services::afroconnect as regles;
+use crate::services::{audit, image_validation};
 use crate::ApiResponse;
 
 use super::commun::*;
 
+const PHOTO_MAX: usize = 8 * 1024 * 1024;
+const AVIS_ACTIFS_MAX: i64 = 10;
 
-/// POST /api/retrouve-amis/avis (multipart/form-data)
-/// Créer un nouvel avis de recherche avec upload photo et déclencher le matching
+/// Ce que le formulaire « Annoncer » envoie. Rien n'est cru sur parole.
+#[derive(Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct SaisieAvis {
+    nature: String,
+    titre: Option<String>,
+    prenom: Option<String>,
+    nom: Option<String>,
+    surnom: Option<String>,
+    lien: Option<String>,
+    portrait: Option<serde_json::Value>,
+    decor: Option<String>,
+    lieu: Option<String>,
+    ville: Option<String>,
+    /// Code ISO2.
+    pays: Option<String>,
+    annee_debut: Option<i32>,
+    annee_fin: Option<i32>,
+    mots: Option<String>,
+    comment: Option<String>,
+    detail: Option<String>,
+    question: Option<String>,
+    /// Lue une fois, hachée, jamais gardée ni rendue.
+    reponse: Option<String>,
+    anonyme: bool,
+    /// « Cette personne est adulte » : Afroconnect ne cherche pas d'enfant.
+    adulte: bool,
+}
+
+/// L'avis contrôlé, prêt à écrire.
+struct AvisPropre {
+    nature: &'static str,
+    titre: Option<String>,
+    nom: String,
+    prenom: Option<String>,
+    surnom: Option<String>,
+    lien: &'static str,
+    portrait: Option<serde_json::Value>,
+    decor: Option<String>,
+    lieu: String,
+    ville: Option<String>,
+    pays: Option<String>,
+    debut: Option<i32>,
+    fin: Option<i32>,
+    mots: Option<String>,
+    comment: Option<String>,
+    detail: Option<String>,
+    question: Option<String>,
+    reponse: Option<String>,
+    anonyme: bool,
+}
+
+fn refus<T>(m: &str) -> Result<T, ApiErreur> {
+    Err(ApiErreur::Validation(m.into()))
+}
+
+/// `question_gardee` : une modification sans nouvelle question garde l'ancienne.
+fn controler(s: SaisieAvis, question_gardee: bool) -> Result<AvisPropre, ApiErreur> {
+    use regles::propre;
+    let Some(nature) = regles::NATURES.into_iter().find(|n| *n == s.nature) else { return refus("Nature d’avis inconnue.") };
+    let rencontre = nature == "rencontre";
+    let titre = propre(s.titre, 80);
+    let (prenom, nom, surnom) = (propre(s.prenom, 100), propre(s.nom, 100), propre(s.surnom, 100));
+    if !s.adulte {
+        return refus("Afroconnect ne sert qu’entre adultes. Pour un enfant disparu, adressez-vous aux autorités ou à la Croix-Rouge.");
+    }
+    let lien = match nature {
+        "merci" => "bienfaiteurs",
+        "rencontre" => "rencontres",
+        _ => match s.lien.as_deref().and_then(|l| regles::LIENS.into_iter().find(|x| *x == l)) {
+            Some("rencontres") | None => return refus("Dites qui est cette personne pour vous."),
+            Some(l) => l,
+        },
+    };
+    if nature == "recherche" && prenom.is_none() && surnom.is_none() {
+        return refus("Donnez un prénom ou un surnom.");
+    }
+    if nature != "recherche" && titre.is_none() {
+        return refus("Donnez un titre à votre avis.");
+    }
+    // La base refuserait aussi : une rencontre ne décrit jamais l'apparence.
+    if rencontre && (s.portrait.is_some() || s.detail.as_deref().is_some_and(|d| !d.trim().is_empty()) || nom.is_some() || prenom.is_some()) {
+        return refus("Une rencontre ne porte ni nom, ni portrait, ni description physique.");
+    }
+    let portrait = match s.portrait {
+        Some(p) => Some(regles::portrait_valide(&p).ok_or_else(|| ApiErreur::Validation("Portrait illisible.".into()))?),
+        None => None,
+    };
+    let decor = s.decor.filter(|d| regles::decor_connu(d));
+    let (lieu, ville) = (propre(s.lieu, 200), propre(s.ville, 200));
+    let Some(lieu) = lieu.or_else(|| ville.clone()) else { return refus("Donnez un lieu, même approximatif.") };
+    let pays = s.pays.map(|p| p.trim().to_uppercase()).filter(|p| p.len() == 2 && p.chars().all(|c| c.is_ascii_alphabetic()));
+    let cette_annee = Utc::now().year();
+    for a in [s.annee_debut, s.annee_fin].into_iter().flatten() {
+        if !(1920..=cette_annee).contains(&a) {
+            return refus("Écrivez l’année sur quatre chiffres.");
+        }
+    }
+    if let Some(f) = s.annee_fin
+        && s.annee_debut.is_none_or(|d| d > f)
+    {
+        return refus("Vérifiez les deux années : la fin vient après le début.");
+    }
+    let (mots, comment, detail) = (propre(s.mots, 1200), propre(s.comment, 400), propre(s.detail, 400));
+    let (question, reponse) = (propre(s.question, 160), propre(s.reponse, 80));
+    if question.is_some() != reponse.is_some() || (question.is_none() && !question_gardee) {
+        return refus("Écrivez votre question et sa réponse.");
+    }
+    if reponse.as_deref().is_some_and(|r| regles::reponse_normalisee(r).is_empty()) {
+        return refus("Écrivez une réponse avec des lettres ou des chiffres.");
+    }
+    let publics = [&titre, &prenom, &nom, &surnom, &ville, &mots, &comment, &detail, &question];
+    if publics.into_iter().flatten().any(|t| regles::porte_des_coordonnees(t)) || regles::porte_des_coordonnees(&lieu) {
+        return refus("Retirez le numéro, l’adresse e-mail ou le lien : tout le monde pourrait le lire. Le contact s’ouvrira en privé.");
+    }
+    let nom = match nature {
+        "recherche" => nom.or_else(|| prenom.clone()).or_else(|| surnom.clone()),
+        _ => titre.as_ref().map(|t| t.chars().take(100).collect()),
+    }
+    .unwrap_or_default();
+    Ok(AvisPropre {
+        nature,
+        titre: titre.filter(|_| nature != "recherche"),
+        nom,
+        prenom: prenom.filter(|_| nature == "recherche"),
+        surnom: surnom.filter(|_| nature == "recherche"),
+        lien,
+        portrait,
+        decor,
+        lieu,
+        ville,
+        pays,
+        debut: s.annee_debut,
+        fin: s.annee_fin.filter(|f| Some(*f) != s.annee_debut),
+        mots,
+        comment,
+        detail,
+        question,
+        reponse,
+        anonyme: s.anonyme,
+    })
+}
+
+struct Envoi {
+    saisie: SaisieAvis,
+    photo: Option<Vec<u8>>,
+    photo_moi: Option<Vec<u8>>,
+}
+
+async fn lire_envoi(mut payload: Multipart) -> Result<Envoi, ApiErreur> {
+    let (mut saisie, mut photo, mut photo_moi) = (None, None, None);
+    while let Some(item) = payload.next().await {
+        let mut champ = item.map_err(|e| ApiErreur::Upload(format!("Envoi illisible : {e}")))?;
+        let nom = champ.name().unwrap_or_default().to_string();
+        let mut octets = Vec::new();
+        let max = if nom == "donnees" { 64 * 1024 } else { PHOTO_MAX };
+        while let Some(m) = champ.next().await {
+            let m = m.map_err(|e| ApiErreur::Upload(format!("Envoi illisible : {e}")))?;
+            if octets.len() + m.len() > max {
+                return refus("La photo dépasse 8 Mo.");
+            }
+            octets.extend_from_slice(&m);
+        }
+        match nom.as_str() {
+            "donnees" => saisie = Some(serde_json::from_slice(&octets).map_err(|e| ApiErreur::Validation(format!("Avis illisible : {e}")))?),
+            "photo" if !octets.is_empty() => photo = Some(octets),
+            "photo_moi" if !octets.is_empty() => photo_moi = Some(octets),
+            _ => {}
+        }
+    }
+    Ok(Envoi { saisie: saisie.ok_or_else(|| ApiErreur::Validation("Avis vide.".into()))?, photo, photo_moi })
+}
+
+/// Réencode (et floute) hors du fil d'exécution, écrit sous `uploads/retrouve-amis/`.
+async fn ranger_photo(upload_dir: &str, octets: Vec<u8>, floue: bool) -> Result<String, ApiErreur> {
+    let jpeg = web::block(move || if floue { image_validation::photo_floutee(&octets) } else { image_validation::image_profil(&octets, 600, 680) })
+        .await
+        .map_err(|e| ApiErreur::Upload(e.to_string()))?
+        .map_err(|e| ApiErreur::Validation(e.message()))?;
+    let nom = format!("{}.jpg", Uuid::new_v4());
+    let dossier = std::path::Path::new(upload_dir).join("retrouve-amis");
+    let ecrire = |e: std::io::Error| ApiErreur::Upload(format!("Photo non enregistrée : {e}"));
+    tokio::fs::create_dir_all(&dossier).await.map_err(ecrire)?;
+    tokio::fs::write(dossier.join(&nom), jpeg).await.map_err(ecrire)?;
+    Ok(format!("/uploads/retrouve-amis/{nom}"))
+}
+
+async fn id_du_pays(pool: &PgPool, iso: Option<&str>) -> Result<Option<Uuid>, ApiErreur> {
+    let Some(iso) = iso else { return Ok(None) };
+    Ok(sqlx::query_scalar("SELECT id FROM shared.pays WHERE code_iso2 = $1 AND actif").bind(iso).fetch_optional(pool).await?)
+}
+
+/// Les profils et les avis qui ressemblent à celui-ci : une correspondance
+/// chacun, et les deux personnes prévenues. Rend le nombre trouvé.
+async fn rapprocher(pool: &PgPool, avis_id: Uuid, auteur: Uuid) -> Result<i64, ApiErreur> {
+    // Deux récits d'une même rencontre : même pays, un an d'écart au plus, lieu proche.
+    let trouves: Vec<CorrespondanceResultat> = sqlx::query_as(
+        "SELECT cible_type::text AS type_cible, cible_id, score_total::float8 AS score_total, details
+           FROM retrouve_amis.calculer_correspondances($1) WHERE score_total >= 60
+         UNION ALL
+         SELECT 'avis', b.id, 80::float8, jsonb_build_object('source', 'rencontre', 'ville', 15, 'periode', 15)
+           FROM retrouve_amis.avis_recherche a
+           JOIN retrouve_amis.avis_recherche b ON b.nature = 'rencontre' AND b.id <> a.id AND b.auteur_id <> a.auteur_id
+            AND b.pays_id = a.pays_id AND abs(b.periode_debut - a.periode_debut) <= 1
+            AND b.etat = 'actif' AND b.deleted_at IS NULL AND b.nouvelles_at > NOW() - INTERVAL '6 months'
+            AND similarity(unaccent(lower(concat_ws(' ', a.localite_rencontre, a.ville))), unaccent(lower(concat_ws(' ', b.localite_rencontre, b.ville)))) > 0.5
+          WHERE a.id = $1 AND a.nature = 'rencontre'
+            AND NOT EXISTS (SELECT 1 FROM retrouve_amis.blacklist l
+                 WHERE l.utilisateur_a_id = LEAST(a.auteur_id, b.auteur_id) AND l.utilisateur_b_id = GREATEST(a.auteur_id, b.auteur_id))
+            AND NOT EXISTS (SELECT 1 FROM retrouve_amis.correspondance c
+                 WHERE (c.avis_id = a.id AND c.cible_avis_id = b.id) OR (c.avis_id = b.id AND c.cible_avis_id = a.id))",
+    )
+    .bind(avis_id)
+    .fetch_all(pool)
+    .await?;
+    let mut n = 0;
+    for c in &trouves {
+        let cible: Option<Uuid> = if c.type_cible == "avis" {
+            sqlx::query_scalar("SELECT auteur_id FROM retrouve_amis.avis_recherche WHERE id = $1").bind(c.cible_id).fetch_optional(pool).await?
+        } else {
+            Some(c.cible_id)
+        };
+        let Some(cible) = cible else { continue };
+        if crate::services::messagerie_directe::bloques(pool, auteur, cible).await? {
+            continue;
+        }
+        let correspondance: Option<Uuid> = sqlx::query_scalar(
+            "INSERT INTO retrouve_amis.correspondance (avis_id, type_cible, cible_avis_id, cible_utilisateur_id, score, details_score, expire_at)
+             VALUES ($1, $2::retrouve_amis.type_cible, CASE WHEN $2 = 'avis' THEN $3 END, CASE WHEN $2 = 'profil' THEN $3 END, $4, $5, NOW() + INTERVAL '30 days')
+             ON CONFLICT DO NOTHING RETURNING id",
+        )
+        .bind(avis_id)
+        .bind(&c.type_cible)
+        .bind(c.cible_id)
+        .bind(c.score_total)
+        .bind(&c.details)
+        .fetch_optional(pool)
+        .await?;
+        let Some(correspondance) = correspondance else { continue };
+        sqlx::query(
+            "INSERT INTO retrouve_amis.notification_retrouve (utilisateur_id, correspondance_id, type)
+             SELECT u, $1, 'nouvelle_correspondance' FROM unnest($2::uuid[]) u",
+        )
+        .bind(correspondance)
+        .bind(vec![auteur, cible])
+        .execute(pool)
+        .await?;
+        n += 1;
+    }
+    Ok(n)
+}
+
+/// POST /api/retrouve-amis/avis (multipart : `donnees` en JSON, `photo`, `photo_moi`)
 pub async fn creer_avis(
     req: HttpRequest,
     pool: web::Data<PgPool>,
     upload_dir: web::Data<String>,
-    mut payload: Multipart,
+    jwt: web::Data<JwtConfig>,
+    payload: Multipart,
 ) -> Result<HttpResponse, ApiErreur> {
-    let utilisateur_id = extraire_utilisateur_id(&req)?;
-
-    // ── Parsing multipart ────────────────────────────────────
-    let mut nom_recherche: Option<String> = None;
-    let mut prenom_recherche: Option<String> = None;
-    let mut surnom: Option<String> = None;
-    let mut ecole: Option<String> = None;
-    let mut ville: Option<String> = None;
-    let mut pays_id: Option<Uuid> = None;
-    let mut periode_debut: Option<i32> = None;
-    let mut periode_fin: Option<i32> = None;
-    let mut description: Option<String> = None;
-    let mut est_anonyme: bool = false;
-    let mut genre_recherche: Option<String> = None;
-    let mut type_relation: Option<String> = None;
-    let mut type_relation_autre: Option<String> = None;
-    let mut comment_connu: Option<String> = None;
-    let mut localite_rencontre: Option<String> = None;
-    let mut ecole_rencontre: Option<String> = None;
-    let mut ville_rencontre: Option<String> = None;
-    let mut jamais_rencontre: bool = false;
-    let mut rencontre_reseaux_sociaux: bool = false;
-    let mut reseaux_sociaux: Option<String> = None;
-    let mut description_physique: Option<String> = None;
-    let mut partage_coordonnees: bool = false;
-    let mut coordonnees_email: Option<String> = None;
-    let mut coordonnees_telephone: Option<String> = None;
-    let mut coordonnees_whatsapp: Option<String> = None;
-    let mut photo_url: Option<String> = None;
-
-    while let Some(item) = payload.next().await {
-        let mut field = item.map_err(|e| {
-            ApiErreur::Upload(format!("Erreur lecture multipart: {}", e))
-        })?;
-
-        let content_disposition = field.content_disposition().cloned();
-        let nom_champ = content_disposition
-            .as_ref()
-            .and_then(|cd| cd.get_name().map(|s| s.to_string()))
-            .unwrap_or_default();
-
-        match nom_champ.as_str() {
-            "nom_recherche" => nom_recherche = Some(lire_champ_texte_avis(&mut field).await?),
-            "prenom_recherche" => prenom_recherche = lire_champ_option(&mut field).await?,
-            "surnom" => surnom = lire_champ_option(&mut field).await?,
-            "ecole" => ecole = lire_champ_option(&mut field).await?,
-            "ville" => ville = lire_champ_option(&mut field).await?,
-            "pays_id" => {
-                let val = lire_champ_texte_avis(&mut field).await?;
-                if !val.trim().is_empty() {
-                    pays_id = Some(val.trim().parse::<Uuid>().map_err(|_| {
-                        ApiErreur::Validation("pays_id invalide".into())
-                    })?);
-                }
-            }
-            "periode_debut" => {
-                let val = lire_champ_texte_avis(&mut field).await?;
-                if !val.trim().is_empty() {
-                    periode_debut = Some(val.trim().parse::<i32>().map_err(|_| {
-                        ApiErreur::Validation("periode_debut invalide".into())
-                    })?);
-                }
-            }
-            "periode_fin" => {
-                let val = lire_champ_texte_avis(&mut field).await?;
-                if !val.trim().is_empty() {
-                    periode_fin = Some(val.trim().parse::<i32>().map_err(|_| {
-                        ApiErreur::Validation("periode_fin invalide".into())
-                    })?);
-                }
-            }
-            "description" => description = lire_champ_option(&mut field).await?,
-            "est_anonyme" => {
-                let val = lire_champ_texte_avis(&mut field).await?;
-                est_anonyme = val == "true" || val == "1";
-            }
-            "genre_recherche" => genre_recherche = lire_champ_option(&mut field).await?,
-            "type_relation" => type_relation = lire_champ_option(&mut field).await?,
-            "type_relation_autre" => type_relation_autre = lire_champ_option(&mut field).await?,
-            "comment_connu" => comment_connu = lire_champ_option(&mut field).await?,
-            "localite_rencontre" => localite_rencontre = lire_champ_option(&mut field).await?,
-            "ecole_rencontre" => ecole_rencontre = lire_champ_option(&mut field).await?,
-            "ville_rencontre" => ville_rencontre = lire_champ_option(&mut field).await?,
-            "jamais_rencontre" => {
-                let val = lire_champ_texte_avis(&mut field).await?;
-                jamais_rencontre = val == "true" || val == "1";
-            }
-            "rencontre_reseaux_sociaux" => {
-                let val = lire_champ_texte_avis(&mut field).await?;
-                rencontre_reseaux_sociaux = val == "true" || val == "1";
-            }
-            "reseaux_sociaux" => reseaux_sociaux = lire_champ_option(&mut field).await?,
-            "description_physique" => description_physique = lire_champ_option(&mut field).await?,
-            "partage_coordonnees" => {
-                let val = lire_champ_texte_avis(&mut field).await?;
-                partage_coordonnees = val == "true" || val == "1";
-            }
-            "coordonnees_email" => coordonnees_email = lire_champ_option(&mut field).await?,
-            "coordonnees_telephone" => coordonnees_telephone = lire_champ_option(&mut field).await?,
-            "coordonnees_whatsapp" => coordonnees_whatsapp = lire_champ_option(&mut field).await?,
-            "photo" => {
-                // Valider le MIME type
-                let content_type = field.content_type().map(|ct| ct.to_string()).unwrap_or_default();
-                let types_autorises = ["image/jpeg", "image/png", "image/webp"];
-                if !types_autorises.iter().any(|t| content_type.starts_with(t)) {
-                    return Err(ApiErreur::Validation(
-                        "Format photo invalide. Formats acceptes : JPEG, PNG, WebP".into(),
-                    ));
-                }
-
-                let nom_original = content_disposition
-                    .as_ref()
-                    .and_then(|cd| cd.get_filename().map(|f| sanitize_filename::sanitize(f)))
-                    .unwrap_or_else(|| format!("{}.jpg", Uuid::new_v4()));
-
-                let nom_fichier = format!("{}_{}", Uuid::new_v4(), nom_original);
-                let chemin_complet = format!("{}/retrouve-amis/{}", upload_dir.get_ref(), nom_fichier);
-
-                sauvegarder_photo_avis(&mut field, &chemin_complet, 5 * 1024 * 1024).await?;
-                photo_url = Some(format!("/uploads/retrouve-amis/{}", nom_fichier));
-            }
-            _ => {
-                log::warn!("Champ multipart inconnu ignore: {}", nom_champ);
-            }
-        }
+    let moi = membre_actif(&pool, &req).await?;
+    let envoi = lire_envoi(payload).await?;
+    if envoi.saisie.nature == "rencontre" && (envoi.photo.is_some() || envoi.photo_moi.is_some()) {
+        return refus("Une rencontre ne porte jamais de photo.");
     }
-
-    // ── Validation ───────────────────────────────────────────
-    let nom_recherche = nom_recherche
-        .filter(|v| !v.trim().is_empty())
-        .ok_or_else(|| ApiErreur::Validation("Le nom recherche est obligatoire".into()))?;
-
-    // Au moins un critere en plus du nom
-    let a_critere = type_relation.is_some()
-        || localite_rencontre.as_ref().map_or(false, |v| !v.trim().is_empty())
-        || ecole_rencontre.as_ref().map_or(false, |v| !v.trim().is_empty())
-        || ville_rencontre.as_ref().map_or(false, |v| !v.trim().is_empty())
-        || jamais_rencontre
-        || rencontre_reseaux_sociaux;
-    if !a_critere {
-        return Err(ApiErreur::Validation(
-            "Au moins un critere supplementaire est requis (type de relation, lieu de rencontre, ecole ou reseaux sociaux)".into(),
-        ));
-    }
-
-    // Coordonnees valides si partage active
-    if partage_coordonnees {
-        let a_coordonnee = coordonnees_email.as_ref().map_or(false, |v| !v.trim().is_empty())
-            || coordonnees_telephone.as_ref().map_or(false, |v| !v.trim().is_empty())
-            || coordonnees_whatsapp.as_ref().map_or(false, |v| !v.trim().is_empty());
-        if !a_coordonnee {
-            return Err(ApiErreur::Validation(
-                "Au moins une coordonnee (email, telephone ou WhatsApp) est requise si le partage est active".into(),
-            ));
-        }
-    }
-
-    // Periode coherente
-    if let (Some(debut), Some(fin)) = (periode_debut, periode_fin) {
-        if debut > fin {
-            return Err(ApiErreur::Validation(
-                "La periode de debut doit etre anterieure a la periode de fin".into(),
-            ));
-        }
-    }
-
-    // Limite de 10 avis actifs
-    let compte: (i64,) = sqlx::query_as(
-        "SELECT COUNT(*) FROM retrouve_amis.avis_recherche WHERE auteur_id = $1 AND etat = 'actif' AND deleted_at IS NULL"
+    let a = controler(envoi.saisie, false)?;
+    let actifs: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM retrouve_amis.avis_recherche WHERE auteur_id = $1 AND etat = 'actif' AND deleted_at IS NULL",
     )
-    .bind(utilisateur_id)
+    .bind(moi)
     .fetch_one(pool.get_ref())
     .await?;
-
-    if compte.0 >= 10 {
-        return Err(ApiErreur::Validation(
-            "Limite de 10 avis de recherche actifs atteinte".into(),
-        ));
+    if actifs >= AVIS_ACTIFS_MAX {
+        return Err(ApiErreur::LimiteAtteinte("Vous avez déjà dix avis en cours. Refermez-en un pour en publier un autre.".into()));
     }
-
-    // ── Insertion ────────────────────────────────────────────
-    let slug = generer_slug_avis(&nom_recherche, prenom_recherche.as_deref());
-
-    let avis_id: (Uuid,) = sqlx::query_as(
+    let id = Uuid::new_v4();
+    let floue = match envoi.photo { Some(p) => Some(ranger_photo(&upload_dir, p, true).await?), None => None };
+    let photo_moi = match envoi.photo_moi { Some(p) => Some(ranger_photo(&upload_dir, p, false).await?), None => None };
+    // L'adresse ne porte jamais le nom de famille.
+    let slug = generer_slug_avis(&regles::nom_public(a.titre.as_deref(), a.prenom.as_deref(), a.surnom.as_deref(), &a.nom), None);
+    sqlx::query(
         "INSERT INTO retrouve_amis.avis_recherche
-         (auteur_id, nom_recherche, prenom_recherche, surnom, ecole, ville, pays_id, periode_debut, periode_fin, description,
-          est_anonyme, genre_recherche, type_relation, type_relation_autre, comment_connu,
-          localite_rencontre, ecole_rencontre, ville_rencontre, jamais_rencontre,
-          rencontre_reseaux_sociaux, reseaux_sociaux,
-          photo_url, description_physique, partage_coordonnees, coordonnees_email, coordonnees_telephone, coordonnees_whatsapp,
-          est_public, slug, date_publication_publique)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10,
-                 $11, $12::retrouve_amis.genre_personne, $13::retrouve_amis.type_relation_recherche, $14, $15,
-                 $16, $17, $18, $19,
-                 $20, $21,
-                 $22, $23, $24, $25, $26, $27,
-                 TRUE, $28, NOW())
-         RETURNING id"
+            (id, auteur_id, nature, titre, nom_recherche, prenom_recherche, surnom, lien, portrait, decor,
+             ecole, localite_rencontre, ville, pays_id, periode_debut, periode_fin, description, comment_connu,
+             description_physique, question, reponse_hachee, est_anonyme, photo_floue_url, photo_moi_url,
+             est_public, slug, date_publication_publique)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, CASE WHEN $8 = 'camarades' THEN $11 END, $11, $12, $13, $14, $15,
+                 $16, $17, $18, $19, $20, $21, $22, $23, TRUE, $24, NOW())",
     )
-    .bind(utilisateur_id)
-    .bind(&nom_recherche)
-    .bind(&prenom_recherche)
-    .bind(&surnom)
-    .bind(&ecole)
-    .bind(&ville)
-    .bind(pays_id)
-    .bind(periode_debut)
-    .bind(periode_fin)
-    .bind(&description)
-    .bind(est_anonyme)
-    .bind(&genre_recherche)
-    .bind(&type_relation)
-    .bind(&type_relation_autre)
-    .bind(&comment_connu)
-    .bind(&localite_rencontre)
-    .bind(&ecole_rencontre)
-    .bind(&ville_rencontre)
-    .bind(jamais_rencontre)
-    .bind(rencontre_reseaux_sociaux)
-    .bind(&reseaux_sociaux)
-    .bind(&photo_url)
-    .bind(&description_physique)
-    .bind(partage_coordonnees)
-    .bind(&coordonnees_email)
-    .bind(&coordonnees_telephone)
-    .bind(&coordonnees_whatsapp)
+    .bind(id)
+    .bind(moi)
+    .bind(a.nature)
+    .bind(&a.titre)
+    .bind(&a.nom)
+    .bind(&a.prenom)
+    .bind(&a.surnom)
+    .bind(a.lien)
+    .bind(&a.portrait)
+    .bind(&a.decor)
+    .bind(&a.lieu)
+    .bind(&a.ville)
+    .bind(id_du_pays(&pool, a.pays.as_deref()).await?)
+    .bind(a.debut)
+    .bind(a.fin)
+    .bind(&a.mots)
+    .bind(&a.comment)
+    .bind(&a.detail)
+    .bind(&a.question)
+    .bind(a.reponse.as_deref().map(|r| regles::hacher_reponse(&jwt.secret, id, r)))
+    .bind(a.anonyme)
+    .bind(&floue)
+    .bind(&photo_moi)
     .bind(&slug)
-    .fetch_one(pool.get_ref())
+    .execute(pool.get_ref())
     .await?;
-
-    // Déclencher le matching
-    let correspondances: Vec<CorrespondanceResultat> = sqlx::query_as(
-        "SELECT cible_type::text AS type_cible, cible_id, score_total::float8 AS score_total, details
-         FROM retrouve_amis.calculer_correspondances($1)
-         WHERE score_total >= 60"
-    )
-    .bind(avis_id.0)
-    .fetch_all(pool.get_ref())
-    .await?;
-
-    let mut nb_correspondances: i64 = 0;
-
-    for corr in &correspondances {
-        // Insérer la correspondance
-        let corr_id: (Uuid,) = match corr.type_cible.as_str() {
-            "avis" => {
-                sqlx::query_as(
-                    "INSERT INTO retrouve_amis.correspondance
-                     (avis_id, type_cible, cible_avis_id, score, details_score, expire_at)
-                     VALUES ($1, 'avis', $2, $3, $4, NOW() + INTERVAL '30 days')
-                     RETURNING id"
-                )
-                .bind(avis_id.0)
-                .bind(corr.cible_id)
-                .bind(corr.score_total)
-                .bind(&corr.details)
-                .fetch_one(pool.get_ref())
-                .await?
-            }
-            "profil" => {
-                sqlx::query_as(
-                    "INSERT INTO retrouve_amis.correspondance
-                     (avis_id, type_cible, cible_utilisateur_id, score, details_score, expire_at)
-                     VALUES ($1, 'profil', $2, $3, $4, NOW() + INTERVAL '30 days')
-                     RETURNING id"
-                )
-                .bind(avis_id.0)
-                .bind(corr.cible_id)
-                .bind(corr.score_total)
-                .bind(&corr.details)
-                .fetch_one(pool.get_ref())
-                .await?
-            }
-            _ => continue,
-        };
-
-        // Créer notification pour l'auteur de l'avis source
-        sqlx::query(
-            "INSERT INTO retrouve_amis.notification_retrouve
-             (utilisateur_id, correspondance_id, type) VALUES ($1, $2, 'nouvelle_correspondance')"
-        )
-        .bind(utilisateur_id)
-        .bind(corr_id.0)
-        .execute(pool.get_ref())
-        .await?;
-
-        // Créer notification pour la cible
-        let cible_utilisateur_id = match corr.type_cible.as_str() {
-            "avis" => {
-                let row: (Uuid,) = sqlx::query_as(
-                    "SELECT auteur_id FROM retrouve_amis.avis_recherche WHERE id = $1"
-                )
-                .bind(corr.cible_id)
-                .fetch_one(pool.get_ref())
-                .await?;
-                row.0
-            }
-            "profil" => corr.cible_id,
-            _ => continue,
-        };
-
-        sqlx::query(
-            "INSERT INTO retrouve_amis.notification_retrouve
-             (utilisateur_id, correspondance_id, type) VALUES ($1, $2, 'nouvelle_correspondance')"
-        )
-        .bind(cible_utilisateur_id)
-        .bind(corr_id.0)
-        .execute(pool.get_ref())
-        .await?;
-
-        nb_correspondances += 1;
-    }
-
-    // Audit
+    let trouvees = rapprocher(&pool, id, moi).await?;
+    super::liens::signaler_avis_paru(&pool, id).await?;
     audit::log_action(
-        pool.get_ref(),
-        Some(utilisateur_id),
-        "INSERT",
-        "retrouve_amis",
-        "avis_recherche",
-        Some(avis_id.0),
-        None,
-        Some(serde_json::json!({
-            "nom_recherche": &nom_recherche,
-            "correspondances_trouvees": nb_correspondances
-        })),
-        audit::extraire_ip(&req).as_deref(),
-        audit::extraire_user_agent(&req).as_deref(),
-    ).await;
-
+        pool.get_ref(), Some(moi), "INSERT", "retrouve_amis", "avis_recherche", Some(id), None,
+        Some(serde_json::json!({ "nature": a.nature, "correspondances_trouvees": trouvees })),
+        audit::extraire_ip(&req).as_deref(), audit::extraire_user_agent(&req).as_deref(),
+    )
+    .await;
     Ok(HttpResponse::Created().json(ApiResponse {
         success: true,
-        data: Some(CreerAvisResponse {
-            id: avis_id.0,
-            etat: "actif".to_string(),
-            slug,
-            correspondances_trouvees: nb_correspondances,
-        }),
+        data: Some(CreerAvisResponse { id, etat: "actif".to_string(), slug, correspondances_trouvees: trouvees }),
         error: None,
     }))
 }
 
-/// GET /api/retrouve-amis/avis
-/// Lister les avis de recherche de l'utilisateur connecté
-pub async fn lister_avis(
-    req: HttpRequest,
-    pool: web::Data<PgPool>,
-    query: web::Query<std::collections::HashMap<String, String>>,
-) -> Result<HttpResponse, ApiErreur> {
-    let utilisateur_id = extraire_utilisateur_id(&req)?;
-
-    let etat = query.get("etat").cloned();
-    let page: i64 = query.get("page").and_then(|v| v.parse().ok()).unwrap_or(1).max(1);
-    let par_page: i64 = query.get("par_page").and_then(|v| v.parse().ok()).unwrap_or(20).min(100).max(1);
-    let tri = query.get("tri").cloned().unwrap_or_else(|| "created_at".to_string());
-    let ordre = query.get("ordre").cloned().unwrap_or_else(|| "desc".to_string());
-
-    // Valider la colonne de tri
-    let tri_valide = if AVIS_TRI_COLONNES.contains(&tri.as_str()) { &tri } else { "created_at" };
-    let ordre_valide = if ordre == "asc" { "ASC" } else { "DESC" };
-
-    let offset = (page - 1) * par_page;
-
-    // Construire la requête dynamiquement
-    let mut conditions = vec!["a.auteur_id = $1".to_string(), "a.deleted_at IS NULL".to_string()];
-    if etat.is_some() {
-        conditions.push("a.etat::text = $2".to_string());
-    }
-
-    let where_clause = conditions.join(" AND ");
-    let count_sql = format!(
-        "SELECT COUNT(*) FROM retrouve_amis.avis_recherche a WHERE {}",
-        where_clause
-    );
-    let list_sql = format!(
-        "SELECT a.id, a.nom_recherche, a.prenom_recherche, a.surnom, a.ecole, a.ville,
-                a.pays_id, a.etat::text AS etat, a.periode_debut, a.periode_fin, a.description,
-                a.est_anonyme, a.genre_recherche::text AS genre_recherche,
-                a.type_relation::text AS type_relation, a.type_relation_autre,
-                a.localite_rencontre, a.ecole_rencontre, a.ville_rencontre,
-                a.jamais_rencontre, a.rencontre_reseaux_sociaux, a.reseaux_sociaux,
-                a.photo_url, a.description_physique,
-                a.created_at, a.updated_at, a.deleted_at,
-                a.est_public, a.slug, a.compteur_partages,
-                p.id AS pays_info_id, p.nom AS pays_nom,
-                (SELECT COUNT(*) FROM retrouve_amis.correspondance c WHERE c.avis_id = a.id) AS nb_correspondances
-         FROM retrouve_amis.avis_recherche a
-         LEFT JOIN shared.pays p ON p.id = a.pays_id
-         WHERE {}
-         ORDER BY a.{} {}
-         LIMIT {} OFFSET {}",
-        where_clause, tri_valide, ordre_valide, par_page, offset
-    );
-
-    let total: (i64,) = if let Some(ref e) = etat {
-        sqlx::query_as(&count_sql)
-            .bind(utilisateur_id)
-            .bind(e)
-            .fetch_one(pool.get_ref())
-            .await?
-    } else {
-        sqlx::query_as(&count_sql)
-            .bind(utilisateur_id)
-            .fetch_one(pool.get_ref())
-            .await?
-    };
-
-    #[derive(sqlx::FromRow)]
-    struct AvisRow {
-        id: Uuid,
-        nom_recherche: String,
-        prenom_recherche: Option<String>,
-        surnom: Option<String>,
-        ecole: Option<String>,
-        ville: Option<String>,
-        pays_id: Option<Uuid>,
-        etat: String,
-        periode_debut: Option<i32>,
-        periode_fin: Option<i32>,
-        description: Option<String>,
-        est_anonyme: bool,
-        genre_recherche: Option<String>,
-        type_relation: Option<String>,
-        type_relation_autre: Option<String>,
-        localite_rencontre: Option<String>,
-        ecole_rencontre: Option<String>,
-        ville_rencontre: Option<String>,
-        jamais_rencontre: bool,
-        rencontre_reseaux_sociaux: bool,
-        reseaux_sociaux: Option<String>,
-        photo_url: Option<String>,
-        description_physique: Option<String>,
-        created_at: chrono::DateTime<Utc>,
-        updated_at: chrono::DateTime<Utc>,
-        #[allow(dead_code)]
-        deleted_at: Option<chrono::DateTime<Utc>>,
-        est_public: bool,
-        slug: Option<String>,
-        compteur_partages: i32,
-        #[allow(dead_code)]
-        pays_info_id: Option<Uuid>,
-        pays_nom: Option<String>,
-        nb_correspondances: i64,
-    }
-
-    let rows: Vec<AvisRow> = if let Some(ref e) = etat {
-        sqlx::query_as(&list_sql)
-            .bind(utilisateur_id)
-            .bind(e)
-            .fetch_all(pool.get_ref())
-            .await?
-    } else {
-        sqlx::query_as(&list_sql)
-            .bind(utilisateur_id)
-            .fetch_all(pool.get_ref())
-            .await?
-    };
-
-    let avis: Vec<AvisRechercheResponse> = rows
-        .into_iter()
-        .map(|r| AvisRechercheResponse {
-            id: r.id,
-            nom_recherche: r.nom_recherche,
-            prenom_recherche: r.prenom_recherche,
-            surnom: r.surnom,
-            ecole: r.ecole,
-            ville: r.ville,
-            pays: r.pays_info_id.map(|id| PaysInfo {
-                id,
-                nom: r.pays_nom.unwrap_or_default(),
-            }),
-            periode_debut: r.periode_debut,
-            periode_fin: r.periode_fin,
-            etat: r.etat,
-            nb_correspondances: r.nb_correspondances,
-            est_public: r.est_public,
-            slug: r.slug,
-            compteur_partages: r.compteur_partages,
-            est_anonyme: r.est_anonyme,
-            genre_recherche: r.genre_recherche,
-            type_relation: r.type_relation,
-            type_relation_autre: r.type_relation_autre,
-            localite_rencontre: r.localite_rencontre,
-            ecole_rencontre: r.ecole_rencontre,
-            ville_rencontre: r.ville_rencontre,
-            jamais_rencontre: r.jamais_rencontre,
-            rencontre_reseaux_sociaux: r.rencontre_reseaux_sociaux,
-            reseaux_sociaux: r.reseaux_sociaux,
-            photo_url: r.photo_url,
-            description_physique: r.description_physique,
-            created_at: r.created_at,
-            updated_at: r.updated_at,
-        })
-        .collect();
-
-    Ok(HttpResponse::Ok().json(ApiResponse {
-        success: true,
-        data: Some(AvisRechercheListeResponse {
-            avis,
-            total: total.0,
-            page,
-            par_page,
-        }),
-        error: None,
-    }))
+/// Un de mes avis : ce que tout le monde voit, plus ce que moi seul relis.
+/// La réponse secrète n'en fait pas partie : elle n'est gardée nulle part.
+#[derive(sqlx::FromRow)]
+struct MonAvisRow {
+    #[sqlx(flatten)]
+    carte: AvisCarteRow,
+    nom_prive: String,
+    prenom_prive: Option<String>,
+    comment: Option<String>,
+    detail: Option<String>,
+    question: Option<String>,
+    en_pause: bool,
+    en_veille: bool,
+    pistes: i64,
+    pistes_non_lues: i64,
+    rapprochements: i64,
 }
 
-/// GET /api/retrouve-amis/avis/{id}
-/// Détail d'un avis de recherche (uniquement si auteur)
-pub async fn detail_avis(
-    req: HttpRequest,
-    pool: web::Data<PgPool>,
-    path: web::Path<Uuid>,
-) -> Result<HttpResponse, ApiErreur> {
-    let utilisateur_id = extraire_utilisateur_id(&req)?;
-    let avis_id = path.into_inner();
+#[derive(serde::Serialize)]
+struct MonAvis {
+    #[serde(flatten)]
+    carte: AvisCarte,
+    nom_prive: String,
+    prenom_prive: Option<String>,
+    comment: Option<String>,
+    detail: Option<String>,
+    question: Option<String>,
+    anonyme: bool,
+    /// Mis en pause depuis « Vos données ».
+    en_pause: bool,
+    /// Plus de six mois sans nouvelles : l'avis ne se voit plus.
+    en_veille: bool,
+    pistes: i64,
+    pistes_non_lues: i64,
+    rapprochements: i64,
+}
 
-    #[derive(sqlx::FromRow)]
-    struct AvisDetailRow {
-        id: Uuid,
-        nom_recherche: String,
-        prenom_recherche: Option<String>,
-        surnom: Option<String>,
-        ecole: Option<String>,
-        ville: Option<String>,
-        pays_id: Option<Uuid>,
-        etat: String,
-        periode_debut: Option<i32>,
-        periode_fin: Option<i32>,
-        description: Option<String>,
-        est_anonyme: bool,
-        genre_recherche: Option<String>,
-        type_relation: Option<String>,
-        type_relation_autre: Option<String>,
-        comment_connu: Option<String>,
-        localite_rencontre: Option<String>,
-        ecole_rencontre: Option<String>,
-        ville_rencontre: Option<String>,
-        jamais_rencontre: bool,
-        rencontre_reseaux_sociaux: bool,
-        reseaux_sociaux: Option<String>,
-        photo_url: Option<String>,
-        description_physique: Option<String>,
-        partage_coordonnees: bool,
-        coordonnees_email: Option<String>,
-        coordonnees_telephone: Option<String>,
-        coordonnees_whatsapp: Option<String>,
-        auteur_id: Uuid,
-        created_at: chrono::DateTime<Utc>,
-        updated_at: chrono::DateTime<Utc>,
-        pays_nom: Option<String>,
-    }
-
-    let avis: AvisDetailRow = sqlx::query_as(
-        "SELECT a.id, a.nom_recherche, a.prenom_recherche, a.surnom, a.ecole, a.ville,
-                a.pays_id, a.etat::text AS etat, a.periode_debut, a.periode_fin, a.description,
-                a.est_anonyme, a.genre_recherche::text AS genre_recherche,
-                a.type_relation::text AS type_relation, a.type_relation_autre, a.comment_connu,
-                a.localite_rencontre, a.ecole_rencontre, a.ville_rencontre,
-                a.jamais_rencontre, a.rencontre_reseaux_sociaux, a.reseaux_sociaux,
-                a.photo_url, a.description_physique,
-                a.partage_coordonnees, a.coordonnees_email, a.coordonnees_telephone, a.coordonnees_whatsapp,
-                a.auteur_id, a.created_at, a.updated_at,
-                p.nom AS pays_nom
-         FROM retrouve_amis.avis_recherche a
-         LEFT JOIN shared.pays p ON p.id = a.pays_id
-         WHERE a.id = $1 AND a.deleted_at IS NULL"
-    )
-    .bind(avis_id)
-    .fetch_optional(pool.get_ref())
-    .await?
-    .ok_or_else(|| ApiErreur::NonTrouve("Avis de recherche introuvable".into()))?;
-
-    if avis.auteur_id != utilisateur_id {
-        return Err(ApiErreur::AccesInterdit("Vous n'êtes pas l'auteur de cet avis".into()));
-    }
-
-    // Charger les correspondances avec résumé anonymisé
-    #[derive(sqlx::FromRow)]
-    struct CorrRow {
-        id: Uuid,
-        score: f64,
-        etat: String,
-        type_cible: String,
-        cible_avis_id: Option<Uuid>,
-        cible_utilisateur_id: Option<Uuid>,
-        created_at: chrono::DateTime<Utc>,
-        // Champs pour construire le résumé anonymisé
-        cible_nom: Option<String>,
-        cible_prenom: Option<String>,
-        cible_ville: Option<String>,
-        cible_periode_debut: Option<i32>,
-        cible_periode_fin: Option<i32>,
-        details_score: serde_json::Value,
-    }
-
-    let corrs: Vec<CorrRow> = sqlx::query_as(
-        "SELECT c.id, c.score::float8 AS score, c.etat::text AS etat, c.type_cible::text AS type_cible,
-                c.cible_avis_id, c.cible_utilisateur_id, c.created_at, c.details_score,
-                CASE
-                    WHEN c.type_cible = 'avis' THEN a2.nom_recherche
-                    WHEN c.type_cible = 'profil' THEN u.nom
-                END AS cible_nom,
-                CASE
-                    WHEN c.type_cible = 'avis' THEN a2.prenom_recherche
-                    WHEN c.type_cible = 'profil' THEN u.prenom
-                END AS cible_prenom,
-                CASE
-                    WHEN c.type_cible = 'avis' THEN a2.ville
-                    WHEN c.type_cible = 'profil' THEN u.ville
-                END AS cible_ville,
-                CASE
-                    WHEN c.type_cible = 'avis' THEN a2.periode_debut
-                END AS cible_periode_debut,
-                CASE
-                    WHEN c.type_cible = 'avis' THEN a2.periode_fin
-                END AS cible_periode_fin
-         FROM retrouve_amis.correspondance c
-         LEFT JOIN retrouve_amis.avis_recherche a2 ON c.cible_avis_id = a2.id
-         LEFT JOIN iam.utilisateur u ON c.cible_utilisateur_id = u.id
-         WHERE c.avis_id = $1
-         ORDER BY c.score DESC"
-    )
-    .bind(avis_id)
-    .fetch_all(pool.get_ref())
+async fn mes_avis(pool: &PgPool, moi: Uuid, id: Option<Uuid>) -> Result<Vec<MonAvis>, ApiErreur> {
+    let lignes: Vec<MonAvisRow> = sqlx::query_as(&format!(
+        "SELECT {AVIS_CARTE_COLONNES}, a.nom_recherche AS nom_prive, a.prenom_recherche AS prenom_prive,
+                a.comment_connu AS comment, a.description_physique AS detail, a.question,
+                a.pause_at IS NOT NULL AS en_pause, a.nouvelles_at <= NOW() - INTERVAL '6 months' AS en_veille,
+                (SELECT COUNT(*) FROM retrouve_amis.reponse_publique r WHERE r.avis_id = a.id) AS pistes,
+                (SELECT COUNT(*) FROM retrouve_amis.reponse_publique r WHERE r.avis_id = a.id AND r.lu_at IS NULL) AS pistes_non_lues,
+                (SELECT COUNT(*) FROM retrouve_amis.correspondance c WHERE c.avis_id = a.id AND c.etat::text NOT IN ('declinee', 'archivee')) AS rapprochements
+           FROM {AVIS_CARTE_SOURCES}
+          WHERE a.auteur_id = $1 AND a.deleted_at IS NULL AND ($2::uuid IS NULL OR a.id = $2)
+          ORDER BY (a.etat = 'actif') DESC, a.created_at DESC LIMIT 100"
+    ))
+    .bind(moi)
+    .bind(id)
+    .fetch_all(pool)
     .await?;
-
-    let correspondances: Vec<CorrespondanceResponse> = corrs
+    Ok(lignes
         .into_iter()
-        .map(|c| {
-            let initiales = construire_initiales(c.cible_nom.as_deref(), c.cible_prenom.as_deref());
-            let periode = construire_periode(c.cible_periode_debut, c.cible_periode_fin);
-            let criteres = construire_criteres_communs(&c.details_score);
-
-            CorrespondanceResponse {
-                id: c.id,
-                avis_id,
-                score: c.score,
-                etat: c.etat,
-                type_cible: c.type_cible,
-                resume_anonymise: ResumeAnonyme {
-                    initiales,
-                    ville: c.cible_ville.clone(),
-                    periode,
-                    criteres_communs: criteres,
-                },
-                mon_role: "auteur".to_string(),
-                created_at: c.created_at,
-                expire_at: None,
-            }
+        .map(|l| MonAvis {
+            anonyme: l.carte.est_anonyme,
+            carte: l.carte.en_carte(),
+            nom_prive: l.nom_prive,
+            prenom_prive: l.prenom_prive,
+            comment: l.comment,
+            detail: l.detail,
+            question: l.question,
+            en_pause: l.en_pause,
+            en_veille: l.en_veille,
+            pistes: l.pistes,
+            pistes_non_lues: l.pistes_non_lues,
+            rapprochements: l.rapprochements,
         })
-        .collect();
-
-    Ok(HttpResponse::Ok().json(ApiResponse {
-        success: true,
-        data: Some(AvisRechercheDetailResponse {
-            id: avis.id,
-            nom_recherche: avis.nom_recherche,
-            prenom_recherche: avis.prenom_recherche,
-            surnom: avis.surnom,
-            ecole: avis.ecole,
-            ville: avis.ville,
-            pays: avis.pays_id.map(|id| PaysInfo {
-                id,
-                nom: avis.pays_nom.unwrap_or_default(),
-            }),
-            periode_debut: avis.periode_debut,
-            periode_fin: avis.periode_fin,
-            description: avis.description,
-            etat: avis.etat,
-            est_anonyme: avis.est_anonyme,
-            genre_recherche: avis.genre_recherche,
-            type_relation: avis.type_relation,
-            type_relation_autre: avis.type_relation_autre,
-            comment_connu: avis.comment_connu,
-            localite_rencontre: avis.localite_rencontre,
-            ecole_rencontre: avis.ecole_rencontre,
-            ville_rencontre: avis.ville_rencontre,
-            jamais_rencontre: avis.jamais_rencontre,
-            rencontre_reseaux_sociaux: avis.rencontre_reseaux_sociaux,
-            reseaux_sociaux: avis.reseaux_sociaux,
-            photo_url: avis.photo_url,
-            description_physique: avis.description_physique,
-            partage_coordonnees: avis.partage_coordonnees,
-            coordonnees_email: avis.coordonnees_email,
-            coordonnees_telephone: avis.coordonnees_telephone,
-            coordonnees_whatsapp: avis.coordonnees_whatsapp,
-            correspondances,
-            created_at: avis.created_at,
-            updated_at: avis.updated_at,
-        }),
-        error: None,
-    }))
+        .collect())
 }
 
-/// PUT /api/retrouve-amis/avis/{id}
-/// Modifier un avis de recherche actif et relancer le matching
+/// GET /api/retrouve-amis/avis : mes avis, les plus récents d'abord.
+pub async fn lister_avis(req: HttpRequest, pool: web::Data<PgPool>) -> Result<HttpResponse, ApiErreur> {
+    let moi = extraire_utilisateur_id(&req)?;
+    let avis = mes_avis(&pool, moi, None).await?;
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(avis), error: None }))
+}
+
+/// GET /api/retrouve-amis/avis/{id} : un de mes avis, pour le relire ou le modifier.
+pub async fn detail_avis(req: HttpRequest, pool: web::Data<PgPool>, path: web::Path<Uuid>) -> Result<HttpResponse, ApiErreur> {
+    let moi = extraire_utilisateur_id(&req)?;
+    let avis = mes_avis(&pool, moi, Some(path.into_inner())).await?.pop().ok_or_else(|| ApiErreur::NonTrouve("Avis introuvable.".into()))?;
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(avis), error: None }))
+}
+
+/// PUT /api/retrouve-amis/avis/{id} : même envoi qu'à la création. Une photo
+/// absente garde l'ancienne ; sans question, l'ancienne question reste.
 pub async fn modifier_avis(
     req: HttpRequest,
     pool: web::Data<PgPool>,
     upload_dir: web::Data<String>,
+    jwt: web::Data<JwtConfig>,
     path: web::Path<Uuid>,
-    mut payload: Multipart,
+    payload: Multipart,
 ) -> Result<HttpResponse, ApiErreur> {
-    let utilisateur_id = extraire_utilisateur_id(&req)?;
-    let avis_id = path.into_inner();
-
-    // Vérifier que l'avis existe et appartient à l'utilisateur
-    let avis: AvisRecherche = sqlx::query_as(&format!(
-        "SELECT {} FROM retrouve_amis.avis_recherche WHERE id = $1 AND deleted_at IS NULL",
-        AVIS_RECHERCHE_COLONNES
-    ))
-    .bind(avis_id)
+    let moi = membre_actif(&pool, &req).await?;
+    let id = path.into_inner();
+    let avant: Option<(String, String, Option<String>)> = sqlx::query_as(
+        "SELECT etat::text, nature, question FROM retrouve_amis.avis_recherche WHERE id = $1 AND auteur_id = $2 AND deleted_at IS NULL",
+    )
+    .bind(id)
+    .bind(moi)
     .fetch_optional(pool.get_ref())
-    .await?
-    .ok_or_else(|| ApiErreur::NonTrouve("Avis de recherche introuvable".into()))?;
-
-    if avis.auteur_id != utilisateur_id {
-        return Err(ApiErreur::AccesInterdit("Vous n'êtes pas l'auteur de cet avis".into()));
+    .await?;
+    let (etat, nature, question) = avant.ok_or_else(|| ApiErreur::NonTrouve("Avis introuvable.".into()))?;
+    if etat != "actif" {
+        return refus("Seul un avis en cours se modifie.");
     }
-
-    if avis.etat != "actif" {
-        return Err(ApiErreur::Validation("Seul un avis actif peut être modifié".into()));
+    let mut envoi = lire_envoi(payload).await?;
+    // La nature ne change pas : un merci ne devient pas une recherche.
+    envoi.saisie.nature = nature;
+    if envoi.saisie.nature == "rencontre" && (envoi.photo.is_some() || envoi.photo_moi.is_some()) {
+        return refus("Une rencontre ne porte jamais de photo.");
     }
-
-    // ── Parsing multipart ────────────────────────────────────
-    let mut nom_recherche: Option<String> = None;
-    let mut prenom_recherche: Option<String> = None;
-    let mut surnom: Option<String> = None;
-    let mut ecole: Option<String> = None;
-    let mut ville: Option<String> = None;
-    let mut pays_id: Option<Uuid> = None;
-    let mut periode_debut: Option<i32> = None;
-    let mut periode_fin: Option<i32> = None;
-    let mut description: Option<String> = None;
-    let mut est_anonyme: bool = avis.est_anonyme;
-    let mut genre_recherche: Option<String> = avis.genre_recherche.clone();
-    let mut type_relation: Option<String> = avis.type_relation.clone();
-    let mut type_relation_autre: Option<String> = avis.type_relation_autre.clone();
-    let mut comment_connu: Option<String> = avis.comment_connu.clone();
-    let mut localite_rencontre: Option<String> = avis.localite_rencontre.clone();
-    let mut ecole_rencontre: Option<String> = avis.ecole_rencontre.clone();
-    let mut ville_rencontre: Option<String> = avis.ville_rencontre.clone();
-    let mut jamais_rencontre: bool = avis.jamais_rencontre;
-    let mut rencontre_reseaux_sociaux: bool = avis.rencontre_reseaux_sociaux;
-    let mut reseaux_sociaux: Option<String> = avis.reseaux_sociaux.clone();
-    let mut description_physique: Option<String> = avis.description_physique.clone();
-    let mut partage_coordonnees: bool = avis.partage_coordonnees;
-    let mut coordonnees_email: Option<String> = avis.coordonnees_email.clone();
-    let mut coordonnees_telephone: Option<String> = avis.coordonnees_telephone.clone();
-    let mut coordonnees_whatsapp: Option<String> = avis.coordonnees_whatsapp.clone();
-    let mut nouvelle_photo: Option<String> = None;
-    let mut photo_recue = false;
-
-    while let Some(item) = payload.next().await {
-        let mut field = item.map_err(|e| {
-            ApiErreur::Upload(format!("Erreur lecture multipart: {}", e))
-        })?;
-
-        let content_disposition = field.content_disposition().cloned();
-        let nom_champ = content_disposition
-            .as_ref()
-            .and_then(|cd| cd.get_name().map(|s| s.to_string()))
-            .unwrap_or_default();
-
-        match nom_champ.as_str() {
-            "nom_recherche" => nom_recherche = Some(lire_champ_texte_avis(&mut field).await?),
-            "prenom_recherche" => prenom_recherche = lire_champ_option(&mut field).await?,
-            "surnom" => surnom = lire_champ_option(&mut field).await?,
-            "ecole" => ecole = lire_champ_option(&mut field).await?,
-            "ville" => ville = lire_champ_option(&mut field).await?,
-            "pays_id" => {
-                let val = lire_champ_texte_avis(&mut field).await?;
-                if !val.trim().is_empty() {
-                    pays_id = Some(val.trim().parse::<Uuid>().map_err(|_| {
-                        ApiErreur::Validation("pays_id invalide".into())
-                    })?);
-                }
-            }
-            "periode_debut" => {
-                let val = lire_champ_texte_avis(&mut field).await?;
-                if !val.trim().is_empty() {
-                    periode_debut = Some(val.trim().parse::<i32>().map_err(|_| {
-                        ApiErreur::Validation("periode_debut invalide".into())
-                    })?);
-                }
-            }
-            "periode_fin" => {
-                let val = lire_champ_texte_avis(&mut field).await?;
-                if !val.trim().is_empty() {
-                    periode_fin = Some(val.trim().parse::<i32>().map_err(|_| {
-                        ApiErreur::Validation("periode_fin invalide".into())
-                    })?);
-                }
-            }
-            "description" => description = lire_champ_option(&mut field).await?,
-            "est_anonyme" => {
-                let val = lire_champ_texte_avis(&mut field).await?;
-                est_anonyme = val == "true" || val == "1";
-            }
-            "genre_recherche" => genre_recherche = lire_champ_option(&mut field).await?,
-            "type_relation" => type_relation = lire_champ_option(&mut field).await?,
-            "type_relation_autre" => type_relation_autre = lire_champ_option(&mut field).await?,
-            "comment_connu" => comment_connu = lire_champ_option(&mut field).await?,
-            "localite_rencontre" => localite_rencontre = lire_champ_option(&mut field).await?,
-            "ecole_rencontre" => ecole_rencontre = lire_champ_option(&mut field).await?,
-            "ville_rencontre" => ville_rencontre = lire_champ_option(&mut field).await?,
-            "jamais_rencontre" => {
-                let val = lire_champ_texte_avis(&mut field).await?;
-                jamais_rencontre = val == "true" || val == "1";
-            }
-            "rencontre_reseaux_sociaux" => {
-                let val = lire_champ_texte_avis(&mut field).await?;
-                rencontre_reseaux_sociaux = val == "true" || val == "1";
-            }
-            "reseaux_sociaux" => reseaux_sociaux = lire_champ_option(&mut field).await?,
-            "description_physique" => description_physique = lire_champ_option(&mut field).await?,
-            "partage_coordonnees" => {
-                let val = lire_champ_texte_avis(&mut field).await?;
-                partage_coordonnees = val == "true" || val == "1";
-            }
-            "coordonnees_email" => coordonnees_email = lire_champ_option(&mut field).await?,
-            "coordonnees_telephone" => coordonnees_telephone = lire_champ_option(&mut field).await?,
-            "coordonnees_whatsapp" => coordonnees_whatsapp = lire_champ_option(&mut field).await?,
-            "photo" => {
-                let content_type = field.content_type().map(|ct| ct.to_string()).unwrap_or_default();
-                let types_autorises = ["image/jpeg", "image/png", "image/webp"];
-                if !types_autorises.iter().any(|t| content_type.starts_with(t)) {
-                    return Err(ApiErreur::Validation(
-                        "Format photo invalide. Formats acceptes : JPEG, PNG, WebP".into(),
-                    ));
-                }
-
-                let nom_original = content_disposition
-                    .as_ref()
-                    .and_then(|cd| cd.get_filename().map(|f| sanitize_filename::sanitize(f)))
-                    .unwrap_or_else(|| format!("{}.jpg", Uuid::new_v4()));
-
-                let nom_fichier = format!("{}_{}", Uuid::new_v4(), nom_original);
-                let chemin_complet = format!("{}/retrouve-amis/{}", upload_dir.get_ref(), nom_fichier);
-
-                sauvegarder_photo_avis(&mut field, &chemin_complet, 5 * 1024 * 1024).await?;
-                nouvelle_photo = Some(format!("/uploads/retrouve-amis/{}", nom_fichier));
-                photo_recue = true;
-            }
-            _ => {
-                log::warn!("Champ multipart inconnu ignore: {}", nom_champ);
-            }
-        }
-    }
-
-    // ── Validation ───────────────────────────────────────────
-    let nom_recherche = nom_recherche
-        .filter(|v| !v.trim().is_empty())
-        .unwrap_or_else(|| avis.nom_recherche.clone());
-
-    // Coordonnees valides si partage active
-    if partage_coordonnees {
-        let a_coordonnee = coordonnees_email.as_ref().map_or(false, |v| !v.trim().is_empty())
-            || coordonnees_telephone.as_ref().map_or(false, |v| !v.trim().is_empty())
-            || coordonnees_whatsapp.as_ref().map_or(false, |v| !v.trim().is_empty());
-        if !a_coordonnee {
-            return Err(ApiErreur::Validation(
-                "Au moins une coordonnee (email, telephone ou WhatsApp) est requise si le partage est active".into(),
-            ));
-        }
-    }
-
-    // Gestion photo : nouvelle photo remplace l'ancienne, sinon conserver l'existante
-    let photo_url_finale = if photo_recue {
-        // Supprimer l'ancienne photo si elle existe
-        if let Some(ref ancienne) = avis.photo_url {
-            let chemin_ancien = format!("{}{}", upload_dir.get_ref(), ancienne.replace("/uploads", ""));
-            let _ = std::fs::remove_file(&chemin_ancien);
-        }
-        nouvelle_photo
-    } else {
-        avis.photo_url.clone()
-    };
-
-    // Mettre à jour l'avis
+    // Un avis d'avant Afroconnect n'a pas de question : on ne l'exige pas.
+    let _ = question;
+    let a = controler(envoi.saisie, true)?;
+    let floue = match envoi.photo { Some(p) => Some(ranger_photo(&upload_dir, p, true).await?), None => None };
+    let photo_moi = match envoi.photo_moi { Some(p) => Some(ranger_photo(&upload_dir, p, false).await?), None => None };
     sqlx::query(
         "UPDATE retrouve_amis.avis_recherche SET
-            nom_recherche = $2, prenom_recherche = $3, surnom = $4,
-            ecole = $5, ville = $6, pays_id = $7,
-            periode_debut = $8, periode_fin = $9, description = $10,
-            est_anonyme = $11,
-            genre_recherche = $12::retrouve_amis.genre_personne,
-            type_relation = $13::retrouve_amis.type_relation_recherche,
-            type_relation_autre = $14,
-            comment_connu = $15, localite_rencontre = $16,
-            ecole_rencontre = $17, ville_rencontre = $18,
-            jamais_rencontre = $19,
-            rencontre_reseaux_sociaux = $20, reseaux_sociaux = $21,
-            photo_url = $22,
-            description_physique = $23,
-            partage_coordonnees = $24, coordonnees_email = $25,
-            coordonnees_telephone = $26, coordonnees_whatsapp = $27,
-            updated_at = NOW()
-         WHERE id = $1"
+            titre = $2, nom_recherche = $3, prenom_recherche = $4, surnom = $5, lien = $6, portrait = $7, decor = $8,
+            ecole = CASE WHEN $6 = 'camarades' THEN $9 END, localite_rencontre = $9, ville = $10, pays_id = $11,
+            periode_debut = $12, periode_fin = $13, description = $14, comment_connu = $15, description_physique = $16,
+            question = COALESCE($17, question), reponse_hachee = COALESCE($18, reponse_hachee), est_anonyme = $19,
+            photo_floue_url = COALESCE($20, photo_floue_url), photo_moi_url = COALESCE($21, photo_moi_url),
+            nouvelles_at = NOW(), relance_at = NULL, updated_at = NOW()
+          WHERE id = $1",
     )
-    .bind(avis_id)
-    .bind(&nom_recherche)
-    .bind(&prenom_recherche)
-    .bind(&surnom)
-    .bind(&ecole)
-    .bind(&ville)
-    .bind(pays_id)
-    .bind(periode_debut)
-    .bind(periode_fin)
-    .bind(&description)
-    .bind(est_anonyme)
-    .bind(&genre_recherche)
-    .bind(&type_relation)
-    .bind(&type_relation_autre)
-    .bind(&comment_connu)
-    .bind(&localite_rencontre)
-    .bind(&ecole_rencontre)
-    .bind(&ville_rencontre)
-    .bind(jamais_rencontre)
-    .bind(rencontre_reseaux_sociaux)
-    .bind(&reseaux_sociaux)
-    .bind(&photo_url_finale)
-    .bind(&description_physique)
-    .bind(partage_coordonnees)
-    .bind(&coordonnees_email)
-    .bind(&coordonnees_telephone)
-    .bind(&coordonnees_whatsapp)
+    .bind(id)
+    .bind(&a.titre)
+    .bind(&a.nom)
+    .bind(&a.prenom)
+    .bind(&a.surnom)
+    .bind(a.lien)
+    .bind(&a.portrait)
+    .bind(&a.decor)
+    .bind(&a.lieu)
+    .bind(&a.ville)
+    .bind(id_du_pays(&pool, a.pays.as_deref()).await?)
+    .bind(a.debut)
+    .bind(a.fin)
+    .bind(&a.mots)
+    .bind(&a.comment)
+    .bind(&a.detail)
+    .bind(&a.question)
+    .bind(a.reponse.as_deref().map(|r| regles::hacher_reponse(&jwt.secret, id, r)))
+    .bind(a.anonyme)
+    .bind(&floue)
+    .bind(&photo_moi)
     .execute(pool.get_ref())
     .await?;
-
-    // Supprimer les correspondances en_attente existantes
+    // Les rapprochements automatiques sont refaits ; une réponse de membre reste.
     sqlx::query(
-        "DELETE FROM retrouve_amis.correspondance WHERE avis_id = $1 AND etat = 'en_attente'"
+        "DELETE FROM retrouve_amis.correspondance c WHERE c.avis_id = $1 AND c.etat = 'en_attente'
+            AND NOT EXISTS (SELECT 1 FROM retrouve_amis.reponse_publique r WHERE r.correspondance_id = c.id)",
     )
-    .bind(avis_id)
+    .bind(id)
     .execute(pool.get_ref())
     .await?;
-
-    // Relancer le matching
-    let correspondances: Vec<CorrespondanceResultat> = sqlx::query_as(
-        "SELECT cible_type::text AS type_cible, cible_id, score_total::float8 AS score_total, details
-         FROM retrouve_amis.calculer_correspondances($1)
-         WHERE score_total >= 60"
-    )
-    .bind(avis_id)
-    .fetch_all(pool.get_ref())
-    .await?;
-
-    let mut nb_correspondances: i64 = 0;
-    for corr in &correspondances {
-        let corr_id: (Uuid,) = match corr.type_cible.as_str() {
-            "avis" => {
-                sqlx::query_as(
-                    "INSERT INTO retrouve_amis.correspondance
-                     (avis_id, type_cible, cible_avis_id, score, details_score, expire_at)
-                     VALUES ($1, 'avis', $2, $3, $4, NOW() + INTERVAL '30 days')
-                     RETURNING id"
-                )
-                .bind(avis_id)
-                .bind(corr.cible_id)
-                .bind(corr.score_total)
-                .bind(&corr.details)
-                .fetch_one(pool.get_ref())
-                .await?
-            }
-            "profil" => {
-                sqlx::query_as(
-                    "INSERT INTO retrouve_amis.correspondance
-                     (avis_id, type_cible, cible_utilisateur_id, score, details_score, expire_at)
-                     VALUES ($1, 'profil', $2, $3, $4, NOW() + INTERVAL '30 days')
-                     RETURNING id"
-                )
-                .bind(avis_id)
-                .bind(corr.cible_id)
-                .bind(corr.score_total)
-                .bind(&corr.details)
-                .fetch_one(pool.get_ref())
-                .await?
-            }
-            _ => continue,
-        };
-
-        // Notifications
-        sqlx::query(
-            "INSERT INTO retrouve_amis.notification_retrouve
-             (utilisateur_id, correspondance_id, type) VALUES ($1, $2, 'nouvelle_correspondance')"
-        )
-        .bind(utilisateur_id)
-        .bind(corr_id.0)
-        .execute(pool.get_ref())
-        .await?;
-
-        let cible_uid = match corr.type_cible.as_str() {
-            "avis" => {
-                let r: (Uuid,) = sqlx::query_as(
-                    "SELECT auteur_id FROM retrouve_amis.avis_recherche WHERE id = $1"
-                )
-                .bind(corr.cible_id)
-                .fetch_one(pool.get_ref())
-                .await?;
-                r.0
-            }
-            "profil" => corr.cible_id,
-            _ => continue,
-        };
-
-        sqlx::query(
-            "INSERT INTO retrouve_amis.notification_retrouve
-             (utilisateur_id, correspondance_id, type) VALUES ($1, $2, 'nouvelle_correspondance')"
-        )
-        .bind(cible_uid)
-        .bind(corr_id.0)
-        .execute(pool.get_ref())
-        .await?;
-
-        nb_correspondances += 1;
-    }
-
-    // Audit
+    let trouvees = rapprocher(&pool, id, moi).await?;
     audit::log_action(
-        pool.get_ref(),
-        Some(utilisateur_id),
-        "UPDATE",
-        "retrouve_amis",
-        "avis_recherche",
-        Some(avis_id),
-        None,
-        Some(serde_json::json!({"correspondances_trouvees": nb_correspondances})),
-        audit::extraire_ip(&req).as_deref(),
-        audit::extraire_user_agent(&req).as_deref(),
-    ).await;
+        pool.get_ref(), Some(moi), "UPDATE", "retrouve_amis", "avis_recherche", Some(id), None,
+        Some(serde_json::json!({ "correspondances_trouvees": trouvees })),
+        audit::extraire_ip(&req).as_deref(), audit::extraire_user_agent(&req).as_deref(),
+    )
+    .await;
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(ModifierAvisResponse { id, correspondances_trouvees: trouvees }), error: None }))
+}
 
-    Ok(HttpResponse::Ok().json(ApiResponse {
-        success: true,
-        data: Some(ModifierAvisResponse {
-            id: avis_id,
-            correspondances_trouvees: nb_correspondances,
-        }),
-        error: None,
-    }))
+/// PATCH /api/retrouve-amis/avis/{id}/nouvelles : « Je cherche toujours ».
+/// L'avis repart pour six mois.
+pub async fn donner_nouvelles(req: HttpRequest, pool: web::Data<PgPool>, path: web::Path<Uuid>) -> Result<HttpResponse, ApiErreur> {
+    let moi = membre_actif(&pool, &req).await?;
+    let id = path.into_inner();
+    let n = sqlx::query(
+        "UPDATE retrouve_amis.avis_recherche SET nouvelles_at = NOW(), relance_at = NULL
+          WHERE id = $1 AND auteur_id = $2 AND etat = 'actif' AND deleted_at IS NULL",
+    )
+    .bind(id)
+    .bind(moi)
+    .execute(pool.get_ref())
+    .await?
+    .rows_affected();
+    if n == 0 {
+        return Err(ApiErreur::NonTrouve("Avis introuvable.".into()));
+    }
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(serde_json::json!({ "id": id })), error: None }))
 }
 
 /// PATCH /api/retrouve-amis/avis/{id}/cloturer
@@ -1089,6 +566,17 @@ pub async fn cloturer_avis(
         return Err(ApiErreur::NonTrouve(
             "Avis introuvable ou non modifiable".into(),
         ));
+    }
+
+    // Ceux qui le suivaient l'apprennent une fois, sans autre détail.
+    let suiveurs: Vec<(Uuid, String)> = sqlx::query_as(
+        "SELECT s.membre_id, a.slug FROM retrouve_amis.avis_suivi s JOIN retrouve_amis.avis_recherche a ON a.id = s.avis_id WHERE a.id = $1",
+    )
+    .bind(avis_id)
+    .fetch_all(pool.get_ref())
+    .await?;
+    for (membre, slug) in suiveurs {
+        crate::models::notification::creer_notification(&pool, membre, "afroconnect.suivi", "Un avis que vous suiviez vient d’être refermé", Some(&format!("/retrouve-amis/public/{slug}"))).await;
     }
 
     audit::log_action(

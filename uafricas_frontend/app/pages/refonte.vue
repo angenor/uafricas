@@ -381,7 +381,7 @@ const actifs = [
     alerte: 'Portrait recadré en bande de 1443 × 315 : cadrage à revoir',
   },
   {
-    nom: 'Bandeau : Africonnect',
+    nom: 'Bandeau : Afroconnect',
     fichier: '/images/africans/heros/hero-africonnect.jpg',
     source: '748 × 420, non redimensionnée',
     alerte: INSUFFISANT,

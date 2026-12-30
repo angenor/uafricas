@@ -365,6 +365,10 @@
 -- AfroZmarket v2 (Bouillons/afrozmarket-v2) : routes, comptes, échanges, activités
 \ir schemas/120_afrozmarket.sql
 
+-- Afroconnect (Bouillons/afroconnect-v1), qui remplace Africonnect : les avis
+\ir schemas/121_afroconnect.sql
+\ir schemas/122_afroconnect_vie.sql
+
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- FIN DU SCHÉMA

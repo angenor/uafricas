@@ -41,7 +41,7 @@
       "inactif": "Inactif",
       "parcours": "Mon parcours",
       "entrees": "aucune entrée de parcours | {n} entrée de parcours | {n} entrées de parcours",
-      "gerer": "Gérer dans Africonnect"
+      "gerer": "Gérer dans Afroconnect"
     },
     "securite": {
       "titre": "Sécurité du compte",
@@ -102,7 +102,7 @@
       "securite": "Sécurité",
       "bibliotheque": "Bibliothèque",
       "expertise": "Expertise",
-      "africonnect": "Africonnect",
+      "africonnect": "Afroconnect",
       "mes_supports": "Mes supports médias",
       "mes_evenements": "Mes événements",
       "mes_echanges": "Mes échanges",

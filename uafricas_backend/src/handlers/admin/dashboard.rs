@@ -437,6 +437,9 @@ SELECT cle, nombre, plus_ancien FROM (
    WHERE origine = 'membre' AND type_pratique = 'bonne' AND deleted_at IS NULL AND (etat = 'en_attente' OR preuve_proposee IS NOT NULL)
   UNION ALL SELECT 'signalements_retrouve_amis', COUNT(*), MIN(created_at)
     FROM retrouve_amis.signalement WHERE etat::text = 'en_attente'
+  UNION ALL SELECT 'afroconnect_fiches', COUNT(*), MIN(le) FROM (
+        SELECT created_at AS le FROM retrouve_amis.baobab_fiche WHERE propose_par IS NOT NULL AND NOT verifie AND refuse_le IS NULL
+        UNION ALL SELECT s.created_at FROM retrouve_amis.baobab_souvenir s JOIN retrouve_amis.baobab_fiche f ON f.id = s.fiche_id AND f.verifie WHERE s.etat = 'en_attente') af
   UNION ALL SELECT 'codimoi_souvenirs', COUNT(*), MIN(created_at)
     FROM culture.codimoi WHERE etat = 'relecture' AND deleted_at IS NULL
   UNION ALL SELECT 'codimoi_signalements', COUNT(*), MIN(premier)
@@ -470,7 +473,7 @@ fn permissions_de_la_file(cle: &str) -> &'static [(&'static str, &'static str)] 
         // Même règle que `afrodiapertise::peut_verifier`.
         "afrodiapertise_envois" | "afrodiapertise_signalements" => &[("expertise", "valider"), ("programme", "modifier")],
         "factcheck_signales" | "sujets_factcheck" | "goodways" => &[("gouvernance", "voir")],
-        "signalements_retrouve_amis" => &[("retrouve_amis", "voir")],
+        "signalements_retrouve_amis" | "afroconnect_fiches" => &[("retrouve_amis", "voir")],
         "codimoi_souvenirs" | "codimoi_signalements" | "codimoi_corrections" => &[("codimoi", "moderer")],
         "publications_fil" => &[("publication", "moderer")],
         _ => &[],

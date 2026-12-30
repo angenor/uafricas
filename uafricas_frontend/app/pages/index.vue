@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { CodiMoiPostAPI, CommentaireAPI } from '~/composables/useCodiMoi'
-import type { AvisPublicResume } from '~/composables/useRetrouvAmis'
 import type { AuteurAfricanitesAPI, DuelAPI } from '~/composables/useAfricanite'
 import type { DefiAfricanite } from '~/utils/defisAfricanite'
 import type { BrouillonCodimoi } from '~/components/codi-moi/PublierModale.vue'
@@ -356,15 +355,16 @@ const commenterModalCodimoi = async (contenu: string) => {
 
 // ── Avis de recherche : partage compté par le serveur ─────────────────────
 
-const { incrementerPartage } = useRetrouvAmis()
-const partagerAvis = async (avis: AvisPublicResume) => {
+const { appel: appelAfroconnect } = useAfroconnect()
+const partagerAvis = async (avis: AvisCarte) => {
   if (import.meta.client && navigator.clipboard) {
     navigator.clipboard.writeText(`${window.location.origin}/retrouve-amis/public/${avis.slug}`)
   }
   notifier(t('accueil.fil.lien_avis_copie'))
-  const res = await incrementerPartage(avis.slug)
-  const carte = res && cartes.value.find(c => c.genre === 'avis_recherche' && c.donnee?.id === avis.id)
-  if (carte) carte.donnee = { ...carte.donnee, compteur_partages: res!.compteur_partages }
+  const res = await appelAfroconnect<{ compteur_partages: number }>('POST', `/public/${avis.slug}/partage`, {}).catch(() => null)
+  if (!res) return
+  const carte = cartes.value.find(c => c.genre === 'avis_recherche' && c.donnee?.id === avis.id)
+  if (carte) carte.donnee = { ...carte.donnee, compteur_partages: res.compteur_partages }
 }
 
 // ── Ancres ────────────────────────────────────────────────────────────────

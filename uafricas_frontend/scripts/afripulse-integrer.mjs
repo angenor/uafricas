@@ -102,6 +102,8 @@ const ADRESSES = {
     if (!ligne.test(texte)) throw new Error(`reference.js : module ${id} introuvable dans MODULES.`)
     texte = texte.replace(ligne, `$1, adresse: '${adresse}' },`)
   }
+  // Le nom a changé après la livraison de la maquette (Afroconnect, migration 121).
+  texte = texte.replaceAll('Africonnect', 'Afroconnect')
   writeFileSync(chemin, texte)
 }
 

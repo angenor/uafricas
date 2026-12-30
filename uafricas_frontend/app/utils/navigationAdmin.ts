@@ -56,6 +56,7 @@ export type CleFileAdmin =
   | 'codimoi_corrections'
   | 'goodways'
   | 'signalements_retrouve_amis'
+  | 'afroconnect_fiches'
   | 'publications_fil'
 
 /**
@@ -294,8 +295,9 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
           { libelle: 'Demandes de bibliothèque humaine', icone: 'inbox', route: '/admin/bibliotheque/humaine', acces: ['bibliotheque_humaine.voir'], file: 'bibliotheques', attente: ['demande de bibliothèque humaine', 'demandes de bibliothèque humaine'] },
           { libelle: 'Récits de Humantech', icone: 'microphone', route: '/admin/humantech/recits', acces: ['bibliotheque_humaine.voir'], file: 'humantech_recits', attente: ['récit Humantech à écouter', 'récits Humantech à écouter'], motsCles: ['humantech', 'librafrica', 'voix', 'vidéo', 'enregistrement'] },
           { libelle: 'Demandes signalées de Humantech', icone: 'flag', route: '/admin/humantech/signalements', acces: ['bibliotheque_humaine.voir'], file: 'humantech_signalements', attente: ['demande Humantech signalée', 'demandes Humantech signalées'], motsCles: ['humantech', 'questions', 'abonnés'] },
-          { libelle: 'Retrouve Amis', icone: 'magnifying-glass', route: '/admin/retrouve-amis', acces: ['retrouve_amis.voir'] },
-          { libelle: 'Signalements Retrouve Amis', icone: 'flag', route: '/admin/retrouve-amis/signalements', acces: ['retrouve_amis.voir'], file: 'signalements_retrouve_amis', attente: ['signalement Retrouve Amis', 'signalements Retrouve Amis'] },
+          { libelle: 'Avis d’Afroconnect', motsCles: ['africonnect', 'retrouve amis', 'recherche'], icone: 'magnifying-glass', route: '/admin/retrouve-amis', acces: ['retrouve_amis.voir'] },
+          { libelle: 'Signalements d’Afroconnect', icone: 'flag', route: '/admin/retrouve-amis/signalements', acces: ['retrouve_amis.voir'], file: 'signalements_retrouve_amis', attente: ['signalement Afroconnect', 'signalements Afroconnect'] },
+          { libelle: 'Baobab d’Afroconnect', icone: 'tree', route: '/admin/retrouve-amis/baobab', acces: ['retrouve_amis.voir'], file: 'afroconnect_fiches', attente: ['fiche ou souvenir du baobab à relire', 'fiches et souvenirs du baobab à relire'], motsCles: ['personnalités', 'pratiques', 'lieux', 'afroconnect'] },
         ],
       },
       {
