@@ -670,7 +670,7 @@
     "pays_africains": "بلدًا أفريقيًا",
     "langues_afro": "لغة للمنحدرين من أصل أفريقي",
     "ameriques": "الأمريكتان",
-    "revoir": "العودة إلى أفريقيا كلها",
+    "toute_la_carte": "العودة إلى الخريطة كاملةً",
     "zoomer": "تكبير",
     "dezoomer": "تصغير",
     "nb_langues": "لا توجد لغات | {n} لغة | {n} لغات",
@@ -729,7 +729,18 @@
     "porte_jeux_texte": "ألعاب وأسئلة، وخرزة تربحها",
     "quoi": "ما هو AfroLang؟",
     "sources": "اللغات: Glottolog، CC BY 4.0. الأصوات: Lingua Libre (Wikimedia Commons). تُظهر كل صورة مكانًا أو شيئًا قريبًا من حيث تُتكلَّم اللغة. الحدود إرشادية.",
-    "credits_photos": "حقوق الصور"
+    "credits_photos": "حقوق الصور",
+    "on_y_parle": "محادثات جارية الآن",
+    "nb_salles_ici": "لا توجد قاعات | {n} قاعة | {n} قاعات",
+    "voir_les": "عرض الكل ({n})",
+    "toutes_regions": "جميع المناطق",
+    "afrodescendantes": "لغات المنحدرين من أصل أفريقي",
+    "afrique_ouest": "غرب أفريقيا",
+    "afrique_est": "شرق أفريقيا",
+    "afrique_centre": "وسط أفريقيا",
+    "afrique_australe": "الجنوب الأفريقي",
+    "afrique_nord": "شمال أفريقيا",
+    "entrer_court": "دخول"
   },
   "moderer": {
     "titre": "اقتراح مشرف",

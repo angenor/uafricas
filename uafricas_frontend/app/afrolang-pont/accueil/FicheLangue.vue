@@ -47,7 +47,7 @@ const auCollier = computed(() => (ETAT.collier as string[]).includes(props.langu
   <div>
     <figure class="ac-entete">
       <BoutonRetour @click="$emit('fermer')">{{ t('afrolang.carte.toutes') }}</BoutonRetour>
-      <VignetteLangue :donnees="donnees" :langue="langue" vite />
+      <VignetteLangue :donnees="donnees" :langue="langue" vite voisins />
       <figcaption v-if="photo">{{ photo.lieu }}<template v-if="photo.iso">, {{ nomPays(photo.iso) }}</template></figcaption>
     </figure>
 

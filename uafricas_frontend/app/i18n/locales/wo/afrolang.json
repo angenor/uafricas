@@ -670,7 +670,7 @@
     "pays_africains": "réewi Afrig",
     "langues_afro": "làkki askanu Afrig",
     "ameriques": "Amerig yi",
-    "revoir": "Delluwaat xool Afrig gépp",
+    "toute_la_carte": "Delluwaat xool kart bi yépp",
     "zoomer": "Jegeel",
     "dezoomer": "Soreel",
     "nb_langues": "amul làkk | {n} làkk | {n} làkk",
@@ -729,7 +729,18 @@
     "porte_jeux_texte": "Po ak laaj, per bu ngay gañe",
     "quoi": "AfroLang lan la ?",
     "sources": "Làkk yi : Glottolog, CC BY 4.0. Baat yi : Lingua Libre (Wikimedia Commons). Nataal bu nekk dafay wone barab walla mbir mu jege fi ñuy làkke làkk wi. Dig yi, tegtal rekk lañu.",
-    "credits_photos": "Boroom nataal yi"
+    "credits_photos": "Boroom nataal yi",
+    "on_y_parle": "Ñu ngi fay wax léegi",
+    "nb_salles_ici": "amul néeg | {n} néeg | {n} néeg",
+    "voir_les": "Gis lépp ({n})",
+    "toutes_regions": "Diiwaan yépp",
+    "afrodescendantes": "Làkki askanu Afrig",
+    "afrique_ouest": "Sowwu Afrig",
+    "afrique_est": "Penku Afrig",
+    "afrique_centre": "Digg Afrig",
+    "afrique_australe": "Bëj-saalumu Afrig",
+    "afrique_nord": "Bëj-gànnaaru Afrig",
+    "entrer_court": "Dugg"
   },
   "moderer": {
     "titre": "Digle saytukat",

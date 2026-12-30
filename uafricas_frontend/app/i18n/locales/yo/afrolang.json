@@ -670,7 +670,7 @@
     "pays_africains": "orílẹ̀-èdè Áfíríkà",
     "langues_afro": "èdè àwọn ọmọ ìran Áfíríkà",
     "ameriques": "Àwọn Amẹ́ríkà",
-    "revoir": "Padà sí gbogbo Áfíríkà",
+    "toute_la_carte": "Padà sí gbogbo àwòrán ilẹ̀",
     "zoomer": "Sún mọ́ ọn",
     "dezoomer": "Sún sẹ́yìn",
     "nb_langues": "kò sí èdè | èdè {n} | èdè {n}",
@@ -729,7 +729,18 @@
     "porte_jeux_texte": "Eré àti ìbéèrè, ìlẹ̀kẹ̀ kan láti jẹ",
     "quoi": "Kí ni AfroLang?",
     "sources": "Àwọn èdè: Glottolog, CC BY 4.0. Àwọn ohùn: Lingua Libre (Wikimedia Commons). Fọ́tò kọ̀ọ̀kan fi ibi kan tàbí ohun kan hàn nítòsí ibi tí a ti ń sọ èdè náà. Àwọn ààlà jẹ́ ìtọ́kasí nìkan.",
-    "credits_photos": "Àwọn tó ni fọ́tò"
+    "credits_photos": "Àwọn tó ni fọ́tò",
+    "on_y_parle": "Wọ́n ń sọ̀rọ̀ báyìí",
+    "nb_salles_ici": "kò sí yàrá | yàrá {n} | yàrá {n}",
+    "voir_les": "Wo gbogbo rẹ̀ ({n})",
+    "toutes_regions": "Gbogbo ẹkùn",
+    "afrodescendantes": "Èdè àwọn ọmọ ìran Áfíríkà",
+    "afrique_ouest": "Ìwọ̀-oòrùn Áfíríkà",
+    "afrique_est": "Ìlà-oòrùn Áfíríkà",
+    "afrique_centre": "Àárín Áfíríkà",
+    "afrique_australe": "Gúúsù Áfíríkà",
+    "afrique_nord": "Àríwá Áfíríkà",
+    "entrer_court": "Wọlé"
   },
   "moderer": {
     "titre": "Dábàá alábòójútó",

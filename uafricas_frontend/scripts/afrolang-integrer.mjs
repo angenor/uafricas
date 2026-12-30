@@ -225,4 +225,13 @@ raccorder('Afrolang.vue', [
   ['    creer(code) { this.rendre = document.activeElement;',
     '    async ouvrirParAdresse(id) { if (!this.pret) await new Promise((ok) => { const fin = this.$watch(\'pret\', (v) => { if (v) { fin(); ok(); } }); }); let s = null; try { s = await trouverSalle(id); } catch (e) { this.annoncer(e.message); } location.replace(s ? \'#/langue/\' + s.code : \'#/accueil\'); if (s) this.salle = s; },\n    creer(code) { this.rendre = document.activeElement;'],
 ])
+
+// 8. La hauteur libre (`--libre`) se mesure aussi à l'arrivée des langues. La
+//    maquette mesure 0,6 s après l'ouverture au plus tard : si le serveur répond
+//    ensuite, l'écran n'a pas de hauteur et le bas de page (les six portes de
+//    l'accueil) passe sous la fenêtre.
+raccorder('Afrolang.vue', [
+  ['  watch: { jeton() { this.charger(); } },',
+    '  watch: { jeton() { this.charger(); }, pret() { this.$nextTick(this.mesure); } },'],
+])
 console.log('AfroLang installé dans app/afrolang et public/afrolang (images et voix).')

@@ -670,7 +670,7 @@
     "pays_africains": "mba Afrịka",
     "langues_afro": "asụsụ ụmụ Afrịka nọ na mba ọzọ",
     "ameriques": "Amerịka",
-    "revoir": "Laghachi n'Afrịka dum",
+    "toute_la_carte": "Laghachi na maapụ dum",
     "zoomer": "Bịarukwuo nso",
     "dezoomer": "Pụọ n'ebe dị anya",
     "nb_langues": "enweghị asụsụ | asụsụ {n} | asụsụ {n}",
@@ -729,7 +729,18 @@
     "porte_jeux_texte": "Egwuregwu na ajụjụ, otu nkụ ị ga-enweta",
     "quoi": "Gịnị bụ AfroLang?",
     "sources": "Asụsụ: Glottolog, CC BY 4.0. Olu: Lingua Libre (Wikimedia Commons). Foto ọ bụla na-egosi ebe maọbụ ihe dị nso n'ebe a na-asụ asụsụ ahụ. Ókè ala bụ naanị ngosi.",
-    "credits_photos": "Ndị nwe foto"
+    "credits_photos": "Ndị nwe foto",
+    "on_y_parle": "A na-ekwu okwu ugbu a",
+    "nb_salles_ici": "enweghị ọnụ ụlọ | ọnụ ụlọ {n} | ọnụ ụlọ {n}",
+    "voir_les": "Hụ ha niile ({n})",
+    "toutes_regions": "Ngalaba niile",
+    "afrodescendantes": "Asụsụ ụmụ Afrịka nọ na mba ọzọ",
+    "afrique_ouest": "Ọdịda Anyanwụ Afrịka",
+    "afrique_est": "Ọwụwa Anyanwụ Afrịka",
+    "afrique_centre": "Etiti Afrịka",
+    "afrique_australe": "Ndịda Afrịka",
+    "afrique_nord": "Ugwu Afrịka",
+    "entrer_court": "Banye"
   },
   "moderer": {
     "titre": "Tụọ aro onye nhazi",

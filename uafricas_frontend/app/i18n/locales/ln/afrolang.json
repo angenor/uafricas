@@ -670,7 +670,7 @@
     "pays_africains": "bikolo ya Afrika",
     "langues_afro": "minoko ya bakitani ya Afrika",
     "ameriques": "Amerika",
-    "revoir": "Zongela Afrika mobimba",
+    "toute_la_carte": "Zongela karte mobimba",
     "zoomer": "Pusana pene",
     "dezoomer": "Pusana mosika",
     "nb_langues": "lokota te | lokota {n} | minoko {n}",
@@ -729,7 +729,18 @@
     "porte_jeux_texte": "Masano mpe mituna, liyaka ya kozwa",
     "quoi": "AfroLang ezali nini?",
     "sources": "Minoko: Glottolog, CC BY 4.0. Mingongo: Lingua Libre (Wikimedia Commons). Foto nyonso elakisi esika to eloko pene ya esika balobaka lokota. Bandelo ezali kaka mpo na kolakisa.",
-    "credits_photos": "Bankolo ya bafoto"
+    "credits_photos": "Bankolo ya bafoto",
+    "on_y_parle": "Bazali koloba sikoyo",
+    "nb_salles_ici": "salle ezali te | salle {n} | basalle {n}",
+    "voir_les": "Komona nyonso ({n})",
+    "toutes_regions": "Biteni nyonso ya mokili",
+    "afrodescendantes": "Minoko ya bakitani ya Afrika",
+    "afrique_ouest": "Afrika ya Wɛsti",
+    "afrique_est": "Afrika ya Ɛsti",
+    "afrique_centre": "Afrika ya Katikati",
+    "afrique_australe": "Afrika ya Sudi",
+    "afrique_nord": "Afrika ya Nordi",
+    "entrer_court": "Kokɔta"
   },
   "moderer": {
     "titre": "Kotinda nkombo ya motambwisi",

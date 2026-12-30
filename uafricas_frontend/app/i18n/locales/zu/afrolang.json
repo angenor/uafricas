@@ -670,7 +670,7 @@
     "pays_africains": "amazwe ase-Afrika",
     "langues_afro": "izilimi zenzalo yase-Afrika",
     "ameriques": "Amazwekazi aseMelika",
-    "revoir": "Buyela e-Afrika yonke",
+    "toute_la_carte": "Buyela emephini yonke",
     "zoomer": "Sondeza",
     "dezoomer": "Qhelisa",
     "nb_langues": "alukho ulimi | ulimi olungu-{n} | izilimi ezingu-{n}",
@@ -729,7 +729,18 @@
     "porte_jeux_texte": "Imidlalo nemibuzo, ubuhlalu ongabuzuza",
     "quoi": "Iyini i-AfroLang?",
     "sources": "Izilimi: Glottolog, CC BY 4.0. Amazwi: Lingua Libre (Wikimedia Commons). Isithombe ngasinye sibonisa indawo noma into eseduze nalapho kukhulunywa khona ulimi. Imingcele ingeyokukhombisa kuphela.",
-    "credits_photos": "Abanikazi bezithombe"
+    "credits_photos": "Abanikazi bezithombe",
+    "on_y_parle": "Kukhulunywa manje",
+    "nb_salles_ici": "alikho igumbi | igumbi elingu-{n} | amagumbi angu-{n}",
+    "voir_les": "Bona konke ({n})",
+    "toutes_regions": "Zonke izifunda",
+    "afrodescendantes": "Izilimi zenzalo yase-Afrika",
+    "afrique_ouest": "Afrika eseNtshonalanga",
+    "afrique_est": "Afrika eseMpumalanga",
+    "afrique_centre": "Afrika eMaphakathi",
+    "afrique_australe": "Afrika eseNingizimu",
+    "afrique_nord": "Afrika eseNyakatho",
+    "entrer_court": "Ngena"
   },
   "moderer": {
     "titre": "Phakamisa umengameli",

@@ -670,7 +670,7 @@
     "pays_africains": "firenena afrikanina",
     "langues_afro": "fitenin'ny taranaka afrikanina",
     "ameriques": "Amerika",
-    "revoir": "Hijery an'i Afrika manontolo",
+    "toute_la_carte": "Hijery ny sarintany manontolo",
     "zoomer": "Hanakaiky",
     "dezoomer": "Hanalavitra",
     "nb_langues": "tsy misy fiteny | fiteny {n} | fiteny {n}",
@@ -729,7 +729,18 @@
     "porte_jeux_texte": "Lalao sy fanontaniana, voahangy azo",
     "quoi": "Inona ny AfroLang?",
     "sources": "Fiteny: Glottolog, CC BY 4.0. Feo: Lingua Libre (Wikimedia Commons). Mampiseho toerana na zavatra akaikin'ny itenenana ny fiteny ny sary tsirairay. Fanondroana fotsiny ny sisin-tany.",
-    "credits_photos": "Tompon'ny sary"
+    "credits_photos": "Tompon'ny sary",
+    "on_y_parle": "Misy miresaka izao",
+    "nb_salles_ici": "tsy misy efitrano | efitrano {n} | efitrano {n}",
+    "voir_les": "Hijery daholo ({n})",
+    "toutes_regions": "Faritany rehetra",
+    "afrodescendantes": "Fitenin'ny taranaka afrikanina",
+    "afrique_ouest": "Afrika Andrefana",
+    "afrique_est": "Afrika Atsinanana",
+    "afrique_centre": "Afrika Afovoany",
+    "afrique_australe": "Afrika Atsimo",
+    "afrique_nord": "Afrika Avaratra",
+    "entrer_court": "Hiditra"
   },
   "moderer": {
     "titre": "Hanolotra mpandrindra",

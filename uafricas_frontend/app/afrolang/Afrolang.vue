@@ -77,7 +77,7 @@ export default {
   components: { Relecture, Dictionnaire, Deposer, Parcours, Decouvrir, Village, Jouer, Collier, Palette, Contribuer, Aide, Portrait, Accueil, Atlas, Fiche, Creer, Direct, Transmettre, Alliances, Academie, Observatoire, Icone, Trait },
   data: () => ({ MENU, page: 'accueil', param: '', creation: null, salle: null, message: '', palette: false, aide: false, descendre: false, connecteDemo: true, pret: false, panne: '', LANGUES_SITE, TRADUITES, REGLAGES }),
   computed: { perles: () => ETAT.collier.length, points: mesPoints, rubrique() { return SOUS[this.page] ?? this.page; }, connecte() { return this.mode === 'demo' ? this.connecteDemo : !!this.utilisateur; }, admin() { return this.mode === 'demo' ? this.connecteDemo : !!this.utilisateur?.admin; }, relire: () => enRelecture().length },
-  watch: { jeton() { this.charger(); } },
+  watch: { jeton() { this.charger(); }, pret() { this.$nextTick(this.mesure); } },
   mounted() {
     this.lire(); this.charger();
     // Les pages tiennent dans l'écran : --libre est la hauteur disponible sous les en-têtes.
