@@ -243,7 +243,8 @@
     "demander": "Posez vos questions",
     "demander_t": "Le desk et les membres répondent.",
     "jouer": "Jouez, une minute",
-    "jouer_t": "La question du jour, les camions, les prix."
+    "jouer_t": "La question du jour, les camions, les prix.",
+    "a_km_de": "à {km} {du}"
   },
   "phrase": {
     "question": "Que voulez-vous faire ?",
@@ -674,7 +675,8 @@
     "connaissez_t": "Un prix, une quantité, un transporteur : complétez-la.",
     "bloque": "Ça bloque sur cette route ?",
     "bloque_t": "Barrage, papier refusé, taxe imprévue : les États doivent répondre.",
-    "signaler": "Le signaler"
+    "signaler": "Le signaler",
+    "et_meme_union": "Ces deux pays partagent {union} : regardez d’abord ses règles."
   },
   "transport": {
     "mer": "Par la mer",
@@ -1041,7 +1043,8 @@
     "note": "Note AfricanS : {n} sur 8",
     "fiche_complete": "Notre fiche est complète. Cette note ne juge pas le pays.",
     "fiche_aidez": "Aidez-nous à compléter notre fiche. Cette note ne juge pas le pays.",
-    "facilite": "Ce qui facilite l’échange"
+    "facilite": "Ce qui facilite l’échange",
+    "regles_de_union": "Les règles {union}"
   },
   "guide": {
     "titre": "Guide ZLECAf",

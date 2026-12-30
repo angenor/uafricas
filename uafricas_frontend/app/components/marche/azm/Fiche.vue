@@ -8,10 +8,10 @@ import type { ActeurAPI } from '~/composables/useZlecaf'
 import { ICONE_ACTEUR } from '~/marche/metiers'
 
 const props = defineProps<{ acteur: ActeurAPI }>()
-const { x, nom, nomFiliere, formaterDateCourte, media } = useMarche()
+const { x, nom, nomFiliere, formaterDateCourte, media, sigle } = useMarche()
 const a = computed(() => props.acteur)
 const iso = computed(() => a.value.pays?.code_iso2.toLowerCase())
-const zone = computed(() => (a.value.zone === 'afrique' ? x('commun.toute_afrique') : a.value.zone === 'region' ? a.value.union_code : ''))
+const zone = computed(() => (a.value.zone === 'afrique' ? x('commun.toute_afrique') : a.value.zone === 'region' ? sigle(a.value.union_code ?? '') : ''))
 const signaler = ref(false)
 const site = computed(() => (/^https?:\/\//i.test(a.value.site_web ?? '') ? a.value.site_web! : a.value.site_web ? `https://${a.value.site_web}` : ''))
 </script>

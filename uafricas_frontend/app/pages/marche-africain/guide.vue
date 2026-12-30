@@ -4,7 +4,7 @@ import { CODES, paysDeUnion, UNIONS, FICHE } from '~/marche/calculs'
 import { comite, noteFiche, SOURCES, statut, tarifs, type Feu, type Ratifications } from '~/marche/ratifications'
 
 definePageMeta({ layout: 'marche' })
-const { x, fr, appel, nom, le, nb, formaterDateCourte } = useMarche()
+const { x, fr, appel, nom, le, nb, formaterDateCourte , sigle } = useMarche()
 const R = '/marche-africain'
 useHead({ title: () => `${x('guide.titre')} | AfroZmarket`, meta: [{ name: 'description', content: () => x('guide.texte') }] })
 const QUESTIONS = [['coin', 'droits', SOURCES.etariff], ['certificate', 'origine', SOURCES.origine], ['shield-check', 'normes', `${R}/annuaire?metier=normes_controle`], ['truck', 'transport', `${R}/annuaire?famille=transit`]] as const
@@ -51,7 +51,7 @@ const total = (r: Ratifications, k: Feu) => CODES.filter(c => feu(r, c) === k).l
             <div class="puces s2" role="group"><button v-for="k in (['ratification', 'tarifs', 'comite', 'libre'] as const)" :key="k" type="button" :aria-pressed="!union && vue === k" @click="vue = k; union = ''">{{ x(`guide.v_${k}`) }}</button></div>
             <ul v-if="!union" class="legende" style="display: grid; font-size: 1rem"><li v-for="k in (['g', 'o', 'n'] as const).filter(z => total(rat, z))" :key="k"><i :class="`t-${k}`" /><b class="gros">{{ total(rat, k) }}</b>{{ x(`guide.${vue}_${k}`, {}, total(rat, k)) }}</li></ul>
             <h3 class="s2">{{ x('guide.union') }}</h3><p>{{ x('guide.union_t') }}</p>
-            <div class="puces" style="margin-top: .6rem"><button v-for="u in UNIONS" :key="u" type="button" :aria-pressed="union === u" @click="union = union === u ? '' : u">{{ u }} <small style="color: inherit">{{ paysDeUnion(u).length }}</small></button></div>
+            <div class="puces" style="margin-top: .6rem"><button v-for="u in UNIONS" :key="u" type="button" :aria-pressed="union === u" @click="union = union === u ? '' : u">{{ sigle(u) }} <small style="color: inherit">{{ paysDeUnion(u).length }}</small></button></div>
             <p v-if="union" style="margin-top: .75rem"><b>{{ x(`unions.${union}`) }}.</b> {{ paysDeUnion(union).map(nom).join(', ') }}.</p></div></section>
         <p class="nt s2 rang"><MarcheAzmIcone nom="refresh" />{{ x('pays.releve_du', { date: formaterDateCourte(rat.releve_le) }) }} {{ rat.dernier ? x('pays.dernier_pas', { pays: le(rat.dernier.pays), date: formaterDateCourte(rat.dernier.le) }, nb(rat.dernier.pays)) : '' }}</p>
         <p class="nt">{{ x('guide.sources', { n: CODES.filter(c => statut(rat, c) === 'oui').length + 1 }) }} <a class="l" :href="SOURCES.tarifs" target="_blank" rel="noopener">tralac</a></p>

@@ -161,6 +161,14 @@ export const useMarche = () => {
     if (!fr.value && en) return en.charAt(0).toUpperCase() + en.slice(1)
     return (atlas.value?.filiere[f]?.nom ?? f).replace(/ \(.*/, '')
   }
+  /** Le sigle d'une union dans la langue lue : CEDEAO devient ECOWAS en anglais. */
+  const sigle = (u: string) => (fr.value ? u : { UEMOA: 'WAEMU', CEDEAO: 'ECOWAS' }[u] ?? u)
+  /** « l’UEMOA », « la CEDEAO », « le COMESA » ; avec `de` : « de l’UEMOA », « du COMESA ». */
+  const uneUnion = (u: string, de = false) => {
+    if (!fr.value) return `the ${sigle(u)}`
+    if (/^[AEIOU]/.test(u)) return `${de ? 'de ' : ''}l’${u}`
+    return u === 'COMESA' ? `${de ? 'du' : 'le'} ${u}` : `${de ? 'de ' : ''}la ${u}`
+  }
   const nomFamille = (k: string) => t(`afrozmarket.familles.${k}`)
   const monnaies = (c: Iso) => (FICHE[c]?.dev ?? []).map(d => `${d[fr.value ? 0 : 1]} (${d[2]})`).join(` ${t('afrozmarket.commun.et')} `)
 
@@ -191,7 +199,7 @@ export const useMarche = () => {
   return {
     x, mot, dire, rater: (e: unknown) => dire(messageErreur(e), true),
     appel, messageErreur, atlas, rat, panne, charger, compte, chargerCompte,
-    fr, bi, nom, le, Le, au, du, nb, nomFiliere, nomFamille, monnaies, montant, kilometres, reponse,
+    fr, bi, nom, le, Le, au, du, nb, nomFiliere, nomFamille, sigle, uneUnion, monnaies, montant, kilometres, reponse,
     formaterNombre, formaterDateCourte,
     media: (u: string | null | undefined) => (u?.startsWith('/uploads/') ? `${apiBase}${u}` : u ?? ''),
   }
