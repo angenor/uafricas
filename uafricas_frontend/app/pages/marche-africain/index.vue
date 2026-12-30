@@ -9,7 +9,7 @@ import { km, type Iso } from '~/marche/calculs'
 import { FAMILLES_ACTEUR, ICONE_ACTEUR } from '~/marche/metiers'
 
 definePageMeta({ layout: 'marche' })
-const { x, appel, atlas, nom, le, nomFiliere, montant, reponse, charger, nb, kilometres } = useMarche()
+const { x, appel, atlas, nom, le, nomFiliere, montant, reponse, charger, nb, du, kilometres } = useMarche()
 const { formaterDate } = useFormatLocale()
 useHead({ title: () => `${x('accueil.titre_page')} | AfricanS`, meta: [{ name: 'description', content: () => x('accueil.description') }] })
 useApercuSocial(() => ({ titre: x('accueil.titre_page'), description: x('accueil.description') }))
@@ -84,7 +84,7 @@ onMounted(charger)
       <section v-if="jour" class="w s"><div class="c pale">
         <div class="tt cote"><div><h2>{{ x('accueil.jour') }}</h2><p>{{ x('accueil.jour_t', { date: formaterDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' }) }) }}</p></div><div style="min-width: 240px"><MarcheAzmMonPays /></div></div>
         <div class="jourp">
-          <div class="cj"><MarcheAzmCarte :nom="x('accueil.jour_carte')" :teintes="{ [chezMoi]: 't-de', [jour]: 't-vers' }" :routes="[[chezMoi, jour]]" @choisir="choisirJour" @ouvrir="navigateTo(`${R}/zlecaf/${$event}`)" /><div class="nomp"><MarcheAzmDrapeau :pays="jour" grand /><div><h3>{{ nom(jour) }}</h3><small>{{ x('accueil.a_km', { km: kilometres(km(chezMoi, jour)) }) }}</small></div></div></div>
+          <div class="cj"><MarcheAzmCarte :nom="x('accueil.jour_carte')" :teintes="{ [chezMoi]: 't-de', [jour]: 't-vers' }" :routes="[[chezMoi, jour]]" @choisir="choisirJour" @ouvrir="navigateTo(`${R}/zlecaf/${$event}`)" /><div class="nomp"><MarcheAzmDrapeau :pays="jour" grand /><div><h3>{{ nom(jour) }}</h3><small>{{ mien ? x('accueil.a_km', { km: kilometres(km(chezMoi, jour)) }) : x('accueil.a_km_de', { km: kilometres(km(chezMoi, jour)), du: du(chezMoi) }) }}</small></div></div></div>
           <MarcheAzmTuile :filiere="chance?.vendre" :sur="x('accueil.vendez', {}, nb(jour))" :titre="chance?.vendre ? undefined : x('accueil.decouvrir')" :vers="chance?.vendre ? `${R}/route/${chezMoi}-${jour}?produit=${chance.vendre}` : `${R}/zlecaf/${jour}?onglet=achats`" />
           <MarcheAzmTuile :filiere="chance?.acheter" :sur="x('accueil.achetez', {}, nb(jour))" :titre="chance?.acheter ? undefined : x('accueil.decouvrir')" :vers="chance?.acheter ? `${R}/route/${jour}-${chezMoi}?produit=${chance.acheter}&sens=acheter` : `${R}/zlecaf/${jour}`" />
           <MarcheAzmTuile icone="door-enter" :sur="x('accueil.allez')" :titre="x(`visa.${chance?.entree.cas}`)" :vers="`${R}/zlecaf/${jour}?onglet=regles`" />
