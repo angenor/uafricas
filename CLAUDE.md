@@ -160,6 +160,8 @@ Le **complément d'AfroZmarket v2** (15 fiches publiques sourcées, 10 opérateu
 
 Les **151 fiches « Sous le baobab »** d'Afroconnect (118 personnalités, 18 pratiques, 15 lieux) viennent de `seeds/042_afroconnect_baobab.sql`, GÉNÉRÉ par `node seeds/outils/generer_042_afroconnect_baobab.mjs`. Toutes relues sur leur source et **publiées** le 2026-12-31 (`verifie = TRUE` ; niveau de contrôle dans le champ `controle` du JSON : 24 n'ont pas de source ONU ou Unesco). Au rejeu, une fiche revue n'est pas réécrite. Suppose la migration 122.
 
+Les **vingt avis de démonstration** d'Afroconnect (personnes inventées de la maquette, dont Mariama du seed 030) viennent de `seeds/043_demo_afroconnect.sql`, notés dans `demo_fil.ligne` ; `043_demo_afroconnect_retirer.sql` les enlève seuls. Leur lieu et leur ville restent dans `ecole_rencontre` et `ville_rencontre` : ainsi aucun vrai membre n'en reçoit de piste. À rejouer avant six mois, sinon ils passent en pause. Suppose la migration 121 et le seed 030.
+
 La **télé** d'Africamood vient de `seeds/009_demo_medias.sql` (3 chaînes, 4 émissions, 13 épisodes, vraies URL YouTube) — seed manuel lui aussi, à appliquer explicitement.
 
 Application : `docker exec -i uafricas_postgres psql -U uafricas -d africans_db < <fichier>`
