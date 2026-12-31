@@ -3,14 +3,16 @@
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 useHead({ title: 'Baobab d’Afroconnect, Admin' })
 
-type Onglet = EtatFicheBaobab | 'souvenirs'
+type Onglet = EtatFicheBaobab | 'souvenirs' | 'photos'
 const ONGLETS: { cle: Onglet, nom: string, vide: string }[] = [
   { cle: 'a_relire', nom: 'Fiches à relire', vide: 'Aucune fiche n’attend votre lecture.' },
   { cle: 'souvenirs', nom: 'Souvenirs', vide: 'Aucun souvenir déposé.' },
+  { cle: 'photos', nom: 'Photos', vide: 'Aucune photo proposée.' },
   { cle: 'en_ligne', nom: 'En ligne', vide: 'Aucune fiche en ligne.' },
   { cle: 'refusee', nom: 'Refusées', vide: 'Aucune fiche refusée.' },
 ]
 const GENRES: Record<GenreFiche, string> = { lieu: 'Lieu', personnalite: 'Personnalité', pratique: 'Pratique' }
+const ETATS_PHOTO = { en_attente: 'À regarder', publie: 'Montrée', retire: 'Retirée' }
 const ETATS = { en_attente: 'À relire', publie: 'En ligne', refuse: 'Refusé' }
 const THEMES: Record<GenreFiche, readonly string[]> = { lieu: THEMES_LIEU, personnalite: THEMES_PERSONNALITE, pratique: THEMES_PRATIQUE }
 
@@ -27,11 +29,13 @@ const q = ref('')
 const page = ref(1)
 const fiches = ref<FicheBaobabAdmin[]>([])
 const souvenirs = ref<SouvenirBaobabAdmin[]>([])
+const photos = ref<PhotoBaobabAdmin[]>([])
+const apiBase = useRuntimeConfig().public.apiBaseUrl as string
 const total = ref(0)
 const pages = ref(1)
 const chargement = ref(true)
 const erreur = ref('')
-const vide = computed(() => !(onglet.value === 'souvenirs' ? souvenirs.value : fiches.value).length)
+const vide = computed(() => !(onglet.value === 'souvenirs' ? souvenirs.value : onglet.value === 'photos' ? photos.value : fiches.value).length)
 
 let tour = 0
 async function charger() {
@@ -41,6 +45,10 @@ async function charger() {
     if (onglet.value === 'souvenirs') {
       const l = await api.souvenirs()
       if (moi === tour) souvenirs.value = l
+    }
+    else if (onglet.value === 'photos') {
+      const l = await api.photos()
+      if (moi === tour) photos.value = l
     }
     else {
       const r = await api.fiches({ etat: onglet.value, genre: genre.value, recherche: q.value.trim(), page: page.value })
@@ -120,7 +128,7 @@ function enregistrer() {
       <nav class="tabs tabs-box" aria-label="Files">
         <NuxtLink v-for="o in ONGLETS" :key="o.cle" :to="{ query: { file: o.cle } }" class="tab" :class="{ 'tab-active': onglet === o.cle }" :aria-current="onglet === o.cle ? 'page' : undefined">{{ o.nom }}</NuxtLink>
       </nav>
-      <template v-if="onglet !== 'souvenirs'">
+      <template v-if="onglet !== 'souvenirs' && onglet !== 'photos'">
         <select v-model="genre" class="select select-bordered select-sm ms-auto w-full sm:w-44" aria-label="Genre"><option value="">Tous les genres</option><option v-for="(n, g) in GENRES" :key="g" :value="g">{{ n }}</option></select>
         <input v-model="q" type="search" class="input input-bordered input-sm w-full sm:w-56" placeholder="Chercher un nom" aria-label="Chercher un nom">
       </template>
@@ -137,6 +145,19 @@ function enregistrer() {
         <div class="mt-3 flex gap-2">
           <button v-if="v.etat !== 'publie'" type="button" class="btn btn-primary btn-sm" :disabled="enCours" @click="agir(() => api.trancher(v.id, true))">Publier</button>
           <button v-if="v.etat !== 'refuse'" type="button" class="btn btn-ghost btn-sm text-error" :disabled="enCours" @click="agir(() => api.trancher(v.id, false))">{{ v.etat === 'publie' ? 'Retirer' : 'Refuser' }}</button>
+        </div>
+      </li>
+    </ul>
+
+    <ul v-else-if="onglet === 'photos'" class="grid gap-3 sm:grid-cols-2">
+      <li v-for="p in photos" :key="p.id" class="rounded border border-base-300 bg-base-100 p-4">
+        <a :href="apiBase + p.url" target="_blank" rel="noopener"><img :src="apiBase + p.vignette_url" :alt="`Photo proposée pour ${p.fiche}`" class="max-h-64 rounded" loading="lazy"></a>
+        <p class="mt-2 flex flex-wrap items-center gap-2 text-sm text-base-content/70"><span class="badge badge-outline">{{ ETATS_PHOTO[p.etat] }}</span><NuxtLink :to="`/retrouve-amis/baobab/${p.slug}`" target="_blank" class="link">{{ p.fiche }}</NuxtLink>{{ p.auteur }}, le {{ formaterDate(p.created_at) }}</p>
+        <p class="mt-1 text-sm">Auteur et droits : {{ p.credit }}</p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <button v-if="p.etat !== 'publie'" type="button" class="btn btn-primary btn-sm" :disabled="enCours" @click="agir(() => api.trancherPhoto(p.id, 'publier'))">Montrer sur la fiche</button>
+          <button v-else type="button" class="btn btn-ghost btn-sm text-error" :disabled="enCours" @click="agir(() => api.trancherPhoto(p.id, 'retirer'))">Retirer</button>
+          <button v-if="p.etat !== 'publie'" type="button" class="btn btn-ghost btn-sm text-error" :disabled="enCours" @click="agir(() => api.trancherPhoto(p.id, 'refuser'))">Refuser et effacer</button>
         </div>
       </li>
     </ul>
@@ -167,7 +188,7 @@ function enregistrer() {
       </li>
     </ul>
 
-    <div v-if="onglet !== 'souvenirs' && pages > 1" class="mt-4 flex items-center justify-between text-sm">
+    <div v-if="onglet !== 'souvenirs' && onglet !== 'photos' && pages > 1" class="mt-4 flex items-center justify-between text-sm">
       <span class="tabular-nums text-base-content/70">Page {{ page }} sur {{ pages }}, {{ total }} fiches</span>
       <div class="join"><button type="button" class="btn join-item btn-sm" :disabled="page <= 1" @click="page--">Précédente</button><button type="button" class="btn join-item btn-sm" :disabled="page >= pages" @click="page++">Suivante</button></div>
     </div>

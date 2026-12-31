@@ -168,11 +168,7 @@
 .afc .lic .co > small:first-child { position: absolute; top: -15px; inset-inline-start: 14px; background: #FFD583; color: #5A2A0C; font-weight: 700; border-radius: 16px; padding: .25rem .9rem; font-size: .88rem; }
 .afc .lic h3 { font-size: 1.32rem; }
 .afc .lic h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
-.afc .lic .rx { position: relative; z-index: 2; display: flex; justify-content: space-between; padding: 0 .6rem .6rem; }
-.afc .lic .rx button { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding-inline: .7rem; border-radius: 22px; font-weight: 700; font-size: .95rem; color: var(--azm-brun); }
-.afc .lic .rx button:hover { background: var(--azm-pale); }
-.afc .lic .rx [aria-pressed=true] { color: var(--color-af-faux); }
-.afc .lic .rx [aria-pressed=true] .ic { fill: currentColor; }
+.afc .lic .rx { position: relative; z-index: 2; display: flex; align-items: end; gap: .3rem; margin-top: auto; padding: 0 .9rem .8rem; }
 .azm.afc .genres a { border-radius: 32px; }
 
 /* « Et vous » et le pied */
@@ -253,7 +249,6 @@
   .afc .avc .co { padding: .8rem; } .afc .avc h3 { font-size: 1.2rem; } .afc .avc .mots { font-size: 1rem; }
   .azm.afc .avc:not(.grande) .pied > .fle { display: none; }
   .afc .avc.grande .haut { height: 320px; }
-  .afc .lic .rx { padding: 0 .1rem .3rem; } .afc .lic .rx button { padding-inline: .45rem; font-size: .88rem; gap: .3rem; }
   .afc .hero-fiche > .w { min-height: 0; justify-items: center; text-align: start; }
 }
 @media (prefers-reduced-motion: reduce) { .azm.afc *, .afc-bulle { transition: none !important; } }
@@ -280,9 +275,6 @@
   .azm.afc .barre .nom { font-size: 1.2rem; }
   .azm.afc .barre .b.or { padding-inline: .9rem; min-height: 44px; }
   .azm.afc .barre .ret ~ .b.or .ic { display: none; }
-  .azm.afc .lic .rx { flex-wrap: wrap; }
-  .azm.afc .lic .rx button { padding-inline: .25rem; font-size: .85rem; gap: .25rem; }
-  .azm.afc .lic .rx .ic { width: 16px; height: 16px; }
 }
 @media (max-width: 767px) { .afc-bulle.haute { bottom: 158px; } }
 .azm.afc .portes .b { display: inline-flex; justify-content: center; text-align: center; }
@@ -322,3 +314,54 @@ body:has([role=dialog][aria-modal=true]) .afc-bulle { visibility: hidden; }
 .azm.afc .temps .moment-an p { grid-column: span 2; }
 .azm.afc .temps .moment-an label { grid-column: span 2; }
 .azm.afc .temps input[type=range] { accent-color: var(--color-af-or); }
+
+/* Le compteur de l'accueil : les visages, le nombre, et la porte vers les avis. */
+.azm.afc .compte { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .35rem .8rem; margin-top: 1.4rem; padding: .45rem 1.1rem .45rem .5rem; border-radius: 999px; border: 1px solid rgb(255 253 248 / .28); background: rgb(59 27 8 / .3); color: var(--color-af-surface); font-size: 1.1rem; font-weight: 600; transition: background .2s ease-out; }
+.azm.afc .compte:hover { background: rgb(59 27 8 / .5); }
+.afc .compte > span:not(.tetes) { display: inline-flex; align-items: baseline; gap: .45rem; }
+.afc .compte b { font-family: var(--font-af-titre); font-weight: 400; font-size: 1.9rem; line-height: 1; color: var(--color-af-or); font-variant-numeric: lining-nums; }
+.afc .compte .tetes { display: flex; }
+.afc .compte .tetes .vis { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #7E3510; background: var(--color-af-or); }
+.afc .compte .tetes .vis + .vis { margin-inline-start: -14px; }
+.afc .compte .ret { border-inline-start: 1px solid rgb(255 253 248 / .28); padding-inline-start: .8rem; }
+.afc .compte .ic { width: 20px; height: 20px; }
+/* Ma route : agrandir la carte, une année ou une période. */
+.afc .carte-route { position: relative; }
+.azm.afc .carte-route > .b { position: absolute; top: 0; inset-inline-end: 0; margin: 0; border-color: transparent; }
+.azm.afc .temps .monde .cadre svg.africa-map { max-height: 380px; }
+.azm.afc .temps .moment-an .modes { grid-column: 1 / -1; justify-self: start; display: flex; padding: 4px; border-radius: 999px; background: rgb(59 27 8 / .35); }
+.azm.afc .temps .modes button { min-height: 44px; padding-inline: 1.1rem; border-radius: 999px; color: var(--color-af-surface); font-weight: 600; }
+.azm.afc .temps .modes [aria-pressed=true] { background: var(--color-af-or); color: #4A210A; }
+.afc .duo-an { grid-column: span 2; font-size: .95rem; }
+.afc .piste-an { position: relative; display: block; height: 44px; }
+.afc .piste-an::before, .afc .piste-an::after { content: ''; position: absolute; top: 19px; height: 6px; border-radius: 3px; inset-inline: 0; background: rgb(59 27 8 / .55); }
+.afc .piste-an::after { inset-inline: var(--a) calc(100% - var(--b)); background: var(--color-af-or); }
+.azm.afc .piste-an input[type=range] { position: absolute; inset: 0; z-index: 1; width: 100%; height: 44px; margin: 0; background: none; appearance: none; -webkit-appearance: none; pointer-events: none; }
+.afc .piste-an input::-webkit-slider-runnable-track { background: none; }
+.afc .piste-an input::-moz-range-track { background: none; }
+.afc .piste-an input::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; pointer-events: auto; width: 28px; height: 28px; border-radius: 50%; background: var(--color-af-or); border: 3px solid var(--color-af-surface); cursor: grab; }
+.afc .piste-an input::-moz-range-thumb { pointer-events: auto; width: 24px; height: 24px; border-radius: 50%; background: var(--color-af-or); border: 3px solid var(--color-af-surface); cursor: grab; }
+.afc .piste-an input:focus-visible { outline: 3px solid var(--color-af-surface); outline-offset: 2px; border-radius: 8px; }
+/* Une photo validée : le visage reste dans le cadre. */
+.afc .sce.photo { object-fit: cover; object-position: 50% 22%; }
+.afc .choix-photo { display: grid; gap: .6rem; justify-items: center; padding: 1.25rem; border: 2px dashed var(--azm-bord); border-radius: 22px; cursor: pointer; text-align: center; }
+.afc .choix-photo:hover, .afc .choix-photo:focus-within { border-color: var(--azm-terre); }
+.afc .choix-photo img { max-height: 220px; border-radius: 14px; }
+.afc .choix-photo .ic { width: 44px; height: 44px; color: var(--azm-terre); }
+@media (min-width: 900px) { .azm.afc .hero.fiche-b > .w > img.photo { width: 52%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%); } }
+/* Les animaux du fil d'actualité, sous chaque carte. */
+.afc .reac { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; min-width: 0; }
+.afc .lic .rx .reac { flex: 1; }
+.afc .avc .reac { padding-top: .35rem; border-top: 1px solid var(--azm-bord); }
+.afc .lic .rx { border-top: 1px solid var(--azm-bord); padding-top: .35rem; margin-inline: .9rem; padding-inline: 0; }
+.afc .rx .part { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: var(--azm-terre); }
+.afc .rx .part:hover { background: var(--azm-pale); }
+.afc :is(.lic, .avc) .reac [role=group] > div.grid { grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); }
+@media (max-width: 639px) { .afc .lic .rx { margin-inline: .6rem; } }
+/* Cartes étroites : les animaux se touchent encore du pouce, le nom choisi passe dessous s'il manque de place. */
+.afc :is(.lic, .avc) .reac [role=group]:first-of-type { flex-wrap: wrap; }
+.afc :is(.lic, .avc) .reac [role=group] > span { margin-inline-start: .5rem; }
+.afc .lic .rx:has(.reac [aria-expanded=true]) { flex-wrap: wrap; }
+.afc .lic .rx:has(.reac [aria-expanded=true]) .reac { flex-basis: 100%; }
+.afc .reac [role=group]:first-of-type > button { padding: 0; }
+.afc .reac [role=group]:first-of-type { margin-inline-start: -.25rem; }

@@ -31,6 +31,7 @@ const fruits = computed(() => {
 })
 const lien = (q: Record<string, string>) => ({ path: '/retrouve-amis/baobab', query: q })
 const filtrer = (t: string) => navigateTo({ ...lien({ genre: genre.value!, ...(t ? { theme: t } : {}) }) }, { replace: true })
+const reactions = useReactionsAvis(() => vues.value.slice(0, max.value).flatMap(y => (y.id ? [{ id: y.id }] : [])), 'baobab_fiche')
 useHead({ title: () => `${x(genre.value ? `baobab.${genre.value}` : 'barre.baobab')} | Afroconnect` })
 useApercuSocial(() => ({ titre: x('barre.baobab'), description: x('baobab.chapo'), type: 'website' }))
 </script>
@@ -55,7 +56,7 @@ useApercuSocial(() => ({ titre: x('barre.baobab'), description: x('baobab.chapo'
         <label class="ch">{{ x('baobab.je_sais') }}<input v-model="texte" type="search" maxlength="60" :placeholder="x('baobab.ex')"></label>
         <div v-if="themes.length" class="puces s1"><button type="button" :aria-pressed="!theme" @click="filtrer('')">{{ x('commun.tous') }}</button><button v-for="t in themes" :key="t" type="button" :aria-pressed="theme === t" @click="filtrer(t)"><AfroconnectIcone :nom="iconeTheme(genre!, t)" :taille="26" />{{ x(`baobab.t_${genre}_${t}`) }}</button></div>
         <p class="nt s1" role="status">{{ x('baobab.n', { n: vues.length }, vues.length) }}</p>
-        <div class="fiches s1"><AfroconnectFiche v-for="f in vues.slice(0, max)" :key="f.slug" :fiche="f" /></div>
+        <div class="fiches s1"><AfroconnectFiche v-for="f in vues.slice(0, max)" :key="f.slug" :fiche="f" :resume="f.id ? reactions[f.id] : undefined" /></div>
         <p v-if="vues.length > max" class="centre s1"><button type="button" class="b" @click="max += 24">{{ x('baobab.suite') }}</button></p>
         <button v-if="!genre" type="button" class="l s1" @click="cherche = false; texte = ''">{{ x('baobab.arbre') }}</button>
       </section>

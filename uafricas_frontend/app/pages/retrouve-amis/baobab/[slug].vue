@@ -4,7 +4,7 @@ import { PAYS_AFRICAINS_ISO2 } from '~/constants/afripulsePaysAutorises'
 /** Une fiche du baobab. Une personnalité a ses accomplissements, une pratique ses gestes, un lieu ses souvenirs par époque. */
 definePageMeta({ layout: 'afroconnect' })
 interface Souvenir { id: string, decennie: number, texte: string, aussi: number, moi_aussi: boolean }
-const { x, appel, rater, dire, compteRequis, nomPays, messageErreur } = useAfroconnect()
+const { x, appel, rater, dire, compteRequis, nomPays, messageErreur, media } = useAfroconnect()
 const slug = String(useRoute().params.slug)
 const { data, refresh } = await useAsyncData(`afc-arbre-${slug}`, () => appel<{ fiche: FicheBaobab, souvenirs: Souvenir[] }>('GET', `/baobab/${slug}`).catch(() => null))
 if (!data.value) { const e = useRequestEvent(); if (e) setResponseStatus(e, 404) }
@@ -13,6 +13,7 @@ const f = computed(() => data.value?.fiche)
 const { deGenre } = useBaobabAfc()
 const memes = deGenre(f.value?.genre ?? 'lieu')
 const aussi = computed(() => memes.value.filter(y => y.slug !== slug).sort((a, b) => +(b.theme === f.value?.theme) - +(a.theme === f.value?.theme)).slice(0, 4))
+const reactions = useReactionsAvis(() => [...(f.value ? [f.value] : []), ...aussi.value].flatMap(y => (y.id ? [{ id: y.id }] : [])), 'baobab_fiche')
 const pays = computed(() => nomPays(f.value?.pays_code, f.value?.pays_nom))
 const sous = computed(() => [f.value?.sous_titre, pays.value, f.value?.contenu.dates?.replace(/^Vers/, 'vers')].filter(Boolean).join(', '))
 const garder = async (s: GardeFiche) => {
@@ -22,6 +23,7 @@ const garder = async (s: GardeFiche) => {
 }
 const AFRICAINS = new Set<string>(PAYS_AFRICAINS_ISO2)
 const partage = ref(false)
+const photo = ref(false)
 const onglet = ref<'quoi' | 'bien' | 'apprendre'>('quoi')
 const apprend = ref(false)
 /* ---- les souvenirs ---- */
@@ -51,7 +53,7 @@ useApercuSocial(() => (f.value ? { titre: f.value.nom, description: f.value.resu
   <div v-if="!f" class="w s"><div class="vide"><h1>{{ x('baobab.absente') }}</h1><NuxtLink class="b p" to="/retrouve-amis/baobab">{{ x('barre.baobab') }}</NuxtLink></div></div>
   <div v-else>
     <section class="hero brun recit fiche-b"><div class="w"><div><NuxtLink class="l" :to="`/retrouve-amis/baobab?genre=${f.genre}`">{{ x(`baobab.${f.genre}`) }}</NuxtLink><h1>{{ f.nom }}</h1><p class="chapo">{{ sous }}</p><p v-if="f.allie" class="jeton n1">{{ x('baobab.allie') }}</p>
-      <div class="rang s1"><AfroconnectEcouter :textes="[f.nom, sous, f.resume, ...(f.contenu.accomplissements ?? []).map(a => [a.quand, a.fait].filter(Boolean).join(' : ')), f.contenu.heritage, f.contenu.nuance, f.contenu.quoi, f.contenu.bien, f.contenu.apprendre]" /></div></div><AfroconnectScene :nom="f.decor || DECOR_GENRE[f.genre]" /></div></section>
+      <div class="rang s1"><AfroconnectEcouter :textes="[f.nom, sous, f.resume, ...(f.contenu.accomplissements ?? []).map(a => [a.quand, a.fait].filter(Boolean).join(' : ')), f.contenu.heritage, f.contenu.nuance, f.contenu.quoi, f.contenu.bien, f.contenu.apprendre]" /></div></div><img v-if="f.photo_url" class="sce photo" :src="media(f.photo_url)" :alt="f.nom"><AfroconnectScene v-else :nom="f.decor || DECOR_GENRE[f.genre]" /></div></section>
     <div class="w s2 g g73">
       <article class="c">
         <p v-if="f.resume" class="resume">{{ f.resume }}</p>
@@ -64,7 +66,9 @@ useApercuSocial(() => (f.value ? { titre: f.value.nom, description: f.value.resu
         <template v-if="f.genre !== 'personnalite'"><h3 v-if="f.genre === 'pratique'" class="s2">{{ x('baobab.vivre') }}</h3><div class="puces s1" role="group" :aria-label="x('baobab.epoque')"><button v-for="d in DECENNIES" :key="d" type="button" :aria-pressed="dec === d" @click="dec = d">{{ d }}<em v-if="souvenirs.some(s => s.decennie === d)">{{ souvenirs.filter(s => s.decennie === d).length }}</em></button></div>
           <ul class="lg s1"><li v-for="s in deLa" :key="s.id"><span class="dit">{{ x('commun.cite', { texte: s.texte }) }}</span><button type="button" class="b petit fin" :aria-pressed="s.moi_aussi" @click="moiAussi(s)">{{ x('baobab.moi_aussi') }} <em v-if="s.aussi">{{ s.aussi }}</em></button></li></ul><p v-if="!deLa.length" class="nt">{{ x('baobab.pas_souvenir', { d: dec }) }}</p></template>
 
-        <div class="rang s2"><button type="button" class="b p" :aria-pressed="f.garde === ACTION[f.genre]" @click="garder(ACTION[f.genre])">{{ x(f.garde ? `baobab.garde_${f.genre}` : `baobab.garder_${f.genre}`) }}</button><button type="button" class="b" @click="partage = true"><MarcheAzmIcone nom="share" />{{ x('avis.partager') }}</button></div>
+        <AfroconnectReagir v-if="f.id" class="s2" :cible="{ type: 'baobab_fiche', id: f.id }" :resume="reactions[f.id]" />
+        <div class="rang s2"><button type="button" class="b p" :aria-pressed="f.garde === ACTION[f.genre]" @click="garder(ACTION[f.genre])">{{ x(f.garde ? `baobab.garde_${f.genre}` : `baobab.garder_${f.genre}`) }}</button><button type="button" class="b" @click="partage = true"><MarcheAzmIcone nom="share" />{{ x('avis.partager') }}</button><button v-if="f.genre !== 'pratique'" type="button" class="b" @click="compteRequis() && (photo = true)"><MarcheAzmIcone nom="photo" />{{ x('baobab.photo_proposer') }}</button></div>
+        <p v-if="f.photo_url && f.photo_credit" class="nt s1">{{ x('baobab.photo_par', { nom: f.photo_credit }) }}</p>
         <p v-if="source" class="s2"><a class="l" :href="source" target="_blank" rel="noopener noreferrer"><MarcheAzmIcone nom="external-link" />{{ x('baobab.savoir') }} : {{ f.contenu.nom_source || hote }}</a></p>
       </article>
       <aside v-if="f.genre !== 'personnalite'" class="c"><h2>{{ x('avis.et_vous') }}</h2><form class="form" @submit.prevent="deposer"><p>{{ x(f.genre === 'lieu' ? 'baobab.votre_lieu' : 'baobab.votre_pratique', { d: dec }) }}</p><label class="ch">{{ x('baobab.votre_souvenir') }}<small>{{ x('baobab.sans_nom') }}</small><textarea v-model="texte" rows="4" maxlength="160" /></label><AfroconnectDictee v-model="texte" :max="160" /><p v-if="erreur" class="er" role="alert">{{ erreur }}</p><button class="b p" :disabled="!texte.trim() || enCours">{{ x('baobab.deposer') }}</button><p class="nt">{{ x('baobab.relu') }}</p></form></aside>
@@ -75,8 +79,9 @@ useApercuSocial(() => (f.value ? { titre: f.value.nom, description: f.value.resu
         <p class="s1"><NuxtLink class="l" to="/retrouve-amis/activites/qui-suis-je">{{ x('baobab.jouer') }} {{ x('activites.quisuis') }}</NuxtLink></p></aside>
     </div>
     <div v-if="AFRICAINS.has(f.pays_code ?? '')" class="w s"><NuxtLink class="vers-pays" :to="`/afripulse/pays/${f.pays_code}/racines`"><AfroconnectScene nom="palabre" /><span><b>{{ pays }}</b><span>{{ x('baobab.pays_t') }}</span><em class="b or">{{ x('baobab.explorer') }}</em></span></NuxtLink></div>
-    <section v-if="aussi.length" class="w s"><h2 class="tt">{{ x('baobab.aussi') }}</h2><div class="fiches"><AfroconnectFiche v-for="y in aussi" :key="y.slug" :fiche="y" /></div></section>
+    <section v-if="aussi.length" class="w s"><h2 class="tt">{{ x('baobab.aussi') }}</h2><div class="fiches"><AfroconnectFiche v-for="y in aussi" :key="y.slug" :fiche="y" :resume="y.id ? reactions[y.id] : undefined" /></div></section>
     <AfricansModalePartage :is-open="partage" :titre="x('avis.partager')" sans-mur :url="`/retrouve-amis/baobab/${slug}`" :texte-partage="[f.nom, f.resume].filter(Boolean).join('. ')" @close="partage = false">{{ f.resume }}</AfricansModalePartage>
+    <AfroconnectProposerPhoto v-if="photo" v-model="photo" :slug="slug" />
     <AfroconnectApprendre v-if="apprend" v-model="apprend" :fiche="f" />
   </div>
 </template>

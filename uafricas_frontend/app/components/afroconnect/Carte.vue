@@ -19,9 +19,9 @@ const reunis = computed(() => props.avis.etat === 'cloture')
       <p class="ou"><b v-if="avis.lieu">{{ avis.lieu }}</b><span>{{ ouQuand(avis) }}</span></p>
       <p v-if="avis.mots" class="mots">{{ x('commun.cite', { texte: avis.mots }) }}</p>
       <p class="pied"><span>{{ parQui(avis) }}</span>
-        <span v-if="resume?.total" class="rea"><FilAnimal v-for="a in resume.tetes" :key="a" :nom="a" :taille="24" /><em>{{ resume.total }}</em><span class="sr-only">{{ x('avis.reactions', { n: resume.total }, resume.total) }}</span></span>
         <span class="fle"><MarcheAzmIcone nom="arrow-right" class="sens" /></span>
       </p>
+      <AfroconnectReagir :cible="{ type: 'avis_recherche', id: avis.id }" :sobre="avis.nature === 'merci' ? 'merci' : 'personne'" :resume="resume" />
     </div>
   </article>
 </template>

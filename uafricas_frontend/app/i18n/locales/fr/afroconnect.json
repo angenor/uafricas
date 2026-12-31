@@ -94,7 +94,6 @@
     "titre": "On les cherche",
     "titre_pays": "On les cherche : {pays}",
     "retrouves": "Retrouvés",
-    "reactions": "{n} réaction | {n} réactions",
     "et_vous": "Et vous ?",
     "qui": "Qui aimeriez-vous retrouver ?",
     "annoncer_une": "Annoncer une personne",
@@ -760,7 +759,14 @@
     "arreter": "Arrêter",
     "qui_a": "Qui était là : {lieu}",
     "envoyer": "Envoyer ma route",
-    "peut_etre": "Ma route a peut-être croisé la vôtre :"
+    "peut_etre": "Ma route a peut-être croisé la vôtre :",
+    "mode": "Une année ou une période",
+    "une_annee": "Une année",
+    "une_periode": "Une période",
+    "deux": "Déplacez les deux repères pour choisir votre période",
+    "debut": "Début de la période",
+    "fin": "Fin de la période",
+    "vide_periode": "Rien sur cette période"
   },
   "phrase": {
     "titre": "Racontez votre route",
@@ -1270,8 +1276,6 @@
     "t_pratique_mains": "Faire de ses mains",
     "t_pratique_terre": "La terre",
     "t_pratique_memoire": "Mémoire",
-    "aimer": "Aimer",
-    "aime": "Vous aimez",
     "reconnaitre": "Saurez-vous les reconnaître ?",
     "a_vous": "À vous : qui est-ce ?",
     "pour_vous": "Et pour vous ?",
@@ -1279,7 +1283,16 @@
     "votre_mot": "Votre mot",
     "votre_mot_ex": "Mon grand-père en parlait souvent…",
     "pays_t": "Ses lieux de mémoire, ses savoir-faire, ses grandes figures.",
-    "explorer": "Explorer le pays dans Afripulse"
+    "explorer": "Explorer le pays dans Afripulse",
+    "photo_proposer": "Proposer une photo",
+    "photo_t": "Une photo libre de droits, ou dont l’auteur est d’accord. L’équipe AfricanS la valide avant de la montrer.",
+    "photo_droits": "Auteur et droits",
+    "photo_droits_ex": "Nom de l’auteur, licence",
+    "photo_envoyer": "Envoyer pour validation",
+    "photo_manque": "Choisissez une photo.",
+    "photo_credit": "Indiquez l’auteur et les droits de la photo.",
+    "photo_merci": "Merci. L’équipe regarde votre photo avant de la montrer.",
+    "photo_par": "Photo : {nom}"
   },
   "proposer": {
     "une": "Proposer une fiche",

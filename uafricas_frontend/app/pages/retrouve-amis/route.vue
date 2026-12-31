@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { SaisieEtape } from '~/components/afroconnect/Etape.vue'
-import { AFRICA_VIEWBOX } from '~/utils/carteAfrique'
 
 /** Ma route : les lieux où l'on a vécu, et ceux qui y sont passés. Privée au départ ; les croisements demandent un accord. */
 // Ouverte à tous : on voit ce que la route apporte avant de créer un compte. Rien ne s'enregistre sans lui.
@@ -45,22 +44,29 @@ const aRetirer = ref<EtapeRoute | null>(null)
 const retire = computed({ get: () => !!aRetirer.value, set: (v) => { if (!v) aRetirer.value = null } })
 const retirer = async () => { const e = aRetirer.value; aRetirer.value = null; if (e) try { await appel('DELETE', `/route/etapes/${e.id}`); await lire(); dire(x('route.retiree')) } catch (er) { rater(er) } }
 /* ---- une année, et ceux qui y étaient ---- */
-const RAYON = Number(AFRICA_VIEWBOX.split(' ')[2]) / 22
 const ICI = new Date().getFullYear()
 const datees = computed(() => etapes.value.filter(e => e.annee_debut))
 const min = computed(() => Math.min(ICI, ...datees.value.map(e => e.annee_debut!)))
 const an = ref<number | null>(null)
 const annee = computed({ get: () => an.value ?? datees.value[0]?.annee_debut ?? ICI, set: (v: number) => { an.value = v } })
-const la = computed(() => datees.value.filter(e => e.annee_debut! <= annee.value && (e.annee_fin ?? e.annee_debut!) >= annee.value).at(-1))
+/* Une année, ou une période : deux repères, dans n'importe quel ordre. */
+const periode = ref(false)
+const autreAn = ref<number | null>(null)
+const bout = computed({ get: () => autreAn.value ?? Math.min(ICI, annee.value + 5), set: (v: number) => { autreAn.value = v } })
+const debut = computed(() => (periode.value ? Math.min(annee.value, bout.value) : annee.value))
+const fin = computed(() => (periode.value ? Math.max(annee.value, bout.value) : annee.value))
+const choisirMode = (p: boolean) => { arreter(); if (p && autreAn.value === null) autreAn.value = Math.min(ICI, annee.value + 5); periode.value = p }
+const dedans = computed(() => datees.value.filter(e => e.annee_debut! <= fin.value && (e.annee_fin ?? e.annee_debut!) >= debut.value))
+const la = computed(() => dedans.value.at(-1))
+const iciPays = computed(() => [...new Set((periode.value ? dedans.value : la.value ? [la.value] : []).map(e => e.pays).filter((c): c is string => !!c))])
+const iciLieux = computed(() => [...new Set((periode.value ? dedans.value : la.value ? [la.value] : []).map(e => e.ville || nomPays(e.pays, e.pays_nom)).filter(Boolean))].join(', '))
 const dansAnnee = (p: PersonneCroisee, a: number, b: number) => p.reperes.some(r => r.genre !== 'suite' && r.debut != null && r.debut <= b && (r.fin ?? r.debut) >= a)
-const cetteAnnee = computed(() => croisees.value.filter(p => dansAnnee(p, annee.value, annee.value)))
-const comptes = computed(() => Object.fromEntries([...new Set(etapes.value.map(e => e.pays).filter(Boolean))].map(c => [c, etapes.value.filter(e => e.pays === c).length])))
-const teinte = (n: number, iso: string) => (iso.toLowerCase() === la.value?.pays ? '#FFC24B' : n ? '#DB8646' : '#F3E1D3')
+const cetteAnnee = computed(() => croisees.value.filter(p => dansAnnee(p, debut.value, fin.value)))
 /* ---- « Qui était là ? » ---- */
 const liste = ref(false)
 const f = reactive({ lieu: '', de: 0, a: ICI })
 const lieux = computed(() => [...new Set(etapes.value.filter(e => e.ville && !e.cache).map(e => e.ville!))])
-const ouvrirListe = () => { Object.assign(f, { lieu: la.value?.ville ?? '', de: annee.value, a: annee.value }); liste.value = true }
+const ouvrirListe = () => { Object.assign(f, { lieu: periode.value ? '' : la.value?.ville ?? '', de: debut.value, a: fin.value }); liste.value = true }
 const trouves = computed(() => croisees.value.filter(p => p.reperes.some(r => (!f.lieu || r.ville === f.lieu) && (f.de === min.value && f.a === ICI ? true : r.genre !== 'suite' && r.debut != null && r.debut <= f.a && (r.fin ?? r.debut) >= f.de))))
 /* ---- revoir sa vie sur la carte : une année toutes les demi-secondes ---- */
 let horloge: ReturnType<typeof setInterval> | undefined
@@ -68,14 +74,14 @@ const joue = ref(false)
 const arreter = () => { clearInterval(horloge); joue.value = false }
 const jouer = () => {
   if (joue.value) return arreter()
+  periode.value = false
   if (annee.value >= ICI) annee.value = min.value
   joue.value = true
   horloge = setInterval(() => { if (annee.value >= ICI) arreter(); else annee.value++ }, 520)
 }
 onBeforeUnmount(arreter)
-/** Un repère par pays, avec les numéros de ses étapes : le toucher montre qui y était. */
-const reperesCarte = computed(() => Object.keys(comptes.value).map(c => ({ c: c as string, n: etapes.value.map((e, i) => (e.pays === c ? i + 1 : 0)).filter(Boolean) })))
-const ouvrirPays = (c: string) => { Object.assign(f, { lieu: etapes.value.find(e => e.pays === c && e.ville && !e.cache)?.ville ?? '', de: min.value, a: ICI }); liste.value = true }
+const ouvrirPays = (c: string) => { Object.assign(f, { lieu: etapes.value.find(e => e.pays === c && e.ville && !e.cache)?.ville ?? '', de: min.value, a: ICI }); carteGrande.value = false; liste.value = true }
+const carteGrande = ref(false)
 /* ---- envoyer sa route : jamais une étape cachée, ni l'origine, ni le lieu où l'on vit ---- */
 const envoi = ref(false)
 const publiques = computed(() => [...new Set(etapes.value.filter(e => !e.cache && e.type !== 'origine' && e.type !== 'ville_residence').map(e => e.ville || e.nom).filter(Boolean))])
@@ -102,8 +108,8 @@ useHead({ title: () => `${x('barre.route')} | Afroconnect` })
         <div class="reperes"><button v-for="t in REPERES" :key="t" type="button" :class="{ ok: deType(t).length }" @click="deType(t).length ? editer(deType(t)[0]!) : saisie = { type: t }"><span><AfroconnectIcone :nom="ICONE_ETAPE[t]" :taille="38" /><em v-if="deType(t).length !== 1">{{ deType(t).length || '+' }}</em></span><b>{{ x(`etapes.${t}`) }}</b><small>{{ deType(t)[0] ? (t === 'loisir' || t === 'evenement' ? deType(t)[0]!.nom : deType(t)[0]!.ville) : x('route.a_ajouter') }}</small></button></div>
       </div>
       <div class="temps">
-        <ClientOnly><CommonCarteAfriqueValeurs :comptes="comptes" :selected-iso="la?.pays ?? null" :couleur="teinte" :est-cliquable="() => false"><template #calque="{ centres }"><g v-for="p in reperesCarte" :key="p.c" class="repere-carte" role="button" tabindex="0" :aria-label="x('route.qui_a', { lieu: nomPays(p.c) })" @click="ouvrirPays(p.c)" @keydown.enter.prevent="ouvrirPays(p.c)" @keydown.space.prevent="ouvrirPays(p.c)"><template v-if="centres[p.c]"><circle :cx="centres[p.c]!.x" :cy="centres[p.c]!.y" :r="RAYON" /><text :x="centres[p.c]!.x" :y="centres[p.c]!.y" :font-size="RAYON * (p.n.length > 2 ? .7 : 1)" text-anchor="middle" dominant-baseline="central">{{ p.n.length > 3 ? `${p.n[0]}…` : p.n.join(', ') }}</text></template></g></template></CommonCarteAfriqueValeurs></ClientOnly>
-        <div v-if="datees.length" class="moment-an"><p aria-live="polite"><strong>{{ annee }}</strong><b>{{ la ? la.ville || nomPays(la.pays, la.pays_nom) : x('route.vide_an') }}</b><span v-if="cetteAnnee.length">{{ x('route.y_etaient', { n: cetteAnnee.length }, cetteAnnee.length) }}</span></p><button type="button" class="b petit" @click="ouvrirListe">{{ x('route.liste') }}</button><button type="button" class="lecture" :aria-label="x(joue ? 'route.arreter' : 'route.revoir')" :title="x(joue ? 'route.arreter' : 'route.revoir')" @click="jouer"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="joue ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M8 5l11 7-11 7z'" /></svg></button><label>{{ x('route.glissez') }}<input v-model.number="annee" type="range" @pointerdown="arreter" :min="min" :max="ICI"></label></div>
+        <div class="carte-route"><AfroconnectCarteRoute :etapes="etapes" :ici="iciPays" @choisir="ouvrirPays" /><button type="button" class="b petit" @click="arreter(); carteGrande = true"><MarcheAzmIcone nom="maximize" />{{ x('carte.agrandir_court') }}</button></div>
+        <div v-if="datees.length" class="moment-an"><div class="modes" role="group" :aria-label="x('route.mode')"><button type="button" :aria-pressed="!periode" @click="choisirMode(false)">{{ x('route.une_annee') }}</button><button type="button" :aria-pressed="periode" @click="choisirMode(true)">{{ x('route.une_periode') }}</button></div><p aria-live="polite"><strong>{{ debut === fin ? debut : `${debut} – ${fin}` }}</strong><b>{{ iciLieux || x(periode ? 'route.vide_periode' : 'route.vide_an') }}</b><span v-if="cetteAnnee.length">{{ x('route.y_etaient', { n: cetteAnnee.length }, cetteAnnee.length) }}</span></p><button type="button" class="b petit" @click="ouvrirListe">{{ x('route.liste') }}</button><button type="button" class="lecture" :aria-label="x(joue ? 'route.arreter' : 'route.revoir')" :title="x(joue ? 'route.arreter' : 'route.revoir')" @click="jouer"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="joue ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M8 5l11 7-11 7z'" /></svg></button><div v-if="periode" class="duo-an"><span>{{ x('route.deux') }}</span><span class="piste-an" :style="{ '--a': `${(debut - min) / ((ICI - min) || 1) * 100}%`, '--b': `${(fin - min) / ((ICI - min) || 1) * 100}%` }"><input v-model.number="annee" type="range" :min="min" :max="ICI" :aria-label="x('route.debut')"><input v-model.number="bout" type="range" :min="min" :max="ICI" :aria-label="x('route.fin')"></span></div><label v-else>{{ x('route.glissez') }}<input v-model.number="annee" type="range" :min="min" :max="ICI" @pointerdown="arreter"></label></div>
       </div>
     </div></section>
     <div class="w">
@@ -137,6 +143,7 @@ useHead({ title: () => `${x('barre.route')} | Afroconnect` })
     <AfroconnectEtape v-if="saisie && route" :key="saisie.id ?? saisie.type + (saisie.nom ?? '')" v-model="ouverte" :depart="saisie" :accords="route.accords" @fait="lire" />
     <AfroconnectPhrase v-if="raconte && route" v-model="raconte" :accord="route.accords.croisement" @fait="lire" @questions="raconte = false; saisie = { type: 'naissance' }" />
     <AfricansModalePartage v-if="envoi" :is-open="envoi" :titre="x('route.envoyer')" sans-mur url="/retrouve-amis/route" :texte-partage="`${x('route.peut_etre')} ${publiques.join(', ')}`" @close="envoi = false">{{ x('route.peut_etre') }} {{ publiques.join(', ') }}</AfricansModalePartage>
+    <AfroconnectFenetre v-if="carteGrande" v-model="carteGrande" :titre="x('barre.route')" large><AfroconnectCarteRoute zoom :etapes="etapes" :ici="iciPays" @choisir="ouvrirPays" /></AfroconnectFenetre>
     <AfroconnectCreerGroupe v-if="creer" v-model="creer" />
     <AfroconnectFenetre v-model="retire" :titre="x('route.retirer_q')"><div class="rang"><button type="button" class="b p" @click="retirer">{{ x('route.retirer') }}</button><button type="button" class="b" @click="aRetirer = null">{{ x('commun.annuler') }}</button></div></AfroconnectFenetre>
     <AfroconnectFenetre v-model="liste" :titre="x('route.qui')" large>

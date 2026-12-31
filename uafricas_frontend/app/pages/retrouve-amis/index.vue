@@ -20,6 +20,7 @@ const essais = computed(() => [...new Set((a.value?.recents ?? []).map(v => v.vi
 const CHOIX = ['yaa-asantewaa', 'william-kamkwamba', 'daniel-balavoine', 'jean-jacques-muyembe', 'francis-kere', 'rene-vautier', 'albert-londres', 'taytu-betul']
 const rang = (f: FicheBaobab) => (f.pays_code === pays.value ? -1 : CHOIX.indexOf(f.slug) + 1 || 99)
 const inspirent = computed(() => [...histoire.value].sort((p, q) => rang(p) - rang(q)).slice(0, 8))
+const reactions = useReactionsAvis(() => inspirent.value.flatMap(y => (y.id ? [{ id: y.id }] : [])), 'baobab_fiche')
 const dePays = computed(() => (pays.value ? (a.value?.pays.find(p => p.code === pays.value)?.avis ?? 0) : 0))
 const carteGrande = ref(false)
 const HALTES = [{ s: 'palabre', x: 22, y: 79, p: { s: 2, h: 1, t: 2, f: 0, c: 1, m: 1 } }, { s: 'ecole', x: 72, y: 50, p: { s: 3, h: 4, t: 1, f: 1, c: 2, m: 1 } }, { s: 'pirogue', x: 32, y: 18, p: { s: 1, h: 9, t: 3, f: 4, c: 3, m: 1 } }]
@@ -37,7 +38,7 @@ useApercuSocial(() => ({ titre: 'Afroconnect', description: x('accueil.chapo'), 
           <p class="chapo">{{ x('accueil.chapo') }}</p>
           <AfroconnectChercher />
           <p v-if="essais.length" class="essais">{{ x('accueil.essayez') }} <NuxtLink v-for="e in essais" :key="e.nom" :to="{ path: `${R}/rechercher`, query: { q: e.nom } }"><AfroconnectVisage :avis="e.avis" muet />{{ e.nom }}</NuxtLink></p>
-          <p v-if="a" class="compte"><b>{{ a.avis }}</b> {{ x('accueil.avis', {}, a.avis) }}<template v-if="a.retrouvailles"> · <b>{{ a.retrouvailles }}</b> {{ x('accueil.retrouvailles', {}, a.retrouvailles) }}</template></p>
+          <NuxtLink v-if="a" :to="`${R}/rechercher`" class="compte"><span v-if="a.recents.length" class="tetes" aria-hidden="true"><AfroconnectVisage v-for="v in a.recents.slice(0, 4)" :key="v.id" :avis="v" muet /></span><span><b>{{ a.avis }}</b> {{ x('accueil.avis', {}, a.avis) }}</span><span v-if="a.retrouvailles" class="ret"><b>{{ a.retrouvailles }}</b> {{ x('accueil.retrouvailles', {}, a.retrouvailles) }}</span><MarcheAzmIcone nom="arrow-right" class="sens" /></NuxtLink>
         </div>
         <div v-if="a" class="carte-hero">
           <AfroconnectMonde :pays="a.pays" :visages="a.recents" @choisir="versPays" />
@@ -79,7 +80,7 @@ useApercuSocial(() => ({ titre: 'Afroconnect', description: x('accueil.chapo'), 
 
       <section v-if="inspirent.length" class="s">
         <div class="tt cote"><div><h2>{{ x('accueil.histoire') }}</h2><p>{{ x('accueil.histoire_t') }}</p></div><NuxtLink class="l" :to="`${R}/baobab?genre=personnalite`">{{ x('accueil.toutes_perso') }}</NuxtLink></div>
-        <div class="fiches accueil"><AfroconnectFiche v-for="f in inspirent" :key="f.slug" :fiche="f" /></div>
+        <div class="fiches accueil"><AfroconnectFiche v-for="f in inspirent" :key="f.slug" :fiche="f" :resume="f.id ? reactions[f.id] : undefined" /></div>
       </section>
 
       <NuxtLink :to="`${R}/mon-profil`" class="s et-vous">

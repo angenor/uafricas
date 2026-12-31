@@ -94,7 +94,6 @@
     "titre": "Being looked for",
     "titre_pays": "Being looked for: {pays}",
     "retrouves": "Found",
-    "reactions": "{n} reaction | {n} reactions",
     "et_vous": "And you?",
     "qui": "Who would you like to find?",
     "annoncer_une": "Post about someone",
@@ -760,7 +759,14 @@
     "arreter": "Stop",
     "qui_a": "Who was there: {lieu}",
     "envoyer": "Send my route",
-    "peut_etre": "My route may have crossed yours:"
+    "peut_etre": "My route may have crossed yours:",
+    "mode": "One year or a period",
+    "une_annee": "One year",
+    "une_periode": "A period",
+    "deux": "Move both markers to choose your period",
+    "debut": "Start of the period",
+    "fin": "End of the period",
+    "vide_periode": "Nothing in this period"
   },
   "phrase": {
     "titre": "Tell your road",
@@ -1270,8 +1276,6 @@
     "t_pratique_mains": "Handcraft",
     "t_pratique_terre": "The land",
     "t_pratique_memoire": "Memory",
-    "aimer": "Like",
-    "aime": "You like this",
     "reconnaitre": "Can you recognise them?",
     "a_vous": "Your turn: who is it?",
     "pour_vous": "What about you?",
@@ -1279,7 +1283,16 @@
     "votre_mot": "Your words",
     "votre_mot_ex": "My grandfather often spoke of them…",
     "pays_t": "Its places of memory, its know-how, its great figures.",
-    "explorer": "Explore the country in Afripulse"
+    "explorer": "Explore the country in Afripulse",
+    "photo_proposer": "Suggest a photo",
+    "photo_t": "A copyright-free photo, or one whose author agrees. The AfricanS team approves it before showing it.",
+    "photo_droits": "Author and rights",
+    "photo_droits_ex": "Author’s name, licence",
+    "photo_envoyer": "Send for approval",
+    "photo_manque": "Choose a photo.",
+    "photo_credit": "Give the photo’s author and rights.",
+    "photo_merci": "Thank you. The team will look at your photo before showing it.",
+    "photo_par": "Photo: {nom}"
   },
   "proposer": {
     "une": "Suggest a page",
