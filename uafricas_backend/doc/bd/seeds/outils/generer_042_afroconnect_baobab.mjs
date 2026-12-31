@@ -35,12 +35,12 @@ fs.writeFileSync(path.join(ici, '../042_afroconnect_baobab.sql'), `-- ═══�
 -- Seed 042 — Afroconnect : ${d.personnalites.length} personnalités, ${d.pratiques.length} pratiques, ${d.lieux.length} lieux
 -- ════════════════════════════════════════════════════════════
 -- GÉNÉRÉ par seeds/outils/generer_042_afroconnect_baobab.mjs : ne pas modifier à la main.
--- Toutes les fiches naissent NON VÉRIFIÉES : aucune ne paraît avant d'être relue
--- sur /admin/retrouve-amis/baobab. Suppose la migration 122. Une fiche présente n'est pas réécrite.
+-- Fiches relues et publiées à la demande du responsable le 2026-12-31 ; elles se
+-- corrigent ou se retirent sur /admin/retrouve-amis/baobab. Suppose la migration 122. Une fiche présente n'est pas réécrite.
 
 BEGIN;
-INSERT INTO retrouve_amis.baobab_fiche (genre, slug, nom, sous_titre, pays_code, theme, theme_2, allie, resume, contenu, source, decor, verifie) VALUES
-${fiches.map(f => `    (${[t(f.genre), t(f.slug), t(f.nom), t(f.sous), t(f.pays?.toUpperCase()), t(f.theme), t(f.theme2), !!f.allie, `'${(f.resume).replaceAll("'", "''")}'`, `${t(JSON.stringify(f.contenu))}::jsonb`, t(f.source), t(f.decor), 'FALSE'].join(', ')})`).join(',\n')}
+INSERT INTO retrouve_amis.baobab_fiche (genre, slug, nom, sous_titre, pays_code, theme, theme_2, allie, resume, contenu, source, decor, verifie, verifie_le) VALUES
+${fiches.map(f => `    (${[t(f.genre), t(f.slug), t(f.nom), t(f.sous), t(f.pays?.toUpperCase()), t(f.theme), t(f.theme2), !!f.allie, `'${(f.resume).replaceAll("'", "''")}'`, `${t(JSON.stringify(f.contenu))}::jsonb`, t(f.source), t(f.decor), 'TRUE', 'NOW()'].join(', ')})`).join(',\n')}
 ON CONFLICT (slug) DO NOTHING;
 COMMIT;
 `)
