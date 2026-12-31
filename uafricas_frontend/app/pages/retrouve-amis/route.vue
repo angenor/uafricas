@@ -2,8 +2,10 @@
 import type { SaisieEtape } from '~/components/afroconnect/Etape.vue'
 
 /** Ma route : les lieux où l'on a vécu, et ceux qui y sont passés. Privée au départ ; les croisements demandent un accord. */
-definePageMeta({ layout: 'afroconnect', middleware: 'auth' })
-const { x, appel, rater, dire, nomPays, annees } = useAfroconnect()
+// Ouverte à tous : on voit ce que la route apporte avant de créer un compte. Rien ne s'enregistre sans lui.
+definePageMeta({ layout: 'afroconnect' })
+const { x, appel, rater, dire, nomPays, annees, compteRequis } = useAfroconnect()
+const store = useUserStore()
 const q = useRoute().query
 const route = ref<RouteMembre | null>(null)
 const croisees = ref<PersonneCroisee[]>([])
@@ -19,7 +21,13 @@ const saisie = ref<SaisieEtape | null>(null)
 const ouverte = computed({ get: () => !!saisie.value, set: (v) => { if (!v) saisie.value = null } })
 const raconte = ref(false)
 const creer = ref(false)
-onMounted(async () => {
+/** Sans compte, toute action mène à la connexion, puis ramène à l'étape choisie. */
+watch([saisie, raconte, creer], ([s, r, c]) => {
+  if (store.isAuthenticated || (!s && !r && !c)) return
+  saisie.value = null; raconte.value = false; creer.value = false
+  navigateTo({ path: '/login', query: { redirect: `/retrouve-amis/route${s ? `?ajouter=${s.type}` : ''}` } })
+})
+useRelireConnecte(async () => {
   await lire()
   const t = String(q.ajouter ?? '')
   if ((TYPES_ETAPE as readonly string[]).includes(t)) saisie.value = { type: t as TypeEtape, nom: String(q.nom ?? ''), ville: String(q.ville ?? ''), pays: String(q.pays ?? ''), debut: Number(q.de) || null, fin: Number(q.a) || null }
@@ -59,7 +67,7 @@ const max = ref(6)
 const mesGroupes = computed(() => groupes.value.filter(g => g.mon_etat === 'membre' && g.id))
 const maxG = ref(3)
 const jour = (j: typeof GRANDS_JOURS[number]) => { saisie.value = { type: 'evenement', nom: j.nom, ville: j.ville, pays: j.pays, debut: j.annee } }
-const souvenir = async (j: typeof GRANDS_JOURS[number]) => { try { await appel('POST', '/route/etapes', { type: 'evenement', nom: j.nom, annee_debut: j.annee }); await lire(); dire(x('jours.note')) } catch (e) { rater(e) } }
+const souvenir = async (j: typeof GRANDS_JOURS[number]) => { if (!compteRequis()) return; try { await appel('POST', '/route/etapes', { type: 'evenement', nom: j.nom, annee_debut: j.annee }); await lire(); dire(x('jours.note')) } catch (e) { rater(e) } }
 const note = (j: typeof GRANDS_JOURS[number]) => etapes.value.some(e => e.type === 'evenement' && e.nom === j.nom)
 const accorder = async () => { try { await appel('PUT', '/accords', { type: 'croisement', oui: true }); await lire(); dire(x('route.accord_fait')) } catch (e) { rater(e) } }
 useHead({ title: () => `${x('barre.route')} | Afroconnect` })

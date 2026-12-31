@@ -156,7 +156,13 @@
     "et_vous": "Et si c’était vous, qu’on cherchait ?",
     "et_vous_t": "Laissez un surnom et un lieu. Votre inscription reste privée, et vous décidez de répondre ou non.",
     "retrouvable": "Être retrouvable",
-    "du_jour": "Le visage du jour"
+    "du_jour": "Le visage du jour",
+    "voir_avis": "Voir les avis",
+    "remonter": "Remonter le temps",
+    "autre_pays": "Un autre pays",
+    "changer_pays": "Changer de pays",
+    "passer": "Passer cette question",
+    "premier_avis": "Écrire le premier avis"
   },
   "fiche": {
     "absente": "Cet avis n’est plus en ligne",
@@ -275,7 +281,9 @@
   "carte": {
     "vide": "Aucun avis sur la carte pour l’instant.",
     "titre": "Où on les cherche",
-    "agrandir": "Agrandir la carte"
+    "plus": "Approcher la carte",
+    "moins": "Éloigner la carte",
+    "agrandir_court": "Agrandir"
   },
   "dessin": {
     "que": "Que voulez-vous dessiner ?",
@@ -1255,7 +1263,11 @@
     "t_pratique_musique": "Musique et danse",
     "t_pratique_mains": "Faire de ses mains",
     "t_pratique_terre": "La terre",
-    "t_pratique_memoire": "Mémoire"
+    "t_pratique_memoire": "Mémoire",
+    "aimer": "Aimer",
+    "aime": "Vous aimez",
+    "reconnaitre": "Saurez-vous les reconnaître ?",
+    "a_vous": "À vous : qui est-ce ?"
   },
   "proposer": {
     "une": "Proposer une fiche",

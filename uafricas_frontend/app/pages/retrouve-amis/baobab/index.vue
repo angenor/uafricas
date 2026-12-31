@@ -34,7 +34,12 @@ useApercuSocial(() => ({ titre: x('barre.baobab'), description: x('baobab.chapo'
 
 <template>
   <div>
-    <section class="baobab" :class="{ seul: genre }">
+    <section v-if="genre === 'personnalite'" class="hero terre"><div class="w admire">
+      <div><h1>{{ x('baobab.personnalite') }}</h1><p class="chapo">{{ x('baobab.personnalite_c') }} {{ x('baobab.reconnaitre') }}</p>
+        <nav class="genres" :aria-label="x('barre.baobab')"><NuxtLink v-for="g in GENRES.filter(y => y.cle !== genre)" :key="g.cle" :to="lien({ genre: g.cle })" :data-genre="g.cle"><AfroconnectIcone :nom="g.icone" :taille="44" /><span><b>{{ x(`baobab.${g.cle}`) }}</b><small>{{ x(`baobab.${g.cle}_t`) }}</small></span></NuxtLink></nav></div>
+      <AfroconnectDevine />
+    </div></section>
+    <section v-else class="baobab" :class="{ seul: genre }">
       <div class="w"><h1>{{ x(genre ? `baobab.${genre}` : 'barre.baobab') }}</h1><p>{{ x(genre ? `baobab.${genre}_c` : 'baobab.chapo') }}</p>
         <nav class="genres" :aria-label="x('barre.baobab')"><NuxtLink v-for="g in GENRES" :key="g.cle" :to="lien(genre === g.cle ? {} : { genre: g.cle })" :data-genre="g.cle" :aria-current="genre === g.cle ? 'page' : undefined"><AfroconnectIcone :nom="g.icone" :taille="44" /><span><b>{{ x(`baobab.${g.cle}`) }}</b><small>{{ x(`baobab.${g.cle}_t`) }}</small></span></NuxtLink></nav></div>
       <div v-if="!genre && !cherche && fruits.length" class="arbre"><img src="/afroconnect/arbre.svg" alt="">

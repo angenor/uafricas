@@ -38,7 +38,7 @@ useHead({ title: () => `${x('avis.titre')} | Afroconnect` })
         <div class="rang"><AfroconnectChercher :depart="q" /><AfroconnectChoixPays v-model="pays" :libelle="x('avis.pays')" :vide="x('avis.tous_pays')" class="nu" /></div>
       </div>
     </section>
-    <div class="w">
+    <div class="w une-barre">
       <div class="entre"><AfroconnectFiltres v-model="lien" />
         <div class="puces" role="group" :aria-label="x('avis.affichage')"><button v-for="v in ['visages', 'carte']" :key="v" type="button" :aria-pressed="vue === v" @click="poser({ vue: v === 'carte' ? 'carte' : undefined })">{{ x(`avis.${v}`) }}</button></div></div>
       <p v-if="lien" class="av"><AfroconnectIcone :nom="lien" /><span><b>{{ nomLien(lien) }}</b> : {{ x(`liens.${lien}_t`) }}.<template v-if="lien === 'rencontres'"> {{ x('avis.rencontre_note') }}</template></span></p>

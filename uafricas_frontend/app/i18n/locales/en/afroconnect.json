@@ -156,7 +156,13 @@
     "et_vous": "What if you were the one being looked for?",
     "et_vous_t": "Leave a nickname and a place. Your entry stays private, and you decide whether to answer.",
     "retrouvable": "Be findable",
-    "du_jour": "Face of the day"
+    "du_jour": "Face of the day",
+    "voir_avis": "See the notices",
+    "remonter": "Go back in time",
+    "autre_pays": "Another country",
+    "changer_pays": "Change country",
+    "passer": "Skip this question",
+    "premier_avis": "Write the first notice"
   },
   "fiche": {
     "absente": "This notice is no longer online",
@@ -275,7 +281,9 @@
   "carte": {
     "vide": "No notices on the map yet.",
     "titre": "Where people are looked for",
-    "agrandir": "Enlarge the map"
+    "plus": "Zoom in",
+    "moins": "Zoom out",
+    "agrandir_court": "Enlarge"
   },
   "dessin": {
     "que": "What would you like to draw?",
@@ -1255,7 +1263,11 @@
     "t_pratique_musique": "Music and dance",
     "t_pratique_mains": "Handcraft",
     "t_pratique_terre": "The land",
-    "t_pratique_memoire": "Memory"
+    "t_pratique_memoire": "Memory",
+    "aimer": "Like",
+    "aime": "You like this",
+    "reconnaitre": "Can you recognise them?",
+    "a_vous": "Your turn: who is it?"
   },
   "proposer": {
     "une": "Suggest a page",

@@ -23,13 +23,16 @@
       <footer class="fond-pied">
         <img src="/afroconnect/horizon.svg" alt="" loading="lazy">
         <div class="nuit"><div class="w">
-          <h2>{{ x('pied.titre') }}</h2><p>{{ x('pied.texte') }}</p>
-          <button type="button" class="b or s1" @click="annoncer = true">{{ x('barre.annoncer') }}</button>
+          <div class="tete-pied"><div><h2>{{ x('pied.titre') }}</h2><p>{{ x('pied.texte') }}</p></div>
+          <button type="button" class="b or" @click="annoncer = true">{{ x('barre.annoncer') }}</button></div>
           <nav :aria-label="x('pied.nav')"><NuxtLink v-for="p in PIED" :key="p.cle" :to="R + p.vers"><AfroconnectIcone :nom="p.icone" :taille="34" /><span><b>{{ x(`pied.${p.cle}`) }}</b><small>{{ x(`pied.${p.cle}_t`) }}</small></span></NuxtLink></nav>
           <p class="bas-pied">{{ x('pied.page') }} <NuxtLink :to="`${R}/protection`">{{ x('pied.protection') }}</NuxtLink> · <NuxtLink :to="`${R}/donnees`">{{ x('pied.donnees_lien') }}</NuxtLink></p>
         </div></div>
       </footer>
     </div>
+
+    <!-- La bulle de la maquette : les activités, à portée de main partout sauf chez elles et dans un formulaire. -->
+    <NuxtLink v-if="!sansBulle" :to="`${R}/activites`" class="afc-bulle" :class="{ haute: connecte }"><svg viewBox="0 0 128 96" aria-hidden="true"><path d="M24 6H104Q122 6 122 24V58Q122 76 104 76H96L102 92L78 76H24Q6 76 6 58V24Q6 6 24 6Z" fill="#A74916" stroke="#FFFDF8" stroke-width="5" stroke-linejoin="round" /><circle cx="46" cy="32" r="17" fill="#FFC24B" /><circle cx="82" cy="32" r="17" fill="#F7E3CF" /><g fill="#2A1A10"><circle cx="41" cy="29" r="2.8" /><circle cx="52" cy="29" r="2.8" /><circle cx="76" cy="29" r="2.8" /><circle cx="87" cy="29" r="2.8" /></g><path d="M38 37q8 7 16 0M74 37q8 7 16 0" stroke="#2A1A10" stroke-width="3" fill="none" stroke-linecap="round" /></svg><b>{{ x('barre.activites') }}</b><i /></NuxtLink>
 
     <AfroconnectFenetre v-model="annoncer" :titre="x('annoncer.que')">
       <div class="trois">
@@ -44,6 +47,7 @@
 <script setup lang="ts">
 import '~/assets/css/marche.css'
 import '~/assets/css/afroconnect.css'
+import '~/assets/css/afroconnect-maquette.css'
 
 const { x, mot } = useAfroconnect()
 const route = useRoute()
@@ -60,8 +64,10 @@ const PIED = [
   { cle: 'route', vers: '/route', icone: 'route' }, { cle: 'personnalites', vers: '/baobab?genre=personnalite', icone: 'personnalites' }, { cle: 'donnees', vers: '/donnees', icone: 'donnees' },
 ]
 const RAISONS = [{ cle: 'chercher', vers: '/nouveau' }, { cle: 'merci', vers: '/merci', image: 'merci' }, { cle: 'rencontre', vers: '/rencontres', image: 'rencontre' }]
+const connecte = computed(() => useUserStore().isAuthenticated)
 const chemin = computed(() => route.path)
 const accueil = computed(() => chemin.value.replace(/\/$/, '') === R)
+const sansBulle = computed(() => ['/activites', '/nouveau', '/liens', '/rencontres', '/merci', '/groupes'].some(p => chemin.value.startsWith(R + p)))
 const annoncer = useState('afc_annoncer', () => false)
 const retour = () => (window.history.state?.back ? router.back() : router.push(R))
 </script>
