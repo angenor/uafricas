@@ -776,6 +776,7 @@
   "phrase": {
     "titre": "Racontez votre route",
     "aide": "Écrivez comme vous parlez : un lieu, un pays, une année.",
+    "separez": "Séparez deux étapes par un point ou un point-virgule.",
     "exemple": "Je suis né à Abidjan, en Côte d’Ivoire, en 1987, école Tata 2 à Tiassalé de 1993 à 1998, puis université à Lomé, au Togo, de 2006 à 2010",
     "voir": "Voir un exemple",
     "reconnues": "{n} étape reconnue | {n} étapes reconnues",
@@ -788,6 +789,7 @@
     "rien": "Écrivez au moins un lieu.",
     "sans_pays": "Ajoutez le pays de chaque étape.",
     "sans_ville": "Ajoutez la ville de chaque étape.",
+    "sans_annee": "Ajoutez l’année de chaque événement.",
     "fait": "{n} étape ajoutée. | {n} étapes ajoutées."
   },
   "croisees": {

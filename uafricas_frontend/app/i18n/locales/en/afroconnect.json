@@ -776,6 +776,7 @@
   "phrase": {
     "titre": "Tell your road",
     "aide": "Write the way you speak: a place, a country, a year.",
+    "separez": "Separate two stages with a full stop or a semicolon.",
     "exemple": "I was born in Abidjan, Côte d’Ivoire, in 1987, school Tata 2 in Tiassalé from 1993 to 1998, then university in Lomé, Togo, from 2006 to 2010",
     "voir": "See an example",
     "reconnues": "{n} stop recognised | {n} stops recognised",
@@ -788,6 +789,7 @@
     "rien": "Write at least one place.",
     "sans_pays": "Add a country for each stop.",
     "sans_ville": "Add a town for each stop.",
+    "sans_annee": "Add the year of each event.",
     "fait": "{n} stop added. | {n} stops added."
   },
   "croisees": {
