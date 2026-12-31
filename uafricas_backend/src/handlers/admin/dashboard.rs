@@ -439,7 +439,8 @@ SELECT cle, nombre, plus_ancien FROM (
     FROM retrouve_amis.signalement WHERE etat::text = 'en_attente'
   UNION ALL SELECT 'afroconnect_fiches', COUNT(*), MIN(le) FROM (
         SELECT created_at AS le FROM retrouve_amis.baobab_fiche WHERE propose_par IS NOT NULL AND NOT verifie AND refuse_le IS NULL
-        UNION ALL SELECT s.created_at FROM retrouve_amis.baobab_souvenir s JOIN retrouve_amis.baobab_fiche f ON f.id = s.fiche_id AND f.verifie WHERE s.etat = 'en_attente') af
+        UNION ALL SELECT s.created_at FROM retrouve_amis.baobab_souvenir s JOIN retrouve_amis.baobab_fiche f ON f.id = s.fiche_id AND f.verifie WHERE s.etat = 'en_attente'
+        UNION ALL SELECT created_at FROM retrouve_amis.baobab_photo WHERE etat = 'en_attente') af
   UNION ALL SELECT 'codimoi_souvenirs', COUNT(*), MIN(created_at)
     FROM culture.codimoi WHERE etat = 'relecture' AND deleted_at IS NULL
   UNION ALL SELECT 'codimoi_signalements', COUNT(*), MIN(premier)
