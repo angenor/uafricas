@@ -11,7 +11,7 @@ const reunis = computed(() => props.avis.etat === 'cloture')
   <article class="avc" :class="{ grande, reunis }">
     <div class="haut">
       <AfroconnectVisage :avis="avis" muet />
-      <span class="jeton">{{ reunis ? x('avis.retrouves') : nomLien(avis.lien) }}</span>
+      <span class="jeton"><AfroconnectIcone :nom="avis.lien" :taille="24" />{{ reunis ? x('avis.retrouves') : nomLien(avis.lien) }}</span>
     </div>
     <div class="co">
       <p v-if="grande" class="surtitre">{{ x('accueil.du_jour') }}</p>
@@ -20,7 +20,7 @@ const reunis = computed(() => props.avis.etat === 'cloture')
       <p v-if="avis.mots" class="mots">{{ x('commun.cite', { texte: avis.mots }) }}</p>
       <p class="pied"><span>{{ parQui(avis) }}</span>
         <span v-if="resume?.total" class="rea"><FilAnimal v-for="a in resume.tetes" :key="a" :nom="a" :taille="24" /><em>{{ resume.total }}</em><span class="sr-only">{{ x('avis.reactions', { n: resume.total }, resume.total) }}</span></span>
-        <MarcheAzmIcone nom="arrow-right" class="sens" />
+        <span class="fle"><MarcheAzmIcone nom="arrow-right" class="sens" /></span>
       </p>
     </div>
   </article>

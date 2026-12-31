@@ -6,8 +6,9 @@ import { PORTRAIT_DEPART, type Portrait } from '~/afroconnect/portrait'
  * rencontre), le lieu, les mots et la question secrète. Le serveur refait chaque
  * contrôle ; la réponse secrète part une fois et ne revient jamais.
  */
-definePageMeta({ layout: 'afroconnect', middleware: 'auth' })
-const { x, appel, dire, messageErreur, nomPays, annees } = useAfroconnect()
+// Ouverte à tous : on écrit d'abord, le compte n'est demandé qu'au moment de publier.
+definePageMeta({ layout: 'afroconnect' })
+const { x, appel, dire, messageErreur, nomPays, annees, compteRequis } = useAfroconnect()
 const depart = useState<BrouillonAvis | null>('afc_brouillon', () => null)
 const d = depart.value
 const id = d?.id
@@ -23,6 +24,8 @@ const f = reactive({
 })
 onMounted(() => { depart.value = null })
 const pas = ref(1)
+/** Ce qui était écrit avant la connexion : gardé en mémoire du navigateur seulement, jamais envoyé ni écrit sur le disque. */
+const attente = useState<{ f: Record<string, unknown>, photo: { fichier: File, url: string, qui: 'elle' | 'moi' } | null } | null>('afc_attente', () => null)
 const erreur = ref('')
 const enCours = ref(false)
 const tete = ref<HTMLElement | null>(null)
@@ -41,7 +44,12 @@ const choisirPhoto = (e: Event) => {
   photo.value = { fichier: p, url: URL.createObjectURL(p), qui: 'elle' }
 }
 const oter = () => { if (photo.value) URL.revokeObjectURL(photo.value.url); photo.value = null }
-onBeforeUnmount(oter)
+onBeforeUnmount(() => { if (!attente.value) oter() })
+onMounted(() => {
+  if (!attente.value) return
+  Object.assign(f, attente.value.f); photo.value = attente.value.photo; attente.value = null
+  pas.value = 4
+})
 const an = (s: string) => /^\d{4}$/.test(s) && +s >= 1920 && +s <= new Date().getFullYear()
 const controle = (): string => {
   if (pas.value === 1) {
@@ -69,6 +77,7 @@ const suivre = async () => {
   erreur.value = e ? x(`annoncer.${e}`) : ''
   if (e) return
   if (pas.value < 4) { pas.value++; return haut() }
+  if (!useUserStore().isAuthenticated) { attente.value = { f: { ...toRaw(f) }, photo: photo.value }; compteRequis(); return }
   enCours.value = true
   try {
     const r = rencontre.value
