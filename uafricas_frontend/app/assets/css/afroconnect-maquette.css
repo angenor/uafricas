@@ -294,3 +294,31 @@
 .azm.afc .loupe button:disabled { opacity: .45; }
 @media (max-width: 767px) { .azm.afc .monde .cadre svg.africa-map { max-height: calc(380px * var(--z, 1)); } }
 body:has([role=dialog][aria-modal=true]) .afc-bulle { visibility: hidden; }
+
+/* Les grands cadres se touchent en entier (règle de la maquette) : le lien du titre couvre le cadre, les boutons restent au-dessus. */
+.afc .portes article, .afc .lic, .afc .demande, .afc .lg li { position: relative; }
+.afc .etire { color: inherit; }
+.afc .etire::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.afc .etire:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.afc :is(.portes, .demande, .lic) .rang :is(a, button), .afc .lg li > button { position: relative; z-index: 2; }
+.afc .portes article:has(.etire:focus-visible) { outline: 3px solid var(--azm-brun); outline-offset: 3px; }
+.afc .portes .dessin { pointer-events: none; }
+.afc .vers-pays { display: grid; gap: 1.25rem; align-items: center; background: var(--azm-terre); color: var(--color-af-surface); border-radius: 28px; overflow: hidden; transition: transform .2s ease-out; }
+.afc .vers-pays:hover { transform: translateY(-3px); }
+.afc .vers-pays .sce { width: 100%; height: 170px; object-fit: cover; }
+.afc .vers-pays > span { display: grid; gap: .5rem; justify-items: start; padding: 0 1.4rem 1.4rem; }
+.afc .vers-pays b { font-family: var(--font-af-titre); font-weight: 400; font-size: 1.6rem; }
+.azm.afc .vers-pays em { font-style: normal; }
+@media (min-width: 768px) { .afc .vers-pays { grid-template-columns: 260px minmax(0, 1fr); } .afc .vers-pays > span { padding: 1.4rem 1.4rem 1.4rem 0; } }
+.afc .repere-carte { cursor: pointer; outline: none; }
+.afc .repere-carte circle { fill: var(--color-af-or); stroke: #5A2A0C; stroke-width: 1; }
+.afc .repere-carte text { fill: #4A210A; font-family: var(--font-af-titre); }
+.afc .repere-carte:focus-visible circle, .afc .repere-carte:hover circle { stroke: var(--color-af-surface); stroke-width: 2; }
+.azm.afc .temps .lecture { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--color-af-or); color: #4A210A; flex: none; }
+.azm.afc .temps .lecture svg { width: 24px; height: 24px; fill: currentColor; }
+.afc .groupe .etire::after { inset: -160px 0 0; }
+.afc .temps .africa-map { width: 100%; max-height: 380px; }
+.azm.afc .temps .moment-an { grid-template-columns: 48px minmax(0, 1fr) auto; }
+.azm.afc .temps .moment-an p { grid-column: span 2; }
+.azm.afc .temps .moment-an label { grid-column: span 2; }
+.azm.afc .temps input[type=range] { accent-color: var(--color-af-or); }

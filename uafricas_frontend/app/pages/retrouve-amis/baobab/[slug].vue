@@ -35,7 +35,7 @@ const enCours = ref(false)
 const deposer = async () => {
   if (!compteRequis() || enCours.value) return
   enCours.value = true; erreur.value = ''
-  try { await appel('POST', `/baobab/${slug}/souvenirs`, { decennie: dec.value, texte: texte.value }); texte.value = ''; dire(x('baobab.depose')) }
+  try { await appel('POST', `/baobab/${slug}/souvenirs`, { decennie: f.value?.genre === 'personnalite' ? Math.floor(new Date().getFullYear() / 10) * 10 : dec.value, texte: texte.value }); texte.value = ''; dire(x('baobab.depose')) }
   catch (e) { erreur.value = messageErreur(e) }
   finally { enCours.value = false }
 }
@@ -64,12 +64,17 @@ useApercuSocial(() => (f.value ? { titre: f.value.nom, description: f.value.resu
         <template v-if="f.genre !== 'personnalite'"><h3 v-if="f.genre === 'pratique'" class="s2">{{ x('baobab.vivre') }}</h3><div class="puces s1" role="group" :aria-label="x('baobab.epoque')"><button v-for="d in DECENNIES" :key="d" type="button" :aria-pressed="dec === d" @click="dec = d">{{ d }}<em v-if="souvenirs.some(s => s.decennie === d)">{{ souvenirs.filter(s => s.decennie === d).length }}</em></button></div>
           <ul class="lg s1"><li v-for="s in deLa" :key="s.id"><span class="dit">{{ x('commun.cite', { texte: s.texte }) }}</span><button type="button" class="b petit fin" :aria-pressed="s.moi_aussi" @click="moiAussi(s)">{{ x('baobab.moi_aussi') }} <em v-if="s.aussi">{{ s.aussi }}</em></button></li></ul><p v-if="!deLa.length" class="nt">{{ x('baobab.pas_souvenir', { d: dec }) }}</p></template>
 
-        <div class="rang s2"><button type="button" class="b p" :aria-pressed="f.garde === ACTION[f.genre]" @click="garder(ACTION[f.genre])">{{ x(f.garde ? `baobab.garde_${f.genre}` : `baobab.garder_${f.genre}`) }}</button><button type="button" class="b" @click="partage = true"><MarcheAzmIcone nom="share" />{{ x('avis.partager') }}</button><NuxtLink v-if="AFRICAINS.has(f.pays_code ?? '')" class="l" :to="`/afripulse/pays/${f.pays_code}`">{{ x('baobab.afripulse', { pays }) }}</NuxtLink></div>
+        <div class="rang s2"><button type="button" class="b p" :aria-pressed="f.garde === ACTION[f.genre]" @click="garder(ACTION[f.genre])">{{ x(f.garde ? `baobab.garde_${f.genre}` : `baobab.garder_${f.genre}`) }}</button><button type="button" class="b" @click="partage = true"><MarcheAzmIcone nom="share" />{{ x('avis.partager') }}</button></div>
         <p v-if="source" class="s2"><a class="l" :href="source" target="_blank" rel="noopener noreferrer"><MarcheAzmIcone nom="external-link" />{{ x('baobab.savoir') }} : {{ f.contenu.nom_source || hote }}</a></p>
       </article>
       <aside v-if="f.genre !== 'personnalite'" class="c"><h2>{{ x('avis.et_vous') }}</h2><form class="form" @submit.prevent="deposer"><p>{{ x(f.genre === 'lieu' ? 'baobab.votre_lieu' : 'baobab.votre_pratique', { d: dec }) }}</p><label class="ch">{{ x('baobab.votre_souvenir') }}<small>{{ x('baobab.sans_nom') }}</small><textarea v-model="texte" rows="4" maxlength="160" /></label><AfroconnectDictee v-model="texte" :max="160" /><p v-if="erreur" class="er" role="alert">{{ erreur }}</p><button class="b p" :disabled="!texte.trim() || enCours">{{ x('baobab.deposer') }}</button><p class="nt">{{ x('baobab.relu') }}</p></form></aside>
-      <aside v-else class="c pale"><h2>{{ x('baobab.jouer') }}</h2><p>{{ x('activites.quisuis_d') }}</p><NuxtLink class="b p s1" to="/retrouve-amis/activites/qui-suis-je">{{ x('activites.quisuis') }}</NuxtLink></aside>
+      <aside v-else class="c"><h2>{{ x('baobab.pour_vous') }}</h2><form class="form" @submit.prevent="deposer"><p>{{ x('baobab.pour_vous_t') }}</p>
+        <ul v-if="souvenirs.length" class="lg"><li v-for="s in souvenirs.slice(-3)" :key="s.id"><span class="dit">{{ x('commun.cite', { texte: s.texte }) }}</span></li></ul>
+        <label class="ch">{{ x('baobab.votre_mot') }}<small>{{ x('baobab.sans_nom') }}</small><textarea v-model="texte" rows="4" maxlength="160" :placeholder="x('baobab.votre_mot_ex')" /></label><AfroconnectDictee v-model="texte" :max="160" /><p v-if="erreur" class="er" role="alert">{{ erreur }}</p>
+        <button class="b p" :disabled="enCours || !texte.trim()">{{ x('baobab.deposer') }}</button><p class="nt">{{ x('baobab.relu') }}</p></form>
+        <p class="s1"><NuxtLink class="l" to="/retrouve-amis/activites/qui-suis-je">{{ x('baobab.jouer') }} {{ x('activites.quisuis') }}</NuxtLink></p></aside>
     </div>
+    <div v-if="AFRICAINS.has(f.pays_code ?? '')" class="w s"><NuxtLink class="vers-pays" :to="`/afripulse/pays/${f.pays_code}/racines`"><AfroconnectScene nom="palabre" /><span><b>{{ pays }}</b><span>{{ x('baobab.pays_t') }}</span><em class="b or">{{ x('baobab.explorer') }}</em></span></NuxtLink></div>
     <section v-if="aussi.length" class="w s"><h2 class="tt">{{ x('baobab.aussi') }}</h2><div class="fiches"><AfroconnectFiche v-for="y in aussi" :key="y.slug" :fiche="y" /></div></section>
     <AfricansModalePartage :is-open="partage" :titre="x('avis.partager')" sans-mur :url="`/retrouve-amis/baobab/${slug}`" :texte-partage="[f.nom, f.resume].filter(Boolean).join('. ')" @close="partage = false">{{ f.resume }}</AfricansModalePartage>
     <AfroconnectApprendre v-if="apprend" v-model="apprend" :fiche="f" />

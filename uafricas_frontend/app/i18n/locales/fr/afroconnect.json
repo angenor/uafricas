@@ -162,7 +162,9 @@
     "autre_pays": "Un autre pays",
     "changer_pays": "Changer de pays",
     "passer": "Passer cette question",
-    "premier_avis": "Écrire le premier avis"
+    "premier_avis": "Écrire le premier avis",
+    "du_compte": "Utiliser mon compte AfricanS",
+    "compte_sans_pays": "Votre compte n’a pas de pays. Choisissez-le ici."
   },
   "fiche": {
     "absente": "Cet avis n’est plus en ligne",
@@ -753,7 +755,12 @@
     "accord_origine": "J’accepte que ce lieu serve à retrouver les miens",
     "accord_origine_t": "Il peut révéler une origine. Sans votre accord, il reste privé.",
     "cacher_t": "Cacher cette étape",
-    "ajouter": "Ajouter à ma route"
+    "ajouter": "Ajouter à ma route",
+    "revoir": "Revoir ma vie sur la carte",
+    "arreter": "Arrêter",
+    "qui_a": "Qui était là : {lieu}",
+    "envoyer": "Envoyer ma route",
+    "peut_etre": "Ma route a peut-être croisé la vôtre :"
   },
   "phrase": {
     "titre": "Racontez votre route",
@@ -1222,7 +1229,6 @@
     "garder_lieu": "J’y étais",
     "garder_personnalite": "Je l’admire aussi",
     "garder_pratique": "Ajouter à mon panier",
-    "afripulse": "Découvrir : {pays}",
     "savoir": "Pour en savoir plus",
     "votre_lieu": "Racontez un souvenir de ce lieu, années {d}.",
     "votre_pratique": "Comment la vivez-vous, années {d} ?",
@@ -1267,7 +1273,13 @@
     "aimer": "Aimer",
     "aime": "Vous aimez",
     "reconnaitre": "Saurez-vous les reconnaître ?",
-    "a_vous": "À vous : qui est-ce ?"
+    "a_vous": "À vous : qui est-ce ?",
+    "pour_vous": "Et pour vous ?",
+    "pour_vous_t": "Comment avez-vous découvert cette personne, et que vous a-t-elle apporté ?",
+    "votre_mot": "Votre mot",
+    "votre_mot_ex": "Mon grand-père en parlait souvent…",
+    "pays_t": "Ses lieux de mémoire, ses savoir-faire, ses grandes figures.",
+    "explorer": "Explorer le pays dans Afripulse"
   },
   "proposer": {
     "une": "Proposer une fiche",

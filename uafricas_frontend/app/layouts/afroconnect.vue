@@ -64,7 +64,10 @@ const PIED = [
   { cle: 'route', vers: '/route', icone: 'route' }, { cle: 'personnalites', vers: '/baobab?genre=personnalite', icone: 'personnalites' }, { cle: 'donnees', vers: '/donnees', icone: 'donnees' },
 ]
 const RAISONS = [{ cle: 'chercher', vers: '/nouveau' }, { cle: 'merci', vers: '/merci', image: 'merci' }, { cle: 'rencontre', vers: '/rencontres', image: 'rencontre' }]
-const connecte = computed(() => useUserStore().isAuthenticated)
+/** Après l’hydratation seulement : Vue ne corrige pas une classe rendue autrement par le serveur, et la bulle resterait sous la messagerie. */
+const pret = ref(false)
+onMounted(() => { pret.value = true })
+const connecte = computed(() => pret.value && useUserStore().isAuthenticated)
 const chemin = computed(() => route.path)
 const accueil = computed(() => chemin.value.replace(/\/$/, '') === R)
 const sansBulle = computed(() => ['/activites', '/nouveau', '/liens', '/rencontres', '/merci', '/groupes'].some(p => chemin.value.startsWith(R + p)))

@@ -162,7 +162,9 @@
     "autre_pays": "Another country",
     "changer_pays": "Change country",
     "passer": "Skip this question",
-    "premier_avis": "Write the first notice"
+    "premier_avis": "Write the first notice",
+    "du_compte": "Use my AfricanS account",
+    "compte_sans_pays": "Your account has no country yet. Choose one here."
   },
   "fiche": {
     "absente": "This notice is no longer online",
@@ -753,7 +755,12 @@
     "accord_origine": "I agree that this place may be used to find my people",
     "accord_origine_t": "It may reveal an origin. Without your consent, it stays private.",
     "cacher_t": "Hide this stop",
-    "ajouter": "Add to my road"
+    "ajouter": "Add to my road",
+    "revoir": "Replay my life on the map",
+    "arreter": "Stop",
+    "qui_a": "Who was there: {lieu}",
+    "envoyer": "Send my route",
+    "peut_etre": "My route may have crossed yours:"
   },
   "phrase": {
     "titre": "Tell your road",
@@ -1222,7 +1229,6 @@
     "garder_lieu": "I was there",
     "garder_personnalite": "I admire them too",
     "garder_pratique": "Add to my basket",
-    "afripulse": "Explore: {pays}",
     "savoir": "Learn more",
     "votre_lieu": "Share a memory of this place, {d}s.",
     "votre_pratique": "How did you live it, {d}s?",
@@ -1267,7 +1273,13 @@
     "aimer": "Like",
     "aime": "You like this",
     "reconnaitre": "Can you recognise them?",
-    "a_vous": "Your turn: who is it?"
+    "a_vous": "Your turn: who is it?",
+    "pour_vous": "What about you?",
+    "pour_vous_t": "How did you discover this person, and what have they brought you?",
+    "votre_mot": "Your words",
+    "votre_mot_ex": "My grandfather often spoke of them…",
+    "pays_t": "Its places of memory, its know-how, its great figures.",
+    "explorer": "Explore the country in Afripulse"
   },
   "proposer": {
     "une": "Suggest a page",

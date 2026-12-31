@@ -3,7 +3,10 @@
 definePageMeta({ layout: 'afroconnect' })
 const { x, nomPays } = useAfroconnect()
 const route = useRoute()
-const { fiches, status } = useBaobabAfc()
+const { fiches: toutes, status } = useBaobabAfc()
+const pays = useCookie<string>('afc_pays', { maxAge: 31_536_000, sameSite: 'lax', default: () => '' })
+/** Les fiches de votre pays passent devant ; aucune ne disparaît. */
+const fiches = computed(() => (pays.value ? [...toutes.value].sort((a, b) => +(b.pays_code === pays.value) - +(a.pays_code === pays.value)) : toutes.value))
 const GENRES: Array<{ cle: GenreFiche, icone: string }> = [{ cle: 'lieu', icone: 'd-lieu' }, { cle: 'personnalite', icone: 'd-personnalite' }, { cle: 'pratique', icone: 'd-pratique' }]
 const THEMES: Record<GenreFiche, readonly string[]> = { lieu: THEMES_LIEU, personnalite: THEMES_PERSONNALITE, pratique: THEMES_PRATIQUE }
 const genre = computed(() => GENRES.find(g => g.cle === route.query.genre)?.cle ?? null)
@@ -56,6 +59,7 @@ useApercuSocial(() => ({ titre: x('barre.baobab'), description: x('baobab.chapo'
         <p v-if="vues.length > max" class="centre s1"><button type="button" class="b" @click="max += 24">{{ x('baobab.suite') }}</button></p>
         <button v-if="!genre" type="button" class="l s1" @click="cherche = false; texte = ''">{{ x('baobab.arbre') }}</button>
       </section>
+      <AfroconnectPaysCoeur v-if="fiches.length" v-model="pays" />
       <section v-if="genre === 'pratique'" class="s"><div class="tt"><h2>{{ x('baobab.choisir') }}</h2></div><div class="g g2"><div class="c pale"><h3>{{ x('baobab.ici') }}</h3><p>{{ x('baobab.ici_t') }}</p><p class="s1 nt">{{ x('baobab.ici_ex') }}</p></div><div class="c"><h3>Goodways</h3><p>{{ x('baobab.goodways_t') }}</p><p class="s1 nt">{{ x('baobab.goodways_ex') }}</p><NuxtLink class="b s1" to="/universite/gouvernance/goodways">{{ x('baobab.goodways') }}</NuxtLink></div></div></section>
       <section v-if="fiches.length" class="bande s"><AfroconnectIcone nom="le-baobab" :taille="72" /><div><b>{{ x('proposer.manque') }}</b><br>{{ x('proposer.manque_t') }}</div><NuxtLink class="b p" :to="`/retrouve-amis/baobab/proposer${genre ? `?genre=${genre}` : ''}`">{{ x('proposer.une') }}</NuxtLink></section>
     </div>

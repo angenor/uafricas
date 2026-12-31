@@ -20,9 +20,6 @@ const essais = computed(() => [...new Set((a.value?.recents ?? []).map(v => v.vi
 const CHOIX = ['yaa-asantewaa', 'william-kamkwamba', 'daniel-balavoine', 'jean-jacques-muyembe', 'francis-kere', 'rene-vautier', 'albert-londres', 'taytu-betul']
 const rang = (f: FicheBaobab) => (f.pays_code === pays.value ? -1 : CHOIX.indexOf(f.slug) + 1 || 99)
 const inspirent = computed(() => [...histoire.value].sort((p, q) => rang(p) - rang(q)).slice(0, 8))
-const CINQ = ['us', 'sn', 'za', 'ke', 'cm']
-const passe = useCookie<boolean>('afc_pays_passe', { maxAge: 31_536_000, sameSite: 'lax', default: () => false })
-const autrePays = ref(false)
 const dePays = computed(() => (pays.value ? (a.value?.pays.find(p => p.code === pays.value)?.avis ?? 0) : 0))
 const carteGrande = ref(false)
 const HALTES = [{ s: 'palabre', x: 22, y: 79, p: { s: 2, h: 1, t: 2, f: 0, c: 1, m: 1 } }, { s: 'ecole', x: 72, y: 50, p: { s: 3, h: 4, t: 1, f: 1, c: 2, m: 1 } }, { s: 'pirogue', x: 32, y: 18, p: { s: 1, h: 9, t: 3, f: 4, c: 3, m: 1 } }]
@@ -51,9 +48,9 @@ useApercuSocial(() => ({ titre: 'Afroconnect', description: x('accueil.chapo'), 
 
     <div class="w">
       <div class="portes">
-        <article class="ton-or"><div><h2>{{ x('accueil.je_cherche') }}</h2><p>{{ x('accueil.je_cherche_t') }}</p><p class="rang"><NuxtLink :to="`${R}/nouveau`" class="b fonce">{{ x('barre.annoncer') }}</NuxtLink><NuxtLink :to="`${R}/rechercher`" class="b contour">{{ x('accueil.voir_avis') }}</NuxtLink></p></div>
+        <article class="ton-or"><div><h2><NuxtLink :to="`${R}/rechercher`" class="etire">{{ x('accueil.je_cherche') }}</NuxtLink></h2><p>{{ x('accueil.je_cherche_t') }}</p><p class="rang"><NuxtLink :to="`${R}/nouveau`" class="b fonce">{{ x('barre.annoncer') }}</NuxtLink><NuxtLink :to="`${R}/rechercher`" class="b contour">{{ x('accueil.voir_avis') }}</NuxtLink></p></div>
           <span class="dessin" aria-hidden="true"><span class="cliche a"><img src="/afroconnect/inconnu-terre.svg" alt=""></span><span class="cliche z"><AfroconnectPortrait :dessin="{ s: 1, h: 9, t: 2, f: 4, c: 3, m: 1 }" /></span></span></article>
-        <article class="ton-vert"><div><h2>{{ x('accueil.ma_route') }}</h2><p>{{ x('accueil.ma_route_t') }}</p><p class="rang"><NuxtLink :to="`${R}/route`" class="b or">{{ x('accueil.remonter') }}</NuxtLink></p></div>
+        <article class="ton-vert"><div><h2><NuxtLink :to="`${R}/route`" class="etire">{{ x('accueil.ma_route') }}</NuxtLink></h2><p>{{ x('accueil.ma_route_t') }}</p><p class="rang"><NuxtLink :to="`${R}/route`" class="b or">{{ x('accueil.remonter') }}</NuxtLink></p></div>
           <span class="dessin" aria-hidden="true"><svg class="piste" viewBox="0 0 300 260" preserveAspectRatio="none"><path d="M20 270C20 180 230 210 220 130S60 110 80 -10" /><path d="M20 270C20 180 230 210 220 130S60 110 80 -10" /></svg>
             <span v-for="h in HALTES" :key="h.s" class="halte" :style="{ left: `${h.x}%`, top: `${h.y}%` }"><AfroconnectScene :nom="h.s" /><AfroconnectPortrait :dessin="h.p" cadre="40 60 220 220" /></span></span></article>
       </div>
@@ -68,16 +65,7 @@ useApercuSocial(() => ({ titre: 'Afroconnect', description: x('accueil.chapo'), 
         <AfroconnectTuiles petites />
       </section>
 
-      <section v-if="pays || !passe" class="s coeur-pays">
-        <span class="arb" aria-hidden="true"><img src="/afroconnect/arbre-pays.svg" alt=""></span>
-        <div><h2>{{ pays ? nomPays(pays) : x('accueil.quel_pays') }}</h2><p>{{ x('accueil.quel_pays_t') }}</p>
-          <template v-if="pays"><p class="rang s1"><NuxtLink v-if="dePays" class="b p" :to="`${R}/rechercher?pays=${pays}`">{{ x('accueil.voir_pays', { n: dePays, pays: nomPays(pays) }, dePays) }}</NuxtLink><NuxtLink v-else class="b p" :to="`${R}/nouveau`">{{ x('accueil.premier_avis') }}</NuxtLink><button type="button" class="l" @click="pays = ''; autrePays = true">{{ x('accueil.changer_pays') }}</button></p></template>
-          <template v-else>
-            <div class="cinq-pays"><button v-for="c in CINQ" :key="c" type="button" @click="pays = c"><i><FilSilhouettePays :iso="c" :taille="54" /></i>{{ nomPays(c) }}</button><button type="button" class="plus" :aria-expanded="autrePays" @click="autrePays = !autrePays"><i><MarcheAzmIcone nom="plus" /></i>{{ x('accueil.autre_pays') }}</button></div>
-            <AfroconnectChoixPays v-if="autrePays" v-model="pays" :libelle="x('accueil.autre_pays')" />
-            <button type="button" class="l s1" @click="passe = true">{{ x('accueil.passer') }}</button>
-          </template></div>
-      </section>
+      <AfroconnectPaysCoeur v-model="pays"><NuxtLink v-if="dePays" class="b p" :to="`${R}/rechercher?pays=${pays}`">{{ x('accueil.voir_pays', { n: dePays, pays: nomPays(pays) }, dePays) }}</NuxtLink><NuxtLink v-else class="b p" :to="`${R}/nouveau`">{{ x('accueil.premier_avis') }}</NuxtLink></AfroconnectPaysCoeur>
 
       <section class="s">
         <div class="tt cote"><div><h2>{{ x('avis.titre') }}</h2><p>{{ x('accueil.parcourez') }}</p></div><NuxtLink class="l" :to="`${R}/rechercher`">{{ x('accueil.tout_voir') }}</NuxtLink></div>
