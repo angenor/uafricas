@@ -25,22 +25,12 @@ const r = vl / 16
 /** Seul, le visage est sur son pays ; à plusieurs, ils s'en écartent, reliés par un trait. */
 const PLACES = [[0, 0], [-2.5, 0.6], [-0.9, 2.5]] as const
 const place = (c: { x: number, y: number }, i: number) => ({ x: c.x + PLACES[i]![0] * r, y: c.y + PLACES[i]![1] * r })
-/** Carte agrandie : on approche par paliers, puis on fait glisser. Le centre reste au centre. */
-const z = ref(1)
-const cadre = ref<HTMLElement | null>(null)
-const approcher = async (pas: number) => {
-  const c = cadre.value
-  const avant = c ? [(c.scrollLeft + c.clientWidth / 2) / c.scrollWidth, (c.scrollTop + c.clientHeight / 2) / c.scrollHeight] : [0.5, 0.5]
-  z.value = Math.min(4, Math.max(1, z.value + pas))
-  await nextTick()
-  if (c) c.scrollTo(avant[0]! * c.scrollWidth - c.clientWidth / 2, avant[1]! * c.scrollHeight - c.clientHeight / 2)
-}
 const couleur = (n: number) => (n ? '#FFC24B' : '#F7E3CF')
 </script>
 
 <template>
   <div class="monde">
-    <div ref="cadre" class="cadre" :class="{ pres: z > 1 }" :style="{ '--z': z }" :tabindex="z > 1 ? 0 : undefined" :role="z > 1 ? 'region' : undefined" :aria-label="z > 1 ? x('carte.titre') : undefined"><ClientOnly>
+    <AfroconnectLoupe :zoom="zoom"><ClientOnly>
       <CommonCarteAfriqueValeurs :comptes="comptes" :selected-iso="null" :couleur="couleur" @select="c => emit('choisir', c)">
         <template #calque="{ centres }">
           <g v-for="p in surCarte" :key="p.code" class="pin" @click="emit('choisir', p.code)">
@@ -56,8 +46,7 @@ const couleur = (n: number) => (n ? '#FFC24B' : '#F7E3CF')
         </template>
       </CommonCarteAfriqueValeurs>
       <template #fallback><div class="attente" :data-x="vx" /></template>
-    </ClientOnly></div>
-    <div v-if="zoom" class="loupe"><button type="button" :aria-label="x('carte.plus')" :title="x('carte.plus')" :disabled="z >= 4" @click="approcher(1)">+</button><button type="button" :aria-label="x('carte.moins')" :title="x('carte.moins')" :disabled="z <= 1" @click="approcher(-1)">−</button></div>
+    </ClientOnly></AfroconnectLoupe>
     <div v-if="diaspora.length" class="dia">
       <button v-for="p in diaspora" :key="p.code" type="button" @click="emit('choisir', p.code)">
         <AfroconnectVisage v-if="premier(p.code)" :avis="premier(p.code)!" muet class="rondelle" /><MarcheAzmIcone v-else nom="map-pin" />

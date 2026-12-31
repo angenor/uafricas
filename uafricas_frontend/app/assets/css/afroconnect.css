@@ -80,8 +80,6 @@
 .afc .hero .ch select { min-width: 190px; min-height: 60px; }
 .afc .essais { margin-top: .8rem; }
 .afc .essais a { display: inline-block; padding: .3rem .2rem; margin-inline-end: .5rem; text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
-.afc .compte { margin-top: .8rem; }
-.afc .compte b { font-family: var(--font-af-titre); font-weight: 400; font-size: 1.5rem; }
 .afc .carte-hero { background: var(--azm-pale); border-radius: var(--afc-r); padding: 1rem; color: var(--color-af-encre); }
 .afc .carte-hero > .b { margin-top: .5rem; }
 
@@ -180,8 +178,6 @@
 .afc .avc .pied { display: flex; align-items: center; gap: .5rem; margin-top: auto; padding-top: .5rem; font-size: .92rem; }
 .afc .avc .pied > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .afc .avc .pied > .ic { margin-inline-start: auto; color: var(--azm-terre); }
-.afc .rea { display: inline-flex; align-items: center; }
-.afc .rea em { font-style: normal; font-weight: 700; margin-inline-start: .3rem; }
 .afc .avc.reunis .haut { opacity: .75; }
 @media (min-width: 640px) {
   .afc .avc.grande { grid-column: span 2; flex-direction: row; background: var(--azm-pale); }

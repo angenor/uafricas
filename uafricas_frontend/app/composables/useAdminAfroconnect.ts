@@ -13,6 +13,8 @@ export interface FicheBaobabAdmin extends Omit<FicheBaobab, 'garde' | 'pays_nom'
 export type SaisieFicheBaobab = Pick<FicheBaobabAdmin, 'nom' | 'sous_titre' | 'pays_code' | 'theme' | 'theme_2' | 'allie' | 'resume' | 'decor' | 'contenu' | 'source'>
 export interface SouvenirBaobabAdmin { id: string, fiche: string, decennie: number, texte: string, etat: 'en_attente' | 'publie' | 'refuse', auteur: string, created_at: string }
 
+export interface PhotoBaobabAdmin { id: string, fiche: string, slug: string, url: string, vignette_url: string, credit: string, etat: 'en_attente' | 'publie' | 'retire', auteur: string, created_at: string }
+
 export function useAdminAfroconnect() {
   const { adminFetch } = useAdmin()
   const base = '/api/admin/afroconnect'
@@ -27,6 +29,8 @@ export function useAdminAfroconnect() {
     corriger: (id: string, body: SaisieFicheBaobab) => adminFetch(`${base}/fiches/${id}`, { method: 'PUT', body }),
     decider: (id: string, action: 'verifier' | 'retirer' | 'refuser', motif?: string) => adminFetch(`${base}/fiches/${id}/decider`, { method: 'POST', body: { action, motif } }),
     souvenirs: () => lire<SouvenirBaobabAdmin[]>('/souvenirs'),
+    photos: () => lire<PhotoBaobabAdmin[]>('/photos'),
+    trancherPhoto: (id: string, action: 'publier' | 'retirer' | 'refuser') => adminFetch(`${base}/photos/${id}/decider`, { method: 'POST', body: { action } }),
     trancher: (id: string, publier: boolean) => adminFetch(`${base}/souvenirs/${id}/decider`, { method: 'POST', body: { publier } }),
   }
 }

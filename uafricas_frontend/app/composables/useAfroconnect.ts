@@ -73,6 +73,7 @@ export interface LiensAfc { alertes: AlerteAfc[], rythme: 'aussitot' | 'semaine'
 export type GenreFiche = 'lieu' | 'personnalite' | 'pratique'
 export type GardeFiche = 'cle' | 'transmet' | 'apprend' | 'reconnu'
 export interface FicheBaobab {
+  id?: string
   slug: string
   genre: GenreFiche
   nom: string
@@ -87,6 +88,10 @@ export interface FicheBaobab {
   contenu: { dates?: string, accomplissements?: Array<{ quand?: string, fait: string }>, heritage?: string, nuance?: string, etapes?: string[], quoi?: string, bien?: string, apprendre?: string, nom_source?: string }
   source: string | null
   garde: GardeFiche | null
+  /** Photo proposée par un membre et validée par l'équipe, avec son auteur. */
+  photo_url?: string | null
+  photo_vignette?: string | null
+  photo_credit?: string | null
 }
 
 let mots: ReturnType<typeof setTimeout> | undefined
@@ -165,15 +170,15 @@ export const usePaysAfc = () => {
 }
 
 /** Les réactions de plusieurs avis, lues d'un coup : la page les donne à ses cartes. */
-export const useReactionsAvis = (avis: () => Array<{ id: string }>) => {
+export const useReactionsAvis = (avis: () => Array<{ id: string }>, type: 'avis_recherche' | 'baobab_fiche' = 'avis_recherche') => {
   const { appel } = useAfroconnect()
   const resumes = ref<Record<string, ResumeReactions>>({})
   const lire = async () => {
-    const ids = avis().map(a => a.id).filter(id => !resumes.value[id]).slice(0, 50)
+    const ids = avis().map(a => a.id).filter(id => id && !resumes.value[id]).slice(0, 50)
     if (!ids.length) return
-    const l = await appel<Array<{ id: string, reactions: ResumeReactions }>>('GET', `/reactions?cibles=${ids.map(i => `avis_recherche:${i}`).join(',')}`, undefined, '').catch(() => [])
+    const l = await appel<Array<{ id: string, reactions: ResumeReactions }>>('GET', `/reactions?cibles=${ids.map(i => `${type}:${i}`).join(',')}`, undefined, '').catch(() => [])
     resumes.value = { ...resumes.value, ...Object.fromEntries(l.map(r => [r.id, r.reactions])) }
   }
-  onMounted(() => { watch(() => avis().map(a => a.id).join(), lire, { immediate: true }) })
+  onMounted(() => { watch(() => avis().map(a => a.id).filter(Boolean).join(), lire, { immediate: true }) })
   return resumes
 }
