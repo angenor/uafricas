@@ -263,11 +263,11 @@ SELECT demo_fil.noter('media_content.evenement', demo_fil.id(k)) FROM unnest(ARR
 
 -- Afroconnect : Themba cherche Mariama (f1).
 INSERT INTO retrouve_amis.avis_recherche (id, auteur_id, nom_recherche, ville, pays_id, periode_debut, periode_fin, description, etat, est_public,
-                                         date_publication_publique, genre_recherche, type_relation, ecole_rencontre, ville_rencontre, created_at)
+                                         date_publication_publique, genre_recherche, type_relation, ecole_rencontre, ville_rencontre, created_at, slug)
 VALUES (demo_fil.id('avis:f1'), pg_temp.m('themba'), 'Mariama', 'Abidjan', demo_fil.pays('CI'), 1998, 1998,
         'École primaire de Treichville, vers 1998. Elle dessinait sur tous ses cahiers.', 'actif', TRUE, NOW() - INTERVAL '55 hours',
-        'femme', 'amis_ecole', 'École primaire de Treichville', 'Abidjan', NOW() - INTERVAL '55 hours')
-ON CONFLICT (id) DO UPDATE SET created_at = EXCLUDED.created_at, date_publication_publique = EXCLUDED.date_publication_publique;
+        'femme', 'amis_ecole', 'École primaire de Treichville', 'Abidjan', NOW() - INTERVAL '55 hours', 'mariama-treichville')
+ON CONFLICT (id) DO UPDATE SET created_at = EXCLUDED.created_at, date_publication_publique = EXCLUDED.date_publication_publique, slug = COALESCE(retrouve_amis.avis_recherche.slug, EXCLUDED.slug);
 SELECT demo_fil.noter('retrouve_amis.avis_recherche', demo_fil.id('avis:f1'));
 
 -- Afripulse : Awa partage la thiéboudienne (plat1), l'équipe Djenné (l1) et Gorée (g1),
