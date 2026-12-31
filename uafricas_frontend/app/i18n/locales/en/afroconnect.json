@@ -582,7 +582,10 @@
     "r2_t": "We match the two stories only if they agree.",
     "r3": "Two yeses",
     "r3_t": "Contact opens if you both agree. Otherwise, nobody is told.",
-    "adultes": "Adults only."
+    "adultes": "Adults only.",
+    "mur_t": "Take your time reading. Someone may remember you.",
+    "a_vous": "And your moment?",
+    "a_vous_t": "Three taps are enough, no name needed."
   },
   "merci": {
     "titre": "A thank-you still waiting",
@@ -645,7 +648,9 @@
     "r_mots": "Encourage",
     "r_mots_t": "someone who doubts",
     "promis": "Promised",
-    "continue": "The gesture goes on."
+    "continue": "The gesture goes on.",
+    "a_vous": "And you, who would you thank?",
+    "a_vous_t": "A meal, a roof, a word. Tell us about it."
   },
   "etapes": {
     "naissance": "Birthplace",

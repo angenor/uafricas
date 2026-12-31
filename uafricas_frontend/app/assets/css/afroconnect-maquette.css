@@ -365,3 +365,67 @@ body:has([role=dialog][aria-modal=true]) .afc-bulle { visibility: hidden; }
 .afc .lic .rx:has(.reac [aria-expanded=true]) .reac { flex-basis: 100%; }
 .afc .reac [role=group]:first-of-type > button { padding: 0; }
 .afc .reac [role=group]:first-of-type { margin-inline-start: -.25rem; }
+/* « Pas 3 » existe aussi chez AfroZmarket (marche.css) : ici c'est un formulaire dans une carte. */
+.azm.afc .c.pas3 { display: grid; gap: 1.75rem; padding: 1.75rem; }
+.azm.afc .c.pas3 .scenes { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.azm.afc .c.pas3 fieldset { min-width: 0; }
+.azm.afc .c.pas3 legend { margin-bottom: .9rem; }
+/* Un coup de foudre : la scène remplit tout le haut, le texte est dans le ciel. */
+@media (min-width: 900px) {
+  .azm.afc .hero.scene > .w > img { width: 100%; object-position: 100% 100%; -webkit-mask-image: none; mask-image: none; }
+  .afc .hero.scene > .w { min-height: clamp(500px, 35vw, 720px); grid-template-columns: minmax(0, 40%); padding-bottom: 6.5rem; }
+  [dir=rtl] .azm.afc .hero.scene > .w > img { -webkit-mask-image: none; mask-image: none; transform: scaleX(-1); }
+}
+@media (max-width: 899px) {
+  .afc .hero.scene { overflow: hidden; } .afc .hero.scene > .w { padding-bottom: 0; }
+  .afc .hero.scene > .w > div { position: relative; z-index: 1; }
+  .azm.afc .hero.scene > .w > img { width: calc(100% + 48px); max-width: none; margin-inline: -24px; height: 470px; max-height: none; margin-top: -170px; object-fit: cover; object-position: 83% 100%; }
+}
+.azm.afc .lire-autres { display: inline-flex; align-items: center; gap: .7rem; min-height: 52px; padding: .3rem 1.2rem .3rem .4rem; border-radius: 999px; border: 1px solid rgb(255 253 248 / .4); background: rgb(15 22 56 / .55); color: var(--color-af-surface); font-weight: 700; text-decoration: none; transition: background .2s ease-out; }
+.azm.afc .brun .lire-autres { background: rgb(59 27 8 / .45); }
+.azm.afc .lire-autres:hover { background: rgb(15 22 56 / .85); border-color: var(--color-af-or); }
+.azm.afc .lire-autres { line-height: 1.2; }
+.azm.afc .hero.scene .chapo { text-wrap: balance; }
+.afc .lire-autres .tetes { display: flex; }
+.afc .lire-autres .tetes > * { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--color-af-surface); overflow: hidden; object-fit: cover; }
+.afc .lire-autres .tetes > * + * { margin-inline-start: -14px; }
+.afc .lire-autres .vers-bas { width: 20px; height: 20px; rotate: 90deg; color: var(--color-af-or); }
+/* Les moments des autres : des cartes postales. */
+.afc .bande-mur { background: #7E3510; color: #F7E3CF; padding-block: 3.25rem 3.5rem; scroll-margin-top: 150px; }
+.afc .bande-mur.de-nuit { background: radial-gradient(circle at 92% 0, #2F3E7C 0 130px, #25336B 131px 200px, transparent 201px) var(--afc-nuit); color: #E3E6F7; }
+.azm.afc .bande-mur .tt h2 { color: var(--color-af-surface); font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+.azm.afc .bande-mur .tt p { color: inherit; font-size: 1.08rem; }
+.afc .bande-mur .mur { gap: 1.5rem; margin-top: 1.5rem; }
+.azm.afc .bande-mur .moment { border: 0; border-radius: 26px; color: var(--color-af-encre); box-shadow: var(--afc-haute); transition: transform .2s ease-out; }
+.azm.afc .bande-mur .moment:hover { transform: translateY(-4px); }
+.afc .bande-mur .vue { position: relative; margin: 12px 12px 0; }
+.azm.afc .bande-mur .vue > :first-child { display: block; width: 100%; height: 210px; border-radius: 16px; overflow: hidden; object-fit: cover; }
+.azm.afc .bande-mur .merci .vue > :first-child { height: 250px; }
+.afc .bande-mur .tampon { position: absolute; bottom: -34px; inset-inline-end: 14px; display: grid; place-content: center; justify-items: center; width: 92px; height: 92px; padding: 8px; border-radius: 50%; background: var(--color-af-surface); color: var(--azm-terre); outline: 2px dashed currentColor; outline-offset: -8px; rotate: -9deg; line-height: 1.1; text-align: center; }
+.afc .bande-mur .tampon b { font-family: var(--font-af-titre); font-weight: 400; font-size: 1.35rem; }
+.afc .bande-mur .tampon span { font-size: .72rem; font-weight: 700; max-width: 70px; overflow-wrap: anywhere; }
+.afc .bande-mur .moment .co { gap: .55rem; padding: 1.1rem 1.35rem 0; }
+.afc .bande-mur .moment .co small { padding-inline-end: 96px; min-height: 2.6em; }
+.azm.afc .bande-mur .moment h3 { font-size: 1.5rem; line-height: 1.2; }
+.afc .bande-mur .moment .dit { font-family: var(--font-af-titre); font-size: 1.12rem; line-height: 1.5; color: var(--azm-terre); }
+.afc .bande-mur .moment .de { font-size: .95rem; }
+.afc .bande-mur .moment .suite { justify-self: start; align-self: end; margin-top: .3rem; min-height: 46px; padding: .4rem 1.15rem; border-radius: 999px; background: var(--color-af-or); color: #5A2A0C; }
+.azm.afc .bande-mur .moment:hover .suite { background: #FFD070; }
+.afc .bande-mur .moment .vbr { z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin-top: 1rem; padding: .5rem 1.1rem .8rem; border-top: 1px solid var(--azm-bord); }
+.azm.afc .bande-mur .vbr > .b { width: 46px; min-height: 46px; padding: 0; justify-content: center; gap: 0; border: 0; background: none; font-size: 0; color: var(--azm-terre); border-radius: 50%; }
+.azm.afc .bande-mur .vbr > .b:hover { background: var(--azm-pale); }
+.azm.afc .bande-mur .vbr > .b .ic { width: 24px; height: 24px; }
+.afc .bande-mur .vbr > [role=group]:first-of-type { margin-inline: -.25rem auto; }
+.azm.afc .a-vous { display: grid; place-content: center; justify-items: center; gap: .7rem; min-height: 300px; padding: 2rem 1.5rem; border: 2px dashed rgb(255 253 248 / .5); border-radius: 26px; color: inherit; text-align: center; text-decoration: none; transition: border-color .2s ease-out, background .2s ease-out; }
+.azm.afc .a-vous:hover { border-color: var(--color-af-or); background: rgb(255 253 248 / .06); }
+.afc .a-vous .rond { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: var(--color-af-surface); color: var(--azm-terre); }
+.afc .a-vous .rond .ic { width: 32px; height: 32px; }
+.afc .a-vous strong { font-family: var(--font-af-titre); font-weight: 400; font-size: 1.6rem; line-height: 1.2; color: var(--color-af-surface); }
+@media (max-width: 639px) {
+  .azm.afc .c.pas3 { padding: 1.15rem; }
+  .azm.afc .c.pas3 .scenes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .azm.afc .lire-autres { gap: .5rem; padding-inline-end: .9rem; font-size: .98rem; }
+  .azm.afc .compte { flex-wrap: nowrap; gap: .55rem; }
+  .afc .compte .tetes .vis { width: 36px; height: 36px; border-width: 2px; }
+  .azm.afc .compte:has(.ret) { flex-wrap: wrap; border-radius: 26px; }
+}

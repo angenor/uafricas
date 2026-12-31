@@ -582,7 +582,10 @@
     "r2_t": "Nous rapprochons les deux récits seulement s’ils concordent.",
     "r3": "Deux oui",
     "r3_t": "Le contact s’ouvre si vous êtes d’accord tous les deux. Sinon, personne n’est prévenu.",
-    "adultes": "Réservé aux adultes."
+    "adultes": "Réservé aux adultes.",
+    "mur_t": "Lisez-les doucement. Quelqu’un se souvient peut-être de vous.",
+    "a_vous": "Et votre moment ?",
+    "a_vous_t": "Trois touches suffisent, sans donner de nom."
   },
   "merci": {
     "titre": "Un merci qui attend",
@@ -645,7 +648,9 @@
     "r_mots": "Encourager",
     "r_mots_t": "quelqu’un qui doute",
     "promis": "C’est promis",
-    "continue": "Son geste continue."
+    "continue": "Son geste continue.",
+    "a_vous": "Et vous, qui remerciez-vous ?",
+    "a_vous_t": "Un repas, un toit, un mot. Racontez ce geste."
   },
   "etapes": {
     "naissance": "Lieu de naissance",

@@ -182,3 +182,10 @@ export const useReactionsAvis = (avis: () => Array<{ id: string }>, type: 'avis_
   onMounted(() => { watch(() => avis().map(a => a.id).filter(Boolean).join(), lire, { immediate: true }) })
   return resumes
 }
+
+export type LienMur = 'rencontres' | 'bienfaiteurs'
+/** Les moments d'un mur : lus une fois, partagés par le bouton du haut et par le mur. */
+export const useMurAfc = (lien: LienMur) => {
+  const { appel } = useAfroconnect()
+  return useAsyncData<AvisCarte[]>(`afc-mur-${lien}`, () => appel<{ avis: AvisCarte[] }>('GET', `/public/rechercher?par_page=24&lien=${lien}`).then(r => r.avis), { default: () => [] })
+}
