@@ -225,3 +225,83 @@ pub async fn decider_souvenir(admin: AdminUtilisateur, req: HttpRequest, pool: w
     noter(&pool, &admin, &req, "baobab_souvenir", id, etat).await;
     Ok(ok(serde_json::json!({ "etat": etat })))
 }
+
+#[derive(Serialize, sqlx::FromRow)]
+struct PhotoAdmin {
+    id: Uuid,
+    fiche: String,
+    slug: String,
+    url: String,
+    vignette_url: String,
+    credit: String,
+    etat: String,
+    auteur: String,
+    created_at: DateTime<Utc>,
+}
+
+/// GET /api/admin/afroconnect/photos : celles qui attendent, puis les dernières.
+pub async fn lister_photos(admin: AdminUtilisateur, pool: web::Data<PgPool>) -> Result<HttpResponse, ApiErreur> {
+    verifier_permission!(admin, "retrouve_amis", "voir");
+    let l: Vec<PhotoAdmin> = sqlx::query_as(
+        "SELECT p.id, f.nom AS fiche, f.slug, p.url, p.vignette_url, p.credit, p.etat, concat_ws(' ', u.prenom, u.nom) AS auteur, p.created_at
+           FROM retrouve_amis.baobab_photo p JOIN retrouve_amis.baobab_fiche f ON f.id = p.fiche_id JOIN iam.utilisateur u ON u.id = p.membre_id
+          ORDER BY (p.etat = 'en_attente') DESC, p.created_at DESC LIMIT 200",
+    )
+    .fetch_all(pool.get_ref())
+    .await?;
+    Ok(ok(l))
+}
+
+#[derive(Deserialize)]
+pub struct DecisionPhoto {
+    /// publier, retirer, refuser (efface la ligne et les fichiers).
+    action: String,
+}
+
+/// POST /api/admin/afroconnect/photos/{id}/decider
+pub async fn decider_photo(admin: AdminUtilisateur, req: HttpRequest, pool: web::Data<PgPool>, upload_dir: web::Data<String>, path: web::Path<Uuid>, body: web::Json<DecisionPhoto>) -> Result<HttpResponse, ApiErreur> {
+    verifier_permission!(admin, "retrouve_amis", "modifier");
+    let id = path.into_inner();
+    let mut tx = pool.begin().await?;
+    let (fiche, slug, nom, membre, url, vignette, etat): (Uuid, String, String, Uuid, String, String, String) = sqlx::query_as(
+        "SELECT f.id, f.slug, f.nom, p.membre_id, p.url, p.vignette_url, p.etat FROM retrouve_amis.baobab_photo p
+           JOIN retrouve_amis.baobab_fiche f ON f.id = p.fiche_id WHERE p.id = $1 FOR UPDATE",
+    )
+    .bind(id)
+    .fetch_optional(&mut *tx)
+    .await?
+    .ok_or_else(|| ApiErreur::NonTrouve("Photo introuvable.".into()))?;
+    let message = match body.action.as_str() {
+        "publier" => {
+            // Une fiche ne montre qu'une photo : la précédente se retire, son fichier reste.
+            sqlx::query("UPDATE retrouve_amis.baobab_photo SET etat = 'retire' WHERE fiche_id = $1 AND etat = 'publie' AND id <> $2").bind(fiche).bind(id).execute(&mut *tx).await?;
+            sqlx::query("UPDATE retrouve_amis.baobab_photo SET etat = 'publie', decide_par = $2, decide_le = NOW() WHERE id = $1").bind(id).bind(admin.id).execute(&mut *tx).await?;
+            Some(format!("Votre photo est sur la fiche « {nom} ». Merci !"))
+        }
+        "retirer" => {
+            sqlx::query("UPDATE retrouve_amis.baobab_photo SET etat = 'retire', decide_par = $2, decide_le = NOW() WHERE id = $1").bind(id).bind(admin.id).execute(&mut *tx).await?;
+            None
+        }
+        "refuser" => {
+            if etat == "publie" {
+                return Err(ApiErreur::Validation("Retirez d’abord la photo de la fiche.".into()));
+            }
+            sqlx::query("DELETE FROM retrouve_amis.baobab_photo WHERE id = $1").bind(id).execute(&mut *tx).await?;
+            (etat == "en_attente").then(|| format!("Votre photo pour « {nom} » n’a pas été retenue."))
+        }
+        _ => return Err(ApiErreur::Validation("Action inconnue.".into())),
+    };
+    tx.commit().await?;
+    if body.action == "refuser" {
+        for u in [&url, &vignette] {
+            if let Some(f) = u.strip_prefix("/uploads/") {
+                let _ = tokio::fs::remove_file(std::path::Path::new(upload_dir.as_str()).join(f)).await;
+            }
+        }
+    }
+    if let Some(t) = message {
+        notification::creer_notification(&pool, membre, "afroconnect.baobab", &t, Some(&format!("/retrouve-amis/baobab/{slug}"))).await;
+    }
+    noter(&pool, &admin, &req, "baobab_photo", id, &body.action).await;
+    Ok(ok(serde_json::json!({ "id": id })))
+}

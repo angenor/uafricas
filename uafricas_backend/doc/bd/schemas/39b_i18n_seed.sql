@@ -12,7 +12,7 @@
 --  (es, pt) et 39c_i18n_langues_africaines.sql (ar, ha, am, zu, yo, mg, ig,
 --  wo, ln, ff).
 --
---  - shared.cle_traduction : 12578 clés, valeur_source = texte français.
+--  - shared.cle_traduction : 12636 clés, valeur_source = texte français.
 --  - shared.traduction     : langue(s) am, ar, en, es, ff, ha, ig, ln, mg, pt, wo, yo, zu. Le français n'y est pas semé :
 --    une ligne fr y est une SURCHARGE du texte source faite au back-office.
 --
@@ -877,8 +877,12 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('africantives.publier.telephone', 'africantives', 'Téléphone'),
     ('africantives.publier.territoire_choisir', 'africantives', 'Sélectionnez un territoire'),
     ('africantives.publier.titre', 'africantives', 'Publier mon initiative'),
+    ('afroconnect.accueil.autre_pays', 'afroconnect', 'Un autre pays'),
     ('afroconnect.accueil.avis', 'afroconnect', 'avis en ligne | avis en ligne'),
+    ('afroconnect.accueil.changer_pays', 'afroconnect', 'Changer de pays'),
     ('afroconnect.accueil.chapo', 'afroconnect', 'En Afrique, aux Caraïbes, aux Amériques : un ami, une voisine, un frère.'),
+    ('afroconnect.accueil.compte_sans_pays', 'afroconnect', 'Votre compte n’a pas de pays. Choisissez-le ici.'),
+    ('afroconnect.accueil.du_compte', 'afroconnect', 'Utiliser mon compte AfricanS'),
     ('afroconnect.accueil.du_jour', 'afroconnect', 'Le visage du jour'),
     ('afroconnect.accueil.essayez', 'afroconnect', 'Essayez :'),
     ('afroconnect.accueil.et_vous', 'afroconnect', 'Et si c’était vous, qu’on cherchait ?'),
@@ -895,8 +899,11 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.accueil.moment', 'afroconnect', 'Prenez un moment'),
     ('afroconnect.accueil.moment_t', 'afroconnect', 'Jouer, se souvenir, transmettre : choisissez une activité.'),
     ('afroconnect.accueil.parcourez', 'afroconnect', 'Parcourez les avis. Vous reconnaîtrez peut-être quelqu’un.'),
+    ('afroconnect.accueil.passer', 'afroconnect', 'Passer cette question'),
+    ('afroconnect.accueil.premier_avis', 'afroconnect', 'Écrire le premier avis'),
     ('afroconnect.accueil.quel_pays', 'afroconnect', 'Quel pays vous tient à cœur ?'),
     ('afroconnect.accueil.quel_pays_t', 'afroconnect', 'Votre réponse nous aide à vous montrer d’abord ce qui vous concerne. Elle reste sur cet appareil.'),
+    ('afroconnect.accueil.remonter', 'afroconnect', 'Remonter le temps'),
     ('afroconnect.accueil.rencontre', 'afroconnect', 'Un coup de foudre, et plus jamais revu ?'),
     ('afroconnect.accueil.rencontre_go', 'afroconnect', 'Raconter ma rencontre'),
     ('afroconnect.accueil.rencontre_t', 'afroconnect', 'Un regard sur un quai, une danse à un mariage. Racontez ce moment : l’autre le cherche peut-être aussi.'),
@@ -906,6 +913,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.accueil.tout_voir', 'afroconnect', 'Voir tout le monde'),
     ('afroconnect.accueil.toutes', 'afroconnect', 'Toutes les activités'),
     ('afroconnect.accueil.toutes_perso', 'afroconnect', 'Voir toutes les personnalités'),
+    ('afroconnect.accueil.voir_avis', 'afroconnect', 'Voir les avis'),
     ('afroconnect.accueil.voir_pays', 'afroconnect', 'Voir les avis : {pays} | Voir l’avis : {pays} | Voir les {n} avis : {pays}'),
     ('afroconnect.activites.chapo', 'afroconnect', 'Huit façons de se souvenir, de jouer et de retrouver quelqu’un.'),
     ('afroconnect.activites.cles', 'afroconnect', 'Mes clés'),
@@ -1023,7 +1031,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.annoncer.p1', 'afroconnect', 'La personne'),
     ('afroconnect.annoncer.p2', 'afroconnect', 'Son visage'),
     ('afroconnect.annoncer.p2r', 'afroconnect', 'Le décor'),
-    ('afroconnect.annoncer.p3', 'afroconnect', 'Le lieu'),
+    ('afroconnect.annoncer.p3', 'afroconnect', 'Le lieu')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.annoncer.p4', 'afroconnect', 'Vos mots'),
     ('afroconnect.annoncer.pays', 'afroconnect', 'Pays'),
     ('afroconnect.annoncer.photo', 'afroconnect', 'Vous avez une photo ?'),
@@ -1031,10 +1042,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.annoncer.photo_elle_t', 'afroconnect', 'Elle sera floutée pour tout le monde : cette personne n’a pas donné son accord.'),
     ('afroconnect.annoncer.photo_moi', 'afroconnect', 'Moi, à l’époque'),
     ('afroconnect.annoncer.photo_moi_t', 'afroconnect', 'Elle sera visible telle quelle : c’est vous.'),
-    ('afroconnect.annoncer.photo_refusee', 'afroconnect', 'Choisissez une image JPEG, PNG ou WebP de 8 Mo au plus.')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('afroconnect.annoncer.photo_refusee', 'afroconnect', 'Choisissez une image JPEG, PNG ou WebP de 8 Mo au plus.'),
     ('afroconnect.annoncer.photo_t', 'afroconnect', 'Même ancienne, même de groupe. Elle n’est pas obligatoire.'),
     ('afroconnect.annoncer.prenom', 'afroconnect', 'Prénom'),
     ('afroconnect.annoncer.pret_merci', 'afroconnect', 'Votre merci est prêt.'),
@@ -1107,7 +1115,6 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.avis.peut_etre', 'afroconnect', 'Vous les connaissez peut-être'),
     ('afroconnect.avis.prevenu', 'afroconnect', 'C’est noté. Nous vous préviendrons.'),
     ('afroconnect.avis.qui', 'afroconnect', 'Qui aimeriez-vous retrouver ?'),
-    ('afroconnect.avis.reactions', 'afroconnect', '{n} réaction | {n} réactions'),
     ('afroconnect.avis.rencontre_note', 'afroconnect', 'Personne n’est décrit ici.'),
     ('afroconnect.avis.retrouves', 'afroconnect', 'Retrouvés'),
     ('afroconnect.avis.titre', 'afroconnect', 'On les cherche'),
@@ -1115,9 +1122,9 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.avis.tous_pays', 'afroconnect', 'Tous les pays'),
     ('afroconnect.avis.trouves', 'afroconnect', '{n} avis trouvé. | {n} avis trouvés.'),
     ('afroconnect.avis.visages', 'afroconnect', 'Visages'),
+    ('afroconnect.baobab.a_vous', 'afroconnect', 'À vous : qui est-ce ?'),
     ('afroconnect.baobab.absente', 'afroconnect', 'Cette fiche n’est pas en ligne'),
     ('afroconnect.baobab.accomplissements', 'afroconnect', 'Ses accomplissements'),
-    ('afroconnect.baobab.afripulse', 'afroconnect', 'Découvrir : {pays}'),
     ('afroconnect.baobab.allie', 'afroconnect', 'Une personne alliée'),
     ('afroconnect.baobab.arbre', 'afroconnect', 'Revenir à l’arbre'),
     ('afroconnect.baobab.aussi', 'afroconnect', 'À découvrir aussi'),
@@ -1128,6 +1135,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.baobab.deposer', 'afroconnect', 'Le déposer'),
     ('afroconnect.baobab.epoque', 'afroconnect', 'Époque'),
     ('afroconnect.baobab.ex', 'afroconnect', 'Dakar, Miriam Makeba, tontine…'),
+    ('afroconnect.baobab.explorer', 'afroconnect', 'Explorer le pays dans Afripulse'),
     ('afroconnect.baobab.garde_lieu', 'afroconnect', 'Clé gardée'),
     ('afroconnect.baobab.garde_personnalite', 'afroconnect', 'Vous l’admirez'),
     ('afroconnect.baobab.garde_pratique', 'afroconnect', 'Dans votre panier'),
@@ -1154,12 +1162,25 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.baobab.o_bien', 'afroconnect', 'On y gagne'),
     ('afroconnect.baobab.o_quoi', 'afroconnect', 'On le vit'),
     ('afroconnect.baobab.pas_souvenir', 'afroconnect', 'Pas encore de souvenir des années {d}. Le vôtre sera le premier.'),
+    ('afroconnect.baobab.pays_t', 'afroconnect', 'Ses lieux de mémoire, ses savoir-faire, ses grandes figures.'),
     ('afroconnect.baobab.personnalite', 'afroconnect', 'J’admire'),
     ('afroconnect.baobab.personnalite_c', 'afroconnect', 'Des accomplissements qui ont compté pour les Africains et les afrodescendants.'),
     ('afroconnect.baobab.personnalite_t', 'afroconnect', 'Celles et ceux qui ont compté'),
+    ('afroconnect.baobab.photo_credit', 'afroconnect', 'Indiquez l’auteur et les droits de la photo.'),
+    ('afroconnect.baobab.photo_droits', 'afroconnect', 'Auteur et droits'),
+    ('afroconnect.baobab.photo_droits_ex', 'afroconnect', 'Nom de l’auteur, licence'),
+    ('afroconnect.baobab.photo_envoyer', 'afroconnect', 'Envoyer pour validation'),
+    ('afroconnect.baobab.photo_manque', 'afroconnect', 'Choisissez une photo.'),
+    ('afroconnect.baobab.photo_merci', 'afroconnect', 'Merci. L’équipe regarde votre photo avant de la montrer.'),
+    ('afroconnect.baobab.photo_par', 'afroconnect', 'Photo : {nom}'),
+    ('afroconnect.baobab.photo_proposer', 'afroconnect', 'Proposer une photo'),
+    ('afroconnect.baobab.photo_t', 'afroconnect', 'Une photo libre de droits, ou dont l’auteur est d’accord. L’équipe AfricanS la valide avant de la montrer.'),
+    ('afroconnect.baobab.pour_vous', 'afroconnect', 'Et pour vous ?'),
+    ('afroconnect.baobab.pour_vous_t', 'afroconnect', 'Comment avez-vous découvert cette personne, et que vous a-t-elle apporté ?'),
     ('afroconnect.baobab.pratique', 'afroconnect', 'Je pratique'),
     ('afroconnect.baobab.pratique_c', 'afroconnect', 'Des gestes d’ici et de la diaspora, à vivre et à transmettre.'),
     ('afroconnect.baobab.pratique_t', 'afroconnect', 'Les gestes qui se transmettent'),
+    ('afroconnect.baobab.reconnaitre', 'afroconnect', 'Saurez-vous les reconnaître ?'),
     ('afroconnect.baobab.relu', 'afroconnect', 'L’équipe relit chaque souvenir avant qu’il paraisse.'),
     ('afroconnect.baobab.sans_nom', 'afroconnect', 'Sans nom de famille ni numéro.'),
     ('afroconnect.baobab.savoir', 'afroconnect', 'Pour en savoir plus'),
@@ -1204,6 +1225,8 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.baobab.vide_t', 'afroconnect', 'Chaque fiche est vérifiée par l’équipe avant de paraître. Vous pouvez déjà en proposer une.'),
     ('afroconnect.baobab.vivre', 'afroconnect', 'Comment ils la font vivre'),
     ('afroconnect.baobab.votre_lieu', 'afroconnect', 'Racontez un souvenir de ce lieu, années {d}.'),
+    ('afroconnect.baobab.votre_mot', 'afroconnect', 'Votre mot'),
+    ('afroconnect.baobab.votre_mot_ex', 'afroconnect', 'Mon grand-père en parlait souvent…'),
     ('afroconnect.baobab.votre_pratique', 'afroconnect', 'Comment la vivez-vous, années {d} ?'),
     ('afroconnect.baobab.votre_souvenir', 'afroconnect', 'Votre souvenir'),
     ('afroconnect.barre.activites', 'afroconnect', 'Activités'),
@@ -1229,7 +1252,9 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.cap.suivante', 'afroconnect', 'Ville suivante'),
     ('afroconnect.cap.touchez', 'afroconnect', 'Touchez son pays sur la carte, ou choisissez-le ici.'),
     ('afroconnect.cap.valider', 'afroconnect', 'Valider'),
-    ('afroconnect.carte.agrandir', 'afroconnect', 'Agrandir la carte'),
+    ('afroconnect.carte.agrandir_court', 'afroconnect', 'Agrandir'),
+    ('afroconnect.carte.moins', 'afroconnect', 'Éloigner la carte'),
+    ('afroconnect.carte.plus', 'afroconnect', 'Approcher la carte'),
     ('afroconnect.carte.titre', 'afroconnect', 'Où on les cherche'),
     ('afroconnect.carte.vide', 'afroconnect', 'Aucun avis sur la carte pour l’instant.'),
     ('afroconnect.cles.aucun', 'afroconnect', 'Aucun lieu en ligne pour l’instant'),
@@ -1269,9 +1294,13 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.commun.suivant', 'afroconnect', 'Suivant'),
     ('afroconnect.commun.supprimer', 'afroconnect', 'Supprimer'),
     ('afroconnect.commun.tous', 'afroconnect', 'Tous'),
+    ('afroconnect.croisees.accord', 'afroconnect', 'Vos amis en commun comptent aussi'),
+    ('afroconnect.croisees.accord_t', 'afroconnect', 'Plusieurs amis en commun, et vous vous êtes peut-être connus. Avec votre accord, nous en tenons compte. Chacun voit leur nombre, jamais leurs noms.'),
     ('afroconnect.croisees.ami', 'afroconnect', 'Demander en ami'),
+    ('afroconnect.croisees.amis_communs', 'afroconnect', '{n} ami en commun | {n} amis en commun'),
     ('afroconnect.croisees.bonjour_fait', 'afroconnect', 'Votre demande est partie.'),
     ('afroconnect.croisees.chapo', 'afroconnect', 'Vous étiez aux mêmes endroits. Vous ne voyez que ce que vous avez en commun.'),
+    ('afroconnect.croisees.chapo_amis', 'afroconnect', 'Mêmes lieux ou amis en commun. Vous ne voyez que ce que vous partagez.'),
     ('afroconnect.croisees.ecartee', 'afroconnect', 'Cette personne ne vous sera plus proposée.'),
     ('afroconnect.croisees.envoyee', 'afroconnect', 'Demande envoyée'),
     ('afroconnect.croisees.epoque_lieu', 'afroconnect', 'Dans la même ville, à la même époque'),
@@ -1284,6 +1313,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.croisees.n1', 'afroconnect', 'Possible'),
     ('afroconnect.croisees.n2', 'afroconnect', 'Probable'),
     ('afroconnect.croisees.n3', 'afroconnect', 'Très probable'),
+    ('afroconnect.croisees.par_amis', 'afroconnect', 'Des amis en commun'),
     ('afroconnect.croisees.pas', 'afroconnect', 'Je ne connais pas {nom}'),
     ('afroconnect.croisees.suite', 'afroconnect', 'Voir les {n} autres'),
     ('afroconnect.croisees.suite_lieu', 'afroconnect', 'Au même endroit, à des années différentes'),
@@ -1398,6 +1428,8 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.deux.toutes', 'afroconnect', 'Tous mes rapprochements'),
     ('afroconnect.deux.vide', 'afroconnect', 'Aucun rapprochement pour l’instant'),
     ('afroconnect.deux.vide_t', 'afroconnect', 'Laissez un lieu et une année : c’est ainsi que deux récits se rejoignent.'),
+    ('afroconnect.donnees.a_amis', 'afroconnect', 'Compter nos amis en commun'),
+    ('afroconnect.donnees.a_amis_t', 'afroconnect', 'Montrer combien d’amis nous partageons, jamais leurs noms, à ceux qui l’acceptent aussi.'),
     ('afroconnect.donnees.a_croisement', 'afroconnect', 'Croiser ma route'),
     ('afroconnect.donnees.a_croisement_t', 'afroconnect', 'Montrer ce que j’ai en commun avec ceux qui étaient aux mêmes endroits.'),
     ('afroconnect.donnees.a_messages', 'afroconnect', 'Me prévenir'),
@@ -1429,6 +1461,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.donnees.mot', 'afroconnect', 'EFFACER'),
     ('afroconnect.donnees.pause', 'afroconnect', 'Tout mettre en pause'),
     ('afroconnect.donnees.pause_t', 'afroconnect', 'Vos lieux et vos avis deviennent privés immédiatement. Vous réactivez quand vous voulez.'),
+    ('afroconnect.donnees.q_amis', 'afroconnect', 'Nombre d’amis en commun'),
     ('afroconnect.donnees.q_commun', 'afroconnect', 'Lieu et années en commun'),
     ('afroconnect.donnees.q_contact', 'afroconnect', 'Téléphone, adresse, e-mail'),
     ('afroconnect.donnees.q_messages', 'afroconnect', 'Messages'),
@@ -1501,7 +1534,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.etapes.ville_residence_q', 'afroconnect', 'Où vivez-vous aujourd’hui ?'),
     ('afroconnect.fiche.absente', 'afroconnect', 'Cet avis n’est plus en ligne'),
     ('afroconnect.fiche.absente_t', 'afroconnect', 'Il a peut-être été retiré par la personne qui l’avait publié.'),
-    ('afroconnect.fiche.aider_autre', 'afroconnect', 'Aider quelqu’un d’autre'),
+    ('afroconnect.fiche.aider_autre', 'afroconnect', 'Aider quelqu’un d’autre')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.fiche.b_partages', 'afroconnect', '{n} partage | {n} partages'),
     ('afroconnect.fiche.b_rien', 'afroconnect', 'Rien encore. Partagez-le : c’est souvent l’ami d’un ami qui sait.'),
     ('afroconnect.fiche.b_suivis', 'afroconnect', '{n} personne suit cet avis | {n} personnes suivent cet avis'),
@@ -1534,10 +1570,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.fiche.me_concerne', 'afroconnect', 'Cet avis me concerne'),
     ('afroconnect.fiche.moment', 'afroconnect', 'Moment'),
     ('afroconnect.fiche.motif', 'afroconnect', 'Motif'),
-    ('afroconnect.fiche.ne_plus_suivre', 'afroconnect', 'Ne plus suivre')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('afroconnect.fiche.ne_plus_suivre', 'afroconnect', 'Ne plus suivre'),
     ('afroconnect.fiche.par', 'afroconnect', 'Publié'),
     ('afroconnect.fiche.personne_decrit', 'afroconnect', 'Personne n’est décrit ici. Le contact s’ouvre seulement si vous racontez tous les deux le même moment.'),
     ('afroconnect.fiche.precisez', 'afroconnect', 'Précisez, si vous voulez'),
@@ -1666,6 +1699,8 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.liens.voisins_t', 'afroconnect', 'Une cour, une rue, un quartier'),
     ('afroconnect.liens.voyageurs', 'afroconnect', 'Voyageurs'),
     ('afroconnect.liens.voyageurs_t', 'afroconnect', 'Un bus, un bateau, une route partagée'),
+    ('afroconnect.merci.a_vous', 'afroconnect', 'Et vous, qui remerciez-vous ?'),
+    ('afroconnect.merci.a_vous_t', 'afroconnect', 'Un repas, un toit, un mot. Racontez ce geste.'),
     ('afroconnect.merci.age', 'afroconnect', 'Votre âge à l’époque'),
     ('afroconnect.merci.ajouter', 'afroconnect', 'Ajouter le lieu et l’année'),
     ('afroconnect.merci.ans', 'afroconnect', '{n} ans'),
@@ -1727,6 +1762,9 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.merci.titre', 'afroconnect', 'Un merci qui attend'),
     ('afroconnect.merci.vide', 'afroconnect', 'Aucun merci pour l’instant. Le vôtre sera le premier.'),
     ('afroconnect.merci.votre', 'afroconnect', 'Votre merci'),
+    ('afroconnect.messagerie.en_commun', 'afroconnect', 'En commun :'),
+    ('afroconnect.messagerie.personne', 'afroconnect', 'Personne pour l’instant. Plus vous racontez de lieux, plus les visages apparaissent.'),
+    ('afroconnect.messagerie.raconter', 'afroconnect', 'Raconter ma route'),
     ('afroconnect.miens.chapo', 'afroconnect', 'Les pistes reçues, et tout ce qui bouge.'),
     ('afroconnect.miens.e_actif', 'afroconnect', 'En ligne'),
     ('afroconnect.miens.e_cloture', 'afroconnect', 'Refermé'),
@@ -1764,8 +1802,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.phrase.questions', 'afroconnect', 'Répondre à des questions'),
     ('afroconnect.phrase.reconnues', 'afroconnect', '{n} étape reconnue | {n} étapes reconnues'),
     ('afroconnect.phrase.rien', 'afroconnect', 'Écrivez au moins un lieu.'),
+    ('afroconnect.phrase.sans_annee', 'afroconnect', 'Ajoutez l’année de chaque événement.'),
     ('afroconnect.phrase.sans_pays', 'afroconnect', 'Ajoutez le pays de chaque étape.'),
     ('afroconnect.phrase.sans_ville', 'afroconnect', 'Ajoutez la ville de chaque étape.'),
+    ('afroconnect.phrase.separez', 'afroconnect', 'Séparez deux étapes par un point ou un point-virgule.'),
     ('afroconnect.phrase.titre', 'afroconnect', 'Racontez votre route'),
     ('afroconnect.phrase.voir', 'afroconnect', 'Voir un exemple'),
     ('afroconnect.phrase.voix', 'afroconnect', 'Le micro utilise le service vocal de votre navigateur. Nous ne gardons pas votre voix.'),
@@ -1851,6 +1891,8 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.quisuis.premier', 'afroconnect', 'Bravo, bonne réponse du premier coup.'),
     ('afroconnect.quisuis.qui', 'afroconnect', 'Qui est-ce ?'),
     ('afroconnect.quisuis.vide', 'afroconnect', 'Les personnes reconnues apparaîtront ici.'),
+    ('afroconnect.rencontres.a_vous', 'afroconnect', 'Et votre moment ?'),
+    ('afroconnect.rencontres.a_vous_t', 'afroconnect', 'Trois touches suffisent, sans donner de nom.'),
     ('afroconnect.rencontres.adultes', 'afroconnect', 'Réservé aux adultes.'),
     ('afroconnect.rencontres.ajouter', 'afroconnect', 'Ajouter la ville et l’année'),
     ('afroconnect.rencontres.chapo', 'afroconnect', 'Un quai, un mariage, un concert. Vos regards se sont croisés, puis la vie a repris. Cette personne pense peut-être aussi à vous.'),
@@ -1865,6 +1907,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.rencontres.modifier', 'afroconnect', 'Vous pourrez tout modifier avant de publier.'),
     ('afroconnect.rencontres.moi', 'afroconnect', 'C’était peut-être moi'),
     ('afroconnect.rencontres.mur', 'afroconnect', 'Et si l’un de ces moments était le vôtre ?'),
+    ('afroconnect.rencontres.mur_t', 'afroconnect', 'Lisez-les doucement. Quelqu’un se souvient peut-être de vous.'),
     ('afroconnect.rencontres.o_concert', 'afroconnect', 'Un concert, une fête'),
     ('afroconnect.rencontres.o_concert_d', 'afroconnect', 'à une fête'),
     ('afroconnect.rencontres.o_cours', 'afroconnect', 'Les études'),
@@ -1958,9 +2001,11 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.route.accord_origine', 'afroconnect', 'J’accepte que ce lieu serve à retrouver les miens'),
     ('afroconnect.route.accord_origine_t', 'afroconnect', 'Il peut révéler une origine. Sans votre accord, il reste privé.'),
     ('afroconnect.route.accorder', 'afroconnect', 'Je suis d’accord'),
+    ('afroconnect.route.ailleurs', 'afroconnect', 'Hors d’Afrique'),
     ('afroconnect.route.ajouter', 'afroconnect', 'Ajouter à ma route'),
     ('afroconnect.route.annee', 'afroconnect', 'Année'),
     ('afroconnect.route.approx', 'afroconnect', 'Une année approximative suffit.'),
+    ('afroconnect.route.arreter', 'afroconnect', 'Arrêter'),
     ('afroconnect.route.arrivee', 'afroconnect', 'Arrivée'),
     ('afroconnect.route.autre', 'afroconnect', 'Une autre étape'),
     ('afroconnect.route.autre_t', 'afroconnect', 'Un village de vacances, un service, un exil…'),
@@ -1972,39 +2017,55 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.route.commence', 'afroconnect', 'Votre route commence ici'),
     ('afroconnect.route.commencez', 'afroconnect', 'Commencez par un repère. Les visages apparaissent quand d’autres sont passés par là.'),
     ('afroconnect.route.croise', 'afroconnect', 'Votre route a croisé la leur'),
+    ('afroconnect.route.debut', 'afroconnect', 'Début de la période'),
     ('afroconnect.route.depart', 'afroconnect', 'Départ'),
     ('afroconnect.route.dessine', 'afroconnect', 'Votre route se dessine'),
+    ('afroconnect.route.deux', 'afroconnect', 'Déplacez les deux repères pour choisir votre période'),
     ('afroconnect.route.elargir', 'afroconnect', 'Élargissez la période ou choisissez un autre lieu. Vous pouvez aussi inviter ceux qui y étaient.'),
     ('afroconnect.route.en_pause', 'afroconnect', 'Votre route est en pause : personne ne vous croise.'),
+    ('afroconnect.route.envoyer', 'afroconnect', 'Envoyer ma route'),
     ('afroconnect.route.ex_ville', 'afroconnect', 'Tiassalé'),
+    ('afroconnect.route.fin', 'afroconnect', 'Fin de la période'),
     ('afroconnect.route.glissez', 'afroconnect', 'Glissez pour choisir une année'),
     ('afroconnect.route.ici', 'afroconnect', 'Votre lieu'),
     ('afroconnect.route.liste', 'afroconnect', 'Voir la liste'),
     ('afroconnect.route.manque', 'afroconnect', 'Il manque quelqu’un ?'),
     ('afroconnect.route.manque_t', 'afroconnect', 'Une personne n’est pas encore inscrite : publiez un avis, d’autres la connaissent peut-être.'),
     ('afroconnect.route.minutes', 'afroconnect', 'Quelques lieux suffisent. Vous pouvez en cacher un d’un geste.'),
+    ('afroconnect.route.mode', 'afroconnect', 'Une année ou une période'),
     ('afroconnect.route.montree', 'afroconnect', 'Cette étape peut de nouveau servir aux croisements.'),
     ('afroconnect.route.montrer', 'afroconnect', 'Montrer'),
     ('afroconnect.route.ne', 'afroconnect', 'Année de naissance'),
     ('afroconnect.route.notee', 'afroconnect', 'Étape enregistrée.'),
-    ('afroconnect.route.notee_privee', 'afroconnect', 'Étape enregistrée. Elle est privée : personne d’autre ne la voit.'),
+    ('afroconnect.route.notee_privee', 'afroconnect', 'Étape enregistrée. Elle est privée : personne d’autre ne la voit.')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('afroconnect.route.peut_etre', 'afroconnect', 'Ma route a peut-être croisé la vôtre :'),
     ('afroconnect.route.privee', 'afroconnect', 'Votre route est privée'),
     ('afroconnect.route.privee_t', 'afroconnect', 'Avec votre accord, nous vous montrons ceux qui étaient aux mêmes endroits. Ils ne verront que le lieu et les années en commun.'),
     ('afroconnect.route.publier', 'afroconnect', 'Publier un avis'),
     ('afroconnect.route.quelle', 'afroconnect', 'Quelle étape ?'),
     ('afroconnect.route.qui', 'afroconnect', 'Qui était là ?'),
+    ('afroconnect.route.qui_a', 'afroconnect', 'Qui était là : {lieu}'),
     ('afroconnect.route.raconter', 'afroconnect', 'Raconter ma route'),
     ('afroconnect.route.retiree', 'afroconnect', 'Étape retirée.'),
     ('afroconnect.route.retirer', 'afroconnect', 'Retirer'),
     ('afroconnect.route.retirer_q', 'afroconnect', 'Retirer cette étape ?'),
+    ('afroconnect.route.revoir', 'afroconnect', 'Revoir ma vie sur la carte'),
+    ('afroconnect.route.sans_trace', 'afroconnect', 'Personne d’autre n’a encore raconté ce moment.'),
     ('afroconnect.route.tous_lieux', 'afroconnect', 'Tous mes lieux'),
     ('afroconnect.route.toutes_annees', 'afroconnect', 'Toutes les années'),
+    ('afroconnect.route.traces', 'afroconnect', '{n} personne y était, où qu’elle vive aujourd’hui | {n} personnes y étaient, où qu’elles vivent aujourd’hui'),
     ('afroconnect.route.trouves', 'afroconnect', '{n} personne | {n} personnes'),
+    ('afroconnect.route.une_annee', 'afroconnect', 'Une année'),
     ('afroconnect.route.une_etape', 'afroconnect', 'Ajouter une étape'),
+    ('afroconnect.route.une_periode', 'afroconnect', 'Une période'),
     ('afroconnect.route.v1', 'afroconnect', 'On ne montre que le croisement. Jamais la suite de vos étapes.'),
     ('afroconnect.route.v2', 'afroconnect', 'Aujourd’hui, seulement le pays. Ni ville, ni quartier.'),
     ('afroconnect.route.v3', 'afroconnect', 'Chaque étape se cache d’un geste, et le premier mot attend deux oui.'),
     ('afroconnect.route.vide_an', 'afroconnect', 'Rien cette année-là'),
+    ('afroconnect.route.vide_periode', 'afroconnect', 'Rien sur cette période'),
     ('afroconnect.route.village', 'afroconnect', 'Village ou ville'),
     ('afroconnect.route.ville', 'afroconnect', 'Ville ou village'),
     ('afroconnect.route.y_etaient', 'afroconnect', '{n} personne y était | {n} personnes y étaient'),
@@ -2037,10 +2098,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afroconnect.taguer.n', 'afroconnect', '{n} ami tagué | {n} amis tagués'),
     ('afroconnect.taguer.pas_membre', 'afroconnect', 'Mon ami n’est pas sur AfricanS'),
     ('afroconnect.taguer.personne', 'afroconnect', 'Aucun ami de ce nom.'),
-    ('afroconnect.taguer.qui_connait', 'afroconnect', 'Qui pourrait connaître cette personne ?')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('afroconnect.taguer.qui_connait', 'afroconnect', 'Qui pourrait connaître cette personne ?'),
     ('afroconnect.taguer.qui_etait_la', 'afroconnect', 'Qui était peut-être là ?'),
     ('afroconnect.taguer.sans_ami', 'afroconnect', 'Vous n’avez pas encore d’ami sur AfricanS.'),
     ('afroconnect.taguer.titre', 'afroconnect', 'Taguer un ami'),
@@ -2482,7 +2540,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afrolang.rencontre.code_intro', 'afrolang', 'Le guide d’une rencontre privée donne son code aux personnes qu’il invite.'),
     ('afrolang.rencontre.code_perdu', 'afrolang', 'Le code ne se montre qu’à l’ouverture de la rencontre. Si vous l’avez perdu, annulez-la et ouvrez-en une autre.'),
     ('afrolang.rencontre.code_titre', 'afrolang', 'Rejoindre avec un code'),
-    ('afrolang.rencontre.code_une_fois', 'afrolang', 'Ce code ne se montre qu’ici, le temps de cet onglet. Notez-le.'),
+    ('afrolang.rencontre.code_une_fois', 'afrolang', 'Ce code ne se montre qu’ici, le temps de cet onglet. Notez-le.')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afrolang.rencontre.code_valider', 'afrolang', 'Rejoindre'),
     ('afrolang.rencontre.complet', 'afrolang', 'Complet'),
     ('afrolang.rencontre.connecter', 'afrolang', 'Se connecter pour réserver'),
@@ -2540,10 +2601,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afrolang.ressources.statuts.refusee', 'afrolang', 'Refusé'),
     ('afrolang.ressources.statuts.retiree', 'afrolang', 'Retiré'),
     ('afrolang.ressources.taille.ko', 'afrolang', '{n} Ko'),
-    ('afrolang.ressources.taille.mo', 'afrolang', '{n} Mo')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('afrolang.ressources.taille.mo', 'afrolang', '{n} Mo'),
     ('afrolang.ressources.taille.octets', 'afrolang', '{n} o'),
     ('afrolang.ressources.types.accompagnateur', 'afrolang', 'Accompagnateur'),
     ('afrolang.ressources.types.document', 'afrolang', 'Document'),
@@ -2985,7 +3043,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afrozmarket.commun.partager', 'afrozmarket', 'Partager'),
     ('afrozmarket.commun.pas_releve', 'afrozmarket', 'pas relevé'),
     ('afrozmarket.commun.photos', 'afrozmarket', 'Photos Wikimedia Commons, créditées sur la page de chaque produit.'),
-    ('afrozmarket.commun.precedent', 'afrozmarket', 'Revenir'),
+    ('afrozmarket.commun.precedent', 'afrozmarket', 'Revenir')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afrozmarket.commun.premier_fournisseur', 'afrozmarket', 'Premier fournisseur : {pays}, {p} %'),
     ('afrozmarket.commun.quel_pays', 'afrozmarket', 'Quel pays ?'),
     ('afrozmarket.commun.quel_produit', 'afrozmarket', 'Quel produit ?'),
@@ -3043,10 +3104,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afrozmarket.compte.sallume', 'afrozmarket', 'Le vert s’allume quand le vérificateur signe. Vous recevez un message.'),
     ('afrozmarket.compte.suspendu', 'afrozmarket', 'Votre compte du marché est suspendu'),
     ('afrozmarket.compte.suspendu_t', 'afrozmarket', 'Plusieurs membres l’ont signalé. Un administrateur l’examine : expliquez-vous ici.'),
-    ('afrozmarket.compte.t_adm', 'afrozmarket', 'Une administration')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('afrozmarket.compte.t_adm', 'afrozmarket', 'Une administration'),
     ('afrozmarket.compte.t_ass', 'afrozmarket', 'Une association, autre'),
     ('afrozmarket.compte.t_com', 'afrozmarket', 'Un commerce, une coopérative'),
     ('afrozmarket.compte.t_part', 'afrozmarket', 'Un particulier'),
@@ -3488,7 +3546,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afrozmarket.investir.retour_b', 'afrozmarket', 'Annoncer mon projet'),
     ('afrozmarket.investir.retour_t', 'afrozmarket', 'S’ouvrir ou s’étendre dans un pays'),
     ('afrozmarket.investir.role', 'afrozmarket', 'Le rôle d’AfricanS'),
-    ('afrozmarket.investir.role_1', 'afrozmarket', 'AfricanS met en relation. Il ne reçoit pas d’argent, ne garantit aucun projet et ne donne pas de conseil financier.'),
+    ('afrozmarket.investir.role_1', 'afrozmarket', 'AfricanS met en relation. Il ne reçoit pas d’argent, ne garantit aucun projet et ne donne pas de conseil financier.')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afrozmarket.investir.role_2', 'afrozmarket', 'Investir comporte un risque : vous pouvez perdre ce que vous mettez.'),
     ('afrozmarket.investir.sans_promesse', 'afrozmarket', 'Chiffres d’échanges, pas des promesses de gain.'),
     ('afrozmarket.investir.savoir', 'afrozmarket', 'Mon métier'),
@@ -3546,10 +3607,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afrozmarket.jeux.equipe_complete', 'afrozmarket', 'L’équipe est complète. Parlez-vous, puis lancez l’échange.'),
     ('afrozmarket.jeux.fois_plus', 'afrozmarket', '{n} fois plus cher : {ville}'),
     ('afrozmarket.jeux.garder', 'afrozmarket', 'pour garder vos trophées.'),
-    ('afrozmarket.jeux.inviter', 'afrozmarket', 'Inviter')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('afrozmarket.jeux.inviter', 'afrozmarket', 'Inviter'),
     ('afrozmarket.jeux.laisser', 'afrozmarket', 'Laisser ma place'),
     ('afrozmarket.jeux.manque', 'afrozmarket', 'Il manque {n} personne. Vous connaissez quelqu’un ? | Il manque {n} personnes. Vous connaissez quelqu’un ?'),
     ('afrozmarket.jeux.meme_monnaie', 'afrozmarket', 'On ne compare que des villes qui ont la même monnaie.'),
@@ -3991,7 +4049,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afrozmarket.prudence.i2', 'afrozmarket', 'Les médicaments, sauf par un professionnel agréé'),
     ('afrozmarket.prudence.i3', 'afrozmarket', 'L’ivoire et les espèces protégées'),
     ('afrozmarket.prudence.i4', 'afrozmarket', 'Les objets anciens et du patrimoine'),
-    ('afrozmarket.prudence.i5', 'afrozmarket', 'Les drogues et les produits volés ou contrefaits'),
+    ('afrozmarket.prudence.i5', 'afrozmarket', 'Les drogues et les produits volés ou contrefaits')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afrozmarket.prudence.interdits', 'afrozmarket', 'Ce qui ne se vend pas ici'),
     ('afrozmarket.prudence.m1', 'afrozmarket', 'Bonjour, j’ai 20 tonnes de cajou à Korhogo. Je peux vous envoyer un échantillon et le papier de la coopérative.'),
     ('afrozmarket.prudence.m1_t', 'afrozmarket', 'Échantillon et papiers proposés d’abord : c’est la bonne manière.'),
@@ -4049,10 +4110,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('afrozmarket.publier.ex_mots', 'afrozmarket', 'Touchez une idée, ou écrivez la vôtre'),
     ('afrozmarket.publier.ex_quantite', 'afrozmarket', '20 tonnes'),
     ('afrozmarket.publier.ex_vend', 'afrozmarket', 'Noix de cajou, récolte 2026'),
-    ('afrozmarket.publier.gerer', 'afrozmarket', 'Gérer mes annonces')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('afrozmarket.publier.gerer', 'afrozmarket', 'Gérer mes annonces'),
     ('afrozmarket.publier.idees.cherche_1', 'afrozmarket', 'Chaque mois'),
     ('afrozmarket.publier.idees.cherche_2', 'afrozmarket', 'Échantillon demandé'),
     ('afrozmarket.publier.idees.cherche_3', 'afrozmarket', 'Produit certifié'),
@@ -4494,7 +4552,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('amis.correspondance_page.acceptee', 'amis', 'Correspondance acceptée avec succès !'),
     ('amis.correspondance_page.chargement', 'amis', 'Chargement de la correspondance…'),
     ('amis.correspondance_page.confirmer_refus', 'amis', 'Êtes-vous sûr de vouloir refuser cette correspondance ? Cette action est irréversible.'),
-    ('amis.correspondance_page.introuvable_texte', 'amis', 'Cette correspondance n''existe pas ou vous n''avez pas les droits pour y accéder.'),
+    ('amis.correspondance_page.introuvable_texte', 'amis', 'Cette correspondance n''existe pas ou vous n''avez pas les droits pour y accéder.')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('amis.correspondance_page.retour', 'amis', 'Retour aux correspondances'),
     ('amis.correspondance_page.signalement_envoye', 'amis', 'Signalement envoyé. Merci pour votre contribution.'),
     ('amis.correspondance_page.sous_titre', 'amis', 'Examinez les détails et décidez d''accepter ou de refuser le contact.'),
@@ -4552,10 +4613,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('amis.detail.choisir_coordonnees', 'amis', 'Choisissez les coordonnées à partager :'),
     ('amis.detail.confirmer_acceptation', 'amis', 'Confirmer l''acceptation'),
     ('amis.detail.contact_mutuel', 'amis', 'Contact mutuel'),
-    ('amis.detail.contacter_messagerie', 'amis', 'Contacter via la messagerie interne')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('amis.detail.contacter_messagerie', 'amis', 'Contacter via la messagerie interne'),
     ('amis.detail.coordonnees_partagees', 'amis', 'Coordonnées partagées'),
     ('amis.detail.creee_le', 'amis', 'Correspondance créée le {date}'),
     ('amis.detail.dans_jours', 'amis', '(dans {n} jour) | (dans {n} jour) | (dans {n} jours)'),
@@ -4997,7 +5055,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('arbre.fiche.ajouter_lien', 'arbre', 'Ajouter un lien familial'),
     ('arbre.fiche.aucun_conjoint', 'arbre', 'Aucun conjoint enregistré'),
     ('arbre.fiche.aucun_enfant', 'arbre', 'Aucun enfant enregistré'),
-    ('arbre.fiche.aucun_parent', 'arbre', 'Aucun parent enregistré'),
+    ('arbre.fiche.aucun_parent', 'arbre', 'Aucun parent enregistré')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('arbre.fiche.cette_fiche', 'arbre', 'Cette fiche'),
     ('arbre.fiche.confirmer_suppression', 'arbre', 'Confirmer la suppression de {nom} ?'),
     ('arbre.fiche.conjoints', 'arbre', 'Conjoints'),
@@ -5055,10 +5116,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('arbre.index.ajouter_premiere', 'arbre', 'Ajouter ma première personne'),
     ('arbre.index.arbre_vide', 'arbre', 'Votre arbre est vide'),
     ('arbre.index.arbre_vide_texte', 'arbre', 'Ajoutez votre première personne pour commencer à construire votre arbre généalogique.'),
-    ('arbre.index.decouvertes', 'arbre', 'Découvertes')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('arbre.index.decouvertes', 'arbre', 'Découvertes'),
     ('arbre.index.mon_espace', 'arbre', 'Mon espace'),
     ('arbre.index.nouvelle_personne', 'arbre', 'Nouvelle personne'),
     ('arbre.index.pagination', 'arbre', '{debut}–{fin} sur {total}'),
@@ -5500,7 +5558,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('centres.liste.statistiques', 'centres', 'Statistiques'),
     ('centres.liste.titre_page', 'centres', 'Afroculture : centres culturels africains et afro-descendants · AfricanS'),
     ('centres.modes.en_ligne', 'centres', 'En ligne'),
-    ('centres.modes.hybride', 'centres', 'Hybride'),
+    ('centres.modes.hybride', 'centres', 'Hybride')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('centres.modes.presentiel', 'centres', 'Exposition en présentiel'),
     ('centres.notifications.prioritaires', 'centres', 'Recevoir les notifications prioritaires'),
     ('centres.notifications.titre', 'centres', 'S''inscrire aux notifications'),
@@ -5558,10 +5619,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('codimoi.erreurs.chargement_commentaires', 'codimoi', 'Erreur lors du chargement des commentaires'),
     ('codimoi.erreurs.chargement_posts', 'codimoi', 'Erreur lors du chargement des posts'),
     ('codimoi.erreurs.creation_commentaire', 'codimoi', 'Erreur lors de la création du commentaire'),
-    ('codimoi.erreurs.creation_post', 'codimoi', 'Erreur lors de la création du post')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('codimoi.erreurs.creation_post', 'codimoi', 'Erreur lors de la création du post'),
     ('codimoi.erreurs.post_introuvable', 'codimoi', 'Post non trouvé'),
     ('codimoi.erreurs.reaction', 'codimoi', 'Erreur lors de la réaction'),
     ('codimoi.erreurs.reseau', 'codimoi', 'Erreur réseau'),
@@ -6003,7 +6061,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('coquille.cours_prive.modifier_code', 'coquille', 'Modifier le code'),
     ('coquille.cours_prive.ouvrir_salle', 'coquille', 'Ouvrir ma salle'),
     ('coquille.cours_prive.protegee', 'coquille', 'Protégée par un code secret'),
-    ('coquille.editeur.placeholder', 'coquille', 'Commencez à écrire votre contenu...'),
+    ('coquille.editeur.placeholder', 'coquille', 'Commencez à écrire votre contenu...')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('coquille.etapes.aria', 'coquille', 'Étape {n} : {titre}'),
     ('coquille.etapes.position', 'coquille', 'Étape {n} sur {total}'),
     ('coquille.fenetre_apropos.applis', 'coquille', '{n} applications pour agir, apprendre et se relier, en six familles.'),
@@ -6061,10 +6122,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('coquille.fil_ariane.a_propos', 'coquille', 'À propos'),
     ('coquille.fil_ariane.about', 'coquille', 'À propos'),
     ('coquille.fil_ariane.actions', 'coquille', 'Actions'),
-    ('coquille.fil_ariane.africa_culture', 'coquille', 'Afroculture')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('coquille.fil_ariane.africa_culture', 'coquille', 'Afroculture'),
     ('coquille.fil_ariane.africain_afro_americain', 'coquille', 'Afrocult'),
     ('coquille.fil_ariane.africans', 'coquille', 'Africans'),
     ('coquille.fil_ariane.aria', 'coquille', 'Fil d''Ariane'),
@@ -6506,7 +6564,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('evenements.forum.espaces.afrolang', 'evenements', 'Découvrez les langues et cultures africaines à travers notre programme linguistique.'),
     ('evenements.forum.espaces.codimoi', 'evenements', 'Codifier et transmettre les savoirs africains, éducation, santé, agriculture.'),
     ('evenements.forum.espaces.evenements', 'evenements', 'Participez aux événements culturels, ateliers et rencontres de la communauté.'),
-    ('evenements.forum.espaces.evenements_titre', 'evenements', 'Événements & ateliers'),
+    ('evenements.forum.espaces.evenements_titre', 'evenements', 'Événements & ateliers')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('evenements.forum.meta_description', 'evenements', 'Codi-Moi, Afrolang et Africalive : les trois espaces de rencontre de la plateforme.'),
     ('evenements.forum.sous_titre', 'evenements', 'Événements & rencontres'),
     ('evenements.forum.titre', 'evenements', 'Forum'),
@@ -6564,10 +6625,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('evenements.modal.choisir_territoire', 'evenements', 'Choisir un territoire'),
     ('evenements.modal.choisir_type', 'evenements', 'Choisir un type'),
     ('evenements.modal.courriel_contact', 'evenements', 'Courriel de contact'),
-    ('evenements.modal.courriel_placeholder', 'evenements', 'contact{''@''}exemple.org')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('evenements.modal.courriel_placeholder', 'evenements', 'contact{''@''}exemple.org'),
     ('evenements.modal.couverture', 'evenements', 'Image de couverture'),
     ('evenements.modal.debut_label', 'evenements', 'Début *'),
     ('evenements.modal.description_label', 'evenements', 'Description *'),
@@ -7009,7 +7067,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('factcheck.duel.vous_defie', 'factcheck', '{nom} vous défie en duel'),
     ('factcheck.duel.vous_gagnez', 'factcheck', 'Vous gagnez le duel !'),
     ('factcheck.etat.arguments', 'factcheck', 'Arguments'),
-    ('factcheck.etat.bientot', 'factcheck', 'Bientôt en jeu'),
+    ('factcheck.etat.bientot', 'factcheck', 'Bientôt en jeu')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('factcheck.etat.corriger', 'factcheck', 'À corriger'),
     ('factcheck.etat.publie', 'factcheck', 'Publié'),
     ('factcheck.etat.refuse', 'factcheck', 'Non retenu'),
@@ -7067,10 +7128,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('factcheck.jeux.pagne.court', 'factcheck', 'Le pagne'),
     ('factcheck.jeux.pagne.lancer', 'factcheck', 'Le tissu s’ouvre sur la réponse.'),
     ('factcheck.jeux.pagne.nom', 'factcheck', 'Le pagne'),
-    ('factcheck.jeux.pagne.texte', 'factcheck', 'Répondez, et le tissu s’ouvre.')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('factcheck.jeux.pagne.texte', 'factcheck', 'Répondez, et le tissu s’ouvre.'),
     ('factcheck.jeux.perles.court', 'factcheck', 'Les perles'),
     ('factcheck.jeux.perles.lancer', 'factcheck', 'Votre sujet devient une perle.'),
     ('factcheck.jeux.perles.nom', 'factcheck', 'Les perles'),
@@ -7512,7 +7570,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('goodways.preuve.x2', 'goodways', 'Un chiffre, une date, une source que chacun peut ouvrir.'),
     ('goodways.preuve.x3', 'goodways', 'Une étude publiée compare avant et après, ou avec et sans.'),
     ('goodways.raconter.accord', 'goodways', 'Demandez l’accord des personnes avant de donner leur nom ou de montrer leur visage. Pas de visage d’enfant sans l’accord de ses parents.'),
-    ('goodways.raconter.amorce.ecole', 'goodways', 'À l’école,'),
+    ('goodways.raconter.amorce.ecole', 'goodways', 'À l’école,')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('goodways.raconter.amorce.quartier', 'goodways', 'Dans mon quartier,'),
     ('goodways.raconter.amorce.travail', 'goodways', 'Au travail,'),
     ('goodways.raconter.amorce.village', 'goodways', 'Au village,'),
@@ -7570,10 +7631,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('goodways.reprendre.quand', 'goodways', 'Quand commencez-vous ?'),
     ('goodways.reprendre.qui', 'goodways', 'Avec qui ?'),
     ('goodways.reprendre.titre', 'goodways', 'Je la reprends chez moi'),
-    ('goodways.reprendre.ville', 'goodways', 'Dans quelle ville ?')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('goodways.reprendre.ville', 'goodways', 'Dans quelle ville ?'),
     ('goodways.reprendre.ville_ex', 'goodways', 'Exemple : Montréal'),
     ('goodways.role.citoyen', 'goodways', 'Citoyen'),
     ('goodways.role.diaspora', 'goodways', 'Diaspora'),
@@ -8015,7 +8073,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('jeu.partie.reprise', 'jeu', 'L''épreuve précédente est restée sans réponse : elle a été comptée ainsi.'),
     ('jeu.partie.suivante', 'jeu', 'Épreuve suivante'),
     ('jeu.partie.voir_bilan', 'jeu', 'Voir le bilan'),
-    ('jeu.podium.alt_photo', 'jeu', 'Photo classée {rang}'),
+    ('jeu.podium.alt_photo', 'jeu', 'Photo classée {rang}')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('jeu.podium.jury', 'jeu', 'Choisie par le jury'),
     ('jeu.podium.taux', 'jeu', '{taux} % des duels gagnés sur {duels}'),
     ('jeu.podium.titre', 'jeu', 'Podium'),
@@ -8073,10 +8134,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('jeu.resultats_defi.titre_jour', 'jeu', 'Défi du {jour}'),
     ('jeu.resultats_defi.titre_semaine', 'jeu', 'Défi de la semaine du {jour}'),
     ('jeu.resultats_defi.votre_resultat', 'jeu', 'Votre résultat : {resultat} en {duree}, sur {n} participant. | Votre résultat : {resultat} en {duree}, sur {n} participant. | Votre résultat : {resultat} en {duree}, sur {n} participants.'),
-    ('jeu.resume_joueur.aucun_pays', 'jeu', 'Votre profil n''indique aucun pays : vous ne jouez pour aucun pays au Championship.')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('jeu.resume_joueur.aucun_pays', 'jeu', 'Votre profil n''indique aucun pays : vous ne jouez pour aucun pays au Championship.'),
     ('jeu.resume_joueur.aucune_saison', 'jeu', 'Aucune saison n''est en cours : votre score s''ajoute à votre total, sans classement.'),
     ('jeu.resume_joueur.completer_profil', 'jeu', 'Compléter mon profil'),
     ('jeu.resume_joueur.gain_fige', 'jeu', 'Ce que vous avez déjà gagné reste au pays que vous aviez alors.'),
@@ -8518,7 +8576,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.copie.personnelle', 'librafrica', 'Copie personnelle'),
     ('librafrica.copie.recu', 'librafrica', 'Ouvrir un fichier reçu'),
     ('librafrica.copie.refus.ailleurs', 'librafrica', 'Refusé. Cette copie appartient à une autre personne ou à un autre appareil.'),
-    ('librafrica.copie.refus.connexion', 'librafrica', 'Connectez-vous à votre compte pour ouvrir cette copie.'),
+    ('librafrica.copie.refus.connexion', 'librafrica', 'Connectez-vous à votre compte pour ouvrir cette copie.')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.copie.refus.fermee', 'librafrica', 'Cette copie est fermée. L’auteur l’a refermée, ou vous l’avez gardée sur un autre appareil.'),
     ('librafrica.copie.refus.illisible', 'librafrica', 'Ce fichier n’est pas une copie de Librafrica.'),
     ('librafrica.copie.refus.navigateur', 'librafrica', 'Ce navigateur ne permet pas la copie protégée.'),
@@ -8576,10 +8637,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.depot.commandee', 'librafrica', 'Qui l’a commandée ?'),
     ('librafrica.depot.commandee_place', 'librafrica', 'Un ministère, une mairie, une agence'),
     ('librafrica.depot.comment', 'librafrica', 'Comment le donnez-vous ?'),
-    ('librafrica.depot.confirmer', 'librafrica', 'Confirmer')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('librafrica.depot.confirmer', 'librafrica', 'Confirmer'),
     ('librafrica.depot.conseille', 'librafrica', 'Conseillé'),
     ('librafrica.depot.continuer', 'librafrica', 'Continuer'),
     ('librafrica.depot.copie', 'librafrica', 'Message copié'),
@@ -9021,7 +9079,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.partage.deja_lu', 'librafrica', 'Déjà lu'),
     ('librafrica.partage.donner_lignes', 'librafrica', 'Donner mes trois lignes'),
     ('librafrica.partage.finie', 'librafrica', 'Tout est lu. Voici ce que le groupe en retient.'),
-    ('librafrica.partage.invitation', 'librafrica', 'Nous lisons un travail à plusieurs. Il te revient une part.'),
+    ('librafrica.partage.invitation', 'librafrica', 'Nous lisons un travail à plusieurs. Il te revient une part.')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.partage.inviter', 'librafrica', 'Inviter des lecteurs'),
     ('librafrica.partage.jour_venu', 'librafrica', 'Le jour venu, le groupe se retrouve en direct sur Africalive, avec l’auteur s’il accepte.'),
     ('librafrica.partage.jusqu', 'librafrica', 'Elle est à vous jusqu’au {date}. Après, un autre lecteur peut la reprendre.'),
@@ -9079,10 +9140,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('librafrica.projets.a_reprendre', 'librafrica', 'À reprendre'),
     ('librafrica.projets.annee', 'librafrica', 'Année'),
     ('librafrica.projets.annoncee', 'librafrica', 'C’est annoncé. Les territoires qui préparent la même étude sont prévenus.'),
-    ('librafrica.projets.annoncer', 'librafrica', 'Annoncer mon projet')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('librafrica.projets.annoncer', 'librafrica', 'Annoncer mon projet'),
     ('librafrica.projets.annonces', 'librafrica', 'Projets annoncés'),
     ('librafrica.projets.aucune', 'librafrica', 'Aucune étude partagée pour l’instant'),
     ('librafrica.projets.aucune_texte', 'librafrica', 'Demandez avant de commencer. Un pays ou une ville l’a peut-être dans un tiroir.'),
@@ -9524,7 +9582,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('marche.carte.verifie_aide', 'marche', 'inscrit à l''annuaire AfroZmarket'),
     ('marche.categories.agriculture', 'marche', 'Agriculture'),
     ('marche.categories.electronique', 'marche', 'Électronique'),
-    ('marche.categories.formation', 'marche', 'Formation'),
+    ('marche.categories.formation', 'marche', 'Formation')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('marche.categories.immobilier', 'marche', 'Immobilier'),
     ('marche.categories.informatique', 'marche', 'Informatique'),
     ('marche.categories.tout', 'marche', 'Toutes les catégories'),
@@ -9582,10 +9643,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('marche.erreurs.modification', 'marche', 'Erreur lors de la modification'),
     ('marche.erreurs.modification_impossible', 'marche', 'Modification impossible'),
     ('marche.erreurs.publication', 'marche', 'Erreur lors de la publication'),
-    ('marche.erreurs.reseau', 'marche', 'Erreur réseau')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('marche.erreurs.reseau', 'marche', 'Erreur réseau'),
     ('marche.erreurs.retirer_favori', 'marche', 'Impossible de retirer des favoris'),
     ('marche.erreurs.retirer_photo', 'marche', 'Impossible de retirer la photo'),
     ('marche.erreurs.suppression_impossible', 'marche', 'Suppression impossible'),
@@ -10027,7 +10085,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.mes_supports.grille_sans_programme', 'media', 'Ce support n''a encore aucun programme : créez-en un avant de bâtir sa grille.'),
     ('media.mes_supports.masquer_episodes', 'media', 'Masquer les épisodes'),
     ('media.mes_supports.mes_invitations', 'media', 'Mes invitations'),
-    ('media.mes_supports.nouveau_programme', 'media', 'Nouveau programme'),
+    ('media.mes_supports.nouveau_programme', 'media', 'Nouveau programme')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.mes_supports.page_publique', 'media', 'Voir la page publique'),
     ('media.mes_supports.periodicite', 'media', 'Périodicité'),
     ('media.mes_supports.periodicite_aide', 'media', 'Elle sert à vous alerter d''une échéance sans épisode, pas à décider de la diffusion.'),
@@ -10085,10 +10146,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('media.page_episode.episode_numero', 'media', 'Épisode {n}'),
     ('media.page_episode.introuvable', 'media', 'Émission introuvable'),
     ('media.page_episode.introuvable_texte', 'media', 'Cette émission n’existe pas, ou elle a été retirée de l’antenne.'),
-    ('media.page_episode.production', 'media', 'Production :')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('media.page_episode.production', 'media', 'Production :'),
     ('media.page_episode.voir_programme', 'media', 'Voir le programme'),
     ('media.page_invitations.acceptee', 'media', 'Invitation acceptée.'),
     ('media.page_invitations.expiree', 'media', 'Cette invitation a expiré le {date} ; il n’est plus possible d’y répondre.'),
@@ -10530,7 +10588,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('menu.engager.organisation', 'menu', 'Vous représentez une organisation ?'),
     ('menu.engager.organisation_aide', 'menu', 'Rejoignez notre réseau de partenaires.'),
     ('menu.engager.partenaire', 'menu', 'Devenir partenaire'),
-    ('menu.engager.sur', 'menu', 'Le cœur d’AfricanS'),
+    ('menu.engager.sur', 'menu', 'Le cœur d’AfricanS')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('menu.engager.titre', 'menu', 'S’engager'),
     ('menu.explorer.fermer', 'menu', 'Retirer {application} d’Explorer'),
     ('menu.explorer.titre', 'menu', 'Explorer'),
@@ -10588,10 +10649,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('opportunite.carte_afrique.rang.deuxieme', 'opportunite', '2e'),
     ('opportunite.carte_afrique.rang.onze_vingt_cinq', 'opportunite', 'Rangs 11 à 25'),
     ('opportunite.carte_afrique.rang.podium', 'opportunite', 'Podium'),
-    ('opportunite.carte_afrique.rang.premier', 'opportunite', '1er')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('opportunite.carte_afrique.rang.premier', 'opportunite', '1er'),
     ('opportunite.carte_afrique.rang.quatre_dix', 'opportunite', 'Rangs 4 à 10'),
     ('opportunite.carte_afrique.rang.troisieme', 'opportunite', '3e'),
     ('opportunite.carte_site.avis', 'opportunite', 'aucun avis | {n} avis | {n} avis'),
@@ -11033,7 +11091,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('profil.fiche.entrer_contact', 'profil', 'Entrer en contact'),
     ('profil.fiche.envoyer_message', 'profil', 'Envoyer un message'),
     ('profil.fiche.erreur_partage', 'profil', 'Erreur lors du partage. Veuillez réessayer.'),
-    ('profil.fiche.erreur_signalement', 'profil', 'Erreur lors du signalement. Veuillez réessayer.'),
+    ('profil.fiche.erreur_signalement', 'profil', 'Erreur lors du signalement. Veuillez réessayer.')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('profil.fiche.experience', 'profil', 'Expérience'),
     ('profil.fiche.introuvable', 'profil', 'Profil introuvable'),
     ('profil.fiche.introuvable_texte', 'profil', 'Ce profil n''existe pas ou n''est pas visible publiquement.'),
@@ -11091,10 +11152,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('projets.filtres.budgets.tous', 'projets', 'Tous les budgets'),
     ('projets.filtres.duree', 'projets', 'Durée du projet'),
     ('projets.filtres.durees.court', 'projets', 'Court terme (< 6 mois)'),
-    ('projets.filtres.durees.long', 'projets', 'Long terme (> 24 mois)')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('projets.filtres.durees.long', 'projets', 'Long terme (> 24 mois)'),
     ('projets.filtres.durees.moyen', 'projets', 'Moyen terme (6-24 mois)'),
     ('projets.filtres.durees.toutes', 'projets', 'Toutes les durées'),
     ('projets.filtres.reinitialiser_filtres', 'projets', 'Réinitialiser les filtres'),
@@ -11536,7 +11594,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('sabbatique.types_programme.hors_afrique', 'sabbatique', 'Hors Afrique vers Afrique'),
     ('sabbatique.types_programme.interafricain', 'sabbatique', 'Interafricain'),
     ('sabbatique.types_programme.tous', 'sabbatique', 'Tous les programmes'),
-    ('social.amis.accepter', 'social', 'Accepter'),
+    ('social.amis.accepter', 'social', 'Accepter')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('social.amis.amis_depuis', 'social', 'Amis depuis le {date}'),
     ('social.amis.bloque_le', 'social', 'Bloqué le {date}'),
     ('social.amis.bloquer', 'social', 'Bloquer'),
@@ -11594,10 +11655,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('social.appel.erreurs.plus_disponible', 'social', 'Cet appel n''est plus disponible.'),
     ('social.appel.fermer_discussion', 'social', 'Fermer la discussion'),
     ('social.appel.glisser_deplacer', 'social', 'Glissez pour déplacer la fenêtre'),
-    ('social.appel.glisser_redimensionner', 'social', 'Glissez pour redimensionner')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('social.appel.glisser_redimensionner', 'social', 'Glissez pour redimensionner'),
     ('social.appel.ouvrir_discussion', 'social', 'Ouvrir la discussion'),
     ('social.appel.partager_ecran', 'social', 'Partager mon écran'),
     ('social.appel.plein_ecran', 'social', 'Plein écran'),
@@ -12039,7 +12097,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('themes.noms.transport_aerien', 'themes', 'Transport aérien'),
     ('themes.noms.transports_routiers', 'themes', 'Transports routiers'),
     ('themes.noms.urbanisation_villes_durables', 'themes', 'Urbanisation et villes durables'),
-    ('themes.noms.valeurs_africaines', 'themes', 'Valeurs africaines'),
+    ('themes.noms.valeurs_africaines', 'themes', 'Valeurs africaines')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('themes.page.aucun', 'themes', 'Aucun thème ne correspond à votre recherche.'),
     ('themes.page.conseil', 'themes', 'Une bonne vidéo montre le problème, la solution pas à pas et le résultat obtenu, puis dit où et comment la reproduire.'),
     ('themes.page.intro', 'themes', 'Chaque idée est un sujet de vidéo courte, d’une à cinq minutes, que chacun peut filmer et publier : citoyen, professionnel, association, élu ou membre de la diaspora.'),
@@ -12097,10 +12158,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('universite.decouverte.valeurs_titre', 'universite', 'Nos valeurs'),
     ('universite.decouverte.vision_texte', 'universite', 'Devenir la référence de l''éducation numérique en Afrique, en créant un pont entre les meilleures institutions académiques du continent et les apprenants de la diaspora.'),
     ('universite.decouverte.vision_titre', 'universite', 'Notre vision'),
-    ('universite.detail.acces_en_ligne', 'universite', 'Accès en ligne')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('universite.detail.acces_en_ligne', 'universite', 'Accès en ligne'),
     ('universite.detail.autres_intervenants', 'universite', 'D''autres intervenants pourront être annoncés d''ici au démarrage.'),
     ('universite.detail.certifiante', 'universite', 'Certifiante'),
     ('universite.detail.evaluation_finale', 'universite', 'Évaluation finale'),
@@ -12542,7 +12600,10 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('vidafrica.contribuer.aucun_segment', 'vidafrica', 'Aucun segment pour le moment.'),
     ('vidafrica.contribuer.aucune_piste', 'vidafrica', 'Vous n''avez pas encore contribué de piste pour cette vidéo.'),
     ('vidafrica.contribuer.capturer_position', 'vidafrica', 'Capturer la position actuelle de la vidéo'),
-    ('vidafrica.contribuer.choisir_langue', 'vidafrica', 'Choisir une langue…'),
+    ('vidafrica.contribuer.choisir_langue', 'vidafrica', 'Choisir une langue…')
+ON CONFLICT (cle) DO NOTHING;
+
+INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('vidafrica.contribuer.confirmer_suppression_piste', 'vidafrica', 'Supprimer cette piste de sous-titres ?'),
     ('vidafrica.contribuer.confirmer_suppression_segment', 'vidafrica', 'Supprimer ce segment ?'),
     ('vidafrica.contribuer.confirmer_suppression_timings', 'vidafrica', 'Supprimer les timings mot de ce segment ?'),
@@ -12600,10 +12661,7 @@ INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
     ('vidafrica.langues.lingala', 'vidafrica', 'Lingala'),
     ('vidafrica.langues.mandarin', 'vidafrica', 'Mandarin'),
     ('vidafrica.langues.peul', 'vidafrica', 'Peul'),
-    ('vidafrica.langues.portugais', 'vidafrica', 'Portugais')
-ON CONFLICT (cle) DO NOTHING;
-
-INSERT INTO shared.cle_traduction (cle, module, valeur_source) VALUES
+    ('vidafrica.langues.portugais', 'vidafrica', 'Portugais'),
     ('vidafrica.langues.swahili', 'vidafrica', 'Swahili'),
     ('vidafrica.langues.wolof', 'vidafrica', 'Wolof'),
     ('vidafrica.langues.yoruba', 'vidafrica', 'Yoruba'),
@@ -29428,7 +29486,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.video.sous_titres_enregistres', 'ar', 'الترجمات المصاحبة المحفوظة')
 ON CONFLICT (cle, langue_code) DO NOTHING;
 
--- ── Traductions : en (12578) ───────────────────────────────────────────────
+-- ── Traductions : en (12636) ───────────────────────────────────────────────
 INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('accueil.a_propos.partenaires_vide', 'en', 'Does your organisation support Africa and its diaspora? Propose a partnership: the team will reply.'),
     ('accueil.a_propos.titre', 'en', 'About AfricanS'),
@@ -30278,8 +30336,12 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('africantives.publier.telephone', 'en', 'Phone'),
     ('africantives.publier.territoire_choisir', 'en', 'Select a territory'),
     ('africantives.publier.titre', 'en', 'Publish my initiative'),
+    ('afroconnect.accueil.autre_pays', 'en', 'Another country'),
     ('afroconnect.accueil.avis', 'en', 'notice online | notices online'),
+    ('afroconnect.accueil.changer_pays', 'en', 'Change country'),
     ('afroconnect.accueil.chapo', 'en', 'In Africa, the Caribbean, the Americas: a friend, a neighbour, a brother.'),
+    ('afroconnect.accueil.compte_sans_pays', 'en', 'Your account has no country yet. Choose one here.'),
+    ('afroconnect.accueil.du_compte', 'en', 'Use my AfricanS account'),
     ('afroconnect.accueil.du_jour', 'en', 'Face of the day'),
     ('afroconnect.accueil.essayez', 'en', 'Try:'),
     ('afroconnect.accueil.et_vous', 'en', 'What if you were the one being looked for?'),
@@ -30296,8 +30358,11 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.accueil.moment', 'en', 'Take a moment'),
     ('afroconnect.accueil.moment_t', 'en', 'Play, remember, pass on: choose an activity.'),
     ('afroconnect.accueil.parcourez', 'en', 'Browse the notices. You may recognise someone.'),
+    ('afroconnect.accueil.passer', 'en', 'Skip this question'),
+    ('afroconnect.accueil.premier_avis', 'en', 'Write the first notice'),
     ('afroconnect.accueil.quel_pays', 'en', 'Which country is dear to you?'),
     ('afroconnect.accueil.quel_pays_t', 'en', 'Your answer helps us show you first what matters to you. It stays on this device.'),
+    ('afroconnect.accueil.remonter', 'en', 'Go back in time'),
     ('afroconnect.accueil.rencontre', 'en', 'Love at first sight, never seen again?'),
     ('afroconnect.accueil.rencontre_go', 'en', 'Tell my encounter'),
     ('afroconnect.accueil.rencontre_t', 'en', 'A glance on a platform, a dance at a wedding. Tell that moment: the other person may be looking for it too.'),
@@ -30307,6 +30372,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.accueil.tout_voir', 'en', 'See everyone'),
     ('afroconnect.accueil.toutes', 'en', 'All activities'),
     ('afroconnect.accueil.toutes_perso', 'en', 'See all of them'),
+    ('afroconnect.accueil.voir_avis', 'en', 'See the notices'),
     ('afroconnect.accueil.voir_pays', 'en', 'See the notices: {pays} | See the notice: {pays} | See the {n} notices: {pays}'),
     ('afroconnect.activites.chapo', 'en', 'Eight ways to remember, play and find someone.'),
     ('afroconnect.activites.cles', 'en', 'My keys'),
@@ -30424,7 +30490,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.annoncer.p1', 'en', 'The person'),
     ('afroconnect.annoncer.p2', 'en', 'Their face'),
     ('afroconnect.annoncer.p2r', 'en', 'The setting'),
-    ('afroconnect.annoncer.p3', 'en', 'The place'),
+    ('afroconnect.annoncer.p3', 'en', 'The place')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.annoncer.p4', 'en', 'Your words'),
     ('afroconnect.annoncer.pays', 'en', 'Country'),
     ('afroconnect.annoncer.photo', 'en', 'Do you have a photo?'),
@@ -30432,10 +30501,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.annoncer.photo_elle_t', 'en', 'It will be blurred for everyone: this person has not given consent.'),
     ('afroconnect.annoncer.photo_moi', 'en', 'Me, back then'),
     ('afroconnect.annoncer.photo_moi_t', 'en', 'It will be shown as is: it’s you.'),
-    ('afroconnect.annoncer.photo_refusee', 'en', 'Choose a JPEG, PNG or WebP image of 8 MB at most.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('afroconnect.annoncer.photo_refusee', 'en', 'Choose a JPEG, PNG or WebP image of 8 MB at most.'),
     ('afroconnect.annoncer.photo_t', 'en', 'Even an old one, even a group one. It is not required.'),
     ('afroconnect.annoncer.prenom', 'en', 'First name'),
     ('afroconnect.annoncer.pret_merci', 'en', 'Your thank-you is ready.'),
@@ -30508,7 +30574,6 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.avis.peut_etre', 'en', 'You may know them'),
     ('afroconnect.avis.prevenu', 'en', 'Noted. We will let you know.'),
     ('afroconnect.avis.qui', 'en', 'Who would you like to find?'),
-    ('afroconnect.avis.reactions', 'en', '{n} reaction | {n} reactions'),
     ('afroconnect.avis.rencontre_note', 'en', 'Nobody is described here.'),
     ('afroconnect.avis.retrouves', 'en', 'Found'),
     ('afroconnect.avis.titre', 'en', 'Being looked for'),
@@ -30516,9 +30581,9 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.avis.tous_pays', 'en', 'All countries'),
     ('afroconnect.avis.trouves', 'en', '{n} notice found. | {n} notices found.'),
     ('afroconnect.avis.visages', 'en', 'Faces'),
+    ('afroconnect.baobab.a_vous', 'en', 'Your turn: who is it?'),
     ('afroconnect.baobab.absente', 'en', 'This page is not online'),
     ('afroconnect.baobab.accomplissements', 'en', 'Their achievements'),
-    ('afroconnect.baobab.afripulse', 'en', 'Explore: {pays}'),
     ('afroconnect.baobab.allie', 'en', 'An ally'),
     ('afroconnect.baobab.arbre', 'en', 'Back to the tree'),
     ('afroconnect.baobab.aussi', 'en', 'Also worth seeing'),
@@ -30529,6 +30594,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.baobab.deposer', 'en', 'Leave it here'),
     ('afroconnect.baobab.epoque', 'en', 'Period'),
     ('afroconnect.baobab.ex', 'en', 'Dakar, Miriam Makeba, tontine…'),
+    ('afroconnect.baobab.explorer', 'en', 'Explore the country in Afripulse'),
     ('afroconnect.baobab.garde_lieu', 'en', 'Key kept'),
     ('afroconnect.baobab.garde_personnalite', 'en', 'You admire them'),
     ('afroconnect.baobab.garde_pratique', 'en', 'In your basket'),
@@ -30555,12 +30621,25 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.baobab.o_bien', 'en', 'What it brings'),
     ('afroconnect.baobab.o_quoi', 'en', 'Live it'),
     ('afroconnect.baobab.pas_souvenir', 'en', 'No memories from the {d}s yet. Yours will be the first.'),
+    ('afroconnect.baobab.pays_t', 'en', 'Its places of memory, its know-how, its great figures.'),
     ('afroconnect.baobab.personnalite', 'en', 'I admire'),
     ('afroconnect.baobab.personnalite_c', 'en', 'Achievements that mattered to Africans and people of African descent.'),
     ('afroconnect.baobab.personnalite_t', 'en', 'Those who mattered'),
+    ('afroconnect.baobab.photo_credit', 'en', 'Give the photo’s author and rights.'),
+    ('afroconnect.baobab.photo_droits', 'en', 'Author and rights'),
+    ('afroconnect.baobab.photo_droits_ex', 'en', 'Author’s name, licence'),
+    ('afroconnect.baobab.photo_envoyer', 'en', 'Send for approval'),
+    ('afroconnect.baobab.photo_manque', 'en', 'Choose a photo.'),
+    ('afroconnect.baobab.photo_merci', 'en', 'Thank you. The team will look at your photo before showing it.'),
+    ('afroconnect.baobab.photo_par', 'en', 'Photo: {nom}'),
+    ('afroconnect.baobab.photo_proposer', 'en', 'Suggest a photo'),
+    ('afroconnect.baobab.photo_t', 'en', 'A copyright-free photo, or one whose author agrees. The AfricanS team approves it before showing it.'),
+    ('afroconnect.baobab.pour_vous', 'en', 'What about you?'),
+    ('afroconnect.baobab.pour_vous_t', 'en', 'How did you discover this person, and what have they brought you?'),
     ('afroconnect.baobab.pratique', 'en', 'I practise'),
     ('afroconnect.baobab.pratique_c', 'en', 'Gestures from here and the diaspora, to live and pass on.'),
     ('afroconnect.baobab.pratique_t', 'en', 'Gestures that are passed on'),
+    ('afroconnect.baobab.reconnaitre', 'en', 'Can you recognise them?'),
     ('afroconnect.baobab.relu', 'en', 'The team reads every memory before it appears.'),
     ('afroconnect.baobab.sans_nom', 'en', 'No last names or numbers.'),
     ('afroconnect.baobab.savoir', 'en', 'Learn more'),
@@ -30605,6 +30684,8 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.baobab.vide_t', 'en', 'The team checks each page before it appears. You can already suggest one.'),
     ('afroconnect.baobab.vivre', 'en', 'How they keep it alive'),
     ('afroconnect.baobab.votre_lieu', 'en', 'Share a memory of this place, {d}s.'),
+    ('afroconnect.baobab.votre_mot', 'en', 'Your words'),
+    ('afroconnect.baobab.votre_mot_ex', 'en', 'My grandfather often spoke of them…'),
     ('afroconnect.baobab.votre_pratique', 'en', 'How did you live it, {d}s?'),
     ('afroconnect.baobab.votre_souvenir', 'en', 'Your memory'),
     ('afroconnect.barre.activites', 'en', 'Activities'),
@@ -30630,7 +30711,9 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.cap.suivante', 'en', 'Next town'),
     ('afroconnect.cap.touchez', 'en', 'Tap its country on the map, or choose it here.'),
     ('afroconnect.cap.valider', 'en', 'Confirm'),
-    ('afroconnect.carte.agrandir', 'en', 'Enlarge the map'),
+    ('afroconnect.carte.agrandir_court', 'en', 'Enlarge'),
+    ('afroconnect.carte.moins', 'en', 'Zoom out'),
+    ('afroconnect.carte.plus', 'en', 'Zoom in'),
     ('afroconnect.carte.titre', 'en', 'Where people are looked for'),
     ('afroconnect.carte.vide', 'en', 'No notices on the map yet.'),
     ('afroconnect.cles.aucun', 'en', 'No places online yet'),
@@ -30670,9 +30753,13 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.commun.suivant', 'en', 'Next'),
     ('afroconnect.commun.supprimer', 'en', 'Delete'),
     ('afroconnect.commun.tous', 'en', 'All'),
+    ('afroconnect.croisees.accord', 'en', 'Your friends in common count too'),
+    ('afroconnect.croisees.accord_t', 'en', 'Several friends in common, and you may have known each other. With your consent, we take them into account. Each of you sees how many, never their names.'),
     ('afroconnect.croisees.ami', 'en', 'Add as a friend'),
+    ('afroconnect.croisees.amis_communs', 'en', '{n} friend in common | {n} friends in common'),
     ('afroconnect.croisees.bonjour_fait', 'en', 'Your request has been sent.'),
     ('afroconnect.croisees.chapo', 'en', 'You were in the same places. You only see what you share.'),
+    ('afroconnect.croisees.chapo_amis', 'en', 'Same places or friends in common. You only see what you share.'),
     ('afroconnect.croisees.ecartee', 'en', 'This person will not be suggested again.'),
     ('afroconnect.croisees.envoyee', 'en', 'Request sent'),
     ('afroconnect.croisees.epoque_lieu', 'en', 'Same town, same time'),
@@ -30685,6 +30772,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.croisees.n1', 'en', 'Possible'),
     ('afroconnect.croisees.n2', 'en', 'Likely'),
     ('afroconnect.croisees.n3', 'en', 'Very likely'),
+    ('afroconnect.croisees.par_amis', 'en', 'Friends in common'),
     ('afroconnect.croisees.pas', 'en', 'I do not know {nom}'),
     ('afroconnect.croisees.suite', 'en', 'See {n} more'),
     ('afroconnect.croisees.suite_lieu', 'en', 'Same place, different years'),
@@ -30799,6 +30887,8 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.deux.toutes', 'en', 'All my matches'),
     ('afroconnect.deux.vide', 'en', 'No matches yet'),
     ('afroconnect.deux.vide_t', 'en', 'Leave a place and a year: that is how two stories meet.'),
+    ('afroconnect.donnees.a_amis', 'en', 'Count our friends in common'),
+    ('afroconnect.donnees.a_amis_t', 'en', 'Show how many friends we share, never their names, to those who agree too.'),
     ('afroconnect.donnees.a_croisement', 'en', 'Cross my road'),
     ('afroconnect.donnees.a_croisement_t', 'en', 'Show what I share with those who were in the same places.'),
     ('afroconnect.donnees.a_messages', 'en', 'Keep me informed'),
@@ -30830,6 +30920,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.donnees.mot', 'en', 'ERASE'),
     ('afroconnect.donnees.pause', 'en', 'Pause everything'),
     ('afroconnect.donnees.pause_t', 'en', 'Your places and notices become private at once. Resume whenever you like.'),
+    ('afroconnect.donnees.q_amis', 'en', 'Number of friends in common'),
     ('afroconnect.donnees.q_commun', 'en', 'Place and years in common'),
     ('afroconnect.donnees.q_contact', 'en', 'Phone, address, email'),
     ('afroconnect.donnees.q_messages', 'en', 'Messages'),
@@ -30902,7 +30993,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.etapes.ville_residence_q', 'en', 'Where do you live today?'),
     ('afroconnect.fiche.absente', 'en', 'This notice is no longer online'),
     ('afroconnect.fiche.absente_t', 'en', 'It may have been removed by the person who posted it.'),
-    ('afroconnect.fiche.aider_autre', 'en', 'Help someone else'),
+    ('afroconnect.fiche.aider_autre', 'en', 'Help someone else')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.fiche.b_partages', 'en', '{n} share | {n} shares'),
     ('afroconnect.fiche.b_rien', 'en', 'Nothing yet. Share it: it is often a friend of a friend who knows.'),
     ('afroconnect.fiche.b_suivis', 'en', '{n} person follows this notice | {n} people follow this notice'),
@@ -30935,10 +31029,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.fiche.me_concerne', 'en', 'This notice is about me'),
     ('afroconnect.fiche.moment', 'en', 'Moment'),
     ('afroconnect.fiche.motif', 'en', 'Reason'),
-    ('afroconnect.fiche.ne_plus_suivre', 'en', 'Unfollow')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('afroconnect.fiche.ne_plus_suivre', 'en', 'Unfollow'),
     ('afroconnect.fiche.par', 'en', 'Posted'),
     ('afroconnect.fiche.personne_decrit', 'en', 'Nobody is described here. Contact opens only if you both tell the same moment.'),
     ('afroconnect.fiche.precisez', 'en', 'Add details if you wish'),
@@ -31067,6 +31158,8 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.liens.voisins_t', 'en', 'A yard, a street, a neighbourhood'),
     ('afroconnect.liens.voyageurs', 'en', 'Travellers'),
     ('afroconnect.liens.voyageurs_t', 'en', 'A bus, a boat, a shared road'),
+    ('afroconnect.merci.a_vous', 'en', 'And you, who would you thank?'),
+    ('afroconnect.merci.a_vous_t', 'en', 'A meal, a roof, a word. Tell us about it.'),
     ('afroconnect.merci.age', 'en', 'Your age at the time'),
     ('afroconnect.merci.ajouter', 'en', 'Add the place and year'),
     ('afroconnect.merci.ans', 'en', '{n} years old'),
@@ -31128,6 +31221,9 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.merci.titre', 'en', 'A thank-you still waiting'),
     ('afroconnect.merci.vide', 'en', 'No thank-yous yet. Yours will be the first.'),
     ('afroconnect.merci.votre', 'en', 'Your thank-you'),
+    ('afroconnect.messagerie.en_commun', 'en', 'In common:'),
+    ('afroconnect.messagerie.personne', 'en', 'No one yet. The more places you share, the more faces appear.'),
+    ('afroconnect.messagerie.raconter', 'en', 'Tell my route'),
     ('afroconnect.miens.chapo', 'en', 'The leads you received, and everything that moves.'),
     ('afroconnect.miens.e_actif', 'en', 'Online'),
     ('afroconnect.miens.e_cloture', 'en', 'Closed'),
@@ -31165,8 +31261,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.phrase.questions', 'en', 'Answer questions instead'),
     ('afroconnect.phrase.reconnues', 'en', '{n} stop recognised | {n} stops recognised'),
     ('afroconnect.phrase.rien', 'en', 'Write at least one place.'),
+    ('afroconnect.phrase.sans_annee', 'en', 'Add the year of each event.'),
     ('afroconnect.phrase.sans_pays', 'en', 'Add a country for each stop.'),
     ('afroconnect.phrase.sans_ville', 'en', 'Add a town for each stop.'),
+    ('afroconnect.phrase.separez', 'en', 'Separate two stages with a full stop or a semicolon.'),
     ('afroconnect.phrase.titre', 'en', 'Tell your road'),
     ('afroconnect.phrase.voir', 'en', 'See an example'),
     ('afroconnect.phrase.voix', 'en', 'The microphone uses your browser’s speech service. We do not keep your voice.'),
@@ -31252,6 +31350,8 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.quisuis.premier', 'en', 'Well done, right the first time.'),
     ('afroconnect.quisuis.qui', 'en', 'Who is it?'),
     ('afroconnect.quisuis.vide', 'en', 'The people you recognise will appear here.'),
+    ('afroconnect.rencontres.a_vous', 'en', 'And your moment?'),
+    ('afroconnect.rencontres.a_vous_t', 'en', 'Three taps are enough, no name needed.'),
     ('afroconnect.rencontres.adultes', 'en', 'Adults only.'),
     ('afroconnect.rencontres.ajouter', 'en', 'Add the town and year'),
     ('afroconnect.rencontres.chapo', 'en', 'A platform, a wedding, a concert. Your eyes met, then life went on. That person may be thinking of you too.'),
@@ -31266,6 +31366,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.rencontres.modifier', 'en', 'You can change everything before posting.'),
     ('afroconnect.rencontres.moi', 'en', 'Maybe it was me'),
     ('afroconnect.rencontres.mur', 'en', 'What if one of these moments were yours?'),
+    ('afroconnect.rencontres.mur_t', 'en', 'Take your time reading. Someone may remember you.'),
     ('afroconnect.rencontres.o_concert', 'en', 'A concert, a party'),
     ('afroconnect.rencontres.o_concert_d', 'en', 'at a party'),
     ('afroconnect.rencontres.o_cours', 'en', 'Student days'),
@@ -31359,9 +31460,11 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.route.accord_origine', 'en', 'I agree that this place may be used to find my people'),
     ('afroconnect.route.accord_origine_t', 'en', 'It may reveal an origin. Without your consent, it stays private.'),
     ('afroconnect.route.accorder', 'en', 'I agree'),
+    ('afroconnect.route.ailleurs', 'en', 'Outside Africa'),
     ('afroconnect.route.ajouter', 'en', 'Add to my road'),
     ('afroconnect.route.annee', 'en', 'Year'),
     ('afroconnect.route.approx', 'en', 'A rough year is enough.'),
+    ('afroconnect.route.arreter', 'en', 'Stop'),
     ('afroconnect.route.arrivee', 'en', 'From'),
     ('afroconnect.route.autre', 'en', 'Another stop'),
     ('afroconnect.route.autre_t', 'en', 'A holiday village, a posting, an exile…'),
@@ -31373,39 +31476,55 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.route.commence', 'en', 'Your road starts here'),
     ('afroconnect.route.commencez', 'en', 'Start with one landmark. Faces appear when others have passed there.'),
     ('afroconnect.route.croise', 'en', 'Your road crossed theirs'),
+    ('afroconnect.route.debut', 'en', 'Start of the period'),
     ('afroconnect.route.depart', 'en', 'Until'),
     ('afroconnect.route.dessine', 'en', 'Your road takes shape'),
+    ('afroconnect.route.deux', 'en', 'Move both markers to choose your period'),
     ('afroconnect.route.elargir', 'en', 'Widen the period or choose another place. You can also invite those who were there.'),
     ('afroconnect.route.en_pause', 'en', 'Your road is paused: nobody crosses you.'),
+    ('afroconnect.route.envoyer', 'en', 'Send my route'),
     ('afroconnect.route.ex_ville', 'en', 'Tiassalé'),
+    ('afroconnect.route.fin', 'en', 'End of the period'),
     ('afroconnect.route.glissez', 'en', 'Slide to choose a year'),
     ('afroconnect.route.ici', 'en', 'Your place'),
     ('afroconnect.route.liste', 'en', 'See the list'),
     ('afroconnect.route.manque', 'en', 'Is someone missing?'),
     ('afroconnect.route.manque_t', 'en', 'Someone has not joined yet: post a notice, others may know them.'),
     ('afroconnect.route.minutes', 'en', 'A few places are enough. You can hide one with a tap.'),
+    ('afroconnect.route.mode', 'en', 'One year or a period'),
     ('afroconnect.route.montree', 'en', 'This stop can be used for crossings again.'),
     ('afroconnect.route.montrer', 'en', 'Show'),
     ('afroconnect.route.ne', 'en', 'Year of birth'),
     ('afroconnect.route.notee', 'en', 'Stop saved.'),
-    ('afroconnect.route.notee_privee', 'en', 'Stop saved. It is private: nobody else sees it.'),
+    ('afroconnect.route.notee_privee', 'en', 'Stop saved. It is private: nobody else sees it.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('afroconnect.route.peut_etre', 'en', 'My route may have crossed yours:'),
     ('afroconnect.route.privee', 'en', 'Your road is private'),
     ('afroconnect.route.privee_t', 'en', 'With your consent, we show you those who were in the same places. They will only see the place and years in common.'),
     ('afroconnect.route.publier', 'en', 'Post a notice'),
     ('afroconnect.route.quelle', 'en', 'Which stop?'),
     ('afroconnect.route.qui', 'en', 'Who was there?'),
+    ('afroconnect.route.qui_a', 'en', 'Who was there: {lieu}'),
     ('afroconnect.route.raconter', 'en', 'Tell my road'),
     ('afroconnect.route.retiree', 'en', 'Stop removed.'),
     ('afroconnect.route.retirer', 'en', 'Remove'),
     ('afroconnect.route.retirer_q', 'en', 'Remove this stop?'),
+    ('afroconnect.route.revoir', 'en', 'Replay my life on the map'),
+    ('afroconnect.route.sans_trace', 'en', 'No one else has told this moment yet.'),
     ('afroconnect.route.tous_lieux', 'en', 'All my places'),
     ('afroconnect.route.toutes_annees', 'en', 'All years'),
+    ('afroconnect.route.traces', 'en', '{n} person was there, wherever they live today | {n} people were there, wherever they live today'),
     ('afroconnect.route.trouves', 'en', '{n} person | {n} people'),
+    ('afroconnect.route.une_annee', 'en', 'One year'),
     ('afroconnect.route.une_etape', 'en', 'Add a stop'),
+    ('afroconnect.route.une_periode', 'en', 'A period'),
     ('afroconnect.route.v1', 'en', 'Only the crossing is shown. Never the rest of your stops.'),
     ('afroconnect.route.v2', 'en', 'For today, only the country. No town, no neighbourhood.'),
     ('afroconnect.route.v3', 'en', 'Each stop hides with a tap, and the first word waits for two yeses.'),
     ('afroconnect.route.vide_an', 'en', 'Nothing that year'),
+    ('afroconnect.route.vide_periode', 'en', 'Nothing in this period'),
     ('afroconnect.route.village', 'en', 'Village or town'),
     ('afroconnect.route.ville', 'en', 'Town or village'),
     ('afroconnect.route.y_etaient', 'en', '{n} person was there | {n} people were there'),
@@ -31438,10 +31557,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afroconnect.taguer.n', 'en', '{n} friend tagged | {n} friends tagged'),
     ('afroconnect.taguer.pas_membre', 'en', 'My friend is not on AfricanS'),
     ('afroconnect.taguer.personne', 'en', 'No friend by that name.'),
-    ('afroconnect.taguer.qui_connait', 'en', 'Who might know this person?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('afroconnect.taguer.qui_connait', 'en', 'Who might know this person?'),
     ('afroconnect.taguer.qui_etait_la', 'en', 'Who may have been there?'),
     ('afroconnect.taguer.sans_ami', 'en', 'You have no friends on AfricanS yet.'),
     ('afroconnect.taguer.titre', 'en', 'Tag a friend'),
@@ -31883,7 +31999,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afrolang.rencontre.code_intro', 'en', 'The guide of a private meeting gives its code to the people they invite.'),
     ('afrolang.rencontre.code_perdu', 'en', 'The code is shown only when the meeting is opened. If you lost it, cancel the meeting and open another one.'),
     ('afrolang.rencontre.code_titre', 'en', 'Join with a code'),
-    ('afrolang.rencontre.code_une_fois', 'en', 'This code is shown only here, while this tab is open. Write it down.'),
+    ('afrolang.rencontre.code_une_fois', 'en', 'This code is shown only here, while this tab is open. Write it down.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afrolang.rencontre.code_valider', 'en', 'Join'),
     ('afrolang.rencontre.complet', 'en', 'Full'),
     ('afrolang.rencontre.connecter', 'en', 'Sign in to book'),
@@ -31941,10 +32060,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afrolang.ressources.statuts.refusee', 'en', 'Declined'),
     ('afrolang.ressources.statuts.retiree', 'en', 'Withdrawn'),
     ('afrolang.ressources.taille.ko', 'en', '{n} KB'),
-    ('afrolang.ressources.taille.mo', 'en', '{n} MB')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('afrolang.ressources.taille.mo', 'en', '{n} MB'),
     ('afrolang.ressources.taille.octets', 'en', '{n} B'),
     ('afrolang.ressources.types.accompagnateur', 'en', 'Mentor'),
     ('afrolang.ressources.types.document', 'en', 'Document'),
@@ -32386,7 +32502,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afrozmarket.commun.partager', 'en', 'Share'),
     ('afrozmarket.commun.pas_releve', 'en', 'not recorded'),
     ('afrozmarket.commun.photos', 'en', 'Wikimedia Commons photos, credited on each product page.'),
-    ('afrozmarket.commun.precedent', 'en', 'Back'),
+    ('afrozmarket.commun.precedent', 'en', 'Back')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afrozmarket.commun.premier_fournisseur', 'en', 'Main supplier: {pays}, {p}%'),
     ('afrozmarket.commun.quel_pays', 'en', 'Which country?'),
     ('afrozmarket.commun.quel_produit', 'en', 'Which product?'),
@@ -32444,10 +32563,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afrozmarket.compte.sallume', 'en', 'Green lights up when the verifier signs. You get a message.'),
     ('afrozmarket.compte.suspendu', 'en', 'Your market account is suspended'),
     ('afrozmarket.compte.suspendu_t', 'en', 'Several members reported it. An administrator is reviewing it: explain yourself here.'),
-    ('afrozmarket.compte.t_adm', 'en', 'A public body')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('afrozmarket.compte.t_adm', 'en', 'A public body'),
     ('afrozmarket.compte.t_ass', 'en', 'An association, other'),
     ('afrozmarket.compte.t_com', 'en', 'A business, a cooperative'),
     ('afrozmarket.compte.t_part', 'en', 'An individual'),
@@ -32889,7 +33005,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afrozmarket.investir.retour_b', 'en', 'Announce my project'),
     ('afrozmarket.investir.retour_t', 'en', 'Open or expand in a country'),
     ('afrozmarket.investir.role', 'en', 'What AfricanS does'),
-    ('afrozmarket.investir.role_1', 'en', 'AfricanS puts people in touch. It receives no money, guarantees no project and gives no financial advice.'),
+    ('afrozmarket.investir.role_1', 'en', 'AfricanS puts people in touch. It receives no money, guarantees no project and gives no financial advice.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afrozmarket.investir.role_2', 'en', 'Investing carries risk: you can lose what you put in.'),
     ('afrozmarket.investir.sans_promesse', 'en', 'Trade figures, not promises of gain.'),
     ('afrozmarket.investir.savoir', 'en', 'My trade'),
@@ -32947,10 +33066,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afrozmarket.jeux.equipe_complete', 'en', 'The team is complete. Talk to each other, then start the deal.'),
     ('afrozmarket.jeux.fois_plus', 'en', '{n} times more expensive: {ville}'),
     ('afrozmarket.jeux.garder', 'en', 'to keep your trophies.'),
-    ('afrozmarket.jeux.inviter', 'en', 'Invite')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('afrozmarket.jeux.inviter', 'en', 'Invite'),
     ('afrozmarket.jeux.laisser', 'en', 'Give up my place'),
     ('afrozmarket.jeux.manque', 'en', '{n} person missing. Do you know someone? | {n} people missing. Do you know someone?'),
     ('afrozmarket.jeux.meme_monnaie', 'en', 'Only towns with the same currency are compared.'),
@@ -33392,7 +33508,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afrozmarket.prudence.i2', 'en', 'Medicines, except by a licensed professional'),
     ('afrozmarket.prudence.i3', 'en', 'Ivory and protected species'),
     ('afrozmarket.prudence.i4', 'en', 'Antiquities and heritage objects'),
-    ('afrozmarket.prudence.i5', 'en', 'Drugs, and stolen or counterfeit goods'),
+    ('afrozmarket.prudence.i5', 'en', 'Drugs, and stolen or counterfeit goods')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afrozmarket.prudence.interdits', 'en', 'What is not sold here'),
     ('afrozmarket.prudence.m1', 'en', 'Hello, I have 20 tonnes of cashew in Korhogo. I can send you a sample and the cooperative’s papers.'),
     ('afrozmarket.prudence.m1_t', 'en', 'Sample and papers offered first: that is the right way.'),
@@ -33450,10 +33569,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('afrozmarket.publier.ex_mots', 'en', 'Tap an idea, or write your own'),
     ('afrozmarket.publier.ex_quantite', 'en', '20 tonnes'),
     ('afrozmarket.publier.ex_vend', 'en', 'Cashew nuts, 2026 harvest'),
-    ('afrozmarket.publier.gerer', 'en', 'Manage my listings')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('afrozmarket.publier.gerer', 'en', 'Manage my listings'),
     ('afrozmarket.publier.idees.cherche_1', 'en', 'Every month'),
     ('afrozmarket.publier.idees.cherche_2', 'en', 'Sample requested'),
     ('afrozmarket.publier.idees.cherche_3', 'en', 'Certified product'),
@@ -33895,7 +34011,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('amis.correspondance_page.acceptee', 'en', 'Match accepted!'),
     ('amis.correspondance_page.chargement', 'en', 'Loading match…'),
     ('amis.correspondance_page.confirmer_refus', 'en', 'Are you sure you want to decline this match? This cannot be undone.'),
-    ('amis.correspondance_page.introuvable_texte', 'en', 'This match does not exist or you do not have permission to view it.'),
+    ('amis.correspondance_page.introuvable_texte', 'en', 'This match does not exist or you do not have permission to view it.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('amis.correspondance_page.retour', 'en', 'Back to matches'),
     ('amis.correspondance_page.signalement_envoye', 'en', 'Report sent. Thank you for your help.'),
     ('amis.correspondance_page.sous_titre', 'en', 'Review the details and decide whether to accept or decline contact.'),
@@ -33953,10 +34072,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('amis.detail.choisir_coordonnees', 'en', 'Choose the contact details to share:'),
     ('amis.detail.confirmer_acceptation', 'en', 'Confirm acceptance'),
     ('amis.detail.contact_mutuel', 'en', 'Mutual contact'),
-    ('amis.detail.contacter_messagerie', 'en', 'Contact via internal messaging')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('amis.detail.contacter_messagerie', 'en', 'Contact via internal messaging'),
     ('amis.detail.coordonnees_partagees', 'en', 'Shared contact details'),
     ('amis.detail.creee_le', 'en', 'Match created on {date}'),
     ('amis.detail.dans_jours', 'en', '(in {n} days) | (in {n} day) | (in {n} days)'),
@@ -34398,7 +34514,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('arbre.fiche.ajouter_lien', 'en', 'Add a family link'),
     ('arbre.fiche.aucun_conjoint', 'en', 'No spouses recorded'),
     ('arbre.fiche.aucun_enfant', 'en', 'No children recorded'),
-    ('arbre.fiche.aucun_parent', 'en', 'No parents recorded'),
+    ('arbre.fiche.aucun_parent', 'en', 'No parents recorded')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('arbre.fiche.cette_fiche', 'en', 'This profile'),
     ('arbre.fiche.confirmer_suppression', 'en', 'Confirm deletion of {nom}?'),
     ('arbre.fiche.conjoints', 'en', 'Spouses'),
@@ -34456,10 +34575,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('arbre.index.ajouter_premiere', 'en', 'Add my first person'),
     ('arbre.index.arbre_vide', 'en', 'Your tree is empty'),
     ('arbre.index.arbre_vide_texte', 'en', 'Add your first person to start building your family tree.'),
-    ('arbre.index.decouvertes', 'en', 'Discoveries')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('arbre.index.decouvertes', 'en', 'Discoveries'),
     ('arbre.index.mon_espace', 'en', 'My space'),
     ('arbre.index.nouvelle_personne', 'en', 'New person'),
     ('arbre.index.pagination', 'en', '{debut}–{fin} of {total}'),
@@ -34901,7 +35017,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.liste.statistiques', 'en', 'Statistics'),
     ('centres.liste.titre_page', 'en', 'Afroculture: African and Afro-descendant cultural centres · AfricanS'),
     ('centres.modes.en_ligne', 'en', 'Online'),
-    ('centres.modes.hybride', 'en', 'Hybrid'),
+    ('centres.modes.hybride', 'en', 'Hybrid')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('centres.modes.presentiel', 'en', 'In-person exhibition'),
     ('centres.notifications.prioritaires', 'en', 'Receive priority notifications'),
     ('centres.notifications.titre', 'en', 'Subscribe to notifications'),
@@ -34959,10 +35078,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('codimoi.erreurs.chargement_commentaires', 'en', 'Error while loading comments'),
     ('codimoi.erreurs.chargement_posts', 'en', 'Error while loading posts'),
     ('codimoi.erreurs.creation_commentaire', 'en', 'Error while creating the comment'),
-    ('codimoi.erreurs.creation_post', 'en', 'Error while creating the post')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('codimoi.erreurs.creation_post', 'en', 'Error while creating the post'),
     ('codimoi.erreurs.post_introuvable', 'en', 'Post not found'),
     ('codimoi.erreurs.reaction', 'en', 'Error while reacting'),
     ('codimoi.erreurs.reseau', 'en', 'Network error'),
@@ -35404,7 +35520,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.cours_prive.modifier_code', 'en', 'Change code'),
     ('coquille.cours_prive.ouvrir_salle', 'en', 'Open my room'),
     ('coquille.cours_prive.protegee', 'en', 'Protected by a secret code'),
-    ('coquille.editeur.placeholder', 'en', 'Start writing your content...'),
+    ('coquille.editeur.placeholder', 'en', 'Start writing your content...')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.etapes.aria', 'en', 'Step {n}: {titre}'),
     ('coquille.etapes.position', 'en', 'Step {n} of {total}'),
     ('coquille.fenetre_apropos.applis', 'en', '{n} applications to act, learn and connect, in six families.'),
@@ -35462,10 +35581,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('coquille.fil_ariane.a_propos', 'en', 'About'),
     ('coquille.fil_ariane.about', 'en', 'About'),
     ('coquille.fil_ariane.actions', 'en', 'Actions'),
-    ('coquille.fil_ariane.africa_culture', 'en', 'Afroculture')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('coquille.fil_ariane.africa_culture', 'en', 'Afroculture'),
     ('coquille.fil_ariane.africain_afro_americain', 'en', 'Afrocult'),
     ('coquille.fil_ariane.africans', 'en', 'Africans'),
     ('coquille.fil_ariane.aria', 'en', 'Breadcrumb'),
@@ -35907,7 +36023,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forum.espaces.afrolang', 'en', 'Discover African languages and cultures through our language programme.'),
     ('evenements.forum.espaces.codimoi', 'en', 'Codify and pass on African knowledge: education, health, agriculture.'),
     ('evenements.forum.espaces.evenements', 'en', 'Join the community''s cultural events, workshops and meetups.'),
-    ('evenements.forum.espaces.evenements_titre', 'en', 'Events & workshops'),
+    ('evenements.forum.espaces.evenements_titre', 'en', 'Events & workshops')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.forum.meta_description', 'en', 'Codi-Moi, Afrolang and Africalive: the platform''s three meeting spaces.'),
     ('evenements.forum.sous_titre', 'en', 'Events & meetups'),
     ('evenements.forum.titre', 'en', 'Forum'),
@@ -35965,10 +36084,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('evenements.modal.choisir_territoire', 'en', 'Choose a territory'),
     ('evenements.modal.choisir_type', 'en', 'Choose a type'),
     ('evenements.modal.courriel_contact', 'en', 'Contact email'),
-    ('evenements.modal.courriel_placeholder', 'en', 'contact{''@''}example.org')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('evenements.modal.courriel_placeholder', 'en', 'contact{''@''}example.org'),
     ('evenements.modal.couverture', 'en', 'Cover image'),
     ('evenements.modal.debut_label', 'en', 'Start *'),
     ('evenements.modal.description_label', 'en', 'Description *'),
@@ -36410,7 +36526,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.duel.vous_defie', 'en', '{nom} challenges you to a duel'),
     ('factcheck.duel.vous_gagnez', 'en', 'You win the duel!'),
     ('factcheck.etat.arguments', 'en', 'Arguments'),
-    ('factcheck.etat.bientot', 'en', 'Coming to a game soon'),
+    ('factcheck.etat.bientot', 'en', 'Coming to a game soon')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.etat.corriger', 'en', 'To be corrected'),
     ('factcheck.etat.publie', 'en', 'Published'),
     ('factcheck.etat.refuse', 'en', 'Not accepted'),
@@ -36468,10 +36587,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('factcheck.jeux.pagne.court', 'en', 'The cloth'),
     ('factcheck.jeux.pagne.lancer', 'en', 'The cloth opens onto the answer.'),
     ('factcheck.jeux.pagne.nom', 'en', 'The cloth'),
-    ('factcheck.jeux.pagne.texte', 'en', 'Answer, and the cloth opens.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('factcheck.jeux.pagne.texte', 'en', 'Answer, and the cloth opens.'),
     ('factcheck.jeux.perles.court', 'en', 'The beads'),
     ('factcheck.jeux.perles.lancer', 'en', 'Your topic becomes a bead.'),
     ('factcheck.jeux.perles.nom', 'en', 'The beads'),
@@ -36913,7 +37029,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.preuve.x2', 'en', 'A figure, a date, a source anyone can open.'),
     ('goodways.preuve.x3', 'en', 'A published study compares before and after, or with and without.'),
     ('goodways.raconter.accord', 'en', 'Ask people before giving their name or showing their face. No child’s face without the parents’ consent.'),
-    ('goodways.raconter.amorce.ecole', 'en', 'At school,'),
+    ('goodways.raconter.amorce.ecole', 'en', 'At school,')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.raconter.amorce.quartier', 'en', 'In my neighbourhood,'),
     ('goodways.raconter.amorce.travail', 'en', 'At work,'),
     ('goodways.raconter.amorce.village', 'en', 'In the village,'),
@@ -36971,10 +37090,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('goodways.reprendre.quand', 'en', 'When do you start?'),
     ('goodways.reprendre.qui', 'en', 'With whom?'),
     ('goodways.reprendre.titre', 'en', 'I’ll do it where I live'),
-    ('goodways.reprendre.ville', 'en', 'In which town?')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('goodways.reprendre.ville', 'en', 'In which town?'),
     ('goodways.reprendre.ville_ex', 'en', 'Example: Montreal'),
     ('goodways.role.citoyen', 'en', 'Citizen'),
     ('goodways.role.diaspora', 'en', 'Diaspora'),
@@ -37416,7 +37532,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.partie.reprise', 'en', 'The previous question was left unanswered: it has been counted as such.'),
     ('jeu.partie.suivante', 'en', 'Next question'),
     ('jeu.partie.voir_bilan', 'en', 'See the summary'),
-    ('jeu.podium.alt_photo', 'en', 'Photo ranked {rang}'),
+    ('jeu.podium.alt_photo', 'en', 'Photo ranked {rang}')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.podium.jury', 'en', 'Chosen by the jury'),
     ('jeu.podium.taux', 'en', '{taux}% of {duels} head-to-heads won'),
     ('jeu.podium.titre', 'en', 'Podium'),
@@ -37474,10 +37593,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('jeu.resultats_defi.titre_jour', 'en', 'Challenge of {jour}'),
     ('jeu.resultats_defi.titre_semaine', 'en', 'Challenge for the week of {jour}'),
     ('jeu.resultats_defi.votre_resultat', 'en', 'Your result: {resultat} in {duree}, out of {n} participants. | Your result: {resultat} in {duree}, out of {n} participant. | Your result: {resultat} in {duree}, out of {n} participants.'),
-    ('jeu.resume_joueur.aucun_pays', 'en', 'Your profile has no territory: you are not playing for any territory in the Championship.')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('jeu.resume_joueur.aucun_pays', 'en', 'Your profile has no territory: you are not playing for any territory in the Championship.'),
     ('jeu.resume_joueur.aucune_saison', 'en', 'No season is running: your score adds to your total, without a ranking.'),
     ('jeu.resume_joueur.completer_profil', 'en', 'Complete my profile'),
     ('jeu.resume_joueur.gain_fige', 'en', 'What you have already won stays with the territory you had at the time.'),
@@ -37919,7 +38035,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.copie.personnelle', 'en', 'Personal copy'),
     ('librafrica.copie.recu', 'en', 'Open a file you received'),
     ('librafrica.copie.refus.ailleurs', 'en', 'Refused. This copy belongs to another person or another device.'),
-    ('librafrica.copie.refus.connexion', 'en', 'Sign in to your account to open this copy.'),
+    ('librafrica.copie.refus.connexion', 'en', 'Sign in to your account to open this copy.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.copie.refus.fermee', 'en', 'This copy is closed. The author has closed it, or you kept it on another device.'),
     ('librafrica.copie.refus.illisible', 'en', 'This file is not a Librafrica copy.'),
     ('librafrica.copie.refus.navigateur', 'en', 'This browser does not support protected copies.'),
@@ -37977,10 +38096,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.depot.commandee', 'en', 'Who commissioned it?'),
     ('librafrica.depot.commandee_place', 'en', 'A ministry, a city council, an agency'),
     ('librafrica.depot.comment', 'en', 'How are you giving it?'),
-    ('librafrica.depot.confirmer', 'en', 'Confirm')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('librafrica.depot.confirmer', 'en', 'Confirm'),
     ('librafrica.depot.conseille', 'en', 'Recommended'),
     ('librafrica.depot.continuer', 'en', 'Continue'),
     ('librafrica.depot.copie', 'en', 'Message copied'),
@@ -38422,7 +38538,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.partage.deja_lu', 'en', 'Already read'),
     ('librafrica.partage.donner_lignes', 'en', 'Give my three lines'),
     ('librafrica.partage.finie', 'en', 'Everything has been read. Here is what the group remembers.'),
-    ('librafrica.partage.invitation', 'en', 'We are reading a work together. One part is for you.'),
+    ('librafrica.partage.invitation', 'en', 'We are reading a work together. One part is for you.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.partage.inviter', 'en', 'Invite readers'),
     ('librafrica.partage.jour_venu', 'en', 'When the day comes, the group meets live on Africalive, with the author if they accept.'),
     ('librafrica.partage.jusqu', 'en', 'It is yours until {date}. After that, another reader can take it.'),
@@ -38480,10 +38599,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('librafrica.projets.a_reprendre', 'en', 'Reuse'),
     ('librafrica.projets.annee', 'en', 'Year'),
     ('librafrica.projets.annoncee', 'en', 'It is announced. Territories preparing the same study have been told.'),
-    ('librafrica.projets.annoncer', 'en', 'Announce my project')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('librafrica.projets.annoncer', 'en', 'Announce my project'),
     ('librafrica.projets.annonces', 'en', 'Announced projects'),
     ('librafrica.projets.aucune', 'en', 'No study shared yet'),
     ('librafrica.projets.aucune_texte', 'en', 'Ask before you start. A country or a city may have one in a drawer.'),
@@ -38925,7 +39041,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('marche.carte.verifie_aide', 'en', 'listed in the AfroZmarket directory'),
     ('marche.categories.agriculture', 'en', 'Agriculture'),
     ('marche.categories.electronique', 'en', 'Electronics'),
-    ('marche.categories.formation', 'en', 'Training'),
+    ('marche.categories.formation', 'en', 'Training')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('marche.categories.immobilier', 'en', 'Real estate'),
     ('marche.categories.informatique', 'en', 'IT'),
     ('marche.categories.tout', 'en', 'All categories'),
@@ -38983,10 +39102,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('marche.erreurs.modification', 'en', 'Could not save changes'),
     ('marche.erreurs.modification_impossible', 'en', 'Could not update'),
     ('marche.erreurs.publication', 'en', 'Could not publish'),
-    ('marche.erreurs.reseau', 'en', 'Network error')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('marche.erreurs.reseau', 'en', 'Network error'),
     ('marche.erreurs.retirer_favori', 'en', 'Could not remove from favourites'),
     ('marche.erreurs.retirer_photo', 'en', 'Could not remove the photo'),
     ('marche.erreurs.suppression_impossible', 'en', 'Could not delete'),
@@ -39428,7 +39544,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.mes_supports.grille_sans_programme', 'en', 'This outlet has no shows yet: create one before building its schedule.'),
     ('media.mes_supports.masquer_episodes', 'en', 'Hide episodes'),
     ('media.mes_supports.mes_invitations', 'en', 'My invitations'),
-    ('media.mes_supports.nouveau_programme', 'en', 'New show'),
+    ('media.mes_supports.nouveau_programme', 'en', 'New show')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.mes_supports.page_publique', 'en', 'View public page'),
     ('media.mes_supports.periodicite', 'en', 'Frequency'),
     ('media.mes_supports.periodicite_aide', 'en', 'It is used to alert you to a deadline without an episode, not to decide on broadcasting.'),
@@ -39486,10 +39605,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('media.page_episode.episode_numero', 'en', 'Episode {n}'),
     ('media.page_episode.introuvable', 'en', 'Episode not found'),
     ('media.page_episode.introuvable_texte', 'en', 'This episode does not exist, or it has been taken off the air.'),
-    ('media.page_episode.production', 'en', 'Produced by:')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('media.page_episode.production', 'en', 'Produced by:'),
     ('media.page_episode.voir_programme', 'en', 'See the show'),
     ('media.page_invitations.acceptee', 'en', 'Invitation accepted.'),
     ('media.page_invitations.expiree', 'en', 'This invitation expired on {date}; it can no longer be answered.'),
@@ -39931,7 +40047,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.engager.organisation', 'en', 'Do you represent an organisation?'),
     ('menu.engager.organisation_aide', 'en', 'Join our partner network.'),
     ('menu.engager.partenaire', 'en', 'Become a partner'),
-    ('menu.engager.sur', 'en', 'The heart of AfricanS'),
+    ('menu.engager.sur', 'en', 'The heart of AfricanS')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('menu.engager.titre', 'en', 'Get involved'),
     ('menu.explorer.fermer', 'en', 'Remove {application} from Explore'),
     ('menu.explorer.titre', 'en', 'Explore'),
@@ -39989,10 +40108,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('opportunite.carte_afrique.rang.deuxieme', 'en', '2nd'),
     ('opportunite.carte_afrique.rang.onze_vingt_cinq', 'en', 'Ranks 11 to 25'),
     ('opportunite.carte_afrique.rang.podium', 'en', 'Podium'),
-    ('opportunite.carte_afrique.rang.premier', 'en', '1st')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('opportunite.carte_afrique.rang.premier', 'en', '1st'),
     ('opportunite.carte_afrique.rang.quatre_dix', 'en', 'Ranks 4 to 10'),
     ('opportunite.carte_afrique.rang.troisieme', 'en', '3rd'),
     ('opportunite.carte_site.avis', 'en', 'no reviews | {n} review | {n} reviews'),
@@ -40434,7 +40550,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('profil.fiche.entrer_contact', 'en', 'Get in touch'),
     ('profil.fiche.envoyer_message', 'en', 'Send a message'),
     ('profil.fiche.erreur_partage', 'en', 'Sharing failed. Please try again.'),
-    ('profil.fiche.erreur_signalement', 'en', 'Reporting failed. Please try again.'),
+    ('profil.fiche.erreur_signalement', 'en', 'Reporting failed. Please try again.')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('profil.fiche.experience', 'en', 'Experience'),
     ('profil.fiche.introuvable', 'en', 'Profile not found'),
     ('profil.fiche.introuvable_texte', 'en', 'This profile does not exist or is not publicly visible.'),
@@ -40492,10 +40611,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('projets.filtres.budgets.tous', 'en', 'All budgets'),
     ('projets.filtres.duree', 'en', 'Project duration'),
     ('projets.filtres.durees.court', 'en', 'Short term (< 6 months)'),
-    ('projets.filtres.durees.long', 'en', 'Long term (> 24 months)')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('projets.filtres.durees.long', 'en', 'Long term (> 24 months)'),
     ('projets.filtres.durees.moyen', 'en', 'Medium term (6–24 months)'),
     ('projets.filtres.durees.toutes', 'en', 'Any duration'),
     ('projets.filtres.reinitialiser_filtres', 'en', 'Reset filters'),
@@ -40937,7 +41053,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('sabbatique.types_programme.hors_afrique', 'en', 'From outside Africa to Africa'),
     ('sabbatique.types_programme.interafricain', 'en', 'Intra-African'),
     ('sabbatique.types_programme.tous', 'en', 'All programmes'),
-    ('social.amis.accepter', 'en', 'Accept'),
+    ('social.amis.accepter', 'en', 'Accept')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.amis.amis_depuis', 'en', 'Friends since {date}'),
     ('social.amis.bloque_le', 'en', 'Blocked on {date}'),
     ('social.amis.bloquer', 'en', 'Block'),
@@ -40995,10 +41114,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('social.appel.erreurs.plus_disponible', 'en', 'This call is no longer available.'),
     ('social.appel.fermer_discussion', 'en', 'Close the chat'),
     ('social.appel.glisser_deplacer', 'en', 'Drag to move the window'),
-    ('social.appel.glisser_redimensionner', 'en', 'Drag to resize')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('social.appel.glisser_redimensionner', 'en', 'Drag to resize'),
     ('social.appel.ouvrir_discussion', 'en', 'Open the chat'),
     ('social.appel.partager_ecran', 'en', 'Share my screen'),
     ('social.appel.plein_ecran', 'en', 'Full screen'),
@@ -41440,7 +41556,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.noms.transport_aerien', 'en', 'Air transport'),
     ('themes.noms.transports_routiers', 'en', 'Road transport'),
     ('themes.noms.urbanisation_villes_durables', 'en', 'Urbanisation and sustainable cities'),
-    ('themes.noms.valeurs_africaines', 'en', 'African values'),
+    ('themes.noms.valeurs_africaines', 'en', 'African values')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('themes.page.aucun', 'en', 'No theme matches your search.'),
     ('themes.page.conseil', 'en', 'A good video shows the problem, the step-by-step solution and the result, then says where and how to repeat it.'),
     ('themes.page.intro', 'en', 'Each idea is a topic for a short video, one to five minutes long, that anyone can film and publish: citizen, professional, association, elected official or member of the diaspora.'),
@@ -41498,10 +41617,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('universite.decouverte.valeurs_titre', 'en', 'Our values'),
     ('universite.decouverte.vision_texte', 'en', 'To become the benchmark for digital education in Africa, building a bridge between the continent''s best academic institutions and learners in the diaspora.'),
     ('universite.decouverte.vision_titre', 'en', 'Our vision'),
-    ('universite.detail.acces_en_ligne', 'en', 'Online access')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('universite.detail.acces_en_ligne', 'en', 'Online access'),
     ('universite.detail.autres_intervenants', 'en', 'More speakers may be announced before the start.'),
     ('universite.detail.certifiante', 'en', 'Certified'),
     ('universite.detail.evaluation_finale', 'en', 'Final assessment'),
@@ -41943,7 +42059,10 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.contribuer.aucun_segment', 'en', 'No segments yet.'),
     ('vidafrica.contribuer.aucune_piste', 'en', 'You haven''t contributed a track for this video yet.'),
     ('vidafrica.contribuer.capturer_position', 'en', 'Capture the current video position'),
-    ('vidafrica.contribuer.choisir_langue', 'en', 'Choose a language…'),
+    ('vidafrica.contribuer.choisir_langue', 'en', 'Choose a language…')
+ON CONFLICT (cle, langue_code) DO NOTHING;
+
+INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.contribuer.confirmer_suppression_piste', 'en', 'Delete this subtitle track?'),
     ('vidafrica.contribuer.confirmer_suppression_segment', 'en', 'Delete this segment?'),
     ('vidafrica.contribuer.confirmer_suppression_timings', 'en', 'Delete the word timings of this segment?'),
@@ -42001,10 +42120,7 @@ INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
     ('vidafrica.langues.lingala', 'en', 'Lingala'),
     ('vidafrica.langues.mandarin', 'en', 'Mandarin'),
     ('vidafrica.langues.peul', 'en', 'Fula'),
-    ('vidafrica.langues.portugais', 'en', 'Portuguese')
-ON CONFLICT (cle, langue_code) DO NOTHING;
-
-INSERT INTO shared.traduction (cle, langue_code, valeur) VALUES
+    ('vidafrica.langues.portugais', 'en', 'Portuguese'),
     ('vidafrica.langues.swahili', 'en', 'Swahili'),
     ('vidafrica.langues.wolof', 'en', 'Wolof'),
     ('vidafrica.langues.yoruba', 'en', 'Yoruba'),

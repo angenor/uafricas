@@ -368,6 +368,9 @@
 -- Afroconnect (Bouillons/afroconnect-v1), qui remplace Africonnect : les avis
 \ir schemas/121_afroconnect.sql
 \ir schemas/122_afroconnect_vie.sql
+\ir schemas/125_afroconnect_photos.sql
+-- Afroconnect : les amis en commun comptent dans « Ma route », avec un accord à part.
+\ir schemas/126_afroconnect_amis_communs.sql
 
 -- Rootstree : un arbre n'est comparé aux autres que si son propriétaire l'ouvre
 \ir schemas/123_arbre_ferme_au_depart.sql

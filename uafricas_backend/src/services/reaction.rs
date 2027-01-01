@@ -108,6 +108,8 @@ const TYPES: &[Type] = &[
         publie: "etat = 'actif' AND est_public AND deleted_at IS NULL",
         sobre: Some(Sobre::Personne),
     },
+    // Fiche « Sous le baobab » d'Afroconnect (migration 125).
+    Type { nom: "baobab_fiche", table: "retrouve_amis.baobab_fiche", publie: "verifie", sobre: None },
     Type { nom: "annonce", table: "marketplace.annonce", publie: "etat = 'publiee' AND deleted_at IS NULL", sobre: None },
     Type { nom: "programme_sabbatique", table: "exchange.programme", publie: "etat = 'publie' AND deleted_at IS NULL", sobre: None },
     // Offre d'emploi d'Afrodiapertise (migration 95).

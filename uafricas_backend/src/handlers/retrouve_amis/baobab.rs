@@ -1,13 +1,16 @@
 //! « Sous le baobab » : lieux, personnalités, pratiques. Une fiche ne paraît
 //! que relue par l'équipe (`verifie`), un souvenir que publié.
 
+use actix_multipart::Multipart;
 use actix_web::{web, HttpRequest, HttpResponse};
+use futures_util::StreamExt;
 use serde::{Deserialize, Serialize};
 use sqlx::PgPool;
 use uuid::Uuid;
 
 use crate::errors::ApiErreur;
 use crate::services::afroconnect as regles;
+use crate::services::image_validation;
 use crate::ApiResponse;
 
 use super::avis_public::refus;
@@ -18,6 +21,7 @@ pub const TYPES_LIEU: [&str; 11] = ["ecole", "marche", "quartier", "ville", "tra
 pub const THEMES: [&str; 13] = ["inn", "res", "ind", "sol", "sci", "ter", "art", "ega", "civ", "abo", "col", "apa", "al"];
 pub const DOMAINES: [&str; 7] = ["entraide", "parole", "table", "musique", "mains", "terre", "memoire"];
 const PROPOSITIONS_PAR_JOUR: i64 = 5;
+const PHOTO_MAX: usize = 8 * 1024 * 1024;
 
 pub fn theme_connu(genre: &str, theme: &str) -> bool {
     match genre {
@@ -33,6 +37,7 @@ fn ok<T: Serialize>(data: T) -> HttpResponse {
 
 #[derive(Serialize, sqlx::FromRow)]
 struct Fiche {
+    id: Uuid,
     slug: String,
     genre: String,
     nom: String,
@@ -47,11 +52,16 @@ struct Fiche {
     contenu: serde_json::Value,
     source: Option<String>,
     garde: Option<String>,
+    photo_url: Option<String>,
+    photo_vignette: Option<String>,
+    photo_credit: Option<String>,
 }
 
-const FICHE: &str = "SELECT f.slug, f.genre, f.nom, f.sous_titre, lower(f.pays_code) AS pays_code, p.nom AS pays_nom, f.theme, f.theme_2, f.allie, f.resume,
-        f.decor, f.contenu, f.source, (SELECT g.sorte FROM retrouve_amis.baobab_garde g WHERE g.fiche_id = f.id AND g.membre_id = $1) AS garde
-   FROM retrouve_amis.baobab_fiche f LEFT JOIN shared.pays p ON p.code_iso2 = f.pays_code WHERE f.verifie";
+const FICHE: &str = "SELECT f.id, f.slug, f.genre, f.nom, f.sous_titre, lower(f.pays_code) AS pays_code, p.nom AS pays_nom, f.theme, f.theme_2, f.allie, f.resume,
+        f.decor, f.contenu, f.source, (SELECT g.sorte FROM retrouve_amis.baobab_garde g WHERE g.fiche_id = f.id AND g.membre_id = $1) AS garde,
+        ph.url AS photo_url, ph.vignette_url AS photo_vignette, ph.credit AS photo_credit
+   FROM retrouve_amis.baobab_fiche f LEFT JOIN shared.pays p ON p.code_iso2 = f.pays_code
+        LEFT JOIN retrouve_amis.baobab_photo ph ON ph.fiche_id = f.id AND ph.etat = 'publie' WHERE f.verifie";
 
 /// GET /api/retrouve-amis/baobab : toutes les fiches vérifiées, sans leur source ni leur récit long.
 pub async fn lister_fiches(req: HttpRequest, pool: web::Data<PgPool>) -> Result<HttpResponse, ApiErreur> {
@@ -141,6 +151,61 @@ async fn poser_souvenir(pool: &PgPool, fiche: Uuid, moi: Uuid, decennie: i32, te
     }
     sqlx::query("INSERT INTO retrouve_amis.baobab_souvenir (fiche_id, membre_id, decennie, texte) VALUES ($1, $2, $3, $4)").bind(fiche).bind(moi).bind(decennie).bind(&texte).execute(pool).await?;
     Ok(())
+}
+
+/// POST /api/retrouve-amis/baobab/{slug}/photos (multipart : `credit`, `photo`).
+/// Réencodée ici, donc sans métadonnée ; montrée après validation seulement.
+pub async fn proposer_photo(req: HttpRequest, pool: web::Data<PgPool>, upload_dir: web::Data<String>, path: web::Path<String>, mut payload: Multipart) -> Result<HttpResponse, ApiErreur> {
+    let moi = membre_actif(&pool, &req).await?;
+    let fiche: Uuid = sqlx::query_scalar("SELECT id FROM retrouve_amis.baobab_fiche WHERE slug = $1 AND verifie AND genre <> 'pratique'")
+        .bind(path.as_str())
+        .fetch_optional(pool.get_ref())
+        .await?
+        .ok_or_else(|| ApiErreur::NonTrouve("Cette fiche n’est pas en ligne.".into()))?;
+    let n: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM retrouve_amis.baobab_photo WHERE membre_id = $1 AND created_at > NOW() - INTERVAL '1 day'").bind(moi).fetch_one(pool.get_ref()).await?;
+    if n >= PROPOSITIONS_PAR_JOUR {
+        return Err(ApiErreur::LimiteAtteinte("Vous avez proposé cinq photos aujourd’hui. Revenez demain.".into()));
+    }
+    let (mut credit, mut photo) = (None, None);
+    while let Some(item) = payload.next().await {
+        let mut champ = item.map_err(|e| ApiErreur::Upload(format!("Envoi illisible : {e}")))?;
+        let nom = champ.name().unwrap_or_default().to_string();
+        let max = if nom == "photo" { PHOTO_MAX } else { 1024 };
+        let mut octets = Vec::new();
+        while let Some(m) = champ.next().await {
+            let m = m.map_err(|e| ApiErreur::Upload(format!("Envoi illisible : {e}")))?;
+            if octets.len() + m.len() > max {
+                return refus(if nom == "photo" { "La photo dépasse 8 Mo." } else { "Envoi illisible." });
+            }
+            octets.extend_from_slice(&m);
+        }
+        match nom.as_str() {
+            "photo" if !octets.is_empty() => photo = Some(octets),
+            "credit" => credit = regles::propre(String::from_utf8(octets).ok(), 80),
+            _ => {}
+        }
+    }
+    let Some(credit) = credit.filter(|c| c.chars().count() >= 2) else { return refus("Indiquez l’auteur et les droits de la photo.") };
+    let Some(photo) = photo else { return refus("Choisissez une photo.") };
+    let (grande, vignette) = web::block(move || image_validation::photo_et_vignette(&photo))
+        .await
+        .map_err(|e| ApiErreur::Upload(e.to_string()))?
+        .map_err(|e| ApiErreur::Validation(e.message()))?;
+    let nom = Uuid::new_v4();
+    let dossier = std::path::Path::new(upload_dir.as_str()).join("retrouve-amis").join("baobab");
+    let ecrire = |e: std::io::Error| ApiErreur::Upload(format!("Photo non enregistrée : {e}"));
+    tokio::fs::create_dir_all(&dossier).await.map_err(ecrire)?;
+    tokio::fs::write(dossier.join(format!("{nom}.jpg")), grande).await.map_err(ecrire)?;
+    tokio::fs::write(dossier.join(format!("{nom}-v.jpg")), vignette).await.map_err(ecrire)?;
+    sqlx::query("INSERT INTO retrouve_amis.baobab_photo (fiche_id, membre_id, url, vignette_url, credit) VALUES ($1, $2, $3, $4, $5)")
+        .bind(fiche)
+        .bind(moi)
+        .bind(format!("/uploads/retrouve-amis/baobab/{nom}.jpg"))
+        .bind(format!("/uploads/retrouve-amis/baobab/{nom}-v.jpg"))
+        .bind(&credit)
+        .execute(pool.get_ref())
+        .await?;
+    Ok(HttpResponse::Created().json(ApiResponse { success: true, data: Some(serde_json::json!({ "etat": "en_attente" })), error: None }))
 }
 
 /// POST /api/retrouve-amis/baobab/{slug}/souvenirs : relu avant de paraître.

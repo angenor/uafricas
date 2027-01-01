@@ -725,6 +725,8 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/afroconnect/fiches/{id}/decider", web::post().to(admin::afroconnect::decider_fiche))
                     .route("/afroconnect/souvenirs", web::get().to(admin::afroconnect::lister_souvenirs))
                     .route("/afroconnect/souvenirs/{id}/decider", web::post().to(admin::afroconnect::decider_souvenir))
+                    .route("/afroconnect/photos", web::get().to(admin::afroconnect::lister_photos))
+                    .route("/afroconnect/photos/{id}/decider", web::post().to(admin::afroconnect::decider_photo))
                     // Vidafrica - Vidéos
                     .route("/vidafrica/videos", web::get().to(admin::vidafrica::lister_videos))
                     .route("/vidafrica/videos", web::post().to(admin::vidafrica::creer_video))
@@ -839,6 +841,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/baobab/{slug}", web::get().to(retrouve_amis::baobab::detail_fiche))
                     .route("/baobab/{slug}/garde", web::put().to(retrouve_amis::baobab::garder))
                     .route("/baobab/{slug}/souvenirs", web::post().to(retrouve_amis::baobab::ajouter_souvenir))
+                    .route("/baobab/{slug}/photos", web::post().to(retrouve_amis::baobab::proposer_photo))
                     // Avis de recherche
                     .route("/avis", web::post().to(retrouve_amis::creer_avis))
                     .route("/avis", web::get().to(retrouve_amis::lister_avis))
