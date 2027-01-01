@@ -294,6 +294,8 @@ mod tests {
         let types = &types[types.find("ADD CONSTRAINT ck_reaction_type_objet").expect("CHECK des types")..];
         // La 95 y ajoute les offres d'emploi d'Afrodiapertise.
         let types = &format!("{types}{}", include_str!("../../doc/bd/schemas/95_afrodiapertise.sql"));
+        // La 125, les fiches du baobab d'Afroconnect.
+        let types = &format!("{types}{}", include_str!("../../doc/bd/schemas/125_afroconnect_photos.sql"));
         for t in TYPES {
             assert!(types.contains(&format!("'{}'", t.nom)), "type absent du CHECK : {}", t.nom);
         }
