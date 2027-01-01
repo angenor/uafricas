@@ -151,6 +151,19 @@
     "branches_a_completer": "igatsha okufanele liqedwe | igatsha okufanele liqedwe | amagatsha okufanele aqedwe"
   },
   "decouverte": {
+    "neuf": {
+      "accroche": "Amagama ayanyamalala.",
+      "accroche_suite": "I-Rootstree iyawagcina.",
+      "phrase": "Isikhathi, ibanga nokufuduka kuhlakaza imindeni. Lapha wakha kabusha isihlahla sakho, sase-Afrika noma sabokudabuka e-Afrika, futhi nguwe onqumayo ukuthi siyavulelwa yini abanye.",
+      "planter": "Siyatshalwa",
+      "planter_texte": "Wena nabazali bakho, ukuze uqale.",
+      "remonter": "Sibuyela emuva",
+      "remonter_texte": "Igama, ubuso, nesinye isizukulwane.",
+      "rapprocher": "Siyasondeza",
+      "rapprocher_texte": "Imindeni ehlakazekile iyatholana futhi, uma ithanda.",
+      "transmettre": "Siyadluliselwa",
+      "transmettre_texte": "Ukuze izingane zakho zazi lapho zivela khona."
+    },
     "sous_titre": "Yakha, gcina futhi udlulise ifa lomndeni wakho",
     "intro": "Umlando wemindeni yethu kwesinye isikhathi uyalahleka ngenxa yesikhathi, amabanga nokufuduka. {marque} ikusiza ukuthi wakhe kabusha isihlahla sakho sozalo sase-Afrika noma sabokudabuka e-Afrika, {memoire} futhi udlulisele ifa lakho ezizukulwaneni ezizayo, ndawonye, njengomndeni.",
     "intro_memoire": "ugcine inkumbulo yabakini",
@@ -186,14 +199,21 @@
       "meme_lieu": "Indawo efanayo",
       "lieu_proche": "Indawo eseduze",
       "dates_compatibles": "Izinsuku ezihambisanayo",
-      "meme_genre": "Ubulili obufanayo"
+      "meme_genre": "Ubulili obufanayo",
+      "meme_epoque": "Inkathi efanayo",
+      "meme_parent": "Umzali ofanayo",
+      "meme_conjoint": "Oshade naye ofanayo",
+      "meme_enfant": "Ingane efanayo"
     },
     "statuts": {
       "en_attente": "Kulindile",
       "confirmee_de_mon_cote": "Kuqinisekisiwe ngakuwe",
       "confirmee": "Kuqinisekisiwe yinina nobabili",
       "rejetee": "Kwenqatshiwe"
-    }
+    },
+    "indices": "Inkomba engu-{n} iyafana | Izinkomba ezingu-{n} ziyafana",
+    "cache": "Kufihliwe okwamanje",
+    "cache_texte": "Konke kuvuleka lapho yomibili imindeni isivumile."
   },
   "lien": {
     "pere": "Ubaba",
@@ -303,7 +323,17 @@
     "en_attente_autre": "Kulindile elinye ilungu",
     "confirmees": "Okufanayo okuqinisekisiwe",
     "confirmee": "Kuqinisekisiwe",
-    "voir_dans_arbre": "Bona esihlahleni"
+    "voir_dans_arbre": "Bona esihlahleni",
+    "ouverture": {
+      "ferme": "Isihlahla sakho sivaliwe",
+      "ferme_texte": "Akekho ongasithola. Uma usivula, okhokho bakho asebashona baqhathaniswa nabanye. Omunye umndeni ubona kuphela ukuthi izinkomba ziyafana. Igama, unyaka nendawo kuvuleka ngemva kokuba nivumile nobabili. Akukaze kuboniswe umuntu ophilayo, akukaze kuboniswe isithombe.",
+      "ouvert": "Isihlahla sakho sivuliwe",
+      "ouvert_texte": "Okhokho bakho asebashona baqhathaniswa nabamanye amalungu. Ungasivala isihlahla noma nini, akukho okuzosulwa.",
+      "ouvrir": "Vula isihlahla sami",
+      "fermer": "Vala isihlahla sami",
+      "patientez": "Isikhashana…",
+      "erreur": "Ushintsho alukwazanga ukulondolozwa"
+    }
   },
   "fiche": {
     "sous_titre": "Ikhadi lomuntu osesihlahleni sakho",
@@ -339,5 +369,27 @@
     "vide_texte": "Vumela umsizi akuqondise ukuze usakhe isinyathelo ngesinyathelo.",
     "construire_assistant": "Yakha isihlahla sami ngomsizi",
     "assistant": "Umsizi"
+  },
+  "donnees": {
+    "titre_page": "Idatha yami: Rootstree | AfricanS",
+    "titre": "Idatha yami",
+    "sous_titre": "Isihlahla sakho ngesakho",
+    "erreur": "Isenzo asiphumelelanga. Zama futhi.",
+    "emporter": "Hamba nesihlahla sami",
+    "emporter_texte": "Ifayela eliphelele liqukethe abantu bakho, izixhumanisi zakho nezithombe zakho. Ifayela le-GEDCOM livuleka kwezinye izinhlelo zozalo, ngaphandle kwezithombe.",
+    "fichier_complet": "Ifayela eliphelele",
+    "fichier_gedcom": "Ifayela le-GEDCOM",
+    "heritier": "Ubani ozodla ifa lesihlahla sami?",
+    "heritier_texte": "Khetha umuntu omethembayo. Akakwazi ukungena esihlahleni sakho, futhi asimazisi: khumbula ukumtshela.",
+    "nom": "Igama lakhe",
+    "email": "Ikheli lakhe le-imeyili",
+    "choisir": "Khetha lo muntu",
+    "changer": "Shintsha",
+    "retirer": "Susa",
+    "effacer": "Sula sonke isihlahla sami",
+    "effacer_texte": "Abantu, izixhumanisi, izithombe nezimemo kuzosulwa unomphela. Thatha ikhophi kuqala. Amadokhumenti asesisefweni somndeni awathintwa.",
+    "effacer_mot": "Bhala u-{mot} ukuze uqinisekise",
+    "effacer_tout": "Sula unomphela",
+    "effacement": "Iyasula…"
   }
 }

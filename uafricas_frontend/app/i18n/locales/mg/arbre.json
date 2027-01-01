@@ -151,6 +151,19 @@
     "branches_a_completer": "sampana tokony hofenoina | sampana tokony hofenoina | sampana tokony hofenoina"
   },
   "decouverte": {
+    "neuf": {
+      "accroche": "Manjavona ny anarana.",
+      "accroche_suite": "Rootstree no mitahiry azy.",
+      "phrase": "Mampiparitaka ny fianakaviana ny fotoana, ny halavirana ary ny fifindra-monina. Eto ianao dia manorina indray ny hazonao, afrikanina na taranaka afrikanina, ary ianao no manapaka raha hosokafana amin'ny hafa izany.",
+      "planter": "Ambolena izy",
+      "planter_texte": "Ianao sy ny ray aman-dreninao, ho fanombohana.",
+      "remonter": "Miverina any aloha izy",
+      "remonter_texte": "Anarana iray, endrika iray, taranaka iray fanampiny.",
+      "rapprocher": "Mampifanatona izy",
+      "rapprocher_texte": "Mifankahita indray ny fianakaviana niparitaka, raha tiany izany.",
+      "transmettre": "Mifandova izy",
+      "transmettre_texte": "Mba hahafantaran'ny zanakao ny niaviany."
+    },
     "sous_titre": "Hanorina, hiaro ary handova ny lovan'ny fianakavianao",
     "intro": "Indraindray very noho ny fotoana, ny halavirana ary ny fifindra-monina ny tantaran'ny fianakavianay. Manampy anao {marque} hanamboatra indray ny hazon'ny firazananao afrikanina na taranaka afrikanina, hanao {memoire} ary handova ny lovanao ho an'ny taranaka ho avy, miaraka, amin'ny maha-fianakaviana.",
     "intro_memoire": "ny fiarovana ny fahatsiarovana ny havanao",
@@ -186,14 +199,21 @@
       "meme_lieu": "Toerana mitovy",
       "lieu_proche": "Toerana akaiky",
       "dates_compatibles": "Daty mifanaraka",
-      "meme_genre": "Lahy sa vavy mitovy"
+      "meme_genre": "Lahy sa vavy mitovy",
+      "meme_epoque": "Vanim-potoana mitovy",
+      "meme_parent": "Ray na reny mitovy",
+      "meme_conjoint": "Vady mitovy",
+      "meme_enfant": "Zanaka mitovy"
     },
     "statuts": {
       "en_attente": "Miandry",
       "confirmee_de_mon_cote": "Nohamafisinao",
       "confirmee": "Nohamafisin'ny roa tonta",
       "rejetee": "Nolavina"
-    }
+    },
+    "indices": "Famantarana {n} no mifanaraka | Famantarana {n} no mifanaraka",
+    "cache": "Miafina aloha izao",
+    "cache_texte": "Hisokatra ny zava-drehetra rehefa samy manaiky ny fianakaviana roa."
   },
   "lien": {
     "pere": "Ray",
@@ -303,7 +323,17 @@
     "en_attente_autre": "Miandry ilay mpikambana iray hafa",
     "confirmees": "Fifanandrifiana voamafy",
     "confirmee": "Voamafy",
-    "voir_dans_arbre": "Hijery ao amin'ny hazo"
+    "voir_dans_arbre": "Hijery ao amin'ny hazo",
+    "ouverture": {
+      "ferme": "Mihidy ny hazonao",
+      "ferme_texte": "Tsy misy mahita azy. Raha sokafanao izy, dia ampitahaina amin'ny an'ny hafa ny razanao efa maty. Ny hany hitan'ny fianakaviana hafa dia hoe misy famantarana mifanaraka. Misokatra ny anarana, ny taona ary ny toerana rehefa samy manaiky ianareo roa tonta. Tsy aseho mihitsy ny olona velona, tsy aseho mihitsy ny sary.",
+      "ouvert": "Misokatra ny hazonao",
+      "ouvert_texte": "Ampitahaina amin'ny an'ny mpikambana hafa ny razanao efa maty. Azonao hidiana na oviana na oviana ny hazo, ary tsy hisy hofafana.",
+      "ouvrir": "Sokafy ny hazoko",
+      "fermer": "Hidio ny hazoko",
+      "patientez": "Andraso kely…",
+      "erreur": "Tsy voatahiry ny fanovana"
+    }
   },
   "fiche": {
     "sous_titre": "Takelaky ny olona iray ao amin'ny hazonao",
@@ -339,5 +369,27 @@
     "vide_texte": "Avelao hitarika anao dingana tsirairay ny mpanampy mba hanamboarana azy.",
     "construire_assistant": "Hanamboatra ny hazoko miaraka amin'ny mpanampy",
     "assistant": "Mpanampy"
+  },
+  "donnees": {
+    "titre_page": "Ny angon-drakitro: Rootstree | AfricanS",
+    "titre": "Ny angon-drakitro",
+    "sous_titre": "Anao ny hazonao",
+    "erreur": "Tsy tontosa ilay izy. Andramo indray.",
+    "emporter": "Hitondra ny hazoko",
+    "emporter_texte": "Ao anatin'ny rakitra feno ny olonao, ny rohinao ary ny sarinao. Azo sokafana amin'ny rindrankajy tetiarana hafa ny rakitra GEDCOM, saingy tsy misy ny sary.",
+    "fichier_complet": "Rakitra feno",
+    "fichier_gedcom": "Rakitra GEDCOM",
+    "heritier": "Iza no handova ny hazoko?",
+    "heritier_texte": "Mifidiana olona itokisanao. Tsy afaka miditra amin'ny hazonao izy, ary tsy ampahafantarinay: tadidio ny milaza aminy.",
+    "nom": "Ny anarany",
+    "email": "Ny adiresy mailany",
+    "choisir": "Fidio io olona io",
+    "changer": "Ovay",
+    "retirer": "Esory",
+    "effacer": "Fafao manontolo ny hazoko",
+    "effacer_texte": "Hofafana mandrakizay ny olona, ny rohy, ny sary ary ny fanasana. Makà dika mitovy aloha. Tsy hokitihina ny antontan-taratasy ao amin'ny vatan'ny fianakaviana.",
+    "effacer_mot": "Soraty ny hoe {mot} hanamafisana",
+    "effacer_tout": "Fafao mandrakizay",
+    "effacement": "Mamafa…"
   }
 }

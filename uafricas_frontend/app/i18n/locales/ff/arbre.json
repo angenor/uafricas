@@ -151,6 +151,19 @@
     "branches_a_completer": "cate timminteende | cate timminteende | cate timminteeje"
   },
   "decouverte": {
+    "neuf": {
+      "accroche": "Inɗe ina majja.",
+      "accroche_suite": "Rootstree ina reena ɗe.",
+      "phrase": "Waktu, woɗɗeende e eggu ina caakta galleeji. Ɗoo, on mahtitat leggal mon, leggal Afirik walla diaspora, onon kadi kuuɓnata so ngal udditanto woɗɓe.",
+      "planter": "Ngal aawete",
+      "planter_texte": "Onon e jibnaaɓe mon, ngam fuɗɗaade.",
+      "remonter": "Ngal ruttoto ɓaawo",
+      "remonter_texte": "Innde, yeeso, e yonta goɗka.",
+      "rapprocher": "Ngal ɓadondira",
+      "rapprocher_texte": "Galleeji caaktiiɗi ina njiytondira, so ɗi njiɗii.",
+      "transmettre": "Ngal rimmude",
+      "transmettre_texte": "Ngam ɓiɓɓe mon anndude to ɓe iwri."
+    },
     "sous_titre": "Mahde, reende e rimmude ndonu galle mon",
     "intro": "Taariki galleeji amen ina majja sahaa goɗɗo sabu waktu, woɗɗeende e eggu. {marque} ina wallita on mahde leggal asli mon Afirik walla diaspora, {memoire} e rimmude ndonu mon to ɓolle garooje, kawral, e galle.",
     "intro_memoire": "reende siftorde banndiraaɓe mon",
@@ -186,14 +199,21 @@
       "meme_lieu": "Nokku gooto",
       "lieu_proche": "Nokku ɓadiiɗo",
       "dates_compatibles": "Ñalɗe fottuɗe",
-      "meme_genre": "Jinnde wootere"
+      "meme_genre": "Jinnde wootere",
+      "meme_epoque": "Jamaanu gooto",
+      "meme_parent": "Jibnaaɗo gooto",
+      "meme_conjoint": "Dewordiiɗo gooto",
+      "meme_enfant": "Ɓiɗɗo gooto"
     },
     "statuts": {
       "en_attente": "Ina fadaa",
       "confirmee_de_mon_cote": "Tabbintinaama e baŋŋe mon",
       "confirmee": "Tabbintinaama e baŋŋe ɗiɗi",
       "rejetee": "Salaama"
-    }
+    },
+    "indices": "{n} maande fotti | {n} maandeeji potti",
+    "cache": "Ina suuɗii jooni",
+    "cache_texte": "Fof udditoto nde galleeji ɗiɗi ɗii njaɓi."
   },
   "lien": {
     "pere": "Baaba",
@@ -303,7 +323,17 @@
     "en_attente_autre": "Ina fadaa terɗo goɗɗo oo",
     "confirmees": "Fottondiraaɗe tabbintinaaɗe",
     "confirmee": "Tabbintinaama",
-    "voir_dans_arbre": "Ndaar e leggal ngal"
+    "voir_dans_arbre": "Ndaar e leggal ngal",
+    "ouverture": {
+      "ferme": "Leggal mon ina uddii",
+      "ferme_texte": "Hay gooto waawaa yiytude ngal. So on udditii ngal, maamiraaɓe mon maayɓe ɓee ina nanndondiree e ɓe woɗɓe. Galle goɗɗo yiyata tan ko maandeeji ina potti. Innde, hitaande e nokku udditoto ko ɓaawo onon ɗiɗo fof on njaɓii. Abada wonaa neɗɗo guurɗo, abada wonaa foto.",
+      "ouvert": "Leggal mon ina udditii",
+      "ouvert_texte": "Maamiraaɓe mon maayɓe ɓee ina nanndondiree e ɓe terɓe woɗɓe. Oɗon mbaawi uddude leggal ngal waktu kala, hay huunde momtataake.",
+      "ouvrir": "Uddit leggal am",
+      "fermer": "Uddu leggal am",
+      "patientez": "Seeɗa tan…",
+      "erreur": "Waylo ngoo waawaa danndeede"
+    }
   },
   "fiche": {
     "sous_titre": "Fiis neɗɗo e leggal mon",
@@ -339,5 +369,27 @@
     "vide_texte": "Accee wallitoowo oo ardoo on ngam mahde ngal taaƴe taaƴe.",
     "construire_assistant": "Mahu leggal am e wallitoowo",
     "assistant": "Wallitoowo"
+  },
+  "donnees": {
+    "titre_page": "Keɓe am: Rootstree | AfricanS",
+    "titre": "Keɓe am",
+    "sous_titre": "Leggal mon ko mon",
+    "erreur": "Golle ɗee ngasaani. Eto kadi.",
+    "emporter": "Naɓ leggal am",
+    "emporter_texte": "Fiilde timmunde ndee ina jogii yimɓe mon, jokkondire mon e fotooji mon. Fiilde GEDCOM ina udditoo e porogaraamuuji asli goɗɗi, tawa fotooji ngalaa heen.",
+    "fichier_complet": "Fiilde timmunde",
+    "fichier_gedcom": "Fiilde GEDCOM",
+    "heritier": "Hol ronoowo leggal am?",
+    "heritier_texte": "Cuɓee neɗɗo mo on koolii. O waawaa naatde e leggal mon, min kadi min kaalantaa mo: ciftoree haalande mo.",
+    "nom": "Innde makko",
+    "email": "Ñiiɓirde iimeel makko",
+    "choisir": "Suɓo oo neɗɗo",
+    "changer": "Waylu",
+    "retirer": "Ittu",
+    "effacer": "Momtu leggal am fof",
+    "effacer_texte": "Yimɓe, jokkondire, fotooji e noddaali fof momtete haa abada. Naɓee tawo natal. Kaayitaaji keesu galle memataake.",
+    "effacer_mot": "Mbinndee {mot} ngam tabbintinde",
+    "effacer_tout": "Momtu haa abada",
+    "effacement": "Ina momta…"
   }
 }

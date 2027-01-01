@@ -151,6 +151,19 @@
     "branches_a_completer": "alaka a ga-emezu | alaka a ga-emezu | alaka a ga-emezu"
   },
   "decouverte": {
+    "neuf": {
+      "accroche": "Aha na-apụ n'uche.",
+      "accroche_suite": "Rootstree na-echekwa ha.",
+      "phrase": "Oge, anya na mbagharị na-achụsasị ezinụlọ. N'ebe a, ị na-ewughachi osisi gị, nke Afrịka maọbụ nke ndị sitere n'Afrịka, ọ bụkwa gị na-ekpebi ma a ga-emeghere ya ndị ọzọ.",
+      "planter": "A na-akụ ya",
+      "planter_texte": "Gị na nne na nna gị, iji bido.",
+      "remonter": "Ọ na-alaghachi azụ",
+      "remonter_texte": "Otu aha, otu ihu, otu ọgbọ ọzọ.",
+      "rapprocher": "Ọ na-ejikọta",
+      "rapprocher_texte": "Ezinụlọ gbasasịrị na-achọtaghachi onwe ha, ma ha chọọ.",
+      "transmettre": "A na-enyefe ya",
+      "transmettre_texte": "Ka ụmụ gị mara ebe ha si."
+    },
     "sous_titre": "Wuo, chekwaa ma nyefee ihe nketa ezinụlọ gị",
     "intro": "Akụkọ ezinụlọ anyị na-efu mgbe ụfọdụ n'ihi oge, anya na mbata na ọpụpụ. {marque} na-enyere gị aka iwughachi osisi ezinụlọ gị nke Afrịka ma ọ bụ nke ndị sitere n'Afrịka, {memoire} ma nyefee ihe nketa gị nye ọgbọ ndị na-abịa, ọnụ, dịka ezinụlọ.",
     "intro_memoire": "ichekwa ncheta ndị nke gị",
@@ -186,14 +199,21 @@
       "meme_lieu": "Otu ebe ahụ",
       "lieu_proche": "Ebe dị nso",
       "dates_compatibles": "Ụbọchị kwekọrọ",
-      "meme_genre": "Otu okike ahụ"
+      "meme_genre": "Otu okike ahụ",
+      "meme_epoque": "Otu oge ahụ",
+      "meme_parent": "Otu nne maọbụ nna ahụ",
+      "meme_conjoint": "Otu di maọbụ nwunye ahụ",
+      "meme_enfant": "Otu nwa ahụ"
     },
     "statuts": {
       "en_attente": "Na-eche",
       "confirmee_de_mon_cote": "I kwenyela n'akụkụ gị",
       "confirmee": "Unu abụọ kwenyere",
       "rejetee": "A jụrụ ya"
-    }
+    },
+    "indices": "Ihe ngosi {n} dabara | Ihe ngosi {n} dabara",
+    "cache": "E zoro ya ugbu a",
+    "cache_texte": "Ihe niile ga-emeghe mgbe ezinụlọ abụọ ahụ kwetara."
   },
   "lien": {
     "pere": "Nna",
@@ -303,7 +323,17 @@
     "en_attente_autre": "Na-eche onye otu nke ọzọ",
     "confirmees": "Ihe yitere e kwenyere",
     "confirmee": "E kwenyela",
-    "voir_dans_arbre": "Hụ n'osisi ahụ"
+    "voir_dans_arbre": "Hụ n'osisi ahụ",
+    "ouverture": {
+      "ferme": "Osisi gị mechiri emechi",
+      "ferme_texte": "Ọ dịghị onye nwere ike ịchọta ya. Ọ bụrụ na i meghee ya, a na-eji nna nna gị ndị nwụrụ anwụ tụnyere nke ndị ọzọ. Ezinụlọ ọzọ na-ahụ naanị na ihe ngosi dabara. Aha, afọ na ebe na-emeghe mgbe unu abụọ kwetara. Ọ dịghị mgbe a na-egosi onye dị ndụ, ọ dịghịkwa mgbe a na-egosi foto.",
+      "ouvert": "Osisi gị meghere emeghe",
+      "ouvert_texte": "A na-eji nna nna gị ndị nwụrụ anwụ tụnyere nke ndị otu ndị ọzọ. Ị nwere ike imechi osisi ahụ mgbe ọ bụla, ọ nweghị ihe a ga-ehichapụ.",
+      "ouvrir": "Meghee osisi m",
+      "fermer": "Mechie osisi m",
+      "patientez": "Chere ntakịrị…",
+      "erreur": "Enweghị ike ichekwa mgbanwe ahụ"
+    }
   },
   "fiche": {
     "sous_titre": "Peeji otu onye nọ n'osisi gị",
@@ -339,5 +369,27 @@
     "vide_texte": "Kwe ka onye inyeaka duzie gị iwu ya nzọụkwụ na nzọụkwụ.",
     "construire_assistant": "Wuo osisi m site n'onye inyeaka",
     "assistant": "Onye inyeaka"
+  },
+  "donnees": {
+    "titre_page": "Data m: Rootstree | AfricanS",
+    "titre": "Data m",
+    "sous_titre": "Osisi gị bụ nke gị",
+    "erreur": "Ihe ahụ agaghị nke ọma. Nwaa ọzọ.",
+    "emporter": "Were osisi m",
+    "emporter_texte": "Faịlụ zuru ezu nwere ndị gị, njikọ gị na foto gị. Faịlụ GEDCOM na-emeghe na ngwanrọ usoro ọmụmụ ndị ọzọ, na-enweghị foto ndị ahụ.",
+    "fichier_complet": "Faịlụ zuru ezu",
+    "fichier_gedcom": "Faịlụ GEDCOM",
+    "heritier": "Onye ga-eketa osisi m?",
+    "heritier_texte": "Họrọ onye ị tụkwasịrị obi. O nweghị ike ịbanye n'osisi gị, anyị anaghịkwa agwa ya: cheta ịgwa ya.",
+    "nom": "Aha ya",
+    "email": "Adreesị email ya",
+    "choisir": "Họrọ onye a",
+    "changer": "Gbanwee",
+    "retirer": "Wepụ",
+    "effacer": "Hichapụ osisi m niile",
+    "effacer_texte": "A ga-ehichapụ ndị mmadụ, njikọ, foto na akwụkwọ ịkpọ òkù ruo mgbe ebighị ebi. Buru ụzọ were otu oyiri. A gaghị emetụ akwụkwọ ndị dị n'igbe nchekwa ezinụlọ aka.",
+    "effacer_mot": "Dee {mot} iji kwenye",
+    "effacer_tout": "Hichapụ ruo mgbe ebighị ebi",
+    "effacement": "Na-ehichapụ…"
   }
 }

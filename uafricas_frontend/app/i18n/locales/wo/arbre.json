@@ -151,6 +151,19 @@
     "branches_a_completer": "car bu ñu war a mottali | car bu ñu war a mottali | car yu ñu war a mottali"
   },
   "decouverte": {
+    "neuf": {
+      "accroche": "Tur yi dañuy fey.",
+      "accroche_suite": "Rootstree dafa leen di denc.",
+      "phrase": "Jamono, sore ak tukki dañuy tasaare njaboot yi. Fii, dangay tabaxaat sa garab, garabu Afrig walla bu doomi Afrig yu bitim réew, te yaay dogal ndax dina ubbeeku ci ñeneen ñi.",
+      "planter": "Dañu koy jëmbët",
+      "planter_texte": "Yow ak say waajur, ngir tàmbali.",
+      "remonter": "Dafay dellu ginnaaw",
+      "remonter_texte": "Aw tur, xar-kanam, beneen maas.",
+      "rapprocher": "Dafay jegeele",
+      "rapprocher_texte": "Njaboot yu tasaaroo dañuy gisaat, su ñu ko bëggee.",
+      "transmettre": "Dañu koy donnale",
+      "transmettre_texte": "Ngir say doom xam fu ñu bawoo."
+    },
     "sous_titre": "Tabax, aar te donnale sa ndono njaboot",
     "intro": "Taariixu sunuy njaboot day yolomtu yenn saa ndax jamono, sore ak tukki. {marque} dina la dimbali nga tabaxaat sa garab askan bu Afrig walla bu doomi Afrig yu bitim réew, nga {memoire} te nga donnale sa ndono maaskaan yi ñuy ñëw, ànd, ci njaboot.",
     "intro_memoire": "aar fàttalikaayu say mbokk",
@@ -186,14 +199,21 @@
       "meme_lieu": "Benn bérab",
       "lieu_proche": "Bérab bu jege",
       "dates_compatibles": "Taariix yu dëppoo",
-      "meme_genre": "Benn xeet (góor/jigéen)"
+      "meme_genre": "Benn xeet (góor/jigéen)",
+      "meme_epoque": "Benn jamono",
+      "meme_parent": "Benn waajur",
+      "meme_conjoint": "Benn jëkkër walla jabar",
+      "meme_enfant": "Benn doom"
     },
     "statuts": {
       "en_attente": "Ngi xaar",
       "confirmee_de_mon_cote": "Dëggal nga ko ci sa wàll",
       "confirmee": "Ñaar ñépp dëggal nañu ko",
       "rejetee": "Gàntees na"
-    }
+    },
+    "indices": "{n} màndarga méngoo na | {n} màndarga méngoo nañu",
+    "cache": "Nëbbu na fi mu nekk nii",
+    "cache_texte": "Lépp dina ubbeeku bu ñaari njaboot yi waxee waaw."
   },
   "lien": {
     "pere": "Baay",
@@ -303,7 +323,17 @@
     "en_attente_autre": "Ngi xaar beneen cër bi",
     "confirmees": "Méngoo yu ñu dëggal",
     "confirmee": "Dëggal nañu ko",
-    "voir_dans_arbre": "Xoolal ko ci garab gi"
+    "voir_dans_arbre": "Xoolal ko ci garab gi",
+    "ouverture": {
+      "ferme": "Sa garab dafa tëju",
+      "ferme_texte": "Kenn mënu ko gis. Soo ko ubbee, say maam yi gaañu dinañu leen méngale ak yu ñeneen ñi. Beneen njaboot gis rekk ne am na màndarga yu méngoo. Tur wi, at mi ak barab bi dañuy ubbeeku bu ngeen ñoom ñaar nangoo. Mukk du nit kuy dund, mukk du nataal.",
+      "ouvert": "Sa garab dafa ubbeeku",
+      "ouvert_texte": "Say maam yi gaañu dañu leen di méngale ak yu yeneen cër yi. Mën nga tëj garab gi saa yu la neexee, dara du far.",
+      "ouvrir": "Ubbil sama garab",
+      "fermer": "Tëjal sama garab",
+      "patientez": "Xaaral tuuti…",
+      "erreur": "Coppite gi mënul a dence"
+    }
   },
   "fiche": {
     "sous_titre": "Kayitu benn nit ci sa garab",
@@ -339,5 +369,27 @@
     "vide_texte": "Bàyyil ndimbal gi mu gindi la ngir tabax ko ndànk-ndànk.",
     "construire_assistant": "Tabaxal sama garab ak ndimbal gi",
     "assistant": "Ndimbal"
+  },
+  "donnees": {
+    "titre_page": "Samay njoxe: Rootstree | AfricanS",
+    "titre": "Samay njoxe",
+    "sous_titre": "Sa garab yaa ko moom",
+    "erreur": "Jëf ji àntuwul. Jéemaatal.",
+    "emporter": "Yóbbu sama garab",
+    "emporter_texte": "Fiise bi mat sëkk dafa ëmb say nit, say lëkkaloo ak say nataal. Fiise GEDCOM dafay ubbeeku ci yeneen lojisieli askan, te nataal yi duñu ci nekk.",
+    "fichier_complet": "Fiise bu mat sëkk",
+    "fichier_gedcom": "Fiise GEDCOM",
+    "heritier": "Kan mooy donn sama garab ?",
+    "heritier_texte": "Tànnal nit ku nga wóolu. Mënul dugg ci sa garab, te duñu ko ko yégal: bul fàtte wax ko ko.",
+    "nom": "Turam",
+    "email": "Adreesu e-mailam",
+    "choisir": "Tànnal nit kii",
+    "changer": "Soppi",
+    "retirer": "Dindi",
+    "effacer": "Far sama garab gépp",
+    "effacer_texte": "Nit ñi, lëkkaloo yi, nataal yi ak woote yi dinañu far ba fàww. Jëlal benn kopi ba noppi. Kayit yi ci wàxandey njaboot gi duñu ci laal.",
+    "effacer_mot": "Bindal {mot} ngir dëggal",
+    "effacer_tout": "Far ba fàww",
+    "effacement": "Mi ngi far…"
   }
 }

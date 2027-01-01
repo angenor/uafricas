@@ -151,6 +151,19 @@
     "branches_a_completer": "ẹ̀ka láti parí | ẹ̀ka láti parí | àwọn ẹ̀ka láti parí"
   },
   "decouverte": {
+    "neuf": {
+      "accroche": "Àwọn orúkọ ń parẹ́.",
+      "accroche_suite": "Rootstree ń pa wọ́n mọ́.",
+      "phrase": "Àkókò, jíjìnnà àti ìṣíkiri ń tú àwọn ìdílé ká. Níbí, ẹ tún igi yín kọ́, ti Áfíríkà tàbí ti ọmọ ìran Áfíríkà, ẹ̀yin sì ni ẹ ń pinnu bóyá ẹ ó ṣí i fún àwọn mìíràn.",
+      "planter": "A ń gbìn ín",
+      "planter_texte": "Ẹ̀yin àti àwọn òbí yín, láti bẹ̀rẹ̀.",
+      "remonter": "Ó ń padà sẹ́yìn",
+      "remonter_texte": "Orúkọ kan, ojú kan, ìran kan sí i.",
+      "rapprocher": "Ó ń mú ni súnmọ́ra",
+      "rapprocher_texte": "Àwọn ìdílé tó ti túká ń rí ara wọn, bí wọ́n bá fẹ́.",
+      "transmettre": "A ń fi í lélẹ̀",
+      "transmettre_texte": "Kí àwọn ọmọ yín lè mọ ibi tí wọ́n ti wá."
+    },
     "sous_titre": "Kíkọ́, pípamọ́ àti fífi ogún ìdílé yín lélẹ̀",
     "intro": "Ìtàn àwọn ìdílé wa máa ń sọnù nígbà mìíràn nítorí àkókò, ìjìnnà àti ìṣíkiri. {marque} ń ràn yín lọ́wọ́ láti tún igi ìdílé Áfíríkà tàbí ti ọmọ Áfíríkà ní òkèèrè yín kọ́, láti {memoire} àti láti fi ogún yín lé àwọn ìran tó ń bọ̀ lọ́wọ́, papọ̀, gẹ́gẹ́ bí ìdílé.",
     "intro_memoire": "pa ìrántí àwọn ènìyàn yín mọ́",
@@ -186,14 +199,21 @@
       "meme_lieu": "Ibi kan náà",
       "lieu_proche": "Ibi tó súnmọ́",
       "dates_compatibles": "Àwọn ọjọ́ tó báramu",
-      "meme_genre": "Akọ tàbí abo kan náà"
+      "meme_genre": "Akọ tàbí abo kan náà",
+      "meme_epoque": "Àkókò kan náà",
+      "meme_parent": "Òbí kan náà",
+      "meme_conjoint": "Ọkọ tàbí aya kan náà",
+      "meme_enfant": "Ọmọ kan náà"
     },
     "statuts": {
       "en_attente": "Ń dúró",
       "confirmee_de_mon_cote": "A ti jẹ́rìísí lápá yín",
       "confirmee": "A ti jẹ́rìísí ní ẹ̀gbẹ́ méjèèjì",
       "rejetee": "Ti kọ̀ ọ́ sílẹ̀"
-    }
+    },
+    "indices": "Àmì {n} bára mu | Àmì {n} bára mu",
+    "cache": "Ó wà ní ìpamọ́ fún ìsinsìnyí",
+    "cache_texte": "Gbogbo rẹ̀ yóò ṣí nígbà tí ìdílé méjèèjì bá ti gbà."
   },
   "lien": {
     "pere": "Bàbá",
@@ -303,7 +323,17 @@
     "en_attente_autre": "Ń dúró de ọmọ ẹgbẹ́ kejì",
     "confirmees": "Àwọn ìbáramu tí a jẹ́rìísí",
     "confirmee": "Ti jẹ́rìísí",
-    "voir_dans_arbre": "Wò ó nínú igi"
+    "voir_dans_arbre": "Wò ó nínú igi",
+    "ouverture": {
+      "ferme": "Igi yín wà ní títì",
+      "ferme_texte": "Kò sí ẹni tó lè rí i. Bí ẹ bá ṣí i, a ó fi àwọn baba ńlá yín tó ti kú wé ti àwọn mìíràn. Ìdílé mìíràn kàn ń rí i pé àwọn àmì bára mu ni. Orúkọ, ọdún àti ibi yóò ṣí lẹ́yìn tí ẹ̀yin méjèèjì bá ti gbà. A kì í fi ẹni tó wà láàyè hàn láé, a kì í fi fọ́tò hàn láé.",
+      "ouvert": "Igi yín wà ní ṣíṣí",
+      "ouvert_texte": "A ń fi àwọn baba ńlá yín tó ti kú wé ti àwọn ọmọ ẹgbẹ́ mìíràn. Ẹ lè ti igi náà nígbàkúùgbà, a kò ní pa ohunkóhun rẹ́.",
+      "ouvrir": "Ṣí igi mi",
+      "fermer": "Ti igi mi",
+      "patientez": "Ẹ dúró díẹ̀…",
+      "erreur": "A kò lè fi àyípadà náà pamọ́"
+    }
   },
   "fiche": {
     "sous_titre": "Ìwé ènìyàn kan nínú igi yín",
@@ -339,5 +369,27 @@
     "vide_texte": "Ẹ jẹ́ kí olùrànlọ́wọ́ tọ́ yín sọ́nà láti kọ́ ọ ní ìgbésẹ̀ kọ̀ọ̀kan.",
     "construire_assistant": "Kọ́ igi mi pẹ̀lú olùrànlọ́wọ́",
     "assistant": "Olùrànlọ́wọ́"
+  },
+  "donnees": {
+    "titre_page": "Ìsọfúnni mi: Rootstree | AfricanS",
+    "titre": "Ìsọfúnni mi",
+    "sous_titre": "Ẹ̀yin ni ẹ ni igi yín",
+    "erreur": "Ìgbésẹ̀ náà kò yọrí sí rere. Ẹ tún gbìyànjú.",
+    "emporter": "Mú igi mi lọ",
+    "emporter_texte": "Fáìlì kíkún ní àwọn ènìyàn yín, àwọn ìsopọ̀ yín àti àwọn fọ́tò yín. Fáìlì GEDCOM ń ṣí nínú àwọn ètò ìtàn ìdílé mìíràn, láìsí àwọn fọ́tò.",
+    "fichier_complet": "Fáìlì kíkún",
+    "fichier_gedcom": "Fáìlì GEDCOM",
+    "heritier": "Ta ni yóò jogún igi mi?",
+    "heritier_texte": "Ẹ yan ẹni tí ẹ gbẹ́kẹ̀ lé. Kò ní àyè láti wọ igi yín, a kì í sì í sọ fún un: ẹ rántí láti sọ fún un.",
+    "nom": "Orúkọ rẹ̀",
+    "email": "Àdírẹ́sì ímeèlì rẹ̀",
+    "choisir": "Yan ẹni yìí",
+    "changer": "Yí padà",
+    "retirer": "Yọ kúrò",
+    "effacer": "Pa gbogbo igi mi rẹ́",
+    "effacer_texte": "A ó pa àwọn ènìyàn, àwọn ìsopọ̀, àwọn fọ́tò àti àwọn ìfipè rẹ́ títí láé. Ẹ kọ́kọ́ mú ẹ̀dà kan. A kò ní fọwọ́ kan àwọn ìwé inú àpótí ìdílé.",
+    "effacer_mot": "Ẹ kọ {mot} láti jẹ́rìísí",
+    "effacer_tout": "Pa rẹ́ títí láé",
+    "effacement": "Ń pa á rẹ́…"
   }
 }

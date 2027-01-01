@@ -151,6 +151,19 @@
     "branches_a_completer": "reshen da za a cika | reshen da za a cika | rassan da za a cika"
   },
   "decouverte": {
+    "neuf": {
+      "accroche": "Sunaye suna shuɗewa.",
+      "accroche_suite": "Rootstree yana adana su.",
+      "phrase": "Lokaci, nisa da ƙaura suna warwatsa iyalai. A nan, kuna sake gina bishiyarku, ta Afirka ko ta zuriyar Afirka, kuma ku ne ke yanke shawarar ko za a buɗe ta ga wasu.",
+      "planter": "Ana shuka ta",
+      "planter_texte": "Ku da iyayenku, don farawa.",
+      "remonter": "Tana komawa baya",
+      "remonter_texte": "Suna, fuska, da ƙarin tsara guda.",
+      "rapprocher": "Tana haɗa kai",
+      "rapprocher_texte": "Iyalan da suka warwatsu suna sake samun juna, idan suna so.",
+      "transmettre": "Ana gadar da ita",
+      "transmettre_texte": "Don 'ya'yanku su san inda suka fito."
+    },
     "sous_titre": "Gina, kiyaye da isar da gadon iyalinku",
     "intro": "Tarihin iyalanmu wani lokaci yakan ɓace saboda lokaci, nisa da ƙaura. {marque} yana taimaka muku sake haɗa bishiyar zuri'arku ta Afirka ko ta zuriyar Afirka, ku {memoire} kuma ku isar da gadonku ga zuriya masu zuwa, tare, a matsayin iyali.",
     "intro_memoire": "kiyaye tunawa da naku",
@@ -186,14 +199,21 @@
       "meme_lieu": "Wuri ɗaya",
       "lieu_proche": "Wuri na kusa",
       "dates_compatibles": "Kwanakin wata sun dace",
-      "meme_genre": "Jinsi ɗaya"
+      "meme_genre": "Jinsi ɗaya",
+      "meme_epoque": "Zamani ɗaya",
+      "meme_parent": "Mahaifi ɗaya",
+      "meme_conjoint": "Abokin aure ɗaya",
+      "meme_enfant": "Ɗa ɗaya"
     },
     "statuts": {
       "en_attente": "Ana jira",
       "confirmee_de_mon_cote": "An tabbatar daga ɓangarenku",
       "confirmee": "An tabbatar daga ɓangarorin biyu",
       "rejetee": "An ƙi"
-    }
+    },
+    "indices": "Alama {n} ta dace | Alamu {n} sun dace",
+    "cache": "A ɓoye a yanzu",
+    "cache_texte": "Komai zai buɗe idan iyalan biyu sun amince."
   },
   "lien": {
     "pere": "Mahaifi",
@@ -303,7 +323,17 @@
     "en_attente_autre": "Ana jiran ɗayan memban",
     "confirmees": "Daidaiton da aka tabbatar",
     "confirmee": "An tabbatar",
-    "voir_dans_arbre": "Duba a cikin bishiya"
+    "voir_dans_arbre": "Duba a cikin bishiya",
+    "ouverture": {
+      "ferme": "Bishiyarku a rufe take",
+      "ferme_texte": "Babu wanda zai iya samunta. Idan kun buɗe ta, ana kwatanta kakanninku da suka rasu da na wasu. Wani iyali yana ganin kawai cewa alamu sun dace. Suna, shekara da wuri suna buɗewa bayan ku biyu kun amince. Ba a taɓa nuna mutum mai rai ba, ba a taɓa nuna hoto ba.",
+      "ouvert": "Bishiyarku a buɗe take",
+      "ouvert_texte": "Ana kwatanta kakanninku da suka rasu da na sauran membobi. Kuna iya rufe bishiyar a kowane lokaci, ba za a goge komai ba.",
+      "ouvrir": "Buɗe bishiyata",
+      "fermer": "Rufe bishiyata",
+      "patientez": "Ɗan jira…",
+      "erreur": "Ba a iya adana canjin ba"
+    }
   },
   "fiche": {
     "sous_titre": "Takardar wani mutum a bishiyarku",
@@ -339,5 +369,27 @@
     "vide_texte": "Ku bar mataimaki ya jagorance ku don gina ta mataki-mataki.",
     "construire_assistant": "Gina bishiyata tare da mataimaki",
     "assistant": "Mataimaki"
+  },
+  "donnees": {
+    "titre_page": "Bayanaina: Rootstree | AfricanS",
+    "titre": "Bayanaina",
+    "sous_titre": "Bishiyarku taku ce",
+    "erreur": "Aikin bai yi nasara ba. Ku sake gwadawa.",
+    "emporter": "Tafi da bishiyata",
+    "emporter_texte": "Cikakken fayil yana ɗauke da mutanenku, alaƙoƙinku da hotunanku. Fayil ɗin GEDCOM yana buɗewa a wasu manhajojin tarihin zuri'a, ba tare da hotunan ba.",
+    "fichier_complet": "Cikakken fayil",
+    "fichier_gedcom": "Fayil ɗin GEDCOM",
+    "heritier": "Wa zai gaji bishiyata?",
+    "heritier_texte": "Ku zaɓi mutumin da kuka amince da shi. Ba shi da damar shiga bishiyarku, kuma ba ma sanar da shi: ku tuna ku gaya masa.",
+    "nom": "Sunansa",
+    "email": "Adireshin imel ɗinsa",
+    "choisir": "Zaɓi wannan mutum",
+    "changer": "Canza",
+    "retirer": "Cire",
+    "effacer": "Goge bishiyata gaba ɗaya",
+    "effacer_texte": "Za a goge mutane, alaƙoƙi, hotuna da gayyata har abada. Ku fara ɗaukar kwafi. Ba a taɓa takardun da ke cikin taskar iyali ba.",
+    "effacer_mot": "Ku rubuta {mot} don tabbatarwa",
+    "effacer_tout": "Goge har abada",
+    "effacement": "Ana gogewa…"
   }
 }

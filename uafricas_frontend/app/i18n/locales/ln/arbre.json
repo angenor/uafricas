@@ -151,6 +151,19 @@
     "branches_a_completer": "etape ya kotondisa | etape ya kotondisa | bitape ya kotondisa"
   },
   "decouverte": {
+    "neuf": {
+      "accroche": "Bakombo ebungaka.",
+      "accroche_suite": "Rootstree ebombaka yango.",
+      "phrase": "Ntango, mosika mpe mobembo epanzaka mabota. Awa, bozongisi kotonga nzete na bino, ya Afrika to ya bana ya Afrika na mokili, mpe bino nde bokanaka soki ekofungwama mpo na basusu.",
+      "planter": "Elonamaka",
+      "planter_texte": "Bino na baboti na bino, mpo na kobanda.",
+      "remonter": "Ezongaka nsima",
+      "remonter_texte": "Kombo moko, elongi moko, molongo mosusu ya libota.",
+      "rapprocher": "Ebelemisaka",
+      "rapprocher_texte": "Mabota oyo epanzana ekutanaka lisusu, soki elingi.",
+      "transmettre": "Elekisamaka",
+      "transmettre_texte": "Mpo bana na bino bayeba esika bauti."
+    },
     "sous_titre": "Kotonga, kobatela mpe koleka libula ya libota na bino",
     "intro": "Lisolo ya mabota na biso ebungaka mbala mosusu na ntango, mosika mpe mobembo. {marque} esalisaka bino kotonga lisusu nzete ya libota na bino ya Afrika, {memoire} mpe koleka libula na bino na mabota oyo ekoya, elongo, na libota.",
     "intro_memoire": "kobatela bokundoli ya bato na bino",
@@ -186,14 +199,21 @@
       "meme_lieu": "Esika moko",
       "lieu_proche": "Esika ya pene",
       "dates_compatibles": "Badati eyokani",
-      "meme_genre": "Lolenge moko"
+      "meme_genre": "Lolenge moko",
+      "meme_epoque": "Eleko moko",
+      "meme_parent": "Moboti moko",
+      "meme_conjoint": "Molongani moko",
+      "meme_enfant": "Mwana moko"
     },
     "statuts": {
       "en_attente": "Ezali kozela",
       "confirmee_de_mon_cote": "Endimami na ngambo na bino",
       "confirmee": "Endimami na bato mibale",
       "rejetee": "Eboyami"
-    }
+    },
+    "indices": "Elembo {n} ekokani | Bilembo {n} ekokani",
+    "cache": "Ebombami mpo na sikoyo",
+    "cache_texte": "Nyonso ekofungwama ntango mabota nyonso mibale endimi."
   },
   "lien": {
     "pere": "Tata",
@@ -303,7 +323,17 @@
     "en_attente_autre": "Ezali kozela mosangani mosusu",
     "confirmees": "Makokani endimami",
     "confirmee": "Endimami",
-    "voir_dans_arbre": "Komona na nzete"
+    "voir_dans_arbre": "Komona na nzete",
+    "ouverture": {
+      "ferme": "Nzete na bino ekangami",
+      "ferme_texte": "Moto moko te akoki komona yango. Soki bofungoli yango, bankoko na bino oyo bakufa bakokanisami na oyo ya basusu. Libota mosusu emonaka kaka ete bilembo ekokani. Kombo, mbula mpe esika efungwamaka nsima ya bondimi na bino mibale. Ata moko te moto ya bomoi, ata moko te foto.",
+      "ouvert": "Nzete na bino efungwami",
+      "ouvert_texte": "Bankoko na bino oyo bakufa bakokanisami na oyo ya basangani mosusu. Bokoki kokanga nzete na ntango nyonso, eloko moko te ekolongolama.",
+      "ouvrir": "Kofungola nzete na ngai",
+      "fermer": "Kokanga nzete na ngai",
+      "patientez": "Zela moke…",
+      "erreur": "Mbongwana ekokaki kobombama te"
+    }
   },
   "fiche": {
     "sous_titre": "Lokasa ya moto moko ya nzete na bino",
@@ -339,5 +369,27 @@
     "vide_texte": "Botika mosungi akamba bino mpo na kotonga yango moke moke.",
     "construire_assistant": "Kotonga nzete na ngai na mosungi",
     "assistant": "Mosungi"
+  },
+  "donnees": {
+    "titre_page": "Makambo na ngai: Rootstree | AfricanS",
+    "titre": "Makambo na ngai",
+    "sous_titre": "Nzete na bino ezali ya bino",
+    "erreur": "Likambo yango elongi te. Bomeka lisusu.",
+    "emporter": "Komema nzete na ngai",
+    "emporter_texte": "Fisie mobimba ezali na bato na bino, bokangani na bino mpe bafoto na bino. Fisie GEDCOM efungwamaka na baprograme mosusu ya molongo ya libota, kasi bafoto te.",
+    "fichier_complet": "Fisie mobimba",
+    "fichier_gedcom": "Fisie GEDCOM",
+    "heritier": "Nani akozwa libula ya nzete na ngai ?",
+    "heritier_texte": "Bopona moto oyo botyelaka motema. Akoki kokota na nzete na bino te, mpe tokoyebisa ye te: bobosana te koyebisa ye.",
+    "nom": "Kombo na ye",
+    "email": "Adresi e-mail na ye",
+    "choisir": "Kopona moto oyo",
+    "changer": "Kobongola",
+    "retirer": "Kolongola",
+    "effacer": "Kolongola nzete na ngai mobimba",
+    "effacer_texte": "Bato, bokangani, bafoto mpe mabyangisi ekolongolama mpo na libela. Bozwa naino kopi. Mikanda ya sanduku ya libota ekosimbama te.",
+    "effacer_mot": "Bokoma {mot} mpo na kondimisa",
+    "effacer_tout": "Kolongola mpo na libela",
+    "effacement": "Ezali kolongolama…"
   }
 }
