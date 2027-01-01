@@ -4,7 +4,7 @@ definePageMeta({ layout: 'afroconnect' })
 const { x, appel, rater, dire, compteRequis } = useAfroconnect()
 const store = useUserStore()
 const route = ref<RouteMembre | null>(null)
-const ACCORDS: NomAccord[] = ['croisement', 'origine', 'suggestions', 'messages']
+const ACCORDS: NomAccord[] = ['croisement', 'amis', 'origine', 'suggestions', 'messages']
 const lire = async () => { route.value = await appel<RouteMembre>('GET', '/route').catch(() => null) }
 onMounted(() => { watch(() => store.isAuthenticated, (v) => { if (v) lire() }, { immediate: true }) })
 const accorder = async (a: NomAccord, e: Event) => {
@@ -40,7 +40,7 @@ const effacer = async () => {
 }
 const DROITS = [{ cle: 'voir', icone: 'eye', f: voir }, { cle: 'emporter', icone: 'download', f: emporter }, { cle: 'pause', icone: 'eye-off', f: pause }, { cle: 'effacer', icone: 'x', f: () => { if (compteRequis()) efface.value = true } }]
 /** vous, un ami accepté, les autres : 1 oui, 0 non, sinon la clé d'un mot. */
-const QUI: Array<[string, Array<number | string>]> = [['prenom', [1, 1, 1]], ['commun', [1, 1, 1]], ['reste', [1, 0, 0]], ['nom', [1, 1, 0]], ['vivez', [1, 1, 'groupe']], ['contact', [1, 0, 0]], ['messages', [1, 'votres', 0]]]
+const QUI: Array<[string, Array<number | string>]> = [['prenom', [1, 1, 1]], ['commun', [1, 1, 1]], ['amis', [1, 1, 1]], ['reste', [1, 0, 0]], ['nom', [1, 1, 0]], ['vivez', [1, 1, 'groupe']], ['contact', [1, 0, 0]], ['messages', [1, 'votres', 0]]]
 useHead({ title: () => `${x('pied.donnees')} | Afroconnect` })
 </script>
 

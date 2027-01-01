@@ -369,6 +369,8 @@
 \ir schemas/121_afroconnect.sql
 \ir schemas/122_afroconnect_vie.sql
 \ir schemas/125_afroconnect_photos.sql
+-- Afroconnect : les amis en commun comptent dans « Ma route », avec un accord à part.
+\ir schemas/126_afroconnect_amis_communs.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

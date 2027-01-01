@@ -26,6 +26,9 @@ const {
   conversations, nonLusTotal, listerConversations, fermerConversation, demandeOuverture,
   amisPresence, listerAmisPresence, rechercherMessages,
 } = useMessagerie()
+/** Amis et inconnus croisés sur « Ma route » (Afroconnect), lus à la première ouverture. */
+const { route: maRoute, croisees, lire: lireCroisees } = useCroisees()
+const aProposer = computed(() => croisees.value.filter(p => p.relation !== 'ami').length)
 const { nbAttenteMoi, compterAttenteMoi } = useRendezVous()
 const { appelEntrant, appelActif, accepterAppel, refuserAppel, appeler, erreurAppel } = useAppels()
 // Un appel qui n'aboutit pas le dit, puis le message s'efface.
@@ -42,6 +45,8 @@ const { aUnContenu: lectureMediaActive } = useLecteurMedia()
 const ouvert = ref(false)
 // La maquette s'ouvre sur le rail des visages ; la liste complète se déplie à la demande.
 const mode = ref<'liste' | 'rail'>('rail')
+// Sur téléphone, le rail n'existe pas : sans la liste, la messagerie s'ouvrait vide.
+watch(ouvert, (o) => { if (o && !window.matchMedia('(min-width: 761px)').matches) mode.value = 'liste' })
 const vue = ref<'discussion' | 'membres' | 'rendezvous' | 'ia'>('discussion')
 /** Ouvre « Africans IA » à la place de la discussion. */
 const ouvrirIA = () => { vue.value = 'ia'; amiSelectionne.value = null }
@@ -124,6 +129,7 @@ const quand = (iso: string): string => {
 // ── Chargement et présence ──
 async function charger() {
   compterAttenteMoi()
+  if (!maRoute.value) lireCroisees().catch(() => {})
   await Promise.all([chargee.value ? Promise.resolve() : listerConversations(), listerAmisPresence()])
   chargee.value = true
 }
@@ -409,6 +415,10 @@ const libelleEnLigne = computed(() => t('social.messagerie.amis_en_ligne', { n: 
                 </span>
                 <span aria-hidden="true" class="rtl:-scale-x-100">→</span>
               </button>
+              <button v-if="aProposer && !recherche" type="button" class="flex w-full items-center gap-2.5 px-3 py-2 text-start hover:bg-af-fond" @click="nouveauMessage">
+                <span class="grid size-9 shrink-0 place-items-center rounded-full bg-af-sable text-[14px] font-bold text-af-chocolat tabular-nums" aria-hidden="true">{{ aProposer }}</span>
+                <span class="min-w-0 flex-1 text-[13px]/[1.3] font-semibold text-af-encre">{{ t('afroconnect.avis.peut_etre') }}</span>
+              </button>
               <ul>
                 <li v-for="l in lignesFiltrees" :key="l.ami.id" class="group relative">
                   <button
@@ -492,7 +502,10 @@ const libelleEnLigne = computed(() => t('social.messagerie.amis_en_ligne', { n: 
               <button type="button" class="flex shrink-0 items-center gap-2 border-b border-af-bordure px-3 py-2 text-[13px] font-semibold text-af-corps hover:text-af-chocolat min-[761px]:hidden" @click="retourListe">
                 <font-awesome-icon icon="fa-solid fa-chevron-left" class="rtl:-scale-x-100" />{{ t('social.messagerie.revenir_liste') }}
               </button>
-              <SocialAnnuaireMembres class="min-h-0 flex-1" />
+              <div class="min-h-0 flex-1 overflow-y-auto">
+                <SocialPeutEtre />
+                <SocialAnnuaireMembres />
+              </div>
             </div>
             <div v-else-if="vue === 'rendezvous'" class="flex h-full flex-col">
               <button type="button" class="flex shrink-0 items-center gap-2 border-b border-af-bordure px-3 py-2 text-[13px] font-semibold text-af-corps hover:text-af-chocolat min-[761px]:hidden" @click="retourListe">

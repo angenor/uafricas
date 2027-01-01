@@ -771,7 +771,10 @@
     "deux": "Déplacez les deux repères pour choisir votre période",
     "debut": "Début de la période",
     "fin": "Fin de la période",
-    "vide_periode": "Rien sur cette période"
+    "vide_periode": "Rien sur cette période",
+    "traces": "{n} personne y était, où qu’elle vive aujourd’hui | {n} personnes y étaient, où qu’elles vivent aujourd’hui",
+    "sans_trace": "Personne d’autre n’a encore raconté ce moment.",
+    "ailleurs": "Hors d’Afrique"
   },
   "phrase": {
     "titre": "Racontez votre route",
@@ -810,7 +813,12 @@
     "meme_lieu": "Au même endroit, en même temps",
     "meme_loisir": "La même passion",
     "meme_evenement": "Vous y étiez tous les deux",
-    "meme_souvenir": "Vous vous en souvenez tous les deux"
+    "meme_souvenir": "Vous vous en souvenez tous les deux",
+    "par_amis": "Des amis en commun",
+    "amis_communs": "{n} ami en commun | {n} amis en commun",
+    "chapo_amis": "Mêmes lieux ou amis en commun. Vous ne voyez que ce que vous partagez.",
+    "accord": "Vos amis en commun comptent aussi",
+    "accord_t": "Plusieurs amis en commun, et vous vous êtes peut-être connus. Avec votre accord, nous en tenons compte. Chacun voit leur nombre, jamais leurs noms."
   },
   "groupes": {
     "premier": "Personne encore. Ouvrez-le.",
@@ -982,7 +990,10 @@
     "t2": "Votre route et vos messages sont gardés tant que votre compte est actif.",
     "t3": "Ce que vous effacez l’est définitivement.",
     "t4": "Vos données ne sont ni vendues ni louées.",
-    "t5": "Vous pouvez aussi saisir l’autorité de protection des données de votre pays."
+    "t5": "Vous pouvez aussi saisir l’autorité de protection des données de votre pays.",
+    "a_amis": "Compter nos amis en commun",
+    "a_amis_t": "Montrer combien d’amis nous partageons, jamais leurs noms, à ceux qui l’acceptent aussi.",
+    "q_amis": "Nombre d’amis en commun"
   },
   "protection": {
     "titre": "Être retrouvé reste un choix",
@@ -1337,5 +1348,10 @@
     "en_ligne": "En ligne",
     "en_attente": "En relecture",
     "refusee": "Non retenue"
+  },
+  "messagerie": {
+    "en_commun": "En commun :",
+    "personne": "Personne pour l’instant. Plus vous racontez de lieux, plus les visages apparaissent.",
+    "raconter": "Raconter ma route"
   }
 }

@@ -7,15 +7,15 @@ definePageMeta({ layout: 'afroconnect' })
 const { x, appel, rater, dire, nomPays, annees, compteRequis } = useAfroconnect()
 const store = useUserStore()
 const q = useRoute().query
-const route = ref<RouteMembre | null>(null)
-const croisees = ref<PersonneCroisee[]>([])
+const { route, croisees, lire: lireRoute, accorder: accorderA } = useCroisees()
+/** Passées par les mêmes lieux ; les autres n'ont que des amis en commun. */
+const passees = computed(() => croisees.value.filter(p => p.reperes.length))
 const groupes = ref<GroupeAfc[]>([])
 const erreur = ref(false)
 const lire = async () => {
-  try { route.value = await appel<RouteMembre>('GET', '/route'); erreur.value = false }
+  try { await lireRoute(); erreur.value = false }
   catch { erreur.value = true; return }
-  const [c, g] = await Promise.all([appel<PersonneCroisee[]>('GET', '/route/croisees').catch(() => []), appel<GroupeAfc[]>('GET', '/groupes').catch(() => [])])
-  croisees.value = c; groupes.value = g
+  groupes.value = await appel<GroupeAfc[]>('GET', '/groupes').catch(() => [])
 }
 const saisie = ref<SaisieEtape | null>(null)
 const ouverte = computed({ get: () => !!saisie.value, set: (v) => { if (!v) saisie.value = null } })
@@ -62,12 +62,18 @@ const iciPays = computed(() => [...new Set((periode.value ? dedans.value : la.va
 const iciLieux = computed(() => [...new Set((periode.value ? dedans.value : la.value ? [la.value] : []).map(e => e.ville || nomPays(e.pays, e.pays_nom)).filter(Boolean))].join(', '))
 const dansAnnee = (p: PersonneCroisee, a: number, b: number) => p.reperes.some(r => r.genre !== 'suite' && r.debut != null && r.debut <= b && (r.fin ?? r.debut) >= a)
 const cetteAnnee = computed(() => croisees.value.filter(p => dansAnnee(p, debut.value, fin.value)))
+/** Les traces sur la carte : par pays, combien de personnes y étaient à ce moment-là, où qu'elles vivent aujourd'hui. */
+const traces = computed(() => {
+  const n: Record<string, number> = {}
+  for (const p of cetteAnnee.value) for (const c of new Set(p.reperes.filter(r => r.genre !== 'suite' && r.pays && r.debut != null && r.debut <= fin.value && (r.fin ?? r.debut) >= debut.value).map(r => r.pays!))) n[c] = (n[c] ?? 0) + 1
+  return n
+})
 /* ---- « Qui était là ? » ---- */
 const liste = ref(false)
 const f = reactive({ lieu: '', de: 0, a: ICI })
 const lieux = computed(() => [...new Set(etapes.value.filter(e => e.ville && !e.cache).map(e => e.ville!))])
 const ouvrirListe = () => { Object.assign(f, { lieu: periode.value ? '' : la.value?.ville ?? '', de: debut.value, a: fin.value }); liste.value = true }
-const trouves = computed(() => croisees.value.filter(p => p.reperes.some(r => (!f.lieu || r.ville === f.lieu) && (f.de === min.value && f.a === ICI ? true : r.genre !== 'suite' && r.debut != null && r.debut <= f.a && (r.fin ?? r.debut) >= f.de))))
+const trouves = computed(() => passees.value.filter(p => p.reperes.some(r => (!f.lieu || r.ville === f.lieu) && (f.de === min.value && f.a === ICI ? true : r.genre !== 'suite' && r.debut != null && r.debut <= f.a && (r.fin ?? r.debut) >= f.de))))
 /* ---- revoir sa vie sur la carte : une année toutes les demi-secondes ---- */
 let horloge: ReturnType<typeof setInterval> | undefined
 const joue = ref(false)
@@ -87,14 +93,14 @@ const envoi = ref(false)
 const publiques = computed(() => [...new Set(etapes.value.filter(e => !e.cache && e.type !== 'origine' && e.type !== 'ville_residence').map(e => e.ville || e.nom).filter(Boolean))])
 /* ---- la suite ---- */
 const type = ref('')
-const vues = computed(() => croisees.value.filter(p => !type.value || p.reperes.some(r => r.etape === type.value)))
+const vues = computed(() => croisees.value.filter(p => !type.value || (type.value === 'amis' && p.amis_communs) || p.reperes.some(r => r.etape === type.value)))
 const max = ref(6)
 const mesGroupes = computed(() => groupes.value.filter(g => g.mon_etat === 'membre' && g.id))
 const maxG = ref(3)
 const jour = (j: typeof GRANDS_JOURS[number]) => { saisie.value = { type: 'evenement', nom: j.nom, ville: j.ville, pays: j.pays, debut: j.annee } }
 const souvenir = async (j: typeof GRANDS_JOURS[number]) => { if (!compteRequis()) return; try { await appel('POST', '/route/etapes', { type: 'evenement', nom: j.nom, annee_debut: j.annee }); await lire(); dire(x('jours.note')) } catch (e) { rater(e) } }
 const note = (j: typeof GRANDS_JOURS[number]) => etapes.value.some(e => e.type === 'evenement' && e.nom === j.nom)
-const accorder = async () => { try { await appel('PUT', '/accords', { type: 'croisement', oui: true }); await lire(); dire(x('route.accord_fait')) } catch (e) { rater(e) } }
+const accorder = async (type: NomAccord) => { try { await accorderA(type); dire(x('route.accord_fait')) } catch (e) { rater(e) } }
 useHead({ title: () => `${x('barre.route')} | Afroconnect` })
 </script>
 
@@ -102,23 +108,24 @@ useHead({ title: () => `${x('barre.route')} | Afroconnect` })
   <div>
     <section class="hero terre maroute"><div class="w">
       <div>
-        <h1>{{ x(croisees.length ? 'route.croise' : etapes.length ? 'route.dessine' : 'route.commence') }}</h1>
-        <p class="chapo">{{ croisees.length ? x('route.combien', { n: croisees.length }, croisees.length) : x('route.commencez') }}</p>
+        <h1>{{ x(passees.length ? 'route.croise' : etapes.length ? 'route.dessine' : 'route.commence') }}</h1>
+        <p class="chapo">{{ passees.length ? x('route.combien', { n: passees.length }, passees.length) : x('route.commencez') }}</p>
         <div class="rang s1"><button type="button" class="b or" @click="saisie = { type: REPERES.find(t => !deType(t).length) ?? 'ecole' }">{{ x('route.une_etape') }}</button><button type="button" class="b" @click="raconte = true"><MarcheAzmIcone nom="pencil" />{{ x('route.raconter') }}</button></div>
         <div class="reperes"><button v-for="t in REPERES" :key="t" type="button" :class="{ ok: deType(t).length }" @click="deType(t).length ? editer(deType(t)[0]!) : saisie = { type: t }"><span><AfroconnectIcone :nom="ICONE_ETAPE[t]" :taille="38" /><em v-if="deType(t).length !== 1">{{ deType(t).length || '+' }}</em></span><b>{{ x(`etapes.${t}`) }}</b><small>{{ deType(t)[0] ? (t === 'loisir' || t === 'evenement' ? deType(t)[0]!.nom : deType(t)[0]!.ville) : x('route.a_ajouter') }}</small></button></div>
       </div>
       <div class="temps">
-        <div class="carte-route"><AfroconnectCarteRoute :etapes="etapes" :ici="iciPays" @choisir="ouvrirPays" /><button type="button" class="b petit" @click="arreter(); carteGrande = true"><MarcheAzmIcone nom="maximize" />{{ x('carte.agrandir_court') }}</button></div>
-        <div v-if="datees.length" class="moment-an"><div class="modes" role="group" :aria-label="x('route.mode')"><button type="button" :aria-pressed="!periode" @click="choisirMode(false)">{{ x('route.une_annee') }}</button><button type="button" :aria-pressed="periode" @click="choisirMode(true)">{{ x('route.une_periode') }}</button></div><p aria-live="polite"><strong>{{ debut === fin ? debut : `${debut} – ${fin}` }}</strong><b>{{ iciLieux || x(periode ? 'route.vide_periode' : 'route.vide_an') }}</b><span v-if="cetteAnnee.length">{{ x('route.y_etaient', { n: cetteAnnee.length }, cetteAnnee.length) }}</span></p><button type="button" class="b petit" @click="ouvrirListe">{{ x('route.liste') }}</button><button type="button" class="lecture" :aria-label="x(joue ? 'route.arreter' : 'route.revoir')" :title="x(joue ? 'route.arreter' : 'route.revoir')" @click="jouer"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="joue ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M8 5l11 7-11 7z'" /></svg></button><div v-if="periode" class="duo-an"><span>{{ x('route.deux') }}</span><span class="piste-an" :style="{ '--a': `${(debut - min) / ((ICI - min) || 1) * 100}%`, '--b': `${(fin - min) / ((ICI - min) || 1) * 100}%` }"><input v-model.number="annee" type="range" :min="min" :max="ICI" :aria-label="x('route.debut')"><input v-model.number="bout" type="range" :min="min" :max="ICI" :aria-label="x('route.fin')"></span></div><label v-else>{{ x('route.glissez') }}<input v-model.number="annee" type="range" :min="min" :max="ICI" @pointerdown="arreter"></label></div>
+        <div class="carte-route"><AfroconnectCarteRoute :etapes="etapes" :ici="iciPays" :traces="traces" @choisir="ouvrirPays" /><button type="button" class="b petit" @click="arreter(); carteGrande = true"><MarcheAzmIcone nom="maximize" />{{ x('carte.agrandir_court') }}</button></div>
+        <div v-if="datees.length" class="moment-an"><div class="modes" role="group" :aria-label="x('route.mode')"><button type="button" :aria-pressed="!periode" @click="choisirMode(false)">{{ x('route.une_annee') }}</button><button type="button" :aria-pressed="periode" @click="choisirMode(true)">{{ x('route.une_periode') }}</button></div><p aria-live="polite"><strong>{{ debut === fin ? debut : `${debut} – ${fin}` }}</strong><b>{{ iciLieux || x(periode ? 'route.vide_periode' : 'route.vide_an') }}</b><span v-if="cetteAnnee.length">{{ x('route.traces', { n: cetteAnnee.length }, cetteAnnee.length) }}</span><span v-else-if="la && route?.accords.croisement">{{ x('route.sans_trace') }}</span></p><button type="button" class="b petit" @click="ouvrirListe">{{ x('route.liste') }}</button><button type="button" class="lecture" :aria-label="x(joue ? 'route.arreter' : 'route.revoir')" :title="x(joue ? 'route.arreter' : 'route.revoir')" @click="jouer"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="joue ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M8 5l11 7-11 7z'" /></svg></button><div v-if="periode" class="duo-an"><span>{{ x('route.deux') }}</span><span class="piste-an" :style="{ '--a': `${(debut - min) / ((ICI - min) || 1) * 100}%`, '--b': `${(fin - min) / ((ICI - min) || 1) * 100}%` }"><input v-model.number="annee" type="range" :min="min" :max="ICI" :aria-label="x('route.debut')"><input v-model.number="bout" type="range" :min="min" :max="ICI" :aria-label="x('route.fin')"></span></div><label v-else>{{ x('route.glissez') }}<input v-model.number="annee" type="range" :min="min" :max="ICI" @pointerdown="arreter"></label></div>
       </div>
     </div></section>
     <div class="w">
       <div v-if="erreur" class="vide s2"><p>{{ x('commun.erreur') }}</p><button type="button" class="b" @click="lire">{{ x('commun.reessayer') }}</button></div>
       <p v-if="route?.en_pause" class="av s2"><MarcheAzmIcone nom="eye-off" /><span>{{ x('route.en_pause') }} <NuxtLink to="/retrouve-amis/donnees">{{ x('pied.donnees') }}</NuxtLink></span></p>
-      <div v-if="route && etapes.length && !route.accords.croisement" class="bande s2"><AfroconnectIcone nom="bouclier" :taille="44" /><div><b>{{ x('route.privee') }}</b><br>{{ x('route.privee_t') }}</div><button type="button" class="b p" @click="accorder">{{ x('route.accorder') }}</button></div>
+      <div v-if="route && etapes.length && !route.accords.croisement" class="bande s2"><AfroconnectIcone nom="bouclier" :taille="44" /><div><b>{{ x('route.privee') }}</b><br>{{ x('route.privee_t') }}</div><button type="button" class="b p" @click="accorder('croisement')">{{ x('route.accorder') }}</button></div>
+      <div v-else-if="route && !route.accords.amis" class="bande s2"><AfroconnectIcone nom="bouclier" :taille="44" /><div><b>{{ x('croisees.accord') }}</b><br>{{ x('croisees.accord_t') }}</div><button type="button" class="b p" @click="accorder('amis')">{{ x('route.accorder') }}</button></div>
 
-      <section v-if="croisees.length" class="s"><div class="tt"><h2>{{ x('avis.peut_etre') }}</h2><p>{{ x('croisees.chapo') }}</p></div>
-        <div class="puces"><button type="button" :aria-pressed="!type" @click="type = ''">{{ x('commun.tous') }} <em>{{ croisees.length }}</em></button><button v-for="t in TYPES_ETAPE.filter(t => croisees.some(p => p.reperes.some(r => r.etape === t)))" :key="t" type="button" :aria-pressed="type === t" @click="type = t">{{ x(`etapes.${t}`) }}</button></div>
+      <section v-if="croisees.length" class="s"><div class="tt"><h2>{{ x('avis.peut_etre') }}</h2><p>{{ x('croisees.chapo_amis') }}</p></div>
+        <div class="puces"><button type="button" :aria-pressed="!type" @click="type = ''">{{ x('commun.tous') }} <em>{{ croisees.length }}</em></button><button v-for="t in TYPES_ETAPE.filter(t => croisees.some(p => p.reperes.some(r => r.etape === t)))" :key="t" type="button" :aria-pressed="type === t" @click="type = t">{{ x(`etapes.${t}`) }}</button><button v-if="croisees.some(p => p.amis_communs)" type="button" :aria-pressed="type === 'amis'" @click="type = 'amis'">{{ x('croisees.par_amis') }}</button></div>
         <div class="g g3 s1"><AfroconnectCroisee v-for="p in vues.slice(0, max)" :key="p.cle" :p="p" :groupes="mesGroupes" @change="lire" /></div>
         <p v-if="vues.length > max" class="centre s1"><button type="button" class="b" @click="max += 12">{{ x('croisees.suite', { n: vues.length - max }) }}</button></p>
       </section>
@@ -143,7 +150,7 @@ useHead({ title: () => `${x('barre.route')} | Afroconnect` })
     <AfroconnectEtape v-if="saisie && route" :key="saisie.id ?? saisie.type + (saisie.nom ?? '')" v-model="ouverte" :depart="saisie" :accords="route.accords" @fait="lire" />
     <AfroconnectPhrase v-if="raconte && route" v-model="raconte" :accord="route.accords.croisement" @fait="lire" @questions="raconte = false; saisie = { type: 'naissance' }" />
     <AfricansModalePartage v-if="envoi" :is-open="envoi" :titre="x('route.envoyer')" sans-mur url="/retrouve-amis/route" :texte-partage="`${x('route.peut_etre')} ${publiques.join(', ')}`" @close="envoi = false">{{ x('route.peut_etre') }} {{ publiques.join(', ') }}</AfricansModalePartage>
-    <AfroconnectFenetre v-if="carteGrande" v-model="carteGrande" :titre="x('barre.route')" large><AfroconnectCarteRoute zoom :etapes="etapes" :ici="iciPays" @choisir="ouvrirPays" /></AfroconnectFenetre>
+    <AfroconnectFenetre v-if="carteGrande" v-model="carteGrande" :titre="x('barre.route')" large><AfroconnectCarteRoute zoom :etapes="etapes" :ici="iciPays" :traces="traces" @choisir="ouvrirPays" /></AfroconnectFenetre>
     <AfroconnectCreerGroupe v-if="creer" v-model="creer" />
     <AfroconnectFenetre v-model="retire" :titre="x('route.retirer_q')"><div class="rang"><button type="button" class="b p" @click="retirer">{{ x('route.retirer') }}</button><button type="button" class="b" @click="aRetirer = null">{{ x('commun.annuler') }}</button></div></AfroconnectFenetre>
     <AfroconnectFenetre v-model="liste" :titre="x('route.qui')" large>

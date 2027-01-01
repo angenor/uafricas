@@ -23,6 +23,13 @@ const { localeIntl, formaterHeure, formaterDateCourte } = useFormatLocale()
 const nomTerritoire = useNomTerritoire()
 const { appeler } = useAppels()
 
+/** Ce que les deux partagent (Afroconnect) : un lieu aux mêmes années, des amis en commun. */
+const { croisees, trace } = useCroisees()
+const enCommun = computed(() => {
+  const p = croisees.value.find(c => c.ami_id === props.ami.id)
+  return p ? [trace(p), p.amis_communs ? t('afroconnect.croisees.amis_communs', { n: p.amis_communs }, p.amis_communs) : ''].filter(Boolean).join(' · ') : ''
+})
+
 // « En ligne · 22:19, Sénégal » ou « Actif il y a 12 min ».
 const maintenant = ref(Date.now())
 let horloge: ReturnType<typeof setInterval> | null = null
@@ -348,6 +355,11 @@ const direRapide = async (texte: string) => {
     >
       <font-awesome-icon icon="fa-solid fa-tag" class="w-3 h-3" />
       <span class="truncate">{{ t('social.messagerie.a_propos_de', { titre: conversationCourante.annonce.titre }) }}</span>
+    </NuxtLink>
+
+    <NuxtLink v-if="enCommun" to="/retrouve-amis/route" class="flex shrink-0 items-center gap-2 border-b border-af-bordure bg-af-fond px-3 py-1.5 text-[12px]/[1.35] text-af-corps hover:bg-af-sable">
+      <font-awesome-icon icon="fa-solid fa-location-dot" class="shrink-0 text-af-chocolat" aria-hidden="true" />
+      <span><b class="font-semibold text-af-encre">{{ t('afroconnect.messagerie.en_commun') }}</b> {{ enCommun }}</span>
     </NuxtLink>
 
     <!-- Fil de messages -->

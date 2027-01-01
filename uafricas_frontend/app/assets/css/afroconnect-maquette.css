@@ -304,9 +304,11 @@ div.afc .vers-pays b { font-family: var(--font-af-titre); font-weight: 400; font
 div.azm.afc .vers-pays em { font-style: normal; }
 @media (min-width: 768px) { div.afc .vers-pays { grid-template-columns: 260px minmax(0, 1fr); } div.afc .vers-pays > span { padding: 1.4rem 1.4rem 1.4rem 0; } }
 div.afc .repere-carte { cursor: pointer; outline: none; }
-div.afc .repere-carte circle { fill: var(--color-af-or); stroke: #5A2A0C; stroke-width: 1; }
+div.afc .repere-carte > rect { fill: var(--color-af-or); stroke: #5A2A0C; stroke-width: .8; }
+div.afc .repere-carte line { stroke: #5A2A0C; stroke-width: .8; }
+div.afc .repere-carte .point { fill: #5A2A0C; }
 div.afc .repere-carte text { fill: #4A210A; font-family: var(--font-af-titre); }
-div.afc .repere-carte:focus-visible circle, div.afc .repere-carte:hover circle { stroke: var(--color-af-surface); stroke-width: 2; }
+div.afc .repere-carte:focus-visible > rect, div.afc .repere-carte:hover > rect { stroke: var(--color-af-surface); stroke-width: 2; }
 div.azm.afc .temps .lecture { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--color-af-or); color: #4A210A; flex: none; }
 div.azm.afc .temps .lecture svg { width: 24px; height: 24px; fill: currentColor; }
 div.afc .groupe .etire::after { inset: -160px 0 0; }
@@ -439,3 +441,17 @@ div.afc .lues .retouche > .ch { align-self: end; }
 div.afc .lues .retouche > .l { justify-self: start; }
 div.azm.afc .lues .retouche :is(input, select) { width: 100%; min-width: 0; }
 div.azm.afc .lues .retouche [aria-invalid=true] { border-color: var(--color-af-faux); }
+/* Les traces : ceux qui étaient là au même moment, sur la carte et sous elle. */
+div.afc .repere-carte .la rect { fill: var(--color-af-surface); stroke: #5A2A0C; stroke-width: .6; }
+div.afc .repere-carte .la path { fill: #5A2A0C; }
+div.afc .repere-carte .la text { font-family: inherit; font-weight: 700; }
+div.afc .ailleurs { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .75rem; }
+div.afc .ailleurs > b { font-weight: 600; }
+div.azm.afc .ailleurs button { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .25rem .9rem .25rem .3rem; border-radius: 999px; background: #F3E1D3; color: #4A210A; font-weight: 600; }
+div.azm.afc .ailleurs button.ici { background: var(--color-af-surface); outline: 3px solid var(--color-af-or); }
+div.azm.afc .ailleurs em { font-style: normal; font-family: var(--font-af-titre); font-weight: 400; background: var(--color-af-or); border-radius: 999px; min-width: 34px; padding: .25rem .6rem; text-align: center; }
+div.afc .ailleurs span { display: inline-flex; align-items: center; gap: .2rem; }
+div.afc .ailleurs .ic { width: 18px; height: 18px; }
+div.afc .croisee .amis-c { display: flex; align-items: center; gap: .45rem; font-weight: 600; }
+div.afc .croisee .amis-c .ic { width: 20px; height: 20px; color: var(--azm-brun); }
+div.afc .temps > .carte-route { max-height: none; }

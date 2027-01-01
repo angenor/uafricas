@@ -222,6 +222,8 @@ pub struct Repere {
     /// L'établissement, seulement s'il est commun.
     pub nom: Option<String>,
     pub ville: Option<String>,
+    /// Le pays du lieu commun (ISO2 minuscule), jamais celui où vit l'autre.
+    pub pays: Option<String>,
     pub debut: Option<i32>,
     pub fin: Option<i32>,
     #[serde(skip)]
@@ -243,7 +245,7 @@ pub fn croiser(x: &Etape, y: &Etape, cette_annee: i32) -> Option<Repere> {
     let meme_ville = !ici(x).is_empty() && ici(x) == ici(y) && x.pays == y.pays;
     let fin = |e: &Etape| e.fin.or(if e.type_entree == "ville_residence" { Some(cette_annee) } else { e.debut });
     let rep = |genre, nom: bool, debut, fin, points| {
-        Some(Repere { etape: x.type_entree.clone(), genre, nom: nom.then(|| x.nom.clone()), ville: meme_ville.then(|| x.ville.clone()).flatten(), debut, fin, points })
+        Some(Repere { etape: x.type_entree.clone(), genre, nom: nom.then(|| x.nom.clone()), ville: meme_ville.then(|| x.ville.clone()).flatten(), pays: meme_ville.then(|| x.pays.as_deref().map(str::to_lowercase)).flatten(), debut, fin, points })
     };
     let (kx, ky) = (x.type_entree.as_str(), y.type_entree.as_str());
     // Un loisir ou un événement ne se croise qu'avec son pareil.
@@ -275,13 +277,30 @@ pub fn croiser(x: &Etape, y: &Etape, cette_annee: i32) -> Option<Repere> {
     rep(Genre::Suite, nom, None, None, if nom { 20 } else { 8 })
 }
 
-/// Le meilleur repère de chaque type, puis le niveau : 3 très probable, 2
-/// probable, 1 possible.
-pub fn reperes(mienne: &[Etape], sienne: &[Etape], cette_annee: i32) -> (Vec<Repere>, u8) {
+/// Ce que pèsent des amis en commun, dans les demi-points de `reperes`. Un seul
+/// ne suffit pas à proposer quelqu'un (`AMIS_SEULS`) ; cinq valent un même lieu.
+fn force_amis(n: i64) -> i32 {
+    match n {
+        ..=0 => 0,
+        1 => 2,
+        2 => 3,
+        3 | 4 => 4,
+        _ => 6,
+    }
+}
+
+/// Sans aucun lieu en commun, il faut au moins ce nombre d'amis partagés.
+pub const AMIS_SEULS: i64 = 2;
+
+/// Le meilleur repère de chaque type dans chaque ville (deux villes partagées
+/// laissent deux traces sur la carte), puis le niveau : 3 très probable, 2
+/// probable, 1 possible. Un type ne compte qu'une fois dans le niveau.
+pub fn reperes(mienne: &[Etape], sienne: &[Etape], amis: i64, cette_annee: i32) -> (Vec<Repere>, u8) {
+    let ou = |r: &Repere| plat(r.ville.as_deref().or(r.nom.as_deref()).unwrap_or_default());
     let mut garde: Vec<Repere> = Vec::new();
     for x in mienne {
         for r in sienne.iter().filter_map(|y| croiser(x, y, cette_annee)) {
-            match garde.iter_mut().find(|g| g.etape == r.etape) {
+            match garde.iter_mut().find(|g| g.etape == r.etape && ou(g) == ou(&r)) {
                 Some(g) if g.points >= r.points => {}
                 Some(g) => *g = r,
                 None => garde.push(r),
@@ -290,7 +309,9 @@ pub fn reperes(mienne: &[Etape], sienne: &[Etape], cette_annee: i32) -> (Vec<Rep
     }
     garde.sort_by_key(|r| std::cmp::Reverse(r.points));
     // En demi-points : même lieu 6, même époque 4, passage à un autre moment 1.
-    let force: i32 = garde.iter().map(|r| match r.genre { Genre::Meme => 6, Genre::Epoque => 4, Genre::Suite => 1 }).sum();
+    let premier = |i: usize| !garde[..i].iter().any(|g| g.etape == garde[i].etape);
+    let force = force_amis(amis)
+        + (0..garde.len()).filter(|i| premier(*i)).map(|i| match garde[i].genre { Genre::Meme => 6, Genre::Epoque => 4, Genre::Suite => 1 }).sum::<i32>();
     (garde, if force >= 10 { 3 } else if force >= 6 { 2 } else { 1 })
 }
 
@@ -392,9 +413,20 @@ mod tests_route {
     #[test]
     fn niveaux() {
         let r = [e("ecole", "École Tata 2", "Bouaké", 1990, 1996), e("naissance", "", "Bouaké", 1984, 1996), e("loisir", "Football", "Bouaké", 0, 0)];
-        assert_eq!(reperes(&r, &r, 2026).1, 3);
-        assert_eq!(reperes(&r[..1], &r[..1], 2026).1, 2);
-        assert_eq!(reperes(&r[..1], &[e("travail", "Gare", "Bouaké", 2010, 2011)], 2026).1, 1);
+        let n = |a: &[Etape], b: &[Etape], amis| reperes(a, b, amis, 2026).1;
+        let (gare, plus_tard) = ([e("travail", "Gare", "Bouaké", 1994, 1995)], [e("travail", "Gare", "Bouaké", 2010, 2011)]);
+        assert_eq!(n(&r, &r, 0), 3);
+        assert_eq!(n(&r[..1], &r[..1], 0), 2);
+        assert_eq!(n(&r[..1], &plus_tard, 0), 1);
+        // Les amis en commun renforcent un croisement, sans faire une certitude.
+        assert_eq!((n(&r[..1], &gare, 0), n(&r[..1], &gare, 1)), (1, 2));
+        assert_eq!((n(&r[..1], &r[..1], 2), n(&r[..1], &r[..1], 3)), (2, 3));
+        assert_eq!((n(&[], &[], 2), n(&[], &[], 5), n(&[], &[], 50)), (1, 2, 2));
+        // Deux villes partagées laissent deux traces, mais ne comptent qu'une fois.
+        let v = [e("travail", "", "Bouaké", 1990, 1995), e("travail", "", "Paris", 2000, 2005)];
+        let (traces, niveau) = reperes(&v, &v, 0, 2026);
+        assert_eq!((traces.len(), niveau), (2, n(&v[..1], &v[..1], 0)));
+        assert_eq!(traces[0].pays.as_deref(), Some("ci"));
         let (a, b) = (uuid::Uuid::new_v4(), uuid::Uuid::new_v4());
         assert_ne!(cle_croisee("s", a, b), cle_croisee("s", b, a));
     }

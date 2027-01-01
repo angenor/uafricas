@@ -2,10 +2,10 @@
 /** Une personne passée par les mêmes lieux : prénom, portrait, ce qui est en commun. Rien d'autre de sa route. */
 const props = defineProps<{ p: PersonneCroisee, groupes?: GroupeAfc[] }>()
 const emit = defineEmits<{ change: [] }>()
-const { x, appel, dire, rater, ecrireA, annees } = useAfroconnect()
+const { x, appel, dire, rater, ecrireA } = useAfroconnect()
+const { trace } = useCroisees()
 const enCours = ref(false)
 const r = computed(() => props.p.reperes[0])
-const ou = (a: RepereCommun) => [a.nom, a.ville !== a.nom ? a.ville : ''].filter(Boolean).join(', ')
 const agir = async (f: () => Promise<unknown>, mot?: string) => {
   if (enCours.value) return
   enCours.value = true
@@ -21,7 +21,9 @@ const inviter = ref(false)
     <header><AfroconnectTete :prenom="p.prenom" :photo="p.photo_url" :taille="64" /><div><h3>{{ p.prenom }}</h3><p class="niveau" :data-n="p.niveau"><i /><i /><i />{{ x(`croisees.n${p.niveau}`) }}</p></div>
       <button type="button" class="fermer" :aria-label="x('croisees.pas', { nom: p.prenom })" :title="x('croisees.pas', { nom: p.prenom })" :disabled="enCours" @click="agir(() => appel('POST', `/route/croisees/${p.cle}/ecarter`), 'croisees.ecartee')"><MarcheAzmIcone nom="x" /></button></header>
     <p v-if="r" class="quoi">{{ x(r.etape === 'loisir' ? 'croisees.meme_loisir' : r.etape === 'evenement' ? (r.ville ? 'croisees.meme_evenement' : 'croisees.meme_souvenir') : `croisees.${r.genre}_lieu`) }}</p>
-    <p v-if="r">{{ [ou(r), annees(r.debut, r.fin)].filter(Boolean).join(', ') }}</p>
+    <p v-else class="quoi">{{ x('croisees.par_amis') }}</p>
+    <p v-if="r">{{ trace(p) }}</p>
+    <p v-if="p.amis_communs" class="amis-c"><MarcheAzmIcone nom="users" />{{ x('croisees.amis_communs', { n: p.amis_communs }, p.amis_communs) }}</p>
     <ul v-if="p.reperes.length > 1" class="autres"><li v-for="(a, i) in p.reperes.slice(1, 4)" :key="i"><AfroconnectIcone :nom="ICONE_ETAPE[a.etape]" :taille="20" />{{ a.nom || a.ville }}</li></ul>
     <div class="gestes3">
       <button v-if="p.relation === 'ami'" type="button" class="b p plein" @click="ecrireA({ id: p.ami_id!, prenom: p.prenom, photo_url: p.photo_url })">{{ x('commun.ecrire') }}</button>
