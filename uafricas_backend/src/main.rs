@@ -69,6 +69,23 @@ async fn servir_fichier_inline(
         return Err(interdit());
     }
 
+    // Photos de l'arbre : le jeton signé que l'API donne aux seuls membres qui
+    // voient cette personne. Même réponse qu'un fichier absent.
+    if chemin_complet.starts_with(racine.join(services::photo_arbre::DOSSIER)) {
+        let fichier = chemin_complet.file_name().and_then(|f| f.to_str()).unwrap_or("");
+        if !services::photo_arbre::autorise(fichier, req.query_string()) {
+            return Err(interdit());
+        }
+        // D'anciens dépôts ont pu garder une autre extension (`.html`) : ici, une image ou rien.
+        let image = matches!(
+            std::path::Path::new(fichier).extension().and_then(|e| e.to_str()).map(str::to_lowercase).as_deref(),
+            Some("jpg" | "jpeg" | "jfif" | "png" | "webp")
+        );
+        if !image {
+            return Err(interdit());
+        }
+    }
+
     let nom_fichier = chemin_relatif
         .rsplit('/')
         .next()

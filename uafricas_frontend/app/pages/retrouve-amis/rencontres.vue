@@ -17,9 +17,9 @@ useApercuSocial(() => ({ titre: x('rencontres.titre'), description: x('rencontre
 
 <template>
   <div>
-    <section class="hero nuit recit"><div class="w">
+    <section class="hero nuit recit scene"><div class="w">
       <div><h1>{{ x('rencontres.titre') }}</h1><p class="chapo">{{ x('rencontres.chapo') }}</p>
-        <div class="rang s1"><a href="#moment" class="b or">{{ x('rencontres.raconter') }}</a><a href="#mur" class="l">{{ x('rencontres.lire') }}</a></div></div>
+        <div class="rang s1"><a href="#moment" class="b or">{{ x('rencontres.raconter') }}</a><AfroconnectLireAutres lien="rencontres" /></div></div>
       <img src="/afroconnect/rencontre.svg" :alt="x('rencontres.image')">
     </div></section>
     <section id="moment" class="w s"><div class="tt"><h2>{{ x('rencontres.trois') }}</h2><p>{{ x('rencontres.trois_t') }}</p></div>
@@ -29,7 +29,7 @@ useApercuSocial(() => ({ titre: x('rencontres.titre'), description: x('rencontre
       </div>
       <aside class="ecrit terre"><AfroconnectScene :nom="OCCASIONS_RENCONTRE[f.o]" /><div><small>{{ x('rencontres.votre') }}</small><p aria-live="polite">{{ phrase }}</p><button type="button" class="b or plein" @click="continuer">{{ x('rencontres.ajouter') }}</button><p class="nt">{{ x('rencontres.modifier') }}</p></div></aside></div>
     </section>
-    <section id="mur" class="w s"><h2 class="tt">{{ x('rencontres.mur') }}</h2><AfroconnectMur lien="rencontres" /></section>
+    <section id="mur" class="s bande-mur de-nuit"><div class="w"><div class="tt"><h2>{{ x('rencontres.mur') }}</h2><p>{{ x('rencontres.mur_t') }}</p></div><AfroconnectMur lien="rencontres" /></div></section>
     <section class="w s"><div class="c pale"><h2>{{ x('rencontres.respect') }}</h2><div class="g g3"><div v-for="i in 3" :key="i"><h3>{{ x(`rencontres.r${i}`) }}</h3><p>{{ x(`rencontres.r${i}_t`) }}</p></div></div><p class="s1">{{ x('rencontres.adultes') }}</p></div></section>
   </div>
 </template>

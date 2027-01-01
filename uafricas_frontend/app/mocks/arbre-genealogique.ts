@@ -11,6 +11,13 @@ export type TypeLien = 'pere' | 'mere' | 'parent' | 'conjoint'
 
 // ─── Interfaces ──────────────────────────────────────────────────────────
 
+/** Personne choisie pour recevoir l'arbre. Aucun accès avant la remise. */
+export interface Heritier {
+  nom: string
+  email: string
+  designe_le: string
+}
+
 export interface DatePartielle {
   annee?: number
   mois?: number

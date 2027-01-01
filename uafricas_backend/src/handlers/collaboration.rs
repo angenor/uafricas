@@ -41,15 +41,15 @@ pub async fn mes_arbres(req: HttpRequest, pool: web::Data<PgPool>) -> Result<Htt
     let uid = extraire_utilisateur_id(&req)?;
 
     // Mon arbre
-    let mon_arbre: Option<(Uuid, i64, chrono::DateTime<chrono::Utc>)> = sqlx::query_as(
-        "SELECT a.id, COUNT(r.id)::BIGINT AS nb, a.created_at
+    let mon_arbre: Option<(Uuid, bool, i64, chrono::DateTime<chrono::Utc>)> = sqlx::query_as(
+        "SELECT a.id, a.arbre_prive, COUNT(r.id)::BIGINT AS nb, a.created_at
          FROM arbre_genealogique.arbres a
          LEFT JOIN arbre_genealogique.rattachements r ON r.arbre_id = a.id AND r.deleted_at IS NULL
          WHERE a.utilisateur_id = $1 AND a.deleted_at IS NULL
          GROUP BY a.id",
     ).bind(uid).fetch_optional(pool.get_ref()).await?;
 
-    let mon_arbre_resp = mon_arbre.map(|(id, nb, ca)| ArbreResumeResponse { id, nb_personnes: nb, created_at: ca });
+    let mon_arbre_resp = mon_arbre.map(|(id, arbre_prive, nb, ca)| ArbreResumeResponse { id, arbre_prive, nb_personnes: nb, created_at: ca });
 
     // Arbres partagés
     let partages = sqlx::query_as::<_, ArbrePartageRow>(
@@ -154,11 +154,16 @@ pub async fn accepter_invitation(req: HttpRequest, pool: web::Data<PgPool>, chem
     let inv_id = chemin.into_inner();
     let uid = extraire_utilisateur_id(&req)?;
 
-    let inv: Option<(Uuid, String, String)> = sqlx::query_as(
-        "SELECT arbre_id, permission, email_invite FROM arbre_genealogique.invitations WHERE id = $1 AND statut = 'en_attente'",
-    ).bind(inv_id).fetch_optional(pool.get_ref()).await?;
+    // L'invitation est nominative : elle ne s'ouvre qu'avec le compte invité.
+    let inv: Option<(Uuid, String)> = sqlx::query_as(
+        "SELECT i.arbre_id, i.permission FROM arbre_genealogique.invitations i
+         JOIN iam.utilisateur u ON u.id = $2
+         WHERE i.id = $1 AND i.statut = 'en_attente'
+           AND LOWER(i.email_invite) = LOWER(u.email)
+           AND (i.expire_at IS NULL OR i.expire_at > NOW())",
+    ).bind(inv_id).bind(uid).fetch_optional(pool.get_ref()).await?;
 
-    let Some((arbre_id, permission, _)) = inv else {
+    let Some((arbre_id, permission)) = inv else {
         return Err(ApiErreur::NonTrouve("Invitation introuvable ou déjà traitée".into()));
     };
 
@@ -179,10 +184,13 @@ pub async fn accepter_invitation(req: HttpRequest, pool: web::Data<PgPool>, chem
 
 pub async fn refuser_invitation(req: HttpRequest, pool: web::Data<PgPool>, chemin: web::Path<Uuid>) -> Result<HttpResponse, ApiErreur> {
     let inv_id = chemin.into_inner();
-    let _uid = extraire_utilisateur_id(&req)?;
+    let uid = extraire_utilisateur_id(&req)?;
 
-    sqlx::query("UPDATE arbre_genealogique.invitations SET statut = 'refusee', traitee_le = NOW() WHERE id = $1 AND statut = 'en_attente'")
-        .bind(inv_id).execute(pool.get_ref()).await?;
+    sqlx::query(
+        "UPDATE arbre_genealogique.invitations i SET statut = 'refusee', traitee_le = NOW()
+         FROM iam.utilisateur u
+         WHERE i.id = $1 AND i.statut = 'en_attente' AND u.id = $2 AND LOWER(i.email_invite) = LOWER(u.email)",
+    ).bind(inv_id).bind(uid).execute(pool.get_ref()).await?;
 
     Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(json!({"message": "Invitation refusée"})), error: None }))
 }
@@ -277,6 +285,18 @@ pub async fn modifier_confidentialite_arbre(req: HttpRequest, pool: web::Data<Pg
     sqlx::query("UPDATE arbre_genealogique.arbres SET arbre_prive = $1 WHERE id = $2")
         .bind(body.arbre_prive).bind(arbre_id).execute(pool.get_ref()).await?;
 
+    // Trace de l'accord, puis du retrait : qui, quand.
+    audit::log_action(pool.get_ref(), Some(uid), if body.arbre_prive { "fermer_arbre" } else { "ouvrir_arbre" }, "arbre_genealogique", "arbres", Some(arbre_id), None, Some(json!({"arbre_prive": body.arbre_prive})), audit::extraire_ip(&req).as_deref(), audit::extraire_user_agent(&req).as_deref()).await;
+
+    if !body.arbre_prive {
+        let pool_clone = pool.get_ref().clone();
+        tokio::spawn(async move {
+            if let Err(e) = crate::services::matching::relancer_arbre(&pool_clone, arbre_id).await {
+                log::error!("Rapprochement après ouverture échoué pour l'arbre {}: {}", arbre_id, e);
+            }
+        });
+    }
+
     Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(json!({"arbre_prive": body.arbre_prive})), error: None }))
 }
 
@@ -318,16 +338,25 @@ pub async fn obtenir_historique(req: HttpRequest, pool: web::Data<PgPool>, chemi
         return Err(ApiErreur::AccesInterdit("Accès refusé à cet arbre".into()));
     }
 
-    // Filtrer audit_log pour cet arbre (les actions sur arbre_genealogique avec record_id dans les rattachements de cet arbre)
+    // Seulement les actions de CET arbre. Les invitations portent des adresses
+    // e-mail : elles ne sont montrées qu'au propriétaire.
+    let est_proprietaire = acces.as_deref() == Some("proprietaire");
     let entrees: Vec<(Uuid, String, Option<Uuid>, String, String, Option<serde_json::Value>, Option<serde_json::Value>, chrono::DateTime<chrono::Utc>)> = sqlx::query_as(
         "SELECT al.id, al.action, al.utilisateur_id, COALESCE(u.nom, '') AS nom, COALESCE(u.prenom, '') AS prenom,
-                al.avant, al.apres, al.created_at
+                al.ancien_etat, al.nouvel_etat, al.created_at
          FROM shared.audit_log al
          LEFT JOIN iam.utilisateur u ON u.id = al.utilisateur_id
          WHERE al.schema_name = 'arbre_genealogique'
+           AND ((al.table_name = 'personnes' AND al.record_id IN
+                    (SELECT personne_id FROM arbre_genealogique.rattachements WHERE arbre_id = $1))
+             OR (al.table_name = 'liens_familiaux' AND al.record_id IN
+                    (SELECT id FROM arbre_genealogique.liens_familiaux WHERE arbre_id = $1))
+             OR (al.action = 'supprimer_personne' AND al.ancien_etat->>'arbre_id' = $1::TEXT)
+             OR ($2 AND al.table_name = 'invitations' AND al.record_id IN
+                    (SELECT id FROM arbre_genealogique.invitations WHERE arbre_id = $1)))
          ORDER BY al.created_at DESC
          LIMIT 50",
-    ).fetch_all(pool.get_ref()).await?;
+    ).bind(arbre_id).bind(est_proprietaire).fetch_all(pool.get_ref()).await?;
 
     let resp: Vec<serde_json::Value> = entrees.into_iter().map(|(id, action, _, nom, prenom, avant, apres, ca)| {
         json!({ "id": id, "action": action, "auteur_nom": nom, "auteur_prenom": prenom, "details_avant": avant, "details_apres": apres, "created_at": ca })

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue'
 import { useDecouvertes } from '~/composables/useDecouvertes'
+import { useCollaboration } from '~/composables/useCollaboration'
+import type { ArbreResume } from '~/mocks/collaboration'
 import type { SuggestionCorrespondance, DecouvertesResponse } from '~/mocks/matching'
 import CarteSuggestion from '~/components/arbre-genealogique/CarteSuggestion.vue'
 
@@ -11,6 +13,7 @@ definePageMeta({
 
 const { t } = useI18n()
 const { listerDecouvertes, confirmerSuggestion, rejeterSuggestion } = useDecouvertes()
+const { mesArbres, modifierConfidentialiteArbre } = useCollaboration()
 
 // ─── État ─────────────────────────────────────────────────────────────
 
@@ -73,7 +76,34 @@ const surRejeter = async (id: string) => {
   }
 }
 
-onMounted(charger)
+// ─── Ouvrir ou fermer mon arbre ──────────────────────────────────────
+
+const monArbre = ref<ArbreResume | null>(null)
+const bascule = ref(false)
+const ferme = computed(() => monArbre.value?.arbre_prive === true)
+
+const lireArbre = async () => {
+  monArbre.value = await mesArbres().then(r => r.data?.mon_arbre ?? null).catch(() => null)
+}
+
+const basculer = async () => {
+  if (!monArbre.value || bascule.value) return
+  bascule.value = true
+  const prive = !monArbre.value.arbre_prive
+  try {
+    await modifierConfidentialiteArbre(monArbre.value.id, prive)
+    monArbre.value.arbre_prive = prive
+    // La comparaison se fait en arrière-plan : on lui laisse un instant.
+    if (!prive) await new Promise(r => setTimeout(r, 2000))
+    await charger()
+  } catch (e: any) {
+    erreur.value = e?.data?.error || t('arbre.decouvertes.ouverture.erreur')
+  } finally {
+    bascule.value = false
+  }
+}
+
+onMounted(() => { lireArbre(); charger() })
 </script>
 
 <template>
@@ -97,6 +127,34 @@ onMounted(charger)
     </div>
 
     <div class="mx-auto max-w-4xl px-4 py-8">
+      <!-- Mon arbre : fermé au départ, ouvert par le membre lui-même -->
+      <section
+        v-if="monArbre"
+        class="mb-8 flex flex-col gap-4 rounded-2xl border border-af-bordure bg-white p-5 sm:flex-row sm:items-center"
+        aria-live="polite"
+      >
+        <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-af-fond">
+          <font-awesome-icon :icon="['fas', ferme ? 'lock' : 'lock-open']" class="text-xl text-[var(--color-custom-chocolat)]" />
+        </span>
+        <div class="flex-1">
+          <h2 class="text-lg font-bold text-af-encre">{{ t(ferme ? 'arbre.decouvertes.ouverture.ferme' : 'arbre.decouvertes.ouverture.ouvert') }}</h2>
+          <p class="mt-1 text-sm text-af-corps">{{ t(ferme ? 'arbre.decouvertes.ouverture.ferme_texte' : 'arbre.decouvertes.ouverture.ouvert_texte') }}</p>
+        </div>
+        <button
+          type="button"
+          :disabled="bascule"
+          :class="[
+            'min-h-11 shrink-0 rounded-lg px-5 py-2 font-semibold transition-colors disabled:opacity-60',
+            ferme
+              ? 'bg-[var(--color-custom-chocolat)] text-white hover:bg-[var(--color-custom-chocolat)]/90'
+              : 'border border-af-bordure text-af-corps hover:bg-af-fond',
+          ]"
+          @click="basculer"
+        >
+          {{ t(bascule ? 'arbre.decouvertes.ouverture.patientez' : ferme ? 'arbre.decouvertes.ouverture.ouvrir' : 'arbre.decouvertes.ouverture.fermer') }}
+        </button>
+      </section>
+
       <!-- Chargement -->
       <div v-if="chargement" class="space-y-4">
         <div v-for="i in 3" :key="i" class="h-32 animate-pulse rounded-lg bg-af-fond" />
@@ -114,7 +172,7 @@ onMounted(charger)
       </div>
 
       <!-- État vide -->
-      <div v-else-if="estVide" class="text-center py-16">
+      <div v-else-if="estVide && !ferme" class="text-center py-16">
         <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-af-fond">
           <font-awesome-icon :icon="['fas', 'search']" class="text-3xl text-af-atone" />
         </div>
@@ -188,7 +246,7 @@ onMounted(charger)
                 <p class="font-semibold text-af-encre">
                   {{ s.ma_personne.prenoms }} {{ s.ma_personne.nom }}
                   ↔
-                  {{ s.personne_matchee.prenoms }} {{ s.personne_matchee.nom }}
+                  {{ s.personne_matchee?.prenoms }} {{ s.personne_matchee?.nom }}
                 </p>
                 <span class="text-xs text-af-vert">{{ t('arbre.decouvertes.confirmee') }}</span>
               </div>

@@ -166,52 +166,106 @@ pub async fn ignorer_doublon(req: HttpRequest, pool: web::Data<PgPool>, body: we
 }
 
 // POST /api/arbre/doublons/fusionner
-pub async fn fusionner_doublons(req: HttpRequest, pool: web::Data<PgPool>, body: web::Json<FusionDoublonDto>) -> Result<HttpResponse, ApiErreur> {
+pub async fn fusionner_doublons(req: HttpRequest, pool: web::Data<PgPool>, upload_dir: web::Data<String>, body: web::Json<FusionDoublonDto>) -> Result<HttpResponse, ApiErreur> {
     let uid = extraire_utilisateur_id(&req)?;
+    if body.personne_a_garder_id == body.personne_a_supprimer_id {
+        return Err(ApiErreur::Validation("Choisissez deux personnes différentes".into()));
+    }
+    if body.nom.trim().is_empty() {
+        return Err(ApiErreur::Validation("Le nom est obligatoire".into()));
+    }
+    if matches!((body.naissance_annee, body.deces_annee), (Some(n), Some(d)) if d < n) {
+        return Err(ApiErreur::Validation("La date de décès ne peut pas être antérieure à la date de naissance".into()));
+    }
 
     let mut tx = pool.begin().await?;
 
-    // 1. Mettre à jour la personne gardée avec les champs choisis
+    // 1. Les deux personnes doivent être dans l'arbre du membre, avant toute écriture
+    let mut rattachements = Vec::with_capacity(2);
+    for personne_id in [body.personne_a_garder_id, body.personne_a_supprimer_id] {
+        let r: Option<(Uuid, Uuid)> = sqlx::query_as(
+            "SELECT r.id, r.arbre_id FROM arbre_genealogique.rattachements r
+             JOIN arbre_genealogique.arbres a ON a.id = r.arbre_id
+             WHERE r.personne_id = $1 AND a.utilisateur_id = $2 AND r.deleted_at IS NULL
+             FOR UPDATE OF r",
+        ).bind(personne_id).bind(uid).fetch_optional(&mut *tx).await?;
+        rattachements.push(r.ok_or_else(|| ApiErreur::AccesInterdit("Cette personne ne fait pas partie de votre arbre".into()))?);
+    }
+    let ((ratt_garder, arbre_id), (ratt_supprimer, _)) = (rattachements[0], rattachements[1]);
+
+    // 2. Mettre à jour la personne gardée avec les champs choisis. Sans photo, elle prend celle du doublon.
     sqlx::query(
-        "UPDATE arbre_genealogique.personnes SET
+        "UPDATE arbre_genealogique.personnes p SET
             nom = $1, prenoms = $2, genre = $3,
             naissance_annee = $4, naissance_mois = $5, naissance_jour = $6, naissance_lieu = $7,
             deces_annee = $8, deces_mois = $9, deces_jour = $10, deces_lieu = $11,
-            updated_at = NOW()
-         WHERE id = $1",
+            visible_matching = p.visible_matching AND d.visible_matching,
+            photo_url = COALESCE(p.photo_url, d.photo_url), updated_at = NOW()
+         FROM arbre_genealogique.personnes d
+         WHERE p.id = $12 AND d.id = $13",
     )
-    .bind(&body.nom).bind(&body.prenoms).bind(&body.genre)
+    .bind(body.nom.trim()).bind(&body.prenoms).bind(&body.genre)
     .bind(body.naissance_annee).bind(body.naissance_mois).bind(body.naissance_jour).bind(&body.naissance_lieu)
     .bind(body.deces_annee).bind(body.deces_mois).bind(body.deces_jour).bind(&body.deces_lieu)
-    .bind(body.personne_a_garder_id)
+    .bind(body.personne_a_garder_id).bind(body.personne_a_supprimer_id)
     .execute(&mut *tx).await?;
+    crate::services::matching::actualiser_nom_compare(&mut tx, body.personne_a_garder_id).await?;
 
-    // 2. Obtenir le rattachement de la personne gardée
-    let ratt_garder: Uuid = sqlx::query_scalar(
-        "SELECT r.id FROM arbre_genealogique.rattachements r
-         JOIN arbre_genealogique.arbres a ON a.id = r.arbre_id
-         WHERE r.personne_id = $1 AND a.utilisateur_id = $2 AND r.deleted_at IS NULL",
-    ).bind(body.personne_a_garder_id).bind(uid).fetch_one(&mut *tx).await?;
+    // 3. Reprendre les liens du doublon, sans relier la personne gardée à elle-même ni
+    //    doubler un lien qu'elle a déjà. Un couple reste rangé dans l'ordre des identifiants.
+    let liens: Vec<(Uuid, Uuid, String)> = sqlx::query_as(
+        "SELECT rattachement_source_id, rattachement_cible_id, type_lien FROM arbre_genealogique.liens_familiaux
+         WHERE deleted_at IS NULL AND $1 IN (rattachement_source_id, rattachement_cible_id)",
+    ).bind(ratt_supprimer).fetch_all(&mut *tx).await?;
+    for (source, cible, type_lien) in liens {
+        let repris = |r: Uuid| if r == ratt_supprimer { ratt_garder } else { r };
+        let (mut source, mut cible) = (repris(source), repris(cible));
+        if source == cible {
+            continue;
+        }
+        if type_lien == "conjoint" && source > cible {
+            std::mem::swap(&mut source, &mut cible);
+        }
+        sqlx::query(
+            "INSERT INTO arbre_genealogique.liens_familiaux (arbre_id, rattachement_source_id, rattachement_cible_id, type_lien)
+             VALUES ($1, $2, $3, $4)
+             ON CONFLICT ON CONSTRAINT uq_lien_familial DO UPDATE SET deleted_at = NULL",
+        ).bind(arbre_id).bind(source).bind(cible).bind(&type_lien).execute(&mut *tx).await?;
+    }
 
-    let ratt_supprimer: Uuid = sqlx::query_scalar(
-        "SELECT r.id FROM arbre_genealogique.rattachements r
-         JOIN arbre_genealogique.arbres a ON a.id = r.arbre_id
-         WHERE r.personne_id = $1 AND a.utilisateur_id = $2 AND r.deleted_at IS NULL",
-    ).bind(body.personne_a_supprimer_id).bind(uid).fetch_one(&mut *tx).await?;
+    // 4. Les documents du coffre suivent la personne gardée, puis le doublon est effacé.
+    sqlx::query("UPDATE coffre.document SET personne_id = $1 WHERE personne_id = $2")
+        .bind(body.personne_a_garder_id).bind(body.personne_a_supprimer_id).execute(&mut *tx).await?;
+    let photos = crate::services::effacement_arbre::effacer_rattachements(&mut tx, &[ratt_supprimer]).await?;
 
-    // 3. Transférer les liens de la personne supprimée vers la personne gardée
-    sqlx::query("UPDATE arbre_genealogique.liens_familiaux SET rattachement_source_id = $1 WHERE rattachement_source_id = $2 AND deleted_at IS NULL")
-        .bind(ratt_garder).bind(ratt_supprimer).execute(&mut *tx).await?;
-    sqlx::query("UPDATE arbre_genealogique.liens_familiaux SET rattachement_cible_id = $1 WHERE rattachement_cible_id = $2 AND deleted_at IS NULL")
-        .bind(ratt_garder).bind(ratt_supprimer).execute(&mut *tx).await?;
+    // 5. Fusionner un grand-parent et son petit-enfant ferait une boucle : on refuse tout.
+    let boucle: bool = sqlx::query_scalar(
+        "WITH RECURSIVE ancetres AS (
+             SELECT rattachement_source_id AS id FROM arbre_genealogique.liens_familiaux
+             WHERE rattachement_cible_id = $1 AND type_lien IN ('pere', 'mere', 'parent') AND deleted_at IS NULL
+             UNION
+             SELECT lf.rattachement_source_id FROM arbre_genealogique.liens_familiaux lf
+             JOIN ancetres a ON lf.rattachement_cible_id = a.id
+             WHERE lf.type_lien IN ('pere', 'mere', 'parent') AND lf.deleted_at IS NULL
+         ) SELECT EXISTS (SELECT 1 FROM ancetres WHERE id = $1)",
+    ).bind(ratt_garder).fetch_one(&mut *tx).await?;
+    if boucle {
+        return Err(ApiErreur::Validation("Ces deux personnes sont de la même lignée : elles ne peuvent pas être fusionnées".into()));
+    }
 
-    // 4. Soft-delete le rattachement et la personne supprimée
-    sqlx::query("UPDATE arbre_genealogique.rattachements SET deleted_at = NOW() WHERE id = $1")
-        .bind(ratt_supprimer).execute(&mut *tx).await?;
-    sqlx::query("UPDATE arbre_genealogique.personnes SET deleted_at = NOW() WHERE id = $1")
-        .bind(body.personne_a_supprimer_id).execute(&mut *tx).await?;
-
+    let photo_gardee: Option<String> = sqlx::query_scalar("SELECT photo_url FROM arbre_genealogique.personnes WHERE id = $1")
+        .bind(body.personne_a_garder_id).fetch_one(&mut *tx).await?;
     tx.commit().await?;
+
+    let photos: Vec<String> = photos.into_iter().filter(|p| Some(p) != photo_gardee.as_ref()).collect();
+    crate::services::effacement_arbre::retirer_photos(upload_dir.get_ref(), &photos);
+
+    let pool_clone = pool.get_ref().clone();
+    tokio::spawn(async move {
+        if let Err(e) = crate::services::matching::relancer_autour(&pool_clone, ratt_garder, arbre_id).await {
+            log::error!("Rapprochement après fusion échoué pour {}: {}", ratt_garder, e);
+        }
+    });
 
     audit::log_action(pool.get_ref(), Some(uid), "fusionner_doublons", "arbre_genealogique", "personnes",
         Some(body.personne_a_garder_id), Some(json!({"supprime": body.personne_a_supprimer_id})),

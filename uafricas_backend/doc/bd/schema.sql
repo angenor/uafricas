@@ -369,6 +369,12 @@
 \ir schemas/121_afroconnect.sql
 \ir schemas/122_afroconnect_vie.sql
 
+-- Rootstree : un arbre n'est comparé aux autres que si son propriétaire l'ouvre
+\ir schemas/123_arbre_ferme_au_depart.sql
+
+-- Rootstree : la personne qui héritera de l'arbre
+\ir schemas/124_arbre_heritier.sql
+
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- FIN DU SCHÉMA

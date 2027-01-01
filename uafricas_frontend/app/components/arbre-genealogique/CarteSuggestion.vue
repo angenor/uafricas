@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { formaterScore, couleurScore } from '~/mocks/matching'
 import type { SuggestionCorrespondance } from '~/mocks/matching'
 
 const props = defineProps<{
@@ -14,20 +13,14 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 
-const scorePercent = computed(() => Math.round(props.suggestion.score * 100))
-const scoreCouleur = computed(() => couleurScore(props.suggestion.score))
+// Avant les deux accords, le serveur ne dit que ce qui concorde.
+const LIBELLES = { lieu: 'meme_lieu', epoque: 'meme_epoque', parent: 'meme_parent', conjoint: 'meme_conjoint', enfant: 'meme_enfant' } as const
 
-const criteresResume = computed(() => {
-  const d = props.suggestion.details_score
-  const criteres = []
-  if (d.nom >= 0.8) criteres.push(t('arbre.suggestion.criteres.nom_identique'))
-  else if (d.nom >= 0.5) criteres.push(t('arbre.suggestion.criteres.nom_similaire'))
-  if (d.lieu >= 0.8) criteres.push(t('arbre.suggestion.criteres.meme_lieu'))
-  else if (d.lieu >= 0.5) criteres.push(t('arbre.suggestion.criteres.lieu_proche'))
-  if (d.date >= 0.8) criteres.push(t('arbre.suggestion.criteres.dates_compatibles'))
-  if (d.genre >= 1.0) criteres.push(t('arbre.suggestion.criteres.meme_genre'))
-  return criteres
-})
+const indices = computed(() =>
+  (Object.keys(LIBELLES) as (keyof typeof LIBELLES)[])
+    .filter(cle => props.suggestion.points_communs[cle])
+    .map(cle => t(`arbre.suggestion.criteres.${LIBELLES[cle]}`)),
+)
 
 const peutAgir = computed(() => {
   return props.suggestion.statut === 'en_attente'
@@ -39,14 +32,7 @@ const peutAgir = computed(() => {
     <!-- En-tête : score + statut -->
     <div class="mb-3 flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <div
-          :class="['flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold', scoreCouleur]"
-          :style="{ background: `conic-gradient(currentColor ${scorePercent * 3.6}deg, #e7e5e4 0deg)` }"
-        >
-          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-af-surface text-xs">
-            {{ scorePercent }}%
-          </span>
-        </div>
+        <span class="text-sm font-bold text-af-chocolat">{{ t('arbre.suggestion.indices', { n: indices.length }, indices.length) }}</span>
         <span class="text-xs text-af-atone">{{ suggestion.membre_id_anonymise }}</span>
       </div>
       <span
@@ -85,20 +71,28 @@ const peutAgir = computed(() => {
       <!-- Personne matchée -->
       <div class="flex-1 rounded-lg bg-[var(--color-custom-green)]/5 p-2.5">
         <p class="text-xs font-semibold text-[var(--color-custom-green)]">{{ t('arbre.autre_arbre') }}</p>
-        <p class="text-sm font-bold text-af-encre">
-          {{ suggestion.personne_matchee.prenoms }} {{ suggestion.personne_matchee.nom }}
-        </p>
-        <p v-if="suggestion.personne_matchee.naissance_annee" class="text-xs text-af-atone">
-          {{ suggestion.personne_matchee.naissance_annee }}
-          <span v-if="suggestion.personne_matchee.naissance_lieu">, {{ suggestion.personne_matchee.naissance_lieu }}</span>
-        </p>
+        <template v-if="suggestion.personne_matchee">
+          <p class="text-sm font-bold text-af-encre">
+            {{ suggestion.personne_matchee.prenoms }} {{ suggestion.personne_matchee.nom }}
+          </p>
+          <p v-if="suggestion.personne_matchee.naissance_annee" class="text-xs text-af-atone">
+            {{ suggestion.personne_matchee.naissance_annee }}
+            <span v-if="suggestion.personne_matchee.naissance_lieu">, {{ suggestion.personne_matchee.naissance_lieu }}</span>
+          </p>
+        </template>
+        <template v-else>
+          <p class="text-sm font-bold text-af-encre">
+            <font-awesome-icon icon="fa-solid fa-lock" class="text-af-atone" /> {{ t('arbre.suggestion.cache') }}
+          </p>
+          <p class="text-xs text-af-atone">{{ t('arbre.suggestion.cache_texte') }}</p>
+        </template>
       </div>
     </div>
 
     <!-- Critères -->
     <div class="mb-3 flex flex-wrap gap-1.5">
       <span
-        v-for="critere in criteresResume"
+        v-for="critere in indices"
         :key="critere"
         class="rounded-full bg-af-fond px-2 py-0.5 text-xs text-af-corps"
       >

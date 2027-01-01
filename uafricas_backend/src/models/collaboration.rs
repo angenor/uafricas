@@ -92,6 +92,8 @@ pub struct CollaborateurResponse {
 #[derive(Debug, Serialize)]
 pub struct ArbreResumeResponse {
     pub id: Uuid,
+    /// Vrai : l'arbre est hors recherche et rapprochements (valeur de départ).
+    pub arbre_prive: bool,
     pub nb_personnes: i64,
     pub created_at: DateTime<Utc>,
 }

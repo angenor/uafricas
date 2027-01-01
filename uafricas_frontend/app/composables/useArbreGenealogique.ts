@@ -13,6 +13,7 @@ import type {
   PersonneQueryParams,
   LienFamilialResponse,
   ArbreComplet,
+  Heritier,
 } from '~/mocks/arbre-genealogique'
 
 interface ApiResponse<T> {
@@ -77,7 +78,7 @@ export const useArbreGenealogique = () => {
     return fetchAvecRetry<ApiResponse<PersonneDetail>>(`${apiBase}/api/arbre/personnes/${id}`, { method: 'PUT', body: form })
   }
 
-  /** DELETE /api/arbre/personnes/:id : supprimer (soft delete + cascade) */
+  /** DELETE /api/arbre/personnes/:id : effacer la personne, ses liens et sa photo */
   const supprimerPersonne = async (id: string) => {
     return fetchAvecRetry<ApiResponse<{ message: string }>>(`${apiBase}/api/arbre/personnes/${id}`, { method: 'DELETE' })
   }
@@ -112,6 +113,30 @@ export const useArbreGenealogique = () => {
     return fetchAvecRetry<ApiResponse<{ message: string }>>(`${apiBase}/api/arbre/liens/${id}`, { method: 'DELETE' })
   }
 
+  // ── Mes données : emporter, choisir l'héritier, effacer ───────────────
+
+  /** GET /api/arbre/mes-donnees/export : tout l'arbre dans un fichier */
+  const exporterArbre = async (format: 'json' | 'gedcom') => {
+    return fetchAvecRetry<Blob>(`${apiBase}/api/arbre/mes-donnees/export`, { query: { format }, responseType: 'blob' })
+  }
+
+  /** DELETE /api/arbre/mes-donnees : effacement définitif de tout l'arbre */
+  const effacerArbre = async (confirmation: string) => {
+    return fetchAvecRetry<ApiResponse<{ nb_personnes: number }>>(`${apiBase}/api/arbre/mes-donnees`, { method: 'DELETE', body: { confirmation } })
+  }
+
+  const obtenirHeritier = async () => {
+    return fetchAvecRetry<ApiResponse<{ heritier: Heritier | null }>>(`${apiBase}/api/arbre/heritier`, {})
+  }
+
+  const designerHeritier = async (nom: string, email: string) => {
+    return fetchAvecRetry<ApiResponse<{ heritier: Heritier }>>(`${apiBase}/api/arbre/heritier`, { method: 'PUT', body: { nom, email } })
+  }
+
+  const retirerHeritier = async () => {
+    return fetchAvecRetry<ApiResponse<{ heritier: null }>>(`${apiBase}/api/arbre/heritier`, { method: 'DELETE' })
+  }
+
   return {
     listerPersonnes,
     obtenirPersonne,
@@ -122,5 +147,10 @@ export const useArbreGenealogique = () => {
     uploaderPhoto,
     creerLien,
     supprimerLien,
+    exporterArbre,
+    effacerArbre,
+    obtenirHeritier,
+    designerHeritier,
+    retirerHeritier,
   }
 }

@@ -151,6 +151,19 @@
     "branches_a_completer": "rama por completar | rama por completar | ramas por completar"
   },
   "decouverte": {
+    "neuf": {
+      "accroche": "Los nombres se borran.",
+      "accroche_suite": "Rootstree los guarda.",
+      "phrase": "El tiempo, la distancia y las migraciones dispersan a las familias. Aquí reconstruyes tu árbol, africano o afrodescendiente, y decides si se abre a los demás.",
+      "planter": "Se planta",
+      "planter_texte": "Tú y tus padres, para empezar.",
+      "remonter": "Se remonta",
+      "remonter_texte": "Un nombre, un rostro, una generación más.",
+      "rapprocher": "Acerca",
+      "rapprocher_texte": "Familias dispersas se reencuentran, si así lo desean.",
+      "transmettre": "Se transmite",
+      "transmettre_texte": "Para que tus hijos sepan de dónde vienen."
+    },
     "sous_titre": "Construir, preservar y transmitir tu herencia familiar",
     "intro": "La historia de nuestras familias a veces se pierde con el tiempo, las distancias y las migraciones. {marque} te ayuda a reconstruir tu árbol genealógico africano o afrodescendiente, a {memoire} y a transmitir tu herencia a las generaciones futuras, juntos, en familia.",
     "intro_memoire": "preservar la memoria de los tuyos",
@@ -186,14 +199,21 @@
       "meme_lieu": "Mismo lugar",
       "lieu_proche": "Lugar cercano",
       "dates_compatibles": "Fechas compatibles",
-      "meme_genre": "Mismo género"
+      "meme_genre": "Mismo género",
+      "meme_epoque": "Misma época",
+      "meme_parent": "Mismo progenitor",
+      "meme_conjoint": "Mismo cónyuge",
+      "meme_enfant": "Mismo hijo o hija"
     },
     "statuts": {
       "en_attente": "Pendiente",
       "confirmee_de_mon_cote": "Confirmada por tu parte",
       "confirmee": "Confirmada mutuamente",
       "rejetee": "Rechazada"
-    }
+    },
+    "indices": "{n} indicio coincide | {n} indicios coinciden",
+    "cache": "Oculto por ahora",
+    "cache_texte": "Todo se abre cuando las dos familias han dicho que sí."
   },
   "lien": {
     "pere": "Padre",
@@ -303,7 +323,17 @@
     "en_attente_autre": "Pendiente del otro miembro",
     "confirmees": "Coincidencias confirmadas",
     "confirmee": "Confirmada",
-    "voir_dans_arbre": "Ver en el árbol"
+    "voir_dans_arbre": "Ver en el árbol",
+    "ouverture": {
+      "ferme": "Tu árbol está cerrado",
+      "ferme_texte": "Nadie puede encontrarlo. Si lo abre, sus antepasados fallecidos se comparan con los de los demás. Otra familia solo ve que hay indicios que coinciden. El nombre, el año y el lugar se abren tras el acuerdo de ambos. Nunca una persona viva, nunca una foto.",
+      "ouvert": "Tu árbol está abierto",
+      "ouvert_texte": "Tus antepasados fallecidos se comparan con los de otros miembros. Puedes cerrar el árbol en cualquier momento; no se borrará nada.",
+      "ouvrir": "Abrir mi árbol",
+      "fermer": "Cerrar mi árbol",
+      "patientez": "Un momento…",
+      "erreur": "No se pudo guardar el cambio"
+    }
   },
   "fiche": {
     "sous_titre": "Ficha de una persona de tu árbol",
@@ -339,5 +369,27 @@
     "vide_texte": "Déjate guiar por el asistente para construirlo paso a paso.",
     "construire_assistant": "Construir mi árbol con el asistente",
     "assistant": "Asistente"
+  },
+  "donnees": {
+    "titre_page": "Mis datos: Rootstree | AfricanS",
+    "titre": "Mis datos",
+    "sous_titre": "Su árbol le pertenece",
+    "erreur": "No se pudo completar la acción. Inténtelo de nuevo.",
+    "emporter": "Llevarme mi árbol",
+    "emporter_texte": "El archivo completo contiene sus personas, sus vínculos y sus fotos. El archivo GEDCOM se abre en otros programas de genealogía, sin las fotos.",
+    "fichier_complet": "Archivo completo",
+    "fichier_gedcom": "Archivo GEDCOM",
+    "heritier": "¿Quién heredará mi árbol?",
+    "heritier_texte": "Elija a una persona de confianza. No tiene acceso a su árbol y no le avisamos: recuerde decírselo.",
+    "nom": "Su nombre",
+    "email": "Su correo electrónico",
+    "choisir": "Elegir a esta persona",
+    "changer": "Cambiar",
+    "retirer": "Quitar",
+    "effacer": "Borrar todo mi árbol",
+    "effacer_texte": "Las personas, los vínculos, las fotos y las invitaciones se borrarán para siempre. Guarde antes una copia. Los documentos del cofre familiar no se tocan.",
+    "effacer_mot": "Escriba {mot} para confirmar",
+    "effacer_tout": "Borrar para siempre",
+    "effacement": "Borrando…"
   }
 }

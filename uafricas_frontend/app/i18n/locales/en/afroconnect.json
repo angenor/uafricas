@@ -582,7 +582,10 @@
     "r2_t": "We match the two stories only if they agree.",
     "r3": "Two yeses",
     "r3_t": "Contact opens if you both agree. Otherwise, nobody is told.",
-    "adultes": "Adults only."
+    "adultes": "Adults only.",
+    "mur_t": "Take your time reading. Someone may remember you.",
+    "a_vous": "And your moment?",
+    "a_vous_t": "Three taps are enough, no name needed."
   },
   "merci": {
     "titre": "A thank-you still waiting",
@@ -645,7 +648,9 @@
     "r_mots": "Encourage",
     "r_mots_t": "someone who doubts",
     "promis": "Promised",
-    "continue": "The gesture goes on."
+    "continue": "The gesture goes on.",
+    "a_vous": "And you, who would you thank?",
+    "a_vous_t": "A meal, a roof, a word. Tell us about it."
   },
   "etapes": {
     "naissance": "Birthplace",
@@ -766,11 +771,15 @@
     "deux": "Move both markers to choose your period",
     "debut": "Start of the period",
     "fin": "End of the period",
-    "vide_periode": "Nothing in this period"
+    "vide_periode": "Nothing in this period",
+    "traces": "{n} person was there, wherever they live today | {n} people were there, wherever they live today",
+    "sans_trace": "No one else has told this moment yet.",
+    "ailleurs": "Outside Africa"
   },
   "phrase": {
     "titre": "Tell your road",
     "aide": "Write the way you speak: a place, a country, a year.",
+    "separez": "Separate two stages with a full stop or a semicolon.",
     "exemple": "I was born in Abidjan, Côte d’Ivoire, in 1987, school Tata 2 in Tiassalé from 1993 to 1998, then university in Lomé, Togo, from 2006 to 2010",
     "voir": "See an example",
     "reconnues": "{n} stop recognised | {n} stops recognised",
@@ -783,6 +792,7 @@
     "rien": "Write at least one place.",
     "sans_pays": "Add a country for each stop.",
     "sans_ville": "Add a town for each stop.",
+    "sans_annee": "Add the year of each event.",
     "fait": "{n} stop added. | {n} stops added."
   },
   "croisees": {
@@ -803,7 +813,12 @@
     "meme_lieu": "Same place, same time",
     "meme_loisir": "The same passion",
     "meme_evenement": "You were both there",
-    "meme_souvenir": "You both remember it"
+    "meme_souvenir": "You both remember it",
+    "par_amis": "Friends in common",
+    "amis_communs": "{n} friend in common | {n} friends in common",
+    "chapo_amis": "Same places or friends in common. You only see what you share.",
+    "accord": "Your friends in common count too",
+    "accord_t": "Several friends in common, and you may have known each other. With your consent, we take them into account. Each of you sees how many, never their names."
   },
   "groupes": {
     "premier": "Nobody yet. Open it.",
@@ -975,7 +990,10 @@
     "t2": "Your road and messages are kept while your account is active.",
     "t3": "What you erase is gone for good.",
     "t4": "Your data is neither sold nor rented.",
-    "t5": "You can also contact your country’s data protection authority."
+    "t5": "You can also contact your country’s data protection authority.",
+    "a_amis": "Count our friends in common",
+    "a_amis_t": "Show how many friends we share, never their names, to those who agree too.",
+    "q_amis": "Number of friends in common"
   },
   "protection": {
     "titre": "Being found remains a choice",
@@ -1330,5 +1348,10 @@
     "en_ligne": "Online",
     "en_attente": "Under review",
     "refusee": "Not accepted"
+  },
+  "messagerie": {
+    "en_commun": "In common:",
+    "personne": "No one yet. The more places you share, the more faces appear.",
+    "raconter": "Tell my route"
   }
 }

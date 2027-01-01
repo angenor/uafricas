@@ -127,7 +127,7 @@ impl PersonneResponse {
             naissance_lieu: p.naissance_lieu,
             deces,
             deces_lieu: p.deces_lieu,
-            photo_url: p.photo_url,
+            photo_url: crate::services::photo_arbre::signer(p.photo_url),
             created_at: p.created_at,
         }
     }
@@ -257,7 +257,7 @@ impl PersonneNoeudResponse {
             naissance_lieu: p.naissance_lieu,
             deces,
             deces_lieu: p.deces_lieu,
-            photo_url: p.photo_url,
+            photo_url: crate::services::photo_arbre::signer(p.photo_url),
         }
     }
 }

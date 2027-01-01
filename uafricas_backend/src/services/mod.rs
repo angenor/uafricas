@@ -45,6 +45,7 @@ pub mod jeu_fil;
 pub mod jeu_ligue;
 pub mod jeu_tournoi;
 pub mod jeu_derivation;
+pub mod effacement_arbre;
 pub mod matching;
 pub mod messagerie_sse;
 /// Écrire à un membre dans la messagerie depuis une application.
@@ -61,6 +62,7 @@ pub mod controle_sujet;
 /// Prestataire de paiement : **unique point de bascule vers CinetPay** (SC-012).
 /// Le basculement vers l'encaissement réel ne doit toucher que ce fichier.
 pub mod paiement;
+pub mod photo_arbre;
 pub mod rate_limit_afripulse;
 pub mod rate_limit_ressources;
 pub mod youtube_url;

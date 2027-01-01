@@ -19,8 +19,8 @@ use super::avis_public::refus;
 use super::commun::*;
 
 /// Version du texte des accords : à changer avec lui.
-pub const VERSION_ACCORDS: &str = "2026-12-30";
-pub const ACCORDS: [&str; 4] = ["croisement", "origine", "suggestions", "messages"];
+pub const VERSION_ACCORDS: &str = "2027-01-01";
+pub const ACCORDS: [&str; 5] = ["croisement", "amis", "origine", "suggestions", "messages"];
 const ETAPES_MAX: i64 = 60;
 
 fn ok<T: Serialize>(data: T) -> HttpResponse {
@@ -59,6 +59,7 @@ struct MonEtape {
 #[derive(Serialize, sqlx::FromRow)]
 struct Accords {
     croisement: bool,
+    amis: bool,
     origine: bool,
     suggestions: bool,
     messages: bool,
@@ -73,7 +74,7 @@ struct Route {
 
 async fn mes_accords(pool: &PgPool, moi: Uuid) -> Result<Accords, ApiErreur> {
     Ok(sqlx::query_as(
-        "SELECT retrouve_amis.accord_donne($1, 'croisement') AS croisement, retrouve_amis.accord_donne($1, 'origine') AS origine,
+        "SELECT retrouve_amis.accord_donne($1, 'croisement') AS croisement, retrouve_amis.accord_donne($1, 'amis') AS amis, retrouve_amis.accord_donne($1, 'origine') AS origine,
                 retrouve_amis.accord_donne($1, 'suggestions') AS suggestions, retrouve_amis.accord_donne($1, 'messages') AS messages",
     )
     .bind(moi)
@@ -266,7 +267,10 @@ struct Croisee {
     prenom: String,
     photo_url: Option<String>,
     niveau: u8,
+    /// Vide quand seuls des amis relient les deux membres.
     reperes: Vec<Repere>,
+    /// Le nombre seul, et si les deux membres l'acceptent ; jamais leurs noms.
+    amis_communs: i64,
     /// ami, envoyee, recue ou rien.
     relation: Option<String>,
     /// Le membre lui-même, une fois ami.
@@ -279,6 +283,7 @@ struct Candidat {
     prenom: String,
     photo_url: Option<String>,
     relation: Option<String>,
+    amis: i64,
 }
 
 /// Une étape visible des croisements : pas cachée, et l'accord de son membre.
@@ -297,27 +302,34 @@ async fn croisees(pool: &PgPool, moi: Uuid) -> Result<Vec<(Candidat, Vec<Repere>
         .await
     };
     let miennes = lire(vec![moi]).await?;
-    if miennes.is_empty() {
-        return Ok(vec![]);
-    }
     let candidats: Vec<Candidat> = sqlx::query_as(&format!(
-        "SELECT u.id, u.prenom, u.photo_url,
+        "WITH lien AS (
+             SELECT utilisateur_a_id AS de, utilisateur_b_id AS vers FROM social.amitie
+             UNION ALL SELECT utilisateur_b_id, utilisateur_a_id FROM social.amitie),
+         commun AS (
+             SELECT y.vers AS id, count(DISTINCT x.vers) AS n
+               FROM lien x JOIN lien y ON y.de = x.vers AND y.vers <> $1
+               JOIN iam.utilisateur a ON a.id = x.vers AND a.etat::text = 'actif' AND a.deleted_at IS NULL
+              WHERE x.de = $1 AND retrouve_amis.accord_donne($1, 'amis') GROUP BY y.vers)
+         SELECT u.id, u.prenom, u.photo_url, COALESCE(c.n, 0) AS amis,
                 CASE WHEN EXISTS(SELECT 1 FROM social.amitie m WHERE m.utilisateur_a_id = LEAST($1, u.id) AND m.utilisateur_b_id = GREATEST($1, u.id)) THEN 'ami'
                      WHEN EXISTS(SELECT 1 FROM social.demande_amitie d WHERE d.demandeur_id = $1 AND d.destinataire_id = u.id AND d.statut IN ('en_attente', 'refusee') AND d.deleted_at IS NULL) THEN 'envoyee'
                      WHEN EXISTS(SELECT 1 FROM social.demande_amitie d WHERE d.demandeur_id = u.id AND d.destinataire_id = $1 AND d.statut = 'en_attente' AND d.deleted_at IS NULL) THEN 'recue'
                 END AS relation
            FROM iam.utilisateur u
+           LEFT JOIN commun c ON c.id = u.id AND retrouve_amis.accord_donne(u.id, 'amis')
           WHERE u.id <> $1 AND u.etat::text = 'actif' AND u.deleted_at IS NULL
-            AND u.id IN (
+            AND (u.id IN (
                 SELECT r.utilisateur_id FROM retrouve_amis.parcours_trouvable r
                   JOIN retrouve_amis.parcours_trouvable x ON x.utilisateur_id = $1 AND NOT x.cache
                    AND ((x.pays_id = r.pays_id AND unaccent(lower(btrim(x.ville))) = unaccent(lower(btrim(r.ville))))
                         OR (x.type_entree = r.type_entree AND x.type_entree IN ('loisir', 'evenement')))
-                 WHERE {ETAPE_OUVERTE})
+                 WHERE {ETAPE_OUVERTE}) OR c.n >= {})
             AND NOT EXISTS (SELECT 1 FROM retrouve_amis.croisement_ecarte e WHERE e.membre_id = $1 AND e.autre_id = u.id)
             AND NOT EXISTS (SELECT 1 FROM retrouve_amis.blacklist l WHERE l.utilisateur_a_id = LEAST($1, u.id) AND l.utilisateur_b_id = GREATEST($1, u.id))
             AND NOT EXISTS (SELECT 1 FROM social.blocage b WHERE (b.bloqueur_id = $1 AND b.bloque_id = u.id) OR (b.bloqueur_id = u.id AND b.bloque_id = $1))
-          LIMIT 500"
+          LIMIT 500",
+        regles::AMIS_SEULS
     ))
     .bind(moi)
     .fetch_all(pool)
@@ -330,11 +342,12 @@ async fn croisees(pool: &PgPool, moi: Uuid) -> Result<Vec<(Candidat, Vec<Repere>
     let mut liste: Vec<(Candidat, Vec<Repere>, u8)> = candidats
         .into_iter()
         .filter_map(|c| {
-            let (r, n) = regles::reperes(&miennes, leurs.get(&c.id)?, an);
-            (!r.is_empty()).then_some((c, r, n))
+            let (r, n) = regles::reperes(&miennes, leurs.get(&c.id).map_or(&[][..], Vec::as_slice), c.amis, an);
+            // Sans lieu commun, un ami déjà accepté n'apprend rien.
+            (!r.is_empty() || (c.amis >= regles::AMIS_SEULS && c.relation.as_deref() != Some("ami"))).then_some((c, r, n))
         })
         .collect();
-    liste.sort_by_key(|(_, r, n)| std::cmp::Reverse((*n, r.iter().map(|r| r.points).sum::<i32>())));
+    liste.sort_by_key(|(c, r, n)| std::cmp::Reverse((*n, r.iter().map(|r| r.points).sum::<i32>(), c.amis)));
     Ok(liste)
 }
 
@@ -352,6 +365,7 @@ pub async fn lister_croisees(req: HttpRequest, pool: web::Data<PgPool>, jwt: web
             photo_url: c.photo_url,
             niveau,
             reperes,
+            amis_communs: c.amis,
             relation: c.relation,
         })
         .collect();

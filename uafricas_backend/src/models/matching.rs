@@ -75,6 +75,12 @@ pub struct SuggestionAvecPersonnesRow {
     pub b_arbre_id: Uuid,
     // Utilisateur de l'autre arbre (pour anonymisation)
     pub b_utilisateur_id: Uuid,
+    // Points communs, un par un
+    pub p_lieu: bool,
+    pub p_epoque: bool,
+    pub p_parent: bool,
+    pub p_conjoint: bool,
+    pub p_enfant: bool,
 }
 
 // ─── DTOs de réponse (Serialize) ────────────────────────────────────────
@@ -99,13 +105,26 @@ pub struct DetailsScoreResponse {
     pub genre: Option<f32>,
 }
 
+/// Ce qui concorde, sans dire ce que l'autre famille a écrit.
+#[derive(Debug, Serialize)]
+pub struct PointsCommunsResponse {
+    pub lieu: bool,
+    pub epoque: bool,
+    pub parent: bool,
+    pub conjoint: bool,
+    pub enfant: bool,
+}
+
 #[derive(Debug, Serialize)]
 pub struct SuggestionResponse {
     pub id: Uuid,
     pub ma_personne: PersonneResumeResponse,
-    pub personne_matchee: PersonneResumeResponse,
-    pub score: f32,
-    pub details_score: DetailsScoreResponse,
+    /// `None` tant que les deux membres n'ont pas accepté. De même pour les
+    /// scores : en modifiant sa propre fiche, on devinerait celle de l'autre.
+    pub personne_matchee: Option<PersonneResumeResponse>,
+    pub score: Option<f32>,
+    pub details_score: Option<DetailsScoreResponse>,
+    pub points_communs: PointsCommunsResponse,
     pub statut: String,
     pub membre_id_anonymise: String,
     pub detectee_le: DateTime<Utc>,

@@ -17,8 +17,8 @@ const ailleurs = () => { tague.value = false; partage.value = true; appel('POST'
 <template>
   <div class="vbr">
     <FilReactionsCarte />
-    <button type="button" class="b" @click="taguer"><MarcheAzmIcone nom="tag" />{{ envoyes ? x('taguer.n', { n: envoyes }, envoyes) : x('taguer.bouton') }}</button>
-    <button type="button" class="b" @click="ailleurs"><MarcheAzmIcone nom="share" />{{ x('avis.partager') }}</button>
+    <button type="button" class="b" :title="x('taguer.bouton')" @click="taguer"><MarcheAzmIcone nom="tag" />{{ envoyes ? x('taguer.n', { n: envoyes }, envoyes) : x('taguer.bouton') }}</button>
+    <button type="button" class="b" :title="x('avis.partager')" @click="ailleurs"><MarcheAzmIcone nom="share" />{{ x('avis.partager') }}</button>
     <AfroconnectTaguer v-if="tague" v-model="tague" :avis="avis" @envoye="n => envoyes += n" @ailleurs="ailleurs" />
     <AfricansModalePartage :is-open="partage" :titre="x('avis.partager_titre')" sans-mur :url="lienAvis(avis)" :texte-partage="x(`avis.partage_${avis.nature}`, { nom: avis.nom, ou: ouQuand(avis) })" type-objet="avis_recherche" :objet-id="avis.id" @close="partage = false">{{ x('avis.partage_aide') }}</AfricansModalePartage>
   </div>

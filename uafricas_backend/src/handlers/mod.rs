@@ -8,6 +8,7 @@ pub mod factcheck;
 pub mod goodways;
 pub mod ideaforces;
 pub mod afripulse_public;
+pub mod arbre_donnees;
 pub mod arbre_genealogique;
 pub mod africantives;
 pub mod afrolang;

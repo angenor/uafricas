@@ -61,10 +61,10 @@ export interface PisteAvis { id: string, type_reponse: SorteReponse, precision: 
 export interface Rapprochement { id: string, etat: string, j_attends: boolean, score: number, criteres: string[], avis: AvisCarte, question: string | null, mot: string | null, autre: { id: string, prenom: string, photo_url: string | null } | null, created_at: string }
 export type TypeEtape = typeof TYPES_ETAPE[number]
 export interface EtapeRoute { id: string, type: TypeEtape, nom: string, ville: string | null, pays: string | null, pays_nom: string | null, annee_debut: number | null, annee_fin: number | null, cache: boolean }
-export type NomAccord = 'croisement' | 'origine' | 'suggestions' | 'messages'
+export type NomAccord = 'croisement' | 'amis' | 'origine' | 'suggestions' | 'messages'
 export interface RouteMembre { etapes: EtapeRoute[], accords: Record<NomAccord, boolean>, en_pause: boolean }
-export interface RepereCommun { etape: TypeEtape, genre: string, nom: string | null, ville: string | null, debut: number | null, fin: number | null }
-export interface PersonneCroisee { cle: string, prenom: string, photo_url: string | null, niveau: 1 | 2 | 3, reperes: RepereCommun[], relation: 'ami' | 'envoyee' | 'recue' | null, ami_id: string | null }
+export interface RepereCommun { etape: TypeEtape, genre: string, nom: string | null, ville: string | null, pays: string | null, debut: number | null, fin: number | null }
+export interface PersonneCroisee { cle: string, prenom: string, photo_url: string | null, niveau: 1 | 2 | 3, reperes: RepereCommun[], amis_communs: number, relation: 'ami' | 'envoyee' | 'recue' | null, ami_id: string | null }
 export interface GroupeAfc { id: string | null, cle_lieu: string | null, nom: string, type_lieu: TypeEtape, ville: string, pays_code: string, annee_debut: number | null, annee_fin: number | null, entree: 'route' | 'accord', createur: string | null, est_createur: boolean, membres: number, mon_etat: 'membre' | 'demande' | 'invite' | null, non_lus: number }
 export interface GroupeEnAttente { genre: 'invitation' | 'demande', groupe_id: string, groupe: string, type_lieu: TypeEtape, membre_id: string | null, prenom: string | null, photo_url: string | null, created_at: string }
 export interface SignalAfc { id: string, genre: 'lieu' | 'avis', lieu: string, slug: string | null, nom: string, nouveau: boolean, created_at: string }
@@ -162,6 +162,27 @@ export const useAfroconnect = () => {
   }
 }
 
+/**
+ * Les personnes croisées (mêmes lieux, amis en commun) : lues une fois, partagées
+ * par « Ma route » et la messagerie. Le serveur ne sert que ce que deux membres partagent.
+ */
+export const useCroisees = () => {
+  const { appel, annees } = useAfroconnect()
+  const route = useState<RouteMembre | null>('afc_route', () => null)
+  const croisees = useState<PersonneCroisee[]>('afc_croisees', () => [])
+  const lire = async () => {
+    const [r, c] = await Promise.all([appel<RouteMembre>('GET', '/route'), appel<PersonneCroisee[]>('GET', '/route/croisees').catch(() => [])])
+    route.value = r; croisees.value = c
+  }
+  const accorder = async (type: NomAccord) => { await appel('PUT', '/accords', { type, oui: true }); await lire() }
+  /** « Lycée classique, Bouaké, 1990 à 1996 » : le premier repère partagé, ou rien. */
+  const trace = (p: PersonneCroisee) => {
+    const r = p.reperes[0]
+    return r ? [r.nom, r.ville !== r.nom ? r.ville : '', annees(r.debut, r.fin)].filter(Boolean).join(', ') : ''
+  }
+  return { route, croisees, lire, accorder, trace }
+}
+
 /** Les pays du site, pour les listes : lus une fois. */
 export const usePaysAfc = () => {
   const { appel, nomPays } = useAfroconnect()
@@ -181,4 +202,11 @@ export const useReactionsAvis = (avis: () => Array<{ id: string }>, type: 'avis_
   }
   onMounted(() => { watch(() => avis().map(a => a.id).filter(Boolean).join(), lire, { immediate: true }) })
   return resumes
+}
+
+export type LienMur = 'rencontres' | 'bienfaiteurs'
+/** Les moments d'un mur : lus une fois, partagés par le bouton du haut et par le mur. */
+export const useMurAfc = (lien: LienMur) => {
+  const { appel } = useAfroconnect()
+  return useAsyncData<AvisCarte[]>(`afc-mur-${lien}`, () => appel<{ avis: AvisCarte[] }>('GET', `/public/rechercher?par_page=24&lien=${lien}`).then(r => r.avis), { default: () => [] })
 }

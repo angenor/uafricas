@@ -4,52 +4,38 @@
     titre="Rootstree"
     :sous-titre="t('arbre.decouverte.sous_titre')"
     icone="fa-solid fa-sitemap"
-    :nombre-etapes="3"
+    :nombre-etapes="ETAPES.length"
+    :mascotte="false"
     @update:model-value="$emit('update:modelValue', $event)"
   >
     <template #default="{ etape }">
-      <div class="min-h-[240px]">
-        <p v-if="etape === 0" class="text-[14px]/[1.4] text-af-corps">
-          <i18n-t scope="global" keypath="arbre.decouverte.intro" tag="span">
-            <template #marque><strong class="font-bold text-af-encre">Rootstree</strong></template>
-            <template #memoire><strong class="font-bold text-af-encre">{{ t('arbre.decouverte.intro_memoire') }}</strong></template>
-          </i18n-t>
-        </p>
-
-        <div v-else-if="etape === 1" class="flex flex-col gap-6">
-          <div class="flex flex-col gap-3">
-            <h3 class="text-[17px]/[1.4] font-bold text-af-chocolat">{{ t('arbre.decouverte.ce_que_vous_pouvez') }}</h3>
-            <div class="grid gap-3 sm:grid-cols-2">
-              <div
-                v-for="item in FONCTIONNALITES"
-                :key="item.titre"
-                class="flex gap-3 rounded-lg border border-af-bordure p-4"
-              >
-                <font-awesome-icon :icon="item.icone" class="mt-0.5 size-6 shrink-0 text-af-vert" />
-                <div class="min-w-0">
-                  <p class="text-[14px]/[1.4] font-bold">{{ item.titre }}</p>
-                  <p class="mt-1 text-[12px]/[1.4] text-af-corps">{{ item.texte }}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex flex-col gap-3">
-            <h3 class="text-[17px]/[1.4] font-bold text-af-chocolat">{{ t('arbre.decouverte.outils') }}</h3>
-            <div class="flex flex-wrap gap-2">
-              <AfricansEtiquette v-for="outil in OUTILS" :key="outil">{{ outil }}</AfricansEtiquette>
-            </div>
-          </div>
+      <div v-if="ETAPES[etape]" class="flex flex-col gap-4">
+        <!-- L'essentiel, sur le premier écran seulement -->
+        <div v-if="etape === 0" class="text-center">
+          <h3 v-if="neuf('accroche')" class="font-(family-name:--font-af-titre) text-[26px]/[1.15] font-normal text-af-encre">
+            {{ t('arbre.decouverte.neuf.accroche') }}
+            <span class="block text-af-chocolat">{{ t('arbre.decouverte.neuf.accroche_suite') }}</span>
+          </h3>
+          <p class="mt-2 text-[15px]/[1.5] text-af-corps">
+            <template v-if="neuf('phrase')">{{ t('arbre.decouverte.neuf.phrase') }}</template>
+            <i18n-t v-else scope="global" keypath="arbre.decouverte.intro" tag="span">
+              <template #marque><strong class="font-bold text-af-encre">Rootstree</strong></template>
+              <template #memoire><strong class="font-bold text-af-encre">{{ t('arbre.decouverte.intro_memoire') }}</strong></template>
+            </i18n-t>
+          </p>
         </div>
 
-        <div v-else class="flex flex-col gap-3">
-          <h3 class="flex items-center gap-3 text-[17px]/[1.4] font-bold text-af-vert">
-            <font-awesome-icon icon="fa-solid fa-seedling" class="size-6" />
-            {{ t('arbre.decouverte.objectif_titre') }}
-          </h3>
-          <p class="text-[14px]/[1.4] text-af-corps">
-            {{ t('arbre.decouverte.objectif') }}
-          </p>
+        <img
+          :src="ETAPES[etape]!.image"
+          alt=""
+          width="640"
+          height="440"
+          class="aspect-[640/440] w-full rounded-2xl object-cover"
+        />
+
+        <div aria-live="polite">
+          <h3 class="font-(family-name:--font-af-titre) text-[22px]/[1.2] font-normal text-af-chocolat">{{ ETAPES[etape]!.titre }}</h3>
+          <p class="mt-1 text-[15px]/[1.5] text-af-corps">{{ ETAPES[etape]!.texte }}</p>
         </div>
       </div>
     </template>
@@ -58,20 +44,31 @@
 
 <script setup lang="ts">
 /**
- * « C'est quoi Rootstree ? » : reprise à l'identique du contenu de
- * `PresentationModal.vue`, porté sur la modale à étapes commune aux modules.
- * Rien n'est ajouté : les trois fonctionnalités, les trois outils et l'objectif
- * sont ceux qui étaient déjà écrits.
+ * « C'est quoi Rootstree ? » : une accroche, puis quatre temps en images, il se
+ * plante, il remonte, il rapproche, il se transmet.
+ *
+ * Les textes neufs (`arbre.decouverte.neuf.*`) existent en fr, en, es, pt et ar.
+ * Ailleurs, on garde les textes d'origine, déjà traduits, plutôt que de retomber
+ * sur le français. Les dessins ne portent aucun mot : ils servent partout.
  */
+import planter from '~/assets/arbre/decouverte-1.svg?url'
+import remonter from '~/assets/arbre/decouverte-2.svg?url'
+import rapprocher from '~/assets/arbre/decouverte-3.svg?url'
+import transmettre from '~/assets/arbre/decouverte-4.svg?url'
+
 defineProps<{ modelValue: boolean }>()
 defineEmits<{ 'update:modelValue': [boolean] }>()
 
-const { t } = useI18n()
+const { t, te, locale } = useI18n()
 
-const FONCTIONNALITES = computed(() => [
-  { icone: 'fa-solid fa-sitemap', titre: t('arbre.decouverte.fonctions.construire_titre'), texte: t('arbre.decouverte.fonctions.construire_texte') },
-  { icone: 'fa-solid fa-image', titre: t('arbre.decouverte.fonctions.photos_titre'), texte: t('arbre.decouverte.fonctions.photos_texte') },
-  { icone: 'fa-solid fa-user-check', titre: t('arbre.decouverte.fonctions.correspondances_titre'), texte: t('arbre.decouverte.fonctions.correspondances_texte') }])
+/** Ce texte neuf existe-t-il dans la langue du membre, sans passer par le repli ? */
+const neuf = (cle: string) => te(`arbre.decouverte.neuf.${cle}`, locale.value)
+const dire = (cle: string, origine: string) => t(neuf(cle) ? `arbre.decouverte.neuf.${cle}` : `arbre.decouverte.${origine}`)
 
-const OUTILS = computed(() => [t('arbre.decouverte.outils_liste.interactif'), t('arbre.decouverte.outils_liste.photos'), t('arbre.decouverte.outils_liste.validation')])
+const ETAPES = computed(() => [
+  { image: planter, titre: dire('planter', 'fonctions.construire_titre'), texte: dire('planter_texte', 'fonctions.construire_texte') },
+  { image: remonter, titre: dire('remonter', 'fonctions.photos_titre'), texte: dire('remonter_texte', 'fonctions.photos_texte') },
+  { image: rapprocher, titre: dire('rapprocher', 'fonctions.correspondances_titre'), texte: dire('rapprocher_texte', 'fonctions.correspondances_texte') },
+  { image: transmettre, titre: dire('transmettre', 'objectif_titre'), texte: dire('transmettre_texte', 'objectif') },
+])
 </script>

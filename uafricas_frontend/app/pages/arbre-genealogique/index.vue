@@ -245,6 +245,10 @@ const infoPagination = computed(() => {
           <AfricansBouton variante="secondaire" icone="fa-solid fa-user-check" vers="/arbre-genealogique/decouvertes">
             {{ t('arbre.index.decouvertes') }}<span v-if="nbDecouvertes > 0"> ({{ nbDecouvertes }})</span>
           </AfricansBouton>
+
+          <AfricansBouton variante="secondaire" icone="fa-solid fa-shield-halved" vers="/arbre-genealogique/mes-donnees">
+            {{ t('arbre.donnees.titre') }}
+          </AfricansBouton>
         </div>
       </AfricansPanneau>
     </template>

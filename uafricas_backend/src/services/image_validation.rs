@@ -344,6 +344,43 @@ pub fn image_profil(bytes: &[u8], largeur: u32, hauteur: u32) -> Result<Vec<u8>,
     Ok(out)
 }
 
+/// Photo d'une personne de l'arbre. La signature du fichier décide, pas le nom ni
+/// le type annoncés. L'image est TOUJOURS décodée, redressée selon son orientation
+/// EXIF, ramenée à 1 600 px au plus et réencodée en JPEG : aucune métadonnée, donc
+/// aucune position GPS, ne survit.
+pub fn photo_personne(bytes: &[u8]) -> Result<Vec<u8>, ErreurValidationPhoto> {
+    use image::ImageDecoder;
+    use image::codecs::jpeg::JpegEncoder;
+
+    if bytes.len() > TAILLE_MAX_ENTREE {
+        return Err(ErreurValidationPhoto::TailleTropGrande { taille_octets: bytes.len(), max_octets: TAILLE_MAX_ENTREE });
+    }
+    let format = match image::guess_format(bytes) {
+        Ok(f @ (image::ImageFormat::Jpeg | image::ImageFormat::Png | image::ImageFormat::WebP)) => f,
+        Ok(autre) => {
+            return Err(ErreurValidationPhoto::FormatNonAutorise { format_detecte: Some(format!("{:?}", autre).to_lowercase()) });
+        }
+        Err(_) => return Err(ErreurValidationPhoto::FormatNonAutorise { format_detecte: None }),
+    };
+    let illisible = |_| ErreurValidationPhoto::DecodageImpossible;
+    let mut decodeur = image::ImageReader::with_format(Cursor::new(bytes), format).into_decoder().map_err(illisible)?;
+    let (l, h) = decodeur.dimensions();
+    if l > 12_000 || h > 12_000 {
+        return Err(ErreurValidationPhoto::DimensionsTropGrandes { largeur: l, hauteur: h, max: 12_000 });
+    }
+    let orientation = decodeur.orientation().unwrap_or(image::metadata::Orientation::NoTransforms);
+    let mut img = image::DynamicImage::from_decoder(decodeur).map_err(illisible)?;
+    img.apply_orientation(orientation);
+    if img.width() > 1_600 || img.height() > 1_600 {
+        img = img.resize(1_600, 1_600, image::imageops::FilterType::Lanczos3);
+    }
+    let mut out = Vec::new();
+    JpegEncoder::new_with_quality(&mut Cursor::new(&mut out), 85)
+        .encode_image(&image::DynamicImage::ImageRgb8(img.to_rgb8()))
+        .map_err(illisible)?;
+    Ok(out)
+}
+
 /// Photo de la personne cherchée (Afroconnect) : ramenée à une vingtaine de
 /// points de large puis agrandie. Le visage n'est plus dans le fichier : aucun
 /// réglage du navigateur ne peut le rendre net.

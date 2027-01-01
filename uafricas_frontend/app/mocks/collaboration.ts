@@ -28,6 +28,8 @@ export interface Collaborateur {
 
 export interface ArbreResume {
   id: string
+  /** Vrai au départ : hors recherche et rapprochements. */
+  arbre_prive: boolean
   nb_personnes: number
   created_at: string
 }

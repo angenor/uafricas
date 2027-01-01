@@ -28,12 +28,23 @@ export interface DetailsScore {
   genre: number
 }
 
+/** Ce qui concorde, sans dire ce que l'autre famille a écrit. */
+export interface PointsCommuns {
+  lieu: boolean
+  epoque: boolean
+  parent: boolean
+  conjoint: boolean
+  enfant: boolean
+}
+
 export interface SuggestionCorrespondance {
   id: string
   ma_personne: PersonneResume
-  personne_matchee: PersonneResume
-  score: number
-  details_score: DetailsScore
+  /** `null` tant que les deux membres n'ont pas accepté, comme les scores. */
+  personne_matchee: PersonneResume | null
+  score: number | null
+  details_score: DetailsScore | null
+  points_communs: PointsCommuns
   statut: StatutSuggestion
   membre_id_anonymise: string
   detectee_le: string
@@ -76,9 +87,10 @@ export const suggestionsMock: SuggestionCorrespondance[] = [
   {
     id: 'sug-0000-0000-0000-000000000001',
     ma_personne: { id: 'pers-001', rattachement_id: 'ratt-001', nom: 'Diallo', prenoms: 'Ibrahim', naissance_annee: 1850, naissance_lieu: 'Ségou, Mali', genre: 'masculin' },
-    personne_matchee: { id: 'pers-101', rattachement_id: 'ratt-101', nom: 'Diallo', prenoms: 'Ibrahim', naissance_annee: 1848, naissance_lieu: 'Ségou, Mali', genre: 'masculin' },
-    score: 0.87,
-    details_score: { nom: 1.0, prenoms: 1.0, date: 0.83, lieu: 1.0, genre: 1.0 },
+    personne_matchee: null,
+    score: null,
+    details_score: null,
+    points_communs: { lieu: true, epoque: true, parent: false, conjoint: true, enfant: false },
     statut: 'en_attente',
     membre_id_anonymise: 'Membre #a1b2',
     detectee_le: '2026-03-16T10:00:00Z',
@@ -86,9 +98,10 @@ export const suggestionsMock: SuggestionCorrespondance[] = [
   {
     id: 'sug-0000-0000-0000-000000000002',
     ma_personne: { id: 'pers-003', rattachement_id: 'ratt-003', nom: 'Kouyaté', prenoms: 'Fatoumata', naissance_annee: 1885, naissance_lieu: 'Kankan, Guinée', genre: 'feminin' },
-    personne_matchee: { id: 'pers-102', rattachement_id: 'ratt-102', nom: 'Kuyate', prenoms: 'Fatouma', naissance_annee: 1886, naissance_lieu: 'Kankan', genre: 'feminin' },
-    score: 0.72,
-    details_score: { nom: 0.65, prenoms: 0.7, date: 0.96, lieu: 0.8, genre: 1.0 },
+    personne_matchee: null,
+    score: null,
+    details_score: null,
+    points_communs: { lieu: true, epoque: true, parent: false, conjoint: false, enfant: false },
     statut: 'en_attente',
     membre_id_anonymise: 'Membre #c3d4',
     detectee_le: '2026-03-16T11:00:00Z',
@@ -96,9 +109,10 @@ export const suggestionsMock: SuggestionCorrespondance[] = [
   {
     id: 'sug-0000-0000-0000-000000000003',
     ma_personne: { id: 'pers-002', rattachement_id: 'ratt-002', nom: 'Diallo', prenoms: 'Ousmane', naissance_annee: 1882 },
-    personne_matchee: { id: 'pers-103', rattachement_id: 'ratt-103', nom: 'Diallo', prenoms: 'Ousman', naissance_annee: 1880, naissance_lieu: 'Bamako', genre: 'masculin' },
-    score: 0.68,
-    details_score: { nom: 1.0, prenoms: 0.85, date: 0.83, lieu: 0.5, genre: 1.0 },
+    personne_matchee: null,
+    score: null,
+    details_score: null,
+    points_communs: { lieu: false, epoque: true, parent: true, conjoint: false, enfant: false },
     statut: 'confirmee_de_mon_cote',
     membre_id_anonymise: 'Membre #e5f6',
     detectee_le: '2026-03-15T08:00:00Z',

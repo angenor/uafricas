@@ -582,7 +582,10 @@
     "r2_t": "Nous rapprochons les deux récits seulement s’ils concordent.",
     "r3": "Deux oui",
     "r3_t": "Le contact s’ouvre si vous êtes d’accord tous les deux. Sinon, personne n’est prévenu.",
-    "adultes": "Réservé aux adultes."
+    "adultes": "Réservé aux adultes.",
+    "mur_t": "Lisez-les doucement. Quelqu’un se souvient peut-être de vous.",
+    "a_vous": "Et votre moment ?",
+    "a_vous_t": "Trois touches suffisent, sans donner de nom."
   },
   "merci": {
     "titre": "Un merci qui attend",
@@ -645,7 +648,9 @@
     "r_mots": "Encourager",
     "r_mots_t": "quelqu’un qui doute",
     "promis": "C’est promis",
-    "continue": "Son geste continue."
+    "continue": "Son geste continue.",
+    "a_vous": "Et vous, qui remerciez-vous ?",
+    "a_vous_t": "Un repas, un toit, un mot. Racontez ce geste."
   },
   "etapes": {
     "naissance": "Lieu de naissance",
@@ -766,11 +771,15 @@
     "deux": "Déplacez les deux repères pour choisir votre période",
     "debut": "Début de la période",
     "fin": "Fin de la période",
-    "vide_periode": "Rien sur cette période"
+    "vide_periode": "Rien sur cette période",
+    "traces": "{n} personne y était, où qu’elle vive aujourd’hui | {n} personnes y étaient, où qu’elles vivent aujourd’hui",
+    "sans_trace": "Personne d’autre n’a encore raconté ce moment.",
+    "ailleurs": "Hors d’Afrique"
   },
   "phrase": {
     "titre": "Racontez votre route",
     "aide": "Écrivez comme vous parlez : un lieu, un pays, une année.",
+    "separez": "Séparez deux étapes par un point ou un point-virgule.",
     "exemple": "Je suis né à Abidjan, en Côte d’Ivoire, en 1987, école Tata 2 à Tiassalé de 1993 à 1998, puis université à Lomé, au Togo, de 2006 à 2010",
     "voir": "Voir un exemple",
     "reconnues": "{n} étape reconnue | {n} étapes reconnues",
@@ -783,6 +792,7 @@
     "rien": "Écrivez au moins un lieu.",
     "sans_pays": "Ajoutez le pays de chaque étape.",
     "sans_ville": "Ajoutez la ville de chaque étape.",
+    "sans_annee": "Ajoutez l’année de chaque événement.",
     "fait": "{n} étape ajoutée. | {n} étapes ajoutées."
   },
   "croisees": {
@@ -803,7 +813,12 @@
     "meme_lieu": "Au même endroit, en même temps",
     "meme_loisir": "La même passion",
     "meme_evenement": "Vous y étiez tous les deux",
-    "meme_souvenir": "Vous vous en souvenez tous les deux"
+    "meme_souvenir": "Vous vous en souvenez tous les deux",
+    "par_amis": "Des amis en commun",
+    "amis_communs": "{n} ami en commun | {n} amis en commun",
+    "chapo_amis": "Mêmes lieux ou amis en commun. Vous ne voyez que ce que vous partagez.",
+    "accord": "Vos amis en commun comptent aussi",
+    "accord_t": "Plusieurs amis en commun, et vous vous êtes peut-être connus. Avec votre accord, nous en tenons compte. Chacun voit leur nombre, jamais leurs noms."
   },
   "groupes": {
     "premier": "Personne encore. Ouvrez-le.",
@@ -975,7 +990,10 @@
     "t2": "Votre route et vos messages sont gardés tant que votre compte est actif.",
     "t3": "Ce que vous effacez l’est définitivement.",
     "t4": "Vos données ne sont ni vendues ni louées.",
-    "t5": "Vous pouvez aussi saisir l’autorité de protection des données de votre pays."
+    "t5": "Vous pouvez aussi saisir l’autorité de protection des données de votre pays.",
+    "a_amis": "Compter nos amis en commun",
+    "a_amis_t": "Montrer combien d’amis nous partageons, jamais leurs noms, à ceux qui l’acceptent aussi.",
+    "q_amis": "Nombre d’amis en commun"
   },
   "protection": {
     "titre": "Être retrouvé reste un choix",
@@ -1330,5 +1348,10 @@
     "en_ligne": "En ligne",
     "en_attente": "En relecture",
     "refusee": "Non retenue"
+  },
+  "messagerie": {
+    "en_commun": "En commun :",
+    "personne": "Personne pour l’instant. Plus vous racontez de lieux, plus les visages apparaissent.",
+    "raconter": "Raconter ma route"
   }
 }

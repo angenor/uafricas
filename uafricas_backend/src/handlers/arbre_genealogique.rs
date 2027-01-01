@@ -18,7 +18,6 @@ use actix_web::{web, HttpRequest, HttpResponse};
 use futures_util::StreamExt;
 use serde_json::json;
 use sqlx::PgPool;
-use std::io::Write;
 use uuid::Uuid;
 
 use chrono::{DateTime, Utc};
@@ -88,7 +87,7 @@ impl LienPersonneRow {
 // ─── Helper JWT ───────────────────────────────────────────────────────────
 
 /// Extrait l'identifiant utilisateur depuis le header Authorization
-fn extraire_utilisateur_id(req: &HttpRequest) -> Result<Uuid, ApiErreur> {
+pub(super) fn extraire_utilisateur_id(req: &HttpRequest) -> Result<Uuid, ApiErreur> {
     let header = req
         .headers()
         .get("Authorization")
@@ -612,6 +611,9 @@ pub async fn modifier_personne(
     let naissance = body.naissance.as_ref();
     let deces = body.deces.as_ref();
 
+    // Le nom affiché et le nom comparé changent ensemble, ou pas du tout.
+    let mut tx = pool.begin().await?;
+
     sqlx::query(
         "UPDATE arbre_genealogique.personnes SET
              nom             = COALESCE($1, nom),
@@ -640,8 +642,20 @@ pub async fn modifier_personne(
     .bind(deces.and_then(|d| d.jour))
     .bind(&body.deces_lieu)
     .bind(personne_id)
-    .execute(pool.get_ref())
+    .execute(&mut *tx)
     .await?;
+
+    crate::services::matching::actualiser_nom_compare(&mut tx, personne_id).await?;
+    tx.commit().await?;
+
+    // Une personne n'est rapprochée qu'une fois disparue : la date de décès
+    // arrive souvent après la création, le rapprochement est donc relancé ici.
+    let pool_clone = pool.get_ref().clone();
+    tokio::spawn(async move {
+        if let Err(e) = crate::services::matching::relancer_autour(&pool_clone, rattachement_id, arbre_id).await {
+            log::error!("Matching profond échoué pour rattachement {}: {}", rattachement_id, e);
+        }
+    });
 
     // Audit
     audit::log_action(
@@ -674,6 +688,7 @@ pub async fn modifier_personne(
 pub async fn supprimer_personne(
     req: HttpRequest,
     pool: web::Data<PgPool>,
+    upload_dir: web::Data<String>,
     chemin: web::Path<Uuid>,
 ) -> Result<HttpResponse, ApiErreur> {
     let personne_id = chemin.into_inner();
@@ -681,52 +696,11 @@ pub async fn supprimer_personne(
     let arbre_id = obtenir_ou_creer_arbre(pool.get_ref(), utilisateur_id).await?;
     let rattachement_id = verifier_appartenance(pool.get_ref(), personne_id, arbre_id).await?;
 
-    // Transaction atomique : soft-delete rattachement + liens + personne si orpheline
+    // Effacement réel : la fiche, ses liens et ses rapprochements quittent la base.
     let mut tx = pool.begin().await?;
-
-    // 1. Soft-delete des liens familiaux impliquant ce rattachement
-    sqlx::query(
-        "UPDATE arbre_genealogique.liens_familiaux
-         SET deleted_at = NOW()
-         WHERE (rattachement_source_id = $1 OR rattachement_cible_id = $1)
-           AND deleted_at IS NULL",
-    )
-    .bind(rattachement_id)
-    .execute(&mut *tx)
-    .await?;
-
-    // 2. Soft-delete du rattachement
-    sqlx::query(
-        "UPDATE arbre_genealogique.rattachements
-         SET deleted_at = NOW()
-         WHERE id = $1",
-    )
-    .bind(rattachement_id)
-    .execute(&mut *tx)
-    .await?;
-
-    // 3. Vérifier si la personne est encore rattachée à d'autres arbres
-    let nb_rattachements_restants: (i64,) = sqlx::query_as(
-        "SELECT COUNT(*) FROM arbre_genealogique.rattachements
-         WHERE personne_id = $1 AND deleted_at IS NULL",
-    )
-    .bind(personne_id)
-    .fetch_one(&mut *tx)
-    .await?;
-
-    // 4. Si aucun rattachement actif, soft-delete de la personne réelle
-    if nb_rattachements_restants.0 == 0 {
-        sqlx::query(
-            "UPDATE arbre_genealogique.personnes
-             SET deleted_at = NOW()
-             WHERE id = $1",
-        )
-        .bind(personne_id)
-        .execute(&mut *tx)
-        .await?;
-    }
-
+    let photos = crate::services::effacement_arbre::effacer_rattachements(&mut tx, &[rattachement_id]).await?;
     tx.commit().await?;
+    crate::services::effacement_arbre::retirer_photos(upload_dir.get_ref(), &photos);
 
     // Audit
     audit::log_action(
@@ -780,21 +754,9 @@ pub async fn uploader_photo(
             .unwrap_or("");
 
         if nom_champ == "photo" {
-            // Valider le type MIME
-            let content_type = field.content_type().map(|ct| ct.to_string()).unwrap_or_default();
-            if !["image/jpeg", "image/png", "image/webp"].contains(&content_type.as_str()) {
-                return Err(ApiErreur::Validation(
-                    "Format d'image invalide. Formats acceptés : JPEG, PNG, WebP".into(),
-                ));
-            }
-
-            let nom_original = content_disposition
-                .as_ref()
-                .and_then(|cd| cd.get_filename())
-                .map(sanitize_filename::sanitize)
-                .unwrap_or_else(|| format!("{}.jpg", Uuid::new_v4()));
-
-            let nom_fichier = format!("{}_{}", Uuid::new_v4(), nom_original);
+            // Le nom et le type annoncés par le navigateur ne comptent pas : l'image
+            // est relue puis réencodée, sous un nom choisi ici.
+            let nom_fichier = format!("{}.jpg", Uuid::new_v4());
             let dossier = format!("{}/personnes", upload_dir.get_ref());
             let chemin_complet = format!("{}/{}", dossier, nom_fichier);
 
@@ -808,31 +770,43 @@ pub async fn uploader_photo(
                 }
             }
 
-            std::fs::create_dir_all(&dossier)
-                .map_err(|e| ApiErreur::Upload(format!("Impossible de créer le dossier: {}", e)))?;
+            let image = web::block(move || {
+                crate::services::image_validation::photo_personne(&contenu).map_err(|e| e.message())
+            })
+            .await
+            .map_err(|e| ApiErreur::Upload(format!("Photo non traitée: {}", e)))?
+            .map_err(ApiErreur::Validation)?;
 
-            let mut fichier = std::fs::File::create(&chemin_complet)
-                .map_err(|e| ApiErreur::Upload(format!("Impossible de créer le fichier: {}", e)))?;
-            fichier
-                .write_all(&contenu)
+            tokio::fs::create_dir_all(&dossier)
+                .await
+                .map_err(|e| ApiErreur::Upload(format!("Impossible de créer le dossier: {}", e)))?;
+            tokio::fs::write(&chemin_complet, &image)
+                .await
                 .map_err(|e| ApiErreur::Upload(format!("Erreur écriture: {}", e)))?;
 
             photo_url = Some(format!("/uploads/personnes/{}", nom_fichier));
+            break;
         }
     }
 
     let url = photo_url
         .ok_or_else(|| ApiErreur::Validation("Aucune photo fournie".into()))?;
 
-    sqlx::query(
-        "UPDATE arbre_genealogique.personnes
+    let remplacee: Option<Option<String>> = sqlx::query_scalar(
+        "UPDATE arbre_genealogique.personnes p
          SET photo_url = $1, updated_at = NOW()
-         WHERE id = $2 AND deleted_at IS NULL",
+         FROM (SELECT id, photo_url FROM arbre_genealogique.personnes WHERE id = $2 FOR UPDATE) avant
+         WHERE p.id = avant.id AND p.deleted_at IS NULL
+         RETURNING avant.photo_url",
     )
     .bind(&url)
     .bind(personne_id)
-    .execute(pool.get_ref())
+    .fetch_optional(pool.get_ref())
     .await?;
+    // L'ancienne photo ne reste pas sur le disque.
+    if let Some(Some(ancienne)) = remplacee {
+        crate::services::effacement_arbre::retirer_photos(upload_dir.get_ref(), &[ancienne]);
+    }
 
     audit::log_action(
         pool.get_ref(),
@@ -850,7 +824,7 @@ pub async fn uploader_photo(
 
     Ok(HttpResponse::Ok().json(ApiResponse {
         success: true,
-        data: Some(json!({"photo_url": url})),
+        data: Some(json!({"photo_url": crate::services::photo_arbre::signer(Some(url))})),
         error: None,
     }))
 }
@@ -962,19 +936,31 @@ pub async fn creer_lien(
         (body.rattachement_source_id, body.rattachement_cible_id)
     };
 
-    // Insérer le lien
+    // Insérer le lien, ou remettre en place celui qui avait été supprimé.
     let lien = sqlx::query_as::<_, LienFamilial>(
         "INSERT INTO arbre_genealogique.liens_familiaux
              (arbre_id, rattachement_source_id, rattachement_cible_id, type_lien)
          VALUES ($1, $2, $3, $4)
+         ON CONFLICT ON CONSTRAINT uq_lien_familial
+         DO UPDATE SET deleted_at = NULL, created_at = NOW()
+         WHERE liens_familiaux.deleted_at IS NOT NULL
          RETURNING id, arbre_id, rattachement_source_id, rattachement_cible_id, type_lien, created_at, deleted_at",
     )
     .bind(arbre_id)
     .bind(source_id)
     .bind(cible_id)
     .bind(&body.type_lien)
-    .fetch_one(pool.get_ref())
-    .await?;
+    .fetch_optional(pool.get_ref())
+    .await?
+    .ok_or_else(|| ApiErreur::Conflit("Ce lien familial existe déjà".into()))?;
+
+    // Un proche en commun compte dans le rapprochement : on compare à nouveau.
+    let pool_clone = pool.get_ref().clone();
+    tokio::spawn(async move {
+        if let Err(e) = crate::services::matching::relancer_autour(&pool_clone, source_id, arbre_id).await {
+            log::error!("Matching profond échoué pour rattachement {}: {}", source_id, e);
+        }
+    });
 
     audit::log_action(
         pool.get_ref(),

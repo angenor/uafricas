@@ -29,7 +29,7 @@ useApercuSocial(() => ({ titre: x('merci.titre'), description: x('merci.chapo'),
   <div>
     <section class="hero brun recit"><div class="w">
       <div><h1>{{ x('merci.titre') }}</h1><p class="chapo">{{ x('merci.chapo') }}</p>
-        <div class="rang s1"><a href="#geste" class="b or">{{ x('merci.ecrire') }}</a><a href="#mur" class="l">{{ x('merci.lire') }}</a></div></div>
+        <div class="rang s1"><a href="#geste" class="b or">{{ x('merci.ecrire') }}</a><AfroconnectLireAutres lien="bienfaiteurs" /></div></div>
       <img src="/afroconnect/merci.svg" :alt="x('merci.image')">
     </div></section>
     <section id="geste" class="w s"><div class="tt"><h2>{{ x('merci.racontez') }}</h2><p>{{ x('merci.racontez_t') }}</p></div>
@@ -40,7 +40,7 @@ useApercuSocial(() => ({ titre: x('merci.titre'), description: x('merci.chapo'),
       </div>
       <aside class="ecrit lettre"><div><small>{{ x('merci.votre') }}</small><p aria-live="polite">{{ phrase }}</p><button type="button" class="b p plein" @click="continuer">{{ x('merci.ajouter') }}</button><p class="nt">{{ x('merci.modifier') }}</p></div></aside></div>
     </section>
-    <section id="mur" class="w s"><div class="tt"><h2>{{ x('merci.mur') }}</h2><p>{{ x('merci.mur_t') }}</p></div><AfroconnectMur lien="bienfaiteurs" /></section>
+    <section id="mur" class="s bande-mur"><div class="w"><div class="tt"><h2>{{ x('merci.mur') }}</h2><p>{{ x('merci.mur_t') }}</p></div><AfroconnectMur lien="bienfaiteurs" /></div></section>
     <section class="w s"><div class="c or"><h2>{{ x('merci.sinon') }}</h2><p>{{ x('merci.sinon_t') }}</p>
       <div class="gestes s1"><button v-for="g in GESTES" :key="g" type="button" :aria-pressed="promis.includes(g)" @click="promettre(g)"><AfroconnectIcone :nom="PROMESSES_MERCI[g]" :taille="48" /><b>{{ x(`merci.r_${g}`) }}</b><small>{{ x(promis.includes(g) ? 'merci.promis' : `merci.r_${g}_t`) }}</small></button></div></div></section>
   </div>

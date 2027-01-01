@@ -151,6 +151,19 @@
     "branches_a_completer": "branch to complete | branch to complete | branches to complete"
   },
   "decouverte": {
+    "neuf": {
+      "accroche": "Names fade away.",
+      "accroche_suite": "Rootstree keeps them.",
+      "phrase": "Time, distance and migration scatter families. Here you rebuild your African or Afro-descendant tree, and you decide whether to open it to others.",
+      "planter": "It is planted",
+      "planter_texte": "You and your parents, to begin with.",
+      "remonter": "It reaches back",
+      "remonter_texte": "A name, a face, one more generation.",
+      "rapprocher": "It reconnects",
+      "rapprocher_texte": "Scattered families find each other, if they wish.",
+      "transmettre": "It is passed on",
+      "transmettre_texte": "So your children know where they come from."
+    },
     "sous_titre": "Build, preserve and pass on your family heritage",
     "intro": "Our family histories sometimes fade with time, distance and migration. {marque} helps you rebuild your African or Afro-descendant family tree, {memoire} and pass your heritage on to future generations, together, as a family.",
     "intro_memoire": "preserve the memory of your loved ones",
@@ -186,14 +199,21 @@
       "meme_lieu": "Same place",
       "lieu_proche": "Nearby place",
       "dates_compatibles": "Compatible dates",
-      "meme_genre": "Same gender"
+      "meme_genre": "Same gender",
+      "meme_epoque": "Same period",
+      "meme_parent": "Same parent",
+      "meme_conjoint": "Same spouse",
+      "meme_enfant": "Same child"
     },
     "statuts": {
       "en_attente": "Pending",
       "confirmee_de_mon_cote": "Confirmed on your side",
       "confirmee": "Mutually confirmed",
       "rejetee": "Rejected"
-    }
+    },
+    "indices": "{n} clue matches | {n} clues match",
+    "cache": "Hidden for now",
+    "cache_texte": "Everything opens once both families have said yes."
   },
   "lien": {
     "pere": "Father",
@@ -303,7 +323,17 @@
     "en_attente_autre": "Waiting for the other member",
     "confirmees": "Confirmed matches",
     "confirmee": "Confirmed",
-    "voir_dans_arbre": "View in tree"
+    "voir_dans_arbre": "View in tree",
+    "ouverture": {
+      "ferme": "Your tree is closed",
+      "ferme_texte": "No one can find it. If you open it, your deceased ancestors are compared with those of others. Another family only sees that some clues match. Name, year and place open after you both agree. Never a living person, never a photo.",
+      "ouvert": "Your tree is open",
+      "ouvert_texte": "Your deceased ancestors are compared with those of other members. You can close your tree at any time; nothing will be deleted.",
+      "ouvrir": "Open my tree",
+      "fermer": "Close my tree",
+      "patientez": "One moment…",
+      "erreur": "The change could not be saved"
+    }
   },
   "fiche": {
     "sous_titre": "Profile of a person in your tree",
@@ -339,5 +369,27 @@
     "vide_texte": "Let the assistant guide you to build it step by step.",
     "construire_assistant": "Build my tree with the assistant",
     "assistant": "Assistant"
+  },
+  "donnees": {
+    "titre_page": "My data: Rootstree | AfricanS",
+    "titre": "My data",
+    "sous_titre": "Your tree belongs to you",
+    "erreur": "That did not work. Please try again.",
+    "emporter": "Take my tree with me",
+    "emporter_texte": "The full file holds your people, your links and your photos. The GEDCOM file opens in other genealogy software, without the photos.",
+    "fichier_complet": "Full file",
+    "fichier_gedcom": "GEDCOM file",
+    "heritier": "Who will inherit my tree?",
+    "heritier_texte": "Choose someone you trust. They have no access to your tree, and we do not contact them: remember to tell them.",
+    "nom": "Their name",
+    "email": "Their email address",
+    "choisir": "Choose this person",
+    "changer": "Change",
+    "retirer": "Remove",
+    "effacer": "Erase my whole tree",
+    "effacer_texte": "People, links, photos and invitations will be erased forever. Take a copy first. Documents in the family vault are not affected.",
+    "effacer_mot": "Type {mot} to confirm",
+    "effacer_tout": "Erase forever",
+    "effacement": "Erasing…"
   }
 }
